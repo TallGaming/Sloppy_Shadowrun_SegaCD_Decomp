@@ -11,11 +11,12 @@ from pathlib import Path
 
 from .inventory import build_inventory, extract_all, write_json
 from .pilot import build_and_verify
+from .reintegrate import GATE_RECEIPT, run_reintegration, run_static_gate
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 MANIFEST_PATH = REPO_ROOT / "reference" / "manifest.json"
 LOCAL_PATHS = REPO_ROOT / "config" / "local.paths.json"
-UNIMPLEMENTED = {"inventory", "extract", "reintegrate", "gate"}
+COMMANDS = {"verify", "status", "inventory", "extract", "build-pilot", "reintegrate", "gate"}
 INVENTORY_PATH = REPO_ROOT / "reference" / "inventory.json"
 
 
@@ -167,21 +168,45 @@ def verify() -> int:
 
 
 def status() -> int:
+    """Report tracked/local evidence without treating receipt existence as proof."""
+    def historical_receipt(path: Path, expected_status: str, rerun: str) -> str:
+        if not path.is_file():
+            return f"absent; run `{rerun}`"
+        try:
+            receipt = load_json(path)
+        except (OSError, ValueError, json.JSONDecodeError):
+            return f"malformed/unreadable; run `{rerun}`"
+        if not isinstance(receipt, dict):
+            return f"unrecognized historical receipt; run `{rerun}`"
+        if receipt.get("status") != expected_status:
+            return f"unrecognized historical receipt; run `{rerun}`"
+        return f"historical receipt present but not revalidated by status; run `{rerun}` for current proof"
+
     manifest = load_json(MANIFEST_PATH)
     bios = load_json(LOCAL_PATHS).get("japanese_bios") if LOCAL_PATHS.exists() else None
-    print("VERIFIED: reference manifest and verifier implemented")
+    print("REFERENCE: tracked manifest and verifier available; run `python -m tools.baseline verify` for current proof")
     if INVENTORY_PATH.exists():
         current_inventory = load_json(INVENTORY_PATH)
-        print(f"INVENTORY: {len(current_inventory['files'])} files, {current_inventory['classification_summary']['executable_candidates']} executable candidates")
+        print(f"TRACKED INVENTORY: {len(current_inventory['files'])} files, {current_inventory['classification_summary']['executable_candidates']} executable candidates; not revalidated by status")
     else:
-        print("INVENTORY: missing")
+        print("TRACKED INVENTORY: missing")
     receipt_path = REPO_ROOT / "extracted" / "full" / "extraction_receipt.json"
-    print(f"EXTRACTION: {'verified locally' if receipt_path.exists() else 'not present'}")
+    print(f"EXTRACTION: {'historical receipt present; not revalidated by status; run `python -m tools.baseline extract`' if receipt_path.exists() else 'receipt absent'}")
     pilot_receipt = REPO_ROOT / "build" / "pilot" / "receipt.json"
-    pilot_state = "source/assembly match verified; runtime pending" if pilot_receipt.exists() else "source present; build receipt not present"
+    pilot_state = historical_receipt(
+        pilot_receipt,
+        "PILOT SOURCE/ASSEMBLY MATCH VERIFIED; runtime behavior pending",
+        "python -m tools.baseline build-pilot",
+    )
     print(f"PILOT: {manifest['pilot']['file']} [0x{manifest['pilot']['start']:X},0x{manifest['pilot']['end_exclusive']:X}) {pilot_state}")
-    print(f"BIOS: {'configured' if bios else 'missing'}")
-    print("PLANNED: reintegrate, gate")
+    print(f"BIOS PATH: {'configured; not validated by status' if bios else 'missing'}")
+    static_gate = historical_receipt(
+        GATE_RECEIPT,
+        "STATIC WHOLE-DISC GATE VERIFIED; runtime proof absent",
+        "python -m tools.baseline gate --static",
+    )
+    print(f"STATIC GATE: {static_gate}")
+    print("FULL GATE: runtime proof absent")
     return 0
 
 
@@ -212,15 +237,37 @@ def extract() -> int:
     return 0
 
 
+def reintegrate() -> int:
+    verify()
+    return run_reintegration()
+
+
+def gate_static() -> int:
+    verify()
+    return run_static_gate()
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m tools.baseline")
-    parser.add_argument("command", choices=["verify", "status", "build-pilot", *sorted(UNIMPLEMENTED)])
+    parser.add_argument("command", choices=sorted(COMMANDS))
+    parser.add_argument("--static", action="store_true", help="run static byte/layout gates without claiming runtime proof")
     args = parser.parse_args(argv)
-    if args.command in UNIMPLEMENTED - {"inventory", "extract"}:
-        print(f"NOT IMPLEMENTED: {args.command}", file=sys.stderr)
+    if args.static and args.command != "gate":
+        print("BASELINE FAILED: --static is valid only with gate", file=sys.stderr)
+        return 2
+    if args.command == "gate" and not args.static:
+        print("FULL GATE FAILED: current valid runtime proof is absent; use gate --static for static checks", file=sys.stderr)
         return 2
     try:
-        commands = {"verify": verify, "status": status, "inventory": inventory, "extract": extract, "build-pilot": build_and_verify}
+        commands = {
+            "verify": verify,
+            "status": status,
+            "inventory": inventory,
+            "extract": extract,
+            "build-pilot": build_and_verify,
+            "reintegrate": reintegrate,
+            "gate": gate_static,
+        }
         return commands[args.command]()
     except (OSError, KeyError, ValueError, json.JSONDecodeError, wave.Error) as exc:
         print(f"BASELINE FAILED: {exc}", file=sys.stderr)

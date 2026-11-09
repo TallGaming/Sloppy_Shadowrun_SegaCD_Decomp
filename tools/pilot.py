@@ -176,16 +176,23 @@ def verify_data_layout(binary: bytes, labels: dict[str, int]) -> None:
 
 def assemble_pilot() -> dict:
     """Source-only assembly and structural validation; never opens the dump."""
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    temporary = OUTPUT.with_suffix(".bin.tmp")
+    # A new attempt invalidates every prior production claim before any tool or
+    # source check. A missing tool or assembler error can never leave stale
+    # matched bytes/receipt available to a later gate.
+    for stale in (OUTPUT, LISTING, RECEIPT, temporary):
+        stale.unlink(missing_ok=True)
     lock = json.loads(LOCK_PATH.read_text(encoding="utf-8"))
     executable = check_locked_assembler(lock)
     source_text = SOURCE.read_text(encoding="utf-8")
     reject_source_shortcuts(source_text)
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    temporary = OUTPUT.with_suffix(".bin.tmp")
     command = [str(executable), *FLAGS, "-L", str(LISTING), "-o", str(temporary), str(SOURCE)]
     result = subprocess.run(command, cwd=REPO_ROOT, capture_output=True, check=False)
     diagnostics = (result.stdout + result.stderr).decode(errors="replace")
     if result.returncode:
+        for failed_artifact in (temporary, OUTPUT, LISTING, RECEIPT):
+            failed_artifact.unlink(missing_ok=True)
         raise ValueError(f"vasm failed ({result.returncode}):\n{diagnostics}")
     if "vasm 1.9a" not in diagnostics or "binary output module 2.1" not in diagnostics:
         raise ValueError("unexpected vasm banner during pilot build")
@@ -246,11 +253,19 @@ def verify_canonical_slice() -> dict:
         disc_offset = pilot["file_lba"] * manifest["disc"]["sector_size"] + pilot["start"]
         stream.seek(disc_offset)
         reference = stream.read(pilot["length"])
+    if not OUTPUT.is_file() or not RECEIPT.is_file():
+        raise ValueError("fresh assembled output/receipt is missing")
     built = OUTPUT.read_bytes()
+    receipt = json.loads(RECEIPT.read_text(encoding="utf-8"))
+    if receipt.get("status") != "SOURCE ASSEMBLED AND STRUCTURALLY VERIFIED; canonical comparison pending":
+        raise ValueError("assembly receipt is stale or not pending canonical comparison")
+    if receipt.get("source_sha256") != sha256_file(SOURCE):
+        raise ValueError("assembly receipt does not bind the current raw source bytes")
+    if receipt.get("output_sha256") != sha256_bytes(built):
+        raise ValueError("assembly receipt does not bind the current output bytes")
     require_exact(built, reference, context="canonical pilot slice", disc_offset=disc_offset)
     if sha256_bytes(reference) != pilot["sha256"] or sha256_bytes(built) != pilot["sha256"]:
         raise ValueError("canonical or built pilot SHA-256 differs from manifest")
-    receipt = json.loads(RECEIPT.read_text(encoding="utf-8"))
     receipt.update(
         {
             "status": "PILOT SOURCE/ASSEMBLY MATCH VERIFIED; runtime behavior pending",

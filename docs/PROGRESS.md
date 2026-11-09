@@ -29,3 +29,9 @@ Next: implement reinsertion/whole-ISO gates; the BIOS is now locally configured,
 State: separated source-only assembly status from canonical match status and isolated all test artifacts from production build outputs.
 Evidence: a same-size table mutation reports exact pilot/file/disc mismatch offsets; the fresh production receipt remains matched and binds the raw source hash.
 Next: Step 4 was coordinator-accepted; create the initial commit/bundle, then implement exact reinsertion and static whole-disc gates.
+
+## 2026-11-09 — exact reinsertion and static gate
+
+State: committed/bundled the accepted baseline, implemented fresh pilot reinsertion, and created an exact ignored ISO/WAV/CUE disc set.
+Evidence: 18 implementation tests pass; 734 target bytes, 190,428,450 non-target bytes, filesystem, boot area, padding, tail, companions, and ISO SHA all match.
+Next: Step 5 was coordinator-accepted; commit/bundle it, then boot the rebuilt disc and prove SRUN_A overlay identity/execution.

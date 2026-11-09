@@ -25,7 +25,7 @@ Confirm boundaries and references; write readable source/data; build with a pinn
 
 ## 4. Reinsertion and exactness
 
-Reinsert only after a component match. Verify component location, all non-target bytes, total length, filesystem geometry, zero tail, and whole-ISO SHA-256. A successful component comparison alone is not a completed gate.
+Run `python -m tools.baseline reintegrate` to fresh-build and create the ignored disc set, then `python -m tools.baseline gate --static` to verify component location, all non-target bytes, total length, filesystem geometry, zero tail, companion tracks/CUE, and whole-ISO SHA-256. A static pass is not runtime or milestone completion; plain `gate` fails until current runtime proof exists.
 
 ## 5. Runtime
 

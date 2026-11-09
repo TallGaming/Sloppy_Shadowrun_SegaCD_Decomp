@@ -30,6 +30,27 @@ Be brief and technically exact. Report completed evidence or a concrete blocker,
 
 Do not add root or `docs/` Markdown/text files without explicit approval. The fixed set is the files already present. Put temporary work under ignored `build/scratch/`; promote reusable scripts into `tools/`.
 
+### Documentation index
+
+Every file directly under `docs/` is listed exactly once here. Update the relevant existing file instead of creating ad-hoc documentation.
+
+| File | Purpose | What to update / trigger |
+|---|---|---|
+| [`FLAG_EVIDENCE.md`](docs/FLAG_EVIDENCE.md) | Byte evidence for assembler/compiler flags and encoding choices. | Add bounded experiments, selected flags, emitted-byte effects, and rejected alternatives whenever build flags change. |
+| [`HANDOFF.md`](docs/HANDOFF.md) | Current checkpoint, exact three-task queue, fixed paths, and active constraints. | Update at every reviewed checkpoint, queue transition, path change, or blocker/constraint change. |
+| [`LAYOUT.md`](docs/LAYOUT.md) | Disc/filesystem geometry and bounded component/runtime layout. | Update when offsets, extents, span maps, padding, load addresses, or component boundaries are established or corrected. |
+| [`LINKER.md`](docs/LINKER.md) | Link/reinsertion layout decisions and preservation requirements. | Record any linker selection, link layout, relocation behavior, or reinsertion constraint/evidence. |
+| [`MATCHING.md`](docs/MATCHING.md) | Exact-match order, comparison rules, and current component/static-gate evidence. | Update when a component, reinsertion, whole-image, or diagnostic comparison is added or its result changes. |
+| [`PERMUTER.md`](docs/PERMUTER.md) | Permuter policy and configuration status. | Update only when a compiler/permuter becomes justified; record pins, search scope, reproducibility, and verified result. |
+| [`PLAN.md`](docs/PLAN.md) | Milestone scope, accepted decisions, and staged acceptance gates. | Update when scope/decisions change or a gate becomes VERIFIED; never mark runtime/static work interchangeably. |
+| [`PRAGMAS.md`](docs/PRAGMAS.md) | Compiler pragma and exceptional assembly/encoding rationale. | Add exact ranges, necessity, readable alternatives, and byte verification whenever an exception is introduced. |
+| [`PROGRESS.md`](docs/PROGRESS.md) | Chronological three-line checkpoint entries. | Append one State/Evidence/Next entry at each completed step or correction checkpoint. |
+| [`REFERENCE.md`](docs/REFERENCE.md) | Canonical dump/BIOS fingerprints and authoritative address terminology. | Update when a reference input is supplied/validated/corrected or a primary source changes interpretation. |
+| [`STATUS.md`](docs/STATUS.md) | Current VERIFIED versus PLANNED facts and vendor-boundary status. | Update after every material verification, failure, runtime/static result, or provenance classification change. |
+| [`STUCK.md`](docs/STUCK.md) | Unresolved questions, required evidence, and safest next action. | Add/change/remove rows when an issue appears, its evidence threshold changes, or it is resolved. |
+| [`TOOLCHAIN.md`](docs/TOOLCHAIN.md) | Pinned native tools, hashes, licenses, invocations, and runtime setup. | Update when any tool/package/config/version/hash/license or qualified invocation changes. |
+| [`WORKFLOW.md`](docs/WORKFLOW.md) | End-to-end source, build, reinsertion, backup, and runtime proof process. | Update when an implemented workflow stage or acceptance procedure changes; preserve the separation of byte and runtime proof. |
+
 ## Implemented commands
 
 From the repository, or from any directory with the repository on `PYTHONPATH`:
@@ -40,9 +61,11 @@ python -m tools.baseline status
 python -m tools.baseline inventory
 python -m tools.baseline extract
 python -m tools.baseline build-pilot
+python -m tools.baseline reintegrate
+python -m tools.baseline gate --static
 python -m tools.bootstrap_tools
 python -m tools.qualify_tools
 python -m tools.run_blastem
 ```
 
-The tool bootstrap is pinned and project-local. `build-pilot` assembles the maintained source and separately compares it with the canonical ISO slice. `tools.run_blastem` prepares and reports the future Japanese-region debugger launch without opening a window; `--launch` requires the ignored local configuration to name a validated Japanese BIOS. Reintegration and full gate commands remain unimplemented and must fail explicitly.
+The tool bootstrap is pinned and project-local. `build-pilot` assembles the maintained source and separately compares it with the canonical ISO slice. `reintegrate` creates the ignored rebuilt disc set, and `gate --static` verifies every static byte/layout property. `tools.run_blastem` prepares and reports the future Japanese-region debugger launch without opening a window; `--launch` requires the ignored local configuration to name a validated Japanese BIOS. A full `gate` without current runtime proof fails explicitly.

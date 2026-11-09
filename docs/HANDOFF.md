@@ -2,12 +2,12 @@
 
 ## Current checkpoint
 
-Reference inventory/extraction, pinned tools, and the readable 734-byte pilot source/assembly match are verified and coordinator-accepted through Step 4. Reinsertion and runtime behavior proof have not begun.
+Reference inventory/extraction, pinned tools, readable pilot match, exact reinsertion, and static whole-disc gates are coordinator-accepted through Step 5. Runtime behavior proof has not begun.
 
 ## Queue — exactly three tasks
 
-1. Implement exact pilot reinsertion and the whole-ISO preservation gates.
-2. Obtain Japanese-BIOS boot and trace proof that the rebuilt disc loads SRUN_A and execution crosses the authored pilot.
+1. Boot the rebuilt disc with the Japanese BIOS and prove the loaded overlay is SRUN_A before tracing execution across the authored pilot.
+2. Bind valid runtime evidence into the full gate and complete the first milestone without weakening static checks.
 3. After the milestone, assess C feasibility per game-authored unit while retaining assembly wherever byte matching requires it.
 
 ## Fixed paths
@@ -19,6 +19,6 @@ Reference inventory/extraction, pinned tools, and the readable 734-byte pilot so
 
 ## Known constraints
 
-- Repository-local Git identity is configured as the user-approved `tallgaming <tallgaming@invalid>`; commit and bundle creation remain deliberately deferred until coordinator acceptance.
+- Initial commit `ba828cc` and its verified full bundle are complete; Step 5 remains uncommitted pending coordinator review.
 - The validated Japanese BIOS is configured in ignored local paths; no emulator boot has been attempted in this correction checkpoint.
 - Exact provenance of `MSCDS.BIN` is unresolved; preserve it as suspected vendor code.
