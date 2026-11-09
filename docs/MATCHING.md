@@ -1,0 +1,9 @@
+# Matching notes
+
+1. The canonical target is the supplied file set, not a hypothetical normalized disc. Preserve the 450 zero sectors after the ISO9660-declared volume.
+2. Compare the rebuilt pilot component first, then its exact reinserted location, then the entire 190,429,184-byte ISO.
+3. The pilot contains interleaved code and tables. Preserve the reviewed span map in `reference/manifest.json`; never linear-disassemble its data tables as code.
+
+The maintained source at `src/pilot/srun_a_controller.asm` produces exactly 734 bytes: 620 wholly decoded instruction bytes and 114 labeled data bytes. `python -m tools.baseline build-pilot` checks the pinned assembler and layout first, then separately compares the output with the canonical ISO slice and reports the first differing file offset and bytes on failure.
+4. Vendor modules and embedded vendor ranges remain original bytes. Exactness does not authorize recreating them.
+5. `DUM_00.D` and `NOT_01.D`–`NOT_07.D` carry level-1 LHA `-lh5-` signatures. Preserve them without asset decoding; a prior bounded walk of `DUM_00.D` found 925 members through byte 7,451,234 and a zero marker, but trailing bytes remain uninterpreted.

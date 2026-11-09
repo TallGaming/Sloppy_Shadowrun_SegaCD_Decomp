@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "title": "Shadowrun (Compile, 1996, NTSC-J) supplied reference",
+  "canonicality": {"supplied_files_are_canonical": true, "raw_disc_provenance": "unresolved"},
+  "disc": {"data_track_format": "MODE1/2048", "sector_size": 2048, "iso_sector_count": 92983, "iso9660_declared_sector_count": 92533, "trailing_zero_sector_count": 450},
+  "files": [
+    {"name": "Shadowrun (1996)(Compile)(NTSC)(JP)(Track 1 of 3)[!].iso", "role": "track_1_data", "length": 190429184, "sha256": "ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2"},
+    {"name": "Shadowrun (1996)(Compile)(NTSC)(JP)(Track 2 of 3)[!].wav", "role": "track_2_audio", "length": 15337436, "sha256": "179f154b5de900fab6e62f9ae640bb78e1dc70bf917a2ff06c0ff7d9e54289ea", "wave": {"channels": 2, "sample_width_bytes": 2, "sample_rate_hz": 44100, "frame_count": 3834348, "compression": "NONE"}},
+    {"name": "Shadowrun (1996)(Compile)(NTSC)(JP)(Track 3 of 3)[!].wav", "role": "track_3_audio", "length": 15690236, "sha256": "91cd6bd025ca777ee37aa961be373b648978126998f9cbb136fc9433e858c966", "wave": {"channels": 2, "sample_width_bytes": 2, "sample_rate_hz": 44100, "frame_count": 3922548, "compression": "NONE"}},
+    {"name": "Shadowrun (1996)(Compile)(NTSC)(JP)[!].cue", "role": "cue_sheet", "length": 407, "sha256": "c9a31e153a1ff05197b7973a7b9cdd65d306d501746d1debb4aebb9c0b5fcbf7"}
+  ],
+  "cue": {
+    "catalog": "4988161500033",
+    "tracks": [
+      {"number": 1, "type": "MODE1/2048", "file_type": "BINARY", "indexes": {"01": "00:00:00"}},
+      {"number": 2, "type": "AUDIO", "file_type": "WAVE", "pregap": "00:02:00", "indexes": {"01": "00:00:00"}},
+      {"number": 3, "type": "AUDIO", "file_type": "WAVE", "indexes": {"00": "00:00:00", "01": "00:02:00"}}
+    ],
+    "normalized_directives": [
+      "CATALOG 4988161500033",
+      "FILE \"Shadowrun (1996)(Compile)(NTSC)(JP)(Track 1 of 3)[!].iso\" BINARY",
+      "TRACK 01 MODE1/2048",
+      "INDEX 01 00:00:00",
+      "FILE \"Shadowrun (1996)(Compile)(NTSC)(JP)(Track 2 of 3)[!].wav\" WAVE",
+      "TRACK 02 AUDIO",
+      "PREGAP 00:02:00",
+      "INDEX 01 00:00:00",
+      "FILE \"Shadowrun (1996)(Compile)(NTSC)(JP)(Track 3 of 3)[!].wav\" WAVE",
+      "TRACK 03 AUDIO",
+      "INDEX 00 00:00:00",
+      "INDEX 01 00:02:00"
+    ]
+  },
+  "pilot": {
+    "file": "SRUN_A.P", "file_lba": 3682, "start": 42, "end_exclusive": 776, "length": 734,
+    "sha256": "b45216f1351a869f9cb97aa9d6e54b3307a75b989cd0f7d494977681e838a115",
+    "status": "source_assembly_match_verified_runtime_semantics_pending",
+    "authored_source": "src/pilot/srun_a_controller.asm",
+    "decoder": {"name": "capstone", "version": "5.0.7", "architecture": "m68k", "mode": ["big_endian", "m68k_000"], "known_direct_branch_targets": [686]},
+    "spans": [
+      {"start": 42, "end_exclusive": 402, "kind": "code"},
+      {"start": 402, "end_exclusive": 430, "kind": "relocated_pointer_table"},
+      {"start": 430, "end_exclusive": 510, "kind": "word_id_tables"},
+      {"start": 510, "end_exclusive": 596, "kind": "code"},
+      {"start": 596, "end_exclusive": 602, "kind": "word_table"},
+      {"start": 602, "end_exclusive": 686, "kind": "code"},
+      {"start": 686, "end_exclusive": 704, "kind": "code_local_clear_routine"},
+      {"start": 704, "end_exclusive": 776, "kind": "code"}
+    ]
+  },
+  "vendor_candidates": [
+    {"file": "MSCDS.BIN", "lba": 659, "length": 1284, "sha256": "6c931d3c03e5df4c6c95413127e645891785af6f3d32e78b9c77f29e4f7c1275", "provenance": "suspected_vendor_unknown", "policy": "preserve_do_not_reconstruct"}
+  ]
+}

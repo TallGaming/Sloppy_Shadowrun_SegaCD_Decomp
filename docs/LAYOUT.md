@@ -1,0 +1,33 @@
+# Binary layout
+
+## Reference geometry
+
+- Data track: MODE1/2048, 92,983 sectors, 190,429,184 bytes.
+- ISO9660 declared volume: 92,533 sectors.
+- Preservation tail: 450 zero sectors.
+- System/boot area: bytes `0x0000–0x8000`, preserved whole; mixed bootstrap/security provenance remains unknown.
+- Volume descriptors: LBAs 16–17; little/big path-table sectors: LBAs 18/19, 10 declared bytes plus 2,038 bytes sector padding each.
+- Root directory: LBA 20, 55,296 bytes / 27 sectors; 1,211 regular records plus dot records and 27 checked zero-padding regions.
+- File extents occupy the remainder of the declared volume with no unallocated sector gaps; exact file ends contain 1,039,944 aggregate bytes of sector padding.
+- The 450-sector tail begins at the declared-volume end and is outside ISO9660 file extents.
+
+Runtime addresses such as `$FF0000` are evidence about loaded execution and are not disk offsets. Inventory offsets are always derived from LBA and exact file-relative positions.
+
+## Reviewed pilot
+
+`SRUN_A.P` is at LBA 3682. Pilot `[0x2A,0x308)` maps to disc bytes `[0x73102A,0x731308)`.
+
+| File span | Kind |
+|---|---|
+| `0x02A–0x192` | reachable controller code |
+| `0x192–0x1AE` | seven relocated pointers |
+| `0x1AE–0x1FE` | seven variable-length word-ID arrays |
+| `0x1FE–0x254` | state-handler code |
+| `0x254–0x25A` | three-word table |
+| `0x25A–0x2AE` | state-handler code |
+| `0x2AE–0x2C0` | internally called clear routine |
+| `0x2C0–0x308` | transition-handler code |
+
+`0x308` begins a separate generic copy helper and is excluded.
+
+The authored controller uses a multi-state dispatch, mutable overlay globals, a relocated seven-pointer table, and embedded variable-length ID lists. That bounded structure supports treating this range as a game-controller candidate rather than the adjacent generic helper. It does not prove Sega/Compile/third-party authorship, and runtime gameplay semantics remain unverified.
