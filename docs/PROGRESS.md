@@ -35,3 +35,33 @@ Next: Step 4 was coordinator-accepted; create the initial commit/bundle, then im
 State: committed/bundled the accepted baseline, implemented fresh pilot reinsertion, and created an exact ignored ISO/WAV/CUE disc set.
 Evidence: 18 implementation tests pass; 734 target bytes, 190,428,450 non-target bytes, filesystem, boot area, padding, tail, companions, and ISO SHA all match.
 Next: Step 5 was coordinator-accepted; commit/bundle it, then boot the rebuilt disc and prove SRUN_A overlay identity/execution.
+
+## 2026-11-09 — scriptable debugger control
+
+State: committed/bundled Step 5 and replaced the unusable native debugger console path with a bounded localhost GDB client.
+Evidence: fresh static inputs launched via rebuilt CUE; `S05` initial stop at BIOS PC `$426`, registers and 64 vector bytes were captured read-only with a raw RSP exchange.
+Next: coordinator review, then natural boot/navigation and rigorous loaded-SRUN_A/pilot execution proof; no game boot is claimed yet.
+
+## 2026-11-09 — bounded natural-boot checkpoint
+
+State: continued validated read-only GDB runs and attempted bounded long-lived capture with default and pinned `-g` software renderers.
+Evidence: both owned children stayed live; default capture timed out before a user-input retry conflict, while both software-renderer capture attempts timed out.
+Next: stop desktop controls and establish documented emulator-native scripted/headless input plus image export before claiming boot or pilot execution.
+
+## 2026-11-10 — native debugger PTY checkpoint
+
+State: tested the shipped Windows BlastEm debugger once through a real pseudoterminal after a fresh static gate.
+Evidence: the PTY returned only terminal-control bytes and no prompt while the owned BlastEm child detached; exact PID verification and cleanup succeeded.
+Next: pause before migration; coordinator should review MAME Lua as the concrete native-Windows alternative and its officially not-working Mega-CD driver risk.
+
+## 2026-11-10 — true-headless native control qualification
+
+State: completed one corrected, hash-verified seeded build and qualified its exact CUI core/strict launcher through programmatic ConPTY.
+Evidence: build provenance binds patched/generated source hashes; raw output binds the actual binaries/media and shows BIOS PC `$426`, A7 `$FFFFFD00`, frame progress, and Start `0x00 -> 0x80 -> 0x00` before clean exit.
+Next: coordinator review, then use this path for natural game boot, rigorous loaded-`SRUN_A.P` identity, and authored-pilot execution evidence.
+
+## 2026-11-10 — headless control checkpoint accepted
+
+State: coordinator independently reproduced the locked ConPTY qualifier and accepted the corrected headless tool/control checkpoint.
+Evidence: the independent run retained raw transcript SHA-256 `5760777e…a92e11`, exact BIOS/vector identity, and Start state `0 -> 128 -> 0`.
+Next: commit/bundle this checkpoint, then use only the accepted headless path for natural game boot, loaded-overlay identity, and pilot trace proof.

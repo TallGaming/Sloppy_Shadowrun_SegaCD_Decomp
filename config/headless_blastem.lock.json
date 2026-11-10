@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "purpose": "Derived native Windows BlastEm 1.0.0 tool for true -b native-debugger control; not an official binary",
+  "source": {
+    "url": "https://www.retrodev.com/repos/blastem/archive/2b2a182f4522.tar.gz",
+    "archive": "dependencies/archives/blastem-source-2b2a182f4522.tar.gz",
+    "sha256": "b59b5c2b776b2335380d1954770a1ddcdc29df08e3829b64b2fee9acb03d36dd",
+    "revision": "2b2a182f4522",
+    "license": "GPL-3.0-or-later"
+  },
+  "patch": {
+    "path": "patches/blastem-1.0.0-headless-debugger.patch",
+    "sha256": "b973930fd9e35e2f4fb02d656fa02a88dc0c439261ecad116b7737092356e759",
+    "modified_source_sha256": {
+      "blastem.c": "e6d0dc029e7b2627dedb11306f57526bd2459bff79b9ee08544403b8201c89eb",
+      "debug.c": "98c17cdb11abaefefcaf04cfb057540aeace560f864815926b584b5eeff66203",
+      "render_sdl.c": "ab83ccdeef74cfd2318c118f2cb5a93623a805d97a3c6955409727424286e499"
+    }
+  },
+  "toolchain": {
+    "project_url": "https://github.com/skeeto/w64devkit",
+    "archive_url": "https://github.com/skeeto/w64devkit/releases/download/v2.5.0/w64devkit-x64-2.5.0.7z.exe",
+    "archive": "dependencies/archives/w64devkit-x64-2.5.0.7z.exe",
+    "archive_sha256": "7ac8f55befb93720f048f2c788704543fbc632c0164a8239ecbdefc9559481c5",
+    "gcc": "dependencies/w64devkit-2.5.0/w64devkit/bin/gcc.exe",
+    "gcc_sha256": "30aa58f4e1e6c7dac000fc701d54d10dc0932c1701cc7ae6b87d68db38f61113",
+    "gcc_version": "GCC 15.2.0",
+    "make": "dependencies/w64devkit-2.5.0/w64devkit/bin/make.exe",
+    "make_sha256": "813e04f58690f47fca6b71a9e2cc041e4c2c8b44a068fd1e29d961fb4e62708e",
+    "make_version": "GNU Make 4.4.1",
+    "patch": "dependencies/w64devkit-2.5.0/w64devkit/bin/patch.exe",
+    "patch_sha256": "a0faae9d2c57be76e78eff0385ba3b01391f322287baf39019952a6dfeccbe1c"
+  },
+  "sdl2": {
+    "archive_url": "https://www.libsdl.org/release/SDL2-devel-2.26.4-mingw.zip",
+    "archive": "dependencies/archives/SDL2-devel-2.26.4-mingw.zip",
+    "archive_sha256": "048651ccb286ab930b3a1269ff135ffbe258867d188485ec4d1f3c45d86e91e3",
+    "import_library": "dependencies/SDL2-2.26.4/SDL2-2.26.4/x86_64-w64-mingw32/lib/libSDL2.a",
+    "import_library_sha256": "941aaa5e9de18503fab6562b0d4006cc6665701caa97c5a6f687ffb8968b6810",
+    "runtime_dll": "dependencies/blastem-package/blastem-win64-1.0.0/SDL2.dll",
+    "runtime_dll_sha256": "c2325ce01734ee1abe0f2a040d2ca8551012be3820a1fb2f32530d872df19517",
+    "license": "Zlib"
+  },
+  "glew": {
+    "archive_url": "https://github.com/nigels-com/glew/releases/download/glew-2.2.0/glew-2.2.0-win32.zip",
+    "archive": "dependencies/archives/glew-2.2.0-win32.zip",
+    "archive_sha256": "ea6b14a1c6c968d0034e61ff6cb242cff2ce0ede79267a0f2b47b1b0b652c164",
+    "static_library": "dependencies/glew-2.2.0-official/glew-2.2.0/lib/Release/x64/glew32s.lib",
+    "static_library_sha256": "578de090e76f76eceee168457b031445756ccaa65f07cf77c250a119b99b8385",
+    "license": "Modified BSD/MIT-style GLEW license"
+  },
+  "conpty": {
+    "package": "pywinpty",
+    "version": "3.1.2",
+    "project_url": "https://github.com/andfoy/pywinpty",
+    "wheel": "dependencies/archives/pywinpty-3.1.2-cp313-cp313-win_amd64.whl",
+    "wheel_sha256": "d968dc4300b497f048318387781ed9931dc0038815f25b4f642a1749448769cb",
+    "installed_path": "dependencies/pywinpty-3.1.2",
+    "license": "MIT"
+  },
+  "build": {
+    "python_version": "3.13.14",
+    "python_hash_seed": "0",
+    "generated_source_sha256": {
+      "upd78k2.c": "2b5e00ff0af30c13e8b3f367c950630f9d97e2a8c6267bbfcb844a8966c938d8",
+      "sh2.c": "208d9afc85eeebaf329e009e408a581ce5abbed0e62d11be53c1405e99c260d9"
+    },
+    "cpu": "x86_64",
+    "cflags": "-O2 -std=gnu99 -Wreturn-type -Werror=return-type -Werror=implicit-function-declaration -Wpointer-arith -Werror=pointer-arith -Isdl/x86_64-w64-mingw32/include/SDL2 -Iglew/include -DGLEW_STATIC -DDISABLE_NUKLEAR -DX86_64 -m64",
+    "ldflags": "-O2 -lm -lmingw32 -lws2_32 -lcomdlg32 -lole32 -mconsole glew/lib/Release/x64/glew32s.lib -Lsdl/x86_64-w64-mingw32/lib -lSDL2main -lSDL2 -lopengl32 -lglu32 -m64",
+    "make_options": ["OS=Windows", "CPU=x86_64", "CC=gcc", "WINDRES=windres", "NONUKLEAR=1", "NOLTO=1"],
+    "core_sha256": "15aec010047da25f36a42bc86d628c89b68cb02e126fa42c9b1bc2d2309753b2",
+    "core_length": 12780196,
+    "launcher_source": "tools/headless_blastem_launcher.c",
+    "launcher_source_sha256": "997f874e8d92d47406304075024f47a0e70d8671f18a8bde5da30edb6c5b1bd2",
+    "launcher_sha256": "f5ebc02eb54bfe2e208f15edc7f7187cb9536bac5fbf0c4f421637d7a349c3aa",
+    "launcher_length": 77691,
+    "pe_subsystem": 3
+  }
+}

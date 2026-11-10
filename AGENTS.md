@@ -66,6 +66,9 @@ python -m tools.baseline gate --static
 python -m tools.bootstrap_tools
 python -m tools.qualify_tools
 python -m tools.run_blastem
+python -m tools.runtime_probe
+python -m tools.build_headless_blastem
+python -m tools.qualify_headless_blastem
 ```
 
-The tool bootstrap is pinned and project-local. `build-pilot` assembles the maintained source and separately compares it with the canonical ISO slice. `reintegrate` creates the ignored rebuilt disc set, and `gate --static` verifies every static byte/layout property. `tools.run_blastem` prepares and reports the future Japanese-region debugger launch without opening a window; `--launch` requires the ignored local configuration to name a validated Japanese BIOS. A full `gate` without current runtime proof fails explicitly.
+The tool bootstrap is pinned and project-local. `build-pilot` assembles the maintained source and separately compares it with the canonical ISO slice. `reintegrate` creates the ignored rebuilt disc set, and `gate --static` verifies every static byte/layout property. `tools.run_blastem` targets only the rebuilt CUE; `tools.runtime_probe` fresh-gates inputs and captures read-only initial CPU state through the pinned localhost GDB stub. `tools.build_headless_blastem` verifies the separately identified true-headless native-debugger tool and retains its source build recipe; `tools.qualify_headless_blastem` produces hash-bound raw ConPTY control evidence. A full `gate` without current runtime proof fails explicitly.

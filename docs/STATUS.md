@@ -17,11 +17,16 @@
 - Repository-local Git identity is configured with the user's approved placeholder email. The Japanese BIOS is locally validated/configured: 131,072 bytes, SHA-256 `923eb9da740f98ab1572085e3d351e2c0982df0906b0b99efb68a9997c94cf8f`, header version `1.00p`, region J.
 - Initial commit `ba828cc` has a verified complete bundle at the approved backup location, SHA-256 `05219c7f7e90fa0a618153b43ef092c10c6b1befe85dc4f75e3f3e57bc600851`.
 - Static rebuilt-disc gate passes: authored coverage is only `[0x73102A,0x731308)` (734 bytes); all 190,428,450 other ISO bytes remain preserved/unreconstructed, including suspected vendor bytes. Filesystem/layout, boot/system area, padding, 450-sector tail, WAVs, and CUE are exact. The rebuilt ISO SHA-256 remains `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`.
+- BlastEm's pinned `-D` localhost GDB stub is scriptably controlled without native-console/CUA input. VERIFIED initial stop: `S05`, main-CPU PC `$00000426`, SR `$2700`, A7 `$FFFFFD00`; memory vectors at `$0` contain reset PC `$00000426`. Only `qSupported`, status/register reads, and a 64-byte memory read were used before clean kill.
+- A clean seeded build produced the separately identified patched native Windows CUI core (`15aec010…9753b2`) and guarded launcher (`f5ebc02e…49c3aa`), qualified for true `-b` native-debugger control through pinned pywinpty 3.1.2. Exact post-patch hashes of `blastem.c`, `debug.c`, and `render_sdl.c`, Python 3.13.14 with `PYTHONHASHSEED=0`, and generated `upd78k2.c`/`sh2.c` hashes are bound in build provenance. The launcher rejects missing, signed, nondecimal, zero, overflow, and duplicate frame budgets before child creation. Against the canonical-named rebuilt CUE, reset PC `$00000426`, A7 `$FFFFFD00`, BIOS vectors, frame progress, and Start state `0x00 -> 0x80 -> 0x00` were captured before exit 0. Raw ConPTY transcript and generated receipt bind all relevant hashes. No desktop input, renderer, register/PC write, or emulated-memory write was used.
 
 ## PLANNED / NOT VERIFIED
 
 - Pilot runtime semantics and broader vendor-boundary audit.
 - Runtime boot plus pilot execution proof. BlastEm and the Japanese BIOS are configured, but no boot is claimed.
+- Game-screen/behavior observation, natural navigation, loaded-SRUN_A identity, and pilot execution trace; the initial BIOS stop alone is not game boot proof.
+- Natural game boot, normal input sequence, loaded-overlay identity, and pilot trace remain unverified. The earlier desktop/renderer and official-GUI-binary console routes are retired; the qualified true-headless native-debugger path is the next route.
+- MAME remains only a reviewed fallback, not an installed dependency; its Mega-CD driver is officially marked `MACHINE_NOT_WORKING` and presents a concrete BIOS compatibility risk.
 - Full milestone gate; plain `gate` fails explicitly until current valid runtime proof exists.
 - C feasibility for later game-authored units; no C compiler is selected, and exact readable assembly remains acceptable when required.
 

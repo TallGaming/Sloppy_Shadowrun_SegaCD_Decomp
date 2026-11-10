@@ -29,7 +29,7 @@ Run `python -m tools.baseline reintegrate` to fresh-build and create the ignored
 
 ## 5. Runtime
 
-Use the user-supplied Japanese BIOS outside Git. Record BIOS hash locally, emulator version/configuration, boot evidence, breakpoint/trace evidence for pilot execution, and observed behavior. Runtime proof cannot substitute for byte identity.
+Use the user-supplied Japanese BIOS outside Git. Run `python -m tools.runtime_probe` first to fresh-gate the rebuilt disc and verify read-only GDB control at the initial BIOS stop. Run `python -m tools.qualify_headless_blastem` for raw ConPTY evidence from the separately locked true-headless tool; its guarded launcher requires a positive `-b` frame budget and targets the canonical-named rebuilt CUE. Record BIOS/disc/emulator/config hashes, exact normal inputs, boot evidence, loaded-overlay identity, breakpoint/step evidence for pilot execution, and observed behavior. Runtime proof cannot substitute for byte identity, and a BIOS reset-vector stop alone is not game boot proof.
 
 ## 6. Git and records
 

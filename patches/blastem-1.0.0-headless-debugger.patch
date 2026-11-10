@@ -1,0 +1,138 @@
+diff --git a/blastem.c b/blastem.c
+--- a/blastem.c
++++ b/blastem.c
+@@ -400,10 +400,24 @@ char *parse_addr_port(char *arg)
+ int main(int argc, char ** argv)
+ {
+ 	set_exe_str(argv[0]);
++	/*
++	 * Benchmark/headless mode is parsed below, but configuration is loaded
++	 * before normal option parsing. Detect -b early so configuration or other
++	 * startup failures stay on stderr instead of opening an SDL message box.
++	 */
++	uint8_t headless_requested = 0;
++	for (int i = 1; i < argc; i++) {
++		if (argv[i][0] == '-' && argv[i][1] == 'b') {
++			headless_requested = 1;
++			break;
++		}
++	}
+ #ifndef _WIN32
+ 	if (!(isatty(STDERR_FILENO) && isatty(STDIN_FILENO))) {
+ #endif
+-		register_log_handler(render_log_handler);
++		if (!headless_requested) {
++			register_log_handler(render_log_handler);
++		}
+ #ifndef _WIN32
+ 	}
+ #endif
+diff --git a/debug.c b/debug.c
+--- a/debug.c
++++ b/debug.c
+@@ -2302,6 +2302,10 @@ enum {
+ 
+ static void read_wait_progress(void)
+ {
++	/* Headless mode has no initialized SDL event or renderer state. */
++	if (headless) {
++		return;
++	}
+ 	process_events();
+ #ifndef IS_LIB
+ 	render_update_display();
+@@ -6648,7 +6652,12 @@ void debugger(void *vcontext, uint32_t address)
+ 		}
+ 	}
+-	if (context->system == current_system) {
++	/*
++	 * Normal debugger entry refreshes the visible framebuffer. In -b mode the
++	 * VDP owns a private framebuffer and render_init was intentionally skipped,
++	 * so crossing into render_sdl here would use uninitialized SDL state.
++	 */
++	if (!headless && context->system == current_system) {
+ 		genesis_context *gen = context->system;
+ 		vdp_force_update_framebuffer(gen->vdp);
+ 	}
+ 	uint32_t after = m68k_decode(m68k_instruction_fetch, context, &inst, address);
+diff --git a/render_sdl.c b/render_sdl.c
+--- a/render_sdl.c
++++ b/render_sdl.c
+@@ -182,6 +182,9 @@ static void audio_callback_run_on_audio(void *user_data, uint8_t *byte_stream, i
+ 
+ void render_lock_audio()
+ {
++	if (headless) {
++		return;
++	}
+ 	if (sync_src == SYNC_AUDIO) {
+ 		SDL_LockMutex(audio_mutex);
+ 	} else {
+@@ -191,6 +194,9 @@ void render_lock_audio()
+ 
+ void render_unlock_audio()
+ {
++	if (headless) {
++		return;
++	}
+ 	if (sync_src == SYNC_AUDIO) {
+ 		SDL_UnlockMutex(audio_mutex);
+ 	} else {
+@@ -217,16 +223,25 @@ static void render_close_audio()
+ static uint8_t audio_active;
+ void *render_new_audio_opaque(void)
+ {
++	if (headless) {
++		return NULL;
++	}
+ 	return SDL_CreateCond();
+ }
+ 
+ void render_free_audio_opaque(void *opaque)
+ {
++	if (headless) {
++		return;
++	}
+ 	SDL_DestroyCond(opaque);
+ }
+ 
+ void render_audio_created(audio_source *source)
+ {
++	if (headless) {
++		return;
++	}
+ 	audio_active = 1;
+ 	if (sync_src == SYNC_AUDIO) {
+ 		//SDL_PauseAudio acquires the audio device lock, which is held while the callback runs
+@@ -244,6 +259,9 @@ void render_audio_created(audio_source *source)
+ 
+ void render_source_paused(audio_source *src, uint8_t remaining_sources)
+ {
++	if (headless) {
++		return;
++	}
+ 	if (sync_src == SYNC_AUDIO) {
+ 		SDL_CondSignal(audio_ready);
+ 	}
+@@ -258,6 +276,9 @@ void render_source_paused(audio_source *src, uint8_t remaining_sources)
+ 
+ void render_source_resumed(audio_source *src)
+ {
++	if (headless) {
++		return;
++	}
+ 	audio_active = 1;
+ 	if (sync_src == SYNC_AUDIO) {
+ 		//SDL_PauseAudio acquires the audio device lock, which is held while the callback runs
+@@ -283,6 +304,11 @@ void render_set_audio_full_fun(ui_render_fun cb)
+ 
+ void render_do_audio_ready(audio_source *src)
+ {
++	/* No SDL audio device or synchronization objects exist in -b mode. */
++	if (headless) {
++		src->buffer_pos = 0;
++		return;
++	}
+ 	if (sync_src == SYNC_AUDIO_THREAD) {
+ 		int16_t *tmp = src->front;
+ 		src->front = src->back;

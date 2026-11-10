@@ -17,8 +17,13 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 LOCK = json.loads((REPO_ROOT / "config" / "tools.lock.json").read_text(encoding="utf-8"))
+MANIFEST = json.loads((REPO_ROOT / "reference" / "manifest.json").read_text(encoding="utf-8"))
 LOCAL_PATHS = REPO_ROOT / "config" / "local.paths.json"
 RUNTIME_ROOT = REPO_ROOT / "build" / "runtime"
+REBUILT_DISC_ROOT = REPO_ROOT / "build" / "disc" / "static"
+STATIC_RECEIPT = REBUILT_DISC_ROOT / "gate_receipt.json"
+JAPANESE_BIOS_LENGTH = 131072
+JAPANESE_BIOS_SHA256 = "923eb9da740f98ab1572085e3d351e2c0982df0906b0b99efb68a9997c94cf8f"
 
 
 def sha256(path: Path) -> str:
@@ -34,6 +39,20 @@ def locked_path(key: str, hash_key: str) -> Path:
     if not path.is_file() or sha256(path) != LOCK["blastem"][hash_key]:
         raise RuntimeError(f"BlastEm dependency is missing or differs from lock: {path}")
     return path
+
+
+def validate_rebuilt_disc() -> Path:
+    if not STATIC_RECEIPT.is_file():
+        raise RuntimeError("static gate receipt is missing; run baseline gate --static")
+    receipt = json.loads(STATIC_RECEIPT.read_text(encoding="utf-8"))
+    if receipt.get("status") != "STATIC WHOLE-DISC GATE VERIFIED; runtime proof absent":
+        raise RuntimeError("static gate receipt is not a current pre-runtime receipt")
+    for entry in MANIFEST["files"]:
+        path = REBUILT_DISC_ROOT / entry["name"]
+        if not path.is_file() or path.stat().st_size != entry["length"] or sha256(path) != entry["sha256"]:
+            raise RuntimeError(f"rebuilt disc input differs from canonical static gate: {path}")
+    cue_entry = next(entry for entry in MANIFEST["files"] if entry["role"] == "cue_sheet")
+    return REBUILT_DISC_ROOT / cue_entry["name"]
 
 
 def prepare_config(bios: Path | None) -> tuple[Path, Path, list[str]]:
@@ -67,8 +86,7 @@ def prepare_config(bios: Path | None) -> tuple[Path, Path, list[str]]:
     config_path = runtime_app / "blastem.cfg"
     config_path.write_text(text, encoding="utf-8", newline="\n")
 
-    local = json.loads(LOCAL_PATHS.read_text(encoding="utf-8"))
-    cue = Path(local["reference_root"]) / "Shadowrun (1996)(Compile)(NTSC)(JP)[!].cue"
+    cue = validate_rebuilt_disc()
     command = [str(executable), "-r", "J", "-d", str(cue)]
     return executable, config_path, command
 
@@ -82,9 +100,20 @@ def main() -> int:
     bios = Path(bios_value).resolve() if bios_value else None
     if bios is not None and not bios.is_file():
         raise FileNotFoundError(f"configured Japanese BIOS does not exist: {bios}")
+    if bios is not None and (bios.stat().st_size != JAPANESE_BIOS_LENGTH or sha256(bios) != JAPANESE_BIOS_SHA256):
+        raise RuntimeError("configured Japanese BIOS length/hash differs from the validated input")
+    if args.launch:
+        # A launch is permitted only after regenerating current static evidence
+        # from the canonical inputs and fresh authored pilot build.
+        from .baseline import verify
+        from .reintegrate import run_static_gate
+
+        verify()
+        run_static_gate()
     executable, config_path, command = prepare_config(bios)
     print(f"BLASTEM CONFIG READY: {config_path}")
     print("REGION: Japanese forced; debugger starts in main 68000 context; 'subcpu [COMMAND]' is available")
+    print("DISC: rebuilt static CUE (never the canonical reference CUE)")
     print("COMMAND: " + subprocess.list2cmdline(command))
     if not args.launch:
         print(f"BIOS: {'configured, SHA-256 ' + sha256(bios) if bios else 'missing; launch remains blocked'}")
