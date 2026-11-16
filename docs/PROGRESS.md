@@ -149,3 +149,15 @@ Next: coordinator reviews source identity, normalized comparison, and limits; se
 State: coordinator accepted the bounded value comparison with the original game image and revision unverified.
 Evidence: 72 normalized note words match `MSCDM.BIN`; the common data does not establish byte-identical code, library boundary, or supplier.
 Next: commit and verify the full bundle, then pursue attributable code evidence while preserving suspected modules.
+
+## 2026-11-16 - Robo Aleste sound-code comparison
+
+State: compared the user-local hash-identified Robo Aleste track 1 with both preserved suspected sound modules and the shared helper.
+Evidence: exact runs include a 436-byte MSCDM and 120-byte MSCDS fully decoded sample in target MAINSYS; supplier and larger code/data boundaries remain unknown.
+Next: coordinator reviews track identity, scan coverage, exact run boundaries, and attribution limits before any commit.
+
+## 2026-11-16 - cross-title code-reuse review accepted
+
+State: coordinator accepted the bounded Robo Aleste code comparison while preserving unknown supplier and larger library boundaries.
+Evidence: canonical sound samples exactly match independently hash-identified target-track extents; all 44 tests pass.
+Next: commit and verify the full bundle, then investigate an independently identified non-Compile title if suitable local evidence exists.

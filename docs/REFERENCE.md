@@ -24,3 +24,7 @@ Sega's [Mega-CD software manual, version 0.10, section 2 main CPU mapping](https
 ## Cross-title note-value observation
 
 The [SMS Power! post 53759](https://www.smspower.org/forums/post53759#53759), dated 16 September 2008, contains a reverse-engineer's After Burner sound-engine observation and a transcribed note-value table; the original game image and version have not been independently validated here. Captured HTML is ignored under `build/scratch/cross-title-sound/`, with normalized table and source-page hashes in the comparison receipt. Its reported little-endian data must be normalized before comparison with the 68000 big-endian `MSCDM.BIN` words. The post's own multi-title observations make it unsuitable as standalone evidence of one supplier.
+
+## User-local cross-title track
+
+The user-local Robo Aleste (USA) raw track 1 has SHA-256 `cff75008830e6104a70204e59ea77db9730d5fc75a5d6072f18d65a18f52c4c9`; its 14,932,848-byte length and SHA-1 `030aa41cf2603d622565fe66a5fe69e5b99f8de6` agree with [libretro's Redump metadata at revision `969e31a`](https://github.com/libretro/libretro-database/blob/969e31a324119a17add184e8b716315a74adb51b/metadat/redump/Sega%20-%20Mega-CD%20-%20Sega%20CD.dat). Only track 1 was independently checked; its dump chain and other tracks were not. [Sega's product page](https://www.sega.jp/mdmini2/soft/robo-aleste.html) lists Compile as the Japanese title's manufacturer, not as an independently established supplier of matching library bytes. This comparison input is not canonical for Shadowrun and remains outside Git.
