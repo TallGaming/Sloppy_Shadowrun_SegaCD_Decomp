@@ -23,3 +23,5 @@ The bounded `python -m tools.compare_robo_aleste --track <user-owned-raw-track-1
 `python -m tools.compare_shining_force_cd --track <user-owned-raw-track-1>` applies the same 24-byte sound-module and helper scan to a hash-identified Shining Force CD data track. Its negative result covers that track and threshold only; it does not establish code exclusivity, absence in other tracks, or supplier identity.
 
 `python -m tools.compare_final_fight_cd --track <user-owned-raw-track-1>` applies the bounded 24-byte scan to a hash-identified Final Fight CD data track. The only match is a short descending numeric sequence in `MSCDM.BIN`; it does not establish code reuse or supplier identity.
+
+`python -m tools.compare_afterburner3 --track <user-owned-raw-track-1>` uses the same bounded 24-byte scanner on an independently hash-identified After Burner III data track. No exact match was found; this does not establish exclusivity or code supplier. The target is distinct from the separate After Burner note-table transcription.
