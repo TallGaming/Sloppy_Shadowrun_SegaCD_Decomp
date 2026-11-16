@@ -25,3 +25,5 @@ The bounded `python -m tools.compare_robo_aleste --track <user-owned-raw-track-1
 `python -m tools.compare_final_fight_cd --track <user-owned-raw-track-1>` applies the bounded 24-byte scan to a hash-identified Final Fight CD data track. The only match is a short descending numeric sequence in `MSCDM.BIN`; it does not establish code reuse or supplier identity.
 
 `python -m tools.compare_afterburner3 --track <user-owned-raw-track-1>` uses the same bounded 24-byte scanner on an independently hash-identified After Burner III data track. No exact match was found; this does not establish exclusivity or code supplier. The target is distinct from the separate After Burner note-table transcription.
+
+`python -m tools.map_shared_sound_interface --track <user-owned-raw-track-1>` verifies an exact 168-byte MSCDM/Robo routine and its corresponding static BSR call sites, then checks all decoded branch destinations and bounded operand forms. It does not claim runtime execution, whole-driver identity, or supplier provenance.

@@ -2,7 +2,7 @@
 
 | Item | State | Evidence needed | Next safe action |
 |---|---|---|---|
-| `MSCDM.BIN` provenance | Multiple exact runs, including a 436-byte decoded sample, match a user-local Robo Aleste track; a 27-byte numeric run matches Final Fight CD, but supplier and whole-module origin remain unknown | Attributable original source or independently established driver provenance and boundaries | Preserve entire module; cross-title reuse does not prove supplier |
+| `MSCDM.BIN` provenance | A complete 168-byte routine and corresponding gated call sites match Robo Aleste; a 27-byte numeric run matches Final Fight CD, but supplier and whole-module origin remain unknown | Attributable original source or independently established driver provenance and boundaries | Preserve entire module; cross-title reuse does not prove supplier |
 | `MSCDS.BIN` provenance | Exact cross-title runs include a 120-byte decoded sample and a 444-byte suffix match in Robo Aleste; supplier unknown | Attributable source or independently established driver provenance and boundaries | Preserve entire module; do not infer supplier from reuse alone |
 | Original toolchain | Unknown | Compiler/assembler signatures or build artifacts | Keep current matching vasm distinct from any provenance claim |
 | Raw-disc provenance | Unresolved | Authoritative dump-chain evidence | Keep supplied files canonical; do not overclaim |

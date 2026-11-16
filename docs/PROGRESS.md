@@ -197,3 +197,15 @@ Next: coordinator reviews the target identity, search scope, and attribution lim
 State: coordinator accepted the bounded one-track negative comparison with unknown supplier and code provenance.
 Evidence: all eligible 24-byte source windows matched no bytes in one hash-identified track; other revisions and modified or shorter matches remain possible.
 Next: commit and verify the full bundle, then map the already-identified shared sound-code boundaries and interfaces.
+
+## 2026-11-16 - shared sound routine boundary and interface
+
+State: mapped a complete cross-title MSCDM routine and its corresponding statically identified call sites without modifying vendor bytes.
+Evidence: 168 exact bytes, 57 graph-reachable instructions, 12 internal conditional branches, six return sites, and four A0-relative input fields with one output field were verified.
+Next: coordinator reviews branch decoding, caller correspondence, and static-versus-runtime limits; supplier and larger boundaries remain unknown.
+
+## 2026-11-16 - shared sound routine review accepted
+
+State: coordinator accepted the bounded static routine and caller mapping without assigning a supplier or whole-driver boundary.
+Evidence: 168 shared bytes decode to 57 graph-reachable instructions with 12 conditional branches, no unconditional branches and six returns; all 53 tests pass.
+Next: commit and verify a full bundle, then continue the evidence-driven vendor-boundary audit.
