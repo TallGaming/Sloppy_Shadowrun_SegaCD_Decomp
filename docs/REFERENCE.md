@@ -16,3 +16,7 @@ Both WAVs are stereo, 16-bit, 44.1 kHz PCM. Frame counts are 3,834,348 and 3,922
 Address-evidence terminology follows Sega's primary [Mega-CD Hardware Manual v1.0](https://segaretro.org/images/5/51/Mega-CD_Hardware_Manual.pdf): the sub-CPU maps `$000000–$07FFFF` as Program RAM, while `$FF8000–$FF81FF` contains sub-CPU registers. Therefore inventory matches for `$0005F8xx` are RAM-address clues only; they neither indicate a hardware-register access nor establish vendor provenance.
 
 The user-supplied Japanese BIOS remains outside Git and is configured only through ignored local paths. VERIFIED locally: `jap_bios.bin`, 131,072 bytes, SHA-256 `923eb9da740f98ab1572085e3d351e2c0982df0906b0b99efb68a9997c94cf8f`; its header contains `MEGA-CD BOOT ROM`, version `1.00p`, and Japan-only region text. This validates the input, not a successful game boot.
+
+## Supporting hardware mapping source
+
+Sega's [Mega-CD software manual, version 0.10, section 2 main CPU mapping](https://segaretro.org/images/archive/6/6f/20190509144929%21Mega-CD_Software_Development_Manual.pdf) identifies the main CPU `$200000` area as Word RAM, with details depending on 1M/2M mode. This is hardware-interface evidence, not a byte match or supplier attribution for the game's shared helper. The configured Japanese BIOS remains a user-supplied comparison input outside Git.

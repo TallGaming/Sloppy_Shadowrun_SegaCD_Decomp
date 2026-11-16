@@ -2,11 +2,11 @@
 
 ## Current checkpoint
 
-Full static and natural runtime gates are committed as `551ddd6`, with verified full bundle `shadowrun-gx-551ddd6.bundle` (SHA-256 `18be66e806522f84374db191e358555f34d76584f066e180557b0fc0d56534ef`). The GX run booted the rebuilt disc using the Japanese BIOS, captured an exact `SRUN_A.P` overlay, and observed authored pilot execution. A bounded follow-up found the excluded helper at `[0x308,0x32c)` shared by 33 other executable candidates; its supplier and larger library boundary are unknown. The coordinator reviewed the comparison and requested a scan of all match offsets; the corrected scan finds no 32-byte matches for the 241 tested pilot-code windows. BlastEm's unobserved RET scheduling remains unresolved.
+Full static and natural runtime gates are committed as `551ddd6`, with verified full bundle `shadowrun-gx-551ddd6.bundle` (SHA-256 `18be66e806522f84374db191e358555f34d76584f066e180557b0fc0d56534ef`). The GX run booted the rebuilt disc using the Japanese BIOS, captured an exact `SRUN_A.P` overlay, and observed authored pilot execution. A bounded follow-up found the excluded helper at `[0x308,0x32c)` shared by 33 other executable candidates; its supplier and larger library boundary are unknown. The coordinator reviewed the comparison and requested a scan of all match offsets; the corrected scan finds no 32-byte matches for the 241 tested pilot-code windows. A bounded comparison against the configured Sega BIOS found one short numeric-sequence match in `MSCDM.BIN`; supplier identification remains unresolved; the bounded result was reviewed. BlastEm's unobserved RET scheduling remains unresolved.
 
 ## Queue — exactly three tasks
 
-1. Continue the embedded vendor audit with targeted cross-title or authoritative evidence; preserve the shared helper and suspected vendor bytes.
+1. Continue the embedded vendor audit with attributable code or cross-title evidence; preserve the shared helper and suspected vendor bytes.
 2. Assess C feasibility per game-authored unit while retaining assembly wherever exact matching requires it.
 3. Choose the next bounded game-authored unit after provenance and boundary review; verify component and full-disc matching.
 

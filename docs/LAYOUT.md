@@ -35,3 +35,5 @@ The authored controller uses a multi-state dispatch, mutable overlay globals, a 
 ## Adjacent shared helper - bounded audit
 
 `SRUN_A.P [0x308,0x32c)` decodes as one 36-byte 68000 routine: it saves D0/A1/A2, copies 32 longwords from `$200000` to `$FFC352`, clears the word at `$FFC352`, restores registers, and returns. The exact byte string occurs at the offsets recorded in `build/scratch/vendor-audit/receipt.json` in 33 other inventoried executable candidates. A filtered normal-boot trace captured the pilot call-site and helper entry in sequence. The supplier and any larger library boundary are unknown; retain these bytes and do not infer that all embedded libraries have been identified.
+
+The [Sega Mega-CD software manual](https://segaretro.org/images/archive/6/6f/20190509144929%21Mega-CD_Software_Development_Manual.pdf), section 2 main CPU mapping, identifies address `$200000` as the Word RAM window under its documented 1M/2M memory modes. This supports interpreting the shared helper's 128-byte input as read from Word RAM; it does not establish who authored the routine or its larger provenance.

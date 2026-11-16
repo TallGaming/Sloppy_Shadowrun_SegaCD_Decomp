@@ -125,3 +125,15 @@ Next: coordinator reviews bounded evidence; identify supplier and larger embedde
 State: corrected the pilot-window scan to enumerate every overlapping match at both odd and even candidate-file offsets.
 Evidence: the corrected canonical scan still found zero matches for 241 windows, 33 exact shared-helper matches, and five observed filtered call/entry pairs; 33 tests pass.
 Next: commit and verify a full bundle; continue unresolved vendor and embedded-library provenance work.
+
+## 2026-11-16 - bounded Sega BIOS comparison
+
+State: compared the shared helper and suspected `MSCDM.BIN` / `MSCDS.BIN` byte windows with the locally supplied Japanese Sega BIOS.
+Evidence: no helper or MSCDS run reached 24 bytes; the only MSCDM run was 27 bytes of a decreasing numerical sequence with differing neighbors; Sega's manual identifies the helper's source address as Word RAM.
+Next: coordinator reviews this bounded evidence; pursue attributable code or cross-title matches before assigning any vendor identity.
+
+## 2026-11-16 - BIOS similarity review accepted
+
+State: coordinator accepted the bounded BIOS comparison with supplier identity and broader library boundaries still unresolved.
+Evidence: the reviewed scan covers only 24-byte-or-longer exact runs against the single configured Japanese BIOS; the MSCDM numeric match is not code attribution.
+Next: commit and verify a full bundle, then pursue attributable code or cross-title evidence without reconstructing suspected bytes.
