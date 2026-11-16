@@ -137,3 +137,15 @@ Next: coordinator reviews this bounded evidence; pursue attributable code or cro
 State: coordinator accepted the bounded BIOS comparison with supplier identity and broader library boundaries still unresolved.
 Evidence: the reviewed scan covers only 24-byte-or-longer exact runs against the single configured Japanese BIOS; the MSCDM numeric match is not code attribution.
 Next: commit and verify a full bundle, then pursue attributable code or cross-title evidence without reconstructing suspected bytes.
+
+## 2026-11-16 - cross-title note-table comparison
+
+State: compared a documented After Burner note-value transcription with canonical executable-bearing candidates, accounting for source and target endian differences.
+Evidence: 72 reported nonzero words match MSCDM at `[0x10A6,0x1136)`; the earlier 27-byte BIOS run is inside that range and the external investigator reports use across several games.
+Next: coordinator reviews source identity, normalized comparison, and limits; seek attributable code before assigning any supplier.
+
+## 2026-11-16 - cross-title note-value review accepted
+
+State: coordinator accepted the bounded value comparison with the original game image and revision unverified.
+Evidence: 72 normalized note words match `MSCDM.BIN`; the common data does not establish byte-identical code, library boundary, or supplier.
+Next: commit and verify the full bundle, then pursue attributable code evidence while preserving suspected modules.

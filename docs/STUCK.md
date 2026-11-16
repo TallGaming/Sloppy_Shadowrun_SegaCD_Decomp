@@ -2,6 +2,7 @@
 
 | Item | State | Evidence needed | Next safe action |
 |---|---|---|---|
+| `MSCDM.BIN` provenance | 72 note values match a reported cross-title table after endian conversion; no shared code or supplier proven | Attributable code bytes, original source, or independently identified driver boundaries | Preserve module and avoid attribution from common numeric data |
 | `MSCDS.BIN` provenance | Suspected vendor, supplier unknown; no 24-byte-or-longer exact match in the configured Japanese BIOS | Attributable source/code match or cross-title evidence | Targeted comparison/tracing only; preserve bytes |
 | Original toolchain | Unknown | Compiler/assembler signatures or build artifacts | Keep current matching vasm distinct from any provenance claim |
 | Raw-disc provenance | Unresolved | Authoritative dump-chain evidence | Keep supplied files canonical; do not overclaim |

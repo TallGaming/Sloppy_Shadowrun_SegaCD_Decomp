@@ -20,3 +20,7 @@ The user-supplied Japanese BIOS remains outside Git and is configured only throu
 ## Supporting hardware mapping source
 
 Sega's [Mega-CD software manual, version 0.10, section 2 main CPU mapping](https://segaretro.org/images/archive/6/6f/20190509144929%21Mega-CD_Software_Development_Manual.pdf) identifies the main CPU `$200000` area as Word RAM, with details depending on 1M/2M mode. This is hardware-interface evidence, not a byte match or supplier attribution for the game's shared helper. The configured Japanese BIOS remains a user-supplied comparison input outside Git.
+
+## Cross-title note-value observation
+
+The [SMS Power! post 53759](https://www.smspower.org/forums/post53759#53759), dated 16 September 2008, contains a reverse-engineer's After Burner sound-engine observation and a transcribed note-value table; the original game image and version have not been independently validated here. Captured HTML is ignored under `build/scratch/cross-title-sound/`, with normalized table and source-page hashes in the comparison receipt. Its reported little-endian data must be normalized before comparison with the 68000 big-endian `MSCDM.BIN` words. The post's own multi-title observations make it unsuitable as standalone evidence of one supplier.
