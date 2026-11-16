@@ -173,3 +173,15 @@ Next: coordinator reviews target identity, coverage, and limitations before any 
 State: coordinator accepted the bounded negative comparison while preserving unknown supplier and larger library boundaries.
 Evidence: all 24-byte source windows were checked against one hash-identified data track; shorter, changed, and other-track matches remain possible.
 Next: commit and verify the full bundle, then continue the evidence-driven vendor audit.
+
+## 2026-11-16 - Final Fight CD bounded comparison
+
+State: compared both preserved sound modules and the adjacent helper against a hash-identified user-local Final Fight CD data track.
+Evidence: the only exact run of at least 24 bytes is a 27-byte descending numeric sequence; surrounding values differ and no supplier or code identity is established.
+Next: coordinator reviews the target identity, comparison coverage, and attribution limits before any commit.
+
+## 2026-11-16 - Final Fight CD comparison review accepted
+
+State: coordinator accepted the bounded negative code comparison and its short numerical match without supplier attribution.
+Evidence: the comparison covers 24-byte-or-longer exact runs in one hash-identified track; changed, shorter, or other-track matches remain possible.
+Next: commit and verify a full bundle, then continue evidence-driven vendor provenance work.

@@ -21,3 +21,5 @@ The cross-title note-value check `python -m tools.compare_afterburner_table` com
 The bounded `python -m tools.compare_robo_aleste --track <user-owned-raw-track-1>` comparison validates the known raw track, strips Mode 1 sector framing, and searches all offsets for 24-byte seeds in the two suspected modules and the adjacent helper. It records exact maximal runs and separately verifies two fully decoded 68000 samples; this cross-title result does not authorize reconstructing those modules or assigning their supplier.
 
 `python -m tools.compare_shining_force_cd --track <user-owned-raw-track-1>` applies the same 24-byte sound-module and helper scan to a hash-identified Shining Force CD data track. Its negative result covers that track and threshold only; it does not establish code exclusivity, absence in other tracks, or supplier identity.
+
+`python -m tools.compare_final_fight_cd --track <user-owned-raw-track-1>` applies the bounded 24-byte scan to a hash-identified Final Fight CD data track. The only match is a short descending numeric sequence in `MSCDM.BIN`; it does not establish code reuse or supplier identity.
