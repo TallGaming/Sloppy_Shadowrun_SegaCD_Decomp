@@ -21,7 +21,7 @@ On native Windows: inventory the fixed reference; reconstruct a meaningful game-
 3. Pilot source — VERIFIED: every pilot byte has a readable source/data representation and documented bounded interface.
 4. Component — VERIFIED: rebuilt pilot is byte-identical to the canonical slice.
 5. Reinsertion — VERIFIED STATICALLY: output size/layout are unchanged; pilot location matches; unrelated bytes match.
-6. Full image — VERIFIED STATICALLY: entire ISO SHA-256 equals the canonical ISO; runtime-dependent milestone status remains open.
-7. Runtime: Japanese BIOS boot succeeds and trace proves execution crosses the authored pilot.
+6. Full image — VERIFIED: entire ISO SHA-256 equals the canonical ISO.
+7. Runtime — VERIFIED: the rebuilt disc boots with the Japanese BIOS and its exact loaded pilot executes in the pinned headless GX core.
 
-Gates 1–6 pass for the canonical inputs and ignored rebuilt disc set. Gate 2's file-level inventory is complete, while embedded vendor/runtime boundaries remain explicitly unresolved. Gate 7 is PLANNED and required before milestone completion.
+Gates 1–6 pass for the canonical inputs and ignored rebuilt disc set. Gate 2's file-level inventory is complete, while embedded vendor/runtime boundaries remain explicitly unresolved. Gate 7 passes the integrated full gate. This milestone does not resolve the embedded vendor/runtime audit or prove broader gameplay semantics.

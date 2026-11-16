@@ -65,3 +65,51 @@ Next: coordinator review, then use this path for natural game boot, rigorous loa
 State: coordinator independently reproduced the locked ConPTY qualifier and accepted the corrected headless tool/control checkpoint.
 Evidence: the independent run retained raw transcript SHA-256 `5760777e…a92e11`, exact BIOS/vector identity, and Start state `0 -> 128 -> 0`.
 Next: commit/bundle this checkpoint, then use only the accepted headless path for natural game boot, loaded-overlay identity, and pilot trace proof.
+
+## 2026-11-10 — bounded natural-boot obstacle
+
+State: committed/bundled accepted headless control, then ran a fresh static-verified natural boot with preserved initial saves and recorded normal inputs.
+Evidence: raw ConPTY evidence shows no `$FF002A` hit; after 3,600+ requested frames the main CPU remained in BIOS `$3F5E/$3F66` polling `CD_MEM_MODE`, with unchanged BRAM and clean exit.
+Next: coordinator review, then diagnose the BIOS CD-memory-mode wait using read-only main/sub-CPU state before any further navigation attempt.
+
+## 2026-11-10 — main/sub-CPU handshake diagnosis
+
+State: captured hash-bound main/Sub gate-array state with the accepted headless tool and corrected the prior persistent-wait interpretation.
+Evidence: after one recorded Start pulse, `$A12002/$FF8002` changed `$2A01 -> $2A02`, both CPU cycles advanced, and actual Sub PC `$007BBE` was entered without CPU/register/memory writes.
+Next: coordinator review, then continue bounded natural boot and overlay identification; runtime pilot proof remains open.
+
+## 2026-11-10 — delayed-breakpoint natural boot
+
+State: allowed BIOS initialization and one Start pulse before the first game-RAM breakpoint, then captured complete overlay RAM through requested frame 6,966.
+Evidence: main remained at `$3F5E/$3F66` with RET set; thirteen identical RAM images matched no overlay, while the prior Sub-read diagnostic had transitioned to DMNA.
+Next: isolate the measurement-sensitive Sub-debugger/run-condition difference before accepting further boot or pilot evidence.
+
+## 2026-11-11 — continuous boot and observer isolation
+
+State: continuous fixed-budget boot produced no overlay hit; four controlled reset observers isolated the false handshake progress.
+Evidence: only main gate MMIO at cycle zero changed `$3F66/$2A01` to `$1C38/$2A02`; source arithmetic exactly reproduces the prior `$03C87732` Sub-cycle jump.
+Next: diagnose natural true-headless scheduling without reset-time MMIO; pilot runtime proof remains open.
+
+## 2026-11-16 — alternate headless runtime experiment
+
+State: naturally booted the rebuilt disc in experimental headless Genesis Plus GX and navigated from title to NEW GAME with recorded controller inputs.
+Evidence: hook captured exact 48,384-byte `SRUN_A.P` and 131 executed PC/opcode pairs matching authored pilot bytes; receipt `91ff3bf6…a94256` binds scratch artifacts.
+Next: coordinator independently reviews and reproduces the build, trace, and identity before runtime-gate integration; milestone remains open.
+
+## 2026-11-16 - fresh-build full gate awaiting review
+
+State: integrated pinned-source headless GX build and natural runtime execution into the full static-plus-runtime gate without changing static checks.
+Evidence: full gate locally passed at frame 18797 with the exact overlay and 131 matching PC/opcode records; 28 tests pass, including missing and altered capture and BIOS checks.
+Next: coordinator reviews qualification, failure behavior, source/tool pins, and evidence before committing or claiming milestone acceptance.
+
+## 2026-11-16 - pinned GX bootstrap awaiting review
+
+State: added official pinned GX source fetch and hash-verified w64devkit extraction, preserving existing checkouts and rejecting mismatches.
+Evidence: clean isolated source and compiler passed the full gate with 131 pilot instructions; normal bootstrap and gate passed, and 30 tests pass.
+Next: coordinator reviews setup reproducibility, licenses, full gate, and evidence before commit or milestone acceptance.
+
+## 2026-11-16 - full gate final verification
+
+State: coordinator directed final verification and commit of the pinned GX bootstrap and runtime gate.
+Evidence: fresh full gate passed at frame 18797 with 131 pilot instructions and exact overlay; all 30 tests passed.
+Next: commit and verify a full backup bundle, then continue the unresolved vendor-boundary audit.

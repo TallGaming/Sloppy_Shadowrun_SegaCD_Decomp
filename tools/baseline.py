@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import json
 import sys
+import subprocess
 import wave
 from pathlib import Path
 
@@ -206,7 +207,7 @@ def status() -> int:
         "python -m tools.baseline gate --static",
     )
     print(f"STATIC GATE: {static_gate}")
-    print("FULL GATE: runtime proof absent")
+    print("FULL GATE: run python -m tools.baseline gate to qualify current inputs")
     return 0
 
 
@@ -255,9 +256,6 @@ def main(argv: list[str] | None = None) -> int:
     if args.static and args.command != "gate":
         print("BASELINE FAILED: --static is valid only with gate", file=sys.stderr)
         return 2
-    if args.command == "gate" and not args.static:
-        print("FULL GATE FAILED: current valid runtime proof is absent; use gate --static for static checks", file=sys.stderr)
-        return 2
     try:
         commands = {
             "verify": verify,
@@ -268,8 +266,13 @@ def main(argv: list[str] | None = None) -> int:
             "reintegrate": reintegrate,
             "gate": gate_static,
         }
-        return commands[args.command]()
-    except (OSError, KeyError, ValueError, json.JSONDecodeError, wave.Error) as exc:
+        result = commands[args.command]()
+        if args.command == "gate" and not args.static:
+            from .qualify_genesis_plus_gx import run_qualification
+            run_qualification()
+            print("FULL MILESTONE GATE VERIFIED")
+        return result
+    except (OSError, KeyError, ValueError, RuntimeError, json.JSONDecodeError, wave.Error, subprocess.SubprocessError) as exc:
         print(f"BASELINE FAILED: {exc}", file=sys.stderr)
         return 1
 

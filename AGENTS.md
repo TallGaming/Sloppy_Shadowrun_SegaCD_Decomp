@@ -69,6 +69,11 @@ python -m tools.run_blastem
 python -m tools.runtime_probe
 python -m tools.build_headless_blastem
 python -m tools.qualify_headless_blastem
+python -m tools.prove_pilot_runtime
+python -m tools.diagnose_cd_handshake
+python -m tools.compare_sub_observer
+python -m tools.qualify_genesis_plus_gx
+python -m tools.bootstrap_genesis_plus_gx
 ```
 
-The tool bootstrap is pinned and project-local. `build-pilot` assembles the maintained source and separately compares it with the canonical ISO slice. `reintegrate` creates the ignored rebuilt disc set, and `gate --static` verifies every static byte/layout property. `tools.run_blastem` targets only the rebuilt CUE; `tools.runtime_probe` fresh-gates inputs and captures read-only initial CPU state through the pinned localhost GDB stub. `tools.build_headless_blastem` verifies the separately identified true-headless native-debugger tool and retains its source build recipe; `tools.qualify_headless_blastem` produces hash-bound raw ConPTY control evidence. A full `gate` without current runtime proof fails explicitly.
+The tool bootstrap is pinned and project-local. `build-pilot` assembles the maintained source and separately compares it with the canonical ISO slice. `reintegrate` creates the ignored rebuilt disc set, and `gate --static` verifies every static byte/layout property. `tools.run_blastem` targets only the rebuilt CUE; `tools.runtime_probe` captures read-only initial CPU state through the pinned localhost GDB stub. `tools.build_headless_blastem` verifies the separately identified true-headless tool; `tools.qualify_headless_blastem` produces hash-bound raw ConPTY control evidence. `tools.prove_pilot_runtime` performs fixed-budget continuous natural boot/input and overlay identification without emulated-state injection. `tools.compare_sub_observer` records the reset-time main-MMIO timing artifact; its perturbed progress is diagnostic only. A full `gate` fresh-builds pinned Genesis Plus GX, executes the natural input schedule, and validates current overlay and instruction evidence after the static gates; it fails if any required input or runtime proof fails.

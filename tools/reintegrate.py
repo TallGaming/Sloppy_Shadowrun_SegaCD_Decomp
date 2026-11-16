@@ -259,5 +259,5 @@ def run_static_gate() -> int:
         f"iso_bytes={receipt['iso']['length']} non_target={receipt['iso']['non_target_bytes_verified']} "
         f"sha256={receipt['iso']['sha256']}"
     )
-    print("RUNTIME GATE: absent; full milestone gate must fail")
+    print("RUNTIME GATE: not checked by static gate")
     return 0

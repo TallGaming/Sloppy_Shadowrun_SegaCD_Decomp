@@ -21,14 +21,20 @@ python -m tools.baseline extract
 python -m tools.baseline build-pilot
 python -m tools.baseline reintegrate
 python -m tools.baseline gate --static
+python -m tools.baseline gate
 python -m tools.bootstrap_tools
 python -m tools.qualify_tools
 python -m tools.run_blastem
 python -m tools.runtime_probe
 python -m tools.build_headless_blastem
 python -m tools.qualify_headless_blastem
+python -m tools.prove_pilot_runtime
+python -m tools.diagnose_cd_handshake
+python -m tools.compare_sub_observer
+python -m tools.qualify_genesis_plus_gx
+python -m tools.bootstrap_genesis_plus_gx
 ```
 
-The bootstrap downloads only hash-pinned, project-local dependencies. `build-pilot` builds from authored source without opening reference inputs, then a separate verifier compares its output with the canonical ISO slice. `reintegrate` creates the ignored rebuilt disc set; `gate --static` repeats the fresh build and proves whole-disc static identity. `runtime_probe` uses BlastEm's localhost GDB stub for a bounded, read-only initial BIOS-state capture against the rebuilt CUE. `build_headless_blastem` verifies the separately pinned Windows CUI/headless-debugger tool; `qualify_headless_blastem` captures raw, hash-bound native controller/debugger evidence against the canonical-named rebuilt CUE. Plain `gate` fails until current valid game/pilot runtime proof exists.
+The bootstrap downloads only hash-pinned, project-local dependencies, including the official pinned Genesis Plus GX commit and w64devkit. It verifies existing installations and refuses to replace mismatches. Git for Windows with its OpenSSL backend, the configured Japanese BIOS, Git Perl and Capstone remain prerequisites. `build-pilot` builds from authored source without opening reference inputs, then a separate verifier compares its output with the canonical ISO slice. `reintegrate` creates the ignored rebuilt disc set; `gate --static` repeats the fresh build and proves whole-disc static identity. `runtime_probe` uses BlastEm's localhost GDB stub for a bounded, read-only initial BIOS-state capture. `build_headless_blastem` verifies the pinned CUI/headless tool; `qualify_headless_blastem` captures raw controller/debugger evidence. `prove_pilot_runtime` performs continuous fixed-budget natural boot after one Start pulse. `compare_sub_observer` documents why reset-time main MMIO is an active timing perturbation and cannot count as boot proof. Plain `gate` runs the static checks and a fresh, isolated Genesis Plus GX build and natural pilot execution; it validates the current inputs and capture rather than relying on a historical receipt. The full gate verifies the runtime evidence anew each time; embedded vendor boundaries remain under audit.
 
 See `docs/HANDOFF.md`, `docs/STATUS.md`, and `docs/WORKFLOW.md` before making changes.

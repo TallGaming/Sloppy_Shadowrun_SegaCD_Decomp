@@ -2,13 +2,13 @@
 
 ## Current checkpoint
 
-Reference inventory/extraction, pinned tools, readable pilot match, exact reinsertion, and static whole-disc gates are coordinator-accepted through Step 5. The corrected headless tool/control checkpoint is also coordinator-accepted. The official GUI-subsystem binary remains pinned and untouched. One clean seeded build verified exact hashes of all three patched sources and both generated CPU sources before compilation, then produced the pinned native Windows CUI core and guarded launcher. A programmatic ConPTY run against the canonical-named rebuilt CUE captured raw BIOS reset state, frame advances, Start state `0x00 -> 0x80 -> 0x00`, and clean exit without a renderer, desktop input, or dialog. Obsolete UI/window probes are archived only under ignored scratch and are not part of the recommended workflow. This is tool/control qualification, not game boot or pilot execution proof.
+Reference inventory/extraction, pinned tools, readable pilot match, exact reinsertion, static gates, and corrected headless control are coordinator-accepted. Headless tooling is committed as `9a9debb` with verified full bundle `shadowrun-headless-9a9debb.bundle` (SHA-256 `4d88d134ed57dec64a9a9cf17e9b8b7ffdb5206240e93cabbc82346da2854b5c`). An uninterrupted fixed-budget run allowed BIOS initialization and one Start pulse, installed `$FF002A`, and then used `continue` with no periodic reads; it exhausted 7,200 emulated frames without a hit. A controlled observer comparison isolated the earlier false progress: a main gate-array read at reset cycle zero alone changed the final state from `$3F66/$2A01` to `$1C38/$2A02`; no reset I/O, Sub registers, and Sub gate I/O all retained `$3F66/$2A01`. Pinned source shows that main gate reads invoke refresh accounting and `scd_run`; unsigned cycle-zero subtraction wraps and produces the exact earlier `$03C87732` Sub-cycle fingerprint. The alternate Genesis Plus GX capture was independently reviewed. The fresh-build full gate passes with the exact loaded overlay and 131 pilot PC/opcode records; the coordinator directed final verification and commit. The BlastEm RET diagnosis remains unresolved.
 
 ## Queue — exactly three tasks
 
-1. After coordinator review, use the qualified true-headless BlastEm control path to boot naturally and capture rigorous loaded-`SRUN_A.P` identity plus pilot execution trace.
-2. Bind valid runtime evidence into the full gate and complete the first milestone without weakening static checks.
-3. After the milestone, assess C feasibility per game-authored unit while retaining assembly wherever byte matching requires it.
+1. Audit pilot runtime semantics and unresolved embedded vendor boundaries using targeted evidence; preserve suspected vendor bytes.
+2. Assess C feasibility per game-authored unit while retaining assembly wherever exact matching requires it.
+3. Choose the next bounded game-authored unit after provenance and boundary review; verify component and full-disc matching.
 
 ## Fixed paths
 
@@ -20,5 +20,5 @@ Reference inventory/extraction, pinned tools, readable pilot match, exact reinse
 ## Known constraints
 
 - Step 5 is committed as `29fe58c` with verified full bundle `shadowrun-static-29fe58c.bundle`.
-- The validated Japanese BIOS reached its reset-vector stop and native `frames` plus normal controller binding were scripted in true headless mode. The raw transcript and receipt bind source/patch/core/launcher/config/BIOS/disc/ConPTY hashes. Game boot, loaded-overlay identity, and pilot execution are not established.
+- BlastEm produced no valid `$FF002A` hit or overlay dump; `pilot-proof/20261111-082228/` remains its preferred natural-run evidence. Alternate Genesis Plus GX scratch evidence is in `build/scratch/gx-probe/`, receipt SHA-256 `91ff3bf659320f7df37e1029c650e0c3d5f71552d8de83018a73cd4820a94256`. `observer-comparison/20261111-082522/` proves the old diagnostic transition was caused by the reset-time main `$A12000/$A12002` read, not by Sub register or Sub gate reads. That emulated MMIO access must not be used to force runtime progress.
 - Exact provenance of `MSCDS.BIN` is unresolved; preserve it as suspected vendor code.

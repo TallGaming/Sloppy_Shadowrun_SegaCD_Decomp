@@ -99,6 +99,8 @@ def main() -> int:
         raise ValueError("pinned BlastEm source lacks the Sega CD subcpu debugger command")
     print("TOOLS VERIFIED: vasm 1.9a, BlastEm 1.0.0, scdtools 653b45e, Perl 5.42.3, Capstone 5.0.7")
     print("ACTIVE: vasmm68k_mot -Fbin -m68000 -no-opt; vbcc/vlink inactive")
+    from .bootstrap_genesis_plus_gx import main as bootstrap_gx
+    bootstrap_gx()
     return 0
 
 
