@@ -2,11 +2,11 @@
 
 ## Current checkpoint
 
-Reference inventory/extraction, pinned tools, readable pilot match, exact reinsertion, static gates, and corrected headless control are coordinator-accepted. Headless tooling is committed as `9a9debb` with verified full bundle `shadowrun-headless-9a9debb.bundle` (SHA-256 `4d88d134ed57dec64a9a9cf17e9b8b7ffdb5206240e93cabbc82346da2854b5c`). An uninterrupted fixed-budget run allowed BIOS initialization and one Start pulse, installed `$FF002A`, and then used `continue` with no periodic reads; it exhausted 7,200 emulated frames without a hit. A controlled observer comparison isolated the earlier false progress: a main gate-array read at reset cycle zero alone changed the final state from `$3F66/$2A01` to `$1C38/$2A02`; no reset I/O, Sub registers, and Sub gate I/O all retained `$3F66/$2A01`. Pinned source shows that main gate reads invoke refresh accounting and `scd_run`; unsigned cycle-zero subtraction wraps and produces the exact earlier `$03C87732` Sub-cycle fingerprint. The alternate Genesis Plus GX capture was independently reviewed. The fresh-build full gate passes with the exact loaded overlay and 131 pilot PC/opcode records; the coordinator directed final verification and commit. The BlastEm RET diagnosis remains unresolved.
+Full static and natural runtime gates are committed as `551ddd6`, with verified full bundle `shadowrun-gx-551ddd6.bundle` (SHA-256 `18be66e806522f84374db191e358555f34d76584f066e180557b0fc0d56534ef`). The GX run booted the rebuilt disc using the Japanese BIOS, captured an exact `SRUN_A.P` overlay, and observed authored pilot execution. A bounded follow-up found the excluded helper at `[0x308,0x32c)` shared by 33 other executable candidates; its supplier and larger library boundary are unknown. The coordinator reviewed the comparison and requested a scan of all match offsets; the corrected scan finds no 32-byte matches for the 241 tested pilot-code windows. BlastEm's unobserved RET scheduling remains unresolved.
 
 ## Queue — exactly three tasks
 
-1. Audit pilot runtime semantics and unresolved embedded vendor boundaries using targeted evidence; preserve suspected vendor bytes.
+1. Continue the embedded vendor audit with targeted cross-title or authoritative evidence; preserve the shared helper and suspected vendor bytes.
 2. Assess C feasibility per game-authored unit while retaining assembly wherever exact matching requires it.
 3. Choose the next bounded game-authored unit after provenance and boundary review; verify component and full-disc matching.
 

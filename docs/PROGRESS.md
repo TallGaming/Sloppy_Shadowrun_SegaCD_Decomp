@@ -113,3 +113,15 @@ Next: coordinator reviews setup reproducibility, licenses, full gate, and eviden
 State: coordinator directed final verification and commit of the pinned GX bootstrap and runtime gate.
 Evidence: fresh full gate passed at frame 18797 with 131 pilot instructions and exact overlay; all 30 tests passed.
 Next: commit and verify a full backup bundle, then continue the unresolved vendor-boundary audit.
+
+## 2026-11-16 - bounded pilot and shared-helper audit
+
+State: compared mapped pilot code with all other inventoried executable candidates and traced the adjacent helper during normal GX boot.
+Evidence: 241 aligned 32-byte pilot-code windows had no cross-file match; the complete 36-byte helper occurs in 33 other candidates and five filtered call/entry pairs were observed.
+Next: coordinator reviews bounded evidence; identify supplier and larger embedded vendor ranges without reconstructing suspected bytes.
+
+## 2026-11-16 - pilot occurrence scan review correction
+
+State: corrected the pilot-window scan to enumerate every overlapping match at both odd and even candidate-file offsets.
+Evidence: the corrected canonical scan still found zero matches for 241 windows, 33 exact shared-helper matches, and five observed filtered call/entry pairs; 33 tests pass.
+Next: commit and verify a full bundle; continue unresolved vendor and embedded-library provenance work.

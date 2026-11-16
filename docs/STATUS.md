@@ -35,6 +35,12 @@
 
 - Fresh setup qualification: fetched the official pinned GX commit into an isolated checkout and extracted the hash-pinned w64devkit archive into a separate toolchain. A full gate using those fresh copies passed at frame 18797 with 131 recorded pilot instructions; its `run-ud_wtw7w/receipt.json` SHA-256 is `589e2916f982b5f5fdaf45298cde531a92a036feb75fd1b35de60c05d50aadc2`. The normal bootstrap and full gate also pass; 30 tests pass. The coordinator directed final verification and commit.
 
+## VERIFIED BOUNDED PILOT / HELPER AUDIT
+
+- Canonical ISO comparison examined all 46 inventoried executable-bearing candidates. Across the five separately mapped pilot-code spans, 241 even-aligned, fully contained 32-byte windows were tested against all byte offsets in all 45 other candidate files; none matched. The 18-byte local-clear span has no complete 32-byte window and is not covered by that negative result. Shorter shared sequences, odd-aligned pilot windows, unrelated data files, and other discs were not excluded; absence of these matches is not proof of authorship.
+- Adjacent `SRUN_A.P [0x308,0x32c)` is a 36-byte routine with SHA-256 `aabd62550ff3911ce91c182b6bd95e9ea4e67d8aa287235ffd185387f8e55e4d`. Identical complete bytes occur in 31 COM overlays at file offset `0xDE`, `SRUN_M.PRG` at `0x1FC`, and `SRUN_X.P` at `0x182`. Shared bytes are evidence of reuse, not of Sega, Compile, or third-party provenance; retain this routine outside authored pilot and preserve it.
+- A natural GX run with normal inputs and a read-only native hook captured an exact full `SRUN_A.P` RAM image and 18 filtered instruction events from frames 18801-18921; five successive captured pairs show pilot `$FF0064` followed by helper entry `$FF0308`. The filter observes only `$FF0064`, `$FF0308`, and `$FF053A`, so omitted instructions between events are not claimed as traced. Bound evidence receipt `build/scratch/vendor-audit/receipt.json` SHA-256 `63ab2e8326b13b8ba38a537c9b2342ce871ee97835d5e5b03a9aa2956edc5194`; run `python -m tools.audit_pilot_boundary` to recheck its current artifacts and canonical extents.
+
 ## PLANNED / NOT VERIFIED
 
 - Pilot runtime semantics and broader vendor-boundary audit.

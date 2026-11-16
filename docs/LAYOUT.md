@@ -31,3 +31,7 @@ Runtime addresses such as `$FF0000` are evidence about loaded execution and are 
 `0x308` begins a separate generic copy helper and is excluded.
 
 The authored controller uses a multi-state dispatch, mutable overlay globals, a relocated seven-pointer table, and embedded variable-length ID lists. That bounded structure supports treating this range as a game-controller candidate rather than the adjacent generic helper. It does not prove Sega/Compile/third-party authorship, and runtime gameplay semantics remain unverified.
+
+## Adjacent shared helper - bounded audit
+
+`SRUN_A.P [0x308,0x32c)` decodes as one 36-byte 68000 routine: it saves D0/A1/A2, copies 32 longwords from `$200000` to `$FFC352`, clears the word at `$FFC352`, restores registers, and returns. The exact byte string occurs at the offsets recorded in `build/scratch/vendor-audit/receipt.json` in 33 other inventoried executable candidates. A filtered normal-boot trace captured the pilot call-site and helper entry in sequence. The supplier and any larger library boundary are unknown; retain these bytes and do not infer that all embedded libraries have been identified.
