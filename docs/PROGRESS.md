@@ -161,3 +161,15 @@ Next: coordinator reviews track identity, scan coverage, exact run boundaries, a
 State: coordinator accepted the bounded Robo Aleste code comparison while preserving unknown supplier and larger library boundaries.
 Evidence: canonical sound samples exactly match independently hash-identified target-track extents; all 44 tests pass.
 Next: commit and verify the full bundle, then investigate an independently identified non-Compile title if suitable local evidence exists.
+
+## 2026-11-16 - Shining Force CD bounded negative comparison
+
+State: compared both preserved sound modules and the adjacent helper with a hash-identified user-local Shining Force CD data track.
+Evidence: all eligible 24-byte windows against all track-1 user-data offsets yielded no matches; this result covers one track only and does not attribute the code.
+Next: coordinator reviews target identity, coverage, and limitations before any commit; retain both modules unchanged.
+
+## 2026-11-16 - Shining Force comparison review accepted
+
+State: coordinator accepted the bounded negative comparison while preserving unknown supplier and larger library boundaries.
+Evidence: all 24-byte source windows were checked against one hash-identified data track; shorter, changed, and other-track matches remain possible.
+Next: commit and verify the full bundle, then continue the evidence-driven vendor audit.
