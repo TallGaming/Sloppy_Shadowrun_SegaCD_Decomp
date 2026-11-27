@@ -263,3 +263,9 @@ Next: continue `SRUN_M.PRG +0x0458` and the remaining `SRUN_S.PRG` sequence-uniq
 State: enrolled `SRUN_M.PRG` +0x0458 [0x458,0x4F2) (154 bytes), the startup field initialization that tail-jumps to $FF1C7E.
 Evidence: the queue's 208-byte linear extent ran past the `bra.w` at +0x4EE into a separate routine; the corrected 154-byte extent is exact-unique with a unique 21-instruction sequence. Static gate receipt `5c835e50…` with 1,694 authored bytes and 190,427,490 non-target bytes.
 Next: continue the `SRUN_S.PRG` sequence-unique entries, then `SRUN_X.P`; runtime proof still covers only the historical pilot.
+
+## 2026-11-27 — tenth function matched in SRUN_S.PRG
+
+State: enrolled `SRUN_S.PRG` +0x0216 [0x216,0x238) (34 bytes), the exception-vector installer called at +0x16A.
+Evidence: 34 exact bytes and a complete five-instruction sequence unique among 44 game executables; the adjacent +0x18C clear loop was parked because its entire five-instruction sequence is shared with SRUN_M.PRG. Static gate receipt `b4c307a0…` with 1,728 authored bytes and 190,427,456 non-target bytes.
+Next: continue `SRUN_S.PRG +0x166`, `+0x314`, `+0x12D2` and `+0x13A6`; runtime proof still covers only the historical pilot.

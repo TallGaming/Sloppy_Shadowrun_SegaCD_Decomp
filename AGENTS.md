@@ -4,7 +4,7 @@
 
 Run commands from the tracked repository root (the directory containing this file and `reference/manifest.json`). On the original workstation the root is inside `WORKFOLDERAND REPRO`. Fresh clones use this same entry point. Run `python -m tools.doctor`, then read [the handoff](docs/HANDOFF.md), the tail of [progress](docs/PROGRESS.md), [status](docs/STATUS.md), [workflow section 0](docs/WORKFLOW.md), and [definitions](docs/definitions.md). The immutable reference and BIOS are local inputs. Create new verified bundles at the configured backup location and preserve existing bundles.
 
-The default matching worker is **GPT-5.6 Terra at medium effort**, with 10 active minutes per attempt. Check cumulative park counts before dispatch. Parks three through five require GPT-5.6 Terra max for 30 active minutes, then six or more require GPT-6.2 Astra max for 30 active minutes. Lead review is internal. Checkpoint updates go to the user at milestones.
+The default matching worker is **GPT-5.6 Terra at medium effort**, with 10 active minutes per attempt. Check cumulative park counts before dispatch. Parks 0-2 use the base budget; park 3 and its next two repeats use 30 active minutes (3x the prior length); the seventh and later parks use 120 active minutes. Keep the model and effort fixed unless a changed dispatch is logged. Lead review is internal. Checkpoint updates go to the user at milestones.
 
 ## Goal
 

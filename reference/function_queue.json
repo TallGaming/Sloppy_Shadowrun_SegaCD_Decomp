@@ -69,6 +69,13 @@
       "file": "SRUN_M.PRG",
       "start": "0x458",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x238",
+      "evidence": "src/units/srun_s_vector_install_0216.asm",
+      "file": "SRUN_S.PRG",
+      "start": "0x216",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -10782,18 +10789,6 @@
       "first_instruction": "lea.l",
       "kind": "direct_call_target",
       "offset": "0x18C",
-      "ownership": "unknown",
-      "priority": 70
-    },
-    {
-      "evidence": [
-        "direct BSR/JSR target reached by bounded CFG",
-        "call_sites=0x16A"
-      ],
-      "file": "SRUN_S.PRG",
-      "first_instruction": "move.l",
-      "kind": "direct_call_target",
-      "offset": "0x216",
       "ownership": "unknown",
       "priority": 70
     },
