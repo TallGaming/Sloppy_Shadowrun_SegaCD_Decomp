@@ -2,16 +2,15 @@
 
 ## Goal
 
-Reconstruct the supplied Japanese *Shadowrun* Sega CD program code with exact component and whole-ISO matching. The supplied four-file dump is the fixed canonical reference. Preserve its filesystem layout and all 450 trailing zero sectors.
+Reconstruct the supplied Japanese *Shadowrun* Sega CD program code with exact component and whole-ISO matching. The supplied four-file dump is the fixed canonical reference. Preserve its filesystem layout and all 450 trailing zero sectors. This is a byte to byte maching decomp.
 
 ## Hard rules
 
-- Work natively on Windows. Keep the reference dump and user-supplied Japanese BIOS outside Git.
+- Work natively on Windoww, WSL in installed for Linux tools. Keep the reference dump and user-supplied Japanese BIOS outside Git.
 - Prefer readable, well-commented C where feasible later. Use documented assembly when exact bytes require it. Exactness wins over syntax preferences; explain awkward matching forms.
 - Identify every Sega, Compile, and third-party vendor library, including embedded ranges. Mark and preserve vendor bytes; do not reconstruct them. Targeted disassembly and tracing may establish provenance, boundaries, and interfaces. Keep suspected provenance distinct from confirmed fact.
 - Do not modify files in the reference directory. Derived files, extracts, builds, scratch data, dependencies, local paths, and BIOS files stay ignored.
 - The accepted pilot is `SRUN_A.P [0x2A,0x308)`, a 734-byte code-plus-data unit. `MSCDS.BIN` is not a pilot and remains suspected vendor code pending evidence.
-- Each implementation step uses exactly one `gpt-5.6-sol` worker and one coordinator review. Do not create additional workers. Stop at the assigned checkpoint for review.
 - User approval covers the accepted project workflow and in-scope queued implementation. Never interpret an arbitrary `ok` as unlimited approval or a scope change.
 
 ## Communication

@@ -17,6 +17,7 @@ LOCAL = ROOT / 'config/local.paths.json'
 DISC = ROOT / 'build/disc/static'
 PILOT = ROOT / 'build/pilot/srun_a_controller.bin'
 EVIDENCE = ROOT / 'build/runtime/genesis-plus-gx'
+STATIC_RECEIPT = DISC / 'gate_receipt.json'
 
 
 def digest(path: Path) -> str:
@@ -83,6 +84,14 @@ def run_qualification() -> dict:
     for path, entry in zip(media, manifest['files']):
         if path.stat().st_size != entry['length'] or digest(path) != entry['sha256']:
             raise ValueError(f'GX rebuilt media missing or changed: {path.name}')
+    if not STATIC_RECEIPT.is_file():
+        raise ValueError('GX static gate receipt missing')
+    static_receipt = json.loads(STATIC_RECEIPT.read_text(encoding='utf-8'))
+    if static_receipt.get('status') != 'STATIC WHOLE-DISC GATE VERIFIED; runtime proof absent':
+        raise ValueError('GX static gate receipt is invalid')
+    static_units = static_receipt.get('assembly_units', ['legacy-pilot'])
+    if not isinstance(static_units, list) or not all(isinstance(unit, str) for unit in static_units):
+        raise ValueError('GX static gate unit identity is malformed')
     cue = DISC / next(x['name'] for x in manifest['files'] if x['role'] == 'cue_sheet')
     iso = DISC / next(x['name'] for x in manifest['files'] if x['role'] == 'track_1_data')
     with iso.open('rb') as f:
@@ -136,9 +145,9 @@ def run_qualification() -> dict:
             raise ValueError(f'GX media changed during execution: {path.name}')
     if digest(bios) != lock['bios_sha256'] or PILOT.read_bytes() != pilot:
         raise ValueError('GX BIOS or pilot changed during execution')
-    inputs = media + [bios, PILOT, LOCK, ROOT / 'tools/gx_runner.py', ROOT / 'tools/gx_trace_hook.c', ROOT / 'tools/qualify_genesis_plus_gx.py']
+    inputs = media + [bios, PILOT, STATIC_RECEIPT, LOCK, ROOT / 'tools/gx_runner.py', ROOT / 'tools/gx_trace_hook.c', ROOT / 'tools/qualify_genesis_plus_gx.py']
     artifacts = [archive, source / 'genesis_plus_gx_libretro.dll', run / 'hook.dll', run / 'ram.bin', run / 'trace.json', run / 'build.log', run / 'runner.log', system / 'bios_CD_J.bin']
-    receipt = {'source_revision': actual, 'first_frame': trace['first_frame'], 'last_frame': trace['last_frame'], 'instruction_count': len(trace['trace']), 'input_schedule': [[300, 305, 'Start'], [500, 505, 'Genesis C'], [17700, 17705, 'Start'], [18600, 18605, 'Genesis A']], 'hashes': {str(p): digest(p) for p in inputs + artifacts}}
+    receipt = {'source_revision': actual, 'first_frame': trace['first_frame'], 'last_frame': trace['last_frame'], 'instruction_count': len(trace['trace']), 'input_schedule': [[300, 305, 'Start'], [500, 505, 'Genesis C'], [17700, 17705, 'Start'], [18600, 18605, 'Genesis A']], 'static_gate': {'receipt_sha256': digest(STATIC_RECEIPT), 'assembly_units': static_units}, 'hashes': {str(p): digest(p) for p in inputs + artifacts}}
     (run / 'receipt.json').write_text(json.dumps(receipt, indent=2, sort_keys=True) + '\n')
     print(f"GX RUNTIME VERIFIED frame={trace['first_frame']} instructions={len(trace['trace'])} evidence={run}")
     return receipt

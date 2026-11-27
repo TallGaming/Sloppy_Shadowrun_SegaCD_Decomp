@@ -16,6 +16,8 @@ from pathlib import Path
 from .inventory import build_inventory
 from .pilot import OUTPUT as PILOT_OUTPUT
 from .pilot import PILOT_LENGTH, assemble_pilot, sha256_file, verify_canonical_slice
+from .assembly_units import (build_and_verify_all, fresh_canonical_inventory, insert_units,
+                             load_units, output_path_for, validate_canonical_identity)
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -144,6 +146,10 @@ def load_context() -> tuple[dict, Path]:
 def prepare_static_disc() -> dict:
     """Fresh-build the pilot and create the ignored reconstructed disc set."""
     manifest, reference_root = load_context()
+    # New authored ranges are manifest-driven.  Keep the established pilot
+    # path intact until a manifest explicitly opts into this generalized form.
+    if "assembly_units" in manifest:
+        return prepare_manifest_static_disc(manifest, reference_root)
     output_root = validate_output_root(OUTPUT_ROOT, reference_root)
     output_root.mkdir(parents=True, exist_ok=True)
     GATE_RECEIPT.unlink(missing_ok=True)
@@ -190,7 +196,101 @@ def prepare_static_disc() -> dict:
     }
 
 
+def prepare_manifest_static_disc(manifest: dict, reference_root: Path) -> dict:
+    """Fresh-build every declared unit and reinsert all verified byte ranges."""
+    output_root = validate_output_root(OUTPUT_ROOT, reference_root)
+    output_root.mkdir(parents=True, exist_ok=True)
+    GATE_RECEIPT.unlink(missing_ok=True)
+    new_units = load_units(manifest)
+    if not new_units:
+        raise ValueError("assembly_units is present but declares no authored units")
+    iso_entry = next(entry for entry in manifest["files"] if entry["role"] == "track_1_data")
+    source_iso = reference_root / iso_entry["name"]
+    verify_reference_identity(source_iso, expected_length=iso_entry["length"], expected_sha256=iso_entry["sha256"])
+    # The pilot remains an authored range: source-build, canonical-compare and
+    # insert it in the same image as every enrolled unit.
+    assemble_pilot()
+    pilot_receipt = verify_canonical_slice()
+    inventory = fresh_canonical_inventory(manifest, source_iso)
+    build_and_verify_all(manifest, source_iso, inventory)
+    pilot_spec = manifest["pilot"]
+    pilot_unit = {"id": "legacy-pilot", "file": pilot_spec["file"], "file_lba": pilot_spec["file_lba"],
+                  "start": pilot_spec["start"], "end_exclusive": pilot_spec["end_exclusive"],
+                  "length": pilot_spec["length"], "output_path": str(PILOT_OUTPUT), "legacy_pilot": True}
+    units = [pilot_unit, *new_units]
+    for unit in units:
+        unit["disc_offset"] = validate_canonical_identity(unit, manifest, source_iso, inventory)
+    rebuilt_iso = output_root / iso_entry["name"]
+    insert_units(source_iso, rebuilt_iso, units)
+    companions: list[dict] = []
+    for entry in manifest["files"]:
+        if entry["role"] == "track_1_data":
+            continue
+        source, destination = reference_root / entry["name"], output_root / entry["name"]
+        verify_reference_identity(source, expected_length=entry["length"], expected_sha256=entry["sha256"])
+        temporary = destination.with_suffix(destination.suffix + ".tmp")
+        temporary.unlink(missing_ok=True)
+        shutil.copyfile(source, temporary)
+        temporary.replace(destination)
+        companions.append({"name": entry["name"], "length": entry["length"], "sha256": entry["sha256"]})
+    return {"generic_units": True, "manifest": manifest, "reference_root": reference_root,
+            "output_root": output_root, "source_iso": source_iso, "rebuilt_iso": rebuilt_iso,
+            "iso_entry": iso_entry, "units": units, "companions": companions, "pilot_receipt": pilot_receipt}
+
+
+def verify_manifest_reintegration(context: dict) -> dict:
+    """Verify exact target replacements and every complementary ISO byte."""
+    units = sorted(context["units"], key=lambda unit: unit["disc_offset"])
+    source, rebuilt = context["source_iso"], context["rebuilt_iso"]
+    expected_length = context["iso_entry"]["length"]
+    if rebuilt.stat().st_size != expected_length:
+        raise ValueError(f"rebuilt ISO length mismatch: expected {expected_length}, got {rebuilt.stat().st_size}")
+    cursor = 0
+    for unit in units:
+        start, end = unit["disc_offset"], unit["disc_offset"] + unit["length"]
+        compare_region(source, rebuilt, cursor, start)
+        payload = output_path_for(unit).read_bytes()
+        with rebuilt.open("rb") as stream:
+            stream.seek(start)
+            inserted = stream.read(unit["length"])
+        if inserted != payload:
+            difference = next((i for i, pair in enumerate(zip(inserted, payload)) if pair[0] != pair[1]), min(len(inserted), len(payload)))
+            raise ValueError(f"{unit['id']}: rebuilt target differs at disc 0x{start + difference:X}")
+        cursor = end
+    compare_region(source, rebuilt, cursor, expected_length)
+    actual_hash = sha256_file(rebuilt)
+    if actual_hash != context["iso_entry"]["sha256"]:
+        difference = first_file_difference(source, rebuilt)
+        raise ValueError(f"rebuilt ISO whole-image mismatch at disc 0x{difference:X}: expected {context['iso_entry']['sha256']}, got {actual_hash}")
+    return {"length": expected_length, "sha256": actual_hash, "unit_count": len(units),
+            "authored_rebuilt_iso_bytes": sum(unit["length"] for unit in units),
+            "non_target_bytes_verified": expected_length - sum(unit["length"] for unit in units)}
+
+
 def verify_static_disc(context: dict) -> dict:
+    if context.get("generic_units"):
+        result = verify_manifest_reintegration(context)
+        manifest = context["manifest"]
+        rebuilt_inventory = build_inventory(context["rebuilt_iso"], manifest["disc"]["trailing_zero_sector_count"])
+        tracked_inventory = json.loads(INVENTORY_PATH.read_text(encoding="utf-8"))
+        if rebuilt_inventory != tracked_inventory:
+            raise ValueError("rebuilt ISO filesystem/layout inventory differs from canonical inventory")
+        cue_entry = next(entry for entry in manifest["files"] if entry["role"] == "cue_sheet")
+        cue_text = (context["output_root"] / cue_entry["name"]).read_text(encoding="ascii")
+        cue_files = re.findall(r'^\s*FILE\s+"([^"]+)"', cue_text, flags=re.MULTILINE)
+        if not cue_files or any(not (context["output_root"] / name).is_file() for name in cue_files):
+            raise ValueError("rebuilt CUE does not resolve every copied track in its output directory")
+        receipt = {"status": "STATIC WHOLE-DISC GATE VERIFIED; runtime proof absent", "iso": result,
+                   "companions": context["companions"], "cue_track_files": cue_files,
+                   "filesystem_inventory_exact": True, "boot_system_area_exact": True,
+                   "file_padding_exact": True, "trailing_zero_sectors_exact": manifest["disc"]["trailing_zero_sector_count"],
+                   "authored_rebuilt_iso_bytes": result["authored_rebuilt_iso_bytes"],
+                   "preserved_unreconstructed_iso_bytes": result["non_target_bytes_verified"],
+                   "assembly_units": [unit["id"] for unit in context["units"]],
+                   "pilot_source_sha256": context["pilot_receipt"]["source_sha256"],
+                   "pilot_output_sha256": context["pilot_receipt"]["output_sha256"]}
+        GATE_RECEIPT.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+        return receipt
     manifest = context["manifest"]
     iso_entry = context["iso_entry"]
     result = verify_exact_reintegration(
@@ -242,6 +342,14 @@ def verify_static_disc(context: dict) -> dict:
 
 def run_reintegration() -> int:
     context = prepare_static_disc()
+    if context.get("generic_units"):
+        ranges = ",".join(
+            f"{unit['id']}=[0x{unit['disc_offset']:X},0x{unit['disc_offset'] + unit['length']:X})"
+            for unit in context["units"]
+        )
+        print(f"REINTEGRATION BUILT iso={context['rebuilt_iso']} units={ranges} companions={len(context['companions'])}")
+        print("STATIC GATE: not run by reintegrate command")
+        return 0
     print(
         "REINTEGRATION BUILT "
         f"iso={context['rebuilt_iso']} target=[0x{context['disc_offset']:X},"

@@ -100,3 +100,9 @@ For current function matching, follow [definitions.md](definitions.md) and use t
 `MSCDS.BIN` at LBA 659 / disc byte `0x149800`, length 1,284, is a generic isolated sound service and suspected vendor code. Sega, Compile, or third-party provenance is not confirmed. Preserve its bytes; do not reconstruct it.
 
 `MSCDM.BIN` is likewise marked suspected vendor because it is the paired isolated cross-CPU service, not because its supplier is known. Both PRGs and all 42 `.P` files are executable-bearing candidates. Overlay and PRG images may contain recurring generic runtime ranges; file-level game-candidate labels do not declare every embedded byte game-authored.
+
+## Verified functions after the historical pilot
+
+Four SRUN_A.P entries at +0x032C, +0x034A, +0x0420 and +0x04BE are enrolled. `python -m tools.baseline gate --static` fresh-built the pilot and all four units, inserted 1,190 authored bytes, compared all remaining 190,427,994 ISO bytes and reproduced the canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2` (receipt `build/disc/static/gate_receipt.json`, SHA-256 `da5a05ced0c978ba02a80647b2f1b07fb4d57d3ce086d3ae8dbd85bd854f879a`). `SRUN_A.P +0x034A` is accepted because both its 198 exact bytes and its complete 34-instruction mnemonic/size sequence occur only at that offset among the 44 executable candidates; its callees and state meanings remain unverified.
+
+The adjacent `SRUN_A.P [0x1E78,0x1ED6)` transition routine is NOT enrolled. Its draft source assembles to the exact 94 canonical bytes, but the same 16-instruction mnemonic/size template recurs in 32 COM overlays and `SRUN_M.PRG` with only branch and call displacements differing; ownership is unresolved and the bytes are preserved. Per-function sources and subsequent updates are indexed in [agent.md](../agent.md). The natural runtime trace still covers the historical pilot; the newly enrolled units have exact component and static disc proof only.

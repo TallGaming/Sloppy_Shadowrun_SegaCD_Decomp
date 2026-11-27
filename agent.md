@@ -6,6 +6,17 @@ Start with [the authoritative matching procedure](docs/definitions.md), check th
 
 The 734-byte SRUN_A.P pilot passed the full gate in commit 551ddd6. It predates function-by-function logging. Historical vendor comparisons remain preservation evidence. Newly verified matches are listed here by function ID and dated log entry.
 
+## Verified functions since the pilot
+
+| CPU | File and entry | Bytes | Maintained source |
+|---|---|---:|---|
+| main 68000 | SRUN_A.P +0x032C | 30 | [srun_a_interrupt_guard_032c](src/units/srun_a_interrupt_guard_032c.asm) |
+| main 68000 | SRUN_A.P +0x0420 | 158 | [srun_a_init_0420](src/units/srun_a_init_0420.asm) |
+| main 68000 | SRUN_A.P +0x04BE | 70 | [srun_a_config_04be](src/units/srun_a_config_04be.asm) |
+| main 68000 | SRUN_A.P +0x034A | 198 | [srun_a_scene_initializer_034a](src/units/srun_a_scene_initializer_034a.asm) |
+
+The [2026-11-27 ledger](docs/pre-park-2026-11-27.md) records the attempts and gate. The [function inventory](reference/function_queue.json) lists additional discovered entries; ownership and coverage are reviewed separately.
+
 ## Project documents
 
 | File | Purpose | Update when |
@@ -31,3 +42,5 @@ The 734-byte SRUN_A.P pilot passed the full gate in commit 551ddd6. It predates 
 ## Dated attempt logs
 
 - [pre-park-2026-11-26.md](docs/pre-park-2026-11-26.md) — decisions, escalations, attempts, match evidence and retry conditions for 2026-11-26. Add a link on first use of each date. Append a match checkpoint above on every MATCH.
+
+- [pre-park-2026-11-27.md](docs/pre-park-2026-11-27.md) — resumed attempts, outcomes and retry conditions.

@@ -217,3 +217,15 @@ Next: commit and verify a full bundle, then continue the evidence-driven vendor-
 State: introduced revision 1 of the matching procedure and dated ledger.
 Evidence: central index links the procedure and logs; pilot and vendor audit remain historical evidence.
 Next: verify and log the first eligible game-authored function.
+
+## 2026-11-27 — first general function matches
+
+State: accepted three independently assembled SRUN_A.P functions and the manifest-driven integration path.
+Evidence: 258 new source bytes and the 734-byte pilot reproduce the canonical ISO; headless GX first observed the pilot at frame 18797.
+Next: continue the ledger and review disjoint game-authored candidates; keep shared templates preserved.
+
+## 2026-11-27 — fourth function enrolled, shared template withheld
+
+State: enrolled `SRUN_A.P` +0x034A (198 bytes) and withheld the +0x1E78 transition routine as a shared template.
+Evidence: component SHA-256 5c8f9468… matches canonical bytes and the 34-instruction sequence is unique; static gate receipt da5a05ce… with 1,190 authored bytes and the canonical ISO hash; 59 tests pass.
+Next: dispatch the next eligible pilot callee; runtime proof still covers only the historical pilot.

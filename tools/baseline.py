@@ -13,6 +13,7 @@ from pathlib import Path
 from .inventory import build_inventory, extract_all, write_json
 from .pilot import build_and_verify
 from .reintegrate import GATE_RECEIPT, run_reintegration, run_static_gate
+from .assembly_units import build_and_verify_all
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 MANIFEST_PATH = REPO_ROOT / "reference" / "manifest.json"
@@ -243,6 +244,16 @@ def reintegrate() -> int:
     return run_reintegration()
 
 
+def build_pilot_and_manifest_units() -> int:
+    """Preserve the public pilot command while building declared future units."""
+    result = build_and_verify()
+    manifest = load_json(MANIFEST_PATH)
+    receipts = build_and_verify_all() if "assembly_units" in manifest else []
+    for receipt in receipts:
+        print(f"ASSEMBLY UNIT MATCH VERIFIED id={receipt['unit']} bytes={receipt['output_length']}")
+    return result
+
+
 def gate_static() -> int:
     verify()
     return run_static_gate()
@@ -262,7 +273,7 @@ def main(argv: list[str] | None = None) -> int:
             "status": status,
             "inventory": inventory,
             "extract": extract,
-            "build-pilot": build_and_verify,
+            "build-pilot": build_pilot_and_manifest_units,
             "reintegrate": reintegrate,
             "gate": gate_static,
         }
