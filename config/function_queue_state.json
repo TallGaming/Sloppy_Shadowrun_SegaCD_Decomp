@@ -46,6 +46,29 @@
       "receipt_sha256": "959f2693434f4074d0c857b11ea03b207381e64a357c7ae41aec806a0ab96fb5",
       "result": "MATCH",
       "toolchain": "vasm-1.9a--Fbin--m68000--no-opt"
+    },
+    "SRUN_M.PRG:[0x458,extent-pending)": {
+      "approach": "corrected CFG extent [0x458,0x4F2); exact and 21-instruction sequence unique",
+      "at": "2026-11-27T14:48:01-05:00",
+      "attempt_id": "20261127-srun-m-0458-terra56m-01",
+      "canonical_target_sha256": "507bd315b673466c1a739d23a924ca39da20b1012655d14e8c6c61e48b2c227a",
+      "claimed_at": "2026-11-27T14:47:46-05:00",
+      "dedup_key": "52656153f0024a7ed0a776143235e83c8c06ac0e7ea82361ddb68ff4720356c5",
+      "event": "CLOSE",
+      "evidence": "corrected 154-byte CFG extent [0x458,0x4F2); exact and 21-instruction sequence unique; unit assembled and static gate passed",
+      "evidence_digest": "854b7683fbd3d54765d02bf16e8c73491834e9eb9d73c0b1c00b9e769d9928c1",
+      "function_id": "SRUN_M.PRG:[0x458,extent-pending)",
+      "hypothesis": "startup-fields-v1",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-5.6 Terra"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "a2b012119ed941ccac71535af10bd45c1bac3452607e5e9343a4fecc0288d8c5",
+      "result": "MATCH",
+      "toolchain": "vasm-1.9a--Fbin--m68000--no-opt"
     }
   },
   "schema_version": 1

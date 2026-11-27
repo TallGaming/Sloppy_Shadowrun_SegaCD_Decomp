@@ -257,3 +257,9 @@ Next: continue the sequence-unique SRUN_M.PRG candidates +0x0220 and +0x0458; ru
 State: enrolled `SRUN_M.PRG` +0x0220 [0x220,0x2D8) (184 bytes), the two-path startup initialization called at +0x30.
 Evidence: the queue's linear 88-byte extent stopped at the first RTS; the branch at +0x228 reaches the second path, and the corrected 184-byte extent is exact-unique with a unique 38-instruction sequence. Static gate receipt `a87654cf…` with 1,540 authored bytes and 190,427,644 non-target bytes.
 Next: continue `SRUN_M.PRG +0x0458` and the remaining `SRUN_S.PRG` sequence-unique candidates; runtime proof still covers only the historical pilot.
+
+## 2026-11-27 — ninth function matched in SRUN_M.PRG
+
+State: enrolled `SRUN_M.PRG` +0x0458 [0x458,0x4F2) (154 bytes), the startup field initialization that tail-jumps to $FF1C7E.
+Evidence: the queue's 208-byte linear extent ran past the `bra.w` at +0x4EE into a separate routine; the corrected 154-byte extent is exact-unique with a unique 21-instruction sequence. Static gate receipt `5c835e50…` with 1,694 authored bytes and 190,427,490 non-target bytes.
+Next: continue the `SRUN_S.PRG` sequence-unique entries, then `SRUN_X.P`; runtime proof still covers only the historical pilot.
