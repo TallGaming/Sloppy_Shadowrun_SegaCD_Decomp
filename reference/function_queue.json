@@ -104,6 +104,20 @@
       "file": "SRUN_S.PRG",
       "start": "0x13a6",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x1c4",
+      "evidence": "src/units/srun_x_startup_gate_01a6.asm",
+      "file": "SRUN_X.P",
+      "start": "0x1a6",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x292",
+      "evidence": "src/units/srun_x_session_init_01d8.asm",
+      "file": "SRUN_X.P",
+      "start": "0x1d8",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -10871,36 +10885,12 @@
     {
       "evidence": [
         "direct BSR/JSR target reached by bounded CFG",
-        "call_sites=0x30"
-      ],
-      "file": "SRUN_X.P",
-      "first_instruction": "bsr.w",
-      "kind": "direct_call_target",
-      "offset": "0x1A6",
-      "ownership": "unknown",
-      "priority": 70
-    },
-    {
-      "evidence": [
-        "direct BSR/JSR target reached by bounded CFG",
         "call_sites=0x1EA"
       ],
       "file": "SRUN_X.P",
       "first_instruction": "lea.l",
       "kind": "direct_call_target",
       "offset": "0x1C4",
-      "ownership": "unknown",
-      "priority": 70
-    },
-    {
-      "evidence": [
-        "direct BSR/JSR target reached by bounded CFG",
-        "call_sites=0x3C"
-      ],
-      "file": "SRUN_X.P",
-      "first_instruction": "clr.l",
-      "kind": "direct_call_target",
-      "offset": "0x1D8",
       "ownership": "unknown",
       "priority": 70
     },

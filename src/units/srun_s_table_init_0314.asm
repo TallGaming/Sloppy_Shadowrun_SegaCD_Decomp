@@ -1,9 +1,9 @@
 ; Shadowrun (Sega CD, Compile, 1996) -- SRUN_S.PRG table initialization
 ;
 ; Canonical identity: SRUN_S.PRG [0x0314, 0x0386), LBA 82
-; CPU/load mapping:    Sub-CPU 68000; Program-RAM base $000000 (headerless PRG)
-; Runtime range:      $000314-$000386
-; Entry evidence:      the matched SR-mode initializer at $000176 calls it.
+; CPU/load mapping:    Sub-CPU 68000; Program-RAM base $010000
+; Runtime range:      $010314-$010386
+; Entry evidence:      the matched SR-mode initializer at $010176 calls it.
 ;
 ; The routine raises SR to $2200, calls the low Program-RAM entry at $5D00C,
 ; installs a JMP opcode and the caller-supplied A1 at $5F82/$5F84, and sets
@@ -12,7 +12,7 @@
 ; 16-byte records to $14106. The BIOS entry, vector, gate-array and record
 ; meanings remain unverified; the DBRA count is the original pre-decrement.
 
-        org     $000314
+        org     $010314
 
 sub_entry_5d00c         equ     $0005d00c
 sub_entry_5d000         equ     $0005d000
@@ -52,6 +52,6 @@ sub_table_init:
         rts
 
 sub_table_init_end:
-        ifne    sub_table_init_end-$000386
+        ifne    sub_table_init_end-$010386
         fail    "SRUN_S table initialization size/layout changed"
         endif

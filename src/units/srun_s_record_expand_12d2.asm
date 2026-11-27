@@ -1,24 +1,25 @@
 ; Shadowrun (Sega CD, Compile, 1996) -- SRUN_S.PRG indexed record expansion
 ;
 ; Canonical identity: SRUN_S.PRG [0x12D2, 0x13A6), LBA 82
-; CPU/load mapping:    Sub-CPU 68000; Program-RAM base $000000 (headerless PRG)
-; Runtime range:      $0012D2-$0013A6
-; Entry evidence:      the caller at $00165C invokes it.
+; CPU/load mapping:    Sub-CPU 68000; Program-RAM base $010000
+; Runtime range:      $0112D2-$0113A6
+; Entry evidence:      the caller at $01165C invokes it.
 ;
 ; The routine accepts D0 in [$8000,$9A00) and uses it as an index into the
-; 28-byte record table at $54000: it clears bit 15 and multiplies by 28. It
-; expands 14 16-bit values into two 16-longword planes at A3 and A3+$40, then
-; advances A3 by $80. The constants at $111A0/$1119E/$111A2 supply four-bit
-; nibbles and $111A4/$111A8 fill the plane ends. Values outside the range take
-; the cold path at $138A, which shifts D0 right by eight and calls the
-; 16-byte expander at $13A6 twice. The queue's 184-byte extent stopped at that
-; intra-function branch target; the complete routine ends before $13A6.
+; 28-byte record table at $54000 (outside the 16 KiB module): it clears bit 15
+; and multiplies by 28. It expands 14 16-bit values into two 16-longword
+; planes at A3 and A3+$40, then advances A3 by $80. The constants at
+; $111A0/$1119E/$111A2 supply four-bit nibbles and $111A4/$111A8 fill the
+; plane ends. Values outside the range take the cold path at $1138A, which
+; shifts D0 right by eight and calls the 16-byte expander at $0113A6 twice.
+; The queue's 184-byte extent stopped at that intra-function branch target;
+; the complete routine ends before $0113A6.
 
-        org     $0012d2
+        org     $0112d2
 
 record_table            equ     $00054000
 record_stride           equ     $1c
-tile_expander           equ     $00013a6
+tile_expander           equ     $0113a6
 palette_a               equ     $000111a0
 palette_b               equ     $0001119e
 palette_c               equ     $000111a2
@@ -96,6 +97,6 @@ record_expand:
         rts
 
 record_expand_end:
-        ifne    record_expand_end-$0013a6
+        ifne    record_expand_end-$0113a6
         fail    "SRUN_S record expansion size/layout changed"
         endif

@@ -1,0 +1,250 @@
+"""Bounded, reproducible Sub-CPU trace for SRUN_S.
+
+The pinned Genesis Plus GX source is extracted into an ignored run directory,
+patched only to add a Sub execution hook and a Program-RAM copy export, and
+built with the locked toolchain. No debugger state is injected and no emulated
+guest write is performed: the normal Start/C/Start/A controller schedule is
+delivered, then the Sub trace is inspected.
+
+The observed module is at Sub Program-RAM $010000, not $000000. The receipt
+records the low bootstrap and high SRUN_S hits separately so the bootstrap's
+$000314/$0013A6 routines cannot be mistaken for the authored module.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+LOCK = ROOT / 'config/genesis_plus_gx.lock.json'
+MANIFEST = ROOT / 'reference/manifest.json'
+INVENTORY = ROOT / 'reference/inventory.json'
+LOCAL = ROOT / 'config/local.paths.json'
+DISC = ROOT / 'build/disc/static'
+STATIC_RECEIPT = DISC / 'gate_receipt.json'
+EVIDENCE = ROOT / 'build/runtime/subcpu-trace'
+RUNNER = ROOT / 'tools/gx_subcpu_trace_runner.py'
+HOOK_SOURCE = ROOT / 'tools/gx_subcpu_trace_hook.c'
+
+
+def digest(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open('rb') as stream:
+        for part in iter(lambda: stream.read(1024 * 1024), b''):
+            h.update(part)
+    return h.hexdigest()
+
+
+def replace_once(path: Path, old: bytes, new: bytes) -> None:
+    data = path.read_bytes()
+    candidates = [old]
+    if b'\r\n' not in old:
+        candidates.append(old.replace(b'\n', b'\r\n'))
+    for candidate in candidates:
+        if data.count(candidate) == 1:
+            replacement = new
+            if candidate != old:
+                replacement = new.replace(b'\n', b'\r\n')
+            path.write_bytes(data.replace(candidate, replacement, 1))
+            return
+    raise ValueError(f'unexpected pinned source content: {path}')
+
+
+def verify_inputs() -> tuple[dict, dict, Path, Path, bytes]:
+    lock = json.loads(LOCK.read_text(encoding='utf-8-sig'))
+    manifest = json.loads(MANIFEST.read_text(encoding='utf-8'))
+    local = json.loads(LOCAL.read_text(encoding='utf-8'))
+    bios = Path(local['japanese_bios'])
+    if bios.stat().st_size != 131072 or digest(bios) != lock['bios_sha256']:
+        raise ValueError('Japanese BIOS missing, altered, or wrong region')
+    toolroot = ROOT / lock['toolchain_root']
+    for name, expected in lock['tools'].items():
+        if digest(toolroot / name) != expected:
+            raise ValueError(f'GX toolchain hash mismatch: {name}')
+    for entry in manifest['files']:
+        path = DISC / entry['name']
+        if path.stat().st_size != entry['length'] or digest(path) != entry['sha256']:
+            raise ValueError(f'GX rebuilt media missing or changed: {path.name}')
+    if not STATIC_RECEIPT.is_file():
+        raise ValueError('GX static gate receipt missing')
+    static_receipt = json.loads(STATIC_RECEIPT.read_text(encoding='utf-8'))
+    if static_receipt.get('status') != 'STATIC WHOLE-DISC GATE VERIFIED; runtime proof absent':
+        raise ValueError('GX static gate receipt is invalid')
+    cue = DISC / next(item['name'] for item in manifest['files'] if item['role'] == 'cue_sheet')
+    iso = DISC / next(item['name'] for item in manifest['files'] if item['role'] == 'track_1_data')
+    inventory = json.loads(INVENTORY.read_text(encoding='utf-8'))
+    srun_s = next(item for item in inventory['files'] if item['filename'] == 'SRUN_S.PRG')
+    with iso.open('rb') as stream:
+        stream.seek(srun_s['lba'] * manifest['disc']['sector_size'])
+        canonical = stream.read(srun_s['length'])
+    if len(canonical) != 16384 or hashlib.sha256(canonical).hexdigest() != srun_s['sha256']:
+        raise ValueError('canonical SRUN_S.PRG slice mismatch')
+    return lock, manifest, cue, bios, canonical
+
+
+def run_trace(max_frames: int) -> dict:
+    lock, manifest, cue, bios, canonical = verify_inputs()
+    upstream = ROOT / lock['source_repository']
+    actual = subprocess.check_output(['git', '-C', str(upstream), 'rev-parse', 'HEAD'], text=True).strip()
+    if actual != lock['source_revision']:
+        raise ValueError('GX source revision mismatch')
+    EVIDENCE.mkdir(parents=True, exist_ok=True)
+    run = Path(tempfile.mkdtemp(prefix='run-', dir=EVIDENCE))
+    source = run / 'source'
+    source.mkdir()
+    archive = run / 'source.tar'
+    subprocess.run(['git', '-C', str(upstream), 'archive', '--format=tar',
+                    '--output=' + str(archive), actual], check=True, timeout=60)
+    if digest(archive) != lock['source_archive_sha256']:
+        raise ValueError('GX pinned source archive hash mismatch')
+    with tarfile.open(archive) as tf:
+        tf.extractall(source, filter='data')
+
+    replace_once(source / 'core/debug/cpuhook.h',
+                 b'void (*cpu_hook)(hook_type_t type, int width, unsigned int address, unsigned int value);',
+                 b'extern void (*cpu_hook)(hook_type_t type, int width, unsigned int address, unsigned int value);')
+    replace_once(source / 'core/debug/cpuhook.h',
+                 b'  HOOK_VDP_REG  = (1 << 12),\n  HOOK_M68K_REG = (1 << 13),\n',
+                 b'  HOOK_VDP_REG  = (1 << 12),\n  HOOK_M68K_REG = (1 << 13),\n\n  // SUB 68K execution\n  HOOK_M68K_SUB_E = (1 << 14),\n')
+    replace_once(source / 'core/debug/cpuhook.c',
+                 b'void set_cpu_hook(',
+                 b'__declspec(dllexport) void set_cpu_hook(')
+    replace_once(source / 'core/m68k/s68kcpu.c',
+                 b'    /* Save current instruction PC */\n    s68k.prev_pc = REG_PC;\n\n    /* Decode next instruction */',
+                 b'    /* Save current instruction PC */\n    s68k.prev_pc = REG_PC;\n\n#ifdef HOOK_CPU\n    /* Trigger Sub-CPU execution hook before decode. */\n    if (UNLIKELY(cpu_hook))\n      cpu_hook(HOOK_M68K_SUB_E, 0, REG_PC, 0);\n#endif\n\n    /* Decode next instruction */')
+    replace_once(source / 'core/m68k/s68kcpu.c',
+                 b'm68ki_cpu_core s68k;\n',
+                 b'm68ki_cpu_core s68k;\n\n/* Diagnostic export: copy the Sub-CPU Program-RAM banks. */\n__declspec(dllexport) void copy_sub_prg_ram(unsigned char *dst, unsigned int length)\n{\n  unsigned int i;\n\n  if (!dst)\n    return;\n\n  for (i = 0; i < length; i++)\n    dst[i] = s68k.memory_map[i >> 16].base[i & 0xffff];\n}\n')
+    replace_once(source / 'libretro/link.T',
+                 b'global: retro_*;',
+                 b'global: retro_*; set_cpu_hook; copy_sub_prg_ram;')
+
+    env = os.environ.copy()
+    toolroot = ROOT / lock['toolchain_root']
+    env['PATH'] = str(toolroot / 'bin') + os.pathsep + env.get('PATH', '')
+    build = subprocess.run([str(toolroot / 'bin/mingw32-make.exe'), '-f', 'Makefile.libretro',
+                            'platform=win', 'HOOK_CPU=1', 'HAVE_CHD=0', 'GIT_VERSION=2499cd3', '-j4'],
+                           cwd=source, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=240)
+    (run / 'build.log').write_bytes(build.stdout)
+    if build.returncode:
+        raise ValueError(f'GX core build failed; see {run / "build.log"}')
+    core = source / 'genesis_plus_gx_libretro.dll'
+    hook = run / 'hook.dll'
+    subprocess.run([str(toolroot / 'bin/gcc.exe'), '-shared', '-O2', '-Wl,--no-insert-timestamp',
+                    '-o', str(hook), str(HOOK_SOURCE)], cwd=run, env=env, check=True, timeout=60)
+    shutil.copyfile(bios, run / 'bios_CD_J.bin')
+    if digest(run / 'bios_CD_J.bin') != lock['bios_sha256']:
+        raise ValueError('copied BIOS hash mismatch')
+
+    runner = subprocess.run([sys.executable, str(RUNNER), str(run), str(cue), str(core),
+                             str(hook), str(bios), str(run), str(max_frames)],
+                            capture_output=True, timeout=240)
+    (run / 'runner.log').write_bytes(runner.stdout + runner.stderr)
+    if runner.returncode:
+        raise ValueError(f'GX Sub-CPU runner failed; see {run / "runner.log"}')
+    trace = json.loads((run / 'trace.json').read_text(encoding='utf-8'))
+    module = (run / 'subram-module.bin').read_bytes()
+    if len(module) != 0x80000:
+        raise ValueError('Sub Program-RAM capture is truncated')
+    raw = module[0x10000:0x14000]
+    swapped = bytearray(raw)
+    swapped[::2], swapped[1::2] = raw[1::2], raw[::2]
+    if bytes(swapped) != canonical:
+        raise ValueError('observed $010000 image does not match canonical SRUN_S.PRG')
+
+    names = trace['hit_names']
+    hits = dict(zip(names, trace['hit_counts']))
+    frames = dict(zip(names, trace['hit_frames']))
+    expected_inputs = {(frame, button)
+                       for start, button in ((300, 3), (500, 8), (17700, 3), (18600, 1))
+                       for frame in range(start, start + 6)}
+    observed = {tuple(item) for item in trace['observed_inputs']}
+    if observed != expected_inputs:
+        raise ValueError('normal controller inputs were not delivered as scheduled')
+    base_ok = (hits['srun_entry_010000'] > 0 and hits['srun_010314'] > 0
+               and hits['srun_0112d2'] > 0)
+    cold_ok = hits['srun_0113a6'] > 0
+    if not base_ok:
+        raise ValueError('SRUN_S entry or hot routines were not observed')
+    status = ('SUB-CPU SRUN_S TRACE VERIFIED; ALL THREE ROUTINES REACHED'
+              if cold_ok else
+              'SUB-CPU SRUN_S TRACE VERIFIED; COLD PATH $0113A6 NOT REACHED')
+    receipt = {
+        'status': status,
+        'module_load_base': 0x010000,
+        'module_frame': trace['module_frame'],
+        'module_memory_raw_sha256': hashlib.sha256(raw).hexdigest(),
+        'module_memory_swapped_sha256': hashlib.sha256(bytes(swapped)).hexdigest(),
+        'canonical_srun_s_sha256': hashlib.sha256(canonical).hexdigest(),
+        'module_exact': True,
+        'hit_names': names,
+        'hit_counts': trace['hit_counts'],
+        'hit_frames': trace['hit_frames'],
+        'low_bootstrap_entry_seen': trace['entry_seen'],
+        'hot_routines_reached': {
+            'srun_entry_010000': frames['srun_entry_010000'],
+            'srun_010314': frames['srun_010314'],
+            'srun_0112d2': frames['srun_0112d2'],
+        },
+        'cold_path_reached': cold_ok,
+        'cold_path_frame': frames['srun_0113a6'],
+        'cold_path_branch_frame': frames['srun_cold_01138a'],
+        'input_schedule': [[300, 305, 'Start'], [500, 505, 'Genesis C'],
+                           [17700, 17705, 'Start'], [18600, 18605, 'Genesis A']],
+        'observed_inputs': trace['observed_inputs'],
+        'overlay_events': trace['overlay_events'],
+        'last_frame': trace['last_frame'],
+        'max_frames': max_frames,
+        'sub_instructions_executed': trace['sub_total'],
+        'source_revision': actual,
+        'source_archive_sha256': digest(archive),
+        'core_sha256': digest(core),
+        'hook_sha256': digest(hook),
+        'bios_sha256': digest(bios),
+        'runner_sha256': digest(RUNNER),
+        'hook_source_sha256': digest(HOOK_SOURCE),
+        'tool_sha256': digest(Path(__file__)),
+        'static_gate_receipt_sha256': digest(STATIC_RECEIPT),
+        'static_gate_assembly_units': json.loads(STATIC_RECEIPT.read_text(encoding='utf-8')).get('assembly_units', []),
+        'media_sha256': {entry['name']: digest(DISC / entry['name']) for entry in manifest['files']},
+        'limitations': (
+            'The bounded normal-input run reaches $010000, $010314 and $0112D2. '
+            'The $0113A6 tile expander is only called from the record expander cold '
+            'path at $01138A; that path is not reached by the fixed schedule and '
+            'remains runtime-unobserved. Static exactness for the $13A6 unit is '
+            'unchanged.'
+        ),
+    }
+    (run / 'receipt.json').write_text(json.dumps(receipt, indent=2, sort_keys=True) + '\n')
+    for entry in manifest['files']:
+        if digest(DISC / entry['name']) != entry['sha256']:
+            raise ValueError('GX media changed during execution')
+    if digest(bios) != lock['bios_sha256']:
+        raise ValueError('GX BIOS changed during execution')
+    print(f"{status}\nmodule_frame={trace['module_frame']} hits={trace['hit_counts']}\nreceipt={run / 'receipt.json'}")
+    return receipt
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--max-frames', type=int, default=40000)
+    parser.add_argument('--require-all', action='store_true',
+                        help='fail unless the $0113A6 cold path is also observed')
+    args = parser.parse_args()
+    receipt = run_trace(args.max_frames)
+    if args.require_all and not receipt['cold_path_reached']:
+        print('REQUIRED cold path $0113A6 was not reached', file=sys.stderr)
+        return 3
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

@@ -1,18 +1,18 @@
 ; Shadowrun (Sega CD, Compile, 1996) -- SRUN_S.PRG tile expansion
 ;
 ; Canonical identity: SRUN_S.PRG [0x13A6, 0x13F0), LBA 82
-; CPU/load mapping:    Sub-CPU 68000; Program-RAM base $000000 (headerless PRG)
-; Runtime range:      $0013A6-$0013F0
-; Entry evidence:      the calls at $001394 and $00139C in the matched
-;                      record expander at $0012D2 invoke it.
+; CPU/load mapping:    Sub-CPU 68000; Program-RAM base $010000
+; Runtime range:      $0113A6-$0113F0
+; Entry evidence:      the calls at $011394 and $01139C in the matched
+;                      record expander at $0112D2 invoke it.
 ;
-; The routine masks D0 to a byte, indexes 16-byte records at $5C000, and
-; expands each of 16 source bytes into eight four-bit pixels, storing 16
-; longwords at A3. Each source bit selects a nibble source from $111A0 or
-; $1119E/$111A2. The tile format, palette storage and callers' meanings
-; remain unverified.
+; The routine masks D0 to a byte, indexes 16-byte records at $5C000 (outside
+; the 16 KiB module), and expands each of 16 source bytes into eight four-bit
+; pixels, storing 16 longwords at A3. Each source bit selects a nibble source
+; from $111A0 or $1119E/$111A2. The tile format, palette storage and callers'
+; meanings remain unverified.
 
-        org     $0013a6
+        org     $0113a6
 
 tile_table              equ     $0005c000
 tile_stride             equ     $10
@@ -50,6 +50,6 @@ tile_expand:
         rts
 
 tile_expand_end:
-        ifne    tile_expand_end-$0013f0
+        ifne    tile_expand_end-$0113f0
         fail    "SRUN_S tile expansion size/layout changed"
         endif
