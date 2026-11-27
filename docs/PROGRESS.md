@@ -251,3 +251,9 @@ Next: continue the sequence-unique SRUN_M.PRG candidates +0x0436 and +0x0220; ru
 State: enrolled `SRUN_M.PRG` +0x0436 (34 bytes), the startup counter initialization called at +0x52.
 Evidence: exact source and complete five-instruction mnemonic/size sequence unique among 44 game executables; static gate receipt `34741228…` with 1,356 authored bytes and 190,427,828 non-target bytes; canonical ISO hash; 90 tests pass.
 Next: continue the sequence-unique SRUN_M.PRG candidates +0x0220 and +0x0458; runtime proof still covers only the historical pilot.
+
+## 2026-11-27 — eighth function matched in SRUN_M.PRG
+
+State: enrolled `SRUN_M.PRG` +0x0220 [0x220,0x2D8) (184 bytes), the two-path startup initialization called at +0x30.
+Evidence: the queue's linear 88-byte extent stopped at the first RTS; the branch at +0x228 reaches the second path, and the corrected 184-byte extent is exact-unique with a unique 38-instruction sequence. Static gate receipt `a87654cf…` with 1,540 authored bytes and 190,427,644 non-target bytes.
+Next: continue `SRUN_M.PRG +0x0458` and the remaining `SRUN_S.PRG` sequence-unique candidates; runtime proof still covers only the historical pilot.
