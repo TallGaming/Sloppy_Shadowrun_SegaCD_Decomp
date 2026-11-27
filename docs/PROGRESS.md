@@ -275,3 +275,9 @@ Next: continue `SRUN_S.PRG +0x166`, `+0x314`, `+0x12D2` and `+0x13A6`; runtime p
 State: enrolled `SRUN_S.PRG` +0x0166 [0x166,0x18C) (38 bytes), the SR-mode initialization wrapper called at +0x5E.
 Evidence: 38 exact bytes and a complete ten-instruction sequence unique among 44 game executables; static gate receipt `70dd4669…` with 1,766 authored bytes and 190,427,418 non-target bytes; 90 tests pass.
 Next: continue `SRUN_S.PRG +0x314`, `+0x12D2` and `+0x13A6`; runtime proof still covers only the historical pilot.
+
+## 2026-11-27 — SRUN_S CPU/load mapping verified
+
+`SRUN_S.PRG` is the Sub-CPU 68000 program, not a main-CPU module at `$00FF0000`. It is a headerless 16 KiB PRG that accesses the Sub-CPU gate-array registers `$FF8000-$FF81FF` and calls Program-RAM routines at `$5F10/$5F22/$5F3A`; the main-CPU modules carry a `$00FF0000` relocation header and access `$A1200E`. The two enrolled SRUN_S unit headers and the `agent.md` CPU rows now use `sub 68000`, Program-RAM base `$000000`. The re-based sources still assemble to the same 34 and 38 exact bytes. Runtime execution of SRUN_S remains unobserved.
+
+Next: continue `SRUN_S.PRG` `+0x314`, `+0x12D2` and `+0x13A6` with corrected extents and the exact-plus-sequence test.
