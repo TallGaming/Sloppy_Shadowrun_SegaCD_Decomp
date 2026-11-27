@@ -269,3 +269,9 @@ Next: continue the `SRUN_S.PRG` sequence-unique entries, then `SRUN_X.P`; runtim
 State: enrolled `SRUN_S.PRG` +0x0216 [0x216,0x238) (34 bytes), the exception-vector installer called at +0x16A.
 Evidence: 34 exact bytes and a complete five-instruction sequence unique among 44 game executables; the adjacent +0x18C clear loop was parked because its entire five-instruction sequence is shared with SRUN_M.PRG. Static gate receipt `b4c307a0…` with 1,728 authored bytes and 190,427,456 non-target bytes.
 Next: continue `SRUN_S.PRG +0x166`, `+0x314`, `+0x12D2` and `+0x13A6`; runtime proof still covers only the historical pilot.
+
+## 2026-11-27 — eleventh function matched in SRUN_S.PRG
+
+State: enrolled `SRUN_S.PRG` +0x0166 [0x166,0x18C) (38 bytes), the SR-mode initialization wrapper called at +0x5E.
+Evidence: 38 exact bytes and a complete ten-instruction sequence unique among 44 game executables; static gate receipt `70dd4669…` with 1,766 authored bytes and 190,427,418 non-target bytes; 90 tests pass.
+Next: continue `SRUN_S.PRG +0x314`, `+0x12D2` and `+0x13A6`; runtime proof still covers only the historical pilot.

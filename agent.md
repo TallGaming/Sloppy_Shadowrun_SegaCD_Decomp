@@ -4,7 +4,7 @@ Start with [the authoritative matching procedure](docs/definitions.md), check th
 
 ## Current matching checkpoint
 
-The 734-byte SRUN_A.P pilot passed the full gate in commit 551ddd6. It predates function-by-function logging. Historical vendor comparisons remain preservation evidence. Newly verified matches are listed here by function ID and dated log entry. Ten post-pilot functions are enrolled; the latest is SRUN_S.PRG +0x0216 (34 bytes).
+The 734-byte SRUN_A.P pilot passed the full gate in commit 551ddd6. It predates function-by-function logging. Historical vendor comparisons remain preservation evidence. Newly verified matches are listed here by function ID and dated log entry. Eleven post-pilot functions are enrolled; the latest is SRUN_S.PRG +0x0166 (38 bytes).
 
 ## Verified functions since the pilot
 
@@ -20,6 +20,7 @@ The 734-byte SRUN_A.P pilot passed the full gate in commit 551ddd6. It predates 
 | main 68000 | SRUN_M.PRG +0x0220 | 184 | [srun_m_startup_init_0220](src/units/srun_m_startup_init_0220.asm) |
 | main 68000 | SRUN_M.PRG +0x0458 | 154 | [srun_m_startup_fields_0458](src/units/srun_m_startup_fields_0458.asm) |
 | main 68000 | SRUN_S.PRG +0x0216 | 34 | [srun_s_vector_install_0216](src/units/srun_s_vector_install_0216.asm) |
+| main 68000 | SRUN_S.PRG +0x0166 | 38 | [srun_s_sr_init_0166](src/units/srun_s_sr_init_0166.asm) |
 
 The [2026-11-27 ledger](docs/pre-park-2026-11-27.md) records the attempts and gate. The [function inventory](reference/function_queue.json) lists additional discovered entries; ownership and coverage are reviewed separately.
 

@@ -76,6 +76,13 @@
       "file": "SRUN_S.PRG",
       "start": "0x216",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x18c",
+      "evidence": "src/units/srun_s_sr_init_0166.asm",
+      "file": "SRUN_S.PRG",
+      "start": "0x166",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -10765,18 +10772,6 @@
       "first_instruction": "btst.b",
       "kind": "direct_call_target",
       "offset": "0x124",
-      "ownership": "unknown",
-      "priority": 70
-    },
-    {
-      "evidence": [
-        "direct BSR/JSR target reached by bounded CFG",
-        "call_sites=0x5E"
-      ],
-      "file": "SRUN_S.PRG",
-      "first_instruction": "move.w",
-      "kind": "direct_call_target",
-      "offset": "0x166",
       "ownership": "unknown",
       "priority": 70
     },
