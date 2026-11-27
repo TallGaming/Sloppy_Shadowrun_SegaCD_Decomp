@@ -215,8 +215,14 @@ def build() -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, default=OUTPUT)
+    parser.add_argument("--check", action="store_true", help="verify the saved candidate inventory without rewriting it")
     args = parser.parse_args()
     result = build()
+    if args.check:
+        if not args.output.exists() or json.loads(args.output.read_text(encoding="utf-8")) != result:
+            parser.exit(1, "candidate inventory is stale; regenerate with python -m tools.build_function_queue\n")
+        print(f"candidate inventory current: {len(result['queue'])} entries")
+        return
     args.output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
     print(f"wrote {args.output}: {len(result['queue'])} entries across {len(result['coverage'])} files")
 

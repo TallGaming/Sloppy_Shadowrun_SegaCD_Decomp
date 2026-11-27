@@ -41,6 +41,13 @@
       "file": "SRUN_A.P",
       "start": "0x18c4",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x348",
+      "evidence": "src/units/srun_m_ram_clear_0310.asm",
+      "file": "SRUN_M.PRG",
+      "start": "0x310",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -10370,18 +10377,6 @@
       "first_instruction": "cmpi.w",
       "kind": "direct_call_target",
       "offset": "0x220",
-      "ownership": "unknown",
-      "priority": 70
-    },
-    {
-      "evidence": [
-        "direct BSR/JSR target reached by bounded CFG",
-        "call_sites=0x23C"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "lea.l",
-      "kind": "direct_call_target",
-      "offset": "0x310",
       "ownership": "unknown",
       "priority": 70
     },

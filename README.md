@@ -8,7 +8,7 @@ This repository tracks a native-Windows, source-first reconstruction of the Japa
 
 VERIFIED: reference filenames, sizes, hashes, MODE1/2048 geometry, WAV parameters, CUE layout, filesystem-declared sector count, 450 zero-sector tail, deterministic 1,211-file inventory, exact ignored extraction, pinned tools, the authored 734-byte pilot assembly match, and static rebuilt-disc identity are machine-checkable.
 
-PLANNED: runtime boot/pilot execution proof and the runtime-dependent full milestone gate. The pilot's game behavior remains unverified. The validated Japanese BIOS has reached its reset-vector stop in the separately derived true-headless debugger tool, but this is not game boot proof. C feasibility is a later per-unit decision; readable assembly remains valid where exactness requires it.
+The full natural gate reproduced the canonical ISO and observed execution of the 734-byte pilot. Execution coverage of the five later functions remains open. Start each session with the [tracked agent instructions](AGENTS.md) and the [documentation index](agent.md).
 
 ## Local setup
 

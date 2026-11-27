@@ -1,5 +1,11 @@
 # Shadowrun Sega CD matching project
 
+## Start a session
+
+Run commands from the tracked repository root (the directory containing this file and `reference/manifest.json`). On the original workstation the root is inside `WORKFOLDERAND REPRO`. Fresh clones use this same entry point. Run `python -m tools.doctor`, then read [the handoff](docs/HANDOFF.md), the tail of [progress](docs/PROGRESS.md), [status](docs/STATUS.md), [workflow section 0](docs/WORKFLOW.md), and [definitions](docs/definitions.md). The immutable reference and BIOS are local inputs. Create new verified bundles at the configured backup location and preserve existing bundles.
+
+The default matching worker is **GPT-5.6 Terra at medium effort**, with 10 active minutes per attempt. Check cumulative park counts before dispatch. Parks three through five require GPT-5.6 Terra max for 30 active minutes, then six or more require GPT-6.2 Astra max for 30 active minutes. Lead review is internal. Checkpoint updates go to the user at milestones.
+
 ## Goal
 
 Reconstruct the supplied Japanese *Shadowrun* Sega CD program code with exact component and whole-ISO matching. The supplied four-file dump is the fixed canonical reference. Preserve its filesystem layout and all 450 trailing zero sectors. This is a byte to byte maching decomp.
@@ -15,15 +21,24 @@ Reconstruct the supplied Japanese *Shadowrun* Sega CD program code with exact co
 
 ## Communication
 
-Be brief and technically exact. Report completed evidence or a concrete blocker, not routine narration.
+Be brief and technically exact. Report completed evidence or a concrete blocker, not routine narration. Every attempt still gets its dated log entry.
 
 ## Mandatory loop
 
 1. Read `docs/HANDOFF.md`, `docs/PROGRESS.md`, `docs/STATUS.md`, then `docs/WORKFLOW.md` section 0.
-2. Apply [definitions.md](docs/definitions.md) and check all dated pre-park logs before dispatch. Keep three actionable handoff priorities. Advance to the next eligible function immediately after each review.
-3. Run the proportionate verification gates. Never label PLANNED work VERIFIED. The suite command is `python -m unittest discover -s tests -q`.
+2. Apply [definitions.md](docs/definitions.md) revision 2 and check all dated pre-park logs before dispatch. Keep three actionable handoff priorities. Work continuously: after a match or a blocked attempt, log it and advance to the next eligible function. Do not pause for human confirmation.
+3. Run the proportionate verification gates. Never label PLANNED work VERIFIED. The suite command is `python -m unittest discover -s tests -q`. On a concluded NO_MATCH or PARTIAL, increment the park count and apply the revision 2 escalation: 3x the prior attempt length at park 3, then 120 active minutes per attempt after three further no-match attempts at that level.
 4. Update `docs/STATUS.md`, append a three-line entry to `docs/PROGRESS.md`, and update `docs/MATCHING.md` or `docs/STUCK.md` when applicable.
 5. Commit only coherent, verified changes. After a valid commit, create and verify a bundle in `D:\Shasowrun Sega CD Decomp\_backups`. Do not use a `verified-N` label until the pilot match and runtime gates pass.
+
+## Continuous operation
+
+- Default helper configuration: 5.6 Terra, medium effort.
+- Log every attempt in the dated pre-park log before dispatching the next. Never repeat a logged attempt without new evidence and a recorded reason.
+- Parks 0–2 use 10 active minutes. Park 3 escalates every later attempt to 3x the prior length (30 minutes). Three further no-match attempts at that level escalate every later attempt to 120 active minutes.
+- On MATCH: enroll the unit, update the index/status/progress and ledger, remove active working notes, then continue to the next eligible function.
+- On BLOCKED: log the category and retry trigger, continue with another eligible function, and retry when the trigger changes.
+- Stop only when every eligible function is matched or a hard external blocker prevents all remaining work.
 
 ## Documentation and scratch
 

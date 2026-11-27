@@ -235,3 +235,13 @@ Next: dispatch the next eligible pilot callee; runtime proof still covers only t
 State: matched `SRUN_A.P` +0x18C4 (76 bytes) after parking the two pilot callees +0x193E and +0x30E4 as shared templates.
 Evidence: component SHA-256 66e3b929… and its 17-instruction sequence are unique; static gate receipt e099636b… with 1,266 authored bytes and the canonical ISO hash; 59 tests pass.
 Next: work the remaining indirect table handlers; runtime proof still covers only the historical pilot.
+
+- State — 2026-11-27. Rechecked the five-function checkpoint with the full natural gate.
+- Evidence — The canonical ISO reproduced and the pilot trace contains 131 opcodes from frame 18,797. Revision-bound JSON is under `reference/receipts/2f31642914f86dd9c1e32e2fbfed1db30fd6cafb/`.
+- Next — Continue the dispatcher table audit and capture separate execution evidence for later functions.
+
+## 2026-11-27 — sixth function matched in SRUN_M.PRG
+
+State: enrolled `SRUN_M.PRG` +0x0310 (56 bytes), the startup RAM-clear routine called at +0x23C.
+Evidence: exact source and complete 16-instruction mnemonic/size sequence unique among 44 game executables; static gate receipt `aa6456f5…` with 1,322 authored bytes and 190,427,862 non-target bytes; canonical ISO hash; existing portable receipt set still verifies at `2f31642`.
+Next: continue the sequence-unique SRUN_M.PRG candidates +0x0436 and +0x0220; runtime proof still covers only the historical pilot.

@@ -6,9 +6,12 @@
 - Never report PLANNED work as VERIFIED.
 - Never reconstruct vendor-library bytes. Preserve suspected modules until provenance is resolved.
 - Keep authored source readable and commented. Exact byte matching has priority; document every awkward source/assembly form needed for it.
-- The lead uses the worker ladder and budgets in [definitions.md](definitions.md), reviews evidence, and immediately advances the queue. Function attempts, parks, and escalations go in the dated ledger indexed by [agent.md](../agent.md). A worker returns at its assigned checkpoint; the lead continues unattended.
+- The lead follows the selection, escalation and continuous-operation rules in [definitions.md](definitions.md), reviews evidence, and immediately advances the queue. Default helper configuration is 5.6 Terra at medium effort. Function attempts, parks, and escalations go in the dated ledger indexed by [agent.md](../agent.md). The lead never pauses for confirmation; a blocked function is logged and the next eligible function is dispatched.
+- Log every attempt with the revision 2 schema. Parks 0–2 use 10 active minutes. Park 3 escalates every later attempt to 3x the prior length (30 minutes). Three further no-match attempts at that level escalate every later attempt to 120 active minutes.
 
 Definition of done for the first milestone: manifest verification, reproducible inventory, exact pilot component, exact reinserted ISO, full canonical ISO hash, successful Japanese-BIOS boot, and trace evidence that the pilot executes.
+
+The manifest identifies enrolled ranges and their sources. The generated candidate inventory records discovered entries, including candidates of unknown ownership. Run `python -m tools.build_function_queue --check` after enrollment to detect stale discovery data. HANDOFF sets priorities; STATUS distinguishes verified results from open questions. The dated ledger preserves attempt history. A full runtime gate observes execution only for instructions captured by its hook.
 
 ## 1. Reference and inventory
 
@@ -20,7 +23,7 @@ Classify code as confirmed vendor, suspected vendor, game-authored, or unknown. 
 
 ## 3. Per-unit source loop
 
-Confirm boundaries and references; write readable source/data; build with a pinned command; compare exact bytes; explain mismatches; update status. C is preferred later where feasible, but assembly is required when matching or architecture makes C unsuitable.
+Confirm boundaries and references; write readable source/data; build with a pinned command; compare exact bytes; explain mismatches; update status. C is preferred later where feasible, but assembly is required when matching or architecture makes C unsuitable. On MATCH, enroll and continue immediately. On NO_MATCH/PARTIAL, increment the park count, log the next hypothesis, and move to the next eligible function.
 
 ## 4. Reinsertion and exactness
 
@@ -33,3 +36,15 @@ Use the user-supplied Japanese BIOS outside Git. Run `python -m tools.runtime_pr
 ## 6. Git and records
 
 Commit coherent verified checkpoints. Update `docs/STATUS.md`, append exactly three progress lines, maintain three queued tasks, and record matching/stuck evidence. After each valid commit, create and verify a full bundle under the approved backup directory. Do not use `verified-N` tags until all relevant gates are satisfied.
+
+## Reviewing and publishing gate evidence
+
+Run `python -m tools.verify_receipts` from a full-history clone to check the committed evidence against its historical manifest and source. This check requires Git and Python. Reproducing the observations requires the pinned toolchain and configured local inputs.
+
+Commit the verified source and manifest first. Run `python -m tools.baseline gate` on that revision, then `python -m tools.verify_receipts --write-current`. Commit the resulting revision directory in the following checkpoint. The natural trace covers the historical pilot. Record execution evidence for another function only when the capture actually enters its range.
+
+## Coordinating function attempts
+
+Use one authoritative checkout for claims. Read the definitions, handoff and every dated pre-park log before selecting a target. Run `python -m tools.queue next` for a direct candidate. Check its bounds and provenance before treating it as game code. For table entries, record the pointer slot, resolved address and extent evidence. Keep suspected vendor code intact.
+
+Inspect `python -m tools.queue claim --help` for the claim fields. Claim before matching. Keep the attempt ID and owner through closure. Use `release` with a reason for an unused reservation. Use `close` for a concluded attempt, append the dated ledger entry, and verify the persisted count before assigning another worker. An interrupted owner requires reconciliation against the journal and working evidence before release. Independent clones do not share this lock.

@@ -4,7 +4,7 @@ Start with [the authoritative matching procedure](docs/definitions.md), check th
 
 ## Current matching checkpoint
 
-The 734-byte SRUN_A.P pilot passed the full gate in commit 551ddd6. It predates function-by-function logging. Historical vendor comparisons remain preservation evidence. Newly verified matches are listed here by function ID and dated log entry.
+The 734-byte SRUN_A.P pilot passed the full gate in commit 551ddd6. It predates function-by-function logging. Historical vendor comparisons remain preservation evidence. Newly verified matches are listed here by function ID and dated log entry. Six post-pilot functions are enrolled; the latest is SRUN_M.PRG +0x0310 (56 bytes).
 
 ## Verified functions since the pilot
 
@@ -15,6 +15,7 @@ The 734-byte SRUN_A.P pilot passed the full gate in commit 551ddd6. It predates 
 | main 68000 | SRUN_A.P +0x04BE | 70 | [srun_a_config_04be](src/units/srun_a_config_04be.asm) |
 | main 68000 | SRUN_A.P +0x034A | 198 | [srun_a_scene_initializer_034a](src/units/srun_a_scene_initializer_034a.asm) |
 | main 68000 | SRUN_A.P +0x18C4 | 76 | [srun_a_script_operand_18c4](src/units/srun_a_script_operand_18c4.asm) |
+| main 68000 | SRUN_M.PRG +0x0310 | 56 | [srun_m_ram_clear_0310](src/units/srun_m_ram_clear_0310.asm) |
 
 The [2026-11-27 ledger](docs/pre-park-2026-11-27.md) records the attempts and gate. The [function inventory](reference/function_queue.json) lists additional discovered entries; ownership and coverage are reviewed separately.
 
@@ -45,3 +46,11 @@ The [2026-11-27 ledger](docs/pre-park-2026-11-27.md) records the attempts and ga
 - [pre-park-2026-11-26.md](docs/pre-park-2026-11-26.md) — decisions, escalations, attempts, match evidence and retry conditions for 2026-11-26. Add a link on first use of each date. Append a match checkpoint above on every MATCH.
 
 - [pre-park-2026-11-27.md](docs/pre-park-2026-11-27.md) — resumed attempts, outcomes and retry conditions.
+
+## Shared matching records
+
+| Record | What it establishes | When to update |
+|---|---|---|
+| [Historical receipts](reference/receipts/) | Revision-bound component comparisons and natural pilot trace. | After an enrolled source checkpoint passes the full gate, follow [WORKFLOW.md](docs/WORKFLOW.md) to publish a new set. Preserve previous sets. |
+| [Candidate inventory](reference/function_queue.json) | Reproducible direct-control-flow candidates. | Regenerate when the inventory inputs change. Indirect entries require independent evidence. |
+| [Queue journal](config/function_queue_attempts.jsonl) and [claim state](config/function_queue_state.json) | Attempt ownership and outcomes in this shared checkout. | Use the queue commands for transitions. Add the interpretation and next hypothesis to the dated ledger. |
