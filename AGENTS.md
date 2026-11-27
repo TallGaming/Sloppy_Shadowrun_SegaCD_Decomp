@@ -38,6 +38,8 @@ The central index, definitions, and dated pre-park logs are approved. Other new 
 From the repository, or from any directory with the repository on `PYTHONPATH`:
 
 ```powershell
+python -m pip install -r requirements.txt
+python -m tools.doctor
 python -m tools.baseline verify
 python -m tools.baseline status
 python -m tools.baseline inventory
