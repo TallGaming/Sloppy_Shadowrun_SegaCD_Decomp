@@ -229,3 +229,9 @@ Next: continue the ledger and review disjoint game-authored candidates; keep sha
 State: enrolled `SRUN_A.P` +0x034A (198 bytes) and withheld the +0x1E78 transition routine as a shared template.
 Evidence: component SHA-256 5c8f9468… matches canonical bytes and the 34-instruction sequence is unique; static gate receipt da5a05ce… with 1,190 authored bytes and the canonical ISO hash; 59 tests pass.
 Next: dispatch the next eligible pilot callee; runtime proof still covers only the historical pilot.
+
+## 2026-11-27 — fifth function reached through the state table
+
+State: matched `SRUN_A.P` +0x18C4 (76 bytes) after parking the two pilot callees +0x193E and +0x30E4 as shared templates.
+Evidence: component SHA-256 66e3b929… and its 17-instruction sequence are unique; static gate receipt e099636b… with 1,266 authored bytes and the canonical ISO hash; 59 tests pass.
+Next: work the remaining indirect table handlers; runtime proof still covers only the historical pilot.
