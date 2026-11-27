@@ -1,5 +1,29 @@
 {
   "claims": {},
-  "closed": {},
+  "closed": {
+    "SRUN_M.PRG:[0x436,extent-pending)": {
+      "approach": "readable-68000-assembly; direct-call boundary at 0x458; exact-and-sequence-unique",
+      "at": "2026-11-27T14:43:16-05:00",
+      "attempt_id": "20261127-srun-m-0436-terra56m-01",
+      "canonical_target_sha256": "1d94af3fc0a472229fb8f6c665cc48c564dc34da0833b7fe661ff924ff3ece57",
+      "claimed_at": "2026-11-27T14:42:55-05:00",
+      "dedup_key": "1182e00cdf75c32e8b598e70fe33c1bd79888314332e7c9438ff8fc00e68165e",
+      "event": "CLOSE",
+      "evidence": "34 exact bytes and complete 5-instruction sequence unique; unit assembled and static gate passed",
+      "evidence_digest": "fc3fb18ad91f54df67894c2d0cb4f86b77440cc2001fd963df07759ee8d57218",
+      "function_id": "SRUN_M.PRG:[0x436,extent-pending)",
+      "hypothesis": "startup-counter-init-v1",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-5.6 Terra"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "959f2693434f4074d0c857b11ea03b207381e64a357c7ae41aec806a0ab96fb5",
+      "result": "MATCH",
+      "toolchain": "vasm-1.9a--Fbin--m68000--no-opt"
+    }
+  },
   "schema_version": 1
 }

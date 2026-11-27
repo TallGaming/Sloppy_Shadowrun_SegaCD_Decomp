@@ -245,3 +245,9 @@ Next: work the remaining indirect table handlers; runtime proof still covers onl
 State: enrolled `SRUN_M.PRG` +0x0310 (56 bytes), the startup RAM-clear routine called at +0x23C.
 Evidence: exact source and complete 16-instruction mnemonic/size sequence unique among 44 game executables; static gate receipt `aa6456f5…` with 1,322 authored bytes and 190,427,862 non-target bytes; canonical ISO hash; existing portable receipt set still verifies at `2f31642`.
 Next: continue the sequence-unique SRUN_M.PRG candidates +0x0436 and +0x0220; runtime proof still covers only the historical pilot.
+
+## 2026-11-27 — seventh function matched in SRUN_M.PRG
+
+State: enrolled `SRUN_M.PRG` +0x0436 (34 bytes), the startup counter initialization called at +0x52.
+Evidence: exact source and complete five-instruction mnemonic/size sequence unique among 44 game executables; static gate receipt `34741228…` with 1,356 authored bytes and 190,427,828 non-target bytes; canonical ISO hash; 90 tests pass.
+Next: continue the sequence-unique SRUN_M.PRG candidates +0x0220 and +0x0458; runtime proof still covers only the historical pilot.
