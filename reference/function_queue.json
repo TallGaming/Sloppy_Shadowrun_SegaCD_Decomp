@@ -83,6 +83,27 @@
       "file": "SRUN_S.PRG",
       "start": "0x166",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x386",
+      "evidence": "src/units/srun_s_table_init_0314.asm",
+      "file": "SRUN_S.PRG",
+      "start": "0x314",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x13a6",
+      "evidence": "src/units/srun_s_record_expand_12d2.asm",
+      "file": "SRUN_S.PRG",
+      "start": "0x12d2",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x13f0",
+      "evidence": "src/units/srun_s_tile_expand_13a6.asm",
+      "file": "SRUN_S.PRG",
+      "start": "0x13a6",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -10814,18 +10835,6 @@
     {
       "evidence": [
         "direct BSR/JSR target reached by bounded CFG",
-        "call_sites=0x176"
-      ],
-      "file": "SRUN_S.PRG",
-      "first_instruction": "move.w",
-      "kind": "direct_call_target",
-      "offset": "0x314",
-      "ownership": "unknown",
-      "priority": 70
-    },
-    {
-      "evidence": [
-        "direct BSR/JSR target reached by bounded CFG",
         "call_sites=0x12B0"
       ],
       "file": "SRUN_S.PRG",
@@ -10844,30 +10853,6 @@
       "first_instruction": "btst.b",
       "kind": "direct_call_target",
       "offset": "0x123C",
-      "ownership": "unknown",
-      "priority": 70
-    },
-    {
-      "evidence": [
-        "direct BSR/JSR target reached by bounded CFG",
-        "call_sites=0x165C"
-      ],
-      "file": "SRUN_S.PRG",
-      "first_instruction": "cmpi.w",
-      "kind": "direct_call_target",
-      "offset": "0x12D2",
-      "ownership": "unknown",
-      "priority": 70
-    },
-    {
-      "evidence": [
-        "direct BSR/JSR target reached by bounded CFG",
-        "call_sites=0x1394,0x139C"
-      ],
-      "file": "SRUN_S.PRG",
-      "first_instruction": "andi.l",
-      "kind": "direct_call_target",
-      "offset": "0x13A6",
       "ownership": "unknown",
       "priority": 70
     },

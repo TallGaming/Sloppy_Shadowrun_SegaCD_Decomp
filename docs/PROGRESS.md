@@ -281,3 +281,9 @@ Next: continue `SRUN_S.PRG +0x314`, `+0x12D2` and `+0x13A6`; runtime proof still
 `SRUN_S.PRG` is the Sub-CPU 68000 program, not a main-CPU module at `$00FF0000`. It is a headerless 16 KiB PRG that accesses the Sub-CPU gate-array registers `$FF8000-$FF81FF` and calls Program-RAM routines at `$5F10/$5F22/$5F3A`; the main-CPU modules carry a `$00FF0000` relocation header and access `$A1200E`. The two enrolled SRUN_S unit headers and the `agent.md` CPU rows now use `sub 68000`, Program-RAM base `$000000`. The re-based sources still assemble to the same 34 and 38 exact bytes. Runtime execution of SRUN_S remains unobserved.
 
 Next: continue `SRUN_S.PRG` `+0x314`, `+0x12D2` and `+0x13A6` with corrected extents and the exact-plus-sequence test.
+
+## 2026-11-27 — three SRUN_S functions enrolled
+
+State: enrolled SRUN_S +0x314 (114 bytes), +0x12D2 (212 bytes, corrected from the queue's 184-byte branch-target stop), and +0x13A6 (74 bytes); fourteen post-pilot units now cover 2,166 authored bytes.
+Evidence: exact bytes and complete sequences are unique; the static gate reproduces the canonical ISO with 190,427,018 non-target bytes (receipt 2c76095a2f29732e2c00d4adc4adcc2c3388f6ca98759ee6c58e1d2f2bd3c2c5); the queue is 950 entries.
+Next: continue with SRUN_X.P and the remaining queue; runtime trace still covers only the historical pilot.

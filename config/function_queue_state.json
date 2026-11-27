@@ -70,6 +70,52 @@
       "result": "MATCH",
       "toolchain": "vasm-1.9a--Fbin--m68000--no-opt"
     },
+    "SRUN_S.PRG:[0x12D2,extent-pending)": {
+      "approach": "corrected CFG extent through the 0x138A cold path; exact and full 55-instruction mnemonic/size sequence scan; boundary [0x12D2,0x13A6)",
+      "at": "2026-11-27T15:01:07-05:00",
+      "attempt_id": "20261127-srun-s-12d2-terra56m-01",
+      "canonical_target_sha256": "a32d4f383a6928111a8b365f055fe8414b78f1e07ef2156c62156f98accd9178",
+      "claimed_at": "2026-11-27T14:59:04-05:00",
+      "dedup_key": "f12736be1bc2baf827aeccfd274c82242609cc52401a5b6f8cd88cfaec0be594",
+      "event": "CLOSE",
+      "evidence": "212 exact bytes and complete 55-instruction sequence unique; corrected the 184-byte queue extent through the 0x138A cold path; unit assembled and static gate passed",
+      "evidence_digest": "a0635b936dca2a31f60e771051ab8a4ba1e1e87c7755333634d3531dd2645615",
+      "function_id": "SRUN_S.PRG:[0x12D2,extent-pending)",
+      "hypothesis": "srun-s-record-decode-v1",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-5.6 Terra"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "c6a380bc58dc61b8ea2904650f4b84db7bd840d847fc0be9c687921609bd26bc",
+      "result": "MATCH",
+      "toolchain": "vasm-1.9a--Fbin--m68000--no-opt"
+    },
+    "SRUN_S.PRG:[0x13A6,extent-pending)": {
+      "approach": "corrected CFG extent; exact and full 21-instruction mnemonic/size sequence scan; boundary [0x13A6,0x13F0)",
+      "at": "2026-11-27T15:01:07-05:00",
+      "attempt_id": "20261127-srun-s-13a6-terra56m-01",
+      "canonical_target_sha256": "ce4cb186ffbf4f02d3c9577a40edabe523c244620a22711ae1ec1f34f80739e5",
+      "claimed_at": "2026-11-27T14:59:04-05:00",
+      "dedup_key": "e595cbf626315e86246ca38666cb3661bd14bb51786d73a710435672909151f1",
+      "event": "CLOSE",
+      "evidence": "74 exact bytes and complete 21-instruction sequence unique; unit assembled and static gate passed",
+      "evidence_digest": "3cd7ed6260ee932232716b995f176e086098b97634caceb18bb00b2938d06c6b",
+      "function_id": "SRUN_S.PRG:[0x13A6,extent-pending)",
+      "hypothesis": "srun-s-expand-v1",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-5.6 Terra"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "bdfb8f68384023da05ef1fd3cde399bb1ac8b1bebfc3eff25327cf3e6eefa6d5",
+      "result": "MATCH",
+      "toolchain": "vasm-1.9a--Fbin--m68000--no-opt"
+    },
     "SRUN_S.PRG:[0x166,extent-pending)": {
       "approach": "exact and ten-instruction sequence scan; boundary [0x166,0x18C)",
       "at": "2026-11-27T14:53:41-05:00",
@@ -136,6 +182,29 @@
       "owner": "lead",
       "parks": 0,
       "receipt_sha256": "a40a6510f45b5eb3e1c61e70bd706bf13d0d6df227c5da0098e09dd917a8bad2",
+      "result": "MATCH",
+      "toolchain": "vasm-1.9a--Fbin--m68000--no-opt"
+    },
+    "SRUN_S.PRG:[0x314,extent-pending)": {
+      "approach": "corrected CFG extent; exact and full 23-instruction mnemonic/size sequence scan; boundary [0x314,0x386)",
+      "at": "2026-11-27T15:01:07-05:00",
+      "attempt_id": "20261127-srun-s-0314-terra56m-01",
+      "canonical_target_sha256": "a55f712b387ec0c7c37f9428c93329af4aea006728f1e260eff5ef3aa9f6c1c4",
+      "claimed_at": "2026-11-27T14:59:04-05:00",
+      "dedup_key": "8ee9e9ce29dcefbc0ff2fb9b30dd8ca9ce1552d81aabc7fba269c56bab3c1d7e",
+      "event": "CLOSE",
+      "evidence": "114 exact bytes and complete 23-instruction sequence unique; unit assembled and static gate passed",
+      "evidence_digest": "f575a0de7807d0aab5a573d760443ec6f2d0ce4e9aec8a9842d24092b2fc8cbb",
+      "function_id": "SRUN_S.PRG:[0x314,extent-pending)",
+      "hypothesis": "srun-s-init-table-v1",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-5.6 Terra"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "37fd6250b576e6740925bcad01c71d5461781092da30c400f06225558029ef46",
       "result": "MATCH",
       "toolchain": "vasm-1.9a--Fbin--m68000--no-opt"
     }
