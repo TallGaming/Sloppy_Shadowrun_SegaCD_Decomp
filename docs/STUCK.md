@@ -1,5 +1,7 @@
 # Stuck and unresolved
 
+For current function matching, follow [definitions.md](definitions.md) and use the [document and attempt-log index](../agent.md).
+
 | Item | State | Evidence needed | Next safe action |
 |---|---|---|---|
 | `MSCDM.BIN` provenance | A complete 168-byte routine and corresponding gated call sites match Robo Aleste; a 27-byte numeric run matches Final Fight CD, but supplier and whole-module origin remain unknown | Attributable original source or independently established driver provenance and boundaries | Preserve entire module; cross-title reuse does not prove supplier |

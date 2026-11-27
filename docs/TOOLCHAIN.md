@@ -1,5 +1,7 @@
 # Toolchain
 
+For current function matching, follow [definitions.md](definitions.md) and use the [document and attempt-log index](../agent.md).
+
 ## VERIFIED active tools
 
 - `vasmm68k_mot.exe` reports vasm 1.9a, M68k backend 2.5a, Motorola syntax 3.15d, and binary output 2.1. The active flat-binary invocation is `-Fbin -m68000 -no-opt`. Executable SHA-256: `5e6203179a14b4750158f7c8342e284e3e228cfeed6b1f7ca47599ec49437d65`.

@@ -1,5 +1,7 @@
 # Build-flag evidence
 
+For current function matching, follow [definitions.md](definitions.md) and use the [document and attempt-log index](../agent.md).
+
 ## VERIFIED assembler selection
 
 The selected flat-binary flags are `-Fbin -m68000 -no-opt`. A 34-byte fixture at `org $1000` independently checks short and word branches, PC-relative access including zero displacement, absolute word and long operands, and the reversed predecrement MOVEM mask. Its expected-byte SHA-256 is `5544f1918dfe067f3fed638025047841d15c06a33bcb26657e665d67bf9d5492`.

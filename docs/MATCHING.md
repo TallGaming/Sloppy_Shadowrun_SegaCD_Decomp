@@ -1,5 +1,7 @@
 # Matching notes
 
+For current function matching, follow [definitions.md](definitions.md) and use the [document and attempt-log index](../agent.md).
+
 1. The canonical target is the supplied file set, not a hypothetical normalized disc. Preserve the 450 zero sectors after the ISO9660-declared volume.
 2. Compare the rebuilt pilot component first, then its exact reinserted location, then the entire 190,429,184-byte ISO.
 3. The pilot contains interleaved code and tables. Preserve the reviewed span map in `reference/manifest.json`; never linear-disassemble its data tables as code.

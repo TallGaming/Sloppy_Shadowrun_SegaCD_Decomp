@@ -1,5 +1,7 @@
 # Reference
 
+For current function matching, follow [definitions.md](definitions.md) and use the [document and attempt-log index](../agent.md).
+
 The canonical inputs remain outside Git at the path configured in ignored `config/local.paths.json`. `reference/manifest.json` is the tracked machine-readable record; `python -m tools.baseline verify` checks it.
 
 | File role | Bytes | SHA-256 |

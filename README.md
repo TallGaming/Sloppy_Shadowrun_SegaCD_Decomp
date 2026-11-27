@@ -1,5 +1,7 @@
 # Shadowrun Sega CD exact-matching project
 
+For current function matching, follow [definitions.md](docs/definitions.md) and use the [document and attempt-log index](agent.md).
+
 This repository tracks a native-Windows, source-first reconstruction of the Japanese Compile release of *Shadowrun* for Sega CD. The fixed reference is the user-supplied ISO/WAV/CUE set outside Git. Raw-disc provenance is unresolved; the supplied files themselves are canonical for matching.
 
 ## Current state

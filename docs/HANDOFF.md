@@ -6,9 +6,9 @@ Full static and natural runtime gates are committed as `551ddd6`, with verified 
 
 ## Queue — exactly three tasks
 
-1. Continue the embedded vendor audit with attributable source or targeted shared-code boundary evidence; preserve suspected modules.
-2. Assess C feasibility per game-authored unit while retaining assembly wherever exact matching requires it.
-3. Choose the next bounded game-authored unit after provenance and boundary review; verify component and full-disc matching.
+1. Select the next eligible function under [definitions.md](definitions.md) after checking every dated pre-park log. Start with evidenced game-specific callees of the verified pilot.
+2. Continue discovery and boundary checks for other executable files while candidates are parked; preserve suspected libraries and revisit blockers on their logged trigger.
+3. Verify each accepted unit through component and reintegration checks, update the ledger and central index, then dispatch the next function.
 
 ## Fixed paths
 

@@ -6,8 +6,7 @@
 - Never report PLANNED work as VERIFIED.
 - Never reconstruct vendor-library bytes. Preserve suspected modules until provenance is resolved.
 - Keep authored source readable and commented. Exact byte matching has priority; document every awkward source/assembly form needed for it.
-- Use exactly one `gpt-5.6-sol` worker and coordinator review for each step; no additional workers.
-- Stop after the assigned checkpoint. New scope or external artifacts require explicit direction.
+- The lead uses the worker ladder and budgets in [definitions.md](definitions.md), reviews evidence, and immediately advances the queue. Function attempts, parks, and escalations go in the dated ledger indexed by [agent.md](../agent.md). A worker returns at its assigned checkpoint; the lead continues unattended.
 
 Definition of done for the first milestone: manifest verification, reproducible inventory, exact pilot component, exact reinserted ISO, full canonical ISO hash, successful Japanese-BIOS boot, and trace evidence that the pilot executes.
 

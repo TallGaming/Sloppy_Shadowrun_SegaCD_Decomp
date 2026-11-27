@@ -1,5 +1,7 @@
 # Progress
 
+For current function matching, follow [definitions.md](definitions.md) and use the [document and attempt-log index](../agent.md).
+
 ## 2026-11-09 — repository foundation
 
 State: created and staged the fixed tracking set, manifest, ignored local paths, and baseline CLI.
@@ -209,3 +211,9 @@ Next: coordinator reviews branch decoding, caller correspondence, and static-ver
 State: coordinator accepted the bounded static routine and caller mapping without assigning a supplier or whole-driver boundary.
 Evidence: 168 shared bytes decode to 57 graph-reachable instructions with 12 conditional branches, no unconditional branches and six returns; all 53 tests pass.
 Next: commit and verify a full bundle, then continue the evidence-driven vendor-boundary audit.
+
+## 2026-11-26 — continuous function matching
+
+State: introduced revision 1 of the matching procedure and dated ledger.
+Evidence: central index links the procedure and logs; pilot and vendor audit remain historical evidence.
+Next: verify and log the first eligible game-authored function.

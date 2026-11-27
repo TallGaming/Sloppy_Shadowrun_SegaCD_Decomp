@@ -12,7 +12,7 @@ On native Windows: inventory the fixed reference; reconstruct a meaningful game-
 - Reject `MSCDS.BIN` as the pilot; preserve it as suspected vendor code.
 - Identify and preserve all Sega, Compile, and third-party libraries, including embedded ranges. Do not reconstruct vendor code.
 - Prefer human-readable, well-commented authored C later where feasible. Use assembly where exact matching requires it and explain awkward forms.
-- Use one `gpt-5.6-sol` worker and coordinator review per implementation step.
+- Use the continuous function-matching procedure, model ladder and review process in [definitions.md](definitions.md). The pilot gates below record the foundational milestone.
 
 ## Staged gates
 

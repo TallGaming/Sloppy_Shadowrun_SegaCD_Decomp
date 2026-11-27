@@ -1,5 +1,7 @@
 # Binary layout
 
+For current function matching, follow [definitions.md](definitions.md) and use the [document and attempt-log index](../agent.md).
+
 ## Reference geometry
 
 - Data track: MODE1/2048, 92,983 sectors, 190,429,184 bytes.

@@ -1,5 +1,7 @@
 # Status
 
+For current function matching, follow [definitions.md](definitions.md) and use the [document and attempt-log index](../agent.md).
+
 ## VERIFIED
 
 - Supplied four-file reference set is canonical for this project; raw-disc provenance is unresolved.
