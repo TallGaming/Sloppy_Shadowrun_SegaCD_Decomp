@@ -162,6 +162,29 @@
       "result": "BLOCKED",
       "toolchain": "capstone-5.0.7"
     },
+    "SRUN_A.P:[0x4312,extent-pending)": {
+      "approach": "RTS-bounded 14-byte range and exact/full instruction sequence scan of 46 executable modules",
+      "at": "2026-11-28T13:41:38-05:00",
+      "attempt_id": "20261128-srun-a-4312-luna6m-01",
+      "canonical_target_sha256": "e2bed1921ad88f005810722239bff0fc41004ce8469d37d8451a865467c8f10e",
+      "claimed_at": "2026-11-28T13:41:31-05:00",
+      "dedup_key": "fa6c555e81b677a039cdbfca50315adc119aaeda4e92376b6496f40f7dcc4cb7",
+      "event": "CLOSE",
+      "evidence": "BLOCKED: 14-byte interrupt-mask wrapper exact sequence occurs at 129 locations across COM overlays and SRUN modules; generic wrapper reuse does not establish authorship.",
+      "evidence_digest": "cd16399a581d0bbd392b267fb42fc39f665dcd706ab15c5b38f5795a28cf4b3a",
+      "function_id": "SRUN_A.P:[0x4312,extent-pending)",
+      "hypothesis": "srun-a-interrupt-mask-wrapper-shared",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "BLOCKED",
+      "toolchain": "capstone-5.0.7"
+    },
     "SRUN_A.P:[0x53A,extent-pending)": {
       "approach": "bounded RTS extent; exact-byte and complete mnemonic-size scan across 46 executable modules",
       "at": "2026-11-28T13:19:20-05:00",

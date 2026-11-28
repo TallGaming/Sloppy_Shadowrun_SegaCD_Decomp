@@ -47,4 +47,4 @@ A read-only GPT-6 Luna medium audit resolved the `COM_10.P +0x102` candidate bou
 
 ## Active dispatch
 
-`SRUN_A.P +0x53A`, `+0x1910`, `+0x30A6`, `+0x4016`, `+0x405A`, `+0x4062`, `+0x419C`, and `+0x42C4` are BLOCKED on shared-template or ownership evidence, each with zero parks and a retry trigger in the November 28 ledger. After checking all dated logs, select `SRUN_A.P +0x4312` as the next unattempted direct target, called from `+0x3DA` and `+0x484`. Verify its boundary and ownership, then use the tier assigned by its park count.
+`SRUN_A.P +0x53A`, `+0x1910`, `+0x30A6`, `+0x4016`, `+0x405A`, `+0x4062`, `+0x419C`, `+0x42C4`, and `+0x4312` are BLOCKED on shared-template or ownership evidence, each with zero parks and a retry trigger in the November 28 ledger. After checking all dated logs, select the adjacent distinct target `SRUN_A.P +0x4320`; inventory records caller `+0x4316`. Confirm the range begins after the blocked wrapper, then verify ownership and use the tier assigned by its park count.
