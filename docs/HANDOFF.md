@@ -72,3 +72,8 @@ This comparison corrected the historical `SRUN_A.P +0x30E4` entry: its exact byt
 ## 2026-11-28 queue follow-up
 
 `COM_10.P +0x9004` is DEDUP_SKIPPED at zero parks. Its 50-byte true span `[0x9004,0x9036)` is identical to `SRUN_A.P +0x4D90`. All three callers resolve to this overlay routine: absolute `$FF9004` at +0x92/+0xC6 maps to file offset +0x9004 under the main overlay base `$FF0000`, and BSR.W +0x2D74 also targets +0x9004. The earlier scan found 35 exact copies and 43 aligned instruction signatures, so no broad scan was repeated. The calls are not BIOS calls. See [LAYOUT](LAYOUT.md) and the dated ledger. Next candidate: `COM_10.P +0x9054`; check logs and claim before analysis.
+
+
+## 2026-11-28 queue follow-up
+
+`COM_10.P +0x9054` is DEDUP_SKIPPED at zero parks. Its 22-byte span `[0x9054,0x906A)` exactly matches `SRUN_A.P +0x4DE0`; it ends in a tail jump to `$FFE000`. Caller +0x116 is an absolute `$FF9054` call, which maps to this overlay offset under base `$FF0000`. The earlier scan found 43 copies/signature starts, so no broad scan was repeated. Next candidate: `COM_10.P +0x906A`; check dated logs and claim before analysis.

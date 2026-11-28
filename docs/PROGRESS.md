@@ -437,3 +437,8 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State — 2026-11-28. `COM_10.P +0x9004` closed as DEDUP_SKIPPED with zero parks; true extent `[0x9004,0x9036)`, 50 bytes, SHA-256 `e187642c787b84c65f9e39aa1d477c5b219e8eb6d01c43aa49581271b0ba7e88`, exactly matches `SRUN_A.P +0x4D90`.
 - Evidence — RTS +0x9034 and all three callers were verified: absolute JSRs at +0x92/+0xC6 to `$FF9004` map to overlay offset +0x9004 under base `$FF0000`; BSR.W +0x2D74 also targets +0x9004. The prior scan found 35 exact copies and 43 aligned signature starts. The absolute calls are overlay calls, not BIOS calls.
 - Next — Queue selects `COM_10.P +0x9054`; check dated logs and claim before analysis. Preserve suspected shared/vendor code.
+
+
+- State — 2026-11-28. `COM_10.P +0x9054` closed as DEDUP_SKIPPED with zero parks; 22 bytes `[0x9054,0x906A)`, SHA-256 `0016c5f3a9cc9b117dd45f647eb5ba14b45ebc0e2ca3526ff2bec866f821f682`, exactly equal to `SRUN_A.P +0x4DE0`.
+- Evidence — Tail JMP `$FFE000` at +0x9064 defines the boundary; absolute caller +0x116 maps `$FF9054` to overlay offset +0x9054. Prior 46-input scan found 43 exact copies and aligned four-instruction signatures. No new ownership evidence.
+- Next — Check dated logs and claim `COM_10.P +0x906A`; preserve suspected shared/runtime bytes.
