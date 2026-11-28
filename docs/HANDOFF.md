@@ -87,3 +87,8 @@ This comparison corrected the historical `SRUN_A.P +0x30E4` entry: its exact byt
 ## 2026-11-28 queue follow-up
 
 `COM_10.P +0x90A8` is DEDUP_SKIPPED at zero parks. The provisional EOF tail was corrected to 46 bytes `[0x90A8,0x90D6)`, exactly matching `SRUN_A.P +0x4E34`; RTS +0x90D4 and caller +0x9072 were verified. The previous scan already found 43 copies/signature starts, so no broad scan was repeated. The next queue candidate is `COM_11.P +0x0102`; check prior logs and claim before analysis.
+
+
+## 2026-11-28 queue follow-up
+
+`COM_11.P +0x0102` is DEDUP_SKIPPED with zero parks; it is byte-identical to the previously screened `COM_10.P +0x0102` 32-byte handler. Its BSR.W caller +0x0030 and RTS +0x0120 were verified. The previous scan found the body at 30 COM offsets and its seven-instruction template at 40 locations; no scan was repeated. Next candidate: `COM_11.P +0x0122`; check dated logs and claim before analysis.

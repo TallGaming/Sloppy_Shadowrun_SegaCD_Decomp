@@ -452,3 +452,8 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State — 2026-11-28. `COM_10.P +0x90A8` closed DEDUP_SKIPPED at zero parks after correcting the EOF window to `[0x90A8,0x90D6)`, 46 bytes, SHA-256 `98c74709841519ed62f56d575bf4691d8c0898fcb94cdd8a6aa3231f5f422170`.
 - Evidence — Exact alias of `SRUN_A.P +0x4E34`; RTS +0x90D4 and caller +0x9072 verified. Prior scan found 43 copies and aligned 17-instruction signatures. No new ownership evidence.
 - Next — Queue selects `COM_11.P +0x0102`; check dated logs and claim before analysis.
+
+
+- State — 2026-11-28. `COM_11.P +0x0102` closed DEDUP_SKIPPED at zero parks; 32 bytes `[0x0102,0x0122)`, SHA-256 `2cd3d5a0f7b9d04385ca9c10cc05a934b580e1524dc58b77b65f7800fda05c90`, exactly matches screened `COM_10.P +0x0102`.
+- Evidence — Inventory hash, BSR.W caller +0x0030 and RTS +0x0120 were checked. The prior scan found 30 exact COM copies and 40 aligned templates; this alias adds no ownership evidence.
+- Next — Check dated logs and claim `COM_11.P +0x0122` before analysis.

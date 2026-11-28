@@ -477,6 +477,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7"
     },
+    "COM_11.P:[0x102,extent-pending)": {
+      "approach": "claim provisional [0x0102,0x0122); compare against previously screened COM_10.P [0x0102,0x0122); decode to the true boundary, verify caller +0x0030, and stop without a broad scan if the prior body is identical; preserve suspected shared overlay support",
+      "at": "2026-11-28T16:54:23-05:00",
+      "attempt_id": "20261128-com11-0102-luna6m-01",
+      "canonical_target_sha256": "2cd3d5a0f7b9d04385ca9c10cc05a934b580e1524dc58b77b65f7800fda05c90",
+      "claimed_at": "2026-11-28T16:52:55-05:00",
+      "dedup_key": "b10d928fa37b755e5940a8b90d462fbcc6ef1a5dd655b683ebb47d3e7e59ff74",
+      "event": "CLOSE",
+      "evidence": "COM_11.P [0x0102,0x0122) is byte-for-byte equal to the previously screened COM_10.P [0x0102,0x0122): 32 bytes, SHA-256 2cd3d5a0f7b9d04385ca9c10cc05a934b580e1524dc58b77b65f7800fda05c90. COM_11.P full-file length/SHA matches reference/inventory.json. Capstone confirms caller +0x0030 is BSR.W to +0x0102 and RTS +0x0120 ends the function. The prior COM_10 audit found this body at 30 COM overlay offsets and the seven-instruction template at 40 starts; it did not enumerate filenames, and this direct comparison confirms COM_11.P is an exact member. No new attribution evidence; close DEDUP_SKIPPED with zero parks, preserve bytes and do not decompile.",
+      "evidence_digest": "35eb9b6c4cf9191f3c0453b8a13d18fe0a8c0e0e64840ca05d8540dcf26bca39",
+      "function_id": "COM_11.P:[0x102,extent-pending)",
+      "hypothesis": "com11-0102-equals-com10-0102",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
