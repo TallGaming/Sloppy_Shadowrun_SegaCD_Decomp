@@ -265,3 +265,6 @@ COM_13.P +0x0102 is an exact 32-byte alias of the screened shared COM handler in
 
 
 COM_13.P +0x0122 is an exact 204-byte alias of the screened shared COM setup routine in COM_10.P, COM_11.P and COM_12.P (SHA-256 `b70bc2185edf70cdcfbae5d6ec83e651f3f0df3364b04cd196caf62bd1e6d903`). Caller +0x0040 and RTS +0x01EC were verified; the boundary ends at +0x01EE. Attempt `20261128-com13-0122-luna6m-01` closed `DEDUP_SKIPPED`; it adds no match or park. Preserve pending provenance evidence.
+
+
+COM_13.P +0x0224 is an exact 30-byte alias of the screened shared status loop in COM_10.P, COM_11.P, COM_12.P and SRUN_A.P +0x053A (SHA-256 `7a95cf1b1c46d62b3f261c86f3df627a15f084c9e53ffc2205cc1edda1857d12`). Its eight callers and RTS +0x0240 were verified. Attempt `20261128-com13-0224-luna6m-01` closed `DEDUP_SKIPPED`; it adds no match or park. Preserve pending provenance evidence.
