@@ -350,6 +350,33 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7"
     },
+    "COM_10.P:[0x3B7E,extent-pending)": {
+      "approach": "claim provisional [0x3B7E,0x9004); decode all reachable control-flow paths to the actual boundary; verify caller +0x88; check prior exact routines before scanning; then compare exact bytes and correctly aligned full instruction-size signatures across the verified executable inputs; preserve suspected library/vendor code",
+      "at": "2026-11-28T16:30:14-05:00",
+      "attempt_id": "20261128-com10-3b7e-luna6m-01",
+      "boundary": "[0x3B7E,0x3BE8)",
+      "canonical_target_sha256": "ffd89fc35a85e4dfa406444d929a576c2a4cecfdd51503744e32f1c82c30df5a",
+      "claimed_at": "2026-11-28T16:23:31-05:00",
+      "correction": "The initial claim window extended to +0x9004. Control-flow decoding ends at RTS +0x3BE6; corrected function extent is [0x3B7E,0x3BE8). The previously reported SRUN_A +0x30E4 template count is corrected by this aligned 27-instruction scan.",
+      "dedup_key": "68ceb61ddb6de31a2374d08e112da4efe49236dae681baf7a1e8bc2237443977",
+      "event": "CLOSE",
+      "evidence": "Verified true extent [0x3B7E,0x3BE8), 106 bytes, SHA-256 ffd89fc35a85e4dfa406444d929a576c2a4cecfdd51503744e32f1c82c30df5a; RTS at +0x3BE6. BNE +0x3B84 reaches +0x3BC6; BPL +0x3BA2 and BNE +0x3BAC skip the callback; DBRA +0x3BC2 loops to +0x3B9E. Caller +0x88 is JSR PC-relative to +0x3B7E. All 46 executable inputs match inventory length/SHA. Exact body occurs in 30 COM overlays. Correctly aligned 27-instruction signature occurs at 34 locations: those 30 COM overlays, COM_50.P +0x3BCE, SRUN_A.P +0x30E4, SRUN_M.PRG +0x51C8 and SRUN_X.P +0x232C. The body is not byte-identical to SRUN_A.P [0x30E4,0x314E); its exact bytes remain unique. This corrects the earlier report for SRUN_A +0x30E4 that said 29 instructions at 32 COM overlays; the signature is 27 instructions at 34 locations. Shared COM support is indicated, but authorship and supplier remain unresolved, not confirmed Sega. PARTIAL, parks 0 to 1; preserve bytes and do not decompile.",
+      "evidence_digest": "f63f4dabded124d6cac5fcd1f9a6350fbe64dcd2abc9b27c746bb9b87bd40f79",
+      "function_id": "COM_10.P:[0x3B7E,extent-pending)",
+      "hypothesis": "com10-3b7e-boundary-and-ownership",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "provisional_sha256": "f148264e58c09f10305d7aee1513090a921f8aa2c0340455c8833eddd5dc6977",
+      "provisional_span": "[0x3B7E,0x9004)",
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "PARTIAL",
+      "toolchain": "capstone-5.0.7"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",

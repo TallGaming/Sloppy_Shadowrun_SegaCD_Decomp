@@ -60,3 +60,10 @@ The earlier `SRUN_A.P +0x4BBC` entry remains BLOCKED with zero parks, but its re
 ## 2026-11-28 queue follow-up
 
 `COM_10.P +0x3B40` is closed as DEDUP_SKIPPED: it is byte-for-byte identical to the previously screened 62-byte initializer at `SRUN_A.P +0x30A6` (SHA-256 `e79c050eecd09b092f199b5c29589b12c36663ba62ec97a8f025e750a3714121`). Its three BSR.W callers were confirmed. The earlier scan found 34 copies and 35 aligned signatures, so no new broad scan was needed and the park count stays zero. The next queue candidate is `COM_10.P +0x3B7E`. Check all dated logs, claim before analysis, and use a provisional window through the next listed same-file candidate.
+
+
+## 2026-11-28 queue follow-up
+
+`COM_10.P +0x3B7E` is PARTIAL at park 1. Its true extent is `[0x3B7E,0x3BE8)`, 106 bytes; the caller at +0x88 and all branches/returns were verified. The exact body appears in 30 COM overlays; an aligned 27-instruction signature appears at 34 locations, including COM_50.P and SRUN_A/M/X. Ownership and supplier remain unresolved, so preserve the bytes and do not decompile them.
+
+This comparison corrected the historical `SRUN_A.P +0x30E4` entry: its exact bytes remain unique, but the aligned signature is 27 instructions at 34 locations, not 29 instructions at 32 COM overlays. The original BLOCKED outcome and zero parks remain. See the dated ledger and [STUCK](STUCK.md). The next candidate is `COM_10.P +0x9004`; check the logs and claim it before analysis.

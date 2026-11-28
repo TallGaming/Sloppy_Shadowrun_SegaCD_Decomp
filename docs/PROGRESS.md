@@ -427,3 +427,8 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State — 2026-11-28. `COM_10.P +0x3B40` was closed as DEDUP_SKIPPED with zero parks; it is the exact 62-byte alias of `SRUN_A.P [0x30A6,0x30E4)`, SHA-256 `e79c050eecd09b092f199b5c29589b12c36663ba62ec97a8f025e750a3714121`.
 - Evidence — Full-file inventory hashes and all three BSR.W callers (+0xB6,+0x102,+0x17C) were confirmed. The prior all-input scan found 34 exact copies and 35 aligned 15-instruction signatures. This adds no authorship evidence.
 - Next — Check the dated logs and claim `COM_10.P +0x3B7E`; preserve the shared bytes.
+
+
+- State — 2026-11-28. `COM_10.P +0x3B7E` is PARTIAL at park 1; true extent `[0x3B7E,0x3BE8)`, 106 bytes, SHA-256 `ffd89fc35a85e4dfa406444d929a576c2a4cecfdd51503744e32f1c82c30df5a`.
+- Evidence — JSR caller +0x88 and all branch/return targets were checked. Exact body appears in 30 COM overlays; the aligned 27-instruction signature appears at 34 locations, including COM_50 and SRUN_A/M/X. This corrects the previous `SRUN_A.P +0x30E4` report: its exact bytes remain unique, but its aligned signature is 27 instructions at 34 locations, not 29 at 32 COM overlays. Ownership remains unresolved.
+- Next — Queue selects `COM_10.P +0x9004`; check dated logs and claim it before analysis. Preserve suspected shared/vendor code.
