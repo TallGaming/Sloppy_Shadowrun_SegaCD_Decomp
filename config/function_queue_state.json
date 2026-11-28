@@ -74,6 +74,33 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7"
     },
+    "COM_10.P:[0x15AA,extent-pending)": {
+      "approach": "claim provisional [0x15AA,0x2D12); bound the real function through its return and verify caller +0x84; hash exact extent and compare exact bytes/aligned instruction-size signature across verified modules; identify shared Sega/library status without decompiling suspected library source",
+      "at": "2026-11-28T15:34:06-05:00",
+      "attempt_id": "20261128-com10-15aa-luna6m-01",
+      "boundary": "[0x15AA,0x15DE)",
+      "canonical_target_sha256": "958783b4c53c9ca4db0aa594d2507f671041374c362debd184a57bc08194827c",
+      "claimed_at": "2026-11-28T15:26:35-05:00",
+      "correction": "The provisional window [0x15AA,0x2D12) included following code. Branch at +0x15B0 targets +0x15B6 past the RTS at +0x15B4; the actual function continues through terminal RTS +0x15DC and ends at +0x15DE. Final 52-byte SHA-256, evidence digest and dedup key replace provisional values.",
+      "dedup_key": "ace8ffa6c5144610badf8288cd5dfe77b4d4c68f5ac617d7be6093a4d9aae21f",
+      "event": "CLOSE",
+      "evidence": "Verified function extent [0x15AA,0x15DE), 52 bytes; SHA-256 958783b4c53c9ca4db0aa594d2507f671041374c362debd184a57bc08194827c. BEQ.W at +0x15B0 targets +0x15B6, so RTS +0x15B4 is one branch exit and the terminal RTS is +0x15DC. Caller +0x84 is JSR PC-relative to +0x15AA. Exact bytes match SRUN_A.P [0x193E,0x1972); prior attempt 20261127-srun-a-193e-terra56m-01 already recorded the COM_10.P +0x15AA alias and exact copies. This attempt adds the COM caller context and validation against the updated 46-input inventory; exact body occurs at 35 locations and the full 14-instruction aligned signature at 43 locations (the prior scan listed 46 unqualified signature occurrences). This is shared COM/SRUN state-dispatch support, but game authorship and supplier remain unresolved, with no confirmed Sega attribution. Preserve bytes and do not decompile. The function did not qualify as a game-authored match. Park 0 to 1; retry only with independently attributable source/library provenance or wider caller/runtime evidence distinguishing game logic from shared support; do not repeat the exact cross-module scan.",
+      "evidence_digest": "4d4371d871b70748222fbc2705c6f88106172b2282737aa5e3fad710168c04a1",
+      "function_id": "COM_10.P:[0x15AA,extent-pending)",
+      "hypothesis": "com10-15aa-boundary-and-ownership",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "provisional_sha256": "f1e28c5d41cca61bbd4a2c78dda81aea6f9d70fd3a7540626821d89885a61415",
+      "provisional_span": "[0x15AA,0x2D12)",
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "PARTIAL",
+      "toolchain": "capstone-5.0.7"
+    },
     "COM_10.P:[0x224,extent-pending)": {
       "approach": "no matching analysis: prior cross-module exact-body proof already covers this candidate at +0x224",
       "at": "2026-11-28T15:01:59-05:00",

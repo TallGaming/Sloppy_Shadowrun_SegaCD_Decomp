@@ -119,7 +119,10 @@ def candidates() -> list[dict]:
     return sorted(output,key=lambda x:(x.get("priority",99),x["file"],integer(x["offset"])))
 def historical_parks(function_id: str) -> int:
     current_events = events()
-    count=sum(1 for e in current_events if e.get("function_id")==function_id and e.get("result") in {"NO_MATCH","PARTIAL"})
+    # A corrected CLOSE can repeat the same result for one attempt. Count
+    # attempt IDs, not journal rows, so boundary corrections never add parks.
+    parked_attempts={e.get("attempt_id") for e in current_events if e.get("function_id")==function_id and e.get("result") in {"NO_MATCH","PARTIAL"} and e.get("attempt_id")}
+    count=len(parked_attempts)
     logged_attempts={e.get("attempt_id") for e in current_events}
     file_name, start = function_id.split(":[", 1)[0], function_id.split("[", 1)[1].split(",", 1)[0].lower()
     for path in DOCS.glob("pre-park-*.md"):

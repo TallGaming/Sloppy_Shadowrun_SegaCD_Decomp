@@ -414,6 +414,6 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - Evidence - Exact 32-byte function and full six-byte tail are absent from the qualified Japanese BIOS. The longest overlap is five bytes, with only the first four decoding as a common ANDI-to-SR instruction; BIOS continues with JSR, candidate with RTS.
 - Next - Resume at GPT-6 Luna medium/10 minutes only with new source, caller, or runtime provenance evidence; do not repeat the exact BIOS scan.
 
-- State — 2026-11-28. Queue closure persists `NO_MATCH` and `PARTIAL` outcomes through journal replay; a materially different retry clears the prior closed state. The `COM_10.P +0x157C` alias was then closed as `DEDUP_SKIPPED` at zero parks.
-- Evidence — `COM_10.P [0x157C,0x15AA)` and `SRUN_A.P [0x1910,0x193E)` are byte-identical, 46 bytes each, with SHA-256 `ba46843bd875b5ac42efa4b53ba8d363f5bf08856d3aca198084c9c814eafa31`.
-- Next — `python -m tools.queue next` now selects `COM_10.P +0x15AA`; check the dated log and claim its provisional window before substantive analysis.
+- State — 2026-11-28. Queue closure/replay is durable, corrected CLOSE rows count once per attempt ID, and `COM_10.P +0x15AA` is PARTIAL at park 1. Its previously known COM alias was rechecked with new caller and aligned-scan evidence.
+- Evidence — The actual range is `[0x15AA,0x15DE)`, 52 bytes, SHA-256 `958783b4c53c9ca4db0aa594d2507f671041374c362debd184a57bc08194827c`; exact alias of `SRUN_A.P +0x193E`. Ownership remains unresolved; bytes are preserved.
+- Next — `python -m tools.queue next` selects `COM_10.P +0x2D12`; the dated log was checked and has no prior entry for this candidate. Claim its provisional window before analysis.
