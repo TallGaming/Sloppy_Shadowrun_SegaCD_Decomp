@@ -365,3 +365,7 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State — 2026-11-28. `SRUN_A.P +0x419C` was reassessed with the instruction-boundary-aligned attempt -02 and remains BLOCKED at zero parks.
 - Evidence — The 34-byte exact body is unique, but the complete five-instruction size signature matches 43 aligned starts across 40 COM overlays and SRUN_A/M/X. Attempt -01 used an unaligned scan and is superseded.
 - Next — Check dated logs and inspect `SRUN_A.P +0x4D6E`, the fresh direct target called at +0xDC/+0x216; establish its boundary and ownership before writing source.
+
+- State — 2026-11-28. The +0x419C queue claim occurred 48 seconds after analysis began; the audit now preserves both timestamps.
+- Evidence — Added a workflow rule requiring the queue claim before substantive analysis and starting the attempt budget at claim time.
+- Next — Claim `SRUN_A.P +0x4D6E` before inspecting or decoding its bytes; proceed only after claim succeeds.
