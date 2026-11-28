@@ -376,6 +376,29 @@
       "result": "BLOCKED",
       "toolchain": "capstone-5.0.7"
     },
+    "SRUN_A.P:[0x4DF6,extent-pending)": {
+      "approach": "claim with hashed provisional [0x4DF6,0x4E34) window; then verify boundary, decode its +0x4DE0 caller, and compare against all 46 hash-verified executable inputs",
+      "at": "2026-11-28T14:38:02-05:00",
+      "attempt_id": "20261128-srun-a-4df6-luna6m-01",
+      "canonical_target_sha256": "7bda934a0a5e339a63aa3c065ee4dbacf76b45138dd5d2c05f42864fb65fbdbf",
+      "claimed_at": "2026-11-28T14:36:43-05:00",
+      "dedup_key": "914ed56978a3f6686df854e000fb589db7832891d32c1c05b40c652e02a0a81f",
+      "event": "CLOSE",
+      "evidence": "Confirmed [0x4DF6,0x4E34), 62 bytes, SHA-256 7bda934a0a5e339a63aa3c065ee4dbacf76b45138dd5d2c05f42864fb65fbdbf; RTS at +0x4E32. Caller is +0x4DE0 JSR PC-relative to +0x4DF6, inside the shared BIOS trampoline. All 46 inputs hash-verified; exact body is unique, but aligned 14-instruction/62-byte size template occurs at 43 starts: 40 COM overlay variants plus SRUN_A.P, SRUN_M.PRG+0x6404 and SRUN_X.P+0x441C. Routine requests Z80 bus, waits for readiness, and copies bootstrap/driver bytes from 0xFF4E62 and 0x220000 to 0xA00000. This is credible common sound-runtime/vendor-support evidence, but supplier is unconfirmed. Preserve as suspected support; do not decompile. No source authored. Retry only with authoritative provenance or evidence distinguishing shared vendor support from game-authored loader logic.",
+      "evidence_digest": "54c77ade9d1a98946cd3a193684709c9895a28acab7e2d3dc0c29a245b5b3265",
+      "function_id": "SRUN_A.P:[0x4DF6,extent-pending)",
+      "hypothesis": "srun-a-4df6-bios-helper-ownership",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "BLOCKED",
+      "toolchain": "capstone-5.0.7"
+    },
     "SRUN_A.P:[0x53A,extent-pending)": {
       "approach": "bounded RTS extent; exact-byte and complete mnemonic-size scan across 46 executable modules",
       "at": "2026-11-28T13:19:20-05:00",

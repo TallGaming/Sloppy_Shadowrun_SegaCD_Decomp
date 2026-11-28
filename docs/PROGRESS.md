@@ -385,3 +385,7 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State — 2026-11-28. `SRUN_A.P +0x4DE0` was screened and BLOCKED at zero parks as suspected shared BIOS/runtime support.
 - Evidence — Its 22-byte body and aligned four-instruction template occur at 43 locations across COM overlays and SRUN_A/M/X; it tail-jumps to the common BIOS entry. Supplier is unconfirmed, so bytes are preserved.
 - Next — Check dated logs and inspect `SRUN_A.P +0x4DF6`, called by +0x4DE0; establish boundary and ownership before source work.
+
+- State — 2026-11-28. `SRUN_A.P +0x4DF6` was screened and BLOCKED at zero parks as suspected shared Z80/runtime support.
+- Evidence — Its exact 62-byte body is unique, but the aligned 14-instruction template occurs at 43 locations across COM overlays and SRUN_A/M/X; it is called by shared trampoline +0x4DE0. Supplier remains unknown, so bytes are preserved.
+- Next — Check dated logs and inspect `SRUN_A.P +0x4E34`, called from +0x4DFE; establish the boundary and ownership before source work.
