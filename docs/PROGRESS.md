@@ -353,3 +353,7 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State — 2026-11-28. `SRUN_A.P +0x4B6E` was screened and blocked as a shared table-walk routine.
 - Evidence — Its 70-byte body repeats at 35 offsets, including SRUN_M.PRG and SRUN_X.P. The attempt is logged with zero parks.
 - Next — Check the dated logs and review the adjacent target `SRUN_A.P +0x4BB4`.
+
+- State — 2026-11-28. `SRUN_A.P +0x4BB4` was screened and blocked as a broadly reused byte-copy helper.
+- Evidence — The 8-byte body is identical at 43 locations and its size template at 45. The attempt is logged with zero parks.
+- Next — Check all dated logs and proceed to `SRUN_A.P +0x4BBC`.
