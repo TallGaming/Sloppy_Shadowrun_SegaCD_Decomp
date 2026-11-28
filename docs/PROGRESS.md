@@ -414,6 +414,6 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - Evidence - Exact 32-byte function and full six-byte tail are absent from the qualified Japanese BIOS. The longest overlap is five bytes, with only the first four decoding as a common ANDI-to-SR instruction; BIOS continues with JSR, candidate with RTS.
 - Next - Resume at GPT-6 Luna medium/10 minutes only with new source, caller, or runtime provenance evidence; do not repeat the exact BIOS scan.
 
-- State — 2026-11-28. Corrected CLOSE records count once per attempt ID. `COM_10.P +0x15AA` is PARTIAL at park 1; `+0x2D12` is DEDUP_SKIPPED with no park; `+0x2E54` is PARTIAL at park 1.
-- Evidence — `+0x2E54` is a 34-byte routine with SHA-256 `45c23487f3cb41105e4710e6ceba2007dbf404e0bb4b2638c682395cebc95909`; exact at 31 COM overlays, aligned template at 43 locations. Supplier remains unknown.
-- Next — `python -m tools.queue next` selects `COM_10.P +0x2F7C`; all dated logs were checked with no prior entry. Claim its provisional window before analysis.
+- State — 2026-11-28. Corrected CLOSE records count once per attempt ID. `COM_10.P +0x15AA` and `+0x2E54` are PARTIAL at park 1; `+0x2D12` and `+0x2F7C` are DEDUP_SKIPPED with no parks.
+- Evidence — `+0x2F7C` equals the previously screened `SRUN_A.P +0x42C4` 12-byte CD-register helper, SHA-256 `c0718e62a22b36a2f531039000e747e7b24da2d069784fa022c18845a890b8fa`; the duplicate was confirmed and no new scan results were used.
+- Next — `python -m tools.queue next` selects `COM_10.P +0x325C`; all dated logs were checked with no prior entry. Claim its provisional window before analysis.
