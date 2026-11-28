@@ -1368,6 +1368,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7"
     },
+    "COM_13.P:[0x102,extent-pending)": {
+      "approach": "Verify known 32-byte range [0x0102,0x0122) against screened COM_10.P, COM_11.P and COM_12.P; confirm caller +0x0030, RTS and inventory; reuse prior 30-body/40-signature scan without a broad rescan or decompilation.",
+      "at": "2026-11-28T18:53:17-05:00",
+      "attempt_id": "20261128-com13-0102-luna6m-01",
+      "canonical_target_sha256": "2cd3d5a0f7b9d04385ca9c10cc05a934b580e1524dc58b77b65f7800fda05c90",
+      "claimed_at": "2026-11-28T18:52:28-05:00",
+      "dedup_key": "4614f14deb1e5497d3b325b5840be278f92ed243285f328d8380e4da5511de22",
+      "event": "CLOSE",
+      "evidence": "Helper and lead independently verified exact [0x0102,0x0122) body: 32 bytes, SHA-256 2cd3d5a0f7b9d04385ca9c10cc05a934b580e1524dc58b77b65f7800fda05c90, byte-equal in COM_10.P, COM_11.P, COM_12.P and COM_13.P; all four module inventory hashes/lengths match. Decode covers seven instructions; caller +0x0030 is BSR.W to +0x0102; RTS +0x0120. Prior COM_10 scan recorded 30 exact bodies and 40 seven-instruction signatures; no rescan. Provenance remains unresolved; preserve bytes, no decompilation. DEDUP_SKIPPED, zero parks.",
+      "evidence_digest": "cf32bfdd47b75055e098e3afdc64a4dd8b65b0f44929dafdb118316184169f2b",
+      "function_id": "COM_13.P:[0x102,extent-pending)",
+      "hypothesis": "com13-0102-exact-com-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
