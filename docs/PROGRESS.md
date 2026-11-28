@@ -369,3 +369,7 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State — 2026-11-28. The +0x419C queue claim occurred 48 seconds after analysis began; the audit now preserves both timestamps.
 - Evidence — Added a workflow rule requiring the queue claim before substantive analysis and starting the attempt budget at claim time.
 - Next — Claim `SRUN_A.P +0x4D6E` before inspecting or decoding its bytes; proceed only after claim succeeds.
+
+- State — 2026-11-28. `SRUN_A.P +0x4D6E` was screened and BLOCKED at zero parks as likely common support/library code; supplier remains unknown and bytes are preserved.
+- Evidence — Its 34-byte body occurs at 35 locations; the aligned six-instruction template occurs at 43 locations across COM overlays and SRUN modules. Callers are +0xDC/+0x216. Do not decompile pending attribution.
+- Next — Check dated logs and inspect `SRUN_A.P +0x4D90`, called from +0x11A/+0x15A/+0x1FE/+0x28A/+0x40BC; verify boundary and ownership before source work.

@@ -301,6 +301,29 @@
       "result": "BLOCKED",
       "toolchain": "capstone-5.0.7"
     },
+    "SRUN_A.P:[0x4D6E,extent-pending)": {
+      "approach": "claim with hashed provisional [0x4D6E,0x4D90) window; then verify boundary, decode, and compare against all 46 hash-verified executable inputs",
+      "at": "2026-11-28T14:17:46-05:00",
+      "attempt_id": "20261128-srun-a-4d6e-luna6m-01",
+      "canonical_target_sha256": "ead13a3d8e1e95e990eeb89ab3ea82eb0b6647d337f58d39611961eb0682df4a",
+      "claimed_at": "2026-11-28T14:15:26-05:00",
+      "dedup_key": "b47af14ee7e4cceda8c623579168d423decb9caaa5735b1f283f9f9c5c7d9317",
+      "event": "CLOSE",
+      "evidence": "Verified extent [0x4D6E,0x4D90), 34 bytes, SHA-256 ead13a3d8e1e95e990eeb89ab3ea82eb0b6647d337f58d39611961eb0682df4a. Direct callers +0xDC and +0x216 confirmed. Hash-verified all 46 executable inputs: exact body occurs 35 times (32 COM overlays plus SRUN_A/M/X); aligned scan of 3,834 even-offset ORI.W-immediate-to-SR candidates found the full six-instruction/34-byte size signature at 43 locations (40 COM overlay starts plus SRUN_A/M/X). This is credible evidence of a common runtime/library routine, but supplier (Sega/Compile/other) and authorship remain unverified. Suspected common library/support: preserve bytes; do not decompile pending attribution. No source authored. Retry after authoritative provenance or distinguishing wider interface/runtime evidence.",
+      "evidence_digest": "06a535f9205f7cf36f64ee3b9065ab966d15bb1cf3c6a1644e52a61ebc60d998",
+      "function_id": "SRUN_A.P:[0x4D6E,extent-pending)",
+      "hypothesis": "srun-a-4d6e-game-specific-handler",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "BLOCKED",
+      "toolchain": "capstone-5.0.7"
+    },
     "SRUN_A.P:[0x53A,extent-pending)": {
       "approach": "bounded RTS extent; exact-byte and complete mnemonic-size scan across 46 executable modules",
       "at": "2026-11-28T13:19:20-05:00",
