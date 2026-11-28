@@ -297,3 +297,7 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State — 2026-11-28. Audited the documented handoff and aligned the current helper instruction with the user's latest direction.
 - Evidence — Receipt verification and candidate inventory freshness checks pass. The existing 90-test suite passed on the workstation. A fresh environment lacks the local BIOS path, and the queue's next candidate has unknown ownership.
 - Next — Give a newly authorized Luna helper access to the repository, then review the unknown candidate's provenance before claiming any function.
+
+- State — 2026-11-28. Corrected queue assignments to follow the current GPT-6 Luna medium helper instruction.
+- Evidence — Independent Luna audit confirmed helper access through the shared tracked clone and identified the stale model assignment; the queued COM_10.P entry remains ownership-unknown.
+- Next — Review provenance evidence for the next candidate before claiming it. Use the shared workspace checkout for helper coordination and reconcile reviewed commits with the canonical workstation checkout.

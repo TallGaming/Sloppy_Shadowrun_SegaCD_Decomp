@@ -132,12 +132,19 @@ def historical_parks(function_id: str) -> int:
                 count += 1
     return count
 def ladder(parks: int) -> dict:
-    # Revision 2 keeps the model fixed at 5.6 Terra / medium effort. Parks 0-2
-    # use the base budget, park 3 and its two repeats use 3x, and the seventh
-    # and later parks use the two-hour level.
-    if parks <= 2: return {"model":"GPT-5.6 Terra","effort":"medium","budget_minutes":10}
-    if parks <= 5: return {"model":"GPT-5.6 Terra","effort":"medium","budget_minutes":30}
-    return {"model":"GPT-5.6 Terra","effort":"medium","budget_minutes":120}
+    """Return the current user-approved helper model and attempt budget."""
+    if parks <= 2:
+        budget_minutes = 10
+    elif parks <= 5:
+        budget_minutes = 30
+    else:
+        budget_minutes = 120
+    return {
+        "model": "GPT-6 Luna",
+        "effort": "medium",
+        "budget_minutes": budget_minutes,
+    }
+
 def claim_key(function_id: str, hypothesis: str, evidence: str) -> str:
     return digest([function_id,hypothesis,"queue-claim",evidence])
 
