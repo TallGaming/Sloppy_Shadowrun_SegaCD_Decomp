@@ -180,4 +180,9 @@ This comparison corrected the historical `SRUN_A.P +0x30E4` entry: its exact byt
 
 ## 2026-11-28 queue follow-up
 
-COM_12.P +0x0102 was closed as DEDUP_SKIPPED with zero parks. Its 32-byte range [0x0102,0x0122) matches COM_10.P and COM_11.P; caller +0x0030 is BSR.W and RTS +0x0120 ends it. The prior scan found 30 exact COM bodies and 40 aligned seven-instruction templates; no scan was repeated. The helper initially could not see the lead's claim because its checkout had not received the latest queue state. The state and attempt journal were synchronized after closure. Next candidate: COM_12.P +0x0122; claim from the shared helper checkout after checking dated logs.
+COM_12.P +0x0102 was closed as DEDUP_SKIPPED with zero parks. Its 32-byte range [0x0102,0x0122) matches COM_10.P and COM_11.P; caller +0x0030 is BSR.W and RTS +0x0120 ends it. The prior scan found 30 exact COM bodies and 40 aligned seven-instruction templates; no scan was repeated. The helper initially could not see the lead's claim because its checkout had not received the latest queue state. The state and attempt journal were synchronized after closure. COM_12.P +0x0122 was later closed as a duplicate; see the reviewed follow-up below. Next candidate: COM_12.P +0x0224; check dated logs and claim in the shared helper checkout.
+
+
+## 2026-11-28 queue follow-up
+
+COM_12.P +0x0122 was closed as DEDUP_SKIPPED with zero parks. The corrected 204-byte range [0x0122,0x01EE) matches COM_10.P and COM_11.P; caller +0x0040 is BSR.W and RTS +0x01EC ends it. The prior scan found 26 exact bodies and 31 aligned instruction signatures; no scan was repeated. The claim is in the shared checkout, where the helper confirmed it was visible. Next candidate: COM_12.P +0x0224; check all dated logs and claim it in the shared helper checkout.

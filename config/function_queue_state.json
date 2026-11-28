@@ -941,6 +941,33 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7"
     },
+    "COM_12.P:[0x122,extent-pending)": {
+      "approach": "Claim provisional [0x0122,0x0224); verify the branch-aware true extent against screened COM_10.P and COM_11.P +0x0122, check caller +0x0040 and RTS, validate inventory, and reuse prior scan without a broad rescan or decompilation.",
+      "at": "2026-11-28T18:01:18-05:00",
+      "attempt_id": "20261128-com12-0122-luna6m-01",
+      "boundary": "[0x0122,0x01EE)",
+      "canonical_target_sha256": "b70bc2185edf70cdcfbae5d6ec83e651f3f0df3364b04cd196caf62bd1e6d903",
+      "claimed_at": "2026-11-28T17:59:49-05:00",
+      "correction": "The provisional window extended past terminal RTS +0x01EC. The confirmed function ends at +0x01EE; final 204-byte hash and dedup key replace the provisional values.",
+      "dedup_key": "5e02adab5eb4000824abe71f880461135f6a4d71d07873867e51a04eb5b23956",
+      "event": "CLOSE",
+      "evidence": "Lead and GPT-6 Luna medium helper independently verified COM_12.P true range [0x0122,0x01EE), 204 bytes, SHA-256 b70bc2185edf70cdcfbae5d6ec83e651f3f0df3364b04cd196caf62bd1e6d903. Exact byte equality with COM_10.P and COM_11.P at the same range; all three full modules match inventory length/SHA. Capstone decodes 31 instructions; DBRA +0x01BC loops to +0x01BA; terminal RTS +0x01EC. Caller +0x0040 is BSR.W to +0x0122. Prior scan found 26 exact COM copies and the aligned 31-instruction template at 31 COM overlays; no broad scan repeated. Provenance remains unresolved; preserve bytes and do not decompile. No new ownership evidence; zero parks. Helper confirmed this claim was visible in the shared checkout and made no edits.",
+      "evidence_digest": "add30f4e6333fc7f346fb6f2003acbe2a4f42875a4bf975e9994ffb6eb499d33",
+      "function_id": "COM_12.P:[0x122,extent-pending)",
+      "hypothesis": "com12-0122-exact-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "provisional_sha256": "cae98bc5066c3d2f220401c2cfb069478d0c6b83719ccf09f55970d32faf8c34",
+      "provisional_span": "[0x0122,0x0224)",
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
