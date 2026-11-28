@@ -374,6 +374,10 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - Evidence — Updated the workflow to define provisional claims for functions whose end offset is unknown, with a correction record for any changed final hash.
 - Next — Claim `SRUN_A.P +0x4D90` using the provisional window ending at the next listed target `+0x4DE0`; verify the actual extent during the attempt.
 
+- State — 2026-11-28. `SRUN_A.P +0x4E34` is the last listed direct target in that file.
+- Evidence — Clarified that a provisional claim hash uses the containing file's end when no later same-file candidate exists.
+- Next — Claim the `+0x4E34` remainder-to-EOF window before decoding, then record its confirmed function extent and hash.
+
 - State — 2026-11-28. `SRUN_A.P +0x4D6E` was screened and BLOCKED at zero parks as likely common support/library code; supplier remains unknown and bytes are preserved.
 - Evidence — Its 34-byte body occurs at 35 locations; the aligned six-instruction template occurs at 43 locations across COM overlays and SRUN modules. Callers are +0xDC/+0x216. Do not decompile pending attribution.
 - Next — Check dated logs and inspect `SRUN_A.P +0x4D90`, called from +0x11A/+0x15A/+0x1FE/+0x28A/+0x40BC; verify boundary and ownership before source work.
