@@ -417,3 +417,8 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State — 2026-11-28. Corrected CLOSE rows count once per attempt ID. `COM_10.P +0x15AA`, `+0x2E54` and `+0x3784` are PARTIAL at park 1; `+0x2D12`, `+0x2F7C`, `+0x325C`, `+0x3826` and `+0x386C` are DEDUP_SKIPPED with no parks.
 - Evidence — `+0x386C` is the previously screened 8-byte helper at `SRUN_A.P +0x4BB4`, SHA-256 `c3c51615b67c32fa876738af542bafc1d0ba89fdf67439ba24fa36a8f404213b`; caller +0x3846 and RTS +0x3872 are confirmed.
 - Next — `python -m tools.queue next` selects `COM_10.P +0x3874`; all dated logs were checked with no prior entry. Claim its provisional window before analysis.
+
+
+- State — 2026-11-28. `COM_10.P +0x3874` was reviewed as PARTIAL at park 1; its boundary is `[0x3874,0x39DA)` (358 bytes), SHA-256 `fe88380ae6af2f3cf751b47fb5969d811e0c3e6dfbe3c7178aeac171c3c8c370`.
+- Evidence — Its exact body and aligned 107-instruction signature occur at 34 locations across 31 COM overlays and SRUN_A/M/X. Caller +0x3804 and all three RTS exits were confirmed. Supplier/authorship remain unresolved; it is not confirmed Sega. The scan also corrected SRUN_A.P +0x4BBC: BNE +0x4BC4 reaches +0x4C00 beyond the old RTS +0x4BFE, so the true shared extent is `[0x4BBC,0x4D22)`; the earlier BLOCKED outcome and zero parks remain.
+- Next — The queue selects `COM_10.P +0x3B40` with no earlier dated-log entry. Claim it before analysis; preserve suspected shared/vendor bytes.

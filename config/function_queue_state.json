@@ -301,6 +301,32 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7"
     },
+    "COM_10.P:[0x3874,extent-pending)": {
+      "approach": "claim provisional [0x3874,0x3B40); decode all control-flow paths to the actual boundary; verify caller +0x3804; check prior exact routines before scanning; then hash exact extent and compare bytes/full aligned instruction-size signatures across verified modules; preserve and do not decompile suspected library code",
+      "at": "2026-11-28T16:13:21-05:00",
+      "attempt_id": "20261128-com10-3874-luna6m-01",
+      "boundary": "[0x3874,0x39DA)",
+      "canonical_target_sha256": "fe88380ae6af2f3cf751b47fb5969d811e0c3e6dfbe3c7178aeac171c3c8c370",
+      "claimed_at": "2026-11-28T16:04:49-05:00",
+      "dedup_key": "699c0c5c2e2b73cb9bf5eee96e22fbea63c5ad981f39c55233011c6f80586c02",
+      "event": "CLOSE",
+      "evidence": "Verified true extent [0x3874,0x39DA), 358 bytes, SHA-256 fe88380ae6af2f3cf751b47fb5969d811e0c3e6dfbe3c7178aeac171c3c8c370. Reachable RTS exits are +0x38B6, +0x3904 and +0x39D8; BNE +0x387C targets +0x38B8 and bypasses the early RTS. Caller +0x3804 is BSR.W to +0x3874. Exact bytes equal SRUN_A.P [0x4BBC,0x4D22), SRUN_M.PRG +0x61CA and SRUN_X.P +0x332E; together with 31 COM overlays, the body occurs at 34 locations. The correctly aligned 107-instruction signature occurs at those same 34 locations. All 46 inventory inputs were hash-verified. This result corrects the earlier SRUN_A.P +0x4BBC boundary: BNE +0x4BC4 targets +0x4C00 past RTS +0x4BFE, and the function continues through RTS +0x4D20. PARTIAL, parks 0 to 1: cross-module reuse is confirmed, but game/vendor authorship and supplier remain unresolved. Preserve the bytes; do not decompile. Retry only with new attribution evidence.",
+      "evidence_digest": "75837fd0b712ee7073c7a945b99bee7df823f27bf2133f509271b42bb11f4acf",
+      "function_id": "COM_10.P:[0x3874,extent-pending)",
+      "hypothesis": "com10-3874-boundary-and-ownership",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "provisional_sha256": "6d3656be9300fb3f03febd6ca44652c16c23c037f5b20f530db21ef50dc5fb32",
+      "provisional_span": "[0x3874,0x3B40)",
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "PARTIAL",
+      "toolchain": "capstone-5.0.7"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
@@ -580,14 +606,15 @@
     },
     "SRUN_A.P:[0x4BBC,extent-pending)": {
       "approach": "RTS-bounded 68-byte range; exact-byte and full mnemonic-size scan across all 46 verified executable inputs",
-      "at": "2026-11-28T13:54:51-05:00",
+      "at": "2026-11-28T16:13:21-05:00",
       "attempt_id": "20261128-srun-a-4bbc-luna6m-01",
-      "canonical_target_sha256": "35be415a715c4eda9e383970cfd7adf48065b86446bdb6cbbb9b6f9be81a8b16",
+      "boundary": "[0x4BBC,0x4D22)",
+      "canonical_target_sha256": "fe88380ae6af2f3cf751b47fb5969d811e0c3e6dfbe3c7178aeac171c3c8c370",
       "claimed_at": "2026-11-28T13:54:24-05:00",
-      "dedup_key": "866d3b78c13846993ae475a17e425a4967650da3eae251e74165430db5952352",
+      "dedup_key": "9a35682827650b410b06fdbf9e3afcb9993b0495879c3da89884a2e4f250b344",
       "event": "CLOSE",
-      "evidence": "BLOCKED: exact 68-byte coordinate-threshold routine [0x4BBC,0x4C00) occurs in SRUN_A.P and byte-identically at COM_10.P through COM_73.P +0x3874, SRUN_M.PRG +0x61CA, and SRUN_X.P +0x332E; 34 occurrences across 34 inputs. Candidate inputs hash-verified. Reuse does not resolve game/vendor ownership; no source authored. Retry with authoritative attribution or discriminating wider caller/runtime provenance.",
-      "evidence_digest": "8e68ed5f04d4a67753d4883bbcac47f990d71c70226cc4cb69dc0dd8643ad193",
+      "evidence": "Boundary correction to attempt 20261128-srun-a-4bbc-luna6m-01. Its original 68-byte span [0x4BBC,0x4C00) was only a prefix, not the function boundary: BNE +0x4BC4 reaches +0x4C00 beyond the previously reported RTS +0x4BFE. Control flow continues through later blocks to RTS +0x4D20. The true function is [0x4BBC,0x4D22), 358 bytes, SHA-256 fe88380ae6af2f3cf751b47fb5969d811e0c3e6dfbe3c7178aeac171c3c8c370, and its caller at +0x4B4C is BSR.W to +0x4BBC. The full body and aligned 107-instruction signature occur at 34 locations: 31 COM overlays plus SRUN_A.P, SRUN_M.PRG and SRUN_X.P. The old 68-byte hash 35be415a715c4eda9e383970cfd7adf48065b86446bdb6cbbb9b6f9be81a8b16 identifies only the prefix. The original BLOCKED outcome and zero-park count remain unchanged because ownership/supplier is unresolved; this appended correction preserves the initial audit record. Preserve the bytes; do not decompile.",
+      "evidence_digest": "224255926a7151e26b9053e98889ce9ecbe863a224f7cccfd29783a04c4e547f",
       "function_id": "SRUN_A.P:[0x4BBC,extent-pending)",
       "hypothesis": "srun-a-coordinate-threshold-shared-com-overlay",
       "ladder": {
@@ -597,6 +624,8 @@
       },
       "owner": "lead",
       "parks": 0,
+      "provisional_sha256": "35be415a715c4eda9e383970cfd7adf48065b86446bdb6cbbb9b6f9be81a8b16",
+      "provisional_span": "[0x4BBC,0x4C00)",
       "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
       "result": "BLOCKED",
       "toolchain": "capstone-5.0.7"
