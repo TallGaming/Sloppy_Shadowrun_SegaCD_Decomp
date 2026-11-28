@@ -278,6 +278,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7"
     },
+    "COM_10.P:[0x386C,extent-pending)": {
+      "approach": "claim provisional [0x386C,0x3874); verify exact bytes and RTS boundary against previously screened SRUN_A.P [0x4BB4,0x4BBC); confirm caller +0x3846 and skip further analysis if identical",
+      "at": "2026-11-28T16:03:02-05:00",
+      "attempt_id": "20261128-com10-386c-dedup-01",
+      "canonical_target_sha256": "c3c51615b67c32fa876738af542bafc1d0ba89fdf67439ba24fa36a8f404213b",
+      "claimed_at": "2026-11-28T16:02:45-05:00",
+      "dedup_key": "564135a19b3fc98aff69b015fa3aee3289dd8205105244ad06d8c4fc928965ae",
+      "event": "CLOSE",
+      "evidence": "COM_10.P [0x386C,0x3874) is byte-identical to SRUN_A.P [0x4BB4,0x4BBC), 8 bytes, SHA-256 c3c51615b67c32fa876738af542bafc1d0ba89fdf67439ba24fa36a8f404213b. Full decode ends at RTS +0x3872; caller +0x3846 is BSR.W to +0x386C. Prior attempt 20261128-srun-a-4bb4-luna6m-01 found this helper at 43 exact locations and its instruction-size template at 45. No new ownership evidence; close DEDUP_SKIPPED at zero parks, preserve bytes and do not decompile. Retry only with independent supplier or caller-contract evidence; do not repeat the scan.",
+      "evidence_digest": "7c17099c7b666682818f4588ede19219b9d1999089fe1479c781adb9849830b8",
+      "function_id": "COM_10.P:[0x386C,extent-pending)",
+      "hypothesis": "com10-386c-equals-srun-a-4bb4",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
