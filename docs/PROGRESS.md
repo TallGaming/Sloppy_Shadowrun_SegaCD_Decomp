@@ -361,3 +361,7 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State — 2026-11-28. The SRUN_A +0x4BBC block is recorded; a flaw in the earlier template scan prompted reopening two exact-unique routines.
 - Evidence — Corrected, instruction-aligned scan confirmed +0x4BBC's shared 21-instruction template. Earlier +0x4062 and +0x419C template counts used unaligned byte offsets and require rechecking.
 - Next — Reassess +0x419C with instruction-boundary alignment, then return to the unmatched queue.
+
+- State — 2026-11-28. `SRUN_A.P +0x419C` was reassessed with the instruction-boundary-aligned attempt -02 and remains BLOCKED at zero parks.
+- Evidence — The 34-byte exact body is unique, but the complete five-instruction size signature matches 43 aligned starts across 40 COM overlays and SRUN_A/M/X. Attempt -01 used an unaligned scan and is superseded.
+- Next — Check dated logs and inspect `SRUN_A.P +0x4D6E`, the fresh direct target called at +0xDC/+0x216; establish its boundary and ownership before writing source.
