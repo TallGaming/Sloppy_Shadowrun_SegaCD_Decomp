@@ -309,3 +309,7 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State — 2026-11-28. Screened `SRUN_A.P +0x53A`; it remains unmatched and blocked on authorship evidence.
 - Evidence — The 30-byte busy-wait and its full six-instruction signature recur in 31 COM overlays, `SRUN_M.PRG +0x5F6`, and `SRUN_X.P +0x302`. The Luna medium attempt is logged with zero parks.
 - Next — Continue at the unattempted `SRUN_A.P +0x1910` direct target after checking all dated logs.
+
+- State — 2026-11-28. `SRUN_A.P +0x1910` was screened and blocked on shared-template ownership.
+- Evidence — Its 46-byte startup-copy routine appears at 33 locations across COM overlays, SRUN_M.PRG and SRUN_X.P. The GPT-6 Luna medium attempt is logged with zero parks.
+- Next — Attempt the distinct `SRUN_A.P +0x30A6` target after confirming the logs show no prior attempt.

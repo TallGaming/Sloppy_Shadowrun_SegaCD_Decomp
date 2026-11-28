@@ -47,4 +47,4 @@ A read-only GPT-6 Luna medium audit resolved the `COM_10.P +0x102` candidate bou
 
 ## Active dispatch
 
-`SRUN_A.P +0x53A` was screened once under GPT-6 Luna medium and is now BLOCKED on shared-template ownership. The completed attempt is in the November 28 ledger. After checking all three dated ledgers, select `SRUN_A.P +0x1910` as the next unattempted direct call target. Its inventory evidence lists four call sites at `+0x24C`, `+0x27A`, `+0x3BE`, and `+0x1EC4`. Check its full boundary and provenance before source work, then use the tier assigned by its park count.
+`SRUN_A.P +0x53A` and `+0x1910` were screened under GPT-6 Luna medium and are BLOCKED on shared-template ownership. Both zero-park results and retry triggers are in the November 28 ledger. After checking all dated logs, select `SRUN_A.P +0x30A6` as the next unattempted direct target. It has caller evidence at `+0xD8`, `+0x21A`, `+0x25A`, `+0x29E`, `+0x34A`, and `+0x1EC8`. It is separate from the blocked `+0x30E4` range. Verify exact boundaries and provenance, then dispatch at the tier assigned by its park count.
