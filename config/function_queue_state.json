@@ -527,6 +527,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7"
     },
+    "COM_11.P:[0x157C,extent-pending)": {
+      "approach": "Verify the bounded 46-byte body against the screened COM_10.P +0x157C and SRUN_A.P +0x1910; decode caller +0x178 and RTS; do not repeat broad scans.",
+      "at": "2026-11-28T17:08:11-05:00",
+      "attempt_id": "20261128-com11-157c-luna6m-01",
+      "canonical_target_sha256": "ba46843bd875b5ac42efa4b53ba8d363f5bf08856d3aca198084c9c814eafa31",
+      "claimed_at": "2026-11-28T17:07:38-05:00",
+      "dedup_key": "cd22feb0962de369147eed6827d74283caf9c2f72182e5446d3ce491fc348716",
+      "event": "CLOSE",
+      "evidence": "Helper and lead independently verified exact 46-byte alias [0x157C,0x15AA), SHA-256 ba46843bd875b5ac42efa4b53ba8d363f5bf08856d3aca198084c9c814eafa31, equal to COM_10.P +0x157C and SRUN_A.P [0x1910,0x193E). RTS +0x15A8; caller +0x178 is BSR.W to +0x157C. COM_11 full inventory length/SHA validated. Prior SRUN_A scan found 33 exact copies; prior COM_10 disposition records the alias. No new provenance/runtime evidence; zero parks.",
+      "evidence_digest": "9edcf154e1f1c0a70dcec3935c26c8d1a046a6a38559c369ea7dd1fe7cf1b83d",
+      "function_id": "COM_11.P:[0x157C,extent-pending)",
+      "hypothesis": "com11-157c-exact-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7"
+    },
     "COM_11.P:[0x224,extent-pending)": {
       "approach": "Verify the confirmed 30-byte boundary against the screened COM_10.P +0x0224 and SRUN_A.P +0x053A identity; decode caller and RTS; do not repeat broad scan.",
       "at": "2026-11-28T17:02:47-05:00",

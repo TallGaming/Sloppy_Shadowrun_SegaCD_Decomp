@@ -101,4 +101,9 @@ This comparison corrected the historical `SRUN_A.P +0x30E4` entry: its exact byt
 
 ## 2026-11-28 queue follow-up
 
-`COM_11.P +0x0224` is `DEDUP_SKIPPED` at zero parks. Its exact 30-byte range `[0x0224,0x0242)` matches the previously screened `COM_10.P +0x0224` and `SRUN_A.P [0x053A,0x0558)` status loop; SHA-256 is `7a95cf1b1c46d62b3f261c86f3df627a15f084c9e53ffc2205cc1edda1857d12`. RTS +0x0240 and the +0x004C JSR (PC) caller were verified; the other queued call sites were independently decoded. Prior cross-image evidence already found 34 copies/signature locations, so no broad scan was repeated. Next candidate: `COM_11.P +0x157C`; check dated logs and claim before analysis.
+`COM_11.P +0x0224` is `DEDUP_SKIPPED` at zero parks. Its exact 30-byte range `[0x0224,0x0242)` matches the previously screened `COM_10.P +0x0224` and `SRUN_A.P [0x053A,0x0558)` status loop; SHA-256 is `7a95cf1b1c46d62b3f261c86f3df627a15f084c9e53ffc2205cc1edda1857d12`. RTS +0x0240 and the +0x004C JSR (PC) caller were verified; the other queued call sites were independently decoded. Prior cross-image evidence already found 34 copies/signature locations, so no broad scan was repeated. The next candidate, `COM_11.P +0x157C`, was later closed as a duplicate; see the reviewed follow-up below.
+
+
+## 2026-11-28 queue follow-up
+
+`COM_11.P +0x157C` was closed as `DEDUP_SKIPPED` at zero parks. Its 46-byte range `[0x157C,0x15AA)` exactly matches `COM_10.P +0x157C` and `SRUN_A.P [0x1910,0x193E)`; SHA-256 is `ba46843bd875b5ac42efa4b53ba8d363f5bf08856d3aca198084c9c814eafa31`. Caller +0x178 is BSR.W and RTS +0x15A8 ends the routine. Prior evidence recorded 33 copies, so the scan was not repeated. Next candidate: `COM_11.P +0x15AA`; check dated logs and claim before analysis.

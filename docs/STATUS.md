@@ -162,3 +162,7 @@ The current ownership review also screened `COM_10.P [0x3874,0x39DA)` as PARTIAL
 
 
 `COM_11.P +0x0224` was checked and closed as `DEDUP_SKIPPED`, adding no match or park. It is byte-identical to the screened `COM_10.P +0x0224`/`SRUN_A.P +0x053A` handler; preserve it without decompilation unless independent provenance or runtime evidence changes.
+
+
+
+`COM_11.P +0x157C` was skipped as an exact alias of the screened COM_10/SRUN_A startup-copy routine, with no new match or park. Preserve the shared bytes; ownership remains unresolved pending independent provenance or runtime evidence.
