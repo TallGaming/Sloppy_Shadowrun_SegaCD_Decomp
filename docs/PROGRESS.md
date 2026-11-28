@@ -329,3 +329,7 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State — 2026-11-28. `SRUN_A.P +0x4062` was screened and blocked on the ownership of a shared callback template.
 - Evidence — The 222-byte exact sequence is unique, while its complete instruction-size signature occurs 43 times across COM overlays and SRUN modules. The attempt is logged with zero parks.
 - Next — Check all dated logs and proceed to the direct target `SRUN_A.P +0x419C`.
+
+- State — 2026-11-28. `SRUN_A.P +0x419C` was screened and blocked on shared-template attribution.
+- Evidence — Its 34-byte exact body is unique, but its five-instruction size signature recurs at 43 locations across COM overlays and SRUN modules. The attempt is logged with zero parks.
+- Next — Check the dated ledgers, then proceed to `SRUN_A.P +0x42C4`.

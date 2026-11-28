@@ -116,6 +116,29 @@
       "result": "BLOCKED",
       "toolchain": "capstone-5.0.7"
     },
+    "SRUN_A.P:[0x419C,extent-pending)": {
+      "approach": "RTS-bounded extent and full instruction-size cross-module scan of 46 executable inputs",
+      "at": "2026-11-28T13:37:43-05:00",
+      "attempt_id": "20261128-srun-a-419c-luna6m-01",
+      "canonical_target_sha256": "114c5368fa871686e9b6fed3791f4db90fe34178ccd33023a9200101e315fb3e",
+      "claimed_at": "2026-11-28T13:37:39-05:00",
+      "dedup_key": "33bb2dea5500c8ef72ac866a16d3df939658ca341ee4183ce0d4e42e1880f27b",
+      "event": "CLOSE",
+      "evidence": "BLOCKED: exact 34-byte range is unique, but its complete five-instruction size signature occurs in 43 COM/SRUN locations. Sequence initializes interrupt vectors/addresses; supplier and ownership unresolved.",
+      "evidence_digest": "6638e256cbb8d0995f74c8fd62dc29dc98d271c00792cd2f5b66d08a357acc74",
+      "function_id": "SRUN_A.P:[0x419C,extent-pending)",
+      "hypothesis": "srun-a-vector-setup-shared-interface",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "BLOCKED",
+      "toolchain": "capstone-5.0.7"
+    },
     "SRUN_A.P:[0x53A,extent-pending)": {
       "approach": "bounded RTS extent; exact-byte and complete mnemonic-size scan across 46 executable modules",
       "at": "2026-11-28T13:19:20-05:00",
