@@ -1138,6 +1138,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7"
     },
+    "COM_12.P:[0x3784,extent-pending)": {
+      "approach": "Verify the known 162-byte range [0x3784,0x3826) against screened COM_10.P and COM_11.P; confirm caller +0x008C, all reachable exits and inventory; reuse prior 34-copy scan without broad rescanning or decompilation.",
+      "at": "2026-11-28T18:34:39-05:00",
+      "attempt_id": "20261128-com12-3784-luna6m-01",
+      "canonical_target_sha256": "65782d870b5b6d50e4343cf56b4e609700a417487833f967d503032bb420d136",
+      "claimed_at": "2026-11-28T18:33:57-05:00",
+      "dedup_key": "3c514e418758ad0ff3a43114ef5f5c7f02790e84688b74792d35fd0b14c008e7",
+      "event": "CLOSE",
+      "evidence": "Helper and lead independently verified [0x3784,0x3826): 162 bytes, SHA-256 65782d870b5b6d50e4343cf56b4e609700a417487833f967d503032bb420d136, byte-equal to COM_10.P and COM_11.P; all three module lengths and inventory hashes match. Full decode covers 37 instructions; RTS exits +0x3796 and +0x3824; conditional branches remain in range; calls target +0x3874 and adjacent +0x3826; caller +0x008C is JSR PC-relative to +0x3784. Prior COM_10 scan found 34 exact bodies and full signatures; no rescan. Authorship/supplier remain unresolved; preserve bytes, no decompilation, DEDUP_SKIPPED at zero parks.",
+      "evidence_digest": "add30f4e6333fc7f346fb6f2003acbe2a4f42875a4bf975e9994ffb6eb499d33",
+      "function_id": "COM_12.P:[0x3784,extent-pending)",
+      "hypothesis": "com12-3784-exact-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",

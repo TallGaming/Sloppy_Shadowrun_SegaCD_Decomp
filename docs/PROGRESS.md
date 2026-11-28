@@ -594,3 +594,8 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State — 2026-11-28. `COM_12.P +0x325C` closed as `DEDUP_SKIPPED`; total game-authored matches remains 17 and park count remains zero.
 - Evidence — Exact `[0x325C,0x3296)` 58-byte body matches COM_10.P, COM_11.P and SRUN_A.P +0x45A4; SHA-256 `2de0ba7f7cbb89d45ab190666f4e3ccaf3aef7bc3047053d97aedc0b0514bc9b`. Caller +0x3BC6 and RTS +0x3294 verified; prior 35-copy scan reused.
 - Next — Read the dated ledger and claim `COM_12.P +0x3784` in the shared helper checkout.
+
+
+- State — 2026-11-28. `COM_12.P +0x3784` closed as `DEDUP_SKIPPED`; game-authored match count remains 17 and park count remains zero.
+- Evidence — Its 162-byte range `[0x3784,0x3826)` matches COM_10.P and COM_11.P; SHA-256 `65782d870b5b6d50e4343cf56b4e609700a417487833f967d503032bb420d136`. Both RTS exits and caller +0x008C verified; prior 34-copy scan reused.
+- Next — Check the dated ledger and claim `COM_12.P +0x3826` in the shared helper checkout.
