@@ -293,3 +293,7 @@ Next: continue with SRUN_X.P and the remaining queue; runtime trace still covers
 State: enrolled `SRUN_X.P` +0x1A6 [0x1A6,0x1C4) (30 bytes) and +0x1D8 [0x1D8,0x292) (186 bytes); +0x1C4 is parked because its complete Word-RAM-clear sequence is shared. Sixteen post-pilot units now cover 2,382 authored bytes; the queue is 948 entries.
 Evidence: both SRUN_X extents are exact-unique with unique seven- and 33-instruction sequences; the static gate reproduces the canonical ISO with 190,426,802 non-target bytes (receipt `757e4445…`). The bounded GX Sub-CPU trace found the exact SRUN_S image at `$010000`, entry frame 892, `$010314` frame 1091 and `$0112D2` frame 18895; `$0113A6` was not reached.
 Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remains open, and the later units still lack runtime execution evidence beyond these entry/hot paths.
+
+- State — 2026-11-28. Audited the documented handoff and aligned the current helper instruction with the user's latest direction.
+- Evidence — Receipt verification and candidate inventory freshness checks pass. The existing 90-test suite passed on the workstation. A fresh environment lacks the local BIOS path, and the queue's next candidate has unknown ownership.
+- Next — Give a newly authorized Luna helper access to the repository, then review the unknown candidate's provenance before claiming any function.

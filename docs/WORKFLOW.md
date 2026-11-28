@@ -6,7 +6,7 @@
 - Never report PLANNED work as VERIFIED.
 - Never reconstruct vendor-library bytes. Preserve suspected modules until provenance is resolved.
 - Keep authored source readable and commented. Exact byte matching has priority; document every awkward source/assembly form needed for it.
-- The lead follows the selection, escalation and continuous-operation rules in [definitions.md](definitions.md), reviews evidence, and immediately advances the queue. Default helper configuration is 5.6 Terra at medium effort. Function attempts, parks, and escalations go in the dated ledger indexed by [agent.md](../agent.md). The lead never pauses for confirmation; a blocked function is logged and the next eligible function is dispatched.
+- The lead follows the selection, escalation and continuous-operation rules in [definitions.md](definitions.md), reviews evidence, and immediately advances the queue. For the current session, the user directs GPT-6 Luna helpers at medium effort. Attempt budgets and park counts remain governed by the dated definitions. Function attempts, parks, and escalations go in the dated ledger indexed by [agent.md](../agent.md). The lead never pauses for confirmation; a blocked function is logged and the next eligible function is dispatched.
 - Log every attempt with the revision 2 schema. Parks 0–2 use 10 active minutes. Park 3 escalates every later attempt to 3x the prior length (30 minutes). Three further no-match attempts at that level escalate every later attempt to 120 active minutes.
 
 Definition of done for the first milestone: manifest verification, reproducible inventory, exact pilot component, exact reinserted ISO, full canonical ISO hash, successful Japanese-BIOS boot, and trace evidence that the pilot executes.
@@ -43,8 +43,12 @@ Run `python -m tools.verify_receipts` from a full-history clone to check the com
 
 Commit the verified source and manifest first. Run `python -m tools.baseline gate` on that revision, then `python -m tools.verify_receipts --write-current`. Commit the resulting revision directory in the following checkpoint. The natural trace covers the historical pilot. Record execution evidence for another function only when the capture actually enters its range.
 
+## Starting work in a fresh agent environment
+
+First confirm this repository is mounted and that `git status --short --branch` points at the expected checkout. If not, request access to the project path listed in `AGENTS.md`. Then run `python -m tools.doctor` and read the files in the order listed at the top of `AGENTS.md`. A missing BIOS prevents local runtime gates, but historical receipts can still be verified and static/source work can continue where inputs permit.
+
 ## Coordinating function attempts
 
-Use one authoritative checkout for claims. Read the definitions, handoff and every dated pre-park log before selecting a target. Run `python -m tools.queue next` for a direct candidate. Check its bounds and provenance before treating it as game code. For table entries, record the pointer slot, resolved address and extent evidence. Keep suspected vendor code intact.
+Use one authoritative checkout for claims. The queue is a direct-call candidate aid, not proof of game ownership. Check candidate ownership and all dated logs. If `next` returns an unknown or shared entry, inspect it and skip it with a logged provenance blocker when ownership is unresolved. Read the definitions, handoff and every dated pre-park log before selecting a target. Run `python -m tools.queue next` for a direct candidate. Check its bounds and provenance before treating it as game code. For table entries, record the pointer slot, resolved address and extent evidence. Keep suspected vendor code intact.
 
 Inspect `python -m tools.queue claim --help` for the claim fields. Claim before matching. Keep the attempt ID and owner through closure. Use `release` with a reason for an unused reservation. Use `close` for a concluded attempt, append the dated ledger entry, and verify the persisted count before assigning another worker. An interrupted owner requires reconciliation against the journal and working evidence before release. Independent clones do not share this lock.

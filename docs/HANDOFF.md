@@ -30,3 +30,8 @@ Full static and natural runtime gates are committed as `551ddd6`, with verified 
 ## Resuming the November 27 checkpoint
 
 Use the [shared matching workflow](WORKFLOW.md) and [document index](../agent.md). Check the immutable receipts, queue freshness and dated ledger. The natural rerun at `2f31642` verified the historical pilot with five additional units enrolled; the current working checkpoint adds `SRUN_M.PRG +0x0220`, `+0x0310`, `+0x0436` and `+0x0458`, `SRUN_S.PRG +0x0166`, `+0x0216`, `+0x0314`, `+0x12D2` and `+0x13A6`, and `SRUN_X.P +0x01A6` and `+0x01D8`; the SRUN_S mapping is now runtime-verified at `$010000`, and `+0x1C4`/`+0x18C` are parked on shared templates. Continue the remaining `SRUN_X.P` queue, the `$0113A6` reachability question, and the indirect-entry ownership audit from the latest dated attempt.
+
+
+## 2026-11-28 continuation notes
+
+The latest user-directed helper is GPT-6 Luna at medium effort. The checkout is clean at commit `5a73184`. Sixteen post-pilot functions are documented in [agent.md](../agent.md). `python -m tools.verify_receipts` passed for six historical checkpoint receipts. The candidate inventory check passed at 948 entries. The 90-test suite passed on this workstation. `python -m tools.baseline gate --static` is available only when required local inputs are configured; the current local-path configuration has no BIOS, so the full doctor/gate is not portable to a fresh clone as-is. Continue from the dated logs and verify provenance before selecting candidates. The queue currently proposes `COM_10.P +0x102`, whose ownership is unknown; do not treat it as eligible game code without new ownership evidence.
