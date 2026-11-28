@@ -427,6 +427,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7"
     },
+    "COM_10.P:[0x906A,extent-pending)": {
+      "approach": "claim provisional [0x906A,0x90A8); decode all reachable control-flow paths to the true boundary; verify caller +0x9054; check prior exact routines before scanning; compare exact bytes and correctly aligned full instruction-size signatures across verified inputs; preserve suspected library/vendor code",
+      "at": "2026-11-28T16:47:38-05:00",
+      "attempt_id": "20261128-com10-906a-luna6m-01",
+      "canonical_target_sha256": "3361b39047fb909035795c2a957671058f2d2a46565e302ee7553656f2f9a011",
+      "claimed_at": "2026-11-28T16:44:24-05:00",
+      "dedup_key": "54edc5a37b43b946c03e3ed997873638e60e9d887aa2910e6773c9817066ce15",
+      "event": "CLOSE",
+      "evidence": "Verified extent [0x906A,0x90A8), 62 bytes, SHA-256 3361b39047fb909035795c2a957671058f2d2a46565e302ee7553656f2f9a011; RTS at +0x90A6. Caller +0x9054 is JSR PC-relative to +0x906A. Flow writes $0100 to $A11100, calls +0x90A8, polls $A11100 until bit 0 clears, copies 8 bytes from $FF90D6 to $A00000, then copies $1FF8 bytes from $220000 to $A00008; all branch targets remain inside the function. All 46 executable inventory hashes verified. Exact body occurs in 30 COM overlays. The aligned 14-instruction mnemonic/size signature occurs at 43 starts, including COM variant offsets plus SRUN_A.P +0x4DF6, SRUN_M.PRG +0x6404 and SRUN_X.P +0x441C. It is byte-distinct from SRUN_A +0x4DF6, whose exact body remains unique; this corrects no prior evidence, but extends the shared template to this distinct COM body. Likely shared COM sound/Z80-loader support; supplier and authorship unresolved, not confirmed Sega. PARTIAL, parks 0 to 1; preserve bytes and do not decompile. Retry only with new source or runtime/caller attribution evidence; do not repeat the aligned scan.",
+      "evidence_digest": "98bdcc60a6325876db7c5a47cebbaf4f43d25ec1ba8de9c1d12c093c583b219d",
+      "function_id": "COM_10.P:[0x906A,extent-pending)",
+      "hypothesis": "com10-906a-boundary-and-ownership",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "PARTIAL",
+      "toolchain": "capstone-5.0.7"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",

@@ -150,3 +150,5 @@ The current ownership review also screened `COM_10.P [0x3874,0x39DA)` as PARTIAL
 `COM_10.P +0x9004` was skipped as an exact alias of the screened `SRUN_A.P +0x4D90` routine; its `$FF9004` absolute calls resolve to that overlay under base `$FF0000`, not to the BIOS. It adds no match or park. See [LAYOUT](LAYOUT.md), [HANDOFF](HANDOFF.md) and the dated ledger.
 
 `COM_10.P +0x9054` was skipped as an exact alias of the screened `SRUN_A.P +0x4DE0` trampoline; it adds no match or park. See [HANDOFF](HANDOFF.md), [LAYOUT](LAYOUT.md) and the dated ledger.
+
+`COM_10.P [0x906A,0x90A8)` is PARTIAL at park 1: its exact body repeats in 30 COM overlays and its aligned 14-instruction signature appears at 43 locations. The routine likely belongs to shared sound/Z80 support, but authorship and supplier are unresolved. See [HANDOFF](HANDOFF.md), [STUCK](STUCK.md) and the dated ledger.

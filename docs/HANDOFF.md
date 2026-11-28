@@ -77,3 +77,8 @@ This comparison corrected the historical `SRUN_A.P +0x30E4` entry: its exact byt
 ## 2026-11-28 queue follow-up
 
 `COM_10.P +0x9054` is DEDUP_SKIPPED at zero parks. Its 22-byte span `[0x9054,0x906A)` exactly matches `SRUN_A.P +0x4DE0`; it ends in a tail jump to `$FFE000`. Caller +0x116 is an absolute `$FF9054` call, which maps to this overlay offset under base `$FF0000`. The earlier scan found 43 copies/signature starts, so no broad scan was repeated. Next candidate: `COM_10.P +0x906A`; check dated logs and claim before analysis.
+
+
+## 2026-11-28 queue follow-up
+
+`COM_10.P +0x906A` is PARTIAL at park 1: 62 bytes through RTS +0x90A6. The caller is +0x9054; the routine polls `$A11100`, then copies bytes from `$FF90D6` and `$220000` into `$A00000`. Its exact body occurs in 30 COM overlays, and its aligned 14-instruction signature appears at 43 locations, including SRUN_A/M/X. Likely shared sound/Z80 support; supplier and authorship are unknown. Preserve the bytes; do not decompile them. The next candidate is `COM_10.P +0x90A8`; check the ledger and claim before analysis.

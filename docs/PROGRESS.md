@@ -442,3 +442,8 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State — 2026-11-28. `COM_10.P +0x9054` closed as DEDUP_SKIPPED with zero parks; 22 bytes `[0x9054,0x906A)`, SHA-256 `0016c5f3a9cc9b117dd45f647eb5ba14b45ebc0e2ca3526ff2bec866f821f682`, exactly equal to `SRUN_A.P +0x4DE0`.
 - Evidence — Tail JMP `$FFE000` at +0x9064 defines the boundary; absolute caller +0x116 maps `$FF9054` to overlay offset +0x9054. Prior 46-input scan found 43 exact copies and aligned four-instruction signatures. No new ownership evidence.
 - Next — Check dated logs and claim `COM_10.P +0x906A`; preserve suspected shared/runtime bytes.
+
+
+- State — 2026-11-28. `COM_10.P +0x906A` is PARTIAL at park 1; span `[0x906A,0x90A8)`, 62 bytes, SHA-256 `3361b39047fb909035795c2a957671058f2d2a46565e302ee7553656f2f9a011`.
+- Evidence — Caller +0x9054, poll loop and 8-byte/0x1FF8-byte copy paths were checked. The exact body occurs in 30 COM overlays; its aligned 14-instruction signature occurs at 43 locations, including SRUN_A/M/X. Likely shared sound/Z80 support; supplier is unconfirmed.
+- Next — Queue selects `COM_10.P +0x90A8`; check all dated logs and claim before analysis. Preserve suspected shared/vendor bytes.
