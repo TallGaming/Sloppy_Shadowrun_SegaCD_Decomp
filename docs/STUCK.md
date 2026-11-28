@@ -103,3 +103,7 @@ Alias disposition (2026-11-28): `COM_11.P [0x3B40,0x3B7E)` is byte-identical to 
 
 
 Alias disposition (2026-11-28): `COM_11.P [0x3B7E,0x3BE8)` is byte-identical to `COM_10.P [0x3B7E,0x3BE8)` (106 bytes; SHA-256 `ffd89fc35a85e4dfa406444d929a576c2a4cecfdd51503744e32f1c82c30df5a`). Attempt `20261128-com11-3b7e-luna6m-01` closed DEDUP_SKIPPED with zero parks; see COM_10 ownership record and dated ledger.
+
+
+
+Alias disposition (2026-11-28): `COM_11.P [0x9004,0x9036)` is byte-identical to `COM_10.P [0x9004,0x9036)` and `SRUN_A.P [0x4D90,0x4DC2)` (50 bytes; SHA-256 `e187642c787b84c65f9e39aa1d477c5b219e8eb6d01c43aa49581271b0ba7e88`). Attempt `20261128-com11-9004-luna6m-01` closed DEDUP_SKIPPED with zero parks; see overlay mapping in LAYOUT and dated ledger.

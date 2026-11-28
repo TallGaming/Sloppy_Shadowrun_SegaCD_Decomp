@@ -826,6 +826,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7"
     },
+    "COM_11.P:[0x9004,extent-pending)": {
+      "approach": "Verify the 50-byte overlay routine against screened COM_10.P +0x9004 and SRUN_A.P +0x4D90; confirm true RTS boundary, all callers and $FF overlay mapping; reuse prior scan.",
+      "at": "2026-11-28T17:34:25-05:00",
+      "attempt_id": "20261128-com11-9004-luna6m-01",
+      "canonical_target_sha256": "e187642c787b84c65f9e39aa1d477c5b219e8eb6d01c43aa49581271b0ba7e88",
+      "claimed_at": "2026-11-28T17:33:47-05:00",
+      "dedup_key": "162a4329373f6a7ebbc535d106628bed185d7e622f363527f25806598ebd4fa6",
+      "event": "CLOSE",
+      "evidence": "Helper and lead independently verified exact 50-byte alias [0x9004,0x9036), SHA-256 e187642c787b84c65f9e39aa1d477c5b219e8eb6d01c43aa49581271b0ba7e88; equal to COM_10.P same range and SRUN_A.P [0x4D90,0x4DC2). RTS +0x9034. Callers +0x92/+0xC6 are JSR absolute $FF9004, mapping to overlay +0x9004 under base $FF0000; +0x2D74 is BSR.W. COM_11 inventory valid; prior scan found 35 bodies and 43 aligned signatures. No scan repeated or new attribution evidence; zero parks.",
+      "evidence_digest": "9b874562b5e4d789379e3497a56ec35f238f68fa9d39136eaf0652b3f712f06d",
+      "function_id": "COM_11.P:[0x9004,extent-pending)",
+      "hypothesis": "com11-9004-exact-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
