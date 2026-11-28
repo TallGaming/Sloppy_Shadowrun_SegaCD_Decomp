@@ -447,3 +447,8 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State — 2026-11-28. `COM_10.P +0x906A` is PARTIAL at park 1; span `[0x906A,0x90A8)`, 62 bytes, SHA-256 `3361b39047fb909035795c2a957671058f2d2a46565e302ee7553656f2f9a011`.
 - Evidence — Caller +0x9054, poll loop and 8-byte/0x1FF8-byte copy paths were checked. The exact body occurs in 30 COM overlays; its aligned 14-instruction signature occurs at 43 locations, including SRUN_A/M/X. Likely shared sound/Z80 support; supplier is unconfirmed.
 - Next — Queue selects `COM_10.P +0x90A8`; check all dated logs and claim before analysis. Preserve suspected shared/vendor bytes.
+
+
+- State — 2026-11-28. `COM_10.P +0x90A8` closed DEDUP_SKIPPED at zero parks after correcting the EOF window to `[0x90A8,0x90D6)`, 46 bytes, SHA-256 `98c74709841519ed62f56d575bf4691d8c0898fcb94cdd8a6aa3231f5f422170`.
+- Evidence — Exact alias of `SRUN_A.P +0x4E34`; RTS +0x90D4 and caller +0x9072 verified. Prior scan found 43 copies and aligned 17-instruction signatures. No new ownership evidence.
+- Next — Queue selects `COM_11.P +0x0102`; check dated logs and claim before analysis.

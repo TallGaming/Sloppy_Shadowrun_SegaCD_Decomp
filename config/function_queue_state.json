@@ -450,6 +450,33 @@
       "result": "PARTIAL",
       "toolchain": "capstone-5.0.7"
     },
+    "COM_10.P:[0x90A8,extent-pending)": {
+      "approach": "claim provisional [0x90A8,EOF=0xBD00); decode all reachable control-flow paths to the actual boundary; verify caller +0x9072; check prior exact routines before scanning; compare exact bytes and correctly aligned instruction-size signatures across verified inputs; preserve suspected library/vendor code",
+      "at": "2026-11-28T16:51:02-05:00",
+      "attempt_id": "20261128-com10-90a8-luna6m-01",
+      "boundary": "[0x90A8,0x90D6)",
+      "canonical_target_sha256": "98c74709841519ed62f56d575bf4691d8c0898fcb94cdd8a6aa3231f5f422170",
+      "claimed_at": "2026-11-28T16:49:27-05:00",
+      "correction": "The provisional EOF window included following functions and data. RTS at +0x90D4 establishes the 46-byte function extent [0x90A8,0x90D6).",
+      "dedup_key": "40d8ea44b97460d0ae60036a586403f7f37f7250f6bbf773ddd6650f12f25edd",
+      "event": "CLOSE",
+      "evidence": "COM_10.P [0x90A8,0x90D6) is byte-identical to SRUN_A.P [0x4E34,0x4E62): 46 bytes, SHA-256 98c74709841519ed62f56d575bf4691d8c0898fcb94cdd8a6aa3231f5f422170. RTS is at +0x90D4. Caller +0x9072 is JSR PC-relative to +0x90A8. Both full files match reference/inventory.json length and SHA. Prior attempt 20261128-srun-a-4e34-luna6m-01 verified all 46 inputs and found the exact body plus 17-instruction signature at 43 locations (40 COM overlays and SRUN_A/M/X). No new attribution evidence; close DEDUP_SKIPPED with zero parks, preserve suspected shared reset/runtime bytes and do not decompile.",
+      "evidence_digest": "b946d0ba87fd56261adbab10b739d5f0b9365391a0571b7b3346492aa1ae3fcb",
+      "function_id": "COM_10.P:[0x90A8,extent-pending)",
+      "hypothesis": "com10-90a8-boundary-and-ownership",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "provisional_sha256": "f17db288b12218f752617c0d1b75a837ddae9ff1a89cf146c8774955c3238f99",
+      "provisional_span": "[0x90A8,EOF=0xBD00)",
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",

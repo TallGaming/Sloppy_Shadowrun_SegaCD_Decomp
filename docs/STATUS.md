@@ -152,3 +152,5 @@ The current ownership review also screened `COM_10.P [0x3874,0x39DA)` as PARTIAL
 `COM_10.P +0x9054` was skipped as an exact alias of the screened `SRUN_A.P +0x4DE0` trampoline; it adds no match or park. See [HANDOFF](HANDOFF.md), [LAYOUT](LAYOUT.md) and the dated ledger.
 
 `COM_10.P [0x906A,0x90A8)` is PARTIAL at park 1: its exact body repeats in 30 COM overlays and its aligned 14-instruction signature appears at 43 locations. The routine likely belongs to shared sound/Z80 support, but authorship and supplier are unresolved. See [HANDOFF](HANDOFF.md), [STUCK](STUCK.md) and the dated ledger.
+
+`COM_10.P +0x90A8` was skipped as a duplicate of the screened `SRUN_A.P +0x4E34` reset helper; its provisional EOF span was corrected and park count stayed zero. See [HANDOFF](HANDOFF.md) and the dated ledger.
