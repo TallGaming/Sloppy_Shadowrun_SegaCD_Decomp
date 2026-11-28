@@ -166,4 +166,9 @@ This comparison corrected the historical `SRUN_A.P +0x30E4` entry: its exact byt
 
 ## 2026-11-28 queue follow-up
 
-`COM_11.P +0x9054` was closed as `DEDUP_SKIPPED` with zero parks. The 22-byte range `[0x9054,0x906A)` matches `COM_10.P +0x9054` and `SRUN_A.P [0x4DE0,0x4DF6)`; caller +0x116's `$FF9054` maps to overlay offset +0x9054 under base `$FF0000`. Tail JMP `$FFE000` is at +0x9064. Prior scans found 43 exact copies; no repeat scan was run. Next candidate: `COM_11.P +0x906A`; check dated logs and claim before analysis.
+`COM_11.P +0x9054` was closed as `DEDUP_SKIPPED` with zero parks. The 22-byte range `[0x9054,0x906A)` matches `COM_10.P +0x9054` and `SRUN_A.P [0x4DE0,0x4DF6)`; caller +0x116's `$FF9054` maps to overlay offset +0x9054 under base `$FF0000`. Tail JMP `$FFE000` is at +0x9064. Prior scans found 43 exact copies; no repeat scan was run. The next candidate, `COM_11.P +0x906A`, was later closed as a duplicate; see the reviewed follow-up below.
+
+
+## 2026-11-28 queue follow-up
+
+`COM_11.P +0x906A` was closed as `DEDUP_SKIPPED` with zero parks. The 62-byte body `[0x906A,0x90A8)` matches COM_10.P; caller +0x9054 is JSR PC-relative, BNE +0x907E polls `$A11100` back to +0x9076, and RTS +0x90A6 ends the routine. Prior evidence counted 30 exact bodies and 43 aligned instruction signatures; no scan was repeated. Next candidate: `COM_11.P +0x90A8`; check dated logs and claim before analysis.

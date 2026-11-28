@@ -214,3 +214,7 @@ The current ownership review also screened `COM_10.P [0x3874,0x39DA)` as PARTIAL
 
 
 `COM_11.P +0x9054` is an exact alias of the screened overlay trampoline. Its `$FF9054` caller resolves inside the overlay; no match or park was added. Preserve pending new provenance evidence.
+
+
+
+`COM_11.P +0x906A` is byte-identical to the screened shared sound/status helper. It adds no match or park; preserve pending independent supplier evidence.
