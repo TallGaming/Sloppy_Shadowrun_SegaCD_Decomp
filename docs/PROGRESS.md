@@ -370,6 +370,10 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - Evidence — Added a workflow rule requiring the queue claim before substantive analysis and starting the attempt budget at claim time.
 - Next — Claim `SRUN_A.P +0x4D6E` before inspecting or decoding its bytes; proceed only after claim succeeds.
 
+- State — 2026-11-28. `SRUN_A.P +0x4D6E` was claimed with a provisional window hash; the decoded RTS confirmed the same 34-byte boundary.
+- Evidence — Updated the workflow to define provisional claims for functions whose end offset is unknown, with a correction record for any changed final hash.
+- Next — Claim `SRUN_A.P +0x4D90` using the provisional window ending at the next listed target `+0x4DE0`; verify the actual extent during the attempt.
+
 - State — 2026-11-28. `SRUN_A.P +0x4D6E` was screened and BLOCKED at zero parks as likely common support/library code; supplier remains unknown and bytes are preserved.
 - Evidence — Its 34-byte body occurs at 35 locations; the aligned six-instruction template occurs at 43 locations across COM overlays and SRUN modules. Callers are +0xDC/+0x216. Do not decompile pending attribution.
 - Next — Check dated logs and inspect `SRUN_A.P +0x4D90`, called from +0x11A/+0x15A/+0x1FE/+0x28A/+0x40BC; verify boundary and ownership before source work.
