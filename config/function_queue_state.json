@@ -208,6 +208,29 @@
       "result": "BLOCKED",
       "toolchain": "capstone-5.0.7"
     },
+    "SRUN_A.P:[0x45A4,extent-pending)": {
+      "approach": "RTS-bounded extent and exact/full instruction-size scan over 46 executable files",
+      "at": "2026-11-28T13:47:14-05:00",
+      "attempt_id": "20261128-srun-a-45a4-luna6m-01",
+      "canonical_target_sha256": "2de0ba7f7cbb89d45ab190666f4e3ccaf3aef7bc3047053d97aedc0b0514bc9b",
+      "claimed_at": "2026-11-28T13:47:09-05:00",
+      "dedup_key": "0ca0b93d17ff0a560925b62c303504736031c63d11619798c14de7a8de06a4e4",
+      "event": "CLOSE",
+      "evidence": "BLOCKED: 58-byte seed-mix routine has byte-identical copies at 35 locations including COM overlays, SRUN_M.PRG+0x5BB2 and SRUN_X.P+0x2D16. Shared exact code leaves authorship unresolved.",
+      "evidence_digest": "e222a3630bdf347d1382dec091ece7729af7191bad41a9681602c2f4dd144de2",
+      "function_id": "SRUN_A.P:[0x45A4,extent-pending)",
+      "hypothesis": "srun-a-seed-mix-hash-shared-overlay",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "BLOCKED",
+      "toolchain": "capstone-5.0.7"
+    },
     "SRUN_A.P:[0x53A,extent-pending)": {
       "approach": "bounded RTS extent; exact-byte and complete mnemonic-size scan across 46 executable modules",
       "at": "2026-11-28T13:19:20-05:00",

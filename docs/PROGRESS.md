@@ -345,3 +345,7 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State — 2026-11-28. `SRUN_A.P +0x4320` was screened and blocked as a shared VDP transfer routine.
 - Evidence — Its 278-byte body copies across 34 modules, and its 85-instruction-size signature occurs 43 times. The attempt is logged with zero parks.
 - Next — Check all dated logs and proceed to `SRUN_A.P +0x45A4`.
+
+- State — 2026-11-28. `SRUN_A.P +0x45A4` was screened and blocked as a shared seed-mix/hash helper.
+- Evidence — Its 58-byte exact body occurs at 35 locations across COM overlays and SRUN modules. The attempt is logged with zero parks.
+- Next — Check all dated logs and proceed to `SRUN_A.P +0x4B6E`.
