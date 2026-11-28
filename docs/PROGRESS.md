@@ -360,4 +360,4 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 
 - State — 2026-11-28. The SRUN_A +0x4BBC block is recorded; a flaw in the earlier template scan prompted reopening two exact-unique routines.
 - Evidence — Corrected, instruction-aligned scan confirmed +0x4BBC's shared 21-instruction template. Earlier +0x4062 and +0x419C template counts used unaligned byte offsets and require rechecking.
-- Next — Reassess +0x4062 with instruction-boundary alignment before returning to the unmatched queue.
+- Next — Reassess +0x419C with instruction-boundary alignment, then return to the unmatched queue.
