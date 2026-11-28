@@ -47,6 +47,29 @@
       "result": "BLOCKED",
       "toolchain": "capstone-5.0.7"
     },
+    "SRUN_A.P:[0x4016,extent-pending)": {
+      "approach": "RTS-boundary, exact-byte and full instruction-size scan over all 46 executable modules",
+      "at": "2026-11-28T13:30:37-05:00",
+      "attempt_id": "20261128-srun-a-4016-luna6m-01",
+      "canonical_target_sha256": "ecd7d1fb9b05a9398f2b0326cd290adb472ca7539367bd872d5186b477604a2a",
+      "claimed_at": "2026-11-28T13:30:30-05:00",
+      "dedup_key": "6410b8cf88901102880eb3f30ee3be17e26cbcb8125fc38261f69408db23c1bb",
+      "event": "CLOSE",
+      "evidence": "BLOCKED: exact 40-byte body and complete instruction-size signature recur 43 times across the executable modules, including COM overlays and SRUN_M.PRG+0x1638/SRUN_X.P+0x101A. It is shared VDP/register-write support; evidence does not establish authorship. Retry only with independent provenance or discriminating interface evidence.",
+      "evidence_digest": "01b48de357c4969e7a4f43728fc23787a2d41efadcc8b6d4fcf6b37f229f40d4",
+      "function_id": "SRUN_A.P:[0x4016,extent-pending)",
+      "hypothesis": "srun-a-vdp-write-helper-shared-template",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "BLOCKED",
+      "toolchain": "capstone-5.0.7"
+    },
     "SRUN_A.P:[0x53A,extent-pending)": {
       "approach": "bounded RTS extent; exact-byte and complete mnemonic-size scan across 46 executable modules",
       "at": "2026-11-28T13:19:20-05:00",
