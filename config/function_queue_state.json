@@ -711,6 +711,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7"
     },
+    "COM_11.P:[0x3826,extent-pending)": {
+      "approach": "Verify the bounded 70-byte body against prior COM_10.P +0x3826 and SRUN_A.P +0x4B6E; confirm caller +0x3818 and RTS; reuse existing scan counts.",
+      "at": "2026-11-28T17:23:16-05:00",
+      "attempt_id": "20261128-com11-3826-luna6m-01",
+      "canonical_target_sha256": "a80ab5bde5e179852c7d154d3b362837545e919160f7ee136d8be1a94bde10cc",
+      "claimed_at": "2026-11-28T17:22:47-05:00",
+      "dedup_key": "ee3b2964ae2b2e42b4ca662fc501c46f105ec16657667530be956ae30662c21c",
+      "event": "CLOSE",
+      "evidence": "Helper and lead independently verified exact 70-byte alias [0x3826,0x386C), SHA-256 a80ab5bde5e179852c7d154d3b362837545e919160f7ee136d8be1a94bde10cc, equal to COM_10.P +0x3826 and SRUN_A.P [0x4B6E,0x4BB4). RTS +0x386A; caller +0x3818 is BSR.W to +0x3826. COM_11 inventory length/SHA valid; prior scan found 35 exact locations. No scan repeated or new attribution evidence; zero parks.",
+      "evidence_digest": "3160665e86ddb4e8ac246463bd860eebcd5105c11e62bd5810fa7f1ea71b721b",
+      "function_id": "COM_11.P:[0x3826,extent-pending)",
+      "hypothesis": "com11-3826-exact-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",

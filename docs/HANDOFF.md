@@ -131,4 +131,9 @@ This comparison corrected the historical `SRUN_A.P +0x30E4` entry: its exact byt
 
 ## 2026-11-28 queue follow-up
 
-`COM_11.P +0x3784` was closed as `DEDUP_SKIPPED` with zero parks. Its 162-byte body `[0x3784,0x3826)` matches COM_10.P; branches, RTS paths, caller +0x8C and nested callees were verified. The prior scan found 34 exact bodies and 34 aligned full signatures. Next candidate: `COM_11.P +0x3826`; check dated logs and claim before analysis.
+`COM_11.P +0x3784` was closed as `DEDUP_SKIPPED` with zero parks. Its 162-byte body `[0x3784,0x3826)` matches COM_10.P; branches, RTS paths, caller +0x8C and nested callees were verified. The prior scan found 34 exact bodies and 34 aligned full signatures. The next candidate, `COM_11.P +0x3826`, was later closed as a duplicate; see the reviewed follow-up below.
+
+
+## 2026-11-28 queue follow-up
+
+`COM_11.P +0x3826` was closed as `DEDUP_SKIPPED` with zero parks. Its 70-byte span `[0x3826,0x386C)` exactly matches `COM_10.P +0x3826` and `SRUN_A.P [0x4B6E,0x4BB4)`; caller +0x3818 is BSR.W and RTS +0x386A ends the helper. The prior scan found 35 exact bodies; no broad scan was repeated. Next candidate: `COM_11.P +0x386C`; check dated logs and claim before analysis.
