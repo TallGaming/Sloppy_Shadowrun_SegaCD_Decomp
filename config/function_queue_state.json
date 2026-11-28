@@ -124,6 +124,33 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7"
     },
+    "COM_10.P:[0x2D12,extent-pending)": {
+      "approach": "claim provisional [0x2D12,0x2E54); decode through all branch paths and returns; confirm caller +0xE; hash true extent and compare exact bytes/full aligned instruction-size signature across inventory-verified modules; resolve ownership without decompiling suspected library code",
+      "at": "2026-11-28T15:39:56-05:00",
+      "attempt_id": "20261128-com10-2d12-luna6m-01",
+      "boundary": "[0x2D12,0x2D1A)",
+      "canonical_target_sha256": "8e1dec4fa78e295fe3627b1876b4242deb3f09fba37f7a8caaca7ffaddeed36e",
+      "claimed_at": "2026-11-28T15:37:55-05:00",
+      "correction": "The provisional window [0x2D12,0x2E54) extended past RTS +0x2D18. Exact identity with the previously bounded 8-byte range [0x405A,0x4062) establishes the COM_10.P extent [0x2D12,0x2D1A). Final function hash, evidence digest and dedup key replace provisional values.",
+      "dedup_key": "3be98c21e1a44e5c9ed3e95a346218803c99f1b689d59ba0135eccdcc5905076",
+      "event": "CLOSE",
+      "evidence": "COM_10.P [0x2D12,0x2D1A) is byte-identical to previously screened SRUN_A.P [0x405A,0x4062); both 8-byte ranges contain 20 3C 00 00 BD 00 4E 75 and SHA-256 8e1dec4fa78e295fe3627b1876b4242deb3f09fba37f7a8caaca7ffaddeed36e. COM_10.P caller +0x0E is JSR PC-relative to +0x2D12. Prior attempt 20261128-srun-a-405a-luna6m-01 already found this exact helper at 35 locations including COM_10.P +0x2D12. No new cross-module or authorship analysis; close as DEDUP_SKIPPED at park 0 and preserve the suspected shared helper without decompilation. Retry only with independent supplier evidence or a distinct caller contract; do not repeat the byte scan.",
+      "evidence_digest": "dd71ef6d88db517ee1e5f1ac22b4dac6f295879dd3bf1f0bf58902f848a63875",
+      "function_id": "COM_10.P:[0x2D12,extent-pending)",
+      "hypothesis": "com10-2d12-boundary-and-ownership",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "provisional_sha256": "51ab01b8d35b799a47ba88a250d08c482f4bcb25cc62d02ab570a8b2012b869f",
+      "provisional_span": "[0x2D12,0x2E54)",
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
