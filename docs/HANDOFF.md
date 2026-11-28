@@ -199,4 +199,8 @@ COM_12.P +0x157C was closed as DEDUP_SKIPPED with zero parks. Its 46-byte range 
 
 ## 2026-11-28 queue follow-up
 
-COM_12.P +0x15AA was closed as DEDUP_SKIPPED with zero parks. The corrected range [0x15AA,0x15DE), 52 bytes, matches COM_10.P, COM_11.P and SRUN_A.P [0x193E,0x1972). BEQ.W +0x15B0 targets +0x15B6 past RTS +0x15B4; RTS +0x15DC is the terminal exit. Caller +0x0084 is JSR PC-relative. Prior evidence found 35 exact bodies and 43 aligned signatures; no scan was repeated. Next candidate: COM_12.P +0x2D12; check all dated logs and claim it in the shared helper checkout.
+COM_12.P +0x15AA was closed as DEDUP_SKIPPED with zero parks. The corrected range [0x15AA,0x15DE), 52 bytes, matches COM_10.P, COM_11.P and SRUN_A.P [0x193E,0x1972). BEQ.W +0x15B0 targets +0x15B6 past RTS +0x15B4; RTS +0x15DC is the terminal exit. Caller +0x0084 is JSR PC-relative. Prior evidence found 35 exact bodies and 43 aligned signatures; no scan was repeated. COM_12.P +0x2D12 was later closed as a duplicate; see the reviewed follow-up below. Next candidate: COM_12.P +0x2E54; check all dated logs and claim it in the shared helper checkout.
+
+## 2026-11-28 queue follow-up
+
+COM_12.P +0x2D12 was closed as DEDUP_SKIPPED with zero parks. Its 8-byte range [0x2D12,0x2D1A) matches COM_10.P, COM_11.P and SRUN_A.P [0x405A,0x4062). It decodes MOVE.L #$BD00,D0 followed by RTS +0x2D18; caller +0x000E is JSR PC-relative. Prior evidence found 35 exact copies; no scan was repeated. The text evidence was corrected after a PowerShell interpolation mistake; the byte hash is unchanged. Next candidate: COM_12.P +0x2E54; check all dated logs and claim it in the shared helper checkout.
