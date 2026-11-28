@@ -642,6 +642,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7"
     },
+    "COM_11.P:[0x2F7C,extent-pending)": {
+      "approach": "Verify the 12-byte body and callers against screened COM_10.P +0x2F7C and SRUN_A.P +0x42C4; confirm RTS and stop without repeating shared-code scans.",
+      "at": "2026-11-28T17:16:14-05:00",
+      "attempt_id": "20261128-com11-2f7c-luna6m-01",
+      "canonical_target_sha256": "c0718e62a22b36a2f531039000e747e7b24da2d069784fa022c18845a890b8fa",
+      "claimed_at": "2026-11-28T17:15:41-05:00",
+      "dedup_key": "2c14096b7f1c229f01f319f2e9dc2377df6ef26c70b8a77526fe71593fb5c311",
+      "event": "CLOSE",
+      "evidence": "Helper and lead independently verified exact 12-byte alias [0x2F7C,0x2F88), SHA-256 c0718e62a22b36a2f531039000e747e7b24da2d069784fa022c18845a890b8fa, equal to COM_10.P +0x2F7C and SRUN_A.P [0x42C4,0x42D0). RTS +0x2F86. All four callers verified: +0x3C/+0x50 JSR PC-relative and +0x170/+0x2DA2 BSR.W. COM_11 inventory hash/length valid; prior cross-image scan found 43 copies. No scan repeated or new attribution evidence; parks remain zero.",
+      "evidence_digest": "4b3ee4c42bec31463aca05c62302d231b2e49fe15e332c206b9d86f764339332",
+      "function_id": "COM_11.P:[0x2F7C,extent-pending)",
+      "hypothesis": "com11-2f7c-exact-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",

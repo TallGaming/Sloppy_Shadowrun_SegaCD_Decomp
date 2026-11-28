@@ -174,3 +174,7 @@ The current ownership review also screened `COM_10.P [0x3874,0x39DA)` as PARTIAL
 
 
 `COM_11.P +0x2E54` is an exact alias of the previously screened COM setup routine. It adds no match or park; attribution remains unresolved, so preserve the bytes.
+
+
+
+`COM_11.P +0x2F7C` is a duplicate of the previously screened shared CD-register helper. It adds no match or park; preserve it pending new provenance or runtime evidence.
