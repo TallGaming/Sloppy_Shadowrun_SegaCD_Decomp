@@ -44,17 +44,20 @@ class QueueTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "dedup_skipped"):
             self.claim("two")
         self.claim("three", "c3")
-    def test_ladder_uses_revision_two_escalation(self):
+    def test_ladder_uses_revision_three_escalation(self):
         for number in range(3):
             queue.append({"function_id": self.fid, "result": "PARTIAL", "dedup_key": str(number)})
         parks = queue.historical_parks(self.fid)
         assignment = queue.ladder(parks)
-        self.assertEqual(assignment["model"], "GPT-5.6 Terra")
-        self.assertEqual(assignment["effort"], "medium")
+        self.assertEqual(assignment["model"], "GPT-6 Luna")
+        self.assertEqual(assignment["effort"], "max")
         self.assertEqual(assignment["budget_minutes"], 30)
         for number in range(3, 6):
             queue.append({"function_id": self.fid, "result": "PARTIAL", "dedup_key": str(number)})
-        self.assertEqual(queue.ladder(queue.historical_parks(self.fid))["budget_minutes"], 120)
+        assignment = queue.ladder(queue.historical_parks(self.fid))
+        self.assertEqual(assignment["model"], "GPT-6.1 Terra")
+        self.assertEqual(assignment["effort"], "max")
+        self.assertEqual(assignment["budget_minutes"], 30)
 
     def test_journal_recovers_when_state_replace_fails(self):
         with mock.patch.object(queue, "save_state", side_effect=OSError("simulated disk failure")):

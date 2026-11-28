@@ -132,18 +132,12 @@ def historical_parks(function_id: str) -> int:
                 count += 1
     return count
 def ladder(parks: int) -> dict:
-    """Return the current user-approved helper model and attempt budget."""
+    """Return the user-approved model tier and per-attempt time cap."""
     if parks <= 2:
-        budget_minutes = 10
-    elif parks <= 5:
-        budget_minutes = 30
-    else:
-        budget_minutes = 120
-    return {
-        "model": "GPT-6 Luna",
-        "effort": "medium",
-        "budget_minutes": budget_minutes,
-    }
+        return {"model": "GPT-6 Luna", "effort": "medium", "budget_minutes": 10}
+    if parks <= 5:
+        return {"model": "GPT-6 Luna", "effort": "max", "budget_minutes": 30}
+    return {"model": "GPT-6.1 Terra", "effort": "max", "budget_minutes": 30}
 
 def claim_key(function_id: str, hypothesis: str, evidence: str) -> str:
     return digest([function_id,hypothesis,"queue-claim",evidence])

@@ -6,8 +6,8 @@
 - Never report PLANNED work as VERIFIED.
 - Never reconstruct vendor-library bytes. Preserve suspected modules until provenance is resolved.
 - Keep authored source readable and commented. Exact byte matching has priority; document every awkward source/assembly form needed for it.
-- The lead follows the selection, escalation and continuous-operation rules in [definitions.md](definitions.md), reviews evidence, and immediately advances the queue. For the current session, the user directs GPT-6 Luna helpers at medium effort. Attempt budgets and park counts remain governed by the dated definitions. Function attempts, parks, and escalations go in the dated ledger indexed by [agent.md](../agent.md). The lead never pauses for confirmation; a blocked function is logged and the next eligible function is dispatched.
-- Log every attempt with the revision 2 schema. Parks 0–2 use 10 active minutes. Park 3 escalates every later attempt to 3x the prior length (30 minutes). Three further no-match attempts at that level escalate every later attempt to 120 active minutes.
+- The lead follows selection, escalation and continuous-operation rules in definitions.md, reviews evidence, and immediately advances the queue. Dispatch the model and effort assigned by the park-count ladder. Attempts, parks and escalations go in the dated ledger indexed by agent.md. Never pause for confirmation; log a blocked function and dispatch the next eligible function.
+- Log every attempt with the current schema. Parks 0–2 use GPT-6 Luna medium for 10 active minutes. Parks 3–5 use GPT-6 Luna max for 30 active minutes. Park 6 onward uses GPT-6.1 Terra max for 30 active minutes until MATCH.
 
 Definition of done for the first milestone: manifest verification, reproducible inventory, exact pilot component, exact reinserted ISO, full canonical ISO hash, successful Japanese-BIOS boot, and trace evidence that the pilot executes.
 

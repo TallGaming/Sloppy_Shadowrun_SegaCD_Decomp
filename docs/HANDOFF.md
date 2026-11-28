@@ -34,7 +34,7 @@ Use the [shared matching workflow](WORKFLOW.md) and [document index](../agent.md
 
 ## 2026-11-28 continuation notes
 
-The latest user-directed helper is GPT-6 Luna at medium effort. The checkout is clean at commit `5a73184`. Sixteen post-pilot functions are documented in [agent.md](../agent.md). `python -m tools.verify_receipts` passed for six historical checkpoint receipts. The candidate inventory check passed at 948 entries. The 90-test suite passed on this workstation. `python -m tools.baseline gate --static` is available only when required local inputs are configured; the current local-path configuration has no BIOS, so the full doctor/gate is not portable to a fresh clone as-is. Continue from the dated logs and verify provenance before selecting candidates. The queue currently proposes `COM_10.P +0x102`, whose ownership is unknown; do not treat it as eligible game code without new ownership evidence.
+The user-approved ladder is GPT-6 Luna medium for parks 0–2, GPT-6 Luna max for parks 3–5, then GPT-6.1 Terra max for park 6 onward, as defined in definitions.md.
 
 
 ## Shared helper inputs
@@ -44,3 +44,7 @@ The shared agent checkout includes 46 extracted executable-bearing files under i
 ## Current candidate disposition
 
 A read-only GPT-6 Luna medium audit resolved the `COM_10.P +0x102` candidate boundary as `[0x102,0x122)` (32 bytes), with caller at `+0x30`. The exact sequence recurs at `+0x102` in 30 COM overlays; its seven-instruction mnemonic/size template appears 40 times across COM overlays. No occurrence was found in SRUN_A/M/S/X. This is reuse evidence, not authorship attribution. Keep it out of the game-authored queue until independent provenance evidence resolves ownership. See [STUCK](STUCK.md). This audit was not a matching attempt and does not increment parks.
+
+## Active dispatch
+
+After checking both previous dated ledgers, select `SRUN_A.P +0x53A` as the next unattempted direct call target. Its inventory evidence lists call sites at `+0x5C`, `+0x11E`, `+0x122`, `+0x126`, `+0x3B2`, `+0x460`, and overlay locations. The adjacent `+0x504` body is BLOCKED on shared-template ownership and is a distinct identity. Verify the `+0x53A` boundary and provenance before source work. Use GPT-6 Luna medium, 10 active minutes, under definitions revision 3.

@@ -59,6 +59,8 @@ The [2026-11-27 ledger](docs/pre-park-2026-11-27.md) records the attempts, the `
 
 - [pre-park-2026-11-27.md](docs/pre-park-2026-11-27.md) — resumed attempts, outcomes and retry conditions.
 
+- [pre-park-2026-11-28.md](docs/pre-park-2026-11-28.md) — attempts, outcomes, escalation transitions and retry conditions for the revised model ladder.
+
 ## Shared matching records
 
 | Record | What it establishes | When to update |
