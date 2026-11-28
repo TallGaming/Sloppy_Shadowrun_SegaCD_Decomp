@@ -151,6 +151,33 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7"
     },
+    "COM_10.P:[0x2E54,extent-pending)": {
+      "approach": "claim provisional [0x2E54,0x2F7C); decode all control-flow paths to the real boundary; confirm caller +0x112; hash exact extent and compare bytes/full aligned instruction-size signature across inventory-verified modules and prior logged routines; preserve and do not decompile suspected library code",
+      "at": "2026-11-28T15:45:44-05:00",
+      "attempt_id": "20261128-com10-2e54-luna6m-01",
+      "boundary": "[0x2E54,0x2E76)",
+      "canonical_target_sha256": "45c23487f3cb41105e4710e6ceba2007dbf404e0bb4b2638c682395cebc95909",
+      "claimed_at": "2026-11-28T15:42:09-05:00",
+      "correction": "The provisional window [0x2E54,0x2F7C) included following code. The routine ends at RTS +0x2E74; actual extent [0x2E54,0x2E76) is 34 bytes. Final function hash, evidence digest and dedup key replace provisional values.",
+      "dedup_key": "4cb49966de2d56260637adfaeaa859c52f3c86fa903e835617003cbc52c65eaf",
+      "event": "CLOSE",
+      "evidence": "Verified function extent [0x2E54,0x2E76), 34 bytes; SHA-256 45c23487f3cb41105e4710e6ceba2007dbf404e0bb4b2638c682395cebc95909; terminal RTS at +0x2E74. Caller +0x112 is BSR.W to +0x2E54. All 46 executable inputs match inventory length/SHA. Exact body occurs at +0x2E54 in 31 COM overlays and is not exact in SRUN_A/M/X. The full five-instruction aligned mnemonic/size signature occurs at 43 locations, including SRUN_A.P +0x419C, SRUN_M.PRG +0x57AA and SRUN_X.P +0x290E; those routines use different immediate constants. Prior attempt 20261128-srun-a-419c-luna6m-02 established this shared template at aligned locations; this attempt adds the distinct COM body and caller context. This suggests shared COM overlay setup, but authorship and supplier are unresolved, with no confirmed Sega attribution. Preserve bytes and do not decompile. The function did not qualify as a game-authored match. Park 0 to 1; retry only with independently attributable source/library provenance or differentiated caller/runtime evidence; do not repeat the exact scan.",
+      "evidence_digest": "661a76e4a4c3f028f17772afa043f1717bba9f8350024a28d6e539a4363283c6",
+      "function_id": "COM_10.P:[0x2E54,extent-pending)",
+      "hypothesis": "com10-2e54-boundary-and-ownership",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "provisional_sha256": "f54ba8f3f33af1b101d4be4886cfc3b4fe960dbfcd10bc131164c2d352d010d8",
+      "provisional_span": "[0x2E54,0x2F7C)",
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "PARTIAL",
+      "toolchain": "capstone-5.0.7"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
