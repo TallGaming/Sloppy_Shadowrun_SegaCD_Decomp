@@ -393,3 +393,7 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State — 2026-11-28. `SRUN_A.P +0x4DF6` was screened and BLOCKED at zero parks as suspected shared Z80/runtime support.
 - Evidence — Its exact 62-byte body is unique, but the aligned 14-instruction template occurs at 43 locations across COM overlays and SRUN_A/M/X; it is called by shared trampoline +0x4DE0. Supplier remains unknown, so bytes are preserved.
 - Next — Check dated logs and inspect `SRUN_A.P +0x4E34`, called from +0x4DFE; establish the boundary and ownership before source work.
+
+- State — 2026-11-28. `SRUN_A.P +0x4E34` is BLOCKED at zero parks as a suspected shared Z80 reset helper.
+- Evidence — The EOF provisional tail was corrected to 46 bytes through RTS +0x4E60; exact body and aligned 17-instruction size template occur at 43 locations across COM overlays and SRUN_A/M/X.
+- Next — Queue inspection currently returns `COM_10.P +0x102`; retain its documented shared/unknown ownership exclusion and continue to the next candidate with credible game-specific ownership evidence.

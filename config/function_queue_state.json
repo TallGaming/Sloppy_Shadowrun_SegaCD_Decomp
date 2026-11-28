@@ -399,6 +399,33 @@
       "result": "BLOCKED",
       "toolchain": "capstone-5.0.7"
     },
+    "SRUN_A.P:[0x4E34,extent-pending)": {
+      "approach": "claim with hashed provisional tail [0x4E34,EOF); then verify boundary, decode its +0x4DFE caller, and compare against all 46 hash-verified executable inputs",
+      "at": "2026-11-28T14:43:20-05:00",
+      "attempt_id": "20261128-srun-a-4e34-luna6m-01",
+      "boundary": "[0x4E34,0x4E62)",
+      "canonical_target_sha256": "98c74709841519ed62f56d575bf4691d8c0898fcb94cdd8a6aa3231f5f422170",
+      "claimed_at": "2026-11-28T14:41:37-05:00",
+      "correction": "EOF provisional tail included data/code after RTS +0x4E60. Confirmed function is 46 bytes through +0x4E62; final target hash, evidence digest, and dedup key replace provisional values.",
+      "dedup_key": "43388c045b3fecd7951a8356af75293e25e7df0413b09dbb996b36ef7a02ec57",
+      "event": "CLOSE",
+      "evidence": "Actual function extent is [0x4E34,0x4E62), 46 bytes; RTS at +0x4E60. Final function SHA-256 98c74709841519ed62f56d575bf4691d8c0898fcb94cdd8a6aa3231f5f422170. Caller +0x4DFE confirmed. All 46 executable inputs hash-verified; exact body and aligned 17-instruction size signature occur at 43 locations (40 COM overlays plus SRUN_A.P, SRUN_M.PRG+0x6442 and SRUN_X.P+0x445A). It sets/waits on Z80 reset register 0xA11200 through a shared reset helper called by the suspected Z80 sound-loader routine. Credible common runtime/vendor-support evidence, supplier unconfirmed. Preserve as suspected support; do not decompile. No source authored. Retry only with authoritative attribution or evidence distinguishing common support from game-specific code.",
+      "evidence_digest": "37828ca6d210bbd05aca5093dd306566fea4c039693dba7b9d852dd8a2cc3b60",
+      "function_id": "SRUN_A.P:[0x4E34,extent-pending)",
+      "hypothesis": "srun-a-4e34-helper-boundary-ownership",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "provisional_sha256": "fbed8ea7f2776a1fd239a7c5609fe56c64aa95b23290b8d064613a87bd5f0ed7",
+      "provisional_span": "[0x4E34,EOF)",
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "BLOCKED",
+      "toolchain": "capstone-5.0.7"
+    },
     "SRUN_A.P:[0x53A,extent-pending)": {
       "approach": "bounded RTS extent; exact-byte and complete mnemonic-size scan across 46 executable modules",
       "at": "2026-11-28T13:19:20-05:00",
