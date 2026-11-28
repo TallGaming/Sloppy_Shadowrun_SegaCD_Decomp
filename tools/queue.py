@@ -77,12 +77,16 @@ def load_state() -> dict:
     # journal append and before replacing state; replay unfinished STARTs.
     for event in events():
         key = event.get("function_id")
-        if event.get("event") == "START" and key and key not in data["claims"]:
-            fields = ("function_id", "owner", "attempt_id", "claimed_at", "parks", "ladder", "dedup_key", "hypothesis", "approach", "toolchain", "canonical_target_sha256", "evidence_digest", "receipt_sha256")
-            data["claims"][key] = {k: event[k] for k in fields}
+        if event.get("event") == "START" and key:
+            # A new, distinct attempt supersedes the previous concluded state.
+            # Replay must preserve that transition after a restart or release.
+            data["closed"].pop(key, None)
+            if key not in data["claims"]:
+                fields = ("function_id", "owner", "attempt_id", "claimed_at", "parks", "ladder", "dedup_key", "hypothesis", "approach", "toolchain", "canonical_target_sha256", "evidence_digest", "receipt_sha256")
+                data["claims"][key] = {k: event[k] for k in fields}
         elif event.get("event") in {"RELEASE", "CLOSE"} and key:
             data["claims"].pop(key, None)
-            if event.get("event") == "CLOSE" and event.get("result") in {"MATCH", "BLOCKED", "DEDUP_SKIPPED"}:
+            if event.get("event") == "CLOSE" and event.get("result") in {"MATCH", "BLOCKED", "DEDUP_SKIPPED", "NO_MATCH", "PARTIAL"}:
                 data["closed"][key] = event
     return data
 def save_state(state: dict) -> None:
@@ -169,6 +173,10 @@ def command_claim(args):
                     raise ValueError("dedup_skipped: supply a changed evidence digest before retrying")
                 raise ValueError("blocked: supply a changed observable trigger digest")
             state["closed"].pop(key)
+        elif closed and closed.get("result") in {"NO_MATCH", "PARTIAL"}:
+            # Move on after a concluded attempt; a materially different retry
+            # is allowed, while an identical dedup_key is rejected below.
+            state["closed"].pop(key)
         parks=historical_parks(key)
         assignment=ladder(parks)
         if not args.evidence_digest:
@@ -214,7 +222,7 @@ def command_close(args):
             actual_receipt=hashlib.sha256(receipt_path.read_bytes()).hexdigest()
             if actual_receipt != record["receipt_sha256"]:
                 raise ValueError("MATCH receipt SHA-256 does not match the claimed evidence")
-        if result in {"MATCH","BLOCKED","DEDUP_SKIPPED"}: state["closed"][args.function_id]=event
+        if result in {"MATCH","BLOCKED","DEDUP_SKIPPED","NO_MATCH","PARTIAL"}: state["closed"][args.function_id]=event
         append(event); save_state(state); print(json.dumps(event,indent=2,sort_keys=True))
 def main():
     parser=argparse.ArgumentParser(); sub=parser.add_subparsers(dest="cmd",required=True)
