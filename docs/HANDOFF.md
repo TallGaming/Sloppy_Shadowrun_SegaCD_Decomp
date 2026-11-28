@@ -35,3 +35,8 @@ Use the [shared matching workflow](WORKFLOW.md) and [document index](../agent.md
 ## 2026-11-28 continuation notes
 
 The latest user-directed helper is GPT-6 Luna at medium effort. The checkout is clean at commit `5a73184`. Sixteen post-pilot functions are documented in [agent.md](../agent.md). `python -m tools.verify_receipts` passed for six historical checkpoint receipts. The candidate inventory check passed at 948 entries. The 90-test suite passed on this workstation. `python -m tools.baseline gate --static` is available only when required local inputs are configured; the current local-path configuration has no BIOS, so the full doctor/gate is not portable to a fresh clone as-is. Continue from the dated logs and verify provenance before selecting candidates. The queue currently proposes `COM_10.P +0x102`, whose ownership is unknown; do not treat it as eligible game code without new ownership evidence.
+
+
+## Shared helper inputs
+
+The shared agent checkout includes 46 extracted executable-bearing files under ignored `extracted/full/files/` (2,105,742 bytes total). Each was checked against its length and SHA-256 in `reference/inventory.json`. These files support bounded code and provenance analysis. The canonical ISO and Japanese BIOS remain available only in the workstation checkout; full baseline and runtime gates must run there.
