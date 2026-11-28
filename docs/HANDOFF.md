@@ -189,9 +189,14 @@ COM_12.P +0x0122 was closed as DEDUP_SKIPPED with zero parks. The corrected 204-
 
 ## 2026-11-28 queue follow-up
 
-COM_12.P +0x0224 was closed as DEDUP_SKIPPED with zero parks. The corrected 30-byte range [0x0224,0x0242) matches COM_10.P and COM_11.P; BEQ +0x0236 loops to +0x0230 and RTS +0x0240 ends it. All eight listed callers were verified. Prior evidence found 26 exact bodies and 31 aligned signatures; no scan was repeated. Next candidate: COM_12.P +0x15AA; check all dated logs and claim it in the shared helper checkout.
+COM_12.P +0x0224 was closed as DEDUP_SKIPPED with zero parks. The corrected 30-byte range [0x0224,0x0242) matches COM_10.P and COM_11.P; BEQ +0x0236 loops to +0x0230 and RTS +0x0240 ends it. All eight listed callers were verified. Prior evidence found 26 exact bodies and 31 aligned signatures; no scan was repeated. COM_12.P +0x15AA was later closed as a duplicate; see the reviewed follow-up below.
 
 
 ## 2026-11-28 queue follow-up
 
-COM_12.P +0x157C was closed as DEDUP_SKIPPED with zero parks. Its 46-byte range [0x157C,0x15AA) matches COM_10.P and SRUN_A.P [0x1910,0x193E); caller +0x0178 is BSR.W and RTS +0x15A8 ends it. Prior evidence found 33 exact bodies; no scan was repeated. Next candidate: COM_12.P +0x15AA; check all dated logs and claim in the shared helper checkout.
+COM_12.P +0x157C was closed as DEDUP_SKIPPED with zero parks. Its 46-byte range [0x157C,0x15AA) matches COM_10.P and SRUN_A.P [0x1910,0x193E); caller +0x0178 is BSR.W and RTS +0x15A8 ends it. Prior evidence found 33 exact bodies; no scan was repeated. COM_12.P +0x15AA was later closed as a duplicate; see the reviewed follow-up below.
+
+
+## 2026-11-28 queue follow-up
+
+COM_12.P +0x15AA was closed as DEDUP_SKIPPED with zero parks. The corrected range [0x15AA,0x15DE), 52 bytes, matches COM_10.P, COM_11.P and SRUN_A.P [0x193E,0x1972). BEQ.W +0x15B0 targets +0x15B6 past RTS +0x15B4; RTS +0x15DC is the terminal exit. Caller +0x0084 is JSR PC-relative. Prior evidence found 35 exact bodies and 43 aligned signatures; no scan was repeated. Next candidate: COM_12.P +0x2D12; check all dated logs and claim it in the shared helper checkout.

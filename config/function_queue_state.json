@@ -991,6 +991,33 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7"
     },
+    "COM_12.P:[0x15AA,extent-pending)": {
+      "approach": "Claim provisional [0x15AA,0x2D12); follow branch-aware returns to the true boundary, verify caller +0x0084 and exact bytes against screened COM_10.P/COM_11.P +0x15AA and SRUN_A.P +0x193E; reuse prior scan without a broad rescan or decompilation.",
+      "at": "2026-11-28T18:13:55-05:00",
+      "attempt_id": "20261128-com12-15aa-luna6m-01",
+      "boundary": "[0x15AA,0x15DE)",
+      "canonical_target_sha256": "958783b4c53c9ca4db0aa594d2507f671041374c362debd184a57bc08194827c",
+      "claimed_at": "2026-11-28T18:12:07-05:00",
+      "correction": "The provisional window extended into later code. BEQ.W +0x15B0 targets +0x15B6 past RTS +0x15B4; the true function ends at RTS +0x15DC. The final 52-byte hash and dedup key replace the provisional values.",
+      "dedup_key": "fe1d3d97d3666894e6750030856e4e7c93605281f4cdb6239ecf210383cb0f5c",
+      "event": "CLOSE",
+      "evidence": "Lead and GPT-6 Luna medium helper independently verified COM_12.P true range [0x15AA,0x15DE), 52 bytes, SHA-256 958783b4c53c9ca4db0aa594d2507f671041374c362debd184a57bc08194827c. Exact byte equality with COM_10.P and COM_11.P +0x15AA and SRUN_A.P [0x193E,0x1972); full inventory hashes valid. Caller +0x0084 is JSR PC-relative to +0x15AA. BEQ.W +0x15B0 targets +0x15B6, bypassing RTS +0x15B4; final RTS is +0x15DC. Prior scan found 35 exact bodies and 43 aligned 14-instruction signatures; no broad scan repeated. Provenance remains unresolved; preserve bytes and do not decompile. No new ownership evidence; zero parks. Helper made no edits.",
+      "evidence_digest": "add30f4e6333fc7f346fb6f2003acbe2a4f42875a4bf975e9994ffb6eb499d33",
+      "function_id": "COM_12.P:[0x15AA,extent-pending)",
+      "hypothesis": "com12-15aa-exact-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "provisional_sha256": "1619a7fa0dbca313a1ff92a47e0371ae98cae31254673108a2814b51abfd5754",
+      "provisional_span": "[0x15AA,0x2D12)",
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7"
+    },
     "COM_12.P:[0x224,extent-pending)": {
       "approach": "Claim provisional [0x0224,0x157C); establish the branch-aware true boundary; verify exact bytes against screened COM_10.P and COM_11.P +0x0224, direct callers and RTS; validate inventory and reuse prior scan without a broad rescan or decompilation.",
       "at": "2026-11-28T18:06:27-05:00",

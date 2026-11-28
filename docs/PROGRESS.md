@@ -573,3 +573,7 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State — 2026-11-28. COM_12.P +0x157C closed as DEDUP_SKIPPED; park count remains zero.
 - Evidence — Its 46-byte range [0x157C,0x15AA) matches COM_10.P and SRUN_A.P +0x1910; SHA-256 ba46843bd875b5ac42efa4b53ba8d363f5bf08856d3aca198084c9c814eafa31. Caller +0x0178 and RTS +0x15A8 were verified; prior scan evidence was reused.
 - Next — Read the queue and dated logs, then claim COM_12.P +0x15AA in the shared helper checkout.
+
+- State — 2026-11-28. COM_12.P +0x15AA closed as DEDUP_SKIPPED; park count remains zero.
+- Evidence — The corrected 52-byte range [0x15AA,0x15DE) matches COM_10.P, COM_11.P and SRUN_A.P +0x193E; SHA-256 958783b4c53c9ca4db0aa594d2507f671041374c362debd184a57bc08194827c. Both RTS exits, branch target and caller +0x0084 were verified.
+- Next — Read the queue and dated logs, then claim COM_12.P +0x2D12 in the shared helper checkout.
