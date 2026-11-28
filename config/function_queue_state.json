@@ -1,6 +1,29 @@
 {
   "claims": {},
   "closed": {
+    "SRUN_A.P:[0x53A,extent-pending)": {
+      "approach": "bounded RTS extent; exact-byte and complete mnemonic-size scan across 46 executable modules",
+      "at": "2026-11-28T13:19:20-05:00",
+      "attempt_id": "20261128-srun-a-053a-luna6m-01",
+      "canonical_target_sha256": "7a95cf1b1c46d62b3f261c86f3df627a15f084c9e53ffc2205cc1edda1857d12",
+      "claimed_at": "2026-11-28T13:19:12-05:00",
+      "dedup_key": "a9e476237aa6c7e435216987e83871d9f00c63c71fbc254a17f51291984b24de",
+      "event": "CLOSE",
+      "evidence": "BLOCKED: exact 30-byte sequence and complete 6-instruction signature recur at COM_10..COM_73+0x224 and SRUN_M.PRG+0x5F6; ownership is unresolved. Reopen only with independent provenance/interface evidence.",
+      "evidence_digest": "6355522c01332431efe179ae24c60f9e865f4c63d043ca9cda883de73523435f",
+      "function_id": "SRUN_A.P:[0x53A,extent-pending)",
+      "hypothesis": "srun-a-status-wait-053a-vs-com-overlays",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "BLOCKED",
+      "toolchain": "capstone-5.0.7"
+    },
     "SRUN_M.PRG:[0x220,extent-pending)": {
       "approach": "corrected CFG extent [0x220,0x2D8); exact and 38-instruction sequence unique",
       "at": "2026-11-27T14:46:35-05:00",

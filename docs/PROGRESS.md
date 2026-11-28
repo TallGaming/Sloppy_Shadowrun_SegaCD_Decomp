@@ -305,3 +305,7 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State — 2026-11-28. Shared helper access now includes the verified executable candidates; COM_10.P +0x102 remains blocked on ownership.
 - Evidence — 46 extracted files totaling 2,105,742 bytes were hash-checked against the inventory. Luna found the 32-byte COM_10.P routine repeated in 30 overlays and its instruction template repeated 40 times.
 - Next — Preserve the handler and establish supplier/game authorship from independent evidence before any matching attempt.
+
+- State — 2026-11-28. Screened `SRUN_A.P +0x53A`; it remains unmatched and blocked on authorship evidence.
+- Evidence — The 30-byte busy-wait and its full six-instruction signature recur in 31 COM overlays, `SRUN_M.PRG +0x5F6`, and `SRUN_X.P +0x302`. The Luna medium attempt is logged with zero parks.
+- Next — Continue at the unattempted `SRUN_A.P +0x1910` direct target after checking all dated logs.
