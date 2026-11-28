@@ -166,3 +166,7 @@ The current ownership review also screened `COM_10.P [0x3874,0x39DA)` as PARTIAL
 
 
 `COM_11.P +0x157C` was skipped as an exact alias of the screened COM_10/SRUN_A startup-copy routine, with no new match or park. Preserve the shared bytes; ownership remains unresolved pending independent provenance or runtime evidence.
+
+
+
+`COM_11.P +0x15AA` was skipped as an exact alias of the previously screened shared dispatcher. It adds no match or park; preserve it until independent ownership evidence is available.

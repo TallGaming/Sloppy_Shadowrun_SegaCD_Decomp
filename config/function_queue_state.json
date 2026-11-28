@@ -550,6 +550,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7"
     },
+    "COM_11.P:[0x15AA,extent-pending)": {
+      "approach": "Verify the RTS-bounded dispatcher against the previously screened COM_10.P +0x15AA/SRUN_A.P +0x193E body; check conditional return, caller +0x84 and inventory; do not repeat broad scans.",
+      "at": "2026-11-28T17:10:38-05:00",
+      "attempt_id": "20261128-com11-15aa-luna6m-01",
+      "canonical_target_sha256": "958783b4c53c9ca4db0aa594d2507f671041374c362debd184a57bc08194827c",
+      "claimed_at": "2026-11-28T17:10:01-05:00",
+      "dedup_key": "85edfa9f305072290817678a77fa1839918b45b8a559312a859e82c65d432e1a",
+      "event": "CLOSE",
+      "evidence": "Helper and lead independently verified exact 52-byte alias [0x15AA,0x15DE), SHA-256 958783b4c53c9ca4db0aa594d2507f671041374c362debd184a57bc08194827c, equal to COM_10.P +0x15AA and SRUN_A.P [0x193E,0x1972). BEQ.W +0x15B0 targets +0x15B6; RTS +0x15B4 is an early exit and RTS +0x15DC ends the routine. Caller +0x84 is JSR PC-relative to +0x15AA. COM_11 full inventory hash/length valid. Prior scan already established 35 exact bodies and 43 aligned signatures; no broad scan or new attribution evidence. Zero parks.",
+      "evidence_digest": "7c8e87148c22f77da1ab8c31af3e34cb3b5a1fb6d141233cf09bc15c8ebf1f2e",
+      "function_id": "COM_11.P:[0x15AA,extent-pending)",
+      "hypothesis": "com11-15aa-exact-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7"
+    },
     "COM_11.P:[0x224,extent-pending)": {
       "approach": "Verify the confirmed 30-byte boundary against the screened COM_10.P +0x0224 and SRUN_A.P +0x053A identity; decode caller and RTS; do not repeat broad scan.",
       "at": "2026-11-28T17:02:47-05:00",
