@@ -253,3 +253,6 @@ COM_12.P +0x3B7E is an exact 106-byte alias of the screened COM overlay routine 
 
 
 COM_12.P +0x9004 is an exact 50-byte alias of the screened overlay helper in COM_10.P, COM_11.P and SRUN_A.P +0x4D90 (SHA-256 `e187642c787b84c65f9e39aa1d477c5b219e8eb6d01c43aa49581271b0ba7e88`). Absolute calls at +0x92/+0xC6 resolve inside overlay base `$FF0000`; BSR.W +0x2D74 also targets the function. Attempt `20261128-com12-9004-luna6m-01` closed `DEDUP_SKIPPED`; no match or park was added.
+
+
+COM_12.P +0x906A is an exact 62-byte alias of the screened shared COM helper in COM_10.P and COM_11.P (SHA-256 `3361b39047fb909035795c2a957671058f2d2a46565e302ee7553656f2f9a011`). The polling loop, caller +0x9054 and RTS +0x90A6 were verified. Attempt `20261128-com12-906a-luna6m-01` closed `DEDUP_SKIPPED`; it adds no match or park. Preserve pending supplier/authorship evidence.

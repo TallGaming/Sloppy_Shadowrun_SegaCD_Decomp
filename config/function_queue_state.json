@@ -1299,6 +1299,52 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7"
     },
+    "COM_12.P:[0x9054,extent-pending)": {
+      "approach": "Verify known 22-byte range [0x9054,0x906A) against screened COM_10.P, COM_11.P and SRUN_A.P +0x4DE0; confirm tail jump, absolute overlay caller +0x116 and inventory; reuse prior 43-copy/signature scan.",
+      "at": "2026-11-28T18:47:22-05:00",
+      "attempt_id": "20261128-com12-9054-luna6m-01",
+      "canonical_target_sha256": "0016c5f3a9cc9b117dd45f647eb5ba14b45ebc0e2ca3526ff2bec866f821f682",
+      "claimed_at": "2026-11-28T18:46:50-05:00",
+      "dedup_key": "f4b084ead4544d688ec58a290009d14914458766c4492c7f331124520a9d7e12",
+      "event": "CLOSE",
+      "evidence": "Helper and lead independently verified [0x9054,0x906A): 22 bytes, SHA-256 0016c5f3a9cc9b117dd45f647eb5ba14b45ebc0e2ca3526ff2bec866f821f682; equal to COM_10.P, COM_11.P and SRUN_A.P [0x4DE0,0x4DF6); all four module inventories match. Decode ends with JMP $FFE000 at +0x9064. Caller +0x116 is JSR absolute $FF9054, resolving to overlay offset +0x9054 under base $FF0000. Prior scan found 43 exact bodies and four-instruction signatures; no rescan. Provenance remains unresolved; preserve bytes, no decompilation. DEDUP_SKIPPED, zero parks.",
+      "evidence_digest": "add30f4e6333fc7f346fb6f2003acbe2a4f42875a4bf975e9994ffb6eb499d33",
+      "function_id": "COM_12.P:[0x9054,extent-pending)",
+      "hypothesis": "com12-9054-exact-overlay-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7"
+    },
+    "COM_12.P:[0x906A,extent-pending)": {
+      "approach": "Verify known 62-byte range [0x906A,0x90A8) against screened COM_10.P and COM_11.P; confirm caller +0x9054, polling/copy branch boundaries, RTS and inventory; reuse prior 30-copy/43-signature scan.",
+      "at": "2026-11-28T18:48:14-05:00",
+      "attempt_id": "20261128-com12-906a-luna6m-01",
+      "canonical_target_sha256": "3361b39047fb909035795c2a957671058f2d2a46565e302ee7553656f2f9a011",
+      "claimed_at": "2026-11-28T18:47:42-05:00",
+      "dedup_key": "ca4877200bc64c3323726724144bff2e342a705b7cd81b684eee2acee66bc74d",
+      "event": "CLOSE",
+      "evidence": "Helper and lead independently verified [0x906A,0x90A8): 62 bytes, SHA-256 3361b39047fb909035795c2a957671058f2d2a46565e302ee7553656f2f9a011, exact-equal to COM_10.P and COM_11.P; all three module inventory hashes/lengths match. Decode covers 14 instructions; BTST at +0x9076 and BNE.B +0x907E poll back to +0x9076; RTS +0x90A6. Caller +0x9054 is JSR PC-relative to +0x906A. Prior scan found 30 exact COM bodies and 43 aligned signatures; no rescan. Likely shared sound/status helper, but supplier/authorship remains unconfirmed; preserve bytes, no decompilation. DEDUP_SKIPPED, zero parks.",
+      "evidence_digest": "add30f4e6333fc7f346fb6f2003acbe2a4f42875a4bf975e9994ffb6eb499d33",
+      "function_id": "COM_12.P:[0x906A,extent-pending)",
+      "hypothesis": "com12-906a-exact-com-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
