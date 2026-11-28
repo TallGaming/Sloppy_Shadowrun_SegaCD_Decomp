@@ -236,3 +236,5 @@ COM_12.P +0x15AA is an exact alias of the screened shared dispatch helper. It ad
 COM_12.P +0x2D12 is an exact alias of the screened shared constant helper. It adds no match or park; preserve the bytes pending independent provenance evidence.
 
 COM_12.P +0x2E54 is an exact alias of the screened shared COM helper. It adds no match or park; preserve the bytes pending independent provenance evidence.
+
+COM_12.P +0x2F7C is an exact alias of the screened shared status helper. It adds no match or park; preserve the bytes pending independent provenance evidence.

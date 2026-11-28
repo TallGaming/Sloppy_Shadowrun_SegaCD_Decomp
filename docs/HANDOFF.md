@@ -203,9 +203,14 @@ COM_12.P +0x15AA was closed as DEDUP_SKIPPED with zero parks. The corrected rang
 
 ## 2026-11-28 queue follow-up
 
-COM_12.P +0x2D12 was closed as DEDUP_SKIPPED with zero parks. Its 8-byte range [0x2D12,0x2D1A) matches COM_10.P, COM_11.P and SRUN_A.P [0x405A,0x4062). It decodes MOVE.L #$BD00,D0 followed by RTS +0x2D18; caller +0x000E is JSR PC-relative. Prior evidence found 35 exact copies; no scan was repeated. The text evidence was corrected after a PowerShell interpolation mistake; the byte hash is unchanged. Next candidate: COM_12.P +0x2F7C; check all dated logs and claim it in the shared helper checkout.
+COM_12.P +0x2D12 was closed as DEDUP_SKIPPED with zero parks. Its 8-byte range [0x2D12,0x2D1A) matches COM_10.P, COM_11.P and SRUN_A.P [0x405A,0x4062). It decodes MOVE.L #$BD00,D0 followed by RTS +0x2D18; caller +0x000E is JSR PC-relative. Prior evidence found 35 exact copies; no scan was repeated. The text evidence was corrected after a PowerShell interpolation mistake; the byte hash is unchanged. COM_12.P +0x2F7C was later closed as a duplicate; see the reviewed follow-up below.
 
 
 ## 2026-11-28 queue follow-up
 
-COM_12.P +0x2E54 was closed as DEDUP_SKIPPED with zero parks. Its 34-byte range [0x2E54,0x2E76) matches COM_10.P and COM_11.P; RTS +0x2E74 and caller +0x0112 BSR.W were confirmed. The prior scan found 31 exact bodies and 43 aligned templates; no rescan was run. Next candidate: COM_12.P +0x2F7C; check all dated logs and claim it in the shared helper checkout.
+COM_12.P +0x2E54 was closed as DEDUP_SKIPPED with zero parks. Its 34-byte range [0x2E54,0x2E76) matches COM_10.P and COM_11.P; RTS +0x2E74 and caller +0x0112 BSR.W were confirmed. The prior scan found 31 exact bodies and 43 aligned templates; no rescan was run. Next candidate: COM_12.P +0x325C; check all dated logs and claim it in the shared helper checkout.
+
+
+## 2026-11-28 queue follow-up
+
+COM_12.P +0x2F7C was closed as DEDUP_SKIPPED with zero parks. Its 12-byte range [0x2F7C,0x2F88) matches COM_10.P, COM_11.P and SRUN_A.P [0x42C4,0x42D0). BEQ.B +0x2F84 loops back to +0x2F7C; RTS +0x2F86 ends it. All four callers were verified; prior evidence found 43 copies. Next candidate: COM_12.P +0x325C; check all dated logs and claim it in the shared helper checkout.
