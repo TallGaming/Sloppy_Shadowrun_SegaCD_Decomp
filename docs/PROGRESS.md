@@ -341,3 +341,7 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State — 2026-11-28. `SRUN_A.P +0x4312` was screened and blocked as a shared interrupt-mask wrapper.
 - Evidence — Its 14-byte exact sequence appears at 129 offsets across COM overlays and SRUN modules. The attempt is logged with zero parks.
 - Next — Check the dated ledgers and consider the adjacent distinct target `SRUN_A.P +0x4320`.
+
+- State — 2026-11-28. `SRUN_A.P +0x4320` was screened and blocked as a shared VDP transfer routine.
+- Evidence — Its 278-byte body copies across 34 modules, and its 85-instruction-size signature occurs 43 times. The attempt is logged with zero parks.
+- Next — Check all dated logs and proceed to `SRUN_A.P +0x45A4`.
