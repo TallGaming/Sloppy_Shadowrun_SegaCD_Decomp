@@ -46,3 +46,5 @@ Alias disposition (2026-11-28): `COM_10.P [0x3826,0x386C)` is byte-identical to 
 Alias disposition (2026-11-28): `COM_10.P [0x386C,0x3874)` is byte-identical to `SRUN_A.P [0x4BB4,0x4BBC)` (8 bytes; SHA-256 `c3c51615b67c32fa876738af542bafc1d0ba89fdf67439ba24fa36a8f404213b`) and was closed `DEDUP_SKIPPED` with zero parks in attempt `20261128-com10-386c-dedup-01`. See the dated pre-park ledger.
 
 Alias disposition (2026-11-28): `COM_10.P [0x3B40,0x3B7E)` is byte-identical to `SRUN_A.P [0x30A6,0x30E4)` (62 bytes; SHA-256 `e79c050eecd09b092f199b5c29589b12c36663ba62ec97a8f025e750a3714121`). Attempt `20261128-com10-3b40-luna6m-01` closed DEDUP_SKIPPED with zero parks; ownership remains unresolved as recorded for the SRUN_A routine. See the dated ledger.
+
+Alias disposition (2026-11-28): `COM_10.P [0x9004,0x9036)` is byte-identical to `SRUN_A.P [0x4D90,0x4DC2)` (50 bytes; SHA-256 `e187642c787b84c65f9e39aa1d477c5b219e8eb6d01c43aa49581271b0ba7e88`). Attempt `20261128-com10-9004-luna6m-01` closed DEDUP_SKIPPED with zero parks. Absolute `$FF9004` callers resolve to the overlay offset using base `$FF0000`; supplier remains unresolved. See the dated ledger.

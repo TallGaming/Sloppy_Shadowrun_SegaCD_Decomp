@@ -432,3 +432,8 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State — 2026-11-28. `COM_10.P +0x3B7E` is PARTIAL at park 1; true extent `[0x3B7E,0x3BE8)`, 106 bytes, SHA-256 `ffd89fc35a85e4dfa406444d929a576c2a4cecfdd51503744e32f1c82c30df5a`.
 - Evidence — JSR caller +0x88 and all branch/return targets were checked. Exact body appears in 30 COM overlays; the aligned 27-instruction signature appears at 34 locations, including COM_50 and SRUN_A/M/X. This corrects the previous `SRUN_A.P +0x30E4` report: its exact bytes remain unique, but its aligned signature is 27 instructions at 34 locations, not 29 at 32 COM overlays. Ownership remains unresolved.
 - Next — Queue selects `COM_10.P +0x9004`; check dated logs and claim it before analysis. Preserve suspected shared/vendor code.
+
+
+- State — 2026-11-28. `COM_10.P +0x9004` closed as DEDUP_SKIPPED with zero parks; true extent `[0x9004,0x9036)`, 50 bytes, SHA-256 `e187642c787b84c65f9e39aa1d477c5b219e8eb6d01c43aa49581271b0ba7e88`, exactly matches `SRUN_A.P +0x4D90`.
+- Evidence — RTS +0x9034 and all three callers were verified: absolute JSRs at +0x92/+0xC6 to `$FF9004` map to overlay offset +0x9004 under base `$FF0000`; BSR.W +0x2D74 also targets +0x9004. The prior scan found 35 exact copies and 43 aligned signature starts. The absolute calls are overlay calls, not BIOS calls.
+- Next — Queue selects `COM_10.P +0x9054`; check dated logs and claim before analysis. Preserve suspected shared/vendor code.

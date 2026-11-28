@@ -146,3 +146,5 @@ The current ownership review also screened `COM_10.P [0x3874,0x39DA)` as PARTIAL
 `COM_10.P +0x3B40` was skipped as a duplicate of the screened `SRUN_A.P +0x30A6` routine; it adds no match or park. See the dated ledger and [HANDOFF](HANDOFF.md) for the next candidate.
 
 `COM_10.P [0x3B7E,0x3BE8)` is PARTIAL at park 1: its exact body occurs in 30 COM overlays and its corrected aligned 27-instruction signature occurs at 34 locations. This finding also corrected the prior `SRUN_A.P +0x30E4` signature count; ownership remains unresolved. See [HANDOFF](HANDOFF.md), [STUCK](STUCK.md) and the dated ledger.
+
+`COM_10.P +0x9004` was skipped as an exact alias of the screened `SRUN_A.P +0x4D90` routine; its `$FF9004` absolute calls resolve to that overlay under base `$FF0000`, not to the BIOS. It adds no match or park. See [LAYOUT](LAYOUT.md), [HANDOFF](HANDOFF.md) and the dated ledger.

@@ -15,6 +15,9 @@ For current function matching, follow [definitions.md](definitions.md) and use t
 
 Runtime addresses such as `$FF0000` are evidence about loaded execution and are not disk offsets. Inventory offsets are always derived from LBA and exact file-relative positions.
 
+Main-CPU overlay address mapping: executable overlay files with the copy/relocation header are analyzed at runtime base `$FF0000`. The queue converts absolute `$FFxxxx` calls back to file offsets by subtracting that base; for example, `JSR $FF9004` reaches file offset `+0x9004`. This is static address mapping, not a separate BIOS entry.
+
+
 ## Reviewed pilot
 
 `SRUN_A.P` is at LBA 3682. Pilot `[0x2A,0x308)` maps to disc bytes `[0x73102A,0x731308)`.

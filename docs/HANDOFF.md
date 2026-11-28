@@ -67,3 +67,8 @@ The earlier `SRUN_A.P +0x4BBC` entry remains BLOCKED with zero parks, but its re
 `COM_10.P +0x3B7E` is PARTIAL at park 1. Its true extent is `[0x3B7E,0x3BE8)`, 106 bytes; the caller at +0x88 and all branches/returns were verified. The exact body appears in 30 COM overlays; an aligned 27-instruction signature appears at 34 locations, including COM_50.P and SRUN_A/M/X. Ownership and supplier remain unresolved, so preserve the bytes and do not decompile them.
 
 This comparison corrected the historical `SRUN_A.P +0x30E4` entry: its exact bytes remain unique, but the aligned signature is 27 instructions at 34 locations, not 29 instructions at 32 COM overlays. The original BLOCKED outcome and zero parks remain. See the dated ledger and [STUCK](STUCK.md). The next candidate is `COM_10.P +0x9004`; check the logs and claim it before analysis.
+
+
+## 2026-11-28 queue follow-up
+
+`COM_10.P +0x9004` is DEDUP_SKIPPED at zero parks. Its 50-byte true span `[0x9004,0x9036)` is identical to `SRUN_A.P +0x4D90`. All three callers resolve to this overlay routine: absolute `$FF9004` at +0x92/+0xC6 maps to file offset +0x9004 under the main overlay base `$FF0000`, and BSR.W +0x2D74 also targets +0x9004. The earlier scan found 35 exact copies and 43 aligned instruction signatures, so no broad scan was repeated. The calls are not BIOS calls. See [LAYOUT](LAYOUT.md) and the dated ledger. Next candidate: `COM_10.P +0x9054`; check logs and claim before analysis.

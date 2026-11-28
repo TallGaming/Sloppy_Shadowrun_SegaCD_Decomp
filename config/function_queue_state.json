@@ -377,6 +377,33 @@
       "result": "PARTIAL",
       "toolchain": "capstone-5.0.7"
     },
+    "COM_10.P:[0x9004,extent-pending)": {
+      "approach": "claim provisional [0x9004,0x9054); decode all reachable control-flow paths to the true boundary; verify callers +0x92,+0xC6,+0x2D74; check prior exact routines before scanning; compare exact bytes and correctly aligned full instruction-size signatures across verified inputs; preserve suspected library/vendor code",
+      "at": "2026-11-28T16:38:28-05:00",
+      "attempt_id": "20261128-com10-9004-luna6m-01",
+      "boundary": "[0x9004,0x9036)",
+      "canonical_target_sha256": "e187642c787b84c65f9e39aa1d477c5b219e8eb6d01c43aa49581271b0ba7e88",
+      "claimed_at": "2026-11-28T16:35:43-05:00",
+      "correction": "Initial provisional 80-byte window included subsequent code. RTS at +0x9034 establishes true extent [0x9004,0x9036), 50 bytes. The absolute JSR $FF9004 call sites resolve to this overlay offset under runtime base $FF0000.",
+      "dedup_key": "f98db67800ffba85529b37b7f95396010aacf848a4731ab0f6362cb87666a529",
+      "event": "CLOSE",
+      "evidence": "COM_10.P [0x9004,0x9036) equals SRUN_A.P [0x4D90,0x4DC2): 50 bytes, SHA-256 e187642c787b84c65f9e39aa1d477c5b219e8eb6d01c43aa49581271b0ba7e88. Capstone confirms JSR absolute $FF9004 at +0x92 and +0xC6; because the main overlay runtime base is $FF0000, both resolve to file offset +0x9004. Caller +0x2D74 is BSR.W to +0x9004. Both COM_10.P and SRUN_A.P match reference/inventory.json length and SHA. Prior attempt 20261128-srun-a-4d90-luna6m-01 verified all 46 inputs, found this exact body at 35 locations and the aligned eight-instruction signature at 43 starts. No new ownership evidence; close DEDUP_SKIPPED with zero parks, preserve bytes and do not decompile.",
+      "evidence_digest": "c42ce6823fea878f27c6a6278cccda64345071f72ab61b9b111356d49118a157",
+      "function_id": "COM_10.P:[0x9004,extent-pending)",
+      "hypothesis": "com10-9004-boundary-and-ownership",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "provisional_sha256": "a08e7b391b0fe2013477f6d65c743d22f7557a6ad1eb60defdff6fac43504781",
+      "provisional_span": "[0x9004,0x9054)",
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
