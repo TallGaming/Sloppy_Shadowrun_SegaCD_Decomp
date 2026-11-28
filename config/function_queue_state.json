@@ -500,6 +500,56 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7"
     },
+    "COM_11.P:[0x122,extent-pending)": {
+      "approach": "claim provisional [0x0122,0x0224); compare its entry bytes and true RTS boundary against the previously screened COM_10.P +0x0122 routine; verify caller +0x0040; stop before broad scans if identical; preserve suspected shared overlay support",
+      "at": "2026-11-28T16:56:51-05:00",
+      "attempt_id": "20261128-com11-0122-luna6m-01",
+      "boundary": "[0x0122,0x01EE)",
+      "canonical_target_sha256": "b70bc2185edf70cdcfbae5d6ec83e651f3f0df3364b04cd196caf62bd1e6d903",
+      "claimed_at": "2026-11-28T16:55:52-05:00",
+      "correction": "The provisional 258-byte window ended at the next candidate +0x0224 and included following code. RTS at +0x01EC establishes the 204-byte function end +0x01EE.",
+      "dedup_key": "eaca7d051e6e28bc23aded735cfc7a883803ff7fc9fb2f6fc9d68345d816b9be",
+      "event": "CLOSE",
+      "evidence": "COM_11.P [0x0122,0x01EE) is byte-identical to the previously screened COM_10.P [0x0122,0x01EE): 204 bytes, SHA-256 b70bc2185edf70cdcfbae5d6ec83e651f3f0df3364b04cd196caf62bd1e6d903. Caller +0x0040 is BSR.W to +0x0122; terminal RTS at +0x01EC ends the routine. COM_11.P full-file length/SHA matches reference/inventory.json. Prior attempt 20261128-com10-0122-luna6m-01 scanned all 46 inputs, found the exact body in 26 COM overlays and the aligned 31-instruction signature in 31. No new ownership evidence; close DEDUP_SKIPPED with zero parks, preserve suspected shared overlay bytes and do not decompile.",
+      "evidence_digest": "37732597b00f29119cedfa8672420f6847a5bb0d5d6dcb8eca16da1affbffe5d",
+      "function_id": "COM_11.P:[0x122,extent-pending)",
+      "hypothesis": "com11-0122-equals-com10-0122",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "provisional_sha256": "cae98bc5066c3d2f220401c2cfb069478d0c6b83719ccf09f55970d32faf8c34",
+      "provisional_span": "[0x0122,0x0224)",
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7"
+    },
+    "COM_11.P:[0x224,extent-pending)": {
+      "approach": "Verify the confirmed 30-byte boundary against the screened COM_10.P +0x0224 and SRUN_A.P +0x053A identity; decode caller and RTS; do not repeat broad scan.",
+      "at": "2026-11-28T17:02:47-05:00",
+      "attempt_id": "20261128-com11-0224-luna6m-01",
+      "canonical_target_sha256": "7a95cf1b1c46d62b3f261c86f3df627a15f084c9e53ffc2205cc1edda1857d12",
+      "claimed_at": "2026-11-28T17:01:41-05:00",
+      "dedup_key": "b8e046e43c6b8d55510dc051e7ab4adfb449fd75252a670a4ff8f8a113f540e0",
+      "event": "CLOSE",
+      "evidence": "Helper and lead independently verified exact 30-byte alias [0x224,0x242), SHA-256 7a95cf1b1c46d62b3f261c86f3df627a15f084c9e53ffc2205cc1edda1857d12, equal to COM_10.P +0x224 and SRUN_A.P [0x53A,0x558). RTS +0x240; BEQ +0x236 loops to +0x230. Caller +0x4C is JSR (PC) to +0x224; other bounded call sites are +0x16C,+0x2D78,+0x2D7C,+0x2D80,+0x2D84,+0x2D9E,+0x2DC2. Full COM_11 inventory hash/length validated. Prior SRUN_A scan found the exact body and six-instruction template at 34 locations; prior COM_10 disposition already records the alias. No broad scan or new ownership evidence; park count unchanged.",
+      "evidence_digest": "1224563a3013d13c153bdc2793b304f7b6175fd1a818b0c74a4e995d885f719a",
+      "function_id": "COM_11.P:[0x224,extent-pending)",
+      "hypothesis": "com11-0224-exact-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",

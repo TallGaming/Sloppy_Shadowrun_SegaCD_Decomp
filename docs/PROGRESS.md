@@ -457,3 +457,13 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State — 2026-11-28. `COM_11.P +0x0102` closed DEDUP_SKIPPED at zero parks; 32 bytes `[0x0102,0x0122)`, SHA-256 `2cd3d5a0f7b9d04385ca9c10cc05a934b580e1524dc58b77b65f7800fda05c90`, exactly matches screened `COM_10.P +0x0102`.
 - Evidence — Inventory hash, BSR.W caller +0x0030 and RTS +0x0120 were checked. The prior scan found 30 exact COM copies and 40 aligned templates; this alias adds no ownership evidence.
 - Next — Check dated logs and claim `COM_11.P +0x0122` before analysis.
+
+
+- State — 2026-11-28. `COM_11.P +0x0122` closed DEDUP_SKIPPED at zero parks; the provisional range to +0x0224 was corrected to `[0x0122,0x01EE)`, 204 bytes, SHA-256 `b70bc2185edf70cdcfbae5d6ec83e651f3f0df3364b04cd196caf62bd1e6d903`.
+- Evidence — It is byte-identical to screened `COM_10.P +0x0122`; caller +0x0040 and RTS +0x01EC verified. Prior scan found 26 exact bodies and 31 aligned template hits. No new attribution evidence.
+- Next — Check dated logs and claim `COM_11.P +0x0224` before analysis.
+
+
+- State — 2026-11-28. `COM_11.P +0x0224` was closed as `DEDUP_SKIPPED`; parks remain zero.
+- Evidence — Its 30-byte body exactly matches the screened `COM_10.P +0x0224` and `SRUN_A.P [0x053A,0x0558)` handler; SHA-256 `7a95cf1b1c46d62b3f261c86f3df627a15f084c9e53ffc2205cc1edda1857d12`. Caller, loop, and RTS boundaries were checked; no repeat scan was needed.
+- Next — Check dated logs and claim `COM_11.P +0x157C` before analysis.

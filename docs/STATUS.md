@@ -156,3 +156,9 @@ The current ownership review also screened `COM_10.P [0x3874,0x39DA)` as PARTIAL
 `COM_10.P +0x90A8` was skipped as a duplicate of the screened `SRUN_A.P +0x4E34` reset helper; its provisional EOF span was corrected and park count stayed zero. See [HANDOFF](HANDOFF.md) and the dated ledger.
 
 `COM_11.P +0x0102` was skipped as an exact alias of the screened `COM_10.P +0x0102` handler, with no new match or park. See the dated ledger and [HANDOFF](HANDOFF.md).
+
+`COM_11.P +0x0122` was skipped as an exact duplicate of the screened `COM_10.P +0x0122` routine; its provisional boundary was corrected and park count remained zero. See [HANDOFF](HANDOFF.md) and the dated ledger.
+
+
+
+`COM_11.P +0x0224` was checked and closed as `DEDUP_SKIPPED`, adding no match or park. It is byte-identical to the screened `COM_10.P +0x0224`/`SRUN_A.P +0x053A` handler; preserve it without decompilation unless independent provenance or runtime evidence changes.

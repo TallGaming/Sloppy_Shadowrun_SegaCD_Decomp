@@ -92,3 +92,13 @@ This comparison corrected the historical `SRUN_A.P +0x30E4` entry: its exact byt
 ## 2026-11-28 queue follow-up
 
 `COM_11.P +0x0102` is DEDUP_SKIPPED with zero parks; it is byte-identical to the previously screened `COM_10.P +0x0102` 32-byte handler. Its BSR.W caller +0x0030 and RTS +0x0120 were verified. The previous scan found the body at 30 COM offsets and its seven-instruction template at 40 locations; no scan was repeated. Next candidate: `COM_11.P +0x0122`; check dated logs and claim before analysis.
+
+
+## 2026-11-28 queue follow-up
+
+`COM_11.P +0x0122` is DEDUP_SKIPPED at zero parks, an exact alias of the 204-byte screened `COM_10.P +0x0122` routine. Its provisional 258-byte window was corrected to end at RTS +0x01EC (`+0x01EE` exclusive); caller +0x0040 was checked. The prior cross-file scan already found 26 copies and 31 aligned signatures, so it was not repeated. The next candidate, `COM_11.P +0x0224`, was later closed as a duplicate; see the reviewed follow-up below.
+
+
+## 2026-11-28 queue follow-up
+
+`COM_11.P +0x0224` is `DEDUP_SKIPPED` at zero parks. Its exact 30-byte range `[0x0224,0x0242)` matches the previously screened `COM_10.P +0x0224` and `SRUN_A.P [0x053A,0x0558)` status loop; SHA-256 is `7a95cf1b1c46d62b3f261c86f3df627a15f084c9e53ffc2205cc1edda1857d12`. RTS +0x0240 and the +0x004C JSR (PC) caller were verified; the other queued call sites were independently decoded. Prior cross-image evidence already found 34 copies/signature locations, so no broad scan was repeated. Next candidate: `COM_11.P +0x157C`; check dated logs and claim before analysis.
