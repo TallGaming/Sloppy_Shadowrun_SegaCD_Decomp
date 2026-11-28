@@ -397,3 +397,7 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State — 2026-11-28. `SRUN_A.P +0x4E34` is BLOCKED at zero parks as a suspected shared Z80 reset helper.
 - Evidence — The EOF provisional tail was corrected to 46 bytes through RTS +0x4E60; exact body and aligned 17-instruction size template occur at 43 locations across COM overlays and SRUN_A/M/X.
 - Next — Queue inspection currently returns `COM_10.P +0x102`; retain its documented shared/unknown ownership exclusion and continue to the next candidate with credible game-specific ownership evidence.
+
+- State - 2026-11-28. `COM_10.P +0x122` is BLOCKED at zero parks; provisional extent corrected to `[0x122,0x1EE)` after RTS at +0x1EC.
+- Evidence - The 204-byte function hash is `b70bc2185edf70cdcfbae5d6ec83e651f3f0df3364b04cd196caf62bd1e6d903`; exact body repeats in 26 COM overlays and its aligned 31-instruction template in 31. Supplier/authorship remain unresolved; bytes preserved.
+- Next - Keep audited `COM_10.P +0x102` out of matching pending attribution; select the next queue candidate with credible game-specific ownership evidence.

@@ -1,6 +1,33 @@
 {
   "claims": {},
   "closed": {
+    "COM_10.P:[0x122,extent-pending)": {
+      "approach": "claim with hashed provisional [0x122,0x224) window; then verify boundary, decode caller +0x40, and compare against all 46 hash-verified executable inputs",
+      "at": "2026-11-28T14:52:10-05:00",
+      "attempt_id": "20261128-com10-0122-luna6m-01",
+      "boundary": "[0x122,0x1EE)",
+      "canonical_target_sha256": "b70bc2185edf70cdcfbae5d6ec83e651f3f0df3364b04cd196caf62bd1e6d903",
+      "claimed_at": "2026-11-28T14:47:02-05:00",
+      "correction": "Provisional window extended past RTS +0x1EC into following code; corrected end is +0x1EE and final 204-byte hash/dedup now replace provisional values.",
+      "dedup_key": "4a48b164af159ca5463b9f1bf80c52b07b90bfce1b8dbcc7f84220086b33dafc",
+      "event": "CLOSE",
+      "evidence": "Actual function boundary [0x122,0x1EE), 204 bytes through RTS +0x1EC, SHA-256 b70bc2185edf70cdcfbae5d6ec83e651f3f0df3364b04cd196caf62bd1e6d903. Caller +0x40 confirmed. All 46 executable inputs match inventory length/SHA. Exact body appears at +0x122 in 26 COM overlays; full 31-instruction mnemonic/size sequence is aligned at +0x122 in 31 COM overlays. Routine initializes Sub-CPU/overlay state and clears a 0x2DA-word buffer; broad COM overlay reuse suggests shared overlay support but supplier and game/vendor ownership remain unresolved. Preserve bytes; no source authored or decompiled. Retry on independent COM overlay provenance or caller/runtime evidence distinguishing game-authored logic.",
+      "evidence_digest": "4063204a760a9932d2ea2f059a80d2e52cb8c0902bc8ffa47c1b33af74ae0829",
+      "function_id": "COM_10.P:[0x122,extent-pending)",
+      "hypothesis": "com10-0122-call-target-ownership",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "provisional_sha256": "cae98bc5066c3d2f220401c2cfb069478d0c6b83719ccf09f55970d32faf8c34",
+      "provisional_span": "[0x122,0x224)",
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "BLOCKED",
+      "toolchain": "capstone-5.0.7"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
