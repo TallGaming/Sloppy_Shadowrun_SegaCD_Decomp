@@ -405,3 +405,7 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State - 2026-11-28. `COM_10.P +0x122` is BLOCKED at zero parks; provisional extent corrected to `[0x122,0x1EE)` after RTS at +0x1EC.
 - Evidence - The 204-byte function hash is `b70bc2185edf70cdcfbae5d6ec83e651f3f0df3364b04cd196caf62bd1e6d903`; exact body repeats in 26 COM overlays and its aligned 31-instruction template in 31. Supplier/authorship remain unresolved; bytes preserved.
 - Next - Keep audited `COM_10.P +0x102` out of matching pending attribution; select the next queue candidate with credible game-specific ownership evidence.
+
+- State — 2026-11-28. `COM_10.P +0x224` was closed as `DEDUP_SKIPPED`; park count remains zero.
+- Evidence — Its 30-byte hash exactly matches the routine already scanned at `SRUN_A.P +0x53A` in attempt `20261128-srun-a-053a-luna6m-01`; queue state now keeps the identity closed until evidence changes.
+- Next — Revisit audited `COM_10.P +0x102` with a new direct comparison against the configured Japanese BIOS, then continue if source attribution remains unresolved.
