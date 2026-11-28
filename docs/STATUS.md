@@ -178,3 +178,7 @@ The current ownership review also screened `COM_10.P [0x3874,0x39DA)` as PARTIAL
 
 
 `COM_11.P +0x2F7C` is a duplicate of the previously screened shared CD-register helper. It adds no match or park; preserve it pending new provenance or runtime evidence.
+
+
+
+`COM_11.P +0x325C` is an exact alias of the previously screened shared seed-mix helper; it adds no match or park. Preserve pending new provenance evidence.
