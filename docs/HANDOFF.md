@@ -176,4 +176,8 @@ This comparison corrected the historical `SRUN_A.P +0x30E4` entry: its exact byt
 
 ## 2026-11-28 queue follow-up
 
-`COM_11.P +0x90A8` was closed as `DEDUP_SKIPPED` with zero parks. Its 46-byte range `[0x90A8,0x90D6)` matches COM_10.P and `SRUN_A.P [0x4E34,0x4E62)`; caller +0x9072 is JSR PC-relative and RTS +0x90D4 ends the helper. Prior scans found the body/signature at 43 locations, so no repeat scan was run. Next candidate: `COM_12.P +0x0102`; check dated logs and claim before analysis.
+`COM_11.P +0x90A8` was closed as `DEDUP_SKIPPED` with zero parks. Its 46-byte range `[0x90A8,0x90D6)` matches COM_10.P and `SRUN_A.P [0x4E34,0x4E62)`; caller +0x9072 is JSR PC-relative and RTS +0x90D4 ends the helper. Prior scans found the body/signature at 43 locations, so no repeat scan was run. The next candidate, `COM_12.P +0x0102`, was later closed as a duplicate; see the reviewed follow-up below.
+
+## 2026-11-28 queue follow-up
+
+COM_12.P +0x0102 was closed as DEDUP_SKIPPED with zero parks. Its 32-byte range [0x0102,0x0122) matches COM_10.P and COM_11.P; caller +0x0030 is BSR.W and RTS +0x0120 ends it. The prior scan found 30 exact COM bodies and 40 aligned seven-instruction templates; no scan was repeated. The helper initially could not see the lead's claim because its checkout had not received the latest queue state. The state and attempt journal were synchronized after closure. Next candidate: COM_12.P +0x0122; claim from the shared helper checkout after checking dated logs.
