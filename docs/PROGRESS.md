@@ -301,3 +301,7 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State — 2026-11-28. Corrected queue assignments to follow the current GPT-6 Luna medium helper instruction.
 - Evidence — Independent Luna audit confirmed helper access through the shared tracked clone and identified the stale model assignment; the queued COM_10.P entry remains ownership-unknown.
 - Next — Review provenance evidence for the next candidate before claiming it. Use the shared workspace checkout for helper coordination and reconcile reviewed commits with the canonical workstation checkout.
+
+- State — 2026-11-28. Shared helper access now includes the verified executable candidates; COM_10.P +0x102 remains blocked on ownership.
+- Evidence — 46 extracted files totaling 2,105,742 bytes were hash-checked against the inventory. Luna found the 32-byte COM_10.P routine repeated in 30 overlays and its instruction template repeated 40 times.
+- Next — Preserve the handler and establish supplier/game authorship from independent evidence before any matching attempt.

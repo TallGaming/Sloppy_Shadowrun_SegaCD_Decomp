@@ -40,3 +40,7 @@ The latest user-directed helper is GPT-6 Luna at medium effort. The checkout is 
 ## Shared helper inputs
 
 The shared agent checkout includes 46 extracted executable-bearing files under ignored `extracted/full/files/` (2,105,742 bytes total). Each was checked against its length and SHA-256 in `reference/inventory.json`. These files support bounded code and provenance analysis. The canonical ISO and Japanese BIOS remain available only in the workstation checkout; full baseline and runtime gates must run there.
+
+## Current candidate disposition
+
+A read-only GPT-6 Luna medium audit resolved the `COM_10.P +0x102` candidate boundary as `[0x102,0x122)` (32 bytes), with caller at `+0x30`. The exact sequence recurs at `+0x102` in 30 COM overlays; its seven-instruction mnemonic/size template appears 40 times across COM overlays. No occurrence was found in SRUN_A/M/S/X. This is reuse evidence, not authorship attribution. Keep it out of the game-authored queue until independent provenance evidence resolves ownership. See [STUCK](STUCK.md). This audit was not a matching attempt and does not increment parks.
