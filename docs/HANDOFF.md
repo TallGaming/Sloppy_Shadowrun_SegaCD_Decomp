@@ -161,4 +161,9 @@ This comparison corrected the historical `SRUN_A.P +0x30E4` entry: its exact byt
 
 ## 2026-11-28 queue follow-up
 
-`COM_11.P +0x9004` was closed as `DEDUP_SKIPPED` with zero parks. Its 50-byte range `[0x9004,0x9036)` matches `COM_10.P +0x9004` and `SRUN_A.P [0x4D90,0x4DC2)`; RTS +0x9034 was verified. Absolute JSRs to `$FF9004` map to overlay offset +0x9004 under base `$FF0000`; BSR.W +0x2D74 is another caller. Prior evidence found 35 exact bodies and 43 aligned signatures; no repeat scan was run. Next candidate: `COM_11.P +0x9054`; check dated logs and claim before analysis.
+`COM_11.P +0x9004` was closed as `DEDUP_SKIPPED` with zero parks. Its 50-byte range `[0x9004,0x9036)` matches `COM_10.P +0x9004` and `SRUN_A.P [0x4D90,0x4DC2)`; RTS +0x9034 was verified. Absolute JSRs to `$FF9004` map to overlay offset +0x9004 under base `$FF0000`; BSR.W +0x2D74 is another caller. Prior evidence found 35 exact bodies and 43 aligned signatures; no repeat scan was run. The next candidate, `COM_11.P +0x9054`, was later closed as a duplicate; see the reviewed follow-up below.
+
+
+## 2026-11-28 queue follow-up
+
+`COM_11.P +0x9054` was closed as `DEDUP_SKIPPED` with zero parks. The 22-byte range `[0x9054,0x906A)` matches `COM_10.P +0x9054` and `SRUN_A.P [0x4DE0,0x4DF6)`; caller +0x116's `$FF9054` maps to overlay offset +0x9054 under base `$FF0000`. Tail JMP `$FFE000` is at +0x9064. Prior scans found 43 exact copies; no repeat scan was run. Next candidate: `COM_11.P +0x906A`; check dated logs and claim before analysis.

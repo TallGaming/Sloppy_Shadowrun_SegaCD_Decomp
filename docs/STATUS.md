@@ -210,3 +210,7 @@ The current ownership review also screened `COM_10.P [0x3874,0x39DA)` as PARTIAL
 
 
 `COM_11.P +0x9004` is an exact alias of the screened overlay helper; `$FF9004` resolves inside the overlay at base `$FF0000`. It adds no match or park; retain the bytes pending new attribution evidence.
+
+
+
+`COM_11.P +0x9054` is an exact alias of the screened overlay trampoline. Its `$FF9054` caller resolves inside the overlay; no match or park was added. Preserve pending new provenance evidence.

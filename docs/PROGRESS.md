@@ -539,3 +539,9 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State — 2026-11-28. `COM_11.P +0x9004` closed as `DEDUP_SKIPPED`; park count remains zero.
 - Evidence — Its 50-byte range `[0x9004,0x9036)` exactly matches COM_10.P and `SRUN_A.P [0x4D90,0x4DC2)`, SHA-256 `e187642c787b84c65f9e39aa1d477c5b219e8eb6d01c43aa49581271b0ba7e88`. `$FF9004` callers map to overlay offset +0x9004 at base `$FF0000`; BSR.W caller +0x2D74 also verified. Prior scan was reused.
 - Next — Check dated logs and claim `COM_11.P +0x9054` before analysis.
+
+
+
+- State — 2026-11-28. `COM_11.P +0x9054` closed as `DEDUP_SKIPPED`; park count remains zero.
+- Evidence — Its 22-byte range `[0x9054,0x906A)` matches screened COM_10.P and `SRUN_A.P [0x4DE0,0x4DF6)`, SHA-256 `0016c5f3a9cc9b117dd45f647eb5ba14b45ebc0e2ca3526ff2bec866f821f682`. Caller `$FF9054` maps to overlay offset +0x9054; tail JMP +0x9064 was verified; prior scan was reused.
+- Next — Check dated logs and claim `COM_11.P +0x906A` before analysis.

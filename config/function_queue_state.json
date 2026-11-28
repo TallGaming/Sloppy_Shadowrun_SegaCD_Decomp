@@ -849,6 +849,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7"
     },
+    "COM_11.P:[0x9054,extent-pending)": {
+      "approach": "Verify the 22-byte trampoline against screened COM_10.P +0x9054 and SRUN_A.P +0x4DE0; confirm caller +0x116, tail jump and $FF overlay mapping; reuse prior scan counts.",
+      "at": "2026-11-28T17:36:25-05:00",
+      "attempt_id": "20261128-com11-9054-luna6m-01",
+      "canonical_target_sha256": "0016c5f3a9cc9b117dd45f647eb5ba14b45ebc0e2ca3526ff2bec866f821f682",
+      "claimed_at": "2026-11-28T17:35:55-05:00",
+      "dedup_key": "6cd2485529aa47d2deb152aa049f620d6ff74b6e7161334cf52d12efc301c534",
+      "event": "CLOSE",
+      "evidence": "Helper and lead independently verified exact 22-byte alias [0x9054,0x906A), SHA-256 0016c5f3a9cc9b117dd45f647eb5ba14b45ebc0e2ca3526ff2bec866f821f682, equal to COM_10.P +0x9054 and SRUN_A.P [0x4DE0,0x4DF6). Tail JMP $FFE000 at +0x9064; caller +0x116 is JSR absolute $FF9054, mapping to overlay +0x9054 under base $FF0000. COM_11 inventory valid. Prior scan found 43 exact bodies and four-instruction signature starts. No scan repeated or new attribution evidence; zero parks.",
+      "evidence_digest": "4b42ebcf020e7d25e82ddab8456a2105051058cedcba0d16ce49bca0aa67b11b",
+      "function_id": "COM_11.P:[0x9054,extent-pending)",
+      "hypothesis": "com11-9054-exact-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
