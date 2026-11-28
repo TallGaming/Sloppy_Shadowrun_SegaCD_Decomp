@@ -142,3 +142,5 @@ The 2026-11-27 full-gate rerun at the historical `2f31642` checkpoint reproduced
 
 
 The current ownership review also screened `COM_10.P [0x3874,0x39DA)` as PARTIAL at park 1: its 358-byte body is shared across 34 locations, but supplier and authorship remain unresolved. Review corrected the related `SRUN_A.P +0x4BBC` extent from a 68-byte prefix to `[0x4BBC,0x4D22)`; its original BLOCKED outcome and zero parks remain. See [HANDOFF](HANDOFF.md), [STUCK](STUCK.md) and the [2026-11-28 attempt ledger](pre-park-2026-11-28.md).
+
+`COM_10.P +0x3B40` was skipped as a duplicate of the screened `SRUN_A.P +0x30A6` routine; it adds no match or park. See the dated ledger and [HANDOFF](HANDOFF.md) for the next candidate.

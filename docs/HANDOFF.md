@@ -55,3 +55,8 @@ A read-only GPT-6 Luna medium audit resolved the `COM_10.P +0x102` candidate bou
 `COM_10.P +0x3874` has now been reviewed and closed as PARTIAL at park 1. Its true span is `[0x3874,0x39DA)`, 358 bytes. It is exactly shared with the 358-byte routine at `SRUN_A.P [0x4BBC,0x4D22)`, `SRUN_M.PRG +0x61CA`, `SRUN_X.P +0x332E`, and 31 COM overlays. The body and aligned 107-instruction signature both occur at 34 locations. The caller and all reachable return paths were checked. The code's author and supplier remain unknown, so preserve it and do not decompile it.
 
 The earlier `SRUN_A.P +0x4BBC` entry remains BLOCKED with zero parks, but its recorded 68-byte span was only a prefix. A BNE at +0x4BC4 reaches +0x4C00 beyond the old RTS at +0x4BFE; the complete function ends at RTS +0x4D20. The corrected 358-byte span and hash are in the queue journal and dated ledger. The next queue candidate is `COM_10.P +0x3B40`; the dated logs were checked and show no earlier attempt. Claim it before analysis.
+
+
+## 2026-11-28 queue follow-up
+
+`COM_10.P +0x3B40` is closed as DEDUP_SKIPPED: it is byte-for-byte identical to the previously screened 62-byte initializer at `SRUN_A.P +0x30A6` (SHA-256 `e79c050eecd09b092f199b5c29589b12c36663ba62ec97a8f025e750a3714121`). Its three BSR.W callers were confirmed. The earlier scan found 34 copies and 35 aligned signatures, so no new broad scan was needed and the park count stays zero. The next queue candidate is `COM_10.P +0x3B7E`. Check all dated logs, claim before analysis, and use a provisional window through the next listed same-file candidate.

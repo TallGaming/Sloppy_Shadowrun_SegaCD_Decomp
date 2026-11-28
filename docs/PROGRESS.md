@@ -422,3 +422,8 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State — 2026-11-28. `COM_10.P +0x3874` was reviewed as PARTIAL at park 1; its boundary is `[0x3874,0x39DA)` (358 bytes), SHA-256 `fe88380ae6af2f3cf751b47fb5969d811e0c3e6dfbe3c7178aeac171c3c8c370`.
 - Evidence — Its exact body and aligned 107-instruction signature occur at 34 locations across 31 COM overlays and SRUN_A/M/X. Caller +0x3804 and all three RTS exits were confirmed. Supplier/authorship remain unresolved; it is not confirmed Sega. The scan also corrected SRUN_A.P +0x4BBC: BNE +0x4BC4 reaches +0x4C00 beyond the old RTS +0x4BFE, so the true shared extent is `[0x4BBC,0x4D22)`; the earlier BLOCKED outcome and zero parks remain.
 - Next — The queue selects `COM_10.P +0x3B40` with no earlier dated-log entry. Claim it before analysis; preserve suspected shared/vendor bytes.
+
+
+- State — 2026-11-28. `COM_10.P +0x3B40` was closed as DEDUP_SKIPPED with zero parks; it is the exact 62-byte alias of `SRUN_A.P [0x30A6,0x30E4)`, SHA-256 `e79c050eecd09b092f199b5c29589b12c36663ba62ec97a8f025e750a3714121`.
+- Evidence — Full-file inventory hashes and all three BSR.W callers (+0xB6,+0x102,+0x17C) were confirmed. The prior all-input scan found 34 exact copies and 35 aligned 15-instruction signatures. This adds no authorship evidence.
+- Next — Check the dated logs and claim `COM_10.P +0x3B7E`; preserve the shared bytes.

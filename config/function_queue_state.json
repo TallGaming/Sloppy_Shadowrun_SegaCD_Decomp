@@ -327,6 +327,29 @@
       "result": "PARTIAL",
       "toolchain": "capstone-5.0.7"
     },
+    "COM_10.P:[0x3B40,extent-pending)": {
+      "approach": "claim provisional [0x3B40,0x3B7E); decode all control-flow paths to the true boundary; verify callers +0xB6,+0x102,+0x17C; compare exact body and correctly aligned full instruction-size signatures across all 46 inventory-verified inputs; preserve suspected shared/vendor code",
+      "at": "2026-11-28T16:21:14-05:00",
+      "attempt_id": "20261128-com10-3b40-luna6m-01",
+      "canonical_target_sha256": "e79c050eecd09b092f199b5c29589b12c36663ba62ec97a8f025e750a3714121",
+      "claimed_at": "2026-11-28T16:18:24-05:00",
+      "dedup_key": "bdbf730542a5ea549fa0bcd5001e7946e214d8cfd1398cd653e39d7b9d5bec09",
+      "event": "CLOSE",
+      "evidence": "COM_10.P [0x3B40,0x3B7E) is exactly equal to SRUN_A.P [0x30A6,0x30E4): 62 bytes, SHA-256 e79c050eecd09b092f199b5c29589b12c36663ba62ec97a8f025e750a3714121. Both full files match reference/inventory.json length and SHA-256. Capstone 5.0.7 confirms BSR.W callers at COM_10.P +0xB6, +0x102 and +0x17C target +0x3B40. Prior attempt 20261128-srun-a-30a6-luna6m-01 already scanned all 46 executable inputs, finding the exact body at 34 locations and its aligned 15-instruction signature at 35. No new ownership evidence; close DEDUP_SKIPPED with zero parks, preserve bytes and do not decompile. Retry only with new source, supplier, caller-contract or runtime provenance evidence.",
+      "evidence_digest": "e5b0aa742036030206fd1952f2f1cd3edcaa13d576820605b2b0b6727a65a7f7",
+      "function_id": "COM_10.P:[0x3B40,extent-pending)",
+      "hypothesis": "com10-3b40-boundary-and-ownership",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
