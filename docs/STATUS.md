@@ -190,3 +190,7 @@ The current ownership review also screened `COM_10.P [0x3874,0x39DA)` as PARTIAL
 
 
 `COM_11.P +0x3826` is an exact alias of the previously screened table-walk helper, adding no match or park. Preserve pending independent supplier evidence.
+
+
+
+`COM_11.P +0x386C` is an exact alias of the previously screened indexed-byte helper. It adds no match or park; preserve it pending new ownership evidence.
