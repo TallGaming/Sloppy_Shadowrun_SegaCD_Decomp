@@ -151,3 +151,5 @@ Alias disposition (2026-11-28): COM_12.P [0x906A,0x90A8) is byte-identical to CO
 Alias disposition (2026-11-28): COM_12.P [0x90A8,0x90D6) is byte-identical to COM_10.P, COM_11.P and SRUN_A.P [0x4E34,0x4E62) (46 bytes; SHA-256 98c74709841519ed62f56d575bf4691d8c0898fcb94cdd8a6aa3231f5f422170). Caller +0x9072 and RTS +0x90D4 were verified. Attempt 20261128-com12-90a8-luna6m-01 closed DEDUP_SKIPPED with zero parks; provenance remains unresolved.
 
 Alias disposition (2026-11-28): COM_13.P [0x0102,0x0122) is byte-identical to COM_10.P, COM_11.P and COM_12.P at that range (32 bytes; SHA-256 2cd3d5a0f7b9d04385ca9c10cc05a934b580e1524dc58b77b65f7800fda05c90). Attempt 20261128-com13-0102-luna6m-01 closed DEDUP_SKIPPED with zero parks; provenance remains unresolved.
+
+Alias disposition (2026-11-28): COM_13.P [0x0122,0x01EE) is byte-identical to COM_10.P, COM_11.P and COM_12.P at the same range (204 bytes; SHA-256 b70bc2185edf70cdcfbae5d6ec83e651f3f0df3364b04cd196caf62bd1e6d903). Caller +0x0040, DBRA loop and RTS +0x01EC were verified. Attempt 20261128-com13-0122-luna6m-01 closed DEDUP_SKIPPED with zero parks; provenance remains unresolved.

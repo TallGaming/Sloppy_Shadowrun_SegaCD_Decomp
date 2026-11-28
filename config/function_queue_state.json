@@ -1391,6 +1391,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7"
     },
+    "COM_13.P:[0x122,extent-pending)": {
+      "approach": "Verify known true extent [0x0122,0x01EE) against screened COM_10.P, COM_11.P and COM_12.P; confirm caller +0x0040, DBRA/RTS and inventory; reuse prior 26-body/31-signature scan without broad rescanning or decompilation.",
+      "at": "2026-11-28T18:55:23-05:00",
+      "attempt_id": "20261128-com13-0122-luna6m-01",
+      "canonical_target_sha256": "b70bc2185edf70cdcfbae5d6ec83e651f3f0df3364b04cd196caf62bd1e6d903",
+      "claimed_at": "2026-11-28T18:54:52-05:00",
+      "dedup_key": "aeb1b24b7abcfe1d6fa6443e48b53363ea7985818227d414006fbd9c3d498f4d",
+      "event": "CLOSE",
+      "evidence": "Helper and lead independently verified corrected extent [0x0122,0x01EE): 204 bytes, SHA-256 b70bc2185edf70cdcfbae5d6ec83e651f3f0df3364b04cd196caf62bd1e6d903; exact-equal to COM_10.P, COM_11.P and COM_12.P; all four module inventories match. Decode covers 31 instructions; DBRA +0x01BC loops to +0x01BA; RTS +0x01EC; caller +0x0040 is BSR.W to +0x0122. Prior scan found 26 exact bodies and the aligned 31-instruction signature at 31 COM overlays; no rescan. Provenance remains unresolved; preserve bytes, no decompilation. DEDUP_SKIPPED, zero parks.",
+      "evidence_digest": "cf32bfdd47b75055e098e3afdc64a4dd8b65b0f44929dafdb118316184169f2b",
+      "function_id": "COM_13.P:[0x122,extent-pending)",
+      "hypothesis": "com13-0122-exact-com-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
