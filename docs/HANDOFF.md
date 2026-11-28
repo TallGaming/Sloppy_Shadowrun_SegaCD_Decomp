@@ -43,7 +43,7 @@ The shared agent checkout includes 46 extracted executable-bearing files under i
 
 ## Current candidate disposition
 
-A read-only GPT-6 Luna medium audit resolved the `COM_10.P +0x102` candidate boundary as `[0x102,0x122)` (32 bytes), with caller at `+0x30`. The exact sequence recurs at `+0x102` in 30 COM overlays; its seven-instruction mnemonic/size template appears 40 times across COM overlays. No occurrence was found in SRUN_A/M/S/X. This is reuse evidence, not authorship attribution. Keep it out of the game-authored queue until independent provenance evidence resolves ownership. See [STUCK](STUCK.md). This audit was not a matching attempt and does not increment parks.
+A read-only GPT-6 Luna medium audit resolved the `COM_10.P +0x102` candidate boundary as `[0x102,0x122)` (32 bytes), with caller at `+0x30`. The exact sequence recurs at `+0x102` in 30 COM overlays; its seven-instruction mnemonic/size template appears 40 times across COM overlays. No occurrence was found in SRUN_A/M/S/X. A distinct BIOS provenance attempt was PARTIAL at park 1: the exact body and six-byte tail are absent from the qualified Japanese BIOS; the longest overlap is five bytes and only four bytes decode as the common `andi.w #$f8ff,sr` instruction, followed in the BIOS by a different JSR. This does not attribute the handler. See [STUCK](STUCK.md) and the dated ledger. Keep ownership unresolved and preserve bytes.
 
 ## Active dispatch
 

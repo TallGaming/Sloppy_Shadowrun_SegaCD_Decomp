@@ -409,3 +409,7 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State — 2026-11-28. `COM_10.P +0x224` was closed as `DEDUP_SKIPPED`; park count remains zero.
 - Evidence — Its 30-byte hash exactly matches the routine already scanned at `SRUN_A.P +0x53A` in attempt `20261128-srun-a-053a-luna6m-01`; queue state now keeps the identity closed until evidence changes.
 - Next — Revisit audited `COM_10.P +0x102` with a new direct comparison against the configured Japanese BIOS, then continue if source attribution remains unresolved.
+
+- State - 2026-11-28. `COM_10.P +0x102` BIOS provenance attempt is PARTIAL; park count is now 1.
+- Evidence - Exact 32-byte function and full six-byte tail are absent from the qualified Japanese BIOS. The longest overlap is five bytes, with only the first four decoding as a common ANDI-to-SR instruction; BIOS continues with JSR, candidate with RTS.
+- Next - Resume at GPT-6 Luna medium/10 minutes only with new source, caller, or runtime provenance evidence; do not repeat the exact BIOS scan.
