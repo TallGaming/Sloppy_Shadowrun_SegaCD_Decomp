@@ -10,7 +10,7 @@ Full static and natural runtime gates are committed as `551ddd6`, with verified 
 
 ## Queue — exactly three tasks
 
-1. Review the next candidate, `COM_12.P:[0x3826,extent-pending)`, after checking dated logs; claim it in the shared helper checkout before analysis. Queue evidence lists a direct-call target at +0x3826 and caller +0x3818; ownership is unknown.
+1. Review the next candidate, `COM_12.P:[0x3B7E,extent-pending)`, after checking dated logs; claim it in the shared helper checkout before analysis. Queue evidence lists a direct-call target at +0x3B7E and caller +0x0088; ownership is unknown.
 2. Continue ownership triage for unknown/shared candidates using only new evidence; preserve suspected vendor or unattributed bytes and do not decompile them. Reuse prior scans when exact aliases are already established.
 3. For every close, update the queue journal, dated ledger, STATUS, STUCK, HANDOFF and the three-line PROGRESS entry; checkpoint and verify a full-history bundle, import it into the canonical checkout, then sync the state back to the shared helper checkout. Run build/reintegration gates only for an actual MATCH or when the workflow requires them.
 
@@ -47,7 +47,7 @@ A read-only GPT-6 Luna medium audit resolved the `COM_10.P +0x102` candidate bou
 
 ## Active dispatch
 
-The queue currently returns `COM_12.P:[0x3826,extent-pending)` with ownership unknown, priority 70, caller +0x3818, and zero parks. Check the dated ledger and claim it in the shared helper checkout before analysis. The latest closed candidate is `COM_12.P +0x3784`, a 162-byte alias of the previously screened shared state-dispatch routine; see STATUS, STUCK, and the dated ledger. Preserve the bytes and do not decompile shared/vendor candidates.
+The queue currently returns `COM_12.P:[0x3B7E,extent-pending)` with ownership unknown, priority 70, caller +0x0088, and zero parks. Check the dated ledger and claim it in the shared helper checkout before analysis. The latest closed candidate is `COM_12.P +0x3B40`, a 62-byte alias of the previously screened shared initializer; see STATUS, STUCK, and the dated ledger. Preserve the bytes and do not decompile shared/vendor candidates.
 
 ## 2026-11-28 reviewed queue update
 
