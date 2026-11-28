@@ -349,3 +349,7 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State — 2026-11-28. `SRUN_A.P +0x45A4` was screened and blocked as a shared seed-mix/hash helper.
 - Evidence — Its 58-byte exact body occurs at 35 locations across COM overlays and SRUN modules. The attempt is logged with zero parks.
 - Next — Check all dated logs and proceed to `SRUN_A.P +0x4B6E`.
+
+- State — 2026-11-28. `SRUN_A.P +0x4B6E` was screened and blocked as a shared table-walk routine.
+- Evidence — Its 70-byte body repeats at 35 offsets, including SRUN_M.PRG and SRUN_X.P. The attempt is logged with zero parks.
+- Next — Check the dated logs and review the adjacent target `SRUN_A.P +0x4BB4`.

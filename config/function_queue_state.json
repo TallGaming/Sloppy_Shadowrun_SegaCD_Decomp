@@ -231,6 +231,29 @@
       "result": "BLOCKED",
       "toolchain": "capstone-5.0.7"
     },
+    "SRUN_A.P:[0x4B6E,extent-pending)": {
+      "approach": "RTS-bounded 70-byte range and exact/full instruction-size scan across 46 executable inputs",
+      "at": "2026-11-28T13:49:30-05:00",
+      "attempt_id": "20261128-srun-a-4b6e-luna6m-01",
+      "canonical_target_sha256": "a80ab5bde5e179852c7d154d3b362837545e919160f7ee136d8be1a94bde10cc",
+      "claimed_at": "2026-11-28T13:49:25-05:00",
+      "dedup_key": "66906b9f33b65523cdb1a756db95ce98e4619189208b045876f74b2d05a6a00d",
+      "event": "CLOSE",
+      "evidence": "BLOCKED: 70-byte table-walk routine is byte-identical in 35 locations across COM overlays and SRUN_M.PRG+0x617C/SRUN_X.P+0x32E0. Shared body does not establish ownership.",
+      "evidence_digest": "2492702addcd89994480faaf0172f97ef41dc0425b6c5de904e1443531953697",
+      "function_id": "SRUN_A.P:[0x4B6E,extent-pending)",
+      "hypothesis": "srun-a-table-walk-shared-com-overlay",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "BLOCKED",
+      "toolchain": "capstone-5.0.7"
+    },
     "SRUN_A.P:[0x53A,extent-pending)": {
       "approach": "bounded RTS extent; exact-byte and complete mnemonic-size scan across 46 executable modules",
       "at": "2026-11-28T13:19:20-05:00",
