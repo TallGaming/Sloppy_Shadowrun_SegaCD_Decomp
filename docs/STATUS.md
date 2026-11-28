@@ -247,3 +247,6 @@ COM_12.P +0x3784 is an exact 162-byte alias of the screened shared state-dispatc
 
 
 COM_12.P +0x3B40 is an exact 62-byte alias of the screened shared initializer in COM_10.P, COM_11.P and SRUN_A.P +0x30A6 (SHA-256 `e79c050eecd09b092f199b5c29589b12c36663ba62ec97a8f025e750a3714121`). Attempt `20261128-com12-3b40-luna6m-01` closed `DEDUP_SKIPPED`; it adds no match or park. Preserve pending new provenance evidence.
+
+
+COM_12.P +0x3B7E is an exact 106-byte alias of the screened COM overlay routine in COM_10.P and COM_11.P (SHA-256 `ffd89fc35a85e4dfa406444d929a576c2a4cecfdd51503744e32f1c82c30df5a`). Its signature also occurs in SRUN_A/M/X, but the exact body is not byte-identical to SRUN_A.P +0x30E4. Attempt `20261128-com12-3b7e-luna6m-01` closed `DEDUP_SKIPPED`; no match or park was added. Preserve pending attribution evidence.
