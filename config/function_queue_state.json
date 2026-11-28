@@ -1345,6 +1345,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7"
     },
+    "COM_12.P:[0x90A8,extent-pending)": {
+      "approach": "Verify known 46-byte range [0x90A8,0x90D6) against screened COM_10.P, COM_11.P and SRUN_A.P +0x4E34; confirm caller +0x9072, RTS and inventory; reuse prior 43-copy/17-instruction-signature scan without rescan or decompilation.",
+      "at": "2026-11-28T18:50:18-05:00",
+      "attempt_id": "20261128-com12-90a8-luna6m-01",
+      "canonical_target_sha256": "98c74709841519ed62f56d575bf4691d8c0898fcb94cdd8a6aa3231f5f422170",
+      "claimed_at": "2026-11-28T18:49:47-05:00",
+      "dedup_key": "6f161e45aa8a10c6325826a7123a95d2cdba35d6b3265bebc2c8668c77010a03",
+      "event": "CLOSE",
+      "evidence": "Helper and lead independently verified [0x90A8,0x90D6): 46 bytes, SHA-256 98c74709841519ed62f56d575bf4691d8c0898fcb94cdd8a6aa3231f5f422170; exact-equal to COM_10.P, COM_11.P and SRUN_A.P [0x4E34,0x4E62); all four inventory hashes/lengths match. Full decode covers 17 instructions; RTS +0x90D4; caller +0x9072 is JSR PC-relative to +0x90A8. Prior scan found 43 exact copies/signatures; no rescan. Supplier/authorship remains unresolved; preserve bytes, no decompilation. DEDUP_SKIPPED, zero parks.",
+      "evidence_digest": "add30f4e6333fc7f346fb6f2003acbe2a4f42875a4bf975e9994ffb6eb499d33",
+      "function_id": "COM_12.P:[0x90A8,extent-pending)",
+      "hypothesis": "com12-90a8-exact-reset-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",

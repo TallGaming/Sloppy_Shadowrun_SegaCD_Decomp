@@ -256,3 +256,6 @@ COM_12.P +0x9004 is an exact 50-byte alias of the screened overlay helper in COM
 
 
 COM_12.P +0x906A is an exact 62-byte alias of the screened shared COM helper in COM_10.P and COM_11.P (SHA-256 `3361b39047fb909035795c2a957671058f2d2a46565e302ee7553656f2f9a011`). The polling loop, caller +0x9054 and RTS +0x90A6 were verified. Attempt `20261128-com12-906a-luna6m-01` closed `DEDUP_SKIPPED`; it adds no match or park. Preserve pending supplier/authorship evidence.
+
+
+COM_12.P +0x90A8 is an exact 46-byte alias of the screened shared reset helper in COM_10.P, COM_11.P and SRUN_A.P +0x4E34 (SHA-256 `98c74709841519ed62f56d575bf4691d8c0898fcb94cdd8a6aa3231f5f422170`). Caller +0x9072 and RTS +0x90D4 were verified. Attempt `20261128-com12-90a8-luna6m-01` closed `DEDUP_SKIPPED`; it adds no match or park. Preserve pending supplier/authorship evidence.
