@@ -377,3 +377,7 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State — 2026-11-28. `SRUN_A.P +0x4D6E` was screened and BLOCKED at zero parks as likely common support/library code; supplier remains unknown and bytes are preserved.
 - Evidence — Its 34-byte body occurs at 35 locations; the aligned six-instruction template occurs at 43 locations across COM overlays and SRUN modules. Callers are +0xDC/+0x216. Do not decompile pending attribution.
 - Next — Check dated logs and inspect `SRUN_A.P +0x4D90`, called from +0x11A/+0x15A/+0x1FE/+0x28A/+0x40BC; verify boundary and ownership before source work.
+
+- State — 2026-11-28. `SRUN_A.P +0x4D90` is BLOCKED at zero parks as suspected common support/library code; supplier remains unresolved and bytes are preserved.
+- Evidence — The provisional `[0x4D90,0x4DE0)` window included later code; true extent is `[0x4D90,0x4DC2)`, 50 bytes. Exact body repeats at 35 locations and the aligned eight-instruction template at 43.
+- Next — Check dated logs and inspect `SRUN_A.P +0x4DE0`, called from +0x338 and the verified pilot; establish its extent and ownership before source work.

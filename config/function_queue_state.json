@@ -324,6 +324,33 @@
       "result": "BLOCKED",
       "toolchain": "capstone-5.0.7"
     },
+    "SRUN_A.P:[0x4D90,extent-pending)": {
+      "approach": "claim with hashed provisional [0x4D90,0x4DE0) window; then verify boundary, decode, and compare against all 46 hash-verified executable inputs",
+      "at": "2026-11-28T14:25:31-05:00",
+      "attempt_id": "20261128-srun-a-4d90-luna6m-01",
+      "boundary": "[0x4D90,0x4DC2)",
+      "canonical_target_sha256": "e187642c787b84c65f9e39aa1d477c5b219e8eb6d01c43aa49581271b0ba7e88",
+      "claimed_at": "2026-11-28T14:22:46-05:00",
+      "corrected_from_dedup_key": "98039eb702c1eda2a9802b9a2a1c4c6a35de521e1fda8d2429e4c25649da26e8",
+      "corrected_from_sha256": "a08e7b391b0fe2013477f6d65c743d22f7557a6ad1eb60defdff6fac43504781",
+      "correction": "The provisional 80-byte window included following code after the first RTS at +0x4DC0. Correct function length is 50 bytes through +0x4DC2; target hash, evidence digest, and dedup key corrected.",
+      "dedup_key": "03bd3ef3429eefb987220aa8f1627549e3645d5f2989f8a0fb2831e0508b0d40",
+      "event": "CLOSE",
+      "evidence": "Verified true function extent [0x4D90,0x4DC2), not the provisional 80-byte window ending at +0x4DE0; RTS at +0x4DC0. Final function SHA-256 e187642c787b84c65f9e39aa1d477c5b219e8eb6d01c43aa49581271b0ba7e88. Direct callers confirmed at +0x11A, +0x15A, +0x1FE, +0x28A and +0x40BC. All 46 executable inputs hash-verified; exact 50-byte body occurs 35 times (32 COM overlay files and SRUN_A/M/X), and aligned eight-instruction size template occurs at 43 starts (40 COM starts and SRUN_A/M/X). Repeated gate-register setup is credible common runtime/library evidence, but supplier/authorship remain unconfirmed; preserve as suspected support and do not decompile. No source authored. Retry only with authoritative provenance or evidence distinguishing game code from shared vendor/runtime support.",
+      "evidence_digest": "68645f351b4f7ea14761e088937c48fa963063680cd9a936d26b9ccfd22614d4",
+      "function_id": "SRUN_A.P:[0x4D90,extent-pending)",
+      "hypothesis": "srun-a-4d90-target-boundary-ownership",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "BLOCKED",
+      "toolchain": "capstone-5.0.7"
+    },
     "SRUN_A.P:[0x53A,extent-pending)": {
       "approach": "bounded RTS extent; exact-byte and complete mnemonic-size scan across 46 executable modules",
       "at": "2026-11-28T13:19:20-05:00",
