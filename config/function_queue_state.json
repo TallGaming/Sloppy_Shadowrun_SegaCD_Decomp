@@ -1115,6 +1115,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7"
     },
+    "COM_12.P:[0x325C,extent-pending)": {
+      "approach": "Verify the known 58-byte range [0x325C,0x3296) against screened COM_10.P, COM_11.P and SRUN_A.P +0x45A4; confirm caller +0x3BC6, RTS and inventory; reuse prior scan without a broad rescan or decompilation.",
+      "at": "2026-11-28T18:27:26-05:00",
+      "attempt_id": "20261128-com12-325c-luna6m-01",
+      "canonical_target_sha256": "2de0ba7f7cbb89d45ab190666f4e3ccaf3aef7bc3047053d97aedc0b0514bc9b",
+      "claimed_at": "2026-11-28T18:24:55-05:00",
+      "dedup_key": "0a415b640e6729fd9c1f3a38dae8906e23cfb8bf447fc800f425e43df5beb631",
+      "event": "CLOSE",
+      "evidence": "Helper and lead independently verified exact [0x325C,0x3296) body: 58 bytes, SHA-256 2de0ba7f7cbb89d45ab190666f4e3ccaf3aef7bc3047053d97aedc0b0514bc9b, byte-equal to COM_10.P and COM_11.P +0x325C and SRUN_A.P [0x45A4,0x45DE). All four module lengths and inventory hashes match. Capstone decodes 18 instructions; terminal RTS +0x3294; caller +0x3BC6 is BSR.W to +0x325C. Prior attempt 20261128-srun-a-45a4-luna6m-01 found 35 exact bodies; no broad scan repeated. Existing supplier/authorship question remains unresolved, with no new attribution evidence. Preserve bytes, no decompilation; DEDUP_SKIPPED, zero parks.",
+      "evidence_digest": "add30f4e6333fc7f346fb6f2003acbe2a4f42875a4bf975e9994ffb6eb499d33",
+      "function_id": "COM_12.P:[0x325C,extent-pending)",
+      "hypothesis": "com12-325c-exact-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
