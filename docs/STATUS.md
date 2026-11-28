@@ -234,3 +234,5 @@ COM_12.P +0x157C is an exact alias of the screened shared state-copy helper. It 
 COM_12.P +0x15AA is an exact alias of the screened shared dispatch helper. It adds no match or park; preserve the bytes pending independent provenance evidence.
 
 COM_12.P +0x2D12 is an exact alias of the screened shared constant helper. It adds no match or park; preserve the bytes pending independent provenance evidence.
+
+COM_12.P +0x2E54 is an exact alias of the screened shared COM helper. It adds no match or park; preserve the bytes pending independent provenance evidence.

@@ -1069,6 +1069,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7"
     },
+    "COM_12.P:[0x2E54,extent-pending)": {
+      "approach": "Verify the known [0x2E54,0x2E76) 34-byte extent against screened COM_10.P and COM_11.P +0x2E54; confirm caller +0x0112, RTS and inventory; reuse prior cross-overlay/template scan without decompilation.",
+      "at": "2026-11-28T18:20:33-05:00",
+      "attempt_id": "20261128-com12-2e54-luna6m-01",
+      "canonical_target_sha256": "45c23487f3cb41105e4710e6ceba2007dbf404e0bb4b2638c682395cebc95909",
+      "claimed_at": "2026-11-28T18:19:57-05:00",
+      "dedup_key": "47467b08e51709517d84edf956bd0edc8c8b24f7c62fd4377d9712970bf2fcc7",
+      "event": "CLOSE",
+      "evidence": "Lead and GPT-6 Luna medium helper independently verified exact [0x2E54,0x2E76) body, 34 bytes, SHA-256 45c23487f3cb41105e4710e6ceba2007dbf404e0bb4b2638c682395cebc95909, equal to COM_10.P and COM_11.P at the same range. All three full modules match inventory. Capstone decodes RTS at +0x2E74; caller +0x0112 is BSR.W to +0x2E54. Prior scan found the exact body in 31 COM overlays and the five-instruction aligned template at 43 locations; no broad scan repeated. Provenance remains unresolved; preserve bytes and do not decompile. No new ownership evidence; zero parks. Helper made no edits.",
+      "evidence_digest": "add30f4e6333fc7f346fb6f2003acbe2a4f42875a4bf975e9994ffb6eb499d33",
+      "function_id": "COM_12.P:[0x2E54,extent-pending)",
+      "hypothesis": "com12-2e54-exact-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
