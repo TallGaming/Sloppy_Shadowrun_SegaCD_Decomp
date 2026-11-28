@@ -414,6 +414,6 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - Evidence - Exact 32-byte function and full six-byte tail are absent from the qualified Japanese BIOS. The longest overlap is five bytes, with only the first four decoding as a common ANDI-to-SR instruction; BIOS continues with JSR, candidate with RTS.
 - Next - Resume at GPT-6 Luna medium/10 minutes only with new source, caller, or runtime provenance evidence; do not repeat the exact BIOS scan.
 
-- State — 2026-11-28. Queue closure now persists `NO_MATCH` and `PARTIAL` outcomes, including when journal events replay after a restart; a distinct retry clears the previous closed state.
-- Evidence — The BIOS comparison is closed PARTIAL at park 1, while +0x122 is BLOCKED and +0x224 is DEDUP_SKIPPED. `python -m tools.queue next` now advances to `COM_10.P +0x157C`.
-- Next — Claim `COM_10.P +0x157C` before analysis with provisional range `[0x157C,0x15AA)`; verify the actual boundary during the GPT-6 Luna medium attempt and correct the claim if needed.
+- State — 2026-11-28. Queue closure persists `NO_MATCH` and `PARTIAL` outcomes through journal replay; a materially different retry clears the prior closed state. The `COM_10.P +0x157C` alias was then closed as `DEDUP_SKIPPED` at zero parks.
+- Evidence — `COM_10.P [0x157C,0x15AA)` and `SRUN_A.P [0x1910,0x193E)` are byte-identical, 46 bytes each, with SHA-256 `ba46843bd875b5ac42efa4b53ba8d363f5bf08856d3aca198084c9c814eafa31`.
+- Next — `python -m tools.queue next` now selects `COM_10.P +0x15AA`; check the dated log and claim its provisional window before substantive analysis.
