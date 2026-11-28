@@ -333,3 +333,7 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State — 2026-11-28. `SRUN_A.P +0x419C` was screened and blocked on shared-template attribution.
 - Evidence — Its 34-byte exact body is unique, but its five-instruction size signature recurs at 43 locations across COM overlays and SRUN modules. The attempt is logged with zero parks.
 - Next — Check the dated ledgers, then proceed to `SRUN_A.P +0x42C4`.
+
+- State — 2026-11-28. `SRUN_A.P +0x42C4` was screened and blocked as a shared CD-register busy-wait routine.
+- Evidence — Its 12-byte sequence recurs at 43 executable offsets. The attempt is logged with zero parks.
+- Next — Check the dated ledgers, then proceed to `SRUN_A.P +0x4312`.

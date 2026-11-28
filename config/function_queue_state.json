@@ -139,6 +139,29 @@
       "result": "BLOCKED",
       "toolchain": "capstone-5.0.7"
     },
+    "SRUN_A.P:[0x42C4,extent-pending)": {
+      "approach": "RTS-bounded 12-byte range and exact-byte scan across 46 executable candidates",
+      "at": "2026-11-28T13:39:40-05:00",
+      "attempt_id": "20261128-srun-a-42c4-luna6m-01",
+      "canonical_target_sha256": "c0718e62a22b36a2f531039000e747e7b24da2d069784fa022c18845a890b8fa",
+      "claimed_at": "2026-11-28T13:39:36-05:00",
+      "dedup_key": "2f0cb45d1c9dde11d37c2b4c2b1324f06192bb7cd49166997fe1daa543a55fed",
+      "event": "CLOSE",
+      "evidence": "BLOCKED: exact 12-byte CD-register busy-wait helper occurs byte-identically at 43 locations across the 46 executable inputs. Reuse and generic hardware polling do not establish authorship.",
+      "evidence_digest": "dd8fd827d0cd218081ae737d27696f40f68e30bd4b40821e0eb8c3593429f7fa",
+      "function_id": "SRUN_A.P:[0x42C4,extent-pending)",
+      "hypothesis": "srun-a-cd-register-wait-shared-helper",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "BLOCKED",
+      "toolchain": "capstone-5.0.7"
+    },
     "SRUN_A.P:[0x53A,extent-pending)": {
       "approach": "bounded RTS extent; exact-byte and complete mnemonic-size scan across 46 executable modules",
       "at": "2026-11-28T13:19:20-05:00",
