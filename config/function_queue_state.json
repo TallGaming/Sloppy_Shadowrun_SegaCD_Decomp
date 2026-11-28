@@ -70,6 +70,29 @@
       "result": "BLOCKED",
       "toolchain": "capstone-5.0.7"
     },
+    "SRUN_A.P:[0x405A,extent-pending)": {
+      "approach": "RTS-bounded 8-byte extent and exact-byte scan across 46 executable modules",
+      "at": "2026-11-28T13:32:41-05:00",
+      "attempt_id": "20261128-srun-a-405a-luna6m-01",
+      "canonical_target_sha256": "8e1dec4fa78e295fe3627b1876b4242deb3f09fba37f7a8caaca7ffaddeed36e",
+      "claimed_at": "2026-11-28T13:32:36-05:00",
+      "dedup_key": "388340104d3f6a49fa8ef464d5006929d974ae54500eef16b3a6c0c0c50194e9",
+      "event": "CLOSE",
+      "evidence": "BLOCKED: 8-byte constant-return helper MOVE.L #$BD00,D0; RTS occurs byte-identically at 35 locations, including 34 COM overlays at +0x2D12; owner/supplier unresolved.",
+      "evidence_digest": "fd5944ab6a18f1d79fdb6d7cc3bd67d4faee1e7f43e3c939568e151a254dbb85",
+      "function_id": "SRUN_A.P:[0x405A,extent-pending)",
+      "hypothesis": "srun-a-bd00-constant-return-shared-overlay",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "BLOCKED",
+      "toolchain": "capstone-5.0.7"
+    },
     "SRUN_A.P:[0x53A,extent-pending)": {
       "approach": "bounded RTS extent; exact-byte and complete mnemonic-size scan across 46 executable modules",
       "at": "2026-11-28T13:19:20-05:00",

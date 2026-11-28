@@ -321,3 +321,7 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State — 2026-11-28. `SRUN_A.P +0x4016` was screened and blocked on shared VDP-support ownership.
 - Evidence — Its 40-byte body and instruction-size sequence recur at 43 locations across COM overlays, SRUN_M.PRG and SRUN_X.P. The Luna medium attempt is logged with zero parks.
 - Next — Check the dated logs and proceed to the distinct direct target `SRUN_A.P +0x405A`.
+
+- State — 2026-11-28. `SRUN_A.P +0x405A` was screened and blocked as an unattributed constant-return helper.
+- Evidence — Its 8-byte body recurs at 35 executable offsets, including COM overlays. The attempt is logged with zero parks.
+- Next — Check all dated logs, then continue with the adjacent distinct target `SRUN_A.P +0x4062`.
