@@ -414,6 +414,6 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - Evidence - Exact 32-byte function and full six-byte tail are absent from the qualified Japanese BIOS. The longest overlap is five bytes, with only the first four decoding as a common ANDI-to-SR instruction; BIOS continues with JSR, candidate with RTS.
 - Next - Resume at GPT-6 Luna medium/10 minutes only with new source, caller, or runtime provenance evidence; do not repeat the exact BIOS scan.
 
-- State — 2026-11-28. Corrected CLOSE records count once per attempt ID. `COM_10.P +0x15AA` and `+0x2E54` are PARTIAL at park 1; `+0x2D12` and `+0x2F7C` are DEDUP_SKIPPED with no parks.
-- Evidence — `+0x2F7C` equals the previously screened `SRUN_A.P +0x42C4` 12-byte CD-register helper, SHA-256 `c0718e62a22b36a2f531039000e747e7b24da2d069784fa022c18845a890b8fa`; the duplicate was confirmed and no new scan results were used.
-- Next — `python -m tools.queue next` selects `COM_10.P +0x325C`; all dated logs were checked with no prior entry. Claim its provisional window before analysis.
+- State — 2026-11-28. Corrected CLOSE records count once per attempt ID. `COM_10.P +0x15AA` and `+0x2E54` are PARTIAL at park 1; `+0x2D12`, `+0x2F7C` and `+0x325C` are DEDUP_SKIPPED with no parks.
+- Evidence — `+0x325C` equals the previously screened 58-byte helper at `SRUN_A.P +0x45A4`, SHA-256 `2de0ba7f7cbb89d45ab190666f4e3ccaf3aef7bc3047053d97aedc0b0514bc9b`; caller +0x3BC6 is confirmed and no new provenance evidence emerged.
+- Next — `python -m tools.queue next` selects `COM_10.P +0x3784`; all dated logs were checked with no prior entry. Claim its provisional window before analysis.
