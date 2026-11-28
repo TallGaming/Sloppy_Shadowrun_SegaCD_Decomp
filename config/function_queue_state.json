@@ -895,6 +895,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7"
     },
+    "COM_11.P:[0x90A8,extent-pending)": {
+      "approach": "Verify bounded 46-byte routine against COM_10.P +0x90A8 and SRUN_A.P +0x4E34; confirm RTS and caller +0x9072; reuse prior cross-image evidence.",
+      "at": "2026-11-28T17:40:17-05:00",
+      "attempt_id": "20261128-com11-90a8-luna6m-01",
+      "canonical_target_sha256": "98c74709841519ed62f56d575bf4691d8c0898fcb94cdd8a6aa3231f5f422170",
+      "claimed_at": "2026-11-28T17:39:45-05:00",
+      "dedup_key": "285df653e4e9646ca9c876bd9238e7c70c9df5c02eebe0494e0419ed71e30270",
+      "event": "CLOSE",
+      "evidence": "Helper and lead independently verified exact 46-byte alias [0x90A8,0x90D6), SHA-256 98c74709841519ed62f56d575bf4691d8c0898fcb94cdd8a6aa3231f5f422170, equal to COM_10.P same range and SRUN_A.P [0x4E34,0x4E62). RTS +0x90D4; caller +0x9072 is JSR PC-relative. COM_11 inventory valid; prior scan found exact body and 17-instruction signature at 43 locations. No broad scan or new attribution evidence; zero parks.",
+      "evidence_digest": "fc916656352706742ab993a6933b605e8da75be88eea3122f298a6be17c2c5fd",
+      "function_id": "COM_11.P:[0x90A8,extent-pending)",
+      "hypothesis": "com11-90a8-exact-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",

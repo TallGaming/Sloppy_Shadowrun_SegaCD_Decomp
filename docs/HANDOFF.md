@@ -171,4 +171,9 @@ This comparison corrected the historical `SRUN_A.P +0x30E4` entry: its exact byt
 
 ## 2026-11-28 queue follow-up
 
-`COM_11.P +0x906A` was closed as `DEDUP_SKIPPED` with zero parks. The 62-byte body `[0x906A,0x90A8)` matches COM_10.P; caller +0x9054 is JSR PC-relative, BNE +0x907E polls `$A11100` back to +0x9076, and RTS +0x90A6 ends the routine. Prior evidence counted 30 exact bodies and 43 aligned instruction signatures; no scan was repeated. Next candidate: `COM_11.P +0x90A8`; check dated logs and claim before analysis.
+`COM_11.P +0x906A` was closed as `DEDUP_SKIPPED` with zero parks. The 62-byte body `[0x906A,0x90A8)` matches COM_10.P; caller +0x9054 is JSR PC-relative, BNE +0x907E polls `$A11100` back to +0x9076, and RTS +0x90A6 ends the routine. Prior evidence counted 30 exact bodies and 43 aligned instruction signatures; no scan was repeated. The next candidate, `COM_11.P +0x90A8`, was later closed as a duplicate; see the reviewed follow-up below.
+
+
+## 2026-11-28 queue follow-up
+
+`COM_11.P +0x90A8` was closed as `DEDUP_SKIPPED` with zero parks. Its 46-byte range `[0x90A8,0x90D6)` matches COM_10.P and `SRUN_A.P [0x4E34,0x4E62)`; caller +0x9072 is JSR PC-relative and RTS +0x90D4 ends the helper. Prior scans found the body/signature at 43 locations, so no repeat scan was run. Next candidate: `COM_12.P +0x0102`; check dated logs and claim before analysis.

@@ -218,3 +218,7 @@ The current ownership review also screened `COM_10.P [0x3874,0x39DA)` as PARTIAL
 
 
 `COM_11.P +0x906A` is byte-identical to the screened shared sound/status helper. It adds no match or park; preserve pending independent supplier evidence.
+
+
+
+`COM_11.P +0x90A8` is a duplicate of the screened shared reset helper. It adds no match or park; retain the bytes pending independent provenance evidence.
