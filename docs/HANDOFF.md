@@ -185,8 +185,13 @@ COM_12.P +0x0102 was closed as DEDUP_SKIPPED with zero parks. Its 32-byte range 
 
 ## 2026-11-28 queue follow-up
 
-COM_12.P +0x0122 was closed as DEDUP_SKIPPED with zero parks. The corrected 204-byte range [0x0122,0x01EE) matches COM_10.P and COM_11.P; caller +0x0040 is BSR.W and RTS +0x01EC ends it. The prior scan found 26 exact bodies and 31 aligned instruction signatures; no scan was repeated. The claim is in the shared checkout, where the helper confirmed it was visible. Next candidate: COM_12.P +0x157C; check all dated logs and claim it in the shared helper checkout.
+COM_12.P +0x0122 was closed as DEDUP_SKIPPED with zero parks. The corrected 204-byte range [0x0122,0x01EE) matches COM_10.P and COM_11.P; caller +0x0040 is BSR.W and RTS +0x01EC ends it. The prior scan found 26 exact bodies and 31 aligned instruction signatures; no scan was repeated. The claim is in the shared checkout, where the helper confirmed it was visible. COM_12.P +0x157C was later closed as a duplicate; see the reviewed follow-up below.
 
 ## 2026-11-28 queue follow-up
 
-COM_12.P +0x0224 was closed as DEDUP_SKIPPED with zero parks. The corrected 30-byte range [0x0224,0x0242) matches COM_10.P and COM_11.P; BEQ +0x0236 loops to +0x0230 and RTS +0x0240 ends it. All eight listed callers were verified. Prior evidence found 26 exact bodies and 31 aligned signatures; no scan was repeated. Next candidate: COM_12.P +0x157C; check all dated logs and claim it in the shared helper checkout.
+COM_12.P +0x0224 was closed as DEDUP_SKIPPED with zero parks. The corrected 30-byte range [0x0224,0x0242) matches COM_10.P and COM_11.P; BEQ +0x0236 loops to +0x0230 and RTS +0x0240 ends it. All eight listed callers were verified. Prior evidence found 26 exact bodies and 31 aligned signatures; no scan was repeated. Next candidate: COM_12.P +0x15AA; check all dated logs and claim it in the shared helper checkout.
+
+
+## 2026-11-28 queue follow-up
+
+COM_12.P +0x157C was closed as DEDUP_SKIPPED with zero parks. Its 46-byte range [0x157C,0x15AA) matches COM_10.P and SRUN_A.P [0x1910,0x193E); caller +0x0178 is BSR.W and RTS +0x15A8 ends it. Prior evidence found 33 exact bodies; no scan was repeated. Next candidate: COM_12.P +0x15AA; check all dated logs and claim in the shared helper checkout.
