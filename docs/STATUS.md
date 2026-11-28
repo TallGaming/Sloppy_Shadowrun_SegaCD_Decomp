@@ -182,3 +182,7 @@ The current ownership review also screened `COM_10.P [0x3874,0x39DA)` as PARTIAL
 
 
 `COM_11.P +0x325C` is an exact alias of the previously screened shared seed-mix helper; it adds no match or park. Preserve pending new provenance evidence.
+
+
+
+`COM_11.P +0x3784` is byte-identical to the previously screened shared state-dispatch routine; it adds no match or park. Authorship and supplier remain unknown, so preserve it.

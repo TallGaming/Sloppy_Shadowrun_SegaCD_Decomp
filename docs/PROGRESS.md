@@ -497,3 +497,9 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State — 2026-11-28. `COM_11.P +0x325C` closed as `DEDUP_SKIPPED`; park count remains zero.
 - Evidence — Its 58-byte range `[0x325C,0x3296)` exactly matches `COM_10.P +0x325C` and `SRUN_A.P +0x45A4`, SHA-256 `2de0ba7f7cbb89d45ab190666f4e3ccaf3aef7bc3047053d97aedc0b0514bc9b`. Caller +0x3BC6 and RTS +0x3294 were verified; the prior 35-copy count was reused.
 - Next — Check dated logs and claim `COM_11.P +0x3784` before analysis.
+
+
+
+- State — 2026-11-28. `COM_11.P +0x3784` closed as `DEDUP_SKIPPED`; park count remains zero.
+- Evidence — Its 162-byte range `[0x3784,0x3826)` exactly matches the screened COM_10 routine, SHA-256 `65782d870b5b6d50e4343cf56b4e609700a417487833f967d503032bb420d136`. Conditional paths and returns, nested callees, caller +0x8C and inventory were checked; prior exact/signature counts were reused.
+- Next — Check dated logs and claim `COM_11.P +0x3826` before analysis.
