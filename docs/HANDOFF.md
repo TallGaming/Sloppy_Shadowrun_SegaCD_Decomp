@@ -111,4 +111,9 @@ This comparison corrected the historical `SRUN_A.P +0x30E4` entry: its exact byt
 
 ## 2026-11-28 queue follow-up
 
-`COM_11.P +0x15AA` was closed as `DEDUP_SKIPPED` with zero parks. Its 52-byte range `[0x15AA,0x15DE)` matches the screened `COM_10.P +0x15AA` and `SRUN_A.P [0x193E,0x1972)` dispatcher. The branch at +0x15B0 reaches +0x15B6, with RTS exits at +0x15B4 and +0x15DC; caller +0x84 is JSR PC-relative. Prior evidence recorded 35 exact bodies and 43 aligned signatures, so no repeat scan was run. Next candidate: `COM_11.P +0x2D12`; check dated logs and claim before analysis.
+`COM_11.P +0x15AA` was closed as `DEDUP_SKIPPED` with zero parks. Its 52-byte range `[0x15AA,0x15DE)` matches the screened `COM_10.P +0x15AA` and `SRUN_A.P [0x193E,0x1972)` dispatcher. The branch at +0x15B0 reaches +0x15B6, with RTS exits at +0x15B4 and +0x15DC; caller +0x84 is JSR PC-relative. Prior evidence recorded 35 exact bodies and 43 aligned signatures, so no repeat scan was run. The next candidate, `COM_11.P +0x2D12`, was later closed as a duplicate; see the reviewed follow-up below.
+
+
+## 2026-11-28 queue follow-up
+
+`COM_11.P +0x2E54` was closed as `DEDUP_SKIPPED` with zero parks. The 34-byte body `[0x2E54,0x2E76)` matches the previously screened `COM_10.P +0x2E54`; caller +0x112 is BSR.W and RTS +0x2E74 ends the routine. The prior scan already found 31 exact COM copies and 43 aligned signatures. Next candidate: `COM_11.P +0x2F7C`; check dated logs and claim before analysis.

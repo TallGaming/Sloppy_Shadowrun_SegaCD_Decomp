@@ -170,3 +170,7 @@ The current ownership review also screened `COM_10.P [0x3874,0x39DA)` as PARTIAL
 
 
 `COM_11.P +0x15AA` was skipped as an exact alias of the previously screened shared dispatcher. It adds no match or park; preserve it until independent ownership evidence is available.
+
+
+
+`COM_11.P +0x2E54` is an exact alias of the previously screened COM setup routine. It adds no match or park; attribution remains unresolved, so preserve the bytes.
