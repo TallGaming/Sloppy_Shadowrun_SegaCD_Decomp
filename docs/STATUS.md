@@ -226,3 +226,5 @@ The current ownership review also screened `COM_10.P [0x3874,0x39DA)` as PARTIAL
 COM_12.P +0x0102 is an exact alias of the screened shared COM handler. It adds no match or park; preserve the bytes pending independent provenance evidence.
 
 COM_12.P +0x0122 is an exact alias of the screened shared COM setup routine. It adds no match or park; preserve the bytes pending independent provenance evidence.
+
+COM_12.P +0x0224 is an exact alias of the screened shared status handler. It adds no match or park; preserve the bytes pending independent provenance evidence.
