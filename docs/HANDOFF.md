@@ -151,4 +151,9 @@ This comparison corrected the historical `SRUN_A.P +0x30E4` entry: its exact byt
 
 ## 2026-11-28 queue follow-up
 
-`COM_11.P +0x3B40` was closed as `DEDUP_SKIPPED` with zero parks. The 62-byte range `[0x3B40,0x3B7E)` matches `COM_10.P +0x3B40` and `SRUN_A.P [0x30A6,0x30E4)`; callers +0xB6, +0x102 and +0x17C are BSR.W, and RTS +0x3B7C ends the helper. Prior evidence counted 34 exact bodies and 35 signatures; no broad scan was repeated. Next candidate: `COM_11.P +0x3B7E`; check dated logs and claim before analysis.
+`COM_11.P +0x3B40` was closed as `DEDUP_SKIPPED` with zero parks. The 62-byte range `[0x3B40,0x3B7E)` matches `COM_10.P +0x3B40` and `SRUN_A.P [0x30A6,0x30E4)`; callers +0xB6, +0x102 and +0x17C are BSR.W, and RTS +0x3B7C ends the helper. Prior evidence counted 34 exact bodies and 35 signatures; no broad scan was repeated. The next candidate, `COM_11.P +0x3B7E`, was later closed as a duplicate; see the reviewed follow-up below.
+
+
+## 2026-11-28 queue follow-up
+
+`COM_11.P +0x3B7E` was closed as `DEDUP_SKIPPED` with zero parks. Its corrected 106-byte range `[0x3B7E,0x3BE8)` matches COM_10.P; BNE +0x3B84 targets +0x3BC6, DBRA +0x3BC2 loops to +0x3B9E, and RTS +0x3BE6 ends the function. Caller +0x88 is JSR PC-relative. The prior scan found 30 exact copies and 34 aligned signatures; it was not repeated. Next candidate: `COM_11.P +0x9004`; check dated logs and claim before analysis.

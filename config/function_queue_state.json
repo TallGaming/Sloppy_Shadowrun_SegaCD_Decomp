@@ -803,6 +803,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7"
     },
+    "COM_11.P:[0x3B7E,extent-pending)": {
+      "approach": "Verify the corrected 106-byte range [0x3B7E,0x3BE8) against screened COM_10.P +0x3B7E; follow branch/returns, caller +0x88 and inventory; reuse prior copy counts.",
+      "at": "2026-11-28T17:32:14-05:00",
+      "attempt_id": "20261128-com11-3b7e-luna6m-01",
+      "canonical_target_sha256": "ffd89fc35a85e4dfa406444d929a576c2a4cecfdd51503744e32f1c82c30df5a",
+      "claimed_at": "2026-11-28T17:31:39-05:00",
+      "dedup_key": "666f0c6081a5acd75f9ab0274e1c63344ae656cfd67337f1c40bf515d924d65c",
+      "event": "CLOSE",
+      "evidence": "Helper and lead verified exact 106-byte alias [0x3B7E,0x3BE8), SHA-256 ffd89fc35a85e4dfa406444d929a576c2a4cecfdd51503744e32f1c82c30df5a, equal to COM_10.P same range. BNE +0x3B84 targets +0x3BC6; conditional skips remain internal; DBRA +0x3BC2 loops to +0x3B9E; RTS +0x3BE6. Caller +0x88 is JSR PC-relative. COM_11 inventory valid; prior scan found 30 exact copies and aligned 27-instruction signature at 34 locations. No broad scan or new ownership evidence; zero parks.",
+      "evidence_digest": "0ccf11e3b9d2cb6ff6659734f5062ec612f4d0d76cf157b58f4d77b146b0f975",
+      "function_id": "COM_11.P:[0x3B7E,extent-pending)",
+      "hypothesis": "com11-3b7e-exact-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",

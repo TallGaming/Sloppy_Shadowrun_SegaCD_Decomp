@@ -202,3 +202,7 @@ The current ownership review also screened `COM_10.P [0x3874,0x39DA)` as PARTIAL
 
 
 `COM_11.P +0x3B40` is an exact alias of the screened shared initializer. It adds no match or park; preserve it pending independent ownership evidence.
+
+
+
+`COM_11.P +0x3B7E` is an exact alias of the screened shared state dispatcher. It adds no match or park; preserve pending independent ownership evidence.

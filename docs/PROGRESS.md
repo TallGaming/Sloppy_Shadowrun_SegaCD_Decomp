@@ -527,3 +527,9 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State — 2026-11-28. `COM_11.P +0x3B40` closed as `DEDUP_SKIPPED`; park count remains zero.
 - Evidence — Its 62-byte range `[0x3B40,0x3B7E)` exactly matches `COM_10.P +0x3B40` and `SRUN_A.P +0x30A6`, SHA-256 `e79c050eecd09b092f199b5c29589b12c36663ba62ec97a8f025e750a3714121`. All three BSR.W callers and RTS were verified; the prior 34-copy scan was reused.
 - Next — Check dated logs and claim `COM_11.P +0x3B7E` before analysis.
+
+
+
+- State — 2026-11-28. `COM_11.P +0x3B7E` closed as `DEDUP_SKIPPED`; park count remains zero.
+- Evidence — Its corrected 106-byte range `[0x3B7E,0x3BE8)` exactly matches screened COM_10.P, SHA-256 `ffd89fc35a85e4dfa406444d929a576c2a4cecfdd51503744e32f1c82c30df5a`. Branch/loop paths, caller +0x88 and RTS +0x3BE6 were checked; previous copy/signature counts were reused.
+- Next — Check dated logs and claim `COM_11.P +0x9004` before analysis.
