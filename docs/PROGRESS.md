@@ -325,3 +325,7 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State — 2026-11-28. `SRUN_A.P +0x405A` was screened and blocked as an unattributed constant-return helper.
 - Evidence — Its 8-byte body recurs at 35 executable offsets, including COM overlays. The attempt is logged with zero parks.
 - Next — Check all dated logs, then continue with the adjacent distinct target `SRUN_A.P +0x4062`.
+
+- State — 2026-11-28. `SRUN_A.P +0x4062` was screened and blocked on the ownership of a shared callback template.
+- Evidence — The 222-byte exact sequence is unique, while its complete instruction-size signature occurs 43 times across COM overlays and SRUN modules. The attempt is logged with zero parks.
+- Next — Check all dated logs and proceed to the direct target `SRUN_A.P +0x419C`.
