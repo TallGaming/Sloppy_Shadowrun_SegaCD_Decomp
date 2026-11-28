@@ -82,7 +82,7 @@ def load_state() -> dict:
             data["claims"][key] = {k: event[k] for k in fields}
         elif event.get("event") in {"RELEASE", "CLOSE"} and key:
             data["claims"].pop(key, None)
-            if event.get("event") == "CLOSE" and event.get("result") in {"MATCH", "BLOCKED"}:
+            if event.get("event") == "CLOSE" and event.get("result") in {"MATCH", "BLOCKED", "DEDUP_SKIPPED"}:
                 data["closed"][key] = event
     return data
 def save_state(state: dict) -> None:
@@ -163,8 +163,10 @@ def command_claim(args):
         if key in state["claims"]: raise ValueError(f"already claimed by {state['claims'][key]['owner']}")
         closed=state["closed"].get(key)
         if closed and closed.get("result") == "MATCH": raise ValueError("function is matched")
-        if closed and closed.get("result") == "BLOCKED":
+        if closed and closed.get("result") in {"BLOCKED", "DEDUP_SKIPPED"}:
             if args.evidence_digest == closed.get("evidence_digest"):
+                if closed.get("result") == "DEDUP_SKIPPED":
+                    raise ValueError("dedup_skipped: supply a changed evidence digest before retrying")
                 raise ValueError("blocked: supply a changed observable trigger digest")
             state["closed"].pop(key)
         parks=historical_parks(key)
@@ -177,7 +179,7 @@ def command_claim(args):
         ck=digest([key,target,args.hypothesis,args.approach,args.toolchain,evidence])
         if any(e.get("attempt_id") == args.attempt_id for e in events()):
             raise ValueError("duplicate attempt_id")
-        prior=[e for e in events() if e.get("dedup_key")==ck and e.get("result") in {"NO_MATCH","PARTIAL","MATCH"}]
+        prior=[e for e in events() if e.get("dedup_key")==ck and e.get("result") in {"NO_MATCH","PARTIAL","MATCH","DEDUP_SKIPPED"}]
         if prior: raise ValueError("dedup_skipped: identical completed attempt exists")
         record={"function_id":key,"owner":args.owner,"attempt_id":args.attempt_id,"claimed_at":now(),"parks":parks,"ladder":assignment,"dedup_key":ck,"hypothesis":args.hypothesis,"approach":args.approach,"toolchain":args.toolchain,"canonical_target_sha256":target,"evidence_digest":evidence,"receipt_sha256":receipt}
         # Persist the journal first; load_state can replay it after a crash.
@@ -212,7 +214,7 @@ def command_close(args):
             actual_receipt=hashlib.sha256(receipt_path.read_bytes()).hexdigest()
             if actual_receipt != record["receipt_sha256"]:
                 raise ValueError("MATCH receipt SHA-256 does not match the claimed evidence")
-        if result in {"MATCH","BLOCKED"}: state["closed"][args.function_id]=event
+        if result in {"MATCH","BLOCKED","DEDUP_SKIPPED"}: state["closed"][args.function_id]=event
         append(event); save_state(state); print(json.dumps(event,indent=2,sort_keys=True))
 def main():
     parser=argparse.ArgumentParser(); sub=parser.add_subparsers(dest="cmd",required=True)
