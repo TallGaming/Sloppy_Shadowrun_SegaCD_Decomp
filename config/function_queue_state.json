@@ -24,6 +24,29 @@
       "result": "BLOCKED",
       "toolchain": "capstone-5.0.7"
     },
+    "SRUN_A.P:[0x30A6,extent-pending)": {
+      "approach": "RTS-boundary, overlap check, exact-byte and instruction-size scan across 46 executable modules",
+      "at": "2026-11-28T13:27:55-05:00",
+      "attempt_id": "20261128-srun-a-30a6-luna6m-01",
+      "canonical_target_sha256": "e79c050eecd09b092f199b5c29589b12c36663ba62ec97a8f025e750a3714121",
+      "claimed_at": "2026-11-28T13:27:48-05:00",
+      "dedup_key": "012d915bf1f06fc6c9dfdfb22893cb2aabddec8301d1989f98c991bd60109b7c",
+      "event": "CLOSE",
+      "evidence": "BLOCKED: exact 62-byte body occurs at 34 locations across 31 COM overlays and the related SRUN_A/SRUN_M/SRUN_X modules; full opcode-size sequence occurs at 35 locations. The routine is shared initialization code, but ownership is unresolved. Retry only with independent attribution evidence.",
+      "evidence_digest": "43051ace2e238661fbdcc085a0fb4b2fa11b9157c195824c9042dc4228489e90",
+      "function_id": "SRUN_A.P:[0x30A6,extent-pending)",
+      "hypothesis": "srun-a-memory-init-30a6-com-overlay-reuse",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "BLOCKED",
+      "toolchain": "capstone-5.0.7"
+    },
     "SRUN_A.P:[0x53A,extent-pending)": {
       "approach": "bounded RTS extent; exact-byte and complete mnemonic-size scan across 46 executable modules",
       "at": "2026-11-28T13:19:20-05:00",
