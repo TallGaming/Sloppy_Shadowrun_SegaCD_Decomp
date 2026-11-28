@@ -277,6 +277,29 @@
       "result": "BLOCKED",
       "toolchain": "capstone-5.0.7"
     },
+    "SRUN_A.P:[0x4BBC,extent-pending)": {
+      "approach": "RTS-bounded 68-byte range; exact-byte and full mnemonic-size scan across all 46 verified executable inputs",
+      "at": "2026-11-28T13:54:51-05:00",
+      "attempt_id": "20261128-srun-a-4bbc-luna6m-01",
+      "canonical_target_sha256": "35be415a715c4eda9e383970cfd7adf48065b86446bdb6cbbb9b6f9be81a8b16",
+      "claimed_at": "2026-11-28T13:54:24-05:00",
+      "dedup_key": "866d3b78c13846993ae475a17e425a4967650da3eae251e74165430db5952352",
+      "event": "CLOSE",
+      "evidence": "BLOCKED: exact 68-byte coordinate-threshold routine [0x4BBC,0x4C00) occurs in SRUN_A.P and byte-identically at COM_10.P through COM_73.P +0x3874, SRUN_M.PRG +0x61CA, and SRUN_X.P +0x332E; 34 occurrences across 34 inputs. Candidate inputs hash-verified. Reuse does not resolve game/vendor ownership; no source authored. Retry with authoritative attribution or discriminating wider caller/runtime provenance.",
+      "evidence_digest": "8e68ed5f04d4a67753d4883bbcac47f990d71c70226cc4cb69dc0dd8643ad193",
+      "function_id": "SRUN_A.P:[0x4BBC,extent-pending)",
+      "hypothesis": "srun-a-coordinate-threshold-shared-com-overlay",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "BLOCKED",
+      "toolchain": "capstone-5.0.7"
+    },
     "SRUN_A.P:[0x53A,extent-pending)": {
       "approach": "bounded RTS extent; exact-byte and complete mnemonic-size scan across 46 executable modules",
       "at": "2026-11-28T13:19:20-05:00",

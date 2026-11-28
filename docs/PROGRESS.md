@@ -357,3 +357,7 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State — 2026-11-28. `SRUN_A.P +0x4BB4` was screened and blocked as a broadly reused byte-copy helper.
 - Evidence — The 8-byte body is identical at 43 locations and its size template at 45. The attempt is logged with zero parks.
 - Next — Check all dated logs and proceed to `SRUN_A.P +0x4BBC`.
+
+- State — 2026-11-28. The SRUN_A +0x4BBC block is recorded; a flaw in the earlier template scan prompted reopening two exact-unique routines.
+- Evidence — Corrected, instruction-aligned scan confirmed +0x4BBC's shared 21-instruction template. Earlier +0x4062 and +0x419C template counts used unaligned byte offsets and require rechecking.
+- Next — Reassess +0x4062 with instruction-boundary alignment before returning to the unmatched queue.

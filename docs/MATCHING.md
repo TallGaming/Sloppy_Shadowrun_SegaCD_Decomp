@@ -6,6 +6,8 @@ For current function matching, follow [definitions.md](definitions.md) and use t
 2. Compare the rebuilt pilot component first, then its exact reinserted location, then the entire 190,429,184-byte ISO.
 3. The pilot contains interleaved code and tables. Preserve the reviewed span map in `reference/manifest.json`; never linear-disassemble its data tables as code.
 
+For cross-file instruction-template comparisons, decode at verified instruction boundaries and compare complete decoded instruction sequences with their sizes. Do not count arbitrary byte-offset matches as code-template occurrences. Record exact-byte matches and decoded-template matches separately.
+
 The maintained source at `src/pilot/srun_a_controller.asm` produces exactly 734 bytes: 620 wholly decoded instruction bytes and 114 labeled data bytes. `python -m tools.baseline build-pilot` checks the pinned assembler and layout first, then separately compares the output with the canonical ISO slice and reports the first differing file offset and bytes on failure.
 
 `python -m tools.baseline gate --static` fresh-builds that source and every enrolled `assembly_units` range, replaces only those disc bytes, copies the three companion files unchanged, and verifies the complete inventory/layout plus every non-target ISO byte. With pilot plus sixteen units the authored coverage is 2,382 bytes, 190,426,802 non-target ISO bytes remain verified, and the resulting ISO SHA-256 is still the canonical `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2` (receipt `757e4445ca919f3c714801e48fb94e0dfb11794d1b09d27bde53609391fd6e16`). This is static proof; the separate bounded Sub-CPU trace below covers the SRUN_S entry and two hot routines, not every later unit.
