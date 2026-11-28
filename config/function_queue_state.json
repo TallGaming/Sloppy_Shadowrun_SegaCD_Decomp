@@ -232,6 +232,52 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7"
     },
+    "COM_10.P:[0x3784,extent-pending)": {
+      "approach": "claim provisional [0x3784,0x3826); follow all control-flow paths to the true boundary; verify callers +0x8C; hash exact extent and compare exact bytes/full aligned instruction-size signature across verified modules and prior logged functions; preserve and do not decompile suspected library code",
+      "at": "2026-11-28T15:58:25-05:00",
+      "attempt_id": "20261128-com10-3784-luna6m-01",
+      "canonical_target_sha256": "65782d870b5b6d50e4343cf56b4e609700a417487833f967d503032bb420d136",
+      "claimed_at": "2026-11-28T15:56:27-05:00",
+      "dedup_key": "86de301dcdb1905543a836d7682b976c2b76ee7b4931718859d44ab0863e13cf",
+      "event": "CLOSE",
+      "evidence": "Verified function extent [0x3784,0x3826), 162 bytes; SHA-256 65782d870b5b6d50e4343cf56b4e609700a417487833f967d503032bb420d136. All paths end at RTS +0x3824; DBRA +0x3814 branches back to +0x37EE. Caller +0x8C is JSR PC-relative to +0x3784. All 46 executable input length/hash checks pass. Exact body occurs in 31 COM overlays and at SRUN_A.P +0x4ACC, SRUN_M.PRG +0x60DA, and SRUN_X.P +0x323E (34 locations); direct byte comparison confirms these three ranges are identical. Full 37-instruction aligned signature occurs at the same 34 locations. Shared COM/SRUN game support is indicated, but game authorship and supplier remain unresolved; no confirmed Sega attribution. Preserve bytes and do not decompile. The function did not qualify as a game-authored match. Park 0 to 1; retry only with independently attributable source or caller/runtime evidence that distinguishes shared support from game-specific code; do not repeat the cross-module scan.",
+      "evidence_digest": "cfdd485e283646f9b9a25aac2a3945b09db51907499db45e54cac62924470e16",
+      "function_id": "COM_10.P:[0x3784,extent-pending)",
+      "hypothesis": "com10-3784-boundary-and-ownership",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "PARTIAL",
+      "toolchain": "capstone-5.0.7"
+    },
+    "COM_10.P:[0x3826,extent-pending)": {
+      "approach": "claim provisional [0x3826,0x386C); verify exact bytes and RTS boundary against the previously scanned SRUN_A.P [0x4B6E,0x4BB4) helper; skip further analysis if identical",
+      "at": "2026-11-28T16:00:04-05:00",
+      "attempt_id": "20261128-com10-3826-dedup-01",
+      "canonical_target_sha256": "a80ab5bde5e179852c7d154d3b362837545e919160f7ee136d8be1a94bde10cc",
+      "claimed_at": "2026-11-28T15:59:31-05:00",
+      "dedup_key": "d6838bb0ef0d9855a99d05560b2705dddd99b79c88b8c61718b0a10b6418d9d6",
+      "event": "CLOSE",
+      "evidence": "COM_10.P [0x3826,0x386C) is byte-identical to SRUN_A.P [0x4B6E,0x4BB4), 70 bytes, SHA-256 a80ab5bde5e179852c7d154d3b362837545e919160f7ee136d8be1a94bde10cc. Full decode ends at RTS +0x386A; caller +0x3818 is BSR.W to +0x3826. Prior attempt 20261128-srun-a-4b6e-luna6m-01 already found 35 exact copies across the 46 executable inputs. No new ownership evidence; close DEDUP_SKIPPED at zero parks, preserve bytes and do not decompile. Retry only with independent source/supplier attribution or materially new caller/runtime evidence; do not repeat the cross-module scan.",
+      "evidence_digest": "fa47a656a6933c34bc7b752113d0a6f13be5788485df7dcf595ca970df566257",
+      "function_id": "COM_10.P:[0x3826,extent-pending)",
+      "hypothesis": "com10-3826-equals-srun-a-4b6e",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
