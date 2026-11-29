@@ -3488,6 +3488,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_22.P:[0x9054,extent-pending)": {
+      "approach": "Verify known 22-byte extent, exact aliases, absolute caller mapping, internal transfers and inventory; reuse prior scan",
+      "at": "2026-11-28T23:44:21-05:00",
+      "attempt_id": "20261128-com22-9054-luna6m-01",
+      "canonical_target_sha256": "0016c5f3a9cc9b117dd45f647eb5ba14b45ebc0e2ca3526ff2bec866f821f682",
+      "claimed_at": "2026-11-28T23:44:01-05:00",
+      "dedup_key": "da1668f3143b99024d7a18a7fe350990f22d43c155aabf6de0b8c1268ed65409",
+      "event": "CLOSE",
+      "evidence": "Lead Capstone and GPT-6 Luna medium helper independently verify exact [0x9054,0x906A) 22-byte body, SHA-256 0016c5f3a9cc9b117dd45f647eb5ba14b45ebc0e2ca3526ff2bec866f821f682, equal to COM_21.P +0x9054 and SRUN_A.P [0x4DE0,0x4DF6). All 46 extracted executable inventory lengths/hashes agree. Caller +0x0116 is JSR $FF9054 and maps to overlay +0x9054 under base $FF0000. Body performs JSR(PC) to +0x906A, JSR $FFE010, LEA $A00008,A2 and tail JMP $FFE000 at +0x9064. Ownership remains unresolved; no source edits or decompilation. Zero parks.",
+      "evidence_digest": "09b07fff52585e4db548ee756f6c37fef8ff6a0a6cfaeccabb48cee252eb9460",
+      "function_id": "COM_22.P:[0x9054,extent-pending)",
+      "hypothesis": "com22-9054-exact-overlay-trampoline-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
