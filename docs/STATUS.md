@@ -301,3 +301,6 @@ COM_13.P +0x3B40 is an exact 62-byte alias of the screened shared initialization
 
 
 COM_13.P +0x3B7E is an exact 106-byte alias of the screened routine in COM_10.P, COM_11.P and COM_12.P at the same range (SHA-256 `ffd89fc35a85e4dfa406444d929a576c2a4cecfdd51503744e32f1c82c30df5a`). It is not byte-identical to SRUN_A.P [0x30E4,0x314E); its aligned instruction signature alone does not establish common ownership. Caller +0x0088, BNE/DBRA targets and RTS +0x3BE6 were verified. Attempt `20261128-com13-3b7e-luna6m-01` closed `DEDUP_SKIPPED`; match count remains 17 and park count remains zero. Preserve pending attribution evidence.
+
+
+COM_13.P +0x9004 is an exact 50-byte alias of the screened shared routine in COM_10.P, COM_11.P and COM_12.P at +0x9004 and SRUN_A.P +0x4D90 (SHA-256 `e187642c787b84c65f9e39aa1d477c5b219e8eb6d01c43aa49581271b0ba7e88`). Absolute JSR callers +0x92/+0xC6 target `$FF9004`, mapping to +0x9004 under overlay base `$FF0000`; BSR.W caller +0x2D74 also resolves there. RTS +0x9034 was verified. Attempt `20261128-com13-9004-luna6m-01` closed `DEDUP_SKIPPED`; match count remains 17 and park count remains zero. Preserve pending provenance evidence.

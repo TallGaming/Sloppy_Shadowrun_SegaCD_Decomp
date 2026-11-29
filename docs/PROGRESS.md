@@ -687,3 +687,7 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State — 2026-11-28. `COM_13.P +0x3B7E` closed as `DEDUP_SKIPPED`; game-authored match count remains 17 and park count remains zero.
 - Evidence — Corrected extent `[0x3B7E,0x3BE8)` is 106 bytes, SHA-256 `ffd89fc35a85e4dfa406444d929a576c2a4cecfdd51503744e32f1c82c30df5a`; exact alias of COM_10/11/12, not SRUN_A.P +0x30E4. Its 27-instruction body, branch/loop bounds, RTS +0x3BE6, caller +0x0088 and five module inventory hashes/lengths were verified; prior scan reused.
 - Next — Check dated logs and claim `COM_13.P +0x9004` in the shared helper checkout; queue lists callers +0x0092, +0x00C6 and +0x2D74.
+
+- State — 2026-11-28. `COM_13.P +0x9004` closed as `DEDUP_SKIPPED`; game-authored match count remains 17 and park count remains zero.
+- Evidence — Corrected extent `[0x9004,0x9036)` is 50 bytes, SHA-256 `e187642c787b84c65f9e39aa1d477c5b219e8eb6d01c43aa49581271b0ba7e88`; exact alias of COM_10/11/12 and SRUN_A.P +0x4D90. Absolute callers +0x92/+0xC6 map from `$FF9004` under base `$FF0000`; caller +0x2D74 is BSR.W; RTS +0x9034. All five inventory hashes/lengths verified; prior scan reused.
+- Next — Check dated logs and claim `COM_13.P +0x9054` in the shared helper checkout; queue lists caller +0x0116.
