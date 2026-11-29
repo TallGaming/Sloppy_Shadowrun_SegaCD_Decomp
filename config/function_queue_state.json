@@ -4776,6 +4776,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_30.P:[0x386C,extent-pending)": {
+      "approach": "Verify exact 8-byte body/hash, caller and RTS against COM_20/21/22 and SRUN_A alias evidence; reuse prior scan",
+      "at": "2026-11-29T02:39:31-05:00",
+      "attempt_id": "20261129-com30-386c-luna6m-01",
+      "canonical_target_sha256": "c3c51615b67c32fa876738af542bafc1d0ba89fdf67439ba24fa36a8f404213b",
+      "claimed_at": "2026-11-29T02:38:06-05:00",
+      "dedup_key": "7672e52c94076fe011aa5cd028e03fece2206b8666dd246c9cccb917e1858030",
+      "event": "CLOSE",
+      "evidence": "Lead Capstone and GPT-6 Luna medium helper independently verify COM_30.P [0x386C,0x3874), 8 bytes `13 82 30 00 14 03 4E 75`, SHA-256 c3c51615b67c32fa876738af542bafc1d0ba89fdf67439ba24fa36a8f404213b; exact match to COM_20/21/22.P +0x386C and SRUN_A.P [0x4BB4,0x4BBC). Body is MOVE.B D2,(A1,D3.W); MOVE.B D3,D2; RTS +0x3872; caller +0x3846 bytes `61 00 00 24` is BSR.W to +0x386C. Helper confirms file inventory identities and prior COM_21 scan verified all 46 executable inventory records. Prior COM_20/21/22 attempts screened the exact helper; no new attribution evidence. Zero parks; no broad rescan/decompilation.",
+      "evidence_digest": "7ba35daa369f8e452ff2989f8a43093dc5390abffac6e7a51796ae27ed9c39d7",
+      "function_id": "COM_30.P:[0x386C,extent-pending)",
+      "hypothesis": "com30-386c-shared-byte-helper-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",

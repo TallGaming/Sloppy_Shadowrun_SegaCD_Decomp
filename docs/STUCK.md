@@ -625,3 +625,6 @@ Alias disposition (2026-11-29): `COM_30.P [0x3784,0x3826)` is byte-identical to 
 
 
 Alias disposition (2026-11-29): `COM_30.P [0x3826,0x386C)` is byte-identical to the screened table-walk helper in COM_20/21/22.P +0x3826 and SRUN_A.P [0x4B6E,0x4BB4) (70 bytes; SHA-256 `a80ab5bde5e179852c7d154d3b362837545e919160f7ee136d8be1a94bde10cc`). Caller +0x3818 is BSR.W; BNE.W +0x3842 targets +0x384A, BSR.W +0x3846 targets +0x386C, and RTS is +0x386A. Attempt `20261129-com30-3826-luna6m-01` closed `DEDUP_SKIPPED` with zero parks, citing prior 35-copy evidence. Ownership remains unresolved.
+
+
+Alias disposition (2026-11-29): `COM_30.P [0x386C,0x3874)` is byte-identical to screened COM_20/21/22.P +0x386C and SRUN_A.P [0x4BB4,0x4BBC) (8 bytes; SHA-256 `c3c51615b67c32fa876738af542bafc1d0ba89fdf67439ba24fa36a8f404213b`). Caller +0x3846 bytes `61 00 00 24` is BSR.W; instructions are MOVE.B D2,(A1,D3.W), MOVE.B D3,D2, and RTS +0x3872. Attempt `20261129-com30-386c-luna6m-01` closed `DEDUP_SKIPPED` with zero parks; ownership remains unresolved.
