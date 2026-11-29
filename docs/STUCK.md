@@ -380,3 +380,8 @@ This is an exact 34-byte alias of the screened COM helper. It is `DEDUP_SKIPPED`
 ## 2026-11-28 — COM_22 +0x2F7C polling helper attribution unresolved
 
 This is an exact 12-byte alias of the screened COM/SRUN_A status-poll helper. It is `DEDUP_SKIPPED`, not a game-authored match; ownership remains unresolved. Revisit only with attributable source/supplier or materially new runtime/caller evidence; retain bytes unchanged.
+
+
+## 2026-11-28 — COM_22 +0x325C shared helper attribution unresolved
+
+This is an exact 58-byte alias of the screened COM/SRUN_A helper. It is `DEDUP_SKIPPED`, not a game-authored match; ownership remains unresolved. Revisit only with attributable source/supplier or materially new runtime/caller evidence; retain bytes unchanged.
