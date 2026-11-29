@@ -5282,6 +5282,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_31.P:[0x3B7E,extent-pending)": {
+      "approach": "Verify exact 106-byte body/hash, true extent, caller, branch/call/return paths and inventory against COM_10/20/30 aliases; note SRUN_A similarity is not exact; reuse prior 30-body/34-signature scan",
+      "at": "2026-11-29T04:09:57-05:00",
+      "attempt_id": "20261129-com31-3b7e-luna6m-01",
+      "canonical_target_sha256": "ffd89fc35a85e4dfa406444d929a576c2a4cecfdd51503744e32f1c82c30df5a",
+      "claimed_at": "2026-11-29T04:09:20-05:00",
+      "dedup_key": "07438a086a95d475f69a3476389f6c03d33eac287a0d23fc88852fc31f5c9fb1",
+      "event": "CLOSE",
+      "evidence": "Lead Capstone and GPT-6 Luna medium helper independently verify COM_31.P [0x3B7E,0x3BE8), 106 bytes, SHA-256 ffd89fc35a85e4dfa406444d929a576c2a4cecfdd51503744e32f1c82c30df5a; exact aliases are COM_10/20/30.P +0x3B7E. COM_31 inventory length/hash match. SRUN_A.P +0x30E4 is similar by signature but not byte-identical (same-length SHA-256 4531993a529c944e7d2351fa9d1734468d58c9e7694891221ac8a4ed0a37d970). Capstone decodes 27 instructions; caller +0x0088 is JSR(PC); BNE +0x3B84 to +0x3BC6; DBRA +0x3BC2 to +0x3B9E; indirect JSR +0x3BB6; BSR.W +0x3BC6 to +0x325C; RTS +0x3BE6. Prior scan found 30 exact bodies and 34 signatures; it applies. Preserve COM_10 PARTIAL ownership uncertainty; no contradiction or new attribution evidence; zero parks, no rescan or decompilation.",
+      "evidence_digest": "93b3fc22369a1a3c9fe4102fe3cdd01e493f1d594689489e95fbf359e8149603",
+      "function_id": "COM_31.P:[0x3B7E,extent-pending)",
+      "hypothesis": "com31-3b7e-shared-overlay-routine-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
