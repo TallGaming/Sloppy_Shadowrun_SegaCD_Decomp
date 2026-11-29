@@ -4063,6 +4063,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_24.P:[0xC8,extent-pending)": {
+      "approach": "Check prior COM_23 +0x00C8 screening; verify actual COM_24 extent/hash, caller and all inventory hashes; reuse prior exact/signature scan",
+      "at": "2026-11-29T01:03:37-05:00",
+      "attempt_id": "20261129-com24-00c8-luna6m-01",
+      "canonical_target_sha256": "4ef610ddefb7d40a93ddb0c37df98c8b9d0900c5cde523c4297caefdb3071632",
+      "claimed_at": "2026-11-29T01:03:07-05:00",
+      "dedup_key": "3624fa3d40833b4b5724ff80a47f60b05d04213be21fc14358a41d6d7f8a07f0",
+      "event": "CLOSE",
+      "evidence": "Verified COM_24.P [0x00C8,0x00E8), 32 bytes, SHA-256 4ef610ddefb7d40a93ddb0c37df98c8b9d0900c5cde523c4297caefdb3071632, byte-identical to previously screened COM_23.P [0x00C8,0x00E8) in attempt 20261128-com23-00c8-luna6m-01. Prior scan found exact alias and 40-start instruction-size signature; COM_24 was included. Caller +0x0030 is BSR.W $00C8; all 46 inventory lengths/hashes validate. No material new evidence; DEDUP_SKIPPED, zero parks; preserve bytes.",
+      "evidence_digest": "3517682e9588a185a8deb93f2a17d33c3f7156544e8d2e715341123cc3e1ce1c",
+      "function_id": "COM_24.P:[0xC8,extent-pending)",
+      "hypothesis": "com24-00c8-alias-dedup",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",

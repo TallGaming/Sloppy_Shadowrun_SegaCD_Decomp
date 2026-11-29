@@ -10,7 +10,7 @@ Full static and natural runtime gates are committed as `551ddd6`, with verified 
 
 ## Queue — exactly three tasks
 
-1. Check dated logs and claim `COM_24.P:[0xC8,extent-pending)` in the shared helper checkout; caller is +0x0030.
+1. Check dated logs and claim `COM_24.P:[0xE8,extent-pending)` in the shared helper checkout; caller is +0x0040.
 2. Continue the generated direct-call queue in priority order, reusing exact-alias evidence and preserving unknown or suspected vendor code until new provenance evidence changes ownership.
 3. For each close, update the queue journal, dated ledger, STATUS, STUCK, HANDOFF and exactly three PROGRESS lines; commit, verify a full-history bundle, import it into the canonical checkout, then verify both copies are synchronized.
 
@@ -604,3 +604,8 @@ COM_21.P +0x0224 was closed as DEDUP_SKIPPED with zero parks. Its 30-byte range 
 ## 2026-11-29 queue follow-up - COM_24 +00AC
 
 `COM_24.P [0x00AC,0x00C8)` is byte-identical to the previously screened COM_23 +0x00AC helper; it closed `DEDUP_SKIPPED` with zero parks. Callers and inventory were rechecked. Continue with `COM_24.P +0x00C8` (caller +0x0030) after checking dated logs.
+
+
+## 2026-11-29 queue follow-up - COM_24 +00C8
+
+`COM_24.P [0x00C8,0x00E8)` is byte-identical to the previously screened COM_23 +0x00C8 handler; it closed `DEDUP_SKIPPED` with zero parks. Caller and inventory checks matched. Continue with `COM_24.P +0x00E8` (caller +0x0040) after checking dated logs.
