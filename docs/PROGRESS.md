@@ -1589,3 +1589,10 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State - COM_32.P [0x906A,0x90A8) closed DEDUP_SKIPPED; zero parks; game-authored matches remain 17.
 - Evidence - Its 62-byte polling and copy helper matches screened COM_20/21/22/30/31; caller, internal call and loops were verified.
 - Next - Check dated logs for COM_32.P +0x90A8 (caller +0x9072) before dispatch; preserve unresolved ownership.
+
+
+## 2026-11-29 — COM_32 +0x90A8 alias disposition
+
+- State - COM_32.P [0x90A8,0x90D6) closed DEDUP_SKIPPED; zero parks; game-authored matches remain 17.
+- Evidence - Its 46-byte Z80 reset helper matches screened COM_10/20/21/22/30/31 and SRUN_A; caller, NOP delay and RTS were verified.
+- Next - Check dated logs for COM_33.P +0x0102 (caller +0x0030) before dispatch; reuse prior alias evidence.

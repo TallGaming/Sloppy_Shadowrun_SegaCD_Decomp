@@ -5812,6 +5812,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_32.P:[0x90A8,extent-pending)": {
+      "approach": "Verify exact 46-byte body/hash, caller, reset writes/RTS and inventory against screened COM_30/31 and SRUN_A aliases; reuse prior scan",
+      "at": "2026-11-29T05:33:20-05:00",
+      "attempt_id": "20261129-com32-90a8-luna6m-01",
+      "canonical_target_sha256": "98c74709841519ed62f56d575bf4691d8c0898fcb94cdd8a6aa3231f5f422170",
+      "claimed_at": "2026-11-29T05:32:46-05:00",
+      "dedup_key": "9e56a7ec924aa706709adb443a8e462ef9f9c02fdb60d339b09b4fdcbd38a46b",
+      "event": "CLOSE",
+      "evidence": "Lead Capstone and GPT-6 Luna medium helper independently verify COM_32.P [0x90A8,0x90D6), 46 bytes, SHA-256 98c74709841519ed62f56d575bf4691d8c0898fcb94cdd8a6aa3231f5f422170; exact aliases COM_10/20/21/22/30/31.P +0x90A8 and SRUN_A.P [0x4E34,0x4E62). COM_32 full length/hash match inventory: 48,384 bytes, SHA-256 b41b9fea5530eb6334cbf58e3160c770a0ac910b0479c663542432616d6f9af5. Capstone decodes 17 instructions; caller +0x9072 is JSR(PC). The helper writes 0 to 0xA11200, executes 14 NOPs, writes 0x0100, and returns at +0x90D4. Prior COM_30 attempt 20261129-com30-90a8-luna6m-01 and COM_31 attempt 20261129-com31-90a8-luna6m-01 establish the alias and cross-image scan. No discrepancy or new supplier attribution; current copy adds no ownership evidence, so DEDUP_SKIPPED with zero parks.",
+      "evidence_digest": "38670b239d6e1ce7e1bba11e0b866897ba817d6ffd9c3d1ef9069fd332d469c4",
+      "function_id": "COM_32.P:[0x90A8,extent-pending)",
+      "hypothesis": "com32-90a8-shared-reset-helper-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
