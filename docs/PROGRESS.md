@@ -1012,3 +1012,9 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State — `COM_22.P [0x3826,0x386C)` closed `DEDUP_SKIPPED`; park count remains zero for this identity; game-authored matched count remains 17.
 - Evidence — 70-byte exact alias of COM_10/11/12/13/14/20/21 and SRUN_A.P +0x4B6E; all 46 inventories, caller +0x3818, branch/internal call, loops and RTS verified by lead and helper.
 - Next — Claim `COM_22.P +0x386C`; ownership remains unknown and no decompilation was performed.
+
+
+## 2026-11-28 — COM_22 byte helper alias at +386C
+- State — `COM_22.P [0x386C,0x3874)` closed `DEDUP_SKIPPED`; park count remains zero for this identity; game-authored matched count remains 17.
+- Evidence — 8-byte exact alias of COM_10/11/12/13/14/20/21 and SRUN_A.P +0x4BB4; all 46 inventories, caller +0x3846, instructions and RTS verified by lead and helper.
+- Next — Claim `COM_22.P +0x3874`; ownership remains unknown and no decompilation was performed.

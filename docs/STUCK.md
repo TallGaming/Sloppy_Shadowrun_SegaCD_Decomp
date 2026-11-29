@@ -395,3 +395,8 @@ This is an exact 162-byte alias of the screened COM dispatcher. It is `DEDUP_SKI
 ## 2026-11-28 — COM_22 +0x3826 table-walk helper attribution unresolved
 
 This is an exact 70-byte alias of the screened COM/SRUN_A table-walk helper. It is `DEDUP_SKIPPED`, not a game-authored match; ownership remains unresolved. Revisit only with attributable source/supplier or materially new runtime/caller evidence; retain bytes unchanged.
+
+
+## 2026-11-28 — COM_22 +0x386C shared byte helper attribution unresolved
+
+This is an exact eight-byte alias of the screened COM/SRUN_A byte helper. It is `DEDUP_SKIPPED`, not a game-authored match; ownership remains unresolved. Revisit only with attributable supplier/source or materially new runtime/caller evidence; retain bytes unchanged.

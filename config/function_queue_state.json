@@ -3373,6 +3373,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_22.P:[0x386C,extent-pending)": {
+      "approach": "Verify the known eight-byte body against COM_21.P +0x386C and SRUN_A.P +0x4BB4; confirm caller +0x3846, instructions/RTS and all 46 inventories; reuse prior scan",
+      "at": "2026-11-28T23:29:15-05:00",
+      "attempt_id": "20261128-com22-386c-luna6m-01",
+      "canonical_target_sha256": "c3c51615b67c32fa876738af542bafc1d0ba89fdf67439ba24fa36a8f404213b",
+      "claimed_at": "2026-11-28T23:28:47-05:00",
+      "dedup_key": "d974eb01315a340bceb0f16e045eba9aca7ec836b382d9058602e03cafd51cb9",
+      "event": "CLOSE",
+      "evidence": "Prior attempt 20261128-com21-386c-luna6m-01 established the exact eight-byte helper and alias set. Lead and GPT-6 Luna medium helper independently confirm COM_22.P [0x386C,0x3874), SHA-256 c3c51615b67c32fa876738af542bafc1d0ba89fdf67439ba24fa36a8f404213b, exact at COM_10/11/12/13/14/20/21 +0x386C and SRUN_A.P [0x4BB4,0x4BBC). All 46 executable-candidate inventory hashes/lengths match. Caller +0x3846 is BSR.W; MOVE.B D2,(A1,D3.W); MOVE.B D3,D2; RTS +0x3872. Prior scan reused; no new attribution evidence, source edits or decompilation; zero parks.",
+      "evidence_digest": "3f43d084b5d74135f5c10cce74914246ddc9eb65687603634b39b7292b21ff52",
+      "function_id": "COM_22.P:[0x386C,extent-pending)",
+      "hypothesis": "com22-386c-exact-shared-byte-helper",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
