@@ -7077,6 +7077,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_35.P:[0x9054,extent-pending)": {
+      "approach": "GPT-6 Luna medium verification of exact 22-byte trampoline/hash, absolute JSR mapping, ROM call targets and inventory against COM33/COM34 copies",
+      "at": "2026-11-29T08:24:08-05:00",
+      "attempt_id": "20261129-com35-9054-luna6m-01",
+      "canonical_target_sha256": "0016c5f3a9cc9b117dd45f647eb5ba14b45ebc0e2ca3526ff2bec866f821f682",
+      "claimed_at": "2026-11-29T08:23:29-05:00",
+      "dedup_key": "0a9b414b1b895f841d6a7b078fc7f51b678902545617d27348767cad870d09f8",
+      "event": "CLOSE",
+      "evidence": "GPT-6 Luna medium helper and lead verified COM_35.P [0x9054,0x906A): 22 bytes, SHA-256 0016c5f3a9cc9b117dd45f647eb5ba14b45ebc0e2ca3526ff2bec866f821f682, identical to COM_30/31/33/34 and SRUN_A.P [0x4DE0,0x4DF6). COM_35 inventory length 48,384 and full SHA-256 6c87991814894a474c0f104eff978cfd0b3bf6fc171369a990ef622d6ba10ef4. Caller +0x0116 is absolute JSR $FF9054, resolving to file +0x9054 with overlay base $FF0000. Four instructions: JSR(PC) +0x906A, JSR $FFE010, LEA $A00008,A2, JMP $FFE000. Prior COM_33/34 scan covers this trampoline. No new ownership/source attribution; preserve ownership as unresolved. Zero parks.",
+      "evidence_digest": "b97e3501fb631f142ac2d9536279244427bf5d81ea45ce26897ec67643aae9a9",
+      "function_id": "COM_35.P:[0x9054,extent-pending)",
+      "hypothesis": "com35-9054-shared-load-trampoline-covered",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
