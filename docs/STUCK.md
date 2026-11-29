@@ -860,3 +860,6 @@ Alias disposition (2026-11-29): COM_34.P [0x90A8,0x90D6) is byte-identical to th
 
 
 Alias disposition (2026-11-29): COM_35.P [0x0102,0x0122) exactly matches the 32-byte screened COM handler (SHA-256 2cd3d5a0f7b9d04385ca9c10cc05a934b580e1524dc58b77b65f7800fda05c90), also present in COM_10/11/12/13/14/20/21/22/30/31/32/33.P. Caller +0x0030 is BSR.W; the body calls +0x3B40/+0x2E54 and returns at +0x0120. Prior BIOS comparison found only a five-byte prefix overlap; it does not establish Sega BIOS provenance. Attempt 20261129-com35-0102-luna6m-01 closed DEDUP_SKIPPED without a park; ownership remains unresolved.
+
+
+Alias disposition (2026-11-29): COM_35.P [0x0122,0x01EE) is byte-identical to the 204-byte screened initializer in COM_31.P/COM_10.P (SHA-256 b70bc2185edf70cdcfbae5d6ec83e651f3f0df3364b04cd196caf62bd1e6d903). Caller +0x0040 is BSR.W; the 31-instruction body has DBRA +0x01BC -> +0x01BA and RTS +0x01EC. Prior cross-image scan covered 26 exact bodies/31 aligned signatures; COM_22's operand variant is distinct. Attempt 20261129-com35-0122-luna6m-01 used GPT-6 Luna medium and closed DEDUP_SKIPPED with zero parks; ownership remains unresolved.

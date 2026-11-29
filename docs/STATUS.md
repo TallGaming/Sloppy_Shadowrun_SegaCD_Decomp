@@ -842,3 +842,6 @@ COM_21.P [0x90A8,0x90D6) is an exact 46-byte alias of the screened COM_10.P thro
 
 
 2026-11-29 queue status: COM_35.P [0x0102,0x0122) closed DEDUP_SKIPPED; zero parks. Its 32-byte handler (SHA-256 2cd3d5a0f7b9d04385ca9c10cc05a934b580e1524dc58b77b65f7800fda05c90) exactly matches screened COM overlays. Caller, seven instructions, RTS and inventory were verified; the earlier BIOS comparison remains inconclusive because only a five-byte prefix overlaps. No new ownership evidence. Game-authored matches remain 17; catalog entries 948, accepted coverage entries 17. Next: COM_35.P +0x0122, caller +0x0040; check dated logs before claim.
+
+
+2026-11-29 queue status: COM_35.P [0x0122,0x01EE) closed DEDUP_SKIPPED; zero parks. Its 204-byte initializer (SHA-256 b70bc2185edf70cdcfbae5d6ec83e651f3f0df3364b04cd196caf62bd1e6d903) exactly matches the screened COM_31/COM_10 body. Caller, DBRA loop, RTS and inventory identity were verified; COM_22's operand variant is separately tracked. No new ownership evidence. Game-authored matches remain 17; catalog entries 948, accepted coverage entries 17. Next: COM_35.P +0x0224, eight callers; check dated logs before claim.

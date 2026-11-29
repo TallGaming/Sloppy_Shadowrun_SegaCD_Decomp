@@ -959,3 +959,8 @@ COM_34.P [0x90A8,0x90D6) is a 46-byte exact alias of the screened Z80 reset help
 ## 2026-11-29 queue follow-up - COM_35 +0102
 
 COM_35.P [0x0102,0x0122) is a 32-byte exact alias of the previously screened COM handler (SHA-256 2cd3d5a0f7b9d04385ca9c10cc05a934b580e1524dc58b77b65f7800fda05c90), also present at +0x0102 in COM_10/11/12/13/14/20/21/22/30/31/32/33.P. COM_35 inventory length and full hash match. Caller +0x0030 is BSR.W. Seven instructions call +0x3B40 and +0x2E54, set state, call 0xFF9054, restore SR and return at +0x0120. The prior COM_30 survey found 30 exact bodies and 40 aligned templates. Earlier BIOS comparison only found a shared five-byte prefix and did not prove code provenance. This alias adds no ownership evidence; DEDUP_SKIPPED, zero parks. Next: COM_35.P +0x0122 (caller +0x0040); check dated logs before claiming.
+
+
+## 2026-11-29 queue follow-up - COM_35 +0122
+
+COM_35.P [0x0122,0x01EE) is a 204-byte exact alias of the screened COM initializer at the same range in COM_31.P and COM_10.P (SHA-256 b70bc2185edf70cdcfbae5d6ec83e651f3f0df3364b04cd196caf62bd1e6d903). COM_35 inventory length and full hash match. Caller +0x0040 is BSR.W. The 31-instruction body includes DBRA +0x01BC to +0x01BA and RTS +0x01EC. The prior COM_31 scan covered 26 exact bodies and 31 aligned signatures; COM_22's operand variant remains distinct. The current alias adds no ownership evidence; DEDUP_SKIPPED, zero parks. Next: COM_35.P +0x0224 (eight callers); check dated logs before claiming.
