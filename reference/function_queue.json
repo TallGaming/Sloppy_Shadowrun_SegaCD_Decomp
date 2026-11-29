@@ -160,6 +160,13 @@
       "file": "SRUN_X.P",
       "start": "0x298",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x1d2",
+      "evidence": "src/units/com_68_startup_init_0126.asm",
+      "file": "COM_68.P",
+      "start": "0x126",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -8797,18 +8804,6 @@
       "first_instruction": "bsr.w",
       "kind": "direct_call_target",
       "offset": "0x106",
-      "ownership": "unknown",
-      "priority": 70
-    },
-    {
-      "evidence": [
-        "direct BSR/JSR target reached by bounded CFG",
-        "call_sites=0x40"
-      ],
-      "file": "COM_68.P",
-      "first_instruction": "move.l",
-      "kind": "direct_call_target",
-      "offset": "0x126",
       "ownership": "unknown",
       "priority": 70
     },

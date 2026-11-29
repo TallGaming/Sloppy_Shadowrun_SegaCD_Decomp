@@ -12732,6 +12732,29 @@
       "source_start": 20020,
       "toolchain": "Python hashlib; verified inventory bytes"
     },
+    "COM_68.P:[0x126,extent-pending)": {
+      "approach": "check dated logs; verify complete CFG and direct caller; inspect operands, callers, and template recurrence; preserve without source if shared/vendor provenance remains plausible",
+      "at": "2026-11-29T16:57:35-05:00",
+      "attempt_id": "20261129-com68-0126-lead-01",
+      "canonical_target_sha256": "e522aebf3fe9d9505604ed8652816b8ba90ef00c1e47efb0608e16898fcbfc40",
+      "claimed_at": "2026-11-29T16:53:22-05:00",
+      "dedup_key": "670b04f7e75ae68f5f6c76ee9ccb1695c1c4df0ef53f932b8e06598d0c8cb91b",
+      "event": "CLOSE",
+      "evidence": "Decoded CFG [0x126,0x1D2), 172 bytes, terminal RTS at +0x1D0; direct BSR.W startup caller at +0x40. Exact bytes and complete aligned mnemonic/size signature each occur once across the 46-file corpus. This overlay-specific initializer reads selector data at $FFA486, initializes fixed state/word values, calls existing helpers without reconstructing them, and clears 723 words at $0021A800; meanings remain unverified. Commented source assembles to SHA-256 e522aebf3fe9d9505604ed8652816b8ba90ef00c1e47efb0608e16898fcbfc40. Static gate verified the canonical ISO hash ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2 with 190425888 non-target bytes preserved. Runtime behavior not observed.",
+      "evidence_digest": "a6331b80448edb01cd5a03f0a75a0394d86e86aff91612b70c22813966e44ff7",
+      "function_id": "COM_68.P:[0x126,extent-pending)",
+      "hypothesis": "the Tier 1 COM_68 entry called from its overlay startup is a game-specific initialization routine and is not a shared/vendor template",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "a6331b80448edb01cd5a03f0a75a0394d86e86aff91612b70c22813966e44ff7",
+      "result": "MATCH",
+      "toolchain": "Capstone 5.0.7; vasm 1.9a; inventory-verified canonical bytes"
+    },
     "COM_68.P:[0x15EA,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
       "at": "2026-11-29T15:27:40-05:00",
@@ -12769,6 +12792,52 @@
       "source_result": "PARTIAL",
       "source_start": 5546,
       "toolchain": "Python hashlib; verified inventory bytes"
+    },
+    "COM_68.P:[0x39B6,extent-pending)": {
+      "approach": "check dated logs; verify full CFG, caller and cross-overlay uniqueness; inspect routine role and provenance indicators; stop without source if shared/vendor ownership remains plausible",
+      "at": "2026-11-29T16:52:24-05:00",
+      "attempt_id": "20261129-com68-39b6-lead-01",
+      "canonical_target_sha256": "585e86a17749d21cb19a7b8f79b04526feda17d59567bcee55501b5e9ccb735f",
+      "claimed_at": "2026-11-29T16:51:45-05:00",
+      "dedup_key": "dba3bcb215184fb6354b074700d8a545544d9e69bd899cec0304477b52ea8a6a",
+      "event": "CLOSE",
+      "evidence": "Boundary verified as [0x39B6,0x3A58), 162 bytes, terminal RTS at +0x3A56. The local caller uses PC-relative JSR at +0x9C after calling the adjacent callback scanner at +0x3DB2 (+0x98). This body selects among fixed-stride state arrays, scans 16/32 records, invokes local helpers +0x3AA6 and +0x3A58, and updates indexed state at $FFCA66. The paired generic scheduler behavior leaves shared Compile/runtime provenance plausible; uniqueness and local callers alone do not establish game authorship. No source was written; preserve. Retry only with authoritative ownership evidence that rules out a shared/vendor role.",
+      "evidence_digest": "1187356682b31cd28d13c78a9d10d4659a04da25efc7f045c3dc756659afcd9f",
+      "function_id": "COM_68.P:[0x39B6,extent-pending)",
+      "hypothesis": "the Tier 1 COM_68 entry at +0x39B6 is a game-specific callback reached after the scheduler and is not shared/vendor code",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "1187356682b31cd28d13c78a9d10d4659a04da25efc7f045c3dc756659afcd9f",
+      "result": "BLOCKED",
+      "toolchain": "Capstone 5.0.7; vasm 1.9a; inventory-verified canonical bytes"
+    },
+    "COM_68.P:[0x3DB2,extent-pending)": {
+      "approach": "check dated logs; verify decoded CFG and direct caller; audit exact and aligned-template recurrence and ownership; preserve without reconstruction if shared/vendor evidence appears; otherwise author, assemble, and gate",
+      "at": "2026-11-29T16:50:27-05:00",
+      "attempt_id": "20261129-com68-3db2-lead-01",
+      "canonical_target_sha256": "e012c0643ef1e6cd1e5d7a160171a7b5fd56258176c1dcea9f84b80a9c4bf911",
+      "claimed_at": "2026-11-29T16:48:57-05:00",
+      "dedup_key": "9c6d087df5977474dd0e8ad8c6cbcf229cc1bb5182d48bc317b4f7ce7c338bd0",
+      "event": "CLOSE",
+      "evidence": "Boundary verified as [0x3DB2,0x3E1C), 106 bytes, terminating RTS; one direct PC-relative JSR caller at +0x98, followed by a call to +0x39B6. The body scans 16/32 fixed-stride records from $FFD000 and dispatches indirect callback pointers, then updates an indexed byte table. This generic scheduler shape in a COM overlay is consistent with a suspected Compile/shared runtime; unique bytes and one local caller do not establish game authorship. Preserve the bytes; no source written. Retry only if an authoritative source/symbol map or equivalent ownership evidence identifies it as a game-specific routine and rules out a shared/vendor role.",
+      "evidence_digest": "454b7b26579d835b3ced397a23d4bac8c8da8274931788f1770c0a62605fc853",
+      "function_id": "COM_68.P:[0x3DB2,extent-pending)",
+      "hypothesis": "the Tier 1 COM_68 routine is a unique game-authored overlay function rather than a shared or vendor dispatcher",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "454b7b26579d835b3ced397a23d4bac8c8da8274931788f1770c0a62605fc853",
+      "result": "BLOCKED",
+      "toolchain": "Capstone 5.0.7; vasm 1.9a; inventory-verified canonical bytes"
     },
     "COM_68.P:[0x901E,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
