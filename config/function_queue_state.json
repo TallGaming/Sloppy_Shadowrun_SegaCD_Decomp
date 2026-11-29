@@ -6088,6 +6088,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_33.P:[0x386C,extent-pending)": {
+      "approach": "Verify exact eight-byte body/hash, BSR caller and inventory against screened COM_30/31/32 and SRUN_A aliases; reuse prior cross-COM scan",
+      "at": "2026-11-29T06:15:42-05:00",
+      "attempt_id": "20261129-com33-386c-luna6m-01",
+      "canonical_target_sha256": "c3c51615b67c32fa876738af542bafc1d0ba89fdf67439ba24fa36a8f404213b",
+      "claimed_at": "2026-11-29T06:15:08-05:00",
+      "dedup_key": "4c616b7a9a9ae89270622d7689b2d5fe9fca8c11aad26e2dbe0c7dc41f4e0480",
+      "event": "CLOSE",
+      "evidence": "Lead Capstone and GPT-6 Luna medium helper independently verify COM_33.P [0x386C,0x3874), eight bytes 13 82 30 00 14 03 4E 75, SHA-256 c3c51615b67c32fa876738af542bafc1d0ba89fdf67439ba24fa36a8f404213b; exact aliases are screened COM_30/31/32.P +0x386C and SRUN_A.P [0x4BB4,0x4BBC). COM_33 full file is 48,384 bytes, SHA-256 f12a256558dc1e9345f16ee8a2a46106eab578e372f997f3d2853db7210bf7d0, matching inventory. Caller +0x3846 is BSR.W; the body moves a byte from D2 to indexed A1, copies D3 to D2, then returns at RTS +0x3872. Prior COM_30/31/32 records and 43-copy/45-template scan apply. No discrepancy or new attribution; zero parks, no broad rescan, source edit or decompilation.",
+      "evidence_digest": "938d7b23d30c518d859ca06fb861caccd9c7c14a3f89ad5216456a635df9c6f0",
+      "function_id": "COM_33.P:[0x386C,extent-pending)",
+      "hypothesis": "com33-386c-shared-byte-copy-helper-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
