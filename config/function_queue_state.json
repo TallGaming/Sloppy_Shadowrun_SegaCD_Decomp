@@ -3166,6 +3166,29 @@
       "result": "PARTIAL",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_22.P:[0x224,extent-pending)": {
+      "approach": "Verify the known 30-byte body against COM_21.P +0x0224 and SRUN_A.P +0x053A; confirm caller +0x004C, call sites, RTS and inventories; reuse the prior alias scan",
+      "at": "2026-11-28T23:09:07-05:00",
+      "attempt_id": "20261128-com22-0224-luna6m-01",
+      "canonical_target_sha256": "7a95cf1b1c46d62b3f261c86f3df627a15f084c9e53ffc2205cc1edda1857d12",
+      "claimed_at": "2026-11-28T23:08:23-05:00",
+      "dedup_key": "c07b75d003eb2afcb44c55f4d004947978b017bda84ea855cbd95a5552899237",
+      "event": "CLOSE",
+      "evidence": "Prior attempt 20261128-com21-0224-luna6m-01 established exact body [0x0224,0x0242) and corresponding aliases; this bounded verification independently confirms COM_22.P +0x0224 is the same 30-byte body, SHA-256 7a95cf1b1c46d62b3f261c86f3df627a15f084c9e53ffc2205cc1edda1857d12, also exact at COM_10/11/12/13/14/20/21 +0x0224 and SRUN_A.P [0x053A,0x0558). All 46 executable-candidate inventory hashes/lengths match. Six Capstone instructions; caller +0x004C is JSR(PC); BEQ.B +0x0236 reaches +0x0230; RTS +0x0240 ends the helper. Lead and GPT-6 Luna medium helper independently verified. No new authorship evidence, no source change or decompilation; DEDUP_SKIPPED, zero parks.",
+      "evidence_digest": "9133e12308b5f3e38375379a1f0fa14cb42d33f1b363d5ef46d9fb9e7c8e6eba",
+      "function_id": "COM_22.P:[0x224,extent-pending)",
+      "hypothesis": "com22-0224-exact-shared-helper-dedup",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",

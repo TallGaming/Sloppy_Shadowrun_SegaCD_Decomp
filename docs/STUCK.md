@@ -350,3 +350,8 @@ Alias disposition (2026-11-28): COM_21.P [0x90A8,0x90D6) is byte-identical to CO
 ## 2026-11-28 — COM_22 +0x0122 ownership unresolved after operand variant
 
 The 204-byte function has the same 31-instruction shape as the common COM initializer but uses `$FFA4AE` at +0x0141 where COM_10/11/12/13/14/20/21 use `$FFA4A6`. The exact COM_22 body also occurs in COM_34.P. This useful operand-level difference does not prove source ownership. Park count is 1. Retry condition: obtain attributable source/supplier evidence or runtime/caller evidence that explains the address mapping; preserve bytes and do not decompile suspected shared code.
+
+
+## 2026-11-28 — COM_22 +0x0224 shared helper attribution unresolved
+
+This is an exact 30-byte alias of the previously screened COM polling helper in COM_10/11/12/13/14/20/21 and SRUN_A.P. The attempt is `DEDUP_SKIPPED`, not a game-authored match; ownership remains unresolved. Revisit only if attributable supplier/source or materially new runtime/caller evidence appears; retain bytes unchanged.

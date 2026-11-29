@@ -958,3 +958,9 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State — `COM_22.P [0x0122,0x01EE)` closed `PARTIAL`; park count is 1; game-authored matched count remains 17.
 - Evidence — 204 bytes, SHA-256 `41f10cbfdd3fb55d9f031793e598dee00d9e7e9f6df83756c33f005d83552897`; exact at COM_22/COM_34 +0x0122; 31-instruction template across 31 COM overlays; one operand byte differs from screened COM_10/11/12/13/14/20/21 body at +0x0141 (`AE` vs `A6`); all inventories and control flow verified.
 - Next — Claim `COM_22.P +0x0224`; retry +0x0122 only if new source/supplier or runtime evidence explains the `$FFA4AE`/`$FFA4A6` address difference.
+
+
+## 2026-11-28 — COM_22 polling helper alias at +0224
+- State — `COM_22.P [0x0224,0x0242)` closed `DEDUP_SKIPPED`; park count remains zero for this identity; game-authored matched count remains 17.
+- Evidence — 30-byte exact alias of COM_10/11/12/13/14/20/21 and SRUN_A.P +0x053A; all 46 inventories, caller +0x004C, BEQ loop and RTS verified by lead and helper.
+- Next — Claim `COM_22.P +0x157C`; ownership remains unknown and no decompilation was performed.
