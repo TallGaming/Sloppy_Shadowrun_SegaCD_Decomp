@@ -1526,3 +1526,10 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State - COM_32.P [0x325C,0x3296) closed DEDUP_SKIPPED; zero parks; game-authored matches remain 17.
 - Evidence - The 58-byte support routine exactly matches screened COM_20/30/31; its BSR caller, 18-instruction decode, RTS and inventory were verified.
 - Next - Check dated logs for COM_32.P +0x3784 (caller +0x008C) before dispatch; reuse existing alias evidence.
+
+
+## 2026-11-29 — COM_32 +0x3784 alias disposition
+
+- State - COM_32.P [0x3784,0x3826) closed DEDUP_SKIPPED; zero parks; game-authored matches remain 17.
+- Evidence - Its 162-byte dispatcher matches screened COM_20/21/22/30/31; caller, internal calls, return paths and inventory were verified.
+- Next - Check dated logs for COM_32.P +0x3826 (caller +0x3818) before dispatch; reuse the prior 34-copy scan.
