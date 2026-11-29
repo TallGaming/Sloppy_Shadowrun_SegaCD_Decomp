@@ -3189,6 +3189,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_22.P:[0x15AA,extent-pending)": {
+      "approach": "Verify the known 52-byte body against COM_21.P +0x15AA and SRUN_A.P +0x193E; confirm caller +0x0084, branches/RTS and all 46 inventories; reuse prior cross-COM scan",
+      "at": "2026-11-28T23:13:43-05:00",
+      "attempt_id": "20261128-com22-15aa-luna6m-01",
+      "canonical_target_sha256": "958783b4c53c9ca4db0aa594d2507f671041374c362debd184a57bc08194827c",
+      "claimed_at": "2026-11-28T23:13:02-05:00",
+      "dedup_key": "e0278047201b3f2178ec51019b6c2f22894dacc636d593eb3e1c3a291a7b48c4",
+      "event": "CLOSE",
+      "evidence": "Prior attempt 20261128-com21-15aa-luna6m-01 established the 52-byte shared dispatcher and cross-module aliases. Lead and GPT-6 Luna medium helper independently confirm COM_22.P [0x15AA,0x15DE), SHA-256 958783b4c53c9ca4db0aa594d2507f671041374c362debd184a57bc08194827c, is byte-identical at COM_10/11/12/13/14/20/21 +0x15AA and SRUN_A.P [0x193E,0x1972). All 46 executable-candidate inventory hashes/lengths match. Fourteen instructions; caller +0x0084 is JSR(PC); BEQ.W +0x15B0 bypasses RTS +0x15B4 to +0x15B6; BEQ.B +0x15DA loops to +0x15BC; RTS +0x15DC ends the dispatcher. Exact shared routine already screened; no new attribution evidence or source edits/decompilation; zero parks.",
+      "evidence_digest": "c14065ba0177c0d0fb06c0d66340a054e442fce91e8acf59f203cf9b3cc12b98",
+      "function_id": "COM_22.P:[0x15AA,extent-pending)",
+      "hypothesis": "com22-15aa-exact-shared-dispatcher",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "COM_22.P:[0x224,extent-pending)": {
       "approach": "Verify the known 30-byte body against COM_21.P +0x0224 and SRUN_A.P +0x053A; confirm caller +0x004C, call sites, RTS and inventories; reuse the prior alias scan",
       "at": "2026-11-28T23:09:07-05:00",
