@@ -1828,6 +1828,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "Capstone 5.0.7; M68K big-endian static byte comparison"
     },
+    "COM_14.P:[0x122,extent-pending)": {
+      "approach": "Verify corrected 204-byte extent [0x0122,0x01EE), exact equality to screened COM_10/11/12/13 body, caller +0x0040, DBRA and RTS, and five inventories; reuse the prior 46-input cross-overlay scan without a new scan or decompilation",
+      "at": "2026-11-28T20:06:38-05:00",
+      "attempt_id": "20261128-com14-0122-luna6m-01",
+      "canonical_target_sha256": "b70bc2185edf70cdcfbae5d6ec83e651f3f0df3364b04cd196caf62bd1e6d903",
+      "claimed_at": "2026-11-28T20:05:58-05:00",
+      "dedup_key": "a1101b752e7458332475f7f2935ed1aaeb1e92cec3f798dfee53d2776bd5d967",
+      "event": "CLOSE",
+      "evidence": "Verified the provisional [0x0122,0x0224) window of 258 bytes (SHA-256 cae98bc5066c3d2f220401c2cfb069478d0c6b83719ccf09f55970d32faf8c34) corrects to [0x0122,0x01EE), 204 bytes, SHA-256 b70bc2185edf70cdcfbae5d6ec83e651f3f0df3364b04cd196caf62bd1e6d903. Exact body equals COM_10/11/12/13.P same range and prior attempt 20261128-com13-0122-luna6m-01. All five inventory lengths and hashes match. Capstone decodes 31 instructions; caller +0x0040 is BSR.W to +0x0122; DBRA +0x01BC loops to +0x01BA; terminal RTS +0x01EC. Prior 46-input scan established 26 exact bodies and 31 aligned signatures; no repeat scan. Ownership remains unresolved; preserve without decompilation. Zero parks.",
+      "evidence_digest": "2bd2084816d98c280665526473782a56d6705f9dc3d6952d32192ba479b08dec",
+      "function_id": "COM_14.P:[0x122,extent-pending)",
+      "hypothesis": "com14-0122-exact-com-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
