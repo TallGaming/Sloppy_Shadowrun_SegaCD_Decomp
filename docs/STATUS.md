@@ -410,3 +410,6 @@ COM_20.P [0x9004,0x9036) is an exact 50-byte alias of the screened COM_10.P thro
 
 
 COM_20.P [0x9054,0x906A) is an exact 22-byte alias of the screened COM_10.P through COM_14.P trampoline and SRUN_A.P [0x4DE0,0x4DF6) (SHA-256 `0016c5f3a9cc9b117dd45f647eb5ba14b45ebc0e2ca3526ff2bec866f821f682`). All seven inventory hashes/lengths match. Caller +0x0116 is absolute JSR `$FF9054`, mapping to file +0x9054 via base `$FF0000`; internal JSR/LEA and tail JMP `$FFE000` were checked. Attempt `20261128-com20-9054-luna6m-01` closed `DEDUP_SKIPPED`; game-authored match count remains 17 and park count remains zero. Ownership unresolved; preserve without decompilation.
+
+
+COM_20.P [0x906A,0x90A8) is an exact 62-byte alias of the screened COM_10.P through COM_14.P polling helper (SHA-256 `3361b39047fb909035795c2a957671058f2d2a46565e302ee7553656f2f9a011`). All six COM inventory hashes/lengths match. Caller +0x9054 is JSR(PC); internal JSR +0x9072 calls adjacent +0x90A8; BTST/BNE form the poll loop; RTS +0x90A6 ends the body. SRUN_A/M/X remain aligned-signature-only. Attempt `20261128-com20-906a-luna6m-01` closed `DEDUP_SKIPPED`; game-authored match count remains 17 and park count remains zero. Ownership unresolved; preserve without decompilation.

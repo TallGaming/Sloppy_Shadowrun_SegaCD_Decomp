@@ -2633,6 +2633,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_20.P:[0x906A,extent-pending)": {
+      "approach": "Verify known 62-byte extent, exact COM aliases, caller, adjacent callee, poll loop, RTS and inventories; reuse prior scans",
+      "at": "2026-11-28T22:00:05-05:00",
+      "attempt_id": "20261128-com20-906a-luna6m-01",
+      "canonical_target_sha256": "3361b39047fb909035795c2a957671058f2d2a46565e302ee7553656f2f9a011",
+      "claimed_at": "2026-11-28T21:59:29-05:00",
+      "dedup_key": "39db236482f089c7760e8182fb6d494b90c38d535ed80d6e1b4c6b79e7e8e35b",
+      "event": "CLOSE",
+      "evidence": "True range [0x906A,0x90A8), 62 bytes, SHA-256 3361b39047fb909035795c2a957671058f2d2a46565e302ee7553656f2f9a011. Exact bytes match COM_10.P through COM_14.P at +0x906A; all six COM inventory hashes/lengths match. Caller +0x9054 is JSR(PC); internal JSR +0x9072 targets adjacent +0x90A8; BTST +0x9076/BNE +0x907E form the polling loop; RTS +0x90A6 ends the helper. SRUN_A/M/X remain aligned-signature-only per prior scans, not exact aliases. Authorship unresolved; no source edits, broad rescan or decompilation; zero parks.",
+      "evidence_digest": "718c21cf646f6ab6eb090522b528aa2e4fedc2620cfd5d7433e45352b29415d1",
+      "function_id": "COM_20.P:[0x906A,extent-pending)",
+      "hypothesis": "com20-906a-exact-com-polling-helper-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
