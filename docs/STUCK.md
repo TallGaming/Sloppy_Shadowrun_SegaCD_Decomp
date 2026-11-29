@@ -830,3 +830,6 @@ Alias disposition (2026-11-29): COM_34.P [0x325C,0x3296) is byte-identical to th
 
 
 Alias disposition (2026-11-29): COM_34.P [0x3784,0x3826) is byte-identical to the 162-byte state-dispatch routine in screened COM overlays and SRUN_A/M/X (SHA-256 65782d870b5b6d50e4343cf56b4e609700a417833f967d503032bb420d136). Caller +0x008C, the 37-instruction body, internal BSRs, DBRA loop and RTS exits were confirmed; prior scans found 34 exact bodies and aligned signatures. Attempt 20261129-com34-3784-luna6m-01 closed DEDUP_SKIPPED without helper dispatch or a park; ownership remains unresolved.
+
+
+Alias disposition (2026-11-29): COM_34.P [0x3826,0x386C) is byte-identical to the 70-byte table-walk helper in screened COM overlays and SRUN_A.P [0x4B6E,0x4BB4) (SHA-256 a80ab5bde5e179852c7d154d3b362837545e919160f7ee136d8be1a94bde10cc). Caller +0x3818, branch, nested BSR.W and RTS +0x386A were confirmed; previous screens found 35 copies. Attempt 20261129-com34-3826-luna6m-01 closed DEDUP_SKIPPED without helper dispatch or a park; ownership remains unresolved.
