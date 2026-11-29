@@ -7399,6 +7399,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_40.P:[0x386C,extent-pending)": {
+      "approach": "GPT-6 Luna medium verification of exact eight-byte helper/hash, BSR caller, copy instructions, RTS and inventory against COM34/prior scan",
+      "at": "2026-11-29T09:06:05-05:00",
+      "attempt_id": "20261129-com40-386c-luna6m-01",
+      "canonical_target_sha256": "c3c51615b67c32fa876738af542bafc1d0ba89fdf67439ba24fa36a8f404213b",
+      "claimed_at": "2026-11-29T09:05:32-05:00",
+      "dedup_key": "ab2fe5238b0c74e031fa659ba8786ff9e2c278062a81eda1d5448b34fe0df147",
+      "event": "CLOSE",
+      "evidence": "GPT-6 Luna medium helper and lead verified COM_40.P [0x386C,0x3874): 8 bytes 13 82 30 00 14 03 4E 75, SHA-256 c3c51615b67c32fa876738af542bafc1d0ba89fdf67439ba24fa36a8f404213b, exact COM_34. COM_40 inventory length 48,384 and full SHA-256 186c4f38bdfcef029c4806444cb7a40db1ba2953c1307f8e25a29109870b31ac confirmed. Caller +0x3846 is BSR.W to +0x386C; three instructions MOVE.B D2,(A1,D3.W), MOVE.B D3,D2, RTS +0x3872. Prior COM33/34 scan covers the alias (43 exact copies/45 templates). No new ownership evidence. Zero parks.",
+      "evidence_digest": "bfd7a0297be4f3a0ae7ce8fc4e6445e98f0d0fa4d2b43b6d92afcd80a4ced428",
+      "function_id": "COM_40.P:[0x386C,extent-pending)",
+      "hypothesis": "com40-386c-shared-indexed-copy-helper-covered",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
