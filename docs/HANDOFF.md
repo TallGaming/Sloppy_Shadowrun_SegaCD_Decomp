@@ -994,3 +994,8 @@ COM_35.P [0x2E54,0x2E76) is a 34-byte exact alias of the screened COM setup help
 ## 2026-11-29 queue follow-up - COM_35 +2F7C
 
 COM_35.P [0x2F7C,0x2F88) is a 12-byte exact alias of the screened VBlank poll helper (SHA-256 c0718e62a22b36a2f531039000e747e7b24da2d069784fa022c18845a890b8fa), matching COM_10/30/31/33/34.P and SRUN_A.P [0x42C4,0x42D0). COM_35 inventory length and full hash match. Four callers: +0x003C/+0x0050 JSR(PC), +0x0170/+0x2DA2 BSR.W. The helper polls bit 0 at $A12003 with BEQ.B +0x2F84 back to +0x2F7C and returns at +0x2F86. Prior scan found 43 exact copies. No new ownership evidence; DEDUP_SKIPPED, zero parks. Next: COM_35.P +0x325C (caller +0x3BC6); check dated logs before claiming.
+
+
+## 2026-11-29 queue follow-up - COM_35 +325C
+
+COM_35.P [0x325C,0x3296) is a 58-byte exact alias of the screened seed-mix helper (SHA-256 2de0ba7f7cbb89d45ab190666f4e3ccaf3aef7bc3047053d97aedc0b0514bc9b), matching COM_10/30/31/33/34.P and SRUN_A.P [0x45A4,0x45DE). COM_35 inventory length and full hash match. Caller +0x3BC6 is BSR.W. Eighteen instructions save D1, mix/fallback-seed the $FFC418 value with shifts/adds and $FFC3F4, store the state, restore D1, and return at +0x3294. The prior scan found 35 exact bodies. No new ownership evidence; DEDUP_SKIPPED, zero parks. Next: COM_35.P +0x3784 (caller +0x008C); check dated logs before claiming.
