@@ -6594,6 +6594,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_34.P:[0x3B7E,extent-pending)": {
+      "approach": "Reuse prior COM_33 full cross-image screen after verifying COM_34 bytes, hash, caller and inventory; preserve the SRUN_A near-match distinction",
+      "at": "2026-11-29T07:18:00-05:00",
+      "attempt_id": "20261129-com34-3b7e-luna6m-01",
+      "canonical_target_sha256": "ffd89fc35a85e4dfa406444d929a576c2a4cecfdd51503744e32f1c82c30df5a",
+      "claimed_at": "2026-11-29T07:17:51-05:00",
+      "dedup_key": "bff0e202ac77c589fd1e6368988b0d6eeeedbe3fb310f24dff6330a9150148b4",
+      "event": "CLOSE",
+      "evidence": "Verified [0x3B7E,0x3BE8), 106 bytes, SHA-256 ffd89fc35a85e4dfa406444d929a576c2a4cecfdd51503744e32f1c82c30df5a; identical to COM_33.P and COM_34 inventory identity matches. Exact COM helper appears at 30 overlay locations; SRUN_A.P +0x30E4 is similar but not byte-identical. Caller +0x0088 is JSR(PC); 27 instructions include BNE +0x3B84 to +0x3BC6, DBRA +0x3BC2 to +0x3B9E, indirect JSR +0x3BB6, BSR.W +0x3BC6 to +0x325C, and RTS +0x3BE6. Prior scan found 34 aligned signatures. No new attribution; zero parks; DEDUP_SKIPPED.",
+      "evidence_digest": "392365aacb986b2e5906ce351ec2cf867655a56b037f40ff003ccb5195308e6d",
+      "function_id": "COM_34.P:[0x3B7E,extent-pending)",
+      "hypothesis": "com34-3b7e-shared-com-dispatcher-covered",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
