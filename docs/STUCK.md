@@ -824,3 +824,6 @@ Alias disposition (2026-11-29): COM_34.P [0x2E54,0x2E76) is byte-identical to th
 
 
 Alias disposition (2026-11-29): COM_34.P [0x2F7C,0x2F88) is byte-identical to the 12-byte VBlank polling helper in COM_10/11/12/13/14/20/21/22/30/31/32/33.P +0x2F7C and SRUN_A.P [0x42C4,0x42D0) (SHA-256 c0718e62a22b36a2f531039000e747e7b24da2d069784fa022c18845a890b8fa). Four callers, BTST/BEQ loop and RTS +0x2F86 were confirmed; the prior scan found 43 copies. Attempt 20261129-com34-2f7c-luna6m-01 closed DEDUP_SKIPPED without helper dispatch or a park; ownership remains unresolved.
+
+
+Alias disposition (2026-11-29): COM_34.P [0x325C,0x3296) is byte-identical to the 58-byte seed-mix helper in the screened COM overlays and SRUN_A.P [0x45A4,0x45DE) (SHA-256 2de0ba7f7cbb89d45ab190666f4e3ccaf3aef7bc3047053d97aedc0b0514bc9b). Caller +0x3BC6, 18 instructions and RTS +0x3294 were confirmed; earlier screens found 35 exact bodies. Attempt 20261129-com34-325c-luna6m-01 closed DEDUP_SKIPPED without helper dispatch or a park; supplier/authorship remains unresolved.

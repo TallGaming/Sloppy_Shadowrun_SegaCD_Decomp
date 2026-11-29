@@ -6456,6 +6456,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_34.P:[0x325C,extent-pending)": {
+      "approach": "Check the prior COM_33 cross-image attempt; compare exact 58-byte COM_34 body and inventory identity, then reuse its 35-copy screen without rescanning",
+      "at": "2026-11-29T07:04:46-05:00",
+      "attempt_id": "20261129-com34-325c-luna6m-01",
+      "canonical_target_sha256": "2de0ba7f7cbb89d45ab190666f4e3ccaf3aef7bc3047053d97aedc0b0514bc9b",
+      "claimed_at": "2026-11-29T07:04:39-05:00",
+      "dedup_key": "127905c5d723a6c02458e5e91f38cedae5605f7c1477b5bd333151f10da3ded2",
+      "event": "CLOSE",
+      "evidence": "Verified [0x325C,0x3296), 58 bytes, SHA-256 2de0ba7f7cbb89d45ab190666f4e3ccaf3aef7bc3047053d97aedc0b0514bc9b; identical to COM_33.P and COM_34 inventory identity matches. Exact shared seed-mix helper also appears at SRUN_A.P [0x45A4,0x45DE). Caller +0x3BC6 is BSR.W; 18 instructions, RTS +0x3294. Prior screen found 35 exact bodies; no new attribution. Zero parks; DEDUP_SKIPPED.",
+      "evidence_digest": "c2f7e25b49dd652e991e27d4beb3ecaeb2a56f5495e359e0bf6389d244e49d68",
+      "function_id": "COM_34.P:[0x325C,extent-pending)",
+      "hypothesis": "com34-325c-shared-seed-mix-helper-covered",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
