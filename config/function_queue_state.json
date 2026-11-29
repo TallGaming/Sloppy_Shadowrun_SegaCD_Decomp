@@ -15593,6 +15593,29 @@
       "result": "MATCH",
       "toolchain": "vasm-1.9a--Fbin--m68000--no-opt"
     },
+    "SRUN_X.P:[0x298,extent-pending)": {
+      "approach": "verify dated logs; decode CFG and direct caller; confirm exact-byte and aligned-signature uniqueness; author readable annotated assembly; assemble and run static whole-disc gate",
+      "at": "2026-11-29T16:38:44-05:00",
+      "attempt_id": "20261129-srun-x-0298-lead-01",
+      "canonical_target_sha256": "b162ff6cbbe5c05058ebe7e0e3b0601fc4158dde7c711b69e0f3e66cccee76ca",
+      "claimed_at": "2026-11-29T16:32:41-05:00",
+      "dedup_key": "5537f7756b5089c2192f63ccc87e4fce58632adb31aeedb23318cab6adfd624e",
+      "event": "CLOSE",
+      "evidence": "Decoded CFG [0x298,0x302), 106 bytes. Direct BSR.W caller at +0x27C. Exact bytes and complete aligned mnemonic/size signature each occur once across 46 inventory-verified executable files. Readable assembly output SHA-256 b162ff6cbbe5c05058ebe7e0e3b0601fc4158dde7c711b69e0f3e66cccee76ca; static whole-disc gate verified ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2, preserving 190426060 non-target bytes. Runtime behavior not observed.",
+      "evidence_digest": "61ead0f12b495089e3e4c0eb4d0623cac1036e81420e9bf777cd56d2b79a94fd",
+      "function_id": "SRUN_X.P:[0x298,extent-pending)",
+      "hypothesis": "directly called unique SRUN_X startup routine is game-authored and exactly reconstructable",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "61ead0f12b495089e3e4c0eb4d0623cac1036e81420e9bf777cd56d2b79a94fd",
+      "result": "MATCH",
+      "toolchain": "Capstone 5.0.7; vasm 1.9a; inventory-verified canonical bytes"
+    },
     "SRUN_X.P:[0x323E,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
       "at": "2026-11-29T11:50:52-05:00",

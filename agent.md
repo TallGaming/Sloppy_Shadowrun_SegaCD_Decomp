@@ -4,7 +4,7 @@ Start with [the authoritative matching procedure](docs/definitions.md), check th
 
 ## Current matching checkpoint
 
-There are **22 total authored matches**: the historical 734-byte `SRUN_A.P [0x2A,0x308)` pilot plus 21 post-pilot units (5 `SRUN_A.P`, 5 `SRUN_M.PRG`, 9 `SRUN_S.PRG`, 2 `SRUN_X.P`). Post-pilot source is 2,284 bytes; total authored coverage is 3,018 bytes. The generated 943-entry queue is not a total-function denominator. Latest unit: `SRUN_S.PRG +0x123C` (150 bytes); the static whole-disc gate passed with canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. The five-match full doctor is READY: 11 passed, 0 warned, 0 failed, with 100 tests.
+There are **23 total authored matches**: the historical 734-byte `SRUN_A.P [0x2A,0x308)` pilot plus 22 post-pilot units (5 `SRUN_A.P`, 5 `SRUN_M.PRG`, 9 `SRUN_S.PRG`, 3 `SRUN_X.P`). Post-pilot source is 2,390 bytes; total authored coverage is 3,124 bytes. The 942-entry generated queue is not a total-function denominator. Latest unit: `SRUN_X.P +0x0298` (106 bytes); the static whole-disc gate passed with canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. The full doctor must be rerun for this checkpoint.
 
 ## Verified functions since the pilot
 
@@ -31,6 +31,7 @@ There are **22 total authored matches**: the historical 734-byte `SRUN_A.P [0x2A
 | sub 68000 | SRUN_S.PRG +0x123C | 150 | [srun_s_startup_token_parser_123c](src/units/srun_s_startup_token_parser_123c.asm) |
 | main 68000 | SRUN_X.P +0x01A6 | 30 | [srun_x_startup_gate_01a6](src/units/srun_x_startup_gate_01a6.asm) |
 | main 68000 | SRUN_X.P +0x01D8 | 186 | [srun_x_session_init_01d8](src/units/srun_x_session_init_01d8.asm) |
+| main 68000 | SRUN_X.P +0x0298 | 106 | [srun_x_startup_command_setup_0298](src/units/srun_x_startup_command_setup_0298.asm) |
 
 `SRUN_S.PRG` is the Sub-CPU 68000 program at Sub Program-RAM base `$010000` (headerless PRG), not `$000000`: a bounded GX trace observed the exact 16 KiB image at `$010000` after the core's 16-bit word swap and entered there at frame 892. The image accesses Sub-CPU gate-array registers `$FF8000-$FF81FF` and Program-RAM routines `$5F10/$5F22/$5F3A`, and has no main-CPU relocation header. The other enrolled modules are main 68000 at `$00FF0000`; they access `$A1200E` and carry the copy header. The same trace reached `$010314` at frame 1091 and `$0112D2` at frame 18895; the `$0113A6` cold-path tile expander was not reached and remains runtime-unobserved. Low-base `$000314`/`$0013A6` hits are bootstrap code, not SRUN_S.
 
