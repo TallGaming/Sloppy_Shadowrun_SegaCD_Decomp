@@ -3166,6 +3166,29 @@
       "result": "PARTIAL",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_22.P:[0x157C,extent-pending)": {
+      "approach": "Verify the known 46-byte body against COM_21.P +0x157C and SRUN_A.P +0x1910; confirm caller +0x0178, DBRA/RTS and all 46 inventories; reuse prior cross-module scan",
+      "at": "2026-11-28T23:11:29-05:00",
+      "attempt_id": "20261128-com22-157c-luna6m-01",
+      "canonical_target_sha256": "ba46843bd875b5ac42efa4b53ba8d363f5bf08856d3aca198084c9c814eafa31",
+      "claimed_at": "2026-11-28T23:10:50-05:00",
+      "dedup_key": "00a16bc1144d1b9cb9d0da738ddac304dde59e41d16a5446b283887a6e07387d",
+      "event": "CLOSE",
+      "evidence": "Prior attempt 20261128-com21-157c-luna6m-01 established the exact shared 46-byte helper and cross-module aliases. Lead and GPT-6 Luna medium helper independently confirm COM_22.P [0x157C,0x15AA), SHA-256 ba46843bd875b5ac42efa4b53ba8d363f5bf08856d3aca198084c9c814eafa31, is byte-identical at COM_10/11/12/13/14/20/21 +0x157C and SRUN_A.P [0x1910,0x193E). All 46 executable-candidate inventory hashes/lengths match. Nine instructions; caller +0x0178 BSR.W; DBRA +0x158E\u2192+0x158C; RTS +0x15A8. Exact shared state-copy helper already screened; no new ownership evidence, source edits or decompilation; zero parks.",
+      "evidence_digest": "ce54c5a0dc6aff53df25cbdc15adb0e9465519da5e64af7a9da1e84697223d90",
+      "function_id": "COM_22.P:[0x157C,extent-pending)",
+      "hypothesis": "com22-157c-exact-shared-state-copy-helper",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "COM_22.P:[0x224,extent-pending)": {
       "approach": "Verify the known 30-byte body against COM_21.P +0x0224 and SRUN_A.P +0x053A; confirm caller +0x004C, call sites, RTS and inventories; reuse the prior alias scan",
       "at": "2026-11-28T23:09:07-05:00",

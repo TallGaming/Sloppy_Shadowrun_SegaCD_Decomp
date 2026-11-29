@@ -355,3 +355,8 @@ The 204-byte function has the same 31-instruction shape as the common COM initia
 ## 2026-11-28 — COM_22 +0x0224 shared helper attribution unresolved
 
 This is an exact 30-byte alias of the previously screened COM polling helper in COM_10/11/12/13/14/20/21 and SRUN_A.P. The attempt is `DEDUP_SKIPPED`, not a game-authored match; ownership remains unresolved. Revisit only if attributable supplier/source or materially new runtime/caller evidence appears; retain bytes unchanged.
+
+
+## 2026-11-28 — COM_22 +0x157C shared state-copy helper attribution unresolved
+
+This is an exact 46-byte alias of the screened COM state-copy helper and SRUN_A.P counterpart. It is `DEDUP_SKIPPED`, not a game-authored match; ownership remains unresolved. Revisit only if attributable supplier/source or materially new runtime/caller evidence appears; retain bytes unchanged.
