@@ -4385,6 +4385,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_24.P:[0x8942,extent-pending)": {
+      "approach": "Verify the corrected 22-byte COM_24 extent/hash and caller against the already completed COM_23 exact-alias scan; reuse prior scan and do not repeat it",
+      "at": "2026-11-29T01:52:11-05:00",
+      "attempt_id": "20261129-com24-8942-luna6m-01",
+      "canonical_target_sha256": "0016c5f3a9cc9b117dd45f647eb5ba14b45ebc0e2ca3526ff2bec866f821f682",
+      "claimed_at": "2026-11-29T01:51:41-05:00",
+      "dedup_key": "cc22ae225c61328a427104259de9673be07b7516db9d90010a9777741e8132fe",
+      "event": "CLOSE",
+      "evidence": "Lead and GPT-6 Luna medium helper independently verify COM_24.P [0x8942,0x8958), 22 bytes, SHA-256 0016c5f3a9cc9b117dd45f647eb5ba14b45ebc0e2ca3526ff2bec866f821f682, byte-identical to COM_23.P in prior attempt 20261129-com23-8942-luna6m-01. The earlier exact-alias scan also identified COM_22.P +0x9054 and SRUN_A.P +0x4DE0; all 46 executable inventory lengths/hashes validate. Caller +0x00DC bytes 4E B9 00 FF 89 42 are absolute JSR $FF8942 and map to file offset +0x8942. Caller adds no ownership evidence. DEDUP_SKIPPED, zero parks; preserve unresolved ownership; no broad rescan or decompilation.",
+      "evidence_digest": "704003a887efc02f2f1182121d370805a4a7ed8a57c1258d749c54dc345874e3",
+      "function_id": "COM_24.P:[0x8942,extent-pending)",
+      "hypothesis": "com24-8942-shared-veneer-dedup",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "COM_24.P:[0xAC,extent-pending)": {
       "approach": "Check prior COM_23 +0x00AC screening; verify actual COM_24 extent/hash, callers and all inventory hashes; reuse prior exact/signature scan",
       "at": "2026-11-29T01:01:37-05:00",

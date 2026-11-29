@@ -10,7 +10,7 @@ Full static and natural runtime gates are committed as `551ddd6`, with verified 
 
 ## Queue — exactly three tasks
 
-1. Check dated logs and claim `COM_24.P:[0x8942,extent-pending)` in the shared helper checkout; caller is +0x00DC.
+1. Check dated logs and claim `COM_24.P:[0x8958,extent-pending)` in the shared helper checkout; caller is +0x8942.
 2. Continue the generated direct-call queue in priority order, reusing exact-alias evidence and preserving unknown or suspected vendor code until new provenance evidence changes ownership.
 3. For each close, update the queue journal, dated ledger, STATUS, STUCK, HANDOFF and exactly three PROGRESS lines; commit, verify a full-history bundle, import it into the canonical checkout, then verify both copies are synchronized.
 
@@ -669,3 +669,7 @@ COM_21.P +0x0224 was closed as DEDUP_SKIPPED with zero parks. Its 30-byte range 
 ## 2026-11-29 queue follow-up - COM_24 +88C4
 
 `COM_24.P [0x88C4,0x88F6)` is byte-identical to the previously screened `COM_23.P [0x88C4,0x88F6)` 50-byte VDP/register setup routine (SHA-256 `d54e992ecd6f6479635808286eda5c7d45686ae828fc70e084e0238774b01f34`). The prior exact-body scan included COM_24 and found only COM_23/24 copies; the 43-start instruction-size scan covered related variants. Callers +0x0072 (absolute JSR `$FF88C4`) and +0x350A (BSR.W) were verified; all 46 executable inventory hashes/lengths match. No new supplier/authorship evidence; it closed `DEDUP_SKIPPED` with zero parks. Ownership remains unresolved. Next: `COM_24.P +0x8942` (caller +0x00DC); check dated logs before claiming.
+
+## 2026-11-29 queue follow-up - COM_24 +8942
+
+`COM_24.P [0x8942,0x8958)` is byte-identical to the previously screened `COM_23.P` trampoline and also aliases `COM_22.P +0x9054` and `SRUN_A.P +0x4DE0` (22 bytes; SHA-256 `0016c5f3a9cc9b117dd45f647eb5ba14b45ebc0e2ca3526ff2bec866f821f682`). Caller +0x00DC is absolute JSR `$FF8942`; the veneer calls +0x8958 and shared addresses `$FFE010`/`$FFE000`. Lead and GPT-6 Luna medium independently verified the alias and all 46 executable inventory hashes/lengths. It closed `DEDUP_SKIPPED` with zero parks; ownership remains unresolved. Next: `COM_24.P +0x8958` (caller +0x8942); check dated logs before claiming.
