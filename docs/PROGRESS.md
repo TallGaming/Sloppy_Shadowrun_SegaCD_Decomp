@@ -1847,3 +1847,10 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State - COM_34.P [0x90A8,0x90D6) closed DEDUP_SKIPPED; zero parks; game-authored matches remain 17.
 - Evidence - Its 46-byte body/hash and inventory match; caller, reset writes, delay and RTS were checked against the prior cross-image screen.
 - Next - Check dated logs for COM_35.P +0x0102 (caller +0x0030) before dispatch; ownership remains unresolved.
+
+
+## 2026-11-29 COM_35 +0x0102 alias disposition
+
+- State - COM_35.P [0x0102,0x0122) closed DEDUP_SKIPPED; zero parks; game-authored matches remain 17.
+- Evidence - Its 32-byte body/hash and inventory match; caller and seven instructions agree with the prior 30-body COM survey. BIOS similarity is only a five-byte prefix, so ownership remains unknown.
+- Next - Check dated logs for COM_35.P +0x0122 (caller +0x0040) before dispatch; preserve the inconclusive BIOS result.

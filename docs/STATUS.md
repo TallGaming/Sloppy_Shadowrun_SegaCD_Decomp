@@ -839,3 +839,6 @@ COM_21.P [0x90A8,0x90D6) is an exact 46-byte alias of the screened COM_10.P thro
 
 
 2026-11-29 queue status: COM_34.P [0x90A8,0x90D6) closed DEDUP_SKIPPED; zero parks. Its 46-byte Z80 reset helper (SHA-256 98c74709841519ed62f56d575bf4691d8c0898fcb94cdd8a6aa3231f5f422170) matches screened COM/SRUN_A copies. Caller, reset writes, NOP delay, RTS and inventory identity were verified against the prior scan. No new ownership evidence. Game-authored matches remain 17; catalog entries 948, accepted coverage entries 17. Next: COM_35.P +0x0102, caller +0x0030; check dated logs before claim.
+
+
+2026-11-29 queue status: COM_35.P [0x0102,0x0122) closed DEDUP_SKIPPED; zero parks. Its 32-byte handler (SHA-256 2cd3d5a0f7b9d04385ca9c10cc05a934b580e1524dc58b77b65f7800fda05c90) exactly matches screened COM overlays. Caller, seven instructions, RTS and inventory were verified; the earlier BIOS comparison remains inconclusive because only a five-byte prefix overlaps. No new ownership evidence. Game-authored matches remain 17; catalog entries 948, accepted coverage entries 17. Next: COM_35.P +0x0122, caller +0x0040; check dated logs before claim.
