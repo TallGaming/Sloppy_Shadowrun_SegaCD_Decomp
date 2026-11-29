@@ -736,3 +736,6 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State — 2026-11-28. `COM_14.P +0x3826` closed as `DEDUP_SKIPPED`; game-authored match count remains 17 and park count remains zero.
 - Evidence — `[0x3826,0x386C)` is a 70-byte exact alias of COM_10/11/12/13 and SRUN_A.P +0x4B6E; SHA-256 `a80ab5bde5e179852c7d154d3b362837545e919160f7ee136d8be1a94bde10cc`. Caller +0x3818, adjacent call +0x3846 and RTS +0x386A verified; six inventories match; prior 35-copy scan reused.
 - Next — Check dated logs and claim `COM_14.P +0x386C` in the shared helper checkout; queue lists caller +0x3846.
+- State — 2026-11-28. `COM_14.P +0x386C` closed as `DEDUP_SKIPPED`; game-authored match count remains 17 and park count remains zero.
+- Evidence — `[0x386C,0x3874)` is an 8-byte exact alias of COM_10/11/12/13 and SRUN_A.P +0x4BB4, SHA-256 `c3c51615b67c32fa876738af542bafc1d0ba89fdf67439ba24fa36a8f404213b`; caller +0x3846 and RTS +0x3872 verified; six inventories match. The helper check preceded its formal claim and no budget was charged.
+- Next — Check dated logs and claim `COM_14.P +0x3874` in the shared helper checkout; queue lists caller +0x3804.

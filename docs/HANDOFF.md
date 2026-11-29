@@ -213,3 +213,8 @@ COM_12.P +0x2E54 was closed as DEDUP_SKIPPED with zero parks. Its 34-byte range 
 ## 2026-11-28 queue follow-up
 
 COM_12.P +0x2F7C was closed as DEDUP_SKIPPED with zero parks. Its 12-byte range [0x2F7C,0x2F88) matches COM_10.P, COM_11.P and SRUN_A.P [0x42C4,0x42D0). BEQ.B +0x2F84 loops back to +0x2F7C; RTS +0x2F86 ends it. All four callers were verified; prior evidence found 43 copies. Next candidate: COM_12.P +0x325C; check all dated logs and claim it in the shared helper checkout.
+
+
+## 2026-11-28 queue follow-up
+
+COM_14.P +0x386C was closed as DEDUP_SKIPPED with zero parks. Its 8-byte range [0x386C,0x3874) matches COM_10/11/12/13.P at +0x386C and SRUN_A.P [0x4BB4,0x4BBC); the BSR.W caller is +0x3846 and RTS is +0x3872. The prior COM_13 attempt established the exact helper; no broad scan was repeated. The helper verification preceded the formal queue claim, so the ledger records the sequencing deviation and charges no attempt budget. Next candidate: COM_14.P +0x3874; check all dated logs and claim it in the shared helper checkout.
