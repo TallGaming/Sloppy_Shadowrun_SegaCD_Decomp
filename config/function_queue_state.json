@@ -7790,6 +7790,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_41.P:[0x3784,extent-pending)": {
+      "approach": "GPT-6 Luna medium verification of exact 162-byte dispatcher/hash, caller, branches, DBRA, internal calls, RTS exits and inventory against prior COM aliases",
+      "at": "2026-11-29T10:09:16-05:00",
+      "attempt_id": "20261129-com41-3784-luna6m-01",
+      "canonical_target_sha256": "65782d870b5b6d50e4343cf56b4e609700a417487833f967d503032bb420d136",
+      "claimed_at": "2026-11-29T10:08:37-05:00",
+      "dedup_key": "9a7d0cf9c3b76a216f840209a76ec375c4ebb42be421088a47f201fb92f6f866",
+      "event": "CLOSE",
+      "evidence": "GPT-6 Luna medium helper and lead verify COM_41.P [0x3784,0x3826): 162 bytes, SHA-256 65782d870b5b6d50e4343cf56b4e609700a417487833f967d503032bb420d136; exact COM_34/35/40 copies. COM_41 inventory length 48,384 and SHA-256 61403a26ae382746d98e78cc2a8f814862cea9d2f80a732673d74c10d3795645. Caller +0x008C bytes 4E BA 36 F6 is JSR(PC) to +0x3784. Capstone confirms 37 instructions, in-range branches, RTS +0x3796 and +0x3824, BSR.W +0x3804 -> +0x3874 and +0x3818 -> +0x3826, and DBRA +0x3814 -> +0x37EE. Prior COM_40 screen matched the body; COM34/35 scan found 34 exact bodies/signatures including SRUN_A/M/X. No ownership/source evidence or discrepancy; shared state dispatcher already screened; zero parks.",
+      "evidence_digest": "95af808eddbf52ad40e545f0b1fe007ab7c916a04e1deabb173398ed87dc62ff",
+      "function_id": "COM_41.P:[0x3784,extent-pending)",
+      "hypothesis": "com41-3784-shared-state-dispatcher-covered",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
