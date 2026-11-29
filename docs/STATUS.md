@@ -359,3 +359,6 @@ COM_14.P [0x906A,0x90A8) is an exact 62-byte alias of the screened COM_10.P, COM
 
 
 COM_14.P [0x90A8,0x90D6) is an exact 46-byte alias of the screened COM_10.P, COM_11.P, COM_12.P, COM_13.P and SRUN_A.P [0x4E34,0x4E62) reset helper (SHA-256 `98c74709841519ed62f56d575bf4691d8c0898fcb94cdd8a6aa3231f5f422170`). Caller +0x9072 is JSR(PC) to entry; 17 instructions end in RTS +0x90D4, and +0x90D6 begins the next boundary. Attempt `20261128-com14-90a8-luna6m-01` closed `DEDUP_SKIPPED`; game-authored match count remains 17 and park count remains zero. All six inventory hashes/lengths match. Ownership unresolved; preserve without decompilation.
+
+
+COM_20.P [0x0102,0x0122) is an exact 32-byte alias of the screened COM_10.P, COM_11.P, COM_12.P, COM_13.P and COM_14.P handler (SHA-256 `2cd3d5a0f7b9d04385ca9c10cc05a934b580e1524dc58b77b65f7800fda05c90`). Caller +0x0030 is BSR.W; the body calls +0x3B40 and ends at RTS +0x0120. Attempt `20261128-com20-0102-luna6m-01` closed `DEDUP_SKIPPED`; game-authored match count remains 17 and park count remains zero. All six inventory hashes/lengths match. Ownership unresolved; preserve without decompilation.
