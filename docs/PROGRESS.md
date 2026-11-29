@@ -941,3 +941,8 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State — `COM_21.P [0x906A,0x90A8)` closed `DEDUP_SKIPPED`; game-authored matched count remains 17, with zero parks.
 - Evidence — 62-byte exact COM_10/11/12/13/14/20 alias; all 46 inventories, caller, adjacent internal call, poll loop and RTS verified; SRUN_A/M/X are signature-only.
 - Next — Claim `COM_21.P +0x90A8`; ownership remains unresolved and no decompilation was performed.
+
+## 2026-11-28 — COM_21 reset helper duplicate at +90A8
+- State — `COM_21.P [0x90A8,0x90D6)` closed `DEDUP_SKIPPED`; game-authored matched count remains 17, with zero parks.
+- Evidence — 46-byte exact alias of COM_10/11/12/13/14/20 and SRUN_A.P `[0x4E34,0x4E62)`; inventories, caller and RTS verified.
+- Next — Claim `COM_22.P +0x0102`; ownership remains unresolved and no decompilation was performed.
