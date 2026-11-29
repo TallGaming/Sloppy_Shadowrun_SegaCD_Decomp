@@ -2161,3 +2161,9 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State - COM_41.P [0x386C,0x3874) closed DEDUP_SKIPPED; zero parks; game-authored matches remain 17.
 - Evidence - The eight-byte indexed-copy helper matches screened COM copies; caller, copy instructions, RTS and inventory were verified.
 - Next - After checkpoint sync, run python -m tools.queue next and check the selected candidate's dated log before dispatch.
+
+## 2026-11-29 COM_41 +0x3874 alias disposition
+
+- State - COM_41.P [0x3874,0x39DA) closed DEDUP_SKIPPED; zero parks; game-authored matches remain 17.
+- Evidence - The 358-byte dispatcher matches screened COM copies; caller, no-call layout, three RTS exits and inventory were verified.
+- Next - After checkpoint sync, run python -m tools.queue next and check the selected candidate's dated log before dispatch.

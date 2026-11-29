@@ -1168,3 +1168,7 @@ COM_41.P [0x3826,0x386C) is a 70-byte exact alias of the screened table-walk hel
 ## 2026-11-29 queue follow-up - COM_41 +386C
 
 COM_41.P [0x386C,0x3874) is an eight-byte exact alias of the screened indexed-copy helper (SHA-256 c3c51615b67c32fa876738af542bafc1d0ba89fdf67439ba24fa36a8f404213b), matching COM_34/40. Caller +0x3846 is BSR.W to +0x386C; the body moves D2 to (A1,D3.W), moves D3 to D2, then returns at +0x3872. Prior COM33/34 scan covers 43 copies/45 templates. COM_41 inventory matches; no ownership or source evidence changed. GPT-6 Luna medium attempt 20261129-com41-386c-luna6m-01 closed DEDUP_SKIPPED with zero parks; game-authored matches remain 17. Preserve without decompilation. Next: after syncing this checkpoint, select the next candidate with python -m tools.queue next and check its dated log.
+
+## 2026-11-29 queue follow-up - COM_41 +3874
+
+COM_41.P [0x3874,0x39DA) is a 358-byte exact alias of the screened dispatcher (SHA-256 fe88380ae6af2f3cf751b47fb5969d811e0c3e6dfbe3c7178aeac171c3c8c370), matching COM_34/35/40 and prior SRUN_A/M/X evidence. Caller +0x3804 is BSR.W. Capstone decodes 107 instructions, no internal BSR/JSR, and RTS exits at +0x38B6/+0x3904/+0x39D8. COM_41 inventory matches; no ownership or source evidence changed. GPT-6 Luna medium attempt 20261129-com41-3874-luna6m-01 closed DEDUP_SKIPPED with zero parks; game-authored matches remain 17. Preserve without decompilation. Next: after syncing this checkpoint, select the next candidate with python -m tools.queue next and check its dated log.
