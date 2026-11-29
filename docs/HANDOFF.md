@@ -4,7 +4,7 @@
 
 As of 2026-11-29, there are **20 total authored matches**: the historical 734-byte `SRUN_A.P [0x2A,0x308)` pilot plus 19 post-pilot units (5 `SRUN_A.P`, 5 `SRUN_M.PRG`, 7 `SRUN_S.PRG`, and 2 `SRUN_X.P`). Post-pilot source totals 2,006 bytes; total authored coverage including the pilot is 2,740 bytes. This is not a total-function percentage: the 945 generated queue entries are candidate identities, not a complete-function denominator.
 
-At the current matching checkpoint, the static gate passed for 20 assembled units (pilot plus 19 post-pilot), preserving 190,426,444 non-target bytes and reproducing canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Gate receipt SHA-256 0adf42d7b9c14e364ce8c929ba9e8c999212f62167234a3b062df4eadb2a650e. The latest new routine is statically matched; its runtime execution is not yet observed.
+At the current matching checkpoint, the static gate passed for 20 assembled units (pilot plus 19 post-pilot), preserving 190,426,444 non-target bytes and reproducing canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Gate receipt SHA-256 0adf42d7b9c14e364ce8c929ba9e8c999212f62167234a3b062df4eadb2a650e. The latest new routine is statically matched; its runtime execution is not yet observed. Full doctor is READY: 11 passed, 0 warned, 0 failed, including 100 unit tests.
 
 ## Queue state after the exact-byte batch
 

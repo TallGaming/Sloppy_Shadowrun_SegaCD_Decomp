@@ -12,5 +12,5 @@ For current matching rules and dated evidence, see [definitions](definitions.md)
 - Pipeline: ranking and exact dedupe now use complete decoded CFG extents; incomplete CFGs are unhashed and Tier 3. All 100 unit tests passed; doctor had 10 checks pass, 1 dirty-tree warning, 0 failed; static gate passed for all 20 units.
 
 State: 20 total authored matches (1 pilot + 19 post-pilot), 2,740 authored bytes; queue 577 closed / 368 open of 945 candidates.
-Evidence: full doctor is pending after this checkpoint; static gate passed with canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2, 190,426,444 non-target bytes preserved.
+Evidence: full doctor is READY with 11 passed, 0 warned, 0 failed and 100 tests; static gate passed with canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2, 190,426,444 non-target bytes preserved.
 Next: review dated logs and ownership for Tier 1 SRUN_S.PRG +0x15FE [0x15FE,0x167E), then claim only after boundary confirmation.

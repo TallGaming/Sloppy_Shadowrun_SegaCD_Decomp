@@ -10,7 +10,7 @@ For current matching rules and the audit trail, use [definitions](definitions.md
 - The pilot source and all 19 post-pilot units passed the static integrated gate. It preserved all non-target bytes, file layout, WAV/CUE and trailing zero sectors; rebuilt ISO SHA-256 matches canonical. Gate receipt SHA-256: `0adf42d7b9c14e364ce8c929ba9e8c999212f62167234a3b062df4eadb2a650e2`.
 - All 19 post-pilot byte slices and complete aligned mnemonic/size signatures were checked as unique across the 46 executable-bearing files. Two suspected-vendor modules were comparison-only; this does not assign ownership to unclassified code.
 - Earlier reconciliation closed 155 direct exact aliases. The CFG-bounded follow-up closed 52 additional aliases (11 direct PARTIAL and 41 direct BLOCKED anchors), plus the corrected 52-byte SRUN_A.P +0x193E dispatcher disposition. Duplicate closures used zero helper calls and zero parks. Current catalog: 945 candidates, 577 closed, 368 open, no active claims.
-- The pinned native toolchain and Japanese BIOS are qualified. The static gate passed for 20 assembled units: 2,740 authored bytes, 190,426,444 non-target bytes preserved, canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; gate receipt SHA-256 `0adf42d7b9c14e364ce8c929ba9e8c999212f62167234a3b062df4eadb2a650e`. The full doctor will be rerun after the final checkpoint.
+- The pinned native toolchain and Japanese BIOS are qualified. The static gate passed for 20 assembled units: 2,740 authored bytes, 190,426,444 non-target bytes preserved, canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; gate receipt SHA-256 `0adf42d7b9c14e364ce8c929ba9e8c999212f62167234a3b062df4eadb2a650e`. Full doctor passed after the final match checkpoint: READY, 11 passed, 0 warned, 0 failed; 100 unit tests.
 - Historical natural GX evidence captured the pilot and observed Sub-CPU startup paths. It does not show that all 19 post-pilot units execute at runtime.
 
 ## OPEN
@@ -22,6 +22,6 @@ For current matching rules and the audit trail, use [definitions](definitions.md
 
 ## Latest canonical gates
 
-- `python -m tools.doctor --full`: latest clean full run passed 100 unit tests with 11 checks passed, 0 warned and 0 failed at commit 6056649; rerun after the current MATCH checkpoint.
+- `python -m tools.doctor --full`: latest clean full run passed 100 unit tests with 11 checks passed, 0 warned and 0 failed after the final match checkpoint.
 - `python -m tools.baseline gate --static`: passed for 20 units; pilot map 734 bytes/8 spans/620 code/114 data; ISO `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; 190,426,444 non-target bytes preserved; receipt SHA-256 `0adf42d7b9c14e364ce8c929ba9e8c999212f62167234a3b062df4eadb2a650e`.
 - The static gate does not check runtime execution. Runtime proof and vendor attribution remain separate open work.
