@@ -287,3 +287,6 @@ Alias disposition (2026-11-28): COM_20.P [0x3B40,0x3B7E) is byte-identical to CO
 
 
 Alias disposition (2026-11-28): COM_20.P [0x3B7E,0x3BE8) is byte-identical to COM_10.P through COM_14.P at +0x3B7E (106 bytes; SHA-256 ffd89fc35a85e4dfa406444d929a576c2a4cecfdd51503744e32f1c82c30df5a). All six COM inventory records match; SRUN_A.P +0x30E4 differs. Caller +0x0088, BNE/DBRA paths, indirect JSR +0x3BB6 and RTS +0x3BE6 were checked. Attempt 20261128-com20-3b7e-luna6m-01 closed DEDUP_SKIPPED with zero parks; provenance remains unresolved.
+
+
+Alias disposition (2026-11-28): COM_20.P [0x9004,0x9036) is byte-identical to COM_10.P through COM_14.P +0x9004 and SRUN_A.P [0x4D90,0x4DC2) (50 bytes; SHA-256 e187642c787b84c65f9e39aa1d477c5b219e8eb6d01c43aa49581271b0ba7e88). All seven inventory records match; absolute callers +0x0092/+0x00C6 map from `$FF9004` through base `$FF0000`, BSR.W +0x2D74 and RTS +0x9034 were checked. Attempt 20261128-com20-9004-luna6m-01 closed DEDUP_SKIPPED with zero parks; provenance remains unresolved.

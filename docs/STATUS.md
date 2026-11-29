@@ -404,3 +404,6 @@ COM_20.P [0x3B40,0x3B7E) is an exact 62-byte alias of the screened COM_10.P thro
 
 
 COM_20.P [0x3B7E,0x3BE8) is an exact 106-byte alias of the screened COM_10.P through COM_14.P body (SHA-256 `ffd89fc35a85e4dfa406444d929a576c2a4cecfdd51503744e32f1c82c30df5a`). All six COM inventory hashes/lengths match; SRUN_A.P +0x30E4 is not byte-identical. Caller +0x0088 is JSR(PC); BNE/DBRA paths, indirect JSR +0x3BB6 and RTS +0x3BE6 were verified. Attempt `20261128-com20-3b7e-luna6m-01` closed `DEDUP_SKIPPED`; game-authored match count remains 17 and park count remains zero. Ownership unresolved; preserve without decompilation.
+
+
+COM_20.P [0x9004,0x9036) is an exact 50-byte alias of the screened COM_10.P through COM_14.P helper and SRUN_A.P [0x4D90,0x4DC2) (SHA-256 `e187642c787b84c65f9e39aa1d477c5b219e8eb6d01c43aa49581271b0ba7e88`). All seven inventory hashes/lengths match. Absolute callers +0x0092/+0x00C6 target `$FF9004`, corresponding to file +0x9004 with overlay base `$FF0000`; +0x2D74 is BSR.W. RTS +0x9034 ends the body. Attempt `20261128-com20-9004-luna6m-01` closed `DEDUP_SKIPPED`; game-authored match count remains 17 and park count remains zero. Ownership unresolved; preserve without decompilation.
