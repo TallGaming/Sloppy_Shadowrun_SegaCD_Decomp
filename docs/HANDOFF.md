@@ -939,3 +939,8 @@ COM_34.P [0x3B7E,0x3BE8) is a 106-byte exact alias of the screened COM dispatche
 ## 2026-11-29 queue follow-up - COM_34 +9004
 
 COM_34.P [0x9004,0x9036) is a 50-byte exact alias of the screened COM setup helper (SHA-256 e187642c787b84c65f9e39aa1d477c5b219e8eb6d01c43aa49581271b0ba7e88), also present in COM_20/30/31/32.P and SRUN_A.P [0x4D90,0x4DC2). COM_34 inventory length and full hash match. Callers +0x0092/+0x00C6 are absolute JSR 0xFF9004 mapping to file +0x9004 under overlay base 0xFF0000; +0x2D74 is BSR.W. Eight instructions end at RTS +0x9034. The prior COM_33 screen covered 35 exact bodies across 46 executable candidates. This alias adds no ownership evidence; DEDUP_SKIPPED, zero parks. Next: COM_34.P +0x9054 (caller +0x0116); check dated logs before claiming.
+
+
+## 2026-11-29 queue follow-up - COM_34 +9054
+
+COM_34.P [0x9054,0x906A) is a 22-byte exact alias of the screened load trampoline (SHA-256 0016c5f3a9cc9b117dd45f647eb5ba14b45ebc0e2ca3526ff2bec866f821f682), also present in COM_20/30/31/32.P and SRUN_A.P [0x4DE0,0x4DF6). COM_34 inventory length and full hash match. Caller +0x0116 is absolute JSR 0xFF9054 mapping to file +0x9054 under overlay base 0xFF0000. Four instructions call the shared loader at +0x906A, call 0xFFE010, load 0xA00008 into A2 and jump to 0xFFE000. The prior COM_33 screen already covered this exact trampoline. This alias adds no ownership evidence; DEDUP_SKIPPED, zero parks. Next: COM_34.P +0x906A (caller +0x9054); check dated logs before claiming.

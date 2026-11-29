@@ -1826,3 +1826,10 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State - COM_34.P [0x9004,0x9036) closed DEDUP_SKIPPED; zero parks; game-authored matches remain 17.
 - Evidence - Its 50-byte body/hash and inventory match; two absolute overlay calls, one BSR.W caller and RTS were verified against the prior cross-image screen.
 - Next - Check dated logs for COM_34.P +0x9054 (caller +0x0116) before dispatch; ownership remains unresolved.
+
+
+## 2026-11-29 COM_34 +0x9054 alias disposition
+
+- State - COM_34.P [0x9054,0x906A) closed DEDUP_SKIPPED; zero parks; game-authored matches remain 17.
+- Evidence - Its 22-byte body/hash and inventory match; absolute caller and four transfer/setup instructions were checked against the prior cross-image screen.
+- Next - Check dated logs for COM_34.P +0x906A (caller +0x9054) before dispatch; ownership remains unresolved.

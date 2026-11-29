@@ -848,3 +848,6 @@ Alias disposition (2026-11-29): COM_34.P [0x3B7E,0x3BE8) is byte-identical to th
 
 
 Alias disposition (2026-11-29): COM_34.P [0x9004,0x9036) is byte-identical to the 50-byte screened COM setup helper and SRUN_A.P [0x4D90,0x4DC2) (SHA-256 e187642c787b84c65f9e39aa1d477c5b219e8eb6d01c43aa49581271b0ba7e88). Absolute callers +0x0092/+0x00C6 map from 0xFF9004 to file +0x9004 under overlay base 0xFF0000; BSR.W caller +0x2D74 and RTS +0x9034 were verified. Prior screens found 35 exact bodies across 46 executable candidates. Attempt 20261129-com34-9004-luna6m-01 closed DEDUP_SKIPPED without helper dispatch or a park; ownership remains unresolved.
+
+
+Alias disposition (2026-11-29): COM_34.P [0x9054,0x906A) is byte-identical to the 22-byte screened load trampoline (SHA-256 0016c5f3a9cc9b117dd45f647eb5ba14b45ebc0e2ca3526ff2bec866f821f682), also present in COM_20/30/31/32.P and SRUN_A.P [0x4DE0,0x4DF6). Caller +0x0116 is absolute JSR 0xFF9054 mapped to file +0x9054 under overlay base 0xFF0000; the body calls +0x906A, calls 0xFFE010, loads 0xA00008 into A2 and tail-jumps to 0xFFE000. Attempt 20261129-com34-9054-luna6m-01 closed DEDUP_SKIPPED without helper dispatch or a park; ownership remains unresolved.
