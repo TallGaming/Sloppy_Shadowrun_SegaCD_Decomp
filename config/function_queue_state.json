@@ -5190,6 +5190,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_31.P:[0x3826,extent-pending)": {
+      "approach": "Verify exact 70-byte extent/hash, caller, branch/internal-call/RTS and inventory against COM_20/21/22/30 and SRUN_A alias evidence; reuse prior 35-copy scan",
+      "at": "2026-11-29T03:52:44-05:00",
+      "attempt_id": "20261129-com31-3826-luna6m-01",
+      "canonical_target_sha256": "a80ab5bde5e179852c7d154d3b362837545e919160f7ee136d8be1a94bde10cc",
+      "claimed_at": "2026-11-29T03:52:06-05:00",
+      "dedup_key": "778f6d5fbce1a55c442203eefa261cb272a66ac4bb58af6f492db0687f1056c7",
+      "event": "CLOSE",
+      "evidence": "Lead Capstone and GPT-6 Luna medium helper independently verify COM_31.P [0x3826,0x386C), 70 bytes, SHA-256 a80ab5bde5e179852c7d154d3b362837545e919160f7ee136d8be1a94bde10cc, exact byte identity with COM_20/30.P +0x3826 and SRUN_A.P [0x4B6E,0x4BB4). COM_31 inventory length/hash match. Capstone decodes 18 instructions; caller +0x3818 is BSR.W to +0x3826; BNE.W +0x3842 to +0x384A; internal BSR.W +0x3846 to +0x386C; RTS +0x386A. Prior COM_20/21/22 and COM_30 scan covers the alias. No new attribution evidence or contradiction; zero parks, no broad rescan or decompilation.",
+      "evidence_digest": "7be08fd37d66c4c73bf6bef74dfb42b76357760e1bd7363c61135f8e2ef2bb5f",
+      "function_id": "COM_31.P:[0x3826,extent-pending)",
+      "hypothesis": "com31-3826-shared-table-walk-helper-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",

@@ -10,7 +10,7 @@ Full static and natural runtime gates are committed as `551ddd6`, with verified 
 
 ## Queue — exactly three tasks
 
-1. Check dated logs and claim COM_31.P:[0x3826,extent-pending) in the shared helper checkout; caller is +0x3818.
+1. Check dated logs and claim COM_31.P:[0x386C,extent-pending) in the shared helper checkout; caller is +0x3846.
 2. Continue the generated direct-call queue in priority order, reusing exact-alias evidence and preserving unknown or suspected vendor code until new provenance evidence changes ownership.
 3. For each close, update the queue journal, dated ledger, STATUS, STUCK, HANDOFF and exactly three PROGRESS lines; commit, verify a full-history bundle, import it into the canonical checkout, then verify both copies are synchronized.
 
@@ -47,7 +47,7 @@ A read-only GPT-6 Luna medium audit resolved the `COM_10.P +0x102` candidate bou
 
 ## Active dispatch
 
-The generated queue now returns COM_31.P:[0x3826,extent-pending) as a direct-call target, caller +0x3818, ownership unknown, priority 70 and zero parks. COM_31.P +0x3784 closed DEDUP_SKIPPED as an exact alias of the screened 162-byte state dispatcher; its caller and internal calls add no ownership evidence.
+The generated queue now returns COM_31.P:[0x386C,extent-pending) as a direct-call target, caller +0x3846, ownership unknown, priority 70 and zero parks. COM_31.P +0x3826 closed DEDUP_SKIPPED as an exact alias of the screened 70-byte table-walk helper; its caller and internal calls add no ownership evidence.
 
 ## 2026-11-28 reviewed queue update
 
@@ -797,3 +797,7 @@ COM_31.P [0x325C,0x3296) is a 58-byte exact alias of COM_20.P and COM_30.P +0x32
 ## 2026-11-29 queue follow-up - COM_31 +3784
 
 COM_31.P [0x3784,0x3826) is a 162-byte exact alias of COM_20/21/22.P +0x3784 (SHA-256 65782d870b5b6d50e4343cf56b4e609700a417487833f967d503032bb420d136). Caller +0x008C is JSR(PC); internal BSR.W calls at +0x3804/+0x3818 target +0x3874/+0x3826; RTS exits are +0x3796/+0x3824. The prior 34-copy scan applies. It closed DEDUP_SKIPPED with zero parks. Next: COM_31.P +0x3826 (caller +0x3818); check dated logs before claiming.
+
+## 2026-11-29 queue follow-up - COM_31 +3826
+
+COM_31.P [0x3826,0x386C) is a 70-byte exact alias of COM_20/30.P +0x3826 and SRUN_A.P [0x4B6E,0x4BB4) (SHA-256 a80ab5bde5e179852c7d154d3b362837545e919160f7ee136d8be1a94bde10cc). Caller +0x3818 is BSR.W; the body has 18 instructions, BNE.W +0x3842 to +0x384A, internal BSR.W +0x3846 to +0x386C, and RTS +0x386A. COM_31 inventory identity and the prior 35-copy scan were verified. It closed DEDUP_SKIPPED with zero parks and no new authorship evidence. Next: COM_31.P +0x386C (caller +0x3846); check dated logs before claiming.
