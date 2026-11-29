@@ -757,3 +757,7 @@ COM_21.P +0x0224 was closed as DEDUP_SKIPPED with zero parks. Its 30-byte range 
 ## 2026-11-29 queue follow-up - COM_30 +90A8
 
 `COM_30.P [0x90A8,0x90D6)` is byte-identical to the 46-byte reset helper in COM_20/21/22.P +0x90A8 and `SRUN_A.P [0x4E34,0x4E62)` (SHA-256 `98c74709841519ed62f56d575bf4691d8c0898fcb94cdd8a6aa3231f5f422170`). Caller +0x9072 is JSR(PC); the 17-instruction body returns at +0x90D4. COM_30 inventory identity and prior COM_20/21/22 alias scans were verified. It closed `DEDUP_SKIPPED` with zero parks. Next: `COM_31.P +0x0102` (caller +0x0030); check dated logs before claiming.
+
+## 2026-11-29 queue follow-up - COM_31 +0102
+
+COM_31.P [0x0102,0x0122) is byte-identical to the 32-byte COM interrupt handler at COM_10.P +0x0102 (SHA-256 2cd3d5a0f7b9d04385ca9c10cc05a934b580e1524dc58b77b65f7800fda05c90). Caller +0x0030 is BSR.W; seven instructions end at RTS +0x0120. The 48,384-byte COM_31 file hash matches inventory. The previous scan found 30 exact COM bodies and 40 aligned seven-instruction templates; no occurrence was found in SRUN_A/M/S/X. The attempt closed DEDUP_SKIPPED with zero parks and no new ownership evidence. Next: COM_31.P +0x0122 (caller +0x0040); check dated logs before claiming.
