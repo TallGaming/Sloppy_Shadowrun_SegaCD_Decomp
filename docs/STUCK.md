@@ -233,3 +233,6 @@ Alias disposition (2026-11-28): COM_14.P [0x3B7E,0x3BE8) is byte-identical to CO
 
 
 Alias disposition (2026-11-28): COM_14.P [0x9004,0x9036) is byte-identical to COM_10.P, COM_11.P, COM_12.P and COM_13.P at +0x9004 and SRUN_A.P [0x4D90,0x4DC2) (50 bytes; SHA-256 e187642c787b84c65f9e39aa1d477c5b219e8eb6d01c43aa49581271b0ba7e88). Absolute JSRs at +0x92/+0xC6 map to the overlay under base $FF0000; BSR.W +0x2D74 is also a caller; RTS +0x9034 ends the helper. Attempt 20261128-com14-9004-luna6m-01 closed DEDUP_SKIPPED with zero parks; supplier remains unresolved.
+
+
+Alias disposition (2026-11-28): COM_14.P [0x9054,0x906A) is byte-identical to COM_10.P, COM_11.P, COM_12.P and COM_13.P at +0x9054 and SRUN_A.P [0x4DE0,0x4DF6) (22 bytes; SHA-256 0016c5f3a9cc9b117dd45f647eb5ba14b45ebc0e2ca3526ff2bec866f821f682). Caller +0x0116 maps through overlay base $FF0000; tail JMP $FFE000 exits the trampoline. Attempt 20261128-com14-9054-luna6m-01 closed DEDUP_SKIPPED with zero parks; supplier remains unresolved.
