@@ -886,3 +886,7 @@ COM_34.P [0x0122,0x01EE) is a 204-byte exact copy of the operand variant previou
 ## 2026-11-29 queue follow-up - COM_34 +0224
 
 COM_34.P [0x0224,0x0242) is a 30-byte exact alias of the screened poll helper at +0x0224 in COM_30/31/32/33.P and SRUN_A.P +0x053A (SHA-256 7a95cf1b1c46d62b3f261c86f3df627a15f084c9e53ffc2205cc1edda1857d12). Eight callers were verified: +0x004C JSR(PC), +0x016C/+0x2D78/+0x2D7C/+0x2D80/+0x2D84/+0x2D9E/+0x2DC2 BSR.W. The BEQ loop returns to +0x0230; RTS is +0x0240. COM_34 inventory identity matches, and the prior 34-location scan applies. It closed DEDUP_SKIPPED with zero parks and no new attribution. Next: COM_34.P +0x157C (caller +0x0178); check dated logs before claiming.
+
+## 2026-11-29 queue follow-up - COM_34 +157C
+
+COM_34.P [0x157C,0x15AA) is a 46-byte exact alias of the screened COM helper at +0x157C in COM_30/31/33.P and SRUN_A.P [0x1910,0x193E) (SHA-256 ba46843bd875b5ac42efa4b53ba8d363f5bf08856d3aca198084c9c814eafa31). Caller +0x0178 is BSR.W; nine instructions include DBRA +0x158E back to +0x158C and RTS +0x15A8. COM_34 inventory identity matches. The prior 33-body scan applies; it closed DEDUP_SKIPPED with zero parks and no new attribution. Next: COM_34.P +0x15AA (84 callers); check dated logs before claiming.

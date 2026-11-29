@@ -809,3 +809,6 @@ Alias disposition (2026-11-29): COM_34.P [0x0122,0x01EE) is byte-identical to th
 
 
 Alias disposition (2026-11-29): COM_34.P [0x0224,0x0242) is byte-identical to the 30-byte poll helper in COM_30/31/32/33.P +0x0224 and SRUN_A.P +0x053A (SHA-256 7a95cf1b1c46d62b3f261c86f3df627a15f084c9e53ffc2205cc1edda1857d12). Eight callers, BEQ loop and RTS +0x0240 were verified; the earlier 34-location scan already covers this body. Attempt 20261129-com34-0224-luna6m-01 closed DEDUP_SKIPPED with zero parks; ownership remains unresolved and no new attribution was found.
+
+
+Alias disposition (2026-11-29): COM_34.P [0x157C,0x15AA) is byte-identical to the 46-byte helper in COM_30/31/33.P +0x157C and SRUN_A.P [0x1910,0x193E) (SHA-256 ba46843bd875b5ac42efa4b53ba8d363f5bf08856d3aca198084c9c814eafa31). Caller +0x0178 is BSR.W; DBRA loop and RTS +0x15A8 were verified. The earlier 33-body scan applies. Attempt 20261129-com34-157c-luna6m-01 closed DEDUP_SKIPPED with zero parks; ownership remains unresolved and no new attribution was found.
