@@ -1981,3 +1981,9 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State - COM_40.P [0x0102,0x0122) closed DEDUP_SKIPPED; zero parks; game-authored matches remain 17.
 - Evidence - Its 32-byte startup handler matches screened COM copies; caller, three calls, SR restore, RTS and inventory were verified.
 - Next - Check dated logs for COM_40.P +0x0122 (caller +0x0040) before dispatch; ownership remains unresolved.
+
+## 2026-11-29 COM_40 +0x0122 alias disposition
+
+- State - COM_40.P [0x0122,0x01EE) closed DEDUP_SKIPPED; zero parks; game-authored matches remain 17.
+- Evidence - Its common 204-byte body matches COM_10/30 and differs from the COM_22/34 operand variant; caller, RTS and inventory were verified.
+- Next - Check dated logs for COM_40.P +0x0224 (eight callers) before dispatch; ownership remains unresolved.

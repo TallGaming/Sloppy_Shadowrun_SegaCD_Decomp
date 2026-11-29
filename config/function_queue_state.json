@@ -7169,6 +7169,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_40.P:[0x122,extent-pending)": {
+      "approach": "GPT-6 Luna medium verification of 204-byte body/hash, COM22/34 operand-variant distinction, caller, RTS and inventory against prior attribution review",
+      "at": "2026-11-29T08:36:31-05:00",
+      "attempt_id": "20261129-com40-0122-luna6m-01",
+      "canonical_target_sha256": "b70bc2185edf70cdcfbae5d6ec83e651f3f0df3364b04cd196caf62bd1e6d903",
+      "claimed_at": "2026-11-29T08:35:55-05:00",
+      "dedup_key": "9ffa9d3bb8de28b13a488bac59ffece478de89cd9fa7069e8d126b85d0b2f6f2",
+      "event": "CLOSE",
+      "evidence": "GPT-6 Luna medium helper and lead verified COM_40.P [0x0122,0x01EE): 204 bytes, SHA-256 b70bc2185edf70cdcfbae5d6ec83e651f3f0df3364b04cd196caf62bd1e6d903, exact COM_10/30. COM_40 inventory length 48,384 and full SHA-256 186c4f38bdfcef029c4806444cb7a40db1ba2953c1307f8e25a29109870b31ac matches. Caller +0x40 bytes 61 00 00 E0 is BSR.W; 31 instructions end RTS +0x1EC. COM_22/34 contain the separate operand variant (hash 41f10cbfdd3fb55d9f031793e598dee00d9e7e9f6df83756c33f005d83552897; one operand byte differs at +0x141); COM_40 is the common-body hash. Earlier attribution decision applies; this copy adds no ownership evidence or source match. Zero parks.",
+      "evidence_digest": "41920451be6d56be2ace1749bf7817925103086ba6bb0b0daecfb6c73a9203fb",
+      "function_id": "COM_40.P:[0x122,extent-pending)",
+      "hypothesis": "com40-0122-common-com-setup-alias-covered",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
