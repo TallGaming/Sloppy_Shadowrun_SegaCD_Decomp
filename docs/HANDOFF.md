@@ -2,7 +2,7 @@
 
 ## Current checkpoint
 
-The dated ledger and [agent.md](../agent.md) track the current function-matching exercise. As of 2026-11-29, seventeen post-pilot functions have passed the static integrated gate. The generated direct-call queue contains 948 entries. The latest COM_35.P +0x90A8 screen was DEDUP_SKIPPED, leaving 17 authored matches and zero parks; next is COM_40.P +0x0102 (caller +0x0030), with ownership unresolved. The adjacent `SRUN_X.P [0x1C4,0x1D8)` is withheld: its 20-byte Word-RAM clear and complete six-instruction sequence recur in COM_10..COM_74, `SRUN_A.P+0x4A7C`, `SRUN_M.PRG+0x334/+0x608A` and `SRUN_X.P+0x31EE`. The five `SRUN_S.PRG` units are `[0x0166,0x18C)`, `[0x0216,0x238)`, `[0x0314,0x386)`, `[0x12D2,0x13A6)` and `[0x13A6,0x13F0)`; `[0x18C,0x19E)` is withheld because its complete clear-loop sequence is shared with `SRUN_M.PRG`. The four `SRUN_M.PRG` units are `[0x220,0x2D8)`, `[0x310,0x348)`, `[0x436,0x458)` and `[0x458,0x4F2)`. The adjacent `SRUN_A.P [0x1E78,0x1ED6)` transition routine is withheld because its instruction template recurs in 32 overlays and `SRUN_M.PRG`.
+The dated ledger and [agent.md](../agent.md) track the current function-matching exercise. As of 2026-11-29, seventeen post-pilot functions have passed the static integrated gate. The generated direct-call queue contains 948 entries. The latest COM_40.P +0x0102 screen was DEDUP_SKIPPED, leaving 17 authored matches and zero parks; next is COM_40.P +0x0122 (caller +0x0040), with ownership unresolved. The adjacent `SRUN_X.P [0x1C4,0x1D8)` is withheld: its 20-byte Word-RAM clear and complete six-instruction sequence recur in COM_10..COM_74, `SRUN_A.P+0x4A7C`, `SRUN_M.PRG+0x334/+0x608A` and `SRUN_X.P+0x31EE`. The five `SRUN_S.PRG` units are `[0x0166,0x18C)`, `[0x0216,0x238)`, `[0x0314,0x386)`, `[0x12D2,0x13A6)` and `[0x13A6,0x13F0)`; `[0x18C,0x19E)` is withheld because its complete clear-loop sequence is shared with `SRUN_M.PRG`. The four `SRUN_M.PRG` units are `[0x220,0x2D8)`, `[0x310,0x348)`, `[0x436,0x458)` and `[0x458,0x4F2)`. The adjacent `SRUN_A.P [0x1E78,0x1ED6)` transition routine is withheld because its instruction template recurs in 32 overlays and `SRUN_M.PRG`.
 
 Runtime tracing corrected the SRUN_S load mapping: the exact 16 KiB image is at Sub Program-RAM `$010000`, not `$000000`, after Genesis Plus GX's 16-bit word swap. The bounded natural run entered `$010000` at frame 892, `$010314` at 1091 and `$0112D2` at 18895; the `$0113A6` cold-path tile expander was not reached and remains runtime-unobserved. Static exactness for `[0x13A6,0x13F0)` is unchanged. The following paragraph records the foundational milestone and earlier library audit.
 
@@ -10,7 +10,7 @@ Full static and natural runtime gates are committed as `551ddd6`, with verified 
 
 ## Queue — exactly three tasks
 
-1. Check dated logs and claim COM_40.P:[0x0102,extent-pending) in the shared helper checkout; caller is +0x0030.
+1. Check dated logs and claim COM_40.P:[0x122,extent-pending) in the shared helper checkout; caller is +0x0040.
 2. Continue the generated direct-call queue in priority order, reusing exact-alias evidence and preserving unknown or suspected vendor code until new provenance evidence changes ownership.
 3. For each close, update the queue journal, dated ledger, STATUS, STUCK, HANDOFF and exactly three PROGRESS lines; commit, verify a full-history bundle, import it into the canonical checkout, then verify both copies are synchronized.
 
@@ -1044,3 +1044,7 @@ COM_35.P [0x906A,0x90A8) is a 62-byte exact alias of the screened Z80 loader (SH
 ## 2026-11-29 queue follow-up - COM_35 +90A8
 
 COM_35.P [0x90A8,0x90D6) is a 46-byte exact alias of the screened Z80 reset helper (SHA-256 98c74709841519ed62f56d575bf4691d8c0898fcb94cdd8a6aa3231f5f422170), matching COM_30/31/32/33/34.P and SRUN_A.P [0x4E34,0x4E62). COM_35 inventory and caller +0x9072 JSR(PC) were verified. Seventeen instructions write 0 then $0100 to $A11200 with 14 NOPs between and return at +0x90D4. Prior cross-image screen applies; no new ownership evidence. DEDUP_SKIPPED, zero parks; game-authored match count remains 17. Next: COM_40.P +0x0102 (caller +0x0030); check dated logs before claiming.
+
+## 2026-11-29 queue follow-up - COM_40 +0102
+
+COM_40.P [0x0102,0x0122) is a 32-byte exact alias of the screened startup handler (SHA-256 2cd3d5a0f7b9d04385ca9c10cc05a934b580e1524dc58b77b65f7800fda05c90), matching COM_10/11/12/13/14/20/21/22/30/31/32/33/34.P. COM_40 inventory identity and caller +0x0030 BSR.W match. Seven instructions call +0x3B40/+0x2E54 and $FF9054, restore SR and return at +0x0120. Prior survey found 30 exact COM bodies/40 aligned templates; no SRUN occurrence. No new provenance. DEDUP_SKIPPED, zero parks; game-authored match count remains 17. Next: COM_40.P +0x0122 (caller +0x0040); check dated logs before claiming.
