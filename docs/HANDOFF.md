@@ -10,7 +10,7 @@ Full static and natural runtime gates are committed as `551ddd6`, with verified 
 
 ## Queue — exactly three tasks
 
-1. Check dated logs and claim `COM_21.P:[0x3826,extent-pending)` in the shared helper checkout; listed caller is +0x3818.
+1. Check dated logs and claim `COM_21.P:[0x386C,extent-pending)` in the shared helper checkout; listed caller is +0x3846.
 2. Continue the generated direct-call queue in priority order, reusing exact-alias evidence and preserving unknown or suspected vendor code until new provenance evidence changes ownership.
 3. For each close, update the queue journal, dated ledger, STATUS, STUCK, HANDOFF and exactly three PROGRESS lines; commit, verify a full-history bundle, import it into the canonical checkout, then verify both copies are synchronized.
 
@@ -391,3 +391,7 @@ COM_21.P +0x0224 was closed as DEDUP_SKIPPED with zero parks. Its 30-byte range 
 ## 2026-11-28 queue follow-up
 
 `COM_21.P [0x3784,0x3826)` closed as `DEDUP_SKIPPED` with zero parks. Its 162-byte body (SHA-256 `65782d870b5b6d50e4343cf56b4e609700a417487833f967d503032bb420d136`) exactly matches COM_10.P through COM_14.P and COM_20.P at +0x3784. All 46 executable-candidate inventories match. Caller +0x008C is JSR(PC); internal BSR.W calls reach +0x3874 and +0x3826; RTS exits are +0x3796 and +0x3824. Ownership remains unresolved. Next candidate: COM_21.P +0x3826.
+
+## 2026-11-28 queue follow-up
+
+`COM_21.P [0x3826,0x386C)` closed as `DEDUP_SKIPPED` with zero parks. Its 70-byte table-walk helper (SHA-256 `a80ab5bde5e179852c7d154d3b362837545e919160f7ee136d8be1a94bde10cc`) exactly matches COM_10.P through COM_14.P and COM_20.P at +0x3826, plus SRUN_A.P `[0x4B6E,0x4BB4)`. All 46 executable-candidate inventories match. Caller +0x3818, BNE.W branch, internal call to adjacent +0x386C and RTS +0x386A were verified. Ownership remains unresolved. Next candidate: COM_21.P +0x386C.
