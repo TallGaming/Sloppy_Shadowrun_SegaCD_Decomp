@@ -10,7 +10,7 @@ Full static and natural runtime gates are committed as `551ddd6`, with verified 
 
 ## Queue — exactly three tasks
 
-1. Check dated logs and claim `COM_30.P:[0x3B7E,extent-pending)` in the shared helper checkout; caller is +0x0088.
+1. Check dated logs and claim `COM_30.P:[0x9004,extent-pending)` in the shared helper checkout; callers are +0x0092/+0x00C6/+0x2D74.
 2. Continue the generated direct-call queue in priority order, reusing exact-alias evidence and preserving unknown or suspected vendor code until new provenance evidence changes ownership.
 3. For each close, update the queue journal, dated ledger, STATUS, STUCK, HANDOFF and exactly three PROGRESS lines; commit, verify a full-history bundle, import it into the canonical checkout, then verify both copies are synchronized.
 
@@ -47,7 +47,7 @@ A read-only GPT-6 Luna medium audit resolved the `COM_10.P +0x102` candidate bou
 
 ## Active dispatch
 
-The generated queue now returns `COM_30.P:[0x3B7E,extent-pending)` as a direct-call target, caller +0x0088, ownership unknown, priority 70 and zero parks. The preceding `COM_30.P +0x3B40` attempt closed `DEDUP_SKIPPED` with zero parks after confirming an exact alias of a previously screened shared initializer; no new ownership evidence was found. Continue with the generated queue in priority order and preserve unknown or suspected vendor code until attribution evidence changes ownership.
+The generated queue now returns `COM_30.P:[0x9004,extent-pending)` as a direct-call target, callers +0x0092/+0x00C6/+0x2D74, ownership unknown, priority 70 and zero parks. The preceding `COM_30.P +0x3B7E` attempt closed `DEDUP_SKIPPED` with zero parks after confirming an exact alias of a previously screened COM routine; the nearby SRUN_A body is only similar. No ownership evidence changed. Continue with the generated queue in priority order and preserve unknown or suspected vendor code until attribution evidence changes ownership.
 
 ## 2026-11-28 reviewed queue update
 
@@ -737,3 +737,7 @@ COM_21.P +0x0224 was closed as DEDUP_SKIPPED with zero parks. Its 30-byte range 
 ## 2026-11-29 queue follow-up - COM_30 +3B40
 
 `COM_30.P [0x3B40,0x3B7E)` is byte-identical to the 62-byte initializer in COM_20/21/22.P +0x3B40 and `SRUN_A.P [0x30A6,0x30E4)` (SHA-256 `e79c050eecd09b092f199b5c29589b12c36663ba62ec97a8f025e750a3714121`). Callers +0x00B6/+0x0102/+0x017C are BSR.W to +0x3B40; BNE.B +0x3B4C targets +0x3B52; RTS is +0x3B7C. COM_30 inventory identity was verified; prior COM_20/21/22 attempts reuse the 34-copy scan. It closed `DEDUP_SKIPPED` with zero parks. Next: `COM_30.P +0x3B7E` (caller +0x0088); check dated logs before claiming.
+
+## 2026-11-29 queue follow-up - COM_30 +3B7E
+
+`COM_30.P [0x3B7E,0x3BE8)` is byte-identical to the 106-byte routine at COM_20/21/22.P +0x3B7E (SHA-256 `ffd89fc35a85e4dfa406444d929a576c2a4cecfdd51503744e32f1c82c30df5a`). The similar `SRUN_A.P +0x30E4` body is not byte-identical. The 27-instruction routine has caller +0x0088 JSR(PC), BNE/DBRA paths, indirect JSR +0x3BB6, BSR.W +0x3BC6 to +0x325C, and RTS +0x3BE6. The prior COM_20/21/22 scan covers this exact COM body. It closed `DEDUP_SKIPPED` with zero parks. Next: `COM_30.P +0x9004` (callers +0x0092/+0x00C6/+0x2D74); check dated logs before claiming.
