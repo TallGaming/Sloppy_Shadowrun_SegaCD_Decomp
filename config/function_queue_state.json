@@ -4247,6 +4247,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_24.P:[0x3980,extent-pending)": {
+      "approach": "Verify the corrected 58-byte COM_23 boundary/body/caller against COM_24; reuse prior 43-location signature scan",
+      "at": "2026-11-29T01:34:46-05:00",
+      "attempt_id": "20261129-com24-3980-luna6m-01",
+      "canonical_target_sha256": "2e175e80aa3619112e52c3a2b8912d8f5aeafd8c22d5f8d847090a6065932e81",
+      "claimed_at": "2026-11-29T01:34:19-05:00",
+      "dedup_key": "26780bb82dd21f57b2073a81317a2dc5334fc2504dae713b561da1c4c3500ca3",
+      "event": "CLOSE",
+      "evidence": "Lead Capstone and GPT-6 Luna medium helper independently verify COM_24.P [0x3980,0x39BA), 58 bytes, SHA-256 2e175e80aa3619112e52c3a2b8912d8f5aeafd8c22d5f8d847090a6065932e81, byte-identical to COM_23.P [0x3980,0x39BA) screened in attempt 20261129-com23-3980-luna6m-01. Prior exact-body scan found COM_23/24; aligned 18-instruction signature occurred at 43 starts, including SRUN_A/M/X. Caller +0x3042 is BSR.W. All 46 executable inventory lengths/hashes validate. RNG-like role remains an inference; no source/ownership attribution was added. DEDUP_SKIPPED, zero parks. Preserve bytes; no broad rescan/decompilation.",
+      "evidence_digest": "1b99a85618044c721efb6c16918c5151a3769f56b0727e70c8a7ecaa9511d03f",
+      "function_id": "COM_24.P:[0x3980,extent-pending)",
+      "hypothesis": "com24-3980-rng-helper-alias-dedup",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "COM_24.P:[0xAC,extent-pending)": {
       "approach": "Check prior COM_23 +0x00AC screening; verify actual COM_24 extent/hash, callers and all inventory hashes; reuse prior exact/signature scan",
       "at": "2026-11-29T01:01:37-05:00",
