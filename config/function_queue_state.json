@@ -3833,6 +3833,29 @@
       "result": "PARTIAL",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_23.P:[0x3F7C,extent-pending)": {
+      "approach": "Verify provisional window, caller and inventory; disassemble from +0x3F7C to true boundary; compare exact bytes and aligned signature across verified executable inputs",
+      "at": "2026-11-29T00:45:49-05:00",
+      "attempt_id": "20261129-com23-3f7c-luna6m-01",
+      "canonical_target_sha256": "c3c51615b67c32fa876738af542bafc1d0ba89fdf67439ba24fa36a8f404213b",
+      "claimed_at": "2026-11-29T00:45:03-05:00",
+      "dedup_key": "dc8ed9d2d2bfaadba4cd59ce67dcad76cac45f50d2e563e3cbbd3000530925b4",
+      "event": "CLOSE",
+      "evidence": "Boundary verified [0x3F7C,0x3F84), 8 bytes, SHA-256 c3c51615b67c32fa876738af542bafc1d0ba89fdf67439ba24fa36a8f404213b; MOVE.B D2,(A1,D3.W); MOVE.B D3,D2; RTS +0x3F82. Byte-identical to COM_22.P [0x386C,0x3874) in prior attempt 20261128-com22-386c-luna6m-01, which cites COM_21 scan. All 46 inventory lengths/hashes validate. Caller +0x3F56 BSR.W confirmed; this new caller adds no attribution. Exact alias previously screened; DEDUP_SKIPPED, zero parks, ownership unresolved; preserve bytes.",
+      "evidence_digest": "04091066e73fc2c3832854afdc8eb61876994fc430dd84edb63d4cbe5025e184",
+      "function_id": "COM_23.P:[0x3F7C,extent-pending)",
+      "hypothesis": "com23-3f7c-direct-entry-source-attribution",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "COM_23.P:[0xAC,extent-pending)": {
       "approach": "Verify 28-byte extent, three callers, exact overlays and inventory; compare aligned full-instruction signatures without decompiling",
       "at": "2026-11-28T23:53:15-05:00",

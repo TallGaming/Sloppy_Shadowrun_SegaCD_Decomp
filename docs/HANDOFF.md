@@ -10,7 +10,7 @@ Full static and natural runtime gates are committed as `551ddd6`, with verified 
 
 ## Queue — exactly three tasks
 
-1. Check dated logs and claim `COM_23.P:[0x3F7C,extent-pending)` in the shared helper checkout; caller is +0x3F56.
+1. Check dated logs and claim `COM_23.P:[0x3F84,extent-pending)` in the shared helper checkout; caller is +0x3F14.
 2. Continue the generated direct-call queue in priority order, reusing exact-alias evidence and preserving unknown or suspected vendor code until new provenance evidence changes ownership.
 3. For each close, update the queue journal, dated ledger, STATUS, STUCK, HANDOFF and exactly three PROGRESS lines; commit, verify a full-history bundle, import it into the canonical checkout, then verify both copies are synchronized.
 
@@ -569,3 +569,8 @@ COM_21.P +0x0224 was closed as DEDUP_SKIPPED with zero parks. Its 30-byte range 
 ## 2026-11-29 queue follow-up - +3F36
 
 `COM_23.P [0x3F36,0x3F7C)` closed `PARTIAL` at park 1. The 70-byte nested-loop table walker is exact only in COM_23/COM_24; its size signature occurs at 43 starts including SRUN_A/M/X. No source or ownership attribution was established. Continue with `COM_23.P +0x3F7C` (caller +0x3F56) after checking dated logs.
+
+
+## 2026-11-29 queue follow-up - +3F7C
+
+`COM_23.P [0x3F7C,0x3F84)` is byte-identical to the previously screened eight-byte COM_22 helper at +0x386C; it closed `DEDUP_SKIPPED` with zero parks. Its caller at +0x3F56 was verified and adds no attribution. Continue with `COM_23.P +0x3F84` (caller +0x3F14) after checking dated logs.

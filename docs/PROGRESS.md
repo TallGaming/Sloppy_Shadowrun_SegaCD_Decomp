@@ -1137,3 +1137,9 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State - `COM_23.P [0x3F36,0x3F7C)` closed `PARTIAL`; park count is one; game-authored matched count remains 17.
 - Evidence - 70-byte, 18-instruction nested-loop routine calls +0x3F7C; exact only in COM_23/COM_24, aligned size signature at 43 starts including SRUN_A/M/X. Source/ownership unresolved.
 - Next - Check dated logs and claim `COM_23.P +0x3F7C` (caller +0x3F56); revisit this partial only with attributable source or materially new runtime/caller evidence.
+
+
+## 2026-11-29 - COM_23 byte-helper alias at +3F7C
+- State - `COM_23.P [0x3F7C,0x3F84)` closed `DEDUP_SKIPPED`; zero parks; game-authored matched count remains 17.
+- Evidence - 8-byte helper is exact with COM_22 +0x386C and was previously screened; caller +0x3F56 confirmed, no new provenance.
+- Next - Check dated logs and claim `COM_23.P +0x3F84` (caller +0x3F14); revisit only with attributable source/supplier or materially new runtime/caller evidence.

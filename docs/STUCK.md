@@ -508,3 +508,6 @@ The 124-byte handler checks state, iterates 48 records from `$FFC800` or `$FFDF8
 ## 2026-11-29 - COM_23 +0x3F36 table-walker attribution pending (park 1)
 
 The 70-byte routine uses nested loops to process table entries, calls +0x3F7C and returns at +0x3F7A. Its exact body occurs only in COM_23/COM_24, while its aligned instruction-size signature appears at 43 starts including SRUN_A/M/X. No source-level match or attributable supplier was found. Preserve the bytes; retry only on attributable source/supplier or materially new runtime/caller evidence.
+
+
+Alias disposition (2026-11-29): `COM_23.P [0x3F7C,0x3F84)` is byte-identical to the screened COM_22.P helper `[0x386C,0x3874)` (8 bytes; SHA-256 `c3c51615b67c32fa876738af542bafc1d0ba89fdf67439ba24fa36a8f404213b`). Caller +0x3F56 BSR.W adds no provenance. Attempt `20261129-com23-3f7c-luna6m-01` closed `DEDUP_SKIPPED` with zero parks; ownership remains unresolved.
