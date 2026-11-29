@@ -10,7 +10,7 @@ Full static and natural runtime gates are committed as `551ddd6`, with verified 
 
 ## Queue — exactly three tasks
 
-1. Check dated logs and claim `COM_30.P:[0x2E54,extent-pending)` in the shared helper checkout; caller is +0x0112.
+1. Check dated logs and claim `COM_30.P:[0x2F7C,extent-pending)` in the shared helper checkout; callers are +0x003C/+0x0050/+0x0170/+0x2DA2.
 2. Continue the generated direct-call queue in priority order, reusing exact-alias evidence and preserving unknown or suspected vendor code until new provenance evidence changes ownership.
 3. For each close, update the queue journal, dated ledger, STATUS, STUCK, HANDOFF and exactly three PROGRESS lines; commit, verify a full-history bundle, import it into the canonical checkout, then verify both copies are synchronized.
 
@@ -705,3 +705,7 @@ COM_21.P +0x0224 was closed as DEDUP_SKIPPED with zero parks. Its 30-byte range 
 ## 2026-11-29 queue follow-up - COM_30 +2D12
 
 `COM_30.P [0x2D12,0x2D1A)` is byte-identical to the previously screened eight-byte constant helper in COM_10/11/12/13/14/20/21/22 and `SRUN_A.P [0x405A,0x4062)` (SHA-256 `8e1dec4fa78e295fe3627b1876b4242deb3f09fba37f7a8caaca7ffaddeed36e`). Prior scan found 35 copies; caller +0x000E is JSR(PC), and RTS is +0x2D18. All 46 executable inventory hashes/lengths match. It closed `DEDUP_SKIPPED` with zero parks. Next: `COM_30.P +0x2E54` (caller +0x0112); check dated logs before claiming.
+
+## 2026-11-29 queue follow-up - COM_30 +2E54
+
+`COM_30.P [0x2E54,0x2E76)` is byte-identical to the previously screened 34-byte COM setup routine at +0x2E54 in COM_10/11/12/13/14/20/21/22 (SHA-256 `45c23487f3cb41105e4710e6ceba2007dbf404e0bb4b2638c682395cebc95909`). Prior scans found 31 exact COM bodies and 43 aligned signatures, including COM_30; caller +0x0112 is BSR.W and RTS is +0x2E74. All 46 executable inventory hashes/lengths match. It closed `DEDUP_SKIPPED` with zero parks. Next: `COM_30.P +0x2F7C` (callers +0x003C/+0x0050/+0x0170/+0x2DA2); check dated logs before claiming.

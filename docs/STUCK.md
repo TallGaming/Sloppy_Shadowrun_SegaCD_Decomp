@@ -610,3 +610,6 @@ Alias disposition (2026-11-29): `COM_30.P [0x15AA,0x15DE)` is byte-identical to 
 
 
 Alias disposition (2026-11-29): `COM_30.P [0x2D12,0x2D1A)` is byte-identical to screened COM_10/11/12/13/14/20/21/22 +0x2D12 and `SRUN_A.P [0x405A,0x4062)` (8 bytes; SHA-256 `8e1dec4fa78e295fe3627b1876b4242deb3f09fba37f7a8caaca7ffaddeed36e`). Caller +0x000E is JSR(PC); `MOVE.L #$BD00,D0` returns at +0x2D18. Attempt `20261129-com30-2d12-luna6m-01` closed `DEDUP_SKIPPED` with zero parks; source remains unattributed.
+
+
+Alias disposition (2026-11-29): `COM_30.P [0x2E54,0x2E76)` is byte-identical to screened COM_10/11/12/13/14/20/21/22 +0x2E54 (34 bytes; SHA-256 `45c23487f3cb41105e4710e6ceba2007dbf404e0bb4b2638c682395cebc95909`); prior scan found 31 exact COM bodies and 43 aligned signatures including COM_30. Caller +0x0112 is BSR.W; RTS +0x2E74 ends the function. Attempt `20261129-com30-2e54-luna6m-01` closed `DEDUP_SKIPPED` with zero parks; ownership remains unresolved.
