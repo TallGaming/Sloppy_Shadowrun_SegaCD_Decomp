@@ -5904,6 +5904,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_33.P:[0x15AA,extent-pending)": {
+      "approach": "Verify exact 52-byte body/hash, JSR caller, branches, indirect dispatch and inventory against screened COM_30/31 and SRUN_A aliases; reuse prior 35-body/43-signature scan",
+      "at": "2026-11-29T05:49:55-05:00",
+      "attempt_id": "20261129-com33-15aa-luna6m-01",
+      "canonical_target_sha256": "958783b4c53c9ca4db0aa594d2507f671041374c362debd184a57bc08194827c",
+      "claimed_at": "2026-11-29T05:49:19-05:00",
+      "dedup_key": "94297a864ada7676e2eda85cc001463d8d0f98d9bf3375c170fe62256358b48d",
+      "event": "CLOSE",
+      "evidence": "Lead Capstone and GPT-6 Luna medium helper independently verify COM_33.P [0x15AA,0x15DE), 52 bytes, SHA-256 958783b4c53c9ca4db0aa594d2507f671041374c362debd184a57bc08194827c; exact aliases COM_10/11/12/13/14/20/21/22/30/31.P +0x15AA and SRUN_A.P [0x193E,0x1972). COM_33 full length/hash match inventory: 48,384 bytes, SHA-256 f12a256558dc1e9345f16ee8a2a46106eab578e372f997f3d2853db7210bf7d0. Caller +0x0084 is JSR(PC). BEQ.W +0x15B0 targets +0x15B6, bypassing RTS +0x15B4; BEQ.B +0x15DA returns to +0x15BC; the routine performs indirect dispatch through table +0x15DE and terminates with RTS +0x15DC. Prior COM_30 attempt 20261129-com30-15aa-luna6m-01 and COM_31 attempt 20261129-com31-15aa-luna6m-01 establish the 35-body/43-signature scan. Preserve unresolved COM_10 PARTIAL ownership. No discrepancy or new supplier evidence; current alias adds no ownership evidence, so DEDUP_SKIPPED with zero parks.",
+      "evidence_digest": "93347781c2dcd4b3dc03d37c1415a76d9b53a5d73f84f712920a6542ac1ae92f",
+      "function_id": "COM_33.P:[0x15AA,extent-pending)",
+      "hypothesis": "com33-15aa-shared-state-dispatcher-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "COM_33.P:[0x224,extent-pending)": {
       "approach": "Verify exact 30-byte body/hash, eight callers, BEQ loop, RTS and inventory against screened COM_30/31; reuse prior 34-location scan",
       "at": "2026-11-29T05:43:22-05:00",
