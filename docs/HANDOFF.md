@@ -10,7 +10,7 @@ Full static and natural runtime gates are committed as `551ddd6`, with verified 
 
 ## Queue — exactly three tasks
 
-1. Review the next candidate, `COM_13.P:[0x90A8,extent-pending)`, after checking dated logs; claim it in the shared helper checkout before analysis. Queue evidence lists caller +0x9072; ownership is unknown.
+1. Review the next candidate, `COM_14.P:[0x102,extent-pending)`, after checking dated logs; claim it in the shared helper checkout before analysis. Queue evidence lists caller +0x0030; ownership is unknown.
 2. Continue ownership triage for unknown/shared candidates using only new evidence; preserve suspected vendor or unattributed bytes and do not decompile them. Reuse prior scans when exact aliases are already established.
 3. For every close, update the queue journal, dated ledger, STATUS, STUCK, HANDOFF and the three-line PROGRESS entry; checkpoint and verify a full-history bundle, import it into the canonical checkout, then sync the state back to the shared helper checkout. Run build/reintegration gates only for an actual MATCH or when the workflow requires them.
 
@@ -47,7 +47,7 @@ A read-only GPT-6 Luna medium audit resolved the `COM_10.P +0x102` candidate bou
 
 ## Active dispatch
 
-The queue currently returns `COM_13.P:[0x90A8,extent-pending)` with ownership unknown, priority 70, and caller +0x9072. Check dated logs and claim it in the shared helper checkout before analysis. The latest closed candidate is `COM_13.P +0x906A`, an exact 62-byte alias of the screened COM polling routine; preserve bytes pending attribution and do not decompile.
+The queue currently returns `COM_14.P:[0x102,extent-pending)` with ownership unknown, priority 70, and caller +0x0030. Check dated logs and claim it in the shared helper checkout before analysis. The latest closed candidate is `COM_13.P +0x90A8`, a corrected 46-byte alias of the screened COM/SRUN helper. Preserve bytes pending attribution; do not decompile.
 
 ## 2026-11-28 reviewed queue update
 

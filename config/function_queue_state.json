@@ -1782,6 +1782,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "Capstone 5.0.7; M68K big-endian static byte comparison"
     },
+    "COM_13.P:[0x90A8,extent-pending)": {
+      "approach": "Confirm corrected extent/hash, exact aliases, PC-relative caller, return boundary and inventories; reuse prior scan without source edits or decompilation.",
+      "at": "2026-11-28T19:54:15-05:00",
+      "attempt_id": "20261128-com13-90a8-luna6m-01",
+      "canonical_target_sha256": "2e389aa9bd65266d8c5e9662e3341c7177d401d5c76dcdc470989d2e1d4d8c0c",
+      "claimed_at": "2026-11-28T19:53:32-05:00",
+      "dedup_key": "41b341b6be866f26bc2105e3faf608aeca96e52e32e83e498893eeacd8305dfd",
+      "event": "CLOSE",
+      "evidence": "Claim target was the EOF provisional window [0x90A8,0xBD00), 11352 bytes, SHA-256 2e389aa9bd65266d8c5e9662e3341c7177d401d5c76dcdc470989d2e1d4d8c0c; corrected function extent is [0x90A8,0x90D6), 46 bytes, SHA-256 98c74709841519ed62f56d575bf4691d8c0898fcb94cdd8a6aa3231f5f422170. Lead and GPT-6 Luna medium helper independently verified exact equality with COM_10/11/12.P and SRUN_A.P [0x4E34,0x4E62); all five extracted module sizes and inventory hashes match. Capstone decodes 17 instructions ending in RTS +0x90D4; caller +0x9072 is JSR(PC) to +0x90A8. Reuses prior alias attempt 20261128-com12-90a8-luna6m-01 and prior scan. DEDUP_SKIPPED, zero parks, no broad rescan, source edit or decompilation; provenance remains unresolved and bytes are preserved.",
+      "evidence_digest": "c9a85eed2c475778b2cdfbb41e2ed7063bd37f68b3eb7d26441a6554bb7f77bd",
+      "function_id": "COM_13.P:[0x90A8,extent-pending)",
+      "hypothesis": "COM_13.P +0x90A8 is the same bounded 46-byte shared routine already confirmed in COM_10/11/12 and SRUN_A.P +0x4E34.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "Capstone 5.0.7; M68K big-endian static byte comparison"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",

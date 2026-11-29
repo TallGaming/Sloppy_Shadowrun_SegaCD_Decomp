@@ -193,3 +193,6 @@ Alias disposition (2026-11-28): COM_13.P [0x9054,0x906A) is byte-identical to CO
 
 
 Alias disposition (2026-11-28): COM_13.P [0x906A,0x90A8) is byte-identical to COM_10.P, COM_11.P and COM_12.P at the same range (62 bytes; SHA-256 3361b39047fb909035795c2a957671058f2d2a46565e302ee7553656f2f9a011). JSR +0x9072 calls adjacent +0x90A8; BTST.B +0x9076 and BNE.B +0x907E form a poll; RTS +0x90A6; caller +0x9054 is JSR PC-relative. Attempt 20261128-com13-906a-luna6m-01 closed DEDUP_SKIPPED with zero parks; supplier/authorship remains unresolved.
+
+
+Alias disposition (2026-11-28): COM_13.P [0x90A8,0x90D6) is byte-identical to COM_10.P, COM_11.P, COM_12.P at +0x90A8 and SRUN_A.P [0x4E34,0x4E62) (46 bytes; SHA-256 98c74709841519ed62f56d575bf4691d8c0898fcb94cdd8a6aa3231f5f422170). Its 17-instruction decode ends at RTS +0x90D4; caller +0x9072 is JSR PC-relative. Attempt 20261128-com13-90a8-luna6m-01 corrected the larger EOF window and closed DEDUP_SKIPPED with zero parks; provenance remains unresolved.

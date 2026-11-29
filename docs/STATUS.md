@@ -310,3 +310,6 @@ COM_13.P +0x9054 is an exact 22-byte alias of the screened COM routine in COM_10
 
 
 COM_13.P +0x906A is an exact 62-byte alias of the screened shared polling routine in COM_10.P, COM_11.P and COM_12.P at the same range (SHA-256 `3361b39047fb909035795c2a957671058f2d2a46565e302ee7553656f2f9a011`). Caller +0x9054 is JSR PC-relative; JSR +0x9072 targets adjacent +0x90A8; BTST.B +0x9076/BNE.B +0x907E poll the same address; RTS +0x90A6 ends this function. Attempt `20261128-com13-906a-luna6m-01` closed `DEDUP_SKIPPED`; match count remains 17 and park count remains zero. Preserve pending attribution evidence.
+
+
+COM_13.P +0x90A8 is an exact 46-byte alias of the screened shared routine in COM_10.P, COM_11.P and COM_12.P at the same range and SRUN_A.P +0x4E34 (SHA-256 `98c74709841519ed62f56d575bf4691d8c0898fcb94cdd8a6aa3231f5f422170`). Caller +0x9072 is JSR PC-relative and RTS +0x90D4 ends the function. Attempt `20261128-com13-90a8-luna6m-01` corrected the EOF provisional window to the 46-byte function and closed `DEDUP_SKIPPED`; match count remains 17 and park count remains zero. Preserve pending attribution evidence.
