@@ -803,3 +803,6 @@ Alias disposition (2026-11-29): COM_33.P [0x90A8,0x90D6) is byte-identical to th
 
 
 Alias disposition (2026-11-29): COM_34.P [0x0102,0x0122) is byte-identical to the screened 32-byte COM startup handler (SHA-256 2cd3d5a0f7b9d04385ca9c10cc05a934b580e1524dc58b77b65f7800fda05c90). Caller +0x0030 is BSR.W; internal calls +0x3B40/+0x2E54 and RTS +0x0120 were confirmed. Attempt 20261129-com34-0102-luna6m-01 closed DEDUP_SKIPPED with zero parks; no new provenance.
+
+
+Alias disposition (2026-11-29): COM_34.P [0x0122,0x01EE) is byte-identical to the COM_22 operand variant (SHA-256 41f10cbfdd3fb55d9f031793e598dee00d9e7e9f6df83756c33f005d83552897), and the earlier 46-input scan already identified the COM_34 copy. The one-byte address operand difference from the common COM initializer remains unresolved; attempt 20261129-com34-0122-luna6m-01 closed DEDUP_SKIPPED with no helper dispatch and zero parks.

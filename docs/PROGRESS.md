@@ -1722,3 +1722,9 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State - COM_34.P [0x0102,0x0122) closed DEDUP_SKIPPED; zero parks; game-authored matches remain 17.
 - Evidence - Its 32-byte startup handler matches screened COM overlays; caller, internal calls, RTS and inventory were verified.
 - Next - Check dated logs for COM_34.P +0x0122 (caller +0x0040) before dispatch; preserve unresolved ownership.
+
+## 2026-11-29 — COM_34 +0x0122 duplicate disposition
+
+- State - COM_34.P [0x0122,0x01EE) closed DEDUP_SKIPPED; zero parks; game-authored matches remain 17.
+- Evidence - The 204-byte body is the COM_22 operand variant already found in the 46-input scan; helper execution was skipped as equivalent; ownership remains unresolved.
+- Next - Check dated logs for COM_34.P +0x0224 (eight callers listed in HANDOFF) before dispatch; preserve the operand-variant note.
