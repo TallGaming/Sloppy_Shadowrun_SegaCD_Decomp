@@ -10,7 +10,7 @@ Full static and natural runtime gates are committed as `551ddd6`, with verified 
 
 ## Queue — exactly three tasks
 
-1. Check dated logs and claim `COM_30.P:[0x157C,extent-pending)` in the shared helper checkout; caller is +0x0178.
+1. Check dated logs and claim `COM_30.P:[0x15AA,extent-pending)` in the shared helper checkout; caller is +0x0084.
 2. Continue the generated direct-call queue in priority order, reusing exact-alias evidence and preserving unknown or suspected vendor code until new provenance evidence changes ownership.
 3. For each close, update the queue journal, dated ledger, STATUS, STUCK, HANDOFF and exactly three PROGRESS lines; commit, verify a full-history bundle, import it into the canonical checkout, then verify both copies are synchronized.
 
@@ -693,3 +693,7 @@ COM_21.P +0x0224 was closed as DEDUP_SKIPPED with zero parks. Its 30-byte range 
 ## 2026-11-29 queue follow-up - COM_30 +0224
 
 `COM_30.P [0x0224,0x0242)` is byte-identical to the previously screened 30-byte status-loop handler at COM_10/11/12/13/14/20/21/22 +0x0224 and `SRUN_A.P +0x053A` (SHA-256 `7a95cf1b1c46d62b3f261c86f3df627a15f084c9e53ffc2205cc1edda1857d12`). The prior scan found 34 exact/template locations. All eight direct callers and the BEQ loop/RTS boundary were verified; all 46 executable inventory hashes/lengths match. It closed `DEDUP_SKIPPED` with zero parks; ownership remains unresolved. Next: `COM_30.P +0x157C` (caller +0x0178); check dated logs before claiming.
+
+## 2026-11-29 queue follow-up - COM_30 +157C
+
+`COM_30.P [0x157C,0x15AA)` is byte-identical to the previously screened 46-byte state-copy helper in COM_10/11/12/13/14/20/21/22 and `SRUN_A.P [0x1910,0x193E)` (SHA-256 `ba46843bd875b5ac42efa4b53ba8d363f5bf08856d3aca198084c9c814eafa31`). The prior scan included 33 exact bodies, including COM_30. Caller +0x0178 is BSR.W; RTS is +0x15A8. All 46 executable inventory hashes/lengths match. It closed `DEDUP_SKIPPED` with zero parks. Next: `COM_30.P +0x15AA` (caller +0x0084); check dated logs before claiming.
