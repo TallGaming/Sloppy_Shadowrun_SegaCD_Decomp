@@ -470,3 +470,8 @@ The verified 46-byte table-copy helper is exact only in COM_23.P and COM_24.P; i
 ## 2026-11-29 - COM_23 +0x1824 dispatcher attribution pending (park 1)
 
 The verified 52-byte indirect dispatcher is exact only in COM_23/COM_24; its full instruction-size signature appears at 43 starts, including signature-only SRUN_A/M/X occurrences. No source-level match or attributable supplier was found. Do not repeat the coarse signature scan without new evidence. Retry on attributable source/supplier or materially new runtime/caller evidence; preserve the bytes pending that evidence.
+
+
+## 2026-11-29 - COM_23 +0x2FE6 memory-clear attribution pending (park 1)
+
+The 42-byte clear helper is exact at eight COM overlay positions. No human-readable source match or attributable supplier was found. Preserve the helper and do not repeat its exact-copy scan without new evidence. Retry on attributable source/supplier or materially new runtime/caller evidence.
