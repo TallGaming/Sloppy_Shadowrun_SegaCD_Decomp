@@ -709,3 +709,9 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State — 2026-11-28. `COM_14.P +0x0122` closed as `DEDUP_SKIPPED`; game-authored match count remains 17 and park count remains zero.
 - Evidence — Corrected `[0x0122,0x0224)` (258 bytes) to `[0x0122,0x01EE)` (204 bytes); SHA-256 `b70bc2185edf70cdcfbae5d6ec83e651f3f0df3364b04cd196caf62bd1e6d903`. Exact COM_10/11/12/13 alias; caller +0x0040, DBRA loop and RTS +0x01EC verified; prior 26-body/31-signature scan reused.
 - Next — Check dated logs and claim `COM_14.P +0x0224` in the shared helper checkout; queue lists eight callers.
+- State — 2026-11-28. `COM_14.P +0x0224` closed as `DEDUP_SKIPPED`; game-authored match count remains 17 and park count remains zero.
+- Evidence — `[0x0224,0x0242)` is a 30-byte exact alias of COM_10/11/12/13 and SRUN_A.P +0x053A; SHA-256 `7a95cf1b1c46d62b3f261c86f3df627a15f084c9e53ffc2205cc1edda1857d12`. All eight callers, six inventories, BEQ loop and RTS +0x0240 verified; prior scan reused.
+- Next — Check dated logs and claim `COM_14.P +0x15AA` in the shared helper checkout; queue lists caller +0x0084.
+- State — 2026-11-28. `COM_14.P +0x157C` closed as `DEDUP_SKIPPED`; game-authored match count remains 17 and park count remains zero.
+- Evidence — `[0x157C,0x15AA)` is a 46-byte exact alias of COM_10/11/12/13 and SRUN_A.P +0x1910; SHA-256 `ba46843bd875b5ac42efa4b53ba8d363f5bf08856d3aca198084c9c814eafa31`. Caller +0x0178 BSR.W and RTS +0x15A8 verified; six inventories match; prior 33-copy scan reused.
+- Next — Check dated logs and claim `COM_14.P +0x15AA` in the shared helper checkout; queue lists caller +0x0084.
