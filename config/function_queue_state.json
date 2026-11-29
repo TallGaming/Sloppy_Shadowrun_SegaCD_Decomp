@@ -7882,6 +7882,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_41.P:[0x3B40,extent-pending)": {
+      "approach": "GPT-6 Luna medium verification of exact 62-byte initializer/hash, three BSR.W callers, branch/DBRA loops, RTS and COM_41 inventory against prior aliases",
+      "at": "2026-11-29T10:21:49-05:00",
+      "attempt_id": "20261129-com41-3b40-luna6m-01",
+      "canonical_target_sha256": "e79c050eecd09b092f199b5c29589b12c36663ba62ec97a8f025e750a3714121",
+      "claimed_at": "2026-11-29T10:21:11-05:00",
+      "dedup_key": "38e066302f3df56ab5d8921a288f270dae0bf31e3f925bcb9f95e5a249e2412a",
+      "event": "CLOSE",
+      "evidence": "GPT-6 Luna medium helper and lead verify COM_41.P [0x3B40,0x3B7E): 62 bytes, SHA-256 e79c050eecd09b092f199b5c29589b12c36663ba62ec97a8f025e750a3714121; exact COM_10/20/30/31/33/34/35/40 and SRUN_A.P [0x30A6,0x30E4) aliases. COM_41 inventory length 48,384 and SHA-256 61403a26ae382746d98e78cc2a8f814862cea9d2f80a732673d74c10d3795645. Callers +0xB6/+0x102/+0x17C are BSR.W to +0x3B40. Capstone confirms BNE.B +0x3B4C -> +0x3B52, DBRA +0x3B5C -> +0x3B5A and +0x3B72 -> +0x3B6A, RTS +0x3B7C. Prior 34-body/35-signature scan applies. No authorship/ownership change or discrepancy; shared initializer already screened; zero parks.",
+      "evidence_digest": "0f24ec5622b9f20089c8721ec9d9e2a3e5bab879526688952ebd74b2a82adb9a",
+      "function_id": "COM_41.P:[0x3B40,extent-pending)",
+      "hypothesis": "com41-3b40-shared-state-initializer-covered",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
