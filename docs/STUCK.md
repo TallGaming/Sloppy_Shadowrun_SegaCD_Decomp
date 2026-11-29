@@ -175,3 +175,6 @@ Alias disposition (2026-11-28): COM_13.P [0x3784,0x3826) is byte-identical to CO
 
 
 Alias disposition (2026-11-28): COM_13.P [0x386C,0x3874) is byte-identical to COM_10.P, COM_11.P and COM_12.P at +0x386C and SRUN_A.P [0x4BB4,0x4BBC) (8 bytes; SHA-256 c3c51615b67c32fa876738af542bafc1d0ba89fdf67439ba24fa36a8f404213b). It decodes MOVE.B, MOVE.B, RTS +0x3872; caller +0x3846 is BSR.W to the helper. Attempt 20261128-com13-386c-luna6m-01 closed DEDUP_SKIPPED with zero parks; supplier/authorship remains unresolved.
+
+
+Alias disposition (2026-11-28): COM_13.P [0x3874,0x39DA) is byte-identical to COM_10.P/COM_11.P/COM_12.P at +0x3874, SRUN_A.P [0x4BBC,0x4D22), SRUN_M.PRG +0x61CA and SRUN_X.P +0x332E (358 bytes; SHA-256 fe88380ae6af2f3cf751b47fb5969d811e0c3e6dfbe3c7178aeac171c3c8c370). The 107-instruction decode has RTS exits +0x38B6/+0x3904/+0x39D8; branches stay in range, +0x39DA begins another routine, and caller +0x3804 is BSR.W. Attempt 20261128-com13-3874-luna6m-01 closed DEDUP_SKIPPED with zero parks; supplier/authorship remains unresolved.
