@@ -5466,6 +5466,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_32.P:[0x15AA,extent-pending)": {
+      "approach": "Verify corrected 52-byte body/hash, COM_32 caller and branch/return paths against screened COM_31/SRUN_A aliases; reuse prior 35-body/43-signature scan",
+      "at": "2026-11-29T04:43:43-05:00",
+      "attempt_id": "20261129-com32-15aa-luna6m-01",
+      "canonical_target_sha256": "958783b4c53c9ca4db0aa594d2507f671041374c362debd184a57bc08194827c",
+      "claimed_at": "2026-11-29T04:43:10-05:00",
+      "dedup_key": "f7be568915cdd2bbad0ca211a06b28c90def4e05095c35e9398f87c455ab015a",
+      "event": "CLOSE",
+      "evidence": "Lead Capstone and GPT-6 Luna medium helper independently verified COM_32.P [0x15AA,0x15DE), 52 bytes, SHA-256 958783b4c53c9ca4db0aa594d2507f671041374c362debd184a57bc08194827c. Exact aliases are screened COM_30/31.P +0x15AA and SRUN_A.P [0x193E,0x1972); prior scan found 35 exact bodies and 43 aligned signatures. COM_32 full file length/hash match inventory. Caller +0x0084 is JSR(PC); BEQ.W +0x15B0 to +0x15B6 bypasses RTS +0x15B4, BEQ.B +0x15DA loops to +0x15BC, and RTS +0x15DC terminates. COM_10 ownership remains PARTIAL/unresolved; this copy adds no provenance. Zero parks, no broad rescan or decompilation.",
+      "evidence_digest": "b2704e5998d8d1e2f8d3d8c9c0bf2580fdcecacd46665cb029f4082b133d74a7",
+      "function_id": "COM_32.P:[0x15AA,extent-pending)",
+      "hypothesis": "com32-15aa-shared-dispatcher-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "COM_32.P:[0x224,extent-pending)": {
       "approach": "Verify corrected 30-byte body/hash, COM_32 callers and inventory against the previously screened shared poll loop; reuse prior 34-location exact/template scan and avoid broad rescan",
       "at": "2026-11-29T04:37:23-05:00",
