@@ -5512,6 +5512,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_32.P:[0x2D12,extent-pending)": {
+      "approach": "Verify eight-byte body/hash, COM_32 caller and inventory against screened COM_31/SRUN_A aliases; reuse prior 35-copy scan without broad rescan",
+      "at": "2026-11-29T04:46:23-05:00",
+      "attempt_id": "20261129-com32-2d12-luna6m-01",
+      "canonical_target_sha256": "8e1dec4fa78e295fe3627b1876b4242deb3f09fba37f7a8caaca7ffaddeed36e",
+      "claimed_at": "2026-11-29T04:45:52-05:00",
+      "dedup_key": "a014f42a3e103373546ff668da0aa3794b4fe845dc039ee139961eddcb0759f2",
+      "event": "CLOSE",
+      "evidence": "Lead Capstone and GPT-6 Luna medium helper independently verified COM_32.P [0x2D12,0x2D1A), eight bytes, SHA-256 8e1dec4fa78e295fe3627b1876b4242deb3f09fba37f7a8caaca7ffaddeed36e. Exact aliases are screened COM_30/31.P +0x2D12 and SRUN_A.P [0x405A,0x4062); prior 35-copy scan applies. COM_32 full length/hash match inventory. Caller +0x000E is JSR(PC); body is MOVE.L #$BD00,D0 and RTS +0x2D18. Zero parks; no new ownership evidence, broad rescan or decompilation.",
+      "evidence_digest": "db55e79e7e6d52ad5a68e54f6b598107ee5ef7b20372f60e8321dd039a2039b4",
+      "function_id": "COM_32.P:[0x2D12,extent-pending)",
+      "hypothesis": "com32-2d12-shared-constant-helper-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
