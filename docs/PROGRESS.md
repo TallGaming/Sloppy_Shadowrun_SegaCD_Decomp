@@ -1460,3 +1460,8 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State - COM_31.P [0x906A,0x90A8) closed DEDUP_SKIPPED; zero parks; game-authored matched count remains 17.
 - Evidence - 62-byte SHA-256 3361b39047fb909035795c2a957671058f2d2a46565e302ee7553656f2f9a011 matches COM_20/30. Caller, internal call, poll loop, RTS, inventory, and prior scan verified; SRUN_A/M/X are signature-only.
 - Next - Check dated logs and claim COM_31.P +0x90A8 (caller +0x9072); catalog has 948 entries and 17 accepted match entries.
+
+## 2026-11-29 - COM_31 +90A8 helper alias
+- State - COM_31.P [0x90A8,0x90D6) closed DEDUP_SKIPPED; zero parks; game-authored matched count remains 17.
+- Evidence - 46-byte SHA-256 98c74709841519ed62f56d575bf4691d8c0898fcb94cdd8a6aa3231f5f422170 matches COM_10/20/30 and SRUN_A. Caller, 17-instruction body, RTS, inventory, and prior scan verified.
+- Next - Check dated logs and claim COM_32.P +0x0102 (caller +0x0030); catalog has 948 entries and 17 accepted match entries.
