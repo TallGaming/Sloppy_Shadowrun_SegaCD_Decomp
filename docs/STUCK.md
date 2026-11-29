@@ -643,3 +643,6 @@ Alias disposition (2026-11-29): `COM_30.P [0x9004,0x9036)` is byte-identical to 
 
 
 Alias disposition (2026-11-29): `COM_30.P [0x9054,0x906A)` is byte-identical to the screened 22-byte trampoline in COM_20/21/22.P +0x9054 and SRUN_A.P [0x4DE0,0x4DF6) (SHA-256 `0016c5f3a9cc9b117dd45f647eb5ba14b45ebc0e2ca3526ff2bec866f821f682`). Caller +0x0116 is JSR `$FF9054`, mapped to +0x9054 under base `$FF0000`; internal JSRs, LEA and tail JMP `$FFE000` verified. Attempt `20261129-com30-9054-luna6m-01` closed `DEDUP_SKIPPED` with zero parks. Ownership remains unresolved.
+
+
+Alias disposition (2026-11-29): `COM_30.P [0x906A,0x90A8)` is byte-identical to the screened COM_20/21/22 helper +0x906A (62 bytes; SHA-256 `3361b39047fb909035795c2a957671058f2d2a46565e302ee7553656f2f9a011`). Caller +0x9054 is JSR(PC); internal JSR +0x9072 targets +0x90A8; BTST +0x9076/BNE +0x907E poll; RTS +0x90A6. SRUN_A/M/X occurrences are signature-only. Attempt `20261129-com30-906a-luna6m-01` closed `DEDUP_SKIPPED` with zero parks; ownership unresolved.

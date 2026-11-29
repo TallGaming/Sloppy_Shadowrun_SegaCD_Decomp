@@ -10,7 +10,7 @@ Full static and natural runtime gates are committed as `551ddd6`, with verified 
 
 ## Queue — exactly three tasks
 
-1. Check dated logs and claim `COM_30.P:[0x906A,extent-pending)` in the shared helper checkout; caller is +0x9054.
+1. Check dated logs and claim `COM_30.P:[0x90A8,extent-pending)` in the shared helper checkout; caller is +0x9072.
 2. Continue the generated direct-call queue in priority order, reusing exact-alias evidence and preserving unknown or suspected vendor code until new provenance evidence changes ownership.
 3. For each close, update the queue journal, dated ledger, STATUS, STUCK, HANDOFF and exactly three PROGRESS lines; commit, verify a full-history bundle, import it into the canonical checkout, then verify both copies are synchronized.
 
@@ -47,7 +47,7 @@ A read-only GPT-6 Luna medium audit resolved the `COM_10.P +0x102` candidate bou
 
 ## Active dispatch
 
-The generated queue now returns `COM_30.P:[0x906A,extent-pending)` as a direct-call target, caller +0x9054, ownership unknown, priority 70 and zero parks. The preceding `COM_30.P +0x9054` attempt closed `DEDUP_SKIPPED` with zero parks after confirming an exact alias of a previously screened overlay trampoline; no new ownership evidence was found. Continue with the generated queue in priority order and preserve unknown or suspected vendor code until attribution evidence changes ownership.
+The generated queue now returns `COM_30.P:[0x90A8,extent-pending)` as a direct-call target, caller +0x9072, ownership unknown, priority 70 and zero parks. The preceding `COM_30.P +0x906A` attempt closed `DEDUP_SKIPPED` with zero parks after confirming an exact COM-overlay helper alias; SRUN_A/M/X occurrences are signature-only. No ownership evidence changed. Continue with the generated queue in priority order and preserve unknown or suspected vendor code until attribution evidence changes ownership.
 
 ## 2026-11-28 reviewed queue update
 
@@ -749,3 +749,7 @@ COM_21.P +0x0224 was closed as DEDUP_SKIPPED with zero parks. Its 30-byte range 
 ## 2026-11-29 queue follow-up - COM_30 +9054
 
 `COM_30.P [0x9054,0x906A)` is byte-identical to the 22-byte trampoline in COM_20/21/22.P +0x9054 and `SRUN_A.P [0x4DE0,0x4DF6)` (SHA-256 `0016c5f3a9cc9b117dd45f647eb5ba14b45ebc0e2ca3526ff2bec866f821f682`). Caller +0x0116 is absolute JSR `$FF9054`, mapping to file offset +0x9054 under base `$FF0000`. The body executes JSR(PC) to +0x906A, JSR `$FFE010`, LEA `$A00008,A2`, then JMP `$FFE000`. COM_30 inventory identity and prior alias evidence are verified. It closed `DEDUP_SKIPPED` with zero parks. Next: `COM_30.P +0x906A` (caller +0x9054); check dated logs before claiming.
+
+## 2026-11-29 queue follow-up - COM_30 +906A
+
+`COM_30.P [0x906A,0x90A8)` is byte-identical to the 62-byte helper at COM_20/21/22.P +0x906A (SHA-256 `3361b39047fb909035795c2a957671058f2d2a46565e302ee7553656f2f9a011`). The caller at +0x9054 is JSR(PC); internal JSR +0x9072 targets +0x90A8; BTST +0x9076 and BNE +0x907E form the poll loop; RTS is +0x90A6. SRUN_A/M/X have aligned signature matches only, not exact bodies. COM_30 inventory identity and prior COM_20/21/22 audits were verified. It closed `DEDUP_SKIPPED` with zero parks. Next: `COM_30.P +0x90A8` (caller +0x9072); check dated logs before claiming.
