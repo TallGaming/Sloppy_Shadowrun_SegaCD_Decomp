@@ -873,3 +873,6 @@ COM_33.P [0x9054,0x906A) is a 22-byte exact alias of the screened COM load tramp
 ## 2026-11-29 queue follow-up - COM_33 +906A
 
 COM_33.P [0x906A,0x90A8) is a 62-byte exact alias of the screened COM Z80 loader helper at +0x906A (SHA-256 3361b39047fb909035795c2a957671058f2d2a46565e302ee7553656f2f9a011). Caller +0x9054 is JSR(PC); internal JSR +0x9072 reaches +0x90A8. The routine requests Z80 bus access, polls A11100, copies eight bytes from FF90D6 to A00000 and 0x1FF8 bytes from 0x220000, then returns at RTS +0x90A6. COM_33 inventory identity matches; SRUN_A/M/X are signature-only. Prior COM scan applies. It closed DEDUP_SKIPPED with zero parks and no new authorship evidence. Next: COM_33.P +0x90A8 (caller +0x9072); check dated logs before claiming.
+## 2026-11-29 queue follow-up - COM_33 +90A8
+
+COM_33.P [0x90A8,0x90D6) is a 46-byte exact alias of the screened Z80 reset helper in COM_10/20/30/31/32.P +0x90A8 and SRUN_A.P [0x4E34,0x4E62) (SHA-256 98c74709841519ed62f56d575bf4691d8c0898fcb94cdd8a6aa3231f5f422170). Caller +0x9072 is JSR(PC); 17 instructions write 0 then 0x0100 to A11200 with a 14-NOP delay, returning at RTS +0x90D4. COM_33 inventory identity matches; prior cross-image screens apply. It closed DEDUP_SKIPPED with zero parks and no new provenance. Next: COM_34.P +0x0102 (caller +0x0030); check dated logs before claiming.

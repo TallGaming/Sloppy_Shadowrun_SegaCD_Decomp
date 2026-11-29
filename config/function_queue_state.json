@@ -6249,6 +6249,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_33.P:[0x90A8,extent-pending)": {
+      "approach": "Verify exact 46-byte body/hash, caller, reset writes and inventory against screened COM_30/31/32 and SRUN_A aliases; reuse prior cross-image scan",
+      "at": "2026-11-29T06:35:34-05:00",
+      "attempt_id": "20261129-com33-90a8-luna6m-01",
+      "canonical_target_sha256": "98c74709841519ed62f56d575bf4691d8c0898fcb94cdd8a6aa3231f5f422170",
+      "claimed_at": "2026-11-29T06:35:02-05:00",
+      "dedup_key": "b2f19cf4981c20d58d62eb1f5a4ff1dfed4c0db2b3a1e8d9d6c7cc8df3e806ad",
+      "event": "CLOSE",
+      "evidence": "Lead Capstone and GPT-6 Luna medium helper independently verify COM_33.P [0x90A8,0x90D6), 46 bytes, SHA-256 98c74709841519ed62f56d575bf4691d8c0898fcb94cdd8a6aa3231f5f422170; exact aliases are screened COM_30/31/32.P +0x90A8 and SRUN_A.P [0x4E34,0x4E62). COM_33 full file is 48,384 bytes, SHA-256 f12a256558dc1e9345f16ee8a2a46106eab578e372f997f3d2853db7210bf7d0, matching inventory. Caller +0x9072 is JSR(PC). Seventeen instructions write 0 then 0x0100 to A11200 with a 14-NOP delay, and return at RTS +0x90D4. Prior COM_30/31/32 scans apply. No discrepancy or new provenance; zero parks, no broad rescan, source edit or decompilation.",
+      "evidence_digest": "99de2681532e3ee6eee4de63f13039dc943c86a6417ea97d5bf804ffa4d3a909",
+      "function_id": "COM_33.P:[0x90A8,extent-pending)",
+      "hypothesis": "com33-90a8-shared-z80-reset-helper-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
