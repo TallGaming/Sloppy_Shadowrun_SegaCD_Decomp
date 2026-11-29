@@ -1131,3 +1131,9 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State - `COM_23.P [0x3EBA,0x3F36)` closed `PARTIAL`; park count is one; game-authored matched count remains 17.
 - Evidence - 124-byte routine checks state, processes 48 records from `$FFC800` or `$FFDF80`, calls +0x3F84/+0x3F36, and returns. Exact body/signature only COM_23/COM_24; source and ownership unresolved.
 - Next - Check dated logs and claim `COM_23.P +0x3F36` (caller +0x3F28); revisit this partial only with attributable source or materially new runtime/caller evidence.
+
+
+## 2026-11-29 - COM_23 table walker at +3F36
+- State - `COM_23.P [0x3F36,0x3F7C)` closed `PARTIAL`; park count is one; game-authored matched count remains 17.
+- Evidence - 70-byte, 18-instruction nested-loop routine calls +0x3F7C; exact only in COM_23/COM_24, aligned size signature at 43 starts including SRUN_A/M/X. Source/ownership unresolved.
+- Next - Check dated logs and claim `COM_23.P +0x3F7C` (caller +0x3F56); revisit this partial only with attributable source or materially new runtime/caller evidence.

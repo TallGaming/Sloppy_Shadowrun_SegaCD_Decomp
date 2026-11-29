@@ -503,3 +503,8 @@ The 58-byte function at `[0x3980,0x39BA)` mixes `$FFB918`, substitutes `$2A6D365
 ## 2026-11-29 - COM_23 +0x3EBA table-handler attribution pending (park 1)
 
 The 124-byte handler checks state, iterates 48 records from `$FFC800` or `$FFDF80`, and calls +0x3F84/+0x3F36. Its exact body and full aligned instruction-size signature occur only in COM_23/COM_24. No source-level match or ownership attribution was found. Preserve the bytes; retry only on attributable source/supplier or materially new runtime/caller evidence.
+
+
+## 2026-11-29 - COM_23 +0x3F36 table-walker attribution pending (park 1)
+
+The 70-byte routine uses nested loops to process table entries, calls +0x3F7C and returns at +0x3F7A. Its exact body occurs only in COM_23/COM_24, while its aligned instruction-size signature appears at 43 starts including SRUN_A/M/X. No source-level match or attributable supplier was found. Preserve the bytes; retry only on attributable source/supplier or materially new runtime/caller evidence.

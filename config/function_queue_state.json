@@ -3810,6 +3810,29 @@
       "result": "PARTIAL",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_23.P:[0x3F36,extent-pending)": {
+      "approach": "Verify provisional window, caller and inventory; disassemble from +0x3F36 to true boundary; compare exact bytes and aligned signature across verified executable inputs",
+      "at": "2026-11-29T00:43:33-05:00",
+      "attempt_id": "20261129-com23-3f36-luna6m-01",
+      "canonical_target_sha256": "034498408f9fa82830336b0b43d09d162c68b0b6f15e953a2b250064b7b99395",
+      "claimed_at": "2026-11-29T00:42:29-05:00",
+      "dedup_key": "f57575030a92b11907e9c50488f650c4d0b31108830ca9d48c077113f9ea142a",
+      "event": "CLOSE",
+      "evidence": "Verified [0x3F36,0x3F7C), 70 bytes, SHA-256 034498408f9fa82830336b0b43d09d162c68b0b6f15e953a2b250064b7b99395. Eighteen instructions use nested DBRA loops (+0x3F5A to +0x3F4E; +0x3F5E to +0x3F4A), call +0x3F7C and return at +0x3F7A; BNE.W +0x3F52 to +0x3F5A. Caller +0x3F28 BSR.W. Helper and lead independently verify all 46 inventory lengths/hashes. Exact body only COM_23/COM_24 +0x3F36; full aligned instruction-size signature at 43 starts including SRUN_A/M/X. It resembles a table walker, but the pattern does not establish source or vendor. No source-level match or ownership attribution; preserve without decompilation. PARTIAL, park 1.",
+      "evidence_digest": "89c8f0c1ba6d86f0cab7e291e3627ff7c7e28872203cf9c49d6a111410ce34e6",
+      "function_id": "COM_23.P:[0x3F36,extent-pending)",
+      "hypothesis": "com23-3f36-direct-entry-source-attribution",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "PARTIAL",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "COM_23.P:[0xAC,extent-pending)": {
       "approach": "Verify 28-byte extent, three callers, exact overlays and inventory; compare aligned full-instruction signatures without decompiling",
       "at": "2026-11-28T23:53:15-05:00",
