@@ -2035,6 +2035,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_14.P:[0x3826,extent-pending)": {
+      "approach": "Verify known 70-byte extent [0x3826,0x386C), exact equality to screened COM_10/11/13 and SRUN_A.P +0x4B6E helper, caller +0x3818, RTS and six inventories; reuse prior 35-copy scan",
+      "at": "2026-11-28T20:37:41-05:00",
+      "attempt_id": "20261128-com14-3826-luna6m-01",
+      "canonical_target_sha256": "a80ab5bde5e179852c7d154d3b362837545e919160f7ee136d8be1a94bde10cc",
+      "claimed_at": "2026-11-28T20:37:04-05:00",
+      "dedup_key": "1402466383e7777ae5a0c076f8eca01546b6ea572ff73412614cc134572751f6",
+      "event": "CLOSE",
+      "evidence": "Verified [0x3826,0x386C), 70 bytes, SHA-256 a80ab5bde5e179852c7d154d3b362837545e919160f7ee136d8be1a94bde10cc; exact alias of COM_10/11/12/13.P same range and SRUN_A.P [0x4B6E,0x4BB4), prior attempts 20261128-com10-3826-dedup-01 and 20261128-com11-3826-luna6m-01. All six inventory hashes/lengths match. Capstone decodes 18 instructions; BNE.W +0x3842 stays in range; BSR.W +0x3846 calls adjacent +0x386C; RTS +0x386A. Caller +0x3818 is BSR.W. Prior 35-copy scan reused; ownership unresolved; preserve without decompilation. Zero parks.",
+      "evidence_digest": "25e7bd02faa875361858e56301eacb30fe969afd07d28b2d5e4f367cf6376280",
+      "function_id": "COM_14.P:[0x3826,extent-pending)",
+      "hypothesis": "com14-3826-exact-table-walk-helper-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
