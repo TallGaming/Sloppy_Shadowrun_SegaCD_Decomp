@@ -7813,6 +7813,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_41.P:[0x3826,extent-pending)": {
+      "approach": "GPT-6 Luna medium verification of exact 70-byte helper/hash, caller, branch and DBRA loops, nested BSR, RTS and inventory against prior aliases",
+      "at": "2026-11-29T10:12:15-05:00",
+      "attempt_id": "20261129-com41-3826-luna6m-01",
+      "canonical_target_sha256": "a80ab5bde5e179852c7d154d3b362837545e919160f7ee136d8be1a94bde10cc",
+      "claimed_at": "2026-11-29T10:11:41-05:00",
+      "dedup_key": "b76d6794e2c006447052df883c6a33498aec8834d01e71360c7d5c93dab2e226",
+      "event": "CLOSE",
+      "evidence": "GPT-6 Luna medium helper and lead verify COM_41.P [0x3826,0x386C): 70 bytes, SHA-256 a80ab5bde5e179852c7d154d3b362837545e919160f7ee136d8be1a94bde10cc; exact COM_33/34/40 copies. COM_41 inventory length 48,384 and SHA-256 61403a26ae382746d98e78cc2a8f814862cea9d2f80a732673d74c10d3795645. Caller +0x3818 bytes 61 00 00 0C BSR.W to +0x3826; nested +0x3846 bytes 61 00 00 24 BSR.W to +0x386C. Capstone confirms 18 instructions, BNE.W +0x3842 -> +0x384A, DBRA loops +0x384A -> +0x383E, +0x384E -> +0x383A, +0x3866 -> +0x385C, RTS +0x386A. Prior COM_40 screen and COM33/34 scan cover the helper; no ownership/source evidence or discrepancy; zero parks.",
+      "evidence_digest": "51725c0d18e6ee222bb42a1b34da17a0eeae74f162e9af8956decfa19168432a",
+      "function_id": "COM_41.P:[0x3826,extent-pending)",
+      "hypothesis": "com41-3826-shared-table-walk-helper-covered",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
