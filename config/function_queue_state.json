@@ -7583,6 +7583,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_41.P:[0x102,extent-pending)": {
+      "approach": "GPT-6 Luna medium verification of known 32-byte startup handler, caller, internal calls, RTS and inventory; reuse prior COM survey",
+      "at": "2026-11-29T09:35:18-05:00",
+      "attempt_id": "20261129-com41-0102-luna6m-01",
+      "canonical_target_sha256": "2cd3d5a0f7b9d04385ca9c10cc05a934b580e1524dc58b77b65f7800fda05c90",
+      "claimed_at": "2026-11-29T09:34:39-05:00",
+      "dedup_key": "05e37a6511106b646147faac965cf2ac2787e5d9ab08cc4b4111f538bc76311a",
+      "event": "CLOSE",
+      "evidence": "GPT-6 Luna medium helper and lead independently verify COM_41.P [0x0102,0x0122), 32 bytes, SHA-256 2cd3d5a0f7b9d04385ca9c10cc05a934b580e1524dc58b77b65f7800fda05c90; exact aliases COM_10/11/12/13/14/20/21/22/30/31/32/33/34/35/40.P +0x0102. COM_41 inventory length 48,384 and full SHA-256 61403a26ae382746d98e78cc2a8f814862cea9d2f80a732673d74c10d3795645 verified. Caller +0x30 is BSR.W to +0x0102. Seven instructions call +0x3B40, set SR, write $FFC3D2, call +0x2E54 and $FF9054, restore SR, RTS +0x0120. Prior survey found 30 exact COM bodies/40 aligned templates and no SRUN occurrence. No contradiction or new ownership/source evidence; no broad rescan or decompilation. Zero parks.",
+      "evidence_digest": "50ec6d5446799cae897f0da09c204db208f96c4defeb9497c5e6d71f3057ddb8",
+      "function_id": "COM_41.P:[0x102,extent-pending)",
+      "hypothesis": "com41-0102-shared-startup-handler-covered",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
