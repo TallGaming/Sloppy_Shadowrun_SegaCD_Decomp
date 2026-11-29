@@ -7054,6 +7054,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_35.P:[0x9004,extent-pending)": {
+      "approach": "GPT-6 Luna medium verification of exact 50-byte helper/hash, overlay call mapping and inventory against screened COM30/COM34 copies",
+      "at": "2026-11-29T08:20:49-05:00",
+      "attempt_id": "20261129-com35-9004-luna6m-01",
+      "canonical_target_sha256": "e187642c787b84c65f9e39aa1d477c5b219e8eb6d01c43aa49581271b0ba7e88",
+      "claimed_at": "2026-11-29T08:20:10-05:00",
+      "dedup_key": "5d80889b16ca7f61c986df79a80ea9ac54642d74c792e216756e2d0b81f2445b",
+      "event": "CLOSE",
+      "evidence": "GPT-6 Luna medium helper and lead verified COM_35.P [0x9004,0x9036): 50 bytes, SHA-256 e187642c787b84c65f9e39aa1d477c5b219e8eb6d01c43aa49581271b0ba7e88, identical to COM_30/31/33/34. COM_35 inventory length 48,384 and full SHA-256 6c87991814894a474c0f104eff978cfd0b3bf6fc171369a990ef622d6ba10ef4. Callers +0x92/+0xC6 use bytes 4E B9 00 FF 90 04 (absolute JSR $FF9004), mapping to +0x9004 under overlay base $FF0000; +0x2D74 bytes 61 00 62 8E are BSR.W to +0x9004. Eight instructions end RTS +0x9034. Prior COM_33/34 logs and 35-copy scan already cover the helper. No new ownership/source attribution or contradiction; ownership unresolved. Zero parks.",
+      "evidence_digest": "0903ac5a6f5048f63c2645bb66cfd0ecdcc59b5cbfbf790d70f413847493906f",
+      "function_id": "COM_35.P:[0x9004,extent-pending)",
+      "hypothesis": "com35-9004-shared-setup-helper-covered",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",

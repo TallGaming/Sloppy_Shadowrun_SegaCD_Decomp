@@ -1951,3 +1951,9 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State - COM_35.P [0x3B7E,0x3BE8) closed DEDUP_SKIPPED; zero parks; game-authored matches remain 17.
 - Evidence - Its 106-byte body/hash matches screened COM copies; caller, loops, indirect call, BSR, RTS and inventory were verified; SRUN_A is similar but non-identical.
 - Next - Check dated logs for COM_35.P +0x9004 (callers +0x0092/+0x00C6/+0x2D74) before dispatch; ownership remains unresolved.
+
+## 2026-11-29 COM_35 +0x9004 alias disposition
+
+- State - COM_35.P [0x9004,0x9036) closed DEDUP_SKIPPED; zero parks; game-authored matches remain 17.
+- Evidence - Its 50-byte helper matches screened COM copies; the two absolute JSR mappings, BSR caller, eight-instruction extent, RTS and inventory were verified.
+- Next - Check dated logs for COM_35.P +0x9054 (caller +0x0116) before dispatch; ownership remains unresolved.
