@@ -1014,3 +1014,8 @@ COM_35.P [0x3826,0x386C) is a 70-byte exact alias of the screened table-walk hel
 ## 2026-11-29 queue follow-up - COM_35 +386C
 
 COM_35.P [0x386C,0x3874) is an 8-byte exact alias of the screened indexed-copy helper (SHA-256 c3c51615b67c32fa876738af542bafc1d0ba89fdf67439ba24fa36a8f404213b), matching COM_10/30/31/33/34.P and SRUN_A.P [0x4BB4,0x4BBC). COM_35 inventory length and full hash match. Caller +0x3846 is BSR.W. The body copies D2 to (A1,D3.W), copies D3 into D2, and returns at +0x3872. Prior scan found 43 exact copies/45 templates. No new ownership evidence; DEDUP_SKIPPED, zero parks. Next: COM_35.P +0x3874 (caller +0x3804); check dated logs before claiming.
+
+
+## 2026-11-29 queue follow-up - COM_35 +3874
+
+COM_35.P [0x3874,0x39DA) is a 358-byte exact alias of the screened COM dispatcher (SHA-256 fe88380ae6af2f3cf751b47fb5969d811e0c3e6dfbe3c7178aeac171c3c8c370), matching COM_10/30/31/33/34.P, SRUN_A.P [0x4BBC,0x4D22), SRUN_M.PRG +0x61CA and SRUN_X.P +0x332E. COM_35 inventory length and full hash match. Caller +0x3804 is BSR.W. The body has 107 instructions, no internal BSR/JSR, and RTS exits +0x38B6/+0x3904/+0x39D8. Prior scan found 34 exact bodies/signatures. COM_10 provenance remains partial; no new ownership evidence. DEDUP_SKIPPED, zero parks. Next: COM_35.P +0x3B40 (callers +0x00B6/+0x0102/+0x017C); check dated logs before claiming.

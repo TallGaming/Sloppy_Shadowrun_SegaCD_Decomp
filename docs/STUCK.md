@@ -893,3 +893,6 @@ Alias disposition (2026-11-29): COM_35.P [0x3826,0x386C) exactly matches the 70-
 
 
 Alias disposition (2026-11-29): COM_35.P [0x386C,0x3874) exactly matches the eight-byte indexed-copy helper (SHA-256 c3c51615b67c32fa876738af542bafc1d0ba89fdf67439ba24fa36a8f404213b), including SRUN_A.P [0x4BB4,0x4BBC). Caller +0x3846 is BSR.W; body MOVE.B D2,(A1,D3.W); MOVE.B D3,D2; RTS +0x3872. Prior scan found 43 exact copies/45 templates. GPT-6 Luna medium attempt 20261129-com35-386c-luna6m-01 closed DEDUP_SKIPPED with zero parks; ownership remains unresolved.
+
+
+Alias disposition (2026-11-29): COM_35.P [0x3874,0x39DA) exactly matches the 358-byte COM dispatcher (SHA-256 fe88380ae6af2f3cf751b47fb5969d811e0c3e6dfbe3c7178aeac171c3c8c370), also found in SRUN_A.P [0x4BBC,0x4D22), SRUN_M.PRG +0x61CA and SRUN_X.P +0x332E. Caller +0x3804 is BSR.W; 107 instructions contain no internal BSR/JSR and exit via RTS +0x38B6/+0x3904/+0x39D8. Attempt 20261129-com35-3874-luna6m-01 closed DEDUP_SKIPPED with zero parks; COM_10 provenance remains partial.

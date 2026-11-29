@@ -6985,6 +6985,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_35.P:[0x3874,extent-pending)": {
+      "approach": "GPT-6 Luna medium verification of 358-byte body/hash, caller, RTS exits and lack of internal calls against prior scan",
+      "at": "2026-11-29T08:07:04-05:00",
+      "attempt_id": "20261129-com35-3874-luna6m-01",
+      "canonical_target_sha256": "fe88380ae6af2f3cf751b47fb5969d811e0c3e6dfbe3c7178aeac171c3c8c370",
+      "claimed_at": "2026-11-29T08:06:28-05:00",
+      "dedup_key": "cc95f37c1c585b03aa59718a510454e934bb6880caad7d2c5b60f7e81d6957c1",
+      "event": "CLOSE",
+      "evidence": "GPT-6 Luna medium helper and lead verified COM_35.P [0x3874,0x39DA): 358 bytes, SHA-256 fe88380ae6af2f3cf751b47fb5969d811e0c3e6dfbe3c7178aeac171c3c8c370. Exact aliases COM_10/30/31/33/34.P, SRUN_A.P +0x4BBC, SRUN_M.PRG +0x61CA, and SRUN_X.P +0x332E. COM_35 inventory length 48,384 and full SHA-256 6c87991814894a474c0f104eff978cfd0b3bf6fc171369a990ef622d6ba10ef4 verified. Caller +0x3804 bytes 61 00 00 6E is BSR.W. Capstone decodes 107 instructions, no internal BSR/JSR, RTS exits +0x38B6/+0x3904/+0x39D8. Prior scan found 34 exact bodies/signatures. No new ownership evidence or source match; COM_10 provenance remains partial. Zero parks.",
+      "evidence_digest": "3fcf0b7698c4d9abd2f0e88806120fa1756c6ee84422aec93760b07fa62213d2",
+      "function_id": "COM_35.P:[0x3874,extent-pending)",
+      "hypothesis": "com35-3874-shared-com-dispatcher-covered",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",

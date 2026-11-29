@@ -875,3 +875,6 @@ COM_21.P [0x90A8,0x90D6) is an exact 46-byte alias of the screened COM_10.P thro
 
 
 2026-11-29 queue status: COM_35.P [0x386C,0x3874) closed DEDUP_SKIPPED; zero parks. Its 8-byte indexed-copy helper (SHA-256 c3c51615b67c32fa876738af542bafc1d0ba89fdf67439ba24fa36a8f404213b) matches screened COM/SRUN_A copies. Caller, two copy instructions, RTS and inventory were verified by GPT-6 Luna medium and lead; prior scan found 43 exact copies/45 templates. No new ownership evidence. Game-authored matches remain 17; catalog entries 948, accepted coverage entries 17. Next: COM_35.P +0x3874, caller +0x3804; check dated logs before claim.
+
+
+2026-11-29 queue status: COM_35.P [0x3874,0x39DA) closed DEDUP_SKIPPED; zero parks. Its 358-byte dispatcher (SHA-256 fe88380ae6af2f3cf751b47fb5969d811e0c3e6dfbe3c7178aeac171c3c8c370) matches screened COM and SRUN_A/M/X copies. Caller, 107-instruction extent, lack of internal calls, three RTS exits and inventory were verified by GPT-6 Luna medium and lead; prior scan found 34 exact bodies/signatures. COM_10 provenance remains PARTIAL. No new ownership evidence. Game-authored matches remain 17; catalog entries 948, accepted coverage entries 17. Next: COM_35.P +0x3B40, three callers; check dated logs before claim.
