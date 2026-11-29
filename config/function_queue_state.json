@@ -7606,6 +7606,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_41.P:[0x122,extent-pending)": {
+      "approach": "GPT-6 Luna medium verification of 204-byte body/hash, caller, return boundary and inventory against prior overlay/variant evidence",
+      "at": "2026-11-29T09:39:05-05:00",
+      "attempt_id": "20261129-com41-0122-luna6m-01",
+      "canonical_target_sha256": "b70bc2185edf70cdcfbae5d6ec83e651f3f0df3364b04cd196caf62bd1e6d903",
+      "claimed_at": "2026-11-29T09:38:31-05:00",
+      "dedup_key": "6614ca578570245e55a6b23d6867bae6e2c2c8732bf7b99fba76819b223dc9cc",
+      "event": "CLOSE",
+      "evidence": "GPT-6 Luna medium helper and lead independently verify COM_41.P [0x0122,0x01EE), 204 bytes, SHA-256 b70bc2185edf70cdcfbae5d6ec83e651f3f0df3364b04cd196caf62bd1e6d903; exact match COM_10/30/40.P +0x0122. COM_22/34 are a distinct operand variant, hash 41f10cbfdd3fb55d9f031793e598dee00d9e7e9f6df83756c33f005d83552897, differing at +0x141. COM_41 inventory length 48,384 and full SHA-256 61403a26ae382746d98e78cc2a8f814862cea9d2f80a732673d74c10d3795645 verified. Caller +0x40 is BSR.W to +0x122; 31 instructions end at RTS +0x1EC. Prior 46-input attribution review applies. No discrepancy or new ownership/source evidence; no broad rescan or decompilation. Zero parks.",
+      "evidence_digest": "d15d713f020ac4a4bef2ad512bfb477e897c31194b04e21fe5e2a9fce441a49c",
+      "function_id": "COM_41.P:[0x122,extent-pending)",
+      "hypothesis": "com41-0122-shared-com-setup-covered",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
