@@ -6111,6 +6111,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_33.P:[0x3874,extent-pending)": {
+      "approach": "Verify exact 358-byte body/hash, caller, control-flow exits and inventory against screened COM_30/31/32 and SRUN_A/M/X aliases; reuse prior scan",
+      "at": "2026-11-29T06:18:27-05:00",
+      "attempt_id": "20261129-com33-3874-luna6m-01",
+      "canonical_target_sha256": "fe88380ae6af2f3cf751b47fb5969d811e0c3e6dfbe3c7178aeac171c3c8c370",
+      "claimed_at": "2026-11-29T06:17:53-05:00",
+      "dedup_key": "a125259a94a2abb5f44333b0957b9eea0333d1ed5c1566af25db83fdec6954cd",
+      "event": "CLOSE",
+      "evidence": "Lead Capstone and GPT-6 Luna medium helper independently verify COM_33.P [0x3874,0x39DA), 358 bytes, SHA-256 fe88380ae6af2f3cf751b47fb5969d811e0c3e6dfbe3c7178aeac171c3c8c370; exact aliases include screened COM_30/31/32.P +0x3874, SRUN_A.P +0x4BBC, SRUN_M.PRG +0x61CA and SRUN_X.P +0x332E. COM_33 full file is 48,384 bytes, SHA-256 f12a256558dc1e9345f16ee8a2a46106eab578e372f997f3d2853db7210bf7d0, matching inventory. Caller +0x3804 is BSR.W. Capstone decodes 107 instructions with RTS exits +0x38B6/+0x3904/+0x39D8 and no internal calls. Prior COM_30/31/32 records and cross-image scan apply. No discrepancy or new provenance; zero parks, no broad rescan, source edit or decompilation.",
+      "evidence_digest": "2b87bce29121733338b48d97f13806ae34c6934b68299702520cb5da2575db22",
+      "function_id": "COM_33.P:[0x3874,extent-pending)",
+      "hypothesis": "com33-3874-shared-overlay-dispatch-loop-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",

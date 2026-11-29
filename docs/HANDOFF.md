@@ -855,3 +855,6 @@ COM_33.P [0x3826,0x386C) is a 70-byte exact alias of the screened COM helper in 
 ## 2026-11-29 queue follow-up - COM_33 +386C
 
 COM_33.P [0x386C,0x3874) is an eight-byte exact alias of the screened byte-copy helper in COM_10/20/30/31/32.P +0x386C and SRUN_A.P [0x4BB4,0x4BBC) (SHA-256 c3c51615b67c32fa876738af542bafc1d0ba89fdf67439ba24fa36a8f404213b). Caller +0x3846 is BSR.W; instructions move D2 to indexed A1, copy D3 into D2, and RTS at +0x3872. COM_33 inventory identity matches, and the prior 43-copy/45-template scan applies. It closed DEDUP_SKIPPED with zero parks and no new attribution. Next: COM_33.P +0x3874 (caller +0x3804); check dated logs before claiming.
+## 2026-11-29 queue follow-up - COM_33 +3874
+
+COM_33.P [0x3874,0x39DA) is a 358-byte exact alias of the screened COM routine at +0x3874 and SRUN_A.P +0x4BBC, SRUN_M.PRG +0x61CA, and SRUN_X.P +0x332E (SHA-256 fe88380ae6af2f3cf751b47fb5969d811e0c3e6dfbe3c7178aeac171c3c8c370). Caller +0x3804 is BSR.W; Capstone decodes 107 instructions, no internal calls, and RTS exits +0x38B6/+0x3904/+0x39D8. COM_33 inventory identity matches; prior cross-image scan applies. It closed DEDUP_SKIPPED with zero parks and no new provenance. Next: COM_33.P +0x3B40 (callers +0x00B6/+0x0102/+0x017C); check dated logs before claiming.
