@@ -1148,3 +1148,7 @@ COM_41.P [0x2D12,0x2D1A) is an eight-byte exact alias of the screened constant h
 ## 2026-11-29 queue follow-up - COM_41 +2E54
 
 COM_41.P [0x2E54,0x2E76) is a 34-byte exact alias of the screened COM setup helper (SHA-256 `45c23487f3cb41105e4710e6ceba2007dbf404e0bb4b2638c682395cebc95909`), matching COM_10/30/33/34/40. Caller +0x0112 is BSR.W; five instructions write $FF030A/$FF0242 to $FFFD0E/$FFFD08, then $FF030A to $A12006, and return at +0x2E74. SRUN_A/M/X have immediate-value variants only. COM_41 inventory matches. No ownership or source evidence changed. DEDUP_SKIPPED, zero parks; game-authored match count remains 17. Next: after syncing this checkpoint, select the next candidate with `python -m tools.queue next` and check its dated log.
+
+## 2026-11-29 queue follow-up - COM_41 +2F7C
+
+COM_41.P [0x2F7C,0x2F88) is a 12-byte exact alias of the screened V-blank polling helper (SHA-256 c0718e62a22b36a2f531039000e747e7b24da2d069784fa022c18845a890b8fa), matching COM_10/30/33/34/40 and SRUN_A.P [0x42C4,0x42D0). Callers +0x003C/+0x0050 are JSR(d16,PC), +0x0170/+0x2DA2 are BSR.W, all targeting +0x2F7C. The helper polls $A12003 bit 0 with a BEQ loop and returns at +0x2F86. COM_41 inventory length/hash matches; no ownership or source evidence changed. GPT-6 Luna medium attempt 20261129-com41-2f7c-luna6m-01 closed DEDUP_SKIPPED, zero parks; game-authored match count remains 17. Preserve without decompilation. Next: after syncing this checkpoint, select the next candidate with python -m tools.queue next and check its dated log.

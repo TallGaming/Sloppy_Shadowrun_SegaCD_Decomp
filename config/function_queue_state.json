@@ -7744,6 +7744,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_41.P:[0x2F7C,extent-pending)": {
+      "approach": "GPT-6 Luna medium verification of exact 12-byte poll/hash, direct callers, RTS and COM_41 inventory against prior COM aliases",
+      "at": "2026-11-29T10:01:20-05:00",
+      "attempt_id": "20261129-com41-2f7c-luna6m-01",
+      "canonical_target_sha256": "c0718e62a22b36a2f531039000e747e7b24da2d069784fa022c18845a890b8fa",
+      "claimed_at": "2026-11-29T09:59:38-05:00",
+      "dedup_key": "d0e4d59882900bdbb3299c554068a88b00132f8fc7b31b6dabc6ae09c9d85606",
+      "event": "CLOSE",
+      "evidence": "GPT-6 Luna medium helper and lead verify COM_41.P [0x2F7C,0x2F88): 12 bytes, SHA-256 c0718e62a22b36a2f531039000e747e7b24da2d069784fa022c18845a890b8fa; exact COM_10/30/33/34/40 copies and SRUN_A.P [0x42C4,0x42D0). COM_41 inventory length 48,384 and SHA-256 61403a26ae382746d98e78cc2a8f814862cea9d2f80a732673d74c10d3795645. Callers +0x3C/+0x50 are JSR(d16,PC), +0x170/+0x2DA2 are BSR.W; all target +0x2F7C. Body BTST.B #0,$A12003; BEQ.B at +0x2F84 back to +0x2F7C; RTS +0x2F86. No ownership or source evidence; exact shared polling helper already screened; zero parks.",
+      "evidence_digest": "6dec1556edf01e58a06e12765191389cdb594ab5a2ffc3a03a816101bf7c2576",
+      "function_id": "COM_41.P:[0x2F7C,extent-pending)",
+      "hypothesis": "com41-2f7c-vblank-poll-alias-with-current-inventory",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
