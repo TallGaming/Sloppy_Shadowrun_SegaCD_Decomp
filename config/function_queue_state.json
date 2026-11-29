@@ -2219,6 +2219,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_14.P:[0x90A8,extent-pending)": {
+      "approach": "Verify the known 46-byte extent and aliases, caller, RTS and inventory; reuse prior scan",
+      "at": "2026-11-28T21:10:48-05:00",
+      "attempt_id": "20261128-com14-90a8-luna6m-01",
+      "canonical_target_sha256": "98c74709841519ed62f56d575bf4691d8c0898fcb94cdd8a6aa3231f5f422170",
+      "claimed_at": "2026-11-28T21:10:13-05:00",
+      "dedup_key": "011c383615986592a6a6ef4618c10cc3118ab10b26391e34e95131cd73016b92",
+      "event": "CLOSE",
+      "evidence": "Verified [0x90A8,0x90D6), 46 bytes, SHA-256 98c74709841519ed62f56d575bf4691d8c0898fcb94cdd8a6aa3231f5f422170; exact alias of COM_10/11/12/13.P and SRUN_A.P [0x4E34,0x4E62). All six inventory hashes/lengths match. Capstone decodes 17 instructions ending RTS +0x90D4; caller +0x9072 is JSR(PC) to +0x90A8, and +0x90D6 begins the next boundary. Prior 43-copy/signature scan reused; no broad rescan/source edits/decompilation. Ownership unresolved; zero parks.",
+      "evidence_digest": "084975bb6ed3315a4692d5eb52b65f06f0922c20df7e24ccc0b96af7ed83b4e5",
+      "function_id": "COM_14.P:[0x90A8,extent-pending)",
+      "hypothesis": "com14-90a8-exact-reset-helper-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
