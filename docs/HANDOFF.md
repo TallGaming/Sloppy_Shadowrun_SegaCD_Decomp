@@ -898,3 +898,7 @@ COM_34.P [0x15AA,0x15DE) is a 52-byte exact alias of the screened shared dispatc
 ## 2026-11-29 queue follow-up - COM_34 +2D12
 
 COM_34.P [0x2D12,0x2D1A) is an 8-byte exact alias of the screened constant-return helper at +0x2D12 in COM_10/11/12/13/14/20/21/22.P and SRUN_A.P [0x405A,0x4062) (SHA-256 8e1dec4fa78e295fe3627b1876b4242deb3f09fba37f7a8caaca7ffaddeed36e). Caller +0x000E is JSR(PC); the body loads 0xBD00 into D0 and returns at +0x2D18. COM_34 inventory identity matches. Prior 46-input scan found 35 copies; no new attribution, so it closed DEDUP_SKIPPED with zero parks. Next: COM_34.P +0x2E54 (caller +0x0112); check dated logs before claiming.
+
+## 2026-11-29 queue follow-up - COM_34 +2E54
+
+COM_34.P [0x2E54,0x2E76) is a 34-byte exact alias of the screened COM setup helper (SHA-256 45c23487f3cb41105e4710e6ceba2007dbf404e0bb4b2638c682395cebc95909). It is byte-identical to COM_33.P at the same range; the broader scan found 31 exact COM bodies and 43 aligned five-instruction signatures across the 46 verified inputs. Its aligned signature also appears in SRUN_A/M/X with different immediate values. Caller +0x0112 is BSR.W; the body writes FFFD0E/FFFD08 and A12006, then RTS +0x2E74. COM_34 inventory identity matches. It closed DEDUP_SKIPPED with zero parks and no new attribution. Next: COM_34.P +0x2F7C (callers +0x003C/+0x0050/+0x0170/+0x2DA2); check dated logs before claiming.

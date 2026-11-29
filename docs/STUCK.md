@@ -818,3 +818,6 @@ Alias disposition (2026-11-29): COM_34.P [0x15AA,0x15DE) is byte-identical to th
 
 
 Alias disposition (2026-11-29): COM_34.P [0x2D12,0x2D1A) is byte-identical to the 8-byte constant-return helper in COM_10/11/12/13/14/20/21/22.P +0x2D12 and SRUN_A.P [0x405A,0x4062) (SHA-256 8e1dec4fa78e295fe3627b1876b4242deb3f09fba37f7a8caaca7ffaddeed36e). Caller +0x000E, MOVE.L #0xBD00,D0 and RTS +0x2D18 were confirmed; the prior 46-input scan found 35 copies. Attempt 20261129-com34-2d12-luna6m-01 closed DEDUP_SKIPPED without helper dispatch or a park; supplier/authorship remains unresolved.
+
+
+Alias disposition (2026-11-29): COM_34.P [0x2E54,0x2E76) is byte-identical to the 34-byte COM setup helper (SHA-256 45c23487f3cb41105e4710e6ceba2007dbf404e0bb4b2638c682395cebc95909). The existing cross-image scan found 31 exact COM bodies and 43 aligned five-instruction signatures in 46 verified inputs; SRUN_A/M/X contain signature variants with different immediates. Caller +0x0112, hardware writes and RTS +0x2E74 were verified. Attempt 20261129-com34-2e54-luna6m-01 closed DEDUP_SKIPPED without helper dispatch or a park; ownership remains unresolved.
