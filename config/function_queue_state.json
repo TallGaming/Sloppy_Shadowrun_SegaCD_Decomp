@@ -3925,6 +3925,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_23.P:[0x8958,extent-pending)": {
+      "approach": "Verify provisional window, caller and inventory; disassemble from +0x8958 to true boundary; compare exact bytes and aligned signature across verified executable inputs",
+      "at": "2026-11-29T00:57:00-05:00",
+      "attempt_id": "20261129-com23-8958-luna6m-01",
+      "canonical_target_sha256": "35ce74ebe2b3d1e073765278cc15f57422bb16a74ecb6f72e0d559586ccbe597",
+      "claimed_at": "2026-11-29T00:55:23-05:00",
+      "dedup_key": "37f996c0a035c201d98fe03cb167cb8d45b75fc4079908fa808be2c891916769",
+      "event": "CLOSE",
+      "evidence": "Verified [0x8958,0x8996), 62 bytes, SHA-256 35ce74ebe2b3d1e073765278cc15f57422bb16a74ecb6f72e0d559586ccbe597. Fourteen instructions request the Z80 bus at $A11100, call +0x8996, poll ready bit 0, copy 8 bytes from $FF89C4 then 0x1FF8 bytes from $220000 into $A00000, and RTS +0x8994. Caller +0x8942 is JSR(PC). Helper and lead independently validate all 46 inventory lengths/hashes. Exact body only COM_23/COM_24 +0x8958; full aligned signature at 43 locations, including COM_10..COM_74 +0x906A and SRUN_A/M/X variants. This suggests common runtime/Z80 support, but supplier is not confirmed. PARTIAL, park 1; preserve as suspected shared/vendor support without decompilation.",
+      "evidence_digest": "f5af763a6e2641e408bf301edf8b1eb312d74bbe71d4e91d85a8bb611572b3e1",
+      "function_id": "COM_23.P:[0x8958,extent-pending)",
+      "hypothesis": "com23-8958-direct-entry-source-attribution",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "PARTIAL",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "COM_23.P:[0xAC,extent-pending)": {
       "approach": "Verify 28-byte extent, three callers, exact overlays and inventory; compare aligned full-instruction signatures without decompiling",
       "at": "2026-11-28T23:53:15-05:00",

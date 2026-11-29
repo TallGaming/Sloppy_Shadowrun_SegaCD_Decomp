@@ -524,3 +524,8 @@ The 50-byte routine masks interrupts, sets `$FFB842-$FFB845`, restores the mask,
 
 
 Alias disposition (2026-11-29): `COM_23.P [0x8942,0x8958)` is byte-identical to the screened 22-byte trampoline at COM_22.P +0x9054 and SRUN_A.P +0x4DE0 (SHA-256 `0016c5f3a9cc9b117dd45f647eb5ba14b45ebc0e2ca3526ff2bec866f821f682`). Caller +0x00DC is absolute JSR `$FF8942` and maps to the overlay offset. Attempt `20261129-com23-8942-luna6m-01` closed `DEDUP_SKIPPED` with zero parks; ownership remains unresolved.
+
+
+## 2026-11-29 - COM_23 +0x8958 suspected shared Z80 support (park 1)
+
+The 62-byte routine requests the Z80 bus at `$A11100`, waits for readiness, copies 8 bytes from `$FF89C4` then 0x1FF8 bytes from `$220000` to `$A00000`, and returns. Exact body only in COM_23/COM_24; aligned signature at 43 starts across COM/SRUN. This suggests common support code, but supplier ownership is unconfirmed. Preserve without decompilation; retry only with attributable source/supplier or materially new runtime/caller evidence.

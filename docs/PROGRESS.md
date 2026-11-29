@@ -1161,3 +1161,9 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State - `COM_23.P [0x8942,0x8958)` closed `DEDUP_SKIPPED`; zero parks; game-authored matched count remains 17.
 - Evidence - 22-byte trampoline is byte-identical to screened COM_22 +0x9054 and SRUN_A +0x4DE0; absolute caller +0x00DC verified; no new attribution.
 - Next - Check dated logs and claim `COM_23.P +0x8958` (caller +0x8942); revisit only with attributable source or materially new runtime/caller evidence.
+
+
+## 2026-11-29 - COM_23 Z80-transfer helper at +8958
+- State - `COM_23.P [0x8958,0x8996)` closed `PARTIAL`; park count is one; game-authored matched count remains 17.
+- Evidence - 62-byte helper requests the Z80 bus, polls readiness, copies a small header plus 0x1FF8 bytes into Z80 RAM. Exact only in COM_23/COM_24; size signature at 43 starts. Shared vendor/runtime role is likely but unconfirmed; preserve.
+- Next - Check dated logs and claim `COM_23.P +0x8996` (caller +0x8960); revisit this partial only with attributable supplier/source or materially new runtime/caller evidence.
