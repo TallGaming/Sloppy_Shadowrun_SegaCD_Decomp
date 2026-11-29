@@ -6548,6 +6548,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_34.P:[0x3874,extent-pending)": {
+      "approach": "Reuse prior COM_33 full scan after verifying COM_34 358-byte body/hash, caller and inventory identity; do not repeat the 34-location scan",
+      "at": "2026-11-29T07:13:28-05:00",
+      "attempt_id": "20261129-com34-3874-luna6m-01",
+      "canonical_target_sha256": "fe88380ae6af2f3cf751b47fb5969d811e0c3e6dfbe3c7178aeac171c3c8c370",
+      "claimed_at": "2026-11-29T07:13:20-05:00",
+      "dedup_key": "3a1249f2576f8e0e2fe73cf5be6cc2bc561b61b95ed4291103db40c187512988",
+      "event": "CLOSE",
+      "evidence": "Verified [0x3874,0x39DA), 358 bytes, SHA-256 fe88380ae6af2f3cf751b47fb5969d811e0c3e6dfbe3c7178aeac171c3c8c370; identical to COM_33.P and COM_34 inventory identity matches. Exact routine aliases screened COM overlays plus SRUN_A.P [0x4BBC,0x4D22), SRUN_M.PRG +0x61CA and SRUN_X.P +0x332E. Caller +0x3804 is BSR.W; 107 instructions, no internal calls, RTS exits +0x38B6/+0x3904/+0x39D8. Prior scan found 34 exact bodies and aligned signatures. No new attribution; zero parks; DEDUP_SKIPPED.",
+      "evidence_digest": "c5b997402473d2030499ec150155554eaa8584e3aa1dfe0d20e3dda6edc36ebb",
+      "function_id": "COM_34.P:[0x3874,extent-pending)",
+      "hypothesis": "com34-3874-shared-overlay-dispatch-covered",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
