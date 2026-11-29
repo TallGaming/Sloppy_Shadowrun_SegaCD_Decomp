@@ -695,3 +695,7 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State — 2026-11-28. `COM_13.P +0x9054` closed as `DEDUP_SKIPPED`; game-authored match count remains 17 and park count remains zero.
 - Evidence — `[0x9054,0x906A)` is the confirmed 22-byte extent, SHA-256 `0016c5f3a9cc9b117dd45f647eb5ba14b45ebc0e2ca3526ff2bec866f821f682`; exact alias of COM_10/11/12 and SRUN_A.P +0x4DE0. Caller +0x0116 maps `$FF9054` through overlay base `$FF0000`; tail JMP `$FFE000` at +0x9064; all five inventory hashes/lengths verified; prior scan reused.
 - Next — Check dated logs and claim `COM_13.P +0x906A` in the shared helper checkout; queue lists caller +0x9054.
+
+- State — 2026-11-28. `COM_13.P +0x906A` closed as `DEDUP_SKIPPED`; game-authored match count remains 17 and park count remains zero.
+- Evidence — `[0x906A,0x90A8)` is the confirmed 62-byte extent, SHA-256 `3361b39047fb909035795c2a957671058f2d2a46565e302ee7553656f2f9a011`; exact alias of COM_10/11/12. Caller +0x9054 is JSR(PC); the body calls +0x90A8, polls at +0x9076/+0x907E and returns at +0x90A6; all four inventory hashes/lengths verified; prior scan reused.
+- Next — Check dated logs and claim `COM_13.P +0x90A8` in the shared helper checkout; queue lists caller +0x9072.
