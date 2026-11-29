@@ -882,3 +882,7 @@ COM_34.P [0x0102,0x0122) is a 32-byte exact alias of the screened COM startup ha
 ## 2026-11-29 queue follow-up - COM_34 +0122
 
 COM_34.P [0x0122,0x01EE) is a 204-byte exact copy of the operand variant previously examined in COM_22.P (SHA-256 41f10cbfdd3fb55d9f031793e598dee00d9e7e9f6df83756c33f005d83552897). The prior COM_22 attempt already scanned all 46 executable candidates and identified this COM_34 occurrence; it differs from the common COM handler by one address operand byte at +0x0141. Caller +0x0040 is BSR.W; the 31-instruction body returns at +0x01EC. Ownership remains unresolved, so the equivalent attempt closed DEDUP_SKIPPED without helper dispatch or a park. Next: COM_34.P +0x0224 (callers +0x004C/+0x016C/+0x2D78/+0x2D7C/+0x2D80/+0x2D84/+0x2D9E/+0x2DC2); check dated logs before claiming.
+
+## 2026-11-29 queue follow-up - COM_34 +0224
+
+COM_34.P [0x0224,0x0242) is a 30-byte exact alias of the screened poll helper at +0x0224 in COM_30/31/32/33.P and SRUN_A.P +0x053A (SHA-256 7a95cf1b1c46d62b3f261c86f3df627a15f084c9e53ffc2205cc1edda1857d12). Eight callers were verified: +0x004C JSR(PC), +0x016C/+0x2D78/+0x2D7C/+0x2D80/+0x2D84/+0x2D9E/+0x2DC2 BSR.W. The BEQ loop returns to +0x0230; RTS is +0x0240. COM_34 inventory identity matches, and the prior 34-location scan applies. It closed DEDUP_SKIPPED with zero parks and no new attribution. Next: COM_34.P +0x157C (caller +0x0178); check dated logs before claiming.

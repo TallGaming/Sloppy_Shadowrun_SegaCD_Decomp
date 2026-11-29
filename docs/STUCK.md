@@ -806,3 +806,6 @@ Alias disposition (2026-11-29): COM_34.P [0x0102,0x0122) is byte-identical to th
 
 
 Alias disposition (2026-11-29): COM_34.P [0x0122,0x01EE) is byte-identical to the COM_22 operand variant (SHA-256 41f10cbfdd3fb55d9f031793e598dee00d9e7e9f6df83756c33f005d83552897), and the earlier 46-input scan already identified the COM_34 copy. The one-byte address operand difference from the common COM initializer remains unresolved; attempt 20261129-com34-0122-luna6m-01 closed DEDUP_SKIPPED with no helper dispatch and zero parks.
+
+
+Alias disposition (2026-11-29): COM_34.P [0x0224,0x0242) is byte-identical to the 30-byte poll helper in COM_30/31/32/33.P +0x0224 and SRUN_A.P +0x053A (SHA-256 7a95cf1b1c46d62b3f261c86f3df627a15f084c9e53ffc2205cc1edda1857d12). Eight callers, BEQ loop and RTS +0x0240 were verified; the earlier 34-location scan already covers this body. Attempt 20261129-com34-0224-luna6m-01 closed DEDUP_SKIPPED with zero parks; ownership remains unresolved and no new attribution was found.

@@ -6318,6 +6318,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_34.P:[0x224,extent-pending)": {
+      "approach": "Verify exact 30-byte body/hash, eight callers, branch and inventory against screened COM_30/31/32/33 and SRUN_A aliases; reuse prior 34-location scan",
+      "at": "2026-11-29T06:47:13-05:00",
+      "attempt_id": "20261129-com34-0224-luna6m-01",
+      "canonical_target_sha256": "7a95cf1b1c46d62b3f261c86f3df627a15f084c9e53ffc2205cc1edda1857d12",
+      "claimed_at": "2026-11-29T06:45:57-05:00",
+      "dedup_key": "25ffa93c99f876401362fde0668363d791fa2063cd211be6d1396b56e450f5d8",
+      "event": "CLOSE",
+      "evidence": "Verified [0x0224,0x0242), 30 bytes, SHA-256 7a95cf1b1c46d62b3f261c86f3df627a15f084c9e53ffc2205cc1edda1857d12; COM_34 inventory identity matches. Eight callers; BEQ loop returns to +0x0230, RTS +0x0240. Exact alias of COM_30/31/32/33 +0x0224 and SRUN_A.P +0x053A. Prior 34-location scan applies; no new attribution. Zero parks; DEDUP_SKIPPED.",
+      "evidence_digest": "0ca377251939e56cbda2adeac5369f60539668c2669cf9289b146dc619eae6d1",
+      "function_id": "COM_34.P:[0x224,extent-pending)",
+      "hypothesis": "com34-0224-shared-com-poll-helper-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
