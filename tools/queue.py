@@ -84,10 +84,12 @@ def load_state() -> dict:
             if key not in data["claims"]:
                 fields = ("function_id", "owner", "attempt_id", "claimed_at", "parks", "ladder", "dedup_key", "hypothesis", "approach", "toolchain", "canonical_target_sha256", "evidence_digest", "receipt_sha256")
                 data["claims"][key] = {k: event[k] for k in fields}
-        elif event.get("event") in {"RELEASE", "CLOSE"} and key:
+        elif event.get("event") in {"RELEASE", "CLOSE", "REOPEN"} and key:
             data["claims"].pop(key, None)
             if event.get("event") == "CLOSE" and event.get("result") in {"MATCH", "BLOCKED", "DEDUP_SKIPPED", "NO_MATCH", "PARTIAL"}:
                 data["closed"][key] = event
+            elif event.get("event") == "REOPEN":
+                data["closed"].pop(key, None)
     return data
 def save_state(state: dict) -> None:
     tmp = STATE.with_suffix(STATE.suffix + ".tmp")
@@ -109,14 +111,21 @@ def accepted() -> set[tuple[str, int]]:
         if item.get("status", "").startswith("enrolled") or item.get("status", "").startswith("already_matched"):
             result.add((item["file"], integer(item["start"])))
     return result
-def candidates() -> list[dict]:
+def candidate_inventory() -> list[dict]:
+    """Return eligible catalog entries without calculating their dynamic rank."""
     raw=json.loads(QUEUE.read_text(encoding="utf-8")); claimed=accepted(); output=[]
     for item in raw["queue"]:
         key=(item["file"],integer(item["offset"]))
         if key in claimed or item.get("ownership") == "unknown_shared_helper": continue
         if item["kind"] not in {"direct_call_target", "post_copy_entry", "entry_root"}: continue
         output.append(item)
-    return sorted(output,key=lambda x:(x.get("priority",99),x["file"],integer(x["offset"])))
+    return output
+
+def candidates() -> list[dict]:
+    """Return the queue ordered by verified byte/template uniqueness."""
+    from .queue_priority import rank_candidates
+    return rank_candidates(candidate_inventory(), ROOT)
+
 def historical_parks(function_id: str) -> int:
     current_events = events()
     # A corrected CLOSE can repeat the same result for one attempt. Count
@@ -156,7 +165,7 @@ def sha256_argument(value: str, name: str) -> str:
         raise ValueError(f"{name} must be a lowercase SHA-256")
     return value
 def find(function_id: str) -> dict:
-    return next((x for x in candidates() if fid(x)==function_id), None) or (_ for _ in ()).throw(ValueError("unknown or ineligible function_id"))
+    return next((x for x in candidate_inventory() if fid(x)==function_id), None) or (_ for _ in ()).throw(ValueError("unknown or ineligible function_id"))
 def next_item(state: dict) -> dict:
     for item in candidates():
         key=fid(item)
@@ -228,6 +237,12 @@ def command_close(args):
                 raise ValueError("MATCH receipt SHA-256 does not match the claimed evidence")
         if result in {"MATCH","BLOCKED","DEDUP_SKIPPED","NO_MATCH","PARTIAL"}: state["closed"][args.function_id]=event
         append(event); save_state(state); print(json.dumps(event,indent=2,sort_keys=True))
+def command_dedupe(args):
+    from datetime import date
+    from .queue_dedupe import run
+    run_date = date.fromisoformat(args.date) if args.date else None
+    run(apply=args.apply, run_date=run_date, reconcile=args.reconcile)
+
 def main():
     parser=argparse.ArgumentParser(); sub=parser.add_subparsers(dest="cmd",required=True)
     sub.add_parser("next").set_defaults(func=command_next)
@@ -244,6 +259,11 @@ def main():
     c.set_defaults(func=command_claim)
     r=sub.add_parser("release"); r.add_argument("function_id"); r.add_argument("--owner",required=True); r.add_argument("--attempt-id",required=True); r.add_argument("--reason",required=True); r.set_defaults(func=command_release)
     z=sub.add_parser("close"); z.add_argument("function_id"); z.add_argument("--owner",required=True); z.add_argument("--attempt-id",required=True); z.add_argument("--result",required=True); z.add_argument("--evidence",required=True); z.add_argument("--receipt-path"); z.set_defaults(func=command_close)
+    d=sub.add_parser("dedupe", help="preview or batch-close exact screened byte aliases")
+    d.add_argument("--apply", action="store_true", help="write one batch to the queue journal and dated ledger")
+    d.add_argument("--reconcile", action="store_true", help="reopen previous batch skips without a direct PARTIAL/BLOCKED anchor")
+    d.add_argument("--date", help="ledger date in YYYY-MM-DD form; defaults to local date")
+    d.set_defaults(func=command_dedupe)
     try:
         args=parser.parse_args()
         args.func(args)

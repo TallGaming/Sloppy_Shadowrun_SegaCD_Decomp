@@ -4,7 +4,7 @@ Start with [the authoritative matching procedure](docs/definitions.md), check th
 
 ## Current matching checkpoint
 
-The 734-byte SRUN_A.P pilot passed the full gate in commit 551ddd6. It predates function-by-function logging. Historical vendor comparisons remain preservation evidence. Newly verified matches are listed here by function ID and dated log entry. Sixteen post-pilot functions are enrolled; the latest is SRUN_X.P +0x1D8 (186 bytes).
+There are **17 total authored matches**: the historical 734-byte `SRUN_A.P [0x2A,0x308)` pilot plus 16 post-pilot units (5 `SRUN_A.P`, 4 `SRUN_M.PRG`, 5 `SRUN_S.PRG`, 2 `SRUN_X.P`). Post-pilot source is 1,648 bytes; total authored coverage is 2,382 bytes. The generated 948-entry queue is not a total-function denominator. The latest enrolled unit is `SRUN_X.P +0x1D8` (186 bytes).
 
 ## Verified functions since the pilot
 
@@ -39,16 +39,16 @@ The [2026-11-27 ledger](docs/pre-park-2026-11-27.md) records the attempts, the `
 | [README.md](README.md) | Human entry point and quickstart. | Setup or normal entry points change. |
 | [definitions.md](docs/definitions.md) | Authoritative definitions, budgets, model ladder, audit schema and decision history. | User direction, approved revisions or recorded assumptions change. |
 | [`FLAG_EVIDENCE.md`](docs/FLAG_EVIDENCE.md) | Byte evidence for assembler/compiler flags and encoding choices. | Add bounded experiments, selected flags, emitted-byte effects, and rejected alternatives whenever build flags change. |
-| [`HANDOFF.md`](docs/HANDOFF.md) | Current checkpoint, exact three-task queue, fixed paths, and active constraints. | Update at every reviewed checkpoint, queue transition, path change, or blocker/constraint change. |
+| [`HANDOFF.md`](docs/HANDOFF.md) | Current checkpoint, exact three-task queue, fixed paths, and active constraints. | Update after five substantive reviews, a MATCH, aggregate queue reconciliation, or a material path/blocker change; do not add a summary paragraph per DEDUP_SKIPPED. |
 | [`LAYOUT.md`](docs/LAYOUT.md) | Disc/filesystem geometry and bounded component/runtime layout. | Update when offsets, extents, span maps, padding, load addresses, or component boundaries are established or corrected. |
 | [`LINKER.md`](docs/LINKER.md) | Link/reinsertion layout decisions and preservation requirements. | Record any linker selection, link layout, relocation behavior, or reinsertion constraint/evidence. |
 | [`MATCHING.md`](docs/MATCHING.md) | Exact-match order, comparison rules, and current component/static-gate evidence. | Update when a component, reinsertion, whole-image, or diagnostic comparison is added or its result changes. |
 | [`PERMUTER.md`](docs/PERMUTER.md) | Permuter policy and configuration status. | Update only when a compiler/permuter becomes justified; record pins, search scope, reproducibility, and verified result. |
 | [`PLAN.md`](docs/PLAN.md) | Milestone scope, accepted decisions, and staged acceptance gates. | Update when scope/decisions change or a gate becomes VERIFIED; never mark runtime/static work interchangeably. |
 | [`PRAGMAS.md`](docs/PRAGMAS.md) | Compiler pragma and exceptional assembly/encoding rationale. | Add exact ranges, necessity, readable alternatives, and byte verification whenever an exception is introduced. |
-| [`PROGRESS.md`](docs/PROGRESS.md) | Chronological three-line checkpoint entries. | Append one State/Evidence/Next entry at each completed step or correction checkpoint. |
+| [`PROGRESS.md`](docs/PROGRESS.md) | Chronological three-line checkpoint entries. | Keep one current State/Evidence/Next checkpoint; refresh it after five substantive reviews, a MATCH, or a material correction, not per duplicate. |
 | [`REFERENCE.md`](docs/REFERENCE.md) | Canonical dump/BIOS fingerprints and authoritative address terminology. | Update when a reference input is supplied/validated/corrected or a primary source changes interpretation. |
-| [`STATUS.md`](docs/STATUS.md) | Current VERIFIED versus PLANNED facts and vendor-boundary status. | Update after every material verification, failure, runtime/static result, or provenance classification change. |
+| [`STATUS.md`](docs/STATUS.md) | Current VERIFIED versus PLANNED facts and vendor-boundary status. | Update after five substantive reviews, a MATCH, a gate result, or a provenance classification change; aggregate deterministic duplicate batches. |
 | [`STUCK.md`](docs/STUCK.md) | Unresolved questions, required evidence, and safest next action. | Add/change/remove rows when an issue appears, its evidence threshold changes, or it is resolved. |
 | [`TOOLCHAIN.md`](docs/TOOLCHAIN.md) | Pinned native tools, hashes, licenses, invocations, and runtime setup. | Update when any tool/package/config/version/hash/license or qualified invocation changes. |
 | [`WORKFLOW.md`](docs/WORKFLOW.md) | End-to-end source, build, reinsertion, backup, and runtime proof process. | Update when an implemented workflow stage or acceptance procedure changes; preserve the separation of byte and runtime proof. |
@@ -69,6 +69,9 @@ The [2026-11-27 ledger](docs/pre-park-2026-11-27.md) records the attempts, the `
 |---|---|---|
 | [Historical receipts](reference/receipts/) | Revision-bound component comparisons and natural pilot trace. | After an enrolled source checkpoint passes the full gate, follow [WORKFLOW.md](docs/WORKFLOW.md) to publish a new set. Preserve previous sets. |
 | [Receipt verifier](tools/verify_receipts.py) | Checks committed receipt claims against Git history, manifest and source. | Update only with schema changes, preserving historical receipt validation. |
-| [Queue command](tools/queue.py) | Lists candidates and manages claims and attempt transitions; DEDUP_SKIPPED stays closed until evidence changes, NO_MATCH/PARTIAL advances the queue, and corrected CLOSE records count by unique attempt ID. | Update when claim, recovery, deduplication or park-count behavior changes. Run the queue tests after code changes. |
-| [Candidate inventory](reference/function_queue.json) | Reproducible direct-control-flow candidates. | Regenerate when the inventory inputs change. Indirect entries require independent evidence. |
+| [Queue command](tools/queue.py) | Lists tier-ranked candidates and manages claims and attempt transitions. | Update when claim, recovery, ranking, deduplication, or park-count behavior changes; run queue tests. |
+| [Priority scorer](tools/queue_priority.py) | Verifies 46 inventory-listed executable-bearing files and ranks exact-byte and mnemonic/size uniqueness; emits no operands or reconstructed code. | Update only when corpus verification or tier scoring changes. |
+| [Exact dedup batch](tools/queue_dedupe.py) | Reconciles prior batches, then previews/applies exact-only closures anchored directly to PARTIAL/BLOCKED spans; zero parks and helper calls. | Update when verified-span rules or batch event schema changes. |
+| [Candidate inventory](reference/function_queue.json) | Reproducible direct-control-flow candidates; 948 identities are not a total-function count. | Regenerate when inventory inputs change. Indirect entries require independent evidence. |
+| [Queue pipeline tests](tests/test_queue_pipeline.py) | Seven focused tests for uniqueness tiers, corpus hashes, exact-only planning, batch persistence/recovery, and reopening unanchored aliases. | Extend when queue ranking or deduplication behavior changes. |
 | [Queue journal](config/function_queue_attempts.jsonl) and [claim state](config/function_queue_state.json) | Attempt ownership and outcomes in this shared checkout. | Use the queue commands for transitions. Add the interpretation and next hypothesis to the dated ledger. |

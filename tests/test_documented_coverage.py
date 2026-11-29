@@ -25,7 +25,7 @@ class DocumentationIndexTests(unittest.TestCase):
         pilot = manifest["pilot"]
         coverage += pilot["end_exclusive"] - pilot["start"]
         status = (ROOT / "docs/STATUS.md").read_text(encoding="utf-8")
-        current = status.split("## Verified functions after the historical pilot", 1)[1]
-        match = re.search(r"inserted ([\d,]+) authored bytes", current)
+        match = re.search(r"total authored coverage is ([\d,]+) bytes", status)
         self.assertIsNotNone(match, "update the current coverage statement in STATUS")
         self.assertEqual(int(match[1].replace(",", "")), coverage)
+        self.assertIn(f"**{len(manifest['assembly_units']) + 1} total**", status)
