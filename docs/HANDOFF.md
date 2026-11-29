@@ -10,7 +10,7 @@ Full static and natural runtime gates are committed as `551ddd6`, with verified 
 
 ## Queue — exactly three tasks
 
-1. Check dated logs and claim COM_31.P:[0x9004,extent-pending) in the shared helper checkout; callers are +0x0092/+0x00C6/+0x2D74.
+1. Check dated logs and claim COM_31.P:[0x9054,extent-pending) in the shared helper checkout; caller is +0x0116.
 2. Continue the generated direct-call queue in priority order, reusing exact-alias evidence and preserving unknown or suspected vendor code until new provenance evidence changes ownership.
 3. For each close, update the queue journal, dated ledger, STATUS, STUCK, HANDOFF and exactly three PROGRESS lines; commit, verify a full-history bundle, import it into the canonical checkout, then verify both copies are synchronized.
 
@@ -47,7 +47,7 @@ A read-only GPT-6 Luna medium audit resolved the `COM_10.P +0x102` candidate bou
 
 ## Active dispatch
 
-The generated queue now returns COM_31.P:[0x9004,extent-pending) as a direct-call target, callers +0x0092/+0x00C6/+0x2D74, ownership unknown, priority 70 and zero parks. COM_31.P +0x3B7E closed DEDUP_SKIPPED as an exact alias of the screened 106-byte COM routine; SRUN_A similarity is signature-only, and COM_10 ownership remains unresolved.
+The generated queue now returns COM_31.P:[0x9054,extent-pending) as a direct-call target, caller +0x0116, ownership unknown, priority 70 and zero parks. COM_31.P +0x9004 closed DEDUP_SKIPPED as an exact alias of the screened 50-byte handler; its three callers add no ownership evidence.
 
 ## 2026-11-28 reviewed queue update
 
@@ -817,3 +817,7 @@ COM_31.P [0x3B40,0x3B7E) is a 62-byte exact alias of COM_10/20/30.P +0x3B40 and 
 ## 2026-11-29 queue follow-up - COM_31 +3B7E
 
 COM_31.P [0x3B7E,0x3BE8) is a 106-byte exact alias of COM_10/20/30.P +0x3B7E (SHA-256 ffd89fc35a85e4dfa406444d929a576c2a4cecfdd51503744e32f1c82c30df5a). Caller +0x0088 is JSR(PC); BNE +0x3B84 reaches +0x3BC6; DBRA +0x3BC2 loops to +0x3B9E; indirect JSR +0x3BB6; BSR.W +0x3BC6 targets +0x325C; RTS +0x3BE6. SRUN_A.P +0x30E4 is similar by signature but not byte-identical. The prior 30-body/34-signature scan applies. It closed DEDUP_SKIPPED with zero parks; COM_10 ownership remains PARTIAL and unresolved. Next: COM_31.P +0x9004 (callers +0x0092/+0x00C6/+0x2D74); check dated logs before claiming.
+
+## 2026-11-29 queue follow-up - COM_31 +9004
+
+COM_31.P [0x9004,0x9036) is a 50-byte exact alias of COM_20/30.P +0x9004 and SRUN_A.P [0x4D90,0x4DC2) (SHA-256 e187642c787b84c65f9e39aa1d477c5b219e8eb6d01c43aa49581271b0ba7e88). Eight instructions end at RTS +0x9034. Callers +0x0092/+0x00C6 are absolute JSR $FF9004 mapped under overlay base $FF0000; +0x2D74 is BSR.W. The prior 35-body/43-signature scan applies. It closed DEDUP_SKIPPED with zero parks and no new attribution evidence. Next: COM_31.P +0x9054 (caller +0x0116); check dated logs before claiming.

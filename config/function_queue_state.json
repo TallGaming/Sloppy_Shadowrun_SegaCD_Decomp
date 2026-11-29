@@ -5305,6 +5305,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_31.P:[0x9004,extent-pending)": {
+      "approach": "Verify exact 50-byte body/hash, three caller mappings, RTS and inventory against screened COM_10/30 and SRUN_A aliases; reuse prior 35-body/43-signature scan",
+      "at": "2026-11-29T04:13:33-05:00",
+      "attempt_id": "20261129-com31-9004-luna6m-01",
+      "canonical_target_sha256": "e187642c787b84c65f9e39aa1d477c5b219e8eb6d01c43aa49581271b0ba7e88",
+      "claimed_at": "2026-11-29T04:13:02-05:00",
+      "dedup_key": "4c5deae1d6a538f2eb049987a72e76ba87894e58de142bb931c50d85674d6cc1",
+      "event": "CLOSE",
+      "evidence": "Lead Capstone and GPT-6 Luna medium helper independently verify COM_31.P [0x9004,0x9036), 50 bytes, SHA-256 e187642c787b84c65f9e39aa1d477c5b219e8eb6d01c43aa49581271b0ba7e88; exact aliases are COM_20/30.P +0x9004 and SRUN_A.P [0x4D90,0x4DC2). COM_31 inventory length/hash match. Capstone decodes 8 instructions ending RTS +0x9034. Callers +0x0092/+0x00C6 are absolute JSR $FF9004 mapped to file +0x9004 under overlay base $FF0000; +0x2D74 is BSR.W. Prior 35-body/43-signature scan applies. No contradiction or new attribution evidence; zero parks, no broad rescan or decompilation.",
+      "evidence_digest": "554387cc13146a9666d7d6a28d0594da98bc80c919b32d9cd453f050e81125d1",
+      "function_id": "COM_31.P:[0x9004,extent-pending)",
+      "hypothesis": "com31-9004-overlay-state-handler-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
