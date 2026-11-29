@@ -833,3 +833,6 @@ COM_21.P [0x90A8,0x90D6) is an exact 46-byte alias of the screened COM_10.P thro
 
 
 2026-11-29 queue status: COM_34.P [0x9054,0x906A) closed DEDUP_SKIPPED; zero parks. Its 22-byte load trampoline (SHA-256 0016c5f3a9cc9b117dd45f647eb5ba14b45ebc0e2ca3526ff2bec866f821f682) exactly matches screened COM/SRUN_A copies. Absolute caller, transfer targets and inventory identity were verified against the previous cross-image scan. No new ownership evidence. Game-authored matches remain 17; catalog entries 948, accepted coverage entries 17. Next: COM_34.P +0x906A, caller +0x9054; check dated logs before claim.
+
+
+2026-11-29 queue status: COM_34.P [0x906A,0x90A8) closed DEDUP_SKIPPED; zero parks. Its 62-byte Z80 loader (SHA-256 3361b39047fb909035795c2a957671058f2d2a46565e302ee7553656f2f9a011) exactly matches previously screened COM copies. Caller, body boundary, RTS and inventory identity were verified against the earlier scan. No new ownership evidence. Game-authored matches remain 17; catalog entries 948, accepted coverage entries 17. Next: COM_34.P +0x90A8, caller +0x9072; check dated logs before claim.

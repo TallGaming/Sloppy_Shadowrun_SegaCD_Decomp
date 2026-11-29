@@ -944,3 +944,8 @@ COM_34.P [0x9004,0x9036) is a 50-byte exact alias of the screened COM setup help
 ## 2026-11-29 queue follow-up - COM_34 +9054
 
 COM_34.P [0x9054,0x906A) is a 22-byte exact alias of the screened load trampoline (SHA-256 0016c5f3a9cc9b117dd45f647eb5ba14b45ebc0e2ca3526ff2bec866f821f682), also present in COM_20/30/31/32.P and SRUN_A.P [0x4DE0,0x4DF6). COM_34 inventory length and full hash match. Caller +0x0116 is absolute JSR 0xFF9054 mapping to file +0x9054 under overlay base 0xFF0000. Four instructions call the shared loader at +0x906A, call 0xFFE010, load 0xA00008 into A2 and jump to 0xFFE000. The prior COM_33 screen already covered this exact trampoline. This alias adds no ownership evidence; DEDUP_SKIPPED, zero parks. Next: COM_34.P +0x906A (caller +0x9054); check dated logs before claiming.
+
+
+## 2026-11-29 queue follow-up - COM_34 +906A
+
+COM_34.P [0x906A,0x90A8) is a 62-byte exact alias of the screened Z80 loader (SHA-256 3361b39047fb909035795c2a957671058f2d2a46565e302ee7553656f2f9a011), also present in COM_10/20/30/31/32.P. The COM_34 inventory length and full hash match. Caller +0x9054 is JSR(PC) to +0x906A. The body polls the Z80 bus, copies loader data and returns at +0x90A6. The prior COM_33 cross-image scan already covered these bytes. This alias adds no ownership evidence; DEDUP_SKIPPED, zero parks. Next: COM_34.P +0x90A8 (caller +0x9072); check dated logs before claiming.

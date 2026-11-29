@@ -6663,6 +6663,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_34.P:[0x906A,extent-pending)": {
+      "approach": "Verify current 62-byte body/hash, caller and inventory; reuse the prior COM_33 exact-body cross-image screen",
+      "at": "2026-11-29T07:25:19-05:00",
+      "attempt_id": "20261129-com34-906a-luna6m-01",
+      "canonical_target_sha256": "3361b39047fb909035795c2a957671058f2d2a46565e302ee7553656f2f9a011",
+      "claimed_at": "2026-11-29T07:25:11-05:00",
+      "dedup_key": "48ccc9f43ad64f8e9ee1da2ccd929d5a91b9bed63868e1ea488403af5b6b4162",
+      "event": "CLOSE",
+      "evidence": "Verified COM_34.P [0x906A,0x90A8): 62 bytes, SHA-256 3361b39047fb909035795c2a957671058f2d2a46565e302ee7553656f2f9a011, byte-identical to COM_33.P +0x906A and previously screened aliases COM_10/20/30/31/32.P. COM_34 inventory length 48,384 and full SHA-256 1125c95c52f1072bc2842dcc652d1fd2f799bc53cfb2e4110de517a964d69f42 verified. Caller +0x9054 bytes 4E BA 00 14 is JSR(PC) to +0x906A. The 62-byte body is the screened Z80 loader with RTS +0x90A6. The prior cross-image scan already covered this exact body; this alias adds no ownership evidence. Zero parks.",
+      "evidence_digest": "24eefebaf85f5c764041b5379c5833a144b7635bf5671da56c35c5191ea8edc6",
+      "function_id": "COM_34.P:[0x906A,extent-pending)",
+      "hypothesis": "com34-906a-shared-z80-loader-covered",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
