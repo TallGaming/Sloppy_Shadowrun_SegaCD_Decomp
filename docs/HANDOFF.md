@@ -969,3 +969,8 @@ COM_35.P [0x0122,0x01EE) is a 204-byte exact alias of the screened COM initializ
 ## 2026-11-29 queue follow-up - COM_35 +0224
 
 COM_35.P [0x0224,0x0242) is a 30-byte exact alias of the screened status-poll helper (SHA-256 7a95cf1b1c46d62b3f261c86f3df627a15f084c9e53ffc2205cc1edda1857d12), matching COM_30/31/33/34.P and the prior cross-overlay screen. COM_35 inventory length and full hash match. Eight callers: +0x004C JSR(PC); +0x016C/+0x2D78/+0x2D7C/+0x2D80/+0x2D84/+0x2D9E/+0x2DC2 BSR.W. The helper loops on BEQ +0x0236 to +0x0230 and returns at +0x0240. Prior scans covered 34 exact/template locations; COM_22's operand variant remains distinct. No new ownership evidence; DEDUP_SKIPPED, zero parks. Next: COM_35.P +0x157C (caller +0x0178); check dated logs before claiming.
+
+
+## 2026-11-29 queue follow-up - COM_35 +157C
+
+COM_35.P [0x157C,0x15AA) is a 46-byte exact alias of the screened state-copy helper (SHA-256 ba46843bd875b5ac42efa4b53ba8d363f5bf08856d3aca198084c9c814eafa31), also present in COM_10/30/31/33/34.P and SRUN_A.P [0x1910,0x193E). COM_35 inventory length and full hash match. Caller +0x0178 is BSR.W; nine instructions include the DBRA loop +0x158E to +0x158C and RTS +0x15A8. The prior 33-copy scan already covered this exact routine. This adds no ownership evidence; DEDUP_SKIPPED, zero parks. Next: COM_35.P +0x15AA (caller +0x0084); check dated logs before claiming.

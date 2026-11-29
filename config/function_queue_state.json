@@ -6755,6 +6755,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_35.P:[0x157C,extent-pending)": {
+      "approach": "GPT-6 Luna medium verification of extent, body/hash, DBRA loop, caller and inventory against prior cross-image scan",
+      "at": "2026-11-29T07:44:59-05:00",
+      "attempt_id": "20261129-com35-157c-luna6m-01",
+      "canonical_target_sha256": "ba46843bd875b5ac42efa4b53ba8d363f5bf08856d3aca198084c9c814eafa31",
+      "claimed_at": "2026-11-29T07:44:23-05:00",
+      "dedup_key": "16eabe86d2d71e8c6f4c8d1ee3bfa882bd90750e45daf174c79235bb8383c632",
+      "event": "CLOSE",
+      "evidence": "GPT-6 Luna medium helper and independent lead verified COM_35.P [0x157C,0x15AA): 46 bytes, SHA-256 ba46843bd875b5ac42efa4b53ba8d363f5bf08856d3aca198084c9c814eafa31; exact aliases COM_10/30/31/33/34.P and screened SRUN_A.P [0x1910,0x193E). COM_35 inventory length 48,384 and full SHA-256 6c87991814894a474c0f104eff978cfd0b3bf6fc171369a990ef622d6ba10ef4 verified. Caller +0x0178 bytes 61 00 14 02 is BSR.W to +0x157C. Nine instructions include DBRA +0x158E to +0x158C and RTS +0x15A8. The prior 33-copy scan already covered this helper; no new source match or ownership evidence. Zero parks.",
+      "evidence_digest": "0e189f790674708fa12d346abdabbe2cd14582dd5412557694aebb547ccd71a2",
+      "function_id": "COM_35.P:[0x157C,extent-pending)",
+      "hypothesis": "com35-157c-shared-state-copy-helper-covered",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "COM_35.P:[0x224,extent-pending)": {
       "approach": "GPT-6 Luna medium verification of the 30-byte body, eight callers and inventory against the prior COM overlay scan",
       "at": "2026-11-29T07:41:16-05:00",
