@@ -365,3 +365,8 @@ This is an exact 46-byte alias of the screened COM state-copy helper and SRUN_A.
 ## 2026-11-28 — COM_22 +0x15AA shared dispatcher attribution unresolved
 
 This is an exact 52-byte alias of the screened COM/SRUN_A dispatcher and has no new attribution evidence. It is `DEDUP_SKIPPED`, not a game-authored match; ownership remains unresolved. Revisit only with attributable supplier/source or materially new runtime/caller evidence; retain bytes unchanged.
+
+
+## 2026-11-28 — COM_22 +0x2D12 shared constant helper attribution unresolved
+
+This is an exact eight-byte alias of the screened COM/SRUN_A constant-return helper. It is `DEDUP_SKIPPED`, not a game-authored match; ownership remains unresolved. Revisit only with attributable supplier/source or materially new runtime/caller evidence; retain bytes unchanged.
