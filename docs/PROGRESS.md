@@ -703,3 +703,6 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State — 2026-11-28. `COM_13.P +0x90A8` closed as `DEDUP_SKIPPED`; game-authored match count remains 17 and park count remains zero.
 - Evidence — EOF provisional window `[0x90A8,0xBD00)` (11,352 bytes; SHA-256 `2e389aa9bd65266d8c5e9662e3341c7177d401d5c76dcdc470989d2e1d4d8c0c`) corrected to `[0x90A8,0x90D6)`, 46 bytes, SHA-256 `98c74709841519ed62f56d575bf4691d8c0898fcb94cdd8a6aa3231f5f422170`; exact alias of COM_10/11/12 and SRUN_A.P +0x4E34. Caller +0x9072 and RTS +0x90D4 verified; all five inventories match; prior scan reused.
 - Next — Check dated logs and claim `COM_14.P +0x102` in the shared helper checkout; queue lists caller +0x0030.
+- State — 2026-11-28. `COM_14.P +0x0102` closed as `DEDUP_SKIPPED`; game-authored match count remains 17 and park count remains zero.
+- Evidence — `[0x0102,0x0122)` is 32 bytes, SHA-256 `2cd3d5a0f7b9d04385ca9c10cc05a934b580e1524dc58b77b65f7800fda05c90`, byte-identical to COM_10/11/12/13; caller +0x0030 is BSR.W and RTS is +0x0120; all five inventories match. Prior exact-body scan reused.
+- Next — Check dated logs and claim `COM_14.P +0x0122` in the shared helper checkout; queue lists caller +0x0040.

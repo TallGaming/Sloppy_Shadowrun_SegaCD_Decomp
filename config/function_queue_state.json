@@ -1805,6 +1805,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "Capstone 5.0.7; M68K big-endian static byte comparison"
     },
+    "COM_14.P:[0x102,extent-pending)": {
+      "approach": "Confirm the provisional extent against prior exact alias evidence, caller, return boundary and module inventory; reuse the prior cross-module scan without source edits or decompilation.",
+      "at": "2026-11-28T20:00:38-05:00",
+      "attempt_id": "20261128-com14-0102-luna6m-01",
+      "canonical_target_sha256": "2cd3d5a0f7b9d04385ca9c10cc05a934b580e1524dc58b77b65f7800fda05c90",
+      "claimed_at": "2026-11-28T19:56:44-05:00",
+      "dedup_key": "7be4e27650ccbdceb51d6cc80224cd49e11f32b91a566c3a7ab0224dffd0c9f2",
+      "event": "CLOSE",
+      "evidence": "Verified COM_14.P inventory length 48384 and SHA-256 34e33f16d1353c68e66a328e32ddf01a93c83f9c03d9a837e91c98eebc4b5c86 against the immutable extracted input. Exact corrected extent [0x0102,0x0122) is 32 bytes with SHA-256 2cd3d5a0f7b9d04385ca9c10cc05a934b580e1524dc58b77b65f7800fda05c90, byte-identical to COM_10/11/12/13.P same range and prior exact-body evidence. Caller +0x0030 is BSR.W to +0x0102. Capstone decodes BSR.W +0x0102->+0x03B40, ORI.W #$0700,SR, MOVE.B #$FF,$FFC3D2, BSR.W +0x02E54, JSR $FF9054, ANDI.W #$F8FF,SR, RTS +0x0120. Prior cross-module scan is reused; no new broad scan, source edits, or decompilation. Ownership remains unresolved; exact shared alias yields zero parks.",
+      "evidence_digest": "60ee17fc0e8983f307f29823be4d241b99da43e7803bc8d5e39c8d273772cc2b",
+      "function_id": "COM_14.P:[0x102,extent-pending)",
+      "hypothesis": "COM_14.P +0x102 is the same bounded 32-byte shared COM handler already confirmed in COM_10/11/12/13.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "Capstone 5.0.7; M68K big-endian static byte comparison"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
