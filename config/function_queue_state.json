@@ -2564,6 +2564,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_20.P:[0x3B7E,extent-pending)": {
+      "approach": "Verify known 106-byte extent, exact COM aliases, caller, branch/loop/RTS paths and inventories; reuse prior scan",
+      "at": "2026-11-28T21:53:35-05:00",
+      "attempt_id": "20261128-com20-3b7e-luna6m-01",
+      "canonical_target_sha256": "ffd89fc35a85e4dfa406444d929a576c2a4cecfdd51503744e32f1c82c30df5a",
+      "claimed_at": "2026-11-28T21:52:54-05:00",
+      "dedup_key": "f6312685c59e87769cc8495dc1ddd11c4910e8a563f8e527fb35da92e8b7bfe8",
+      "event": "CLOSE",
+      "evidence": "True range [0x3B7E,0x3BE8), 106 bytes, SHA-256 ffd89fc35a85e4dfa406444d929a576c2a4cecfdd51503744e32f1c82c30df5a. Exact bytes match COM_10.P through COM_14.P at +0x3B7E; all six COM inventory hashes/lengths match, and SRUN_A.P +0x30E4 is not byte-identical. Capstone verifies caller +0x0088 JSR(PC), BNE +0x3B84\u2192+0x3BC6, DBRA +0x3BC2\u2192+0x3B9E, indirect JSR +0x3BB6, and RTS +0x3BE6. Prior 30-body/34-signature scan reused; authorship unresolved, so not a game-authored match. No source edits, broad rescan or decompilation; zero parks.",
+      "evidence_digest": "b289d5adf9fcb2df2f1d8cee2cf1e512fe76befa3c6d2b462bb1eb3110962fde",
+      "function_id": "COM_20.P:[0x3B7E,extent-pending)",
+      "hypothesis": "com20-3b7e-exact-com-shared-body-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
