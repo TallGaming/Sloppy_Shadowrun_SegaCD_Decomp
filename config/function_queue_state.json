@@ -3580,6 +3580,29 @@
       "result": "PARTIAL",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_23.P:[0x1E8,extent-pending)": {
+      "approach": "Confirm 16-byte polling-loop extent, eight callers and loop bounds; compare exact body and instruction-size signature across verified inputs",
+      "at": "2026-11-29T00:06:16-05:00",
+      "attempt_id": "20261129-com23-01e8-luna6m-01",
+      "canonical_target_sha256": "be14084aeee3b3ace94b41bf9443a9a1f3f37ade9caf67cf7d0cf76ea14c2ab8",
+      "claimed_at": "2026-11-29T00:05:41-05:00",
+      "dedup_key": "4e87572cb2105b23c050765ba1c02c78a62879f2a00bd125cccf6345ccff5b18",
+      "event": "CLOSE",
+      "evidence": "Lead Capstone and GPT-6 Luna medium helper independently verify [0x01E8,0x01F8), 16 bytes, SHA-256 be14084aeee3b3ace94b41bf9443a9a1f3f37ade9caf67cf7d0cf76ea14c2ab8. All 46 executable inventory lengths/hashes agree. Four instructions poll $FFB8F4 until its value changes, then RTS +0x01F6. Eight callers verified: +0x004C JSR(PC), +0x012A/+0x350E/+0x3512/+0x3516/+0x351A/+0x3534/+0x3558 BSR.W. Exact body occurs only in COM_23/COM_24 +0x1E8; aligned four-instruction size signature appears at 10 starts, including signature-only SRUN_S.PRG +0x264. Polling signature is generic; no source-level match or authorship/supplier attribution. PARTIAL: extent and mismatch scope established, ownership unresolved. Preserve without decompilation; one park.",
+      "evidence_digest": "4d9a71e9c065ddb1463d03a187885396893a154b723afbe8833d6e4a38512193",
+      "function_id": "COM_23.P:[0x1E8,extent-pending)",
+      "hypothesis": "com23-01e8-shared-poll-loop-provenance",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "PARTIAL",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "COM_23.P:[0xAC,extent-pending)": {
       "approach": "Verify 28-byte extent, three callers, exact overlays and inventory; compare aligned full-instruction signatures without decompiling",
       "at": "2026-11-28T23:53:15-05:00",

@@ -455,3 +455,8 @@ The 156-byte linear initializer is exact only in COM_23.P and COM_24.P; its inst
 ## 2026-11-29 - COM_23 +0x01BA source attribution pending (park 1)
 
 The verified 46-byte fixed-value helper occurs exactly in COM_23.P and COM_24.P; its aligned instruction-size signature appears at 40 starts. No human-readable source match or attributable supplier was found. Do not repeat the coarse signature scan without new evidence. Retry on attributable source/supplier or materially new runtime/caller evidence; preserve the bytes pending that evidence.
+
+
+## 2026-11-29 - COM_23 +0x01E8 polling routine attribution pending (park 1)
+
+The 16-byte value-poll routine is exact only in COM_23.P/COM_24.P; its generic four-instruction-size signature appears ten times, including a signature-only occurrence in SRUN_S.PRG. No source-level match or supplier attribution was found. Do not repeat the coarse signature scan without new evidence. Retry on attributable source/supplier or materially new runtime/caller evidence; preserve the bytes pending that evidence.
