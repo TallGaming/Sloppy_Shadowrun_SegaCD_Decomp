@@ -7514,6 +7514,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_40.P:[0x9054,extent-pending)": {
+      "approach": "GPT-6 Luna medium verification of known 22-byte loader trampoline, absolute JSR mapping and ROM call targets; reuse prior COM scan",
+      "at": "2026-11-29T09:26:45-05:00",
+      "attempt_id": "20261129-com40-9054-luna6m-01",
+      "canonical_target_sha256": "0016c5f3a9cc9b117dd45f647eb5ba14b45ebc0e2ca3526ff2bec866f821f682",
+      "claimed_at": "2026-11-29T09:26:11-05:00",
+      "dedup_key": "69176eeab611f76115db035c1f7c951d4b64d3f8dd3b902aa2a215944365d32d",
+      "event": "CLOSE",
+      "evidence": "GPT-6 Luna medium helper and lead independently verify COM_40.P [0x9054,0x906A), 22 bytes, SHA-256 0016c5f3a9cc9b117dd45f647eb5ba14b45ebc0e2ca3526ff2bec866f821f682; exact aliases COM_30/31/33/34/35.P +0x9054 and SRUN_A.P [0x4DE0,0x4DF6). COM_40 inventory length 48,384 and full SHA-256 186c4f38bdfcef029c4806444cb7a40db1ba2953c1307f8e25a29109870b31ac verified. Caller +0x116 absolute JSR $FF9054 maps to file +0x9054 under overlay base $FF0000. Body is four instructions: JSR(PC) +0x906A, JSR $FFE010, LEA $A00008,A2, JMP $FFE000. Prior COM_33/34 scan covers exact trampoline. No discrepancy or new ownership/source evidence; no broad rescan or decompilation. Zero parks.",
+      "evidence_digest": "5f015d57b9b62da2321a727cc6aa889d3d26cd69920d23431aedd9e51700ba58",
+      "function_id": "COM_40.P:[0x9054,extent-pending)",
+      "hypothesis": "com40-9054-shared-load-trampoline-covered",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",

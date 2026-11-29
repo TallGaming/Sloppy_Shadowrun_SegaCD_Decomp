@@ -2071,3 +2071,9 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State - COM_40.P [0x9004,0x9036) closed DEDUP_SKIPPED; zero parks; game-authored matches remain 17.
 - Evidence - The 50-byte helper matches screened COM/SRUN_A copies; both absolute callers, overlay mapping, BSR.W caller, RTS and inventory were verified.
 - Next - After checkpoint sync, run `python -m tools.queue next` and check the selected candidate's dated log before dispatch.
+
+## 2026-11-29 COM_40 +0x9054 alias disposition
+
+- State - COM_40.P [0x9054,0x906A) closed DEDUP_SKIPPED; zero parks; game-authored matches remain 17.
+- Evidence - The 22-byte trampoline matches screened COM/SRUN_A copies; absolute caller mapping, all four instructions and inventory were verified.
+- Next - After checkpoint sync, run `python -m tools.queue next` and check the selected candidate's dated log before dispatch.
