@@ -5443,6 +5443,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_32.P:[0x157C,extent-pending)": {
+      "approach": "Verify 46-byte body/hash, COM_32 caller and inventory against screened COM_31/SRUN_A aliases; reuse prior 33-copy scan without broad rescan",
+      "at": "2026-11-29T04:40:58-05:00",
+      "attempt_id": "20261129-com32-157c-luna6m-01",
+      "canonical_target_sha256": "ba46843bd875b5ac42efa4b53ba8d363f5bf08856d3aca198084c9c814eafa31",
+      "claimed_at": "2026-11-29T04:40:22-05:00",
+      "dedup_key": "6ca005d507c55727cda4e6e89f121c9491ba78d52b85b20e691e5285fda258dd",
+      "event": "CLOSE",
+      "evidence": "Lead Capstone and GPT-6 Luna medium helper independently verified COM_32.P [0x157C,0x15AA), 46 bytes, SHA-256 ba46843bd875b5ac42efa4b53ba8d363f5bf08856d3aca198084c9c814eafa31. Exact aliases include screened COM_30/31.P +0x157C and SRUN_A.P [0x1910,0x193E); the prior 33-copy scan applies. COM_32 full length/hash match inventory. Caller +0x0178 is BSR.W; nine instructions include DBRA +0x158E to +0x158C and RTS +0x15A8. No new ownership evidence; zero parks, no broad rescan or decompilation.",
+      "evidence_digest": "fbc89dc2362edec27dbce360b972e912a65433ff0401cc6eb567e49065674375",
+      "function_id": "COM_32.P:[0x157C,extent-pending)",
+      "hypothesis": "com32-157c-shared-state-copy-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "COM_32.P:[0x224,extent-pending)": {
       "approach": "Verify corrected 30-byte body/hash, COM_32 callers and inventory against the previously screened shared poll loop; reuse prior 34-location exact/template scan and avoid broad rescan",
       "at": "2026-11-29T04:37:23-05:00",
