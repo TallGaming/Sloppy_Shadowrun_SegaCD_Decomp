@@ -4,7 +4,7 @@ Start with [the authoritative matching procedure](docs/definitions.md), check th
 
 ## Current matching checkpoint
 
-There are **25 total authored matches**: the historical 734-byte `SRUN_A.P [0x2A,0x308)` pilot plus 24 post-pilot units (5 `SRUN_A.P`, 5 `SRUN_M.PRG`, 9 `SRUN_S.PRG`, 3 `SRUN_X.P`, and 2 `COM_68.P`). Post-pilot source totals 2,922 bytes; total authored coverage is 3,656 bytes. The 940-entry generated queue is not a total-function denominator. Latest unit: `COM_68.P +0x3AA6` (360 bytes), a unique per-record output builder called from the local scheduler; its ownership remains an inference from the local data path. The static whole-disc gate passed with canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; rerun the full doctor for this checkpoint.
+There are **25 total authored matches**: the historical 734-byte `SRUN_A.P [0x2A,0x308)` pilot plus 24 post-pilot units (5 `SRUN_A.P`, 5 `SRUN_M.PRG`, 9 `SRUN_S.PRG`, 3 `SRUN_X.P`, and 2 `COM_68.P`). Post-pilot source totals 2,922 bytes; total authored coverage is 3,656 bytes. The 940-entry generated queue is not a total-function denominator. Latest unit: `COM_68.P +0x3AA6` (360 bytes), a unique per-record output builder called from the local scheduler; its ownership remains an inference from the local data path. The static whole-disc gate passed with canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; `python -m tools.doctor --full` passed 100 tests with 11 checks passed, 0 warned, and 0 failed.
 
 ## Verified functions since the pilot
 

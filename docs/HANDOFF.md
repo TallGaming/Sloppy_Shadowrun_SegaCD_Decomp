@@ -4,7 +4,7 @@
 
 As of 2026-11-29, there are **25 total authored matches**: the historical 734-byte `SRUN_A.P [0x2A,0x308)` pilot plus 24 post-pilot units (5 `SRUN_A.P`, 5 `SRUN_M.PRG`, 9 `SRUN_S.PRG`, 3 `SRUN_X.P`, and 2 `COM_68.P`). Post-pilot source totals 2,922 bytes; total authored coverage including the pilot is 3,656 bytes. The 940 generated queue entries are candidates, not a complete-function denominator.
 
-The static whole-disc gate passed for 25 assembled units, preserving 190,425,528 non-target bytes and reproducing canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Current gate receipt SHA-256 is `cbc6d9729cdf4b11943cc484d548556b9be43219a6f1ba4c72b21dffa5f22226`. Runtime execution of the newest units is not observed; run `python -m tools.doctor --full` for the final checkpoint.
+The static whole-disc gate passed for 25 assembled units, preserving 190,425,528 non-target bytes and reproducing canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Current gate receipt SHA-256 is `cbc6d9729cdf4b11943cc484d548556b9be43219a6f1ba4c72b21dffa5f22226`. The final `python -m tools.doctor --full` passed 100 tests with 11 checks passed, 0 warned, and 0 failed. Runtime execution of the newest units is not observed.
 
 ## Queue state after the exact-byte batch
 

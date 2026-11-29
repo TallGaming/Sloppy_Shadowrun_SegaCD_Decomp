@@ -10,7 +10,7 @@ For current matching rules and the audit trail, use [definitions](definitions.md
 - The pilot source and all 24 post-pilot units passed the static integrated gate. It preserved all non-target bytes, file layout, WAV/CUE and trailing zero sectors; rebuilt ISO SHA-256 matches canonical. Latest gate receipt SHA-256: `cbc6d9729cdf4b11943cc484d548556b9be43219a6f1ba4c72b21dffa5f22226`.
 - All 24 post-pilot byte slices and complete aligned mnemonic/size signatures were checked as unique across the 46 executable-bearing files. Two suspected-vendor modules were comparison-only; this does not assign ownership to unclassified code.
 - Earlier reconciliation closed 155 direct exact aliases. The CFG-bounded follow-up closed 52 additional aliases (11 direct PARTIAL and 41 direct BLOCKED anchors), plus the corrected 52-byte SRUN_A.P +0x193E dispatcher disposition. Duplicate closures used zero helper calls and zero parks. Current catalog: 940 candidates, 579 closed, 361 open, no active claims; matched entries leave the candidate inventory.
-- The pinned native toolchain and Japanese BIOS are qualified. The static gate passed for 25 assembled units: 3,656 authored bytes, 190,425,528 non-target bytes preserved, canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; gate receipt SHA-256 `cbc6d9729cdf4b11943cc484d548556b9be43219a6f1ba4c72b21dffa5f22226`. Full doctor for this new checkpoint is pending.
+- The pinned native toolchain and Japanese BIOS are qualified. The static gate passed for 25 assembled units: 3,656 authored bytes, 190,425,528 non-target bytes preserved, canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; gate receipt SHA-256 `cbc6d9729cdf4b11943cc484d548556b9be43219a6f1ba4c72b21dffa5f22226`. Final `python -m tools.doctor --full` passed 100 tests with 11 checks passed, 0 warned, and 0 failed; the working tree was clean and the full-history bundle contains HEAD.
 - Historical natural GX evidence captured the pilot and observed Sub-CPU startup paths. It does not show that all 24 post-pilot units execute at runtime.
 
 ## OPEN
@@ -20,10 +20,10 @@ For current matching rules and the audit trail, use [definitions](definitions.md
 - `COM_42.P +0x00AC` and `+0x00C8` are PARTIAL, each at park 1. The second is a distinct 32-byte operand variant with a recurring seven-instruction mnemonic/size template. No source was written. The requested 10-active-minute helper cap could not be independently confirmed; the dated ledger records the timing limitation.
 - `COM_68.P +0x3DB2 [0x3DB2,0x3E1C)` and `+0x39B6 [0x39B6,0x3A58)` are BLOCKED at park 0: their unique bodies are paired generic callback/state scheduler routines, and no authoritative ownership evidence separates them from suspected shared Compile runtime code. Both remain preserved and unauthored.
 - The open frontier is 361 Tier 3 candidates with zero Tier 1/Tier 2; the first queue preview is a prior BLOCKED span, `SRUN_A.P +0x0504`. Do not retry without new ownership evidence.
-- Function-by-function runtime observations are incomplete. `COM_68.P +0x3DB2` and `+0x39B6` remain BLOCKED pending ownership evidence. The open frontier is 361 Tier 3 candidates with no Tier 1/Tier 2 candidates. The queue preview `SRUN_A.P +0x0504` is already BLOCKED in the 2026-11-27 ledger; no new evidence supports retry.
+- Runtime observations remain incomplete; the newest units have not been observed executing. The queue preview `SRUN_A.P +0x0504` was already BLOCKED in the 2026-11-27 ledger and was not retried.
 
 ## Latest canonical gates
 
-- `python -m tools.doctor --full`: the previous full run passed 100 unit tests with 11 checks passed, 0 warned and 0 failed; the 25-unit checkpoint full run is pending.
+- `python -m tools.doctor --full`: passed 100 unit tests, with 11 checks passed, 0 warned, and 0 failed; working tree clean and bundle contains HEAD `c7ea2e1`.
 - `python -m tools.baseline gate --static`: passed for 25 units; pilot map 734 bytes/8 spans/620 code/114 data; ISO `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; 190,425,528 non-target bytes preserved; receipt SHA-256 `cbc6d9729cdf4b11943cc484d548556b9be43219a6f1ba4c72b21dffa5f22226`.
 - The static gate does not check runtime execution. Runtime proof and vendor attribution remain separate open work.
