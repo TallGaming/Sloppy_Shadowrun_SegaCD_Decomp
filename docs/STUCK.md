@@ -589,3 +589,6 @@ Alias disposition (2026-11-29): `COM_24.P [0x8942,0x8958)` is byte-identical to 
 
 
 Alias disposition (2026-11-29): `COM_24.P [0x8958,0x8996)` is byte-identical to `COM_23.P [0x8958,0x8996)` (62 bytes; SHA-256 `35ce74ebe2b3d1e073765278cc15f57422bb16a74ecb6f72e0d559586ccbe597`), screened in `20261129-com23-8958-luna6m-01`. The prior scan included COM_24 and aligned signatures in SRUN_A/M/X. Caller +0x8942 is JSR(PC); the routine requests the Z80 bus and copies 0x2000 bytes into Word RAM. Attempt `20261129-com24-8958-luna6m-01` closed `DEDUP_SKIPPED` with zero parks; supplier/authorship remains unresolved.
+
+
+Alias disposition (2026-11-29): `COM_24.P [0x8996,0x89C4)` is byte-identical to `COM_23.P [0x8996,0x89C4)` and aliases `COM_22.P [0x90A8,0x90D6)` and `SRUN_A.P [0x4E34,0x4E62)` (46 bytes; SHA-256 `98c74709841519ed62f56d575bf4691d8c0898fcb94cdd8a6aa3231f5f422170`), screened in `20261129-com23-8996-luna6m-01`. Caller +0x8960 is JSR(PC). Attempt `20261129-com24-8996-luna6m-01` closed `DEDUP_SKIPPED` with zero parks; supplier/authorship remains unresolved.

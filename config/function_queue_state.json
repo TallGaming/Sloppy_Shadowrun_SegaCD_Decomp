@@ -4431,6 +4431,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_24.P:[0x8996,extent-pending)": {
+      "approach": "Verify the corrected 46-byte COM_24 body/hash and caller against the previously screened exact aliases; reuse prior scan",
+      "at": "2026-11-29T01:57:11-05:00",
+      "attempt_id": "20261129-com24-8996-luna6m-01",
+      "canonical_target_sha256": "98c74709841519ed62f56d575bf4691d8c0898fcb94cdd8a6aa3231f5f422170",
+      "claimed_at": "2026-11-29T01:56:41-05:00",
+      "dedup_key": "8f13cfb29351c4a5d9944df8b5098a2ef110429d36258e064c2a3c422298c7ea",
+      "event": "CLOSE",
+      "evidence": "Lead and GPT-6 Luna medium helper independently verify COM_24.P [0x8996,0x89C4), 46 bytes, SHA-256 98c74709841519ed62f56d575bf4691d8c0898fcb94cdd8a6aa3231f5f422170, byte-identical to COM_23.P in prior attempt 20261129-com23-8996-luna6m-01 and exact aliases COM_22.P [0x90A8,0x90D6) and SRUN_A.P [0x4E34,0x4E62). All 46 executable inventory lengths/hashes validate. Caller +0x8960 bytes 4E BA 00 34 are JSR(PC) to +0x8996. The helper writes 0 then $0100 to $A11200 with delay NOPs and RTS +0x89C2. No new ownership evidence. DEDUP_SKIPPED, zero parks; preserve unresolved ownership; no broad rescan or decompilation.",
+      "evidence_digest": "13dcb2ac43a27d96d76d2faf3c9176b9ded55a8bfb36acca0e2c765a863312f7",
+      "function_id": "COM_24.P:[0x8996,extent-pending)",
+      "hypothesis": "com24-8996-z80-reset-helper-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "COM_24.P:[0xAC,extent-pending)": {
       "approach": "Check prior COM_23 +0x00AC screening; verify actual COM_24 extent/hash, callers and all inventory hashes; reuse prior exact/signature scan",
       "at": "2026-11-29T01:01:37-05:00",
