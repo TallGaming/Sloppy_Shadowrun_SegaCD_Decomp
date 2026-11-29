@@ -1483,6 +1483,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7"
     },
+    "COM_13.P:[0x2D12,extent-pending)": {
+      "approach": "Verify known 8-byte range [0x2D12,0x2D1A) against screened COM_10.P, COM_11.P, COM_12.P and SRUN_A.P +0x405A; confirm caller +0x000E, RTS and inventory; reuse prior 35-copy scan without broad rescanning or decompilation.",
+      "at": "2026-11-28T19:04:23-05:00",
+      "attempt_id": "20261128-com13-2d12-luna6m-01",
+      "canonical_target_sha256": "8e1dec4fa78e295fe3627b1876b4242deb3f09fba37f7a8caaca7ffaddeed36e",
+      "claimed_at": "2026-11-28T19:03:51-05:00",
+      "dedup_key": "b9bcdfa8f87c1da604341ace427203268de573702bf4c2abc70d4099c60bb424",
+      "event": "CLOSE",
+      "evidence": "Helper and lead independently verified [0x2D12,0x2D1A): bytes 20 3C 00 00 BD 00 4E 75, 8 bytes, SHA-256 8e1dec4fa78e295fe3627b1876b4242deb3f09fba37f7a8caaca7ffaddeed36e; exact-equal to COM_10.P, COM_11.P, COM_12.P and SRUN_A.P [0x405A,0x4062); all five inventory hashes/lengths match. Decodes MOVE.L #$BD00,D0; RTS +0x2D18; caller +0x000E is JSR PC-relative to +0x2D12. Prior scan found 35 exact copies; no rescan. Provenance remains unresolved; preserve bytes, no decompilation. DEDUP_SKIPPED, zero parks.",
+      "evidence_digest": "cf32bfdd47b75055e098e3afdc64a4dd8b65b0f44929dafdb118316184169f2b",
+      "function_id": "COM_13.P:[0x2D12,extent-pending)",
+      "hypothesis": "com13-2d12-exact-constant-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
