@@ -410,3 +410,8 @@ This is an exact 358-byte alias of the screened COM/SRUN dispatcher body. It is 
 ## 2026-11-28 — COM_22 +0x3B40 initializer attribution unresolved
 
 This is an exact 62-byte alias of the screened COM/SRUN_A initializer. It is `DEDUP_SKIPPED`, not a game-authored match; ownership remains unresolved. Revisit only with attributable source/supplier or materially new runtime/caller evidence; retain bytes unchanged.
+
+
+## 2026-11-28 — COM_22 +0x3B7E shared routine attribution unresolved
+
+This is an exact 106-byte alias of the screened COM record-walk routine; the SRUN_A occurrence at +0x30E4 is signature-only. It is `DEDUP_SKIPPED`, not a game-authored match; ownership remains unresolved. Revisit only with attributable source/supplier or materially new runtime/caller evidence; retain bytes unchanged.
