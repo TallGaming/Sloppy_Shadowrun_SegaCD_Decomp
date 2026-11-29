@@ -227,3 +227,6 @@ Alias disposition (2026-11-28): COM_14.P [0x3874,0x39DA) is byte-identical to CO
 
 
 Alias disposition (2026-11-28): COM_14.P [0x3B40,0x3B7E) is byte-identical to COM_10.P, COM_11.P, COM_12.P and COM_13.P at +0x3B40 and SRUN_A.P [0x30A6,0x30E4) (62 bytes; SHA-256 e79c050eecd09b092f199b5c29589b12c36663ba62ec97a8f025e750a3714121). Three callers are BSR.W; RTS +0x3B7C ends the function. Attempt 20261128-com14-3b40-luna6m-01 closed DEDUP_SKIPPED with zero parks; ownership remains unresolved.
+
+
+Alias disposition (2026-11-28): COM_14.P [0x3B7E,0x3BE8) is byte-identical to COM_10.P, COM_11.P, COM_12.P and COM_13.P at +0x3B7E (106 bytes; SHA-256 ffd89fc35a85e4dfa406444d929a576c2a4cecfdd51503744e32f1c82c30df5a). Caller +0x0088 is JSR(PC); BNE +0x3B84 to +0x3BC6, DBRA +0x3BC2 to +0x3B9E, and RTS +0x3BE6. SRUN_A.P +0x30E4 shares only an aligned signature, not exact bytes. Attempt 20261128-com14-3b7e-luna6m-01 closed DEDUP_SKIPPED with zero parks; ownership remains unresolved.

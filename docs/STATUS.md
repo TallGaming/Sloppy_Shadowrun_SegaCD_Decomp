@@ -344,3 +344,6 @@ COM_14.P [0x3874,0x39DA) is an exact 358-byte alias of the screened COM_10.P, CO
 
 
 COM_14.P [0x3B40,0x3B7E) is an exact 62-byte alias of the screened COM_10.P, COM_11.P, COM_12.P, COM_13.P and SRUN_A.P [0x30A6,0x30E4) helper (SHA-256 `e79c050eecd09b092f199b5c29589b12c36663ba62ec97a8f025e750a3714121`). Callers +0x00B6/+0x0102/+0x017C are BSR.W; BNE.B +0x3B4C stays in range and RTS +0x3B7C ends the function. Attempt `20261128-com14-3b40-luna6m-01` closed `DEDUP_SKIPPED`; game-authored match count remains 17 and park count remains zero. All six inventory hashes/lengths match; ownership remains unresolved. Preserve without decompilation.
+
+
+COM_14.P [0x3B7E,0x3BE8) is an exact 106-byte alias of COM_10.P, COM_11.P, COM_12.P and COM_13.P (SHA-256 `ffd89fc35a85e4dfa406444d929a576c2a4cecfdd51503744e32f1c82c30df5a`). Caller +0x0088 is JSR(PC); BNE +0x3B84 reaches +0x3BC6, DBRA +0x3BC2 loops to +0x3B9E, and RTS +0x3BE6 ends the routine. SRUN_A.P +0x30E4 is not byte-identical. Attempt `20261128-com14-3b7e-luna6m-01` closed `DEDUP_SKIPPED`; game-authored match count remains 17 and park count remains zero. All six inventory hashes/lengths match. Ownership remains unresolved; preserve without decompilation.
