@@ -10,7 +10,7 @@ Full static and natural runtime gates are committed as `551ddd6`, with verified 
 
 ## Queue — exactly three tasks
 
-1. Check dated logs and claim `COM_31.P:[0x0102,extent-pending)` in the shared helper checkout; caller is +0x0030.
+1. Check dated logs and claim COM_31.P:[0x224,extent-pending) in the shared helper checkout; callers +0x004C/+0x016C/+0x2D78/+0x2D7C/+0x2D80/+0x2D84/+0x2D9E/+0x2DC2.
 2. Continue the generated direct-call queue in priority order, reusing exact-alias evidence and preserving unknown or suspected vendor code until new provenance evidence changes ownership.
 3. For each close, update the queue journal, dated ledger, STATUS, STUCK, HANDOFF and exactly three PROGRESS lines; commit, verify a full-history bundle, import it into the canonical checkout, then verify both copies are synchronized.
 
@@ -47,7 +47,7 @@ A read-only GPT-6 Luna medium audit resolved the `COM_10.P +0x102` candidate bou
 
 ## Active dispatch
 
-The generated queue now returns `COM_31.P:[0x0102,extent-pending)` as a direct-call target, caller +0x0030, ownership unknown, priority 70 and zero parks. The preceding `COM_30.P +0x90A8` attempt closed `DEDUP_SKIPPED` with zero parks after confirming an exact alias of a screened COM reset helper and SRUN_A routine. Continue with the generated queue in priority order and preserve unknown or suspected vendor code until attribution evidence changes ownership.
+The generated queue now returns COM_31.P:[0x224,extent-pending) as a direct-call target, ownership unknown, priority 70 and zero parks. COM_31.P +0x0122 closed DEDUP_SKIPPED as an exact alias of the screened 204-byte COM initializer; its caller and inventory add no attribution evidence. Preserve unknown or suspected vendor code and continue in generated queue order.
 
 ## 2026-11-28 reviewed queue update
 
@@ -761,3 +761,7 @@ COM_21.P +0x0224 was closed as DEDUP_SKIPPED with zero parks. Its 30-byte range 
 ## 2026-11-29 queue follow-up - COM_31 +0102
 
 COM_31.P [0x0102,0x0122) is byte-identical to the 32-byte COM interrupt handler at COM_10.P +0x0102 (SHA-256 2cd3d5a0f7b9d04385ca9c10cc05a934b580e1524dc58b77b65f7800fda05c90). Caller +0x0030 is BSR.W; seven instructions end at RTS +0x0120. The 48,384-byte COM_31 file hash matches inventory. The previous scan found 30 exact COM bodies and 40 aligned seven-instruction templates; no occurrence was found in SRUN_A/M/S/X. The attempt closed DEDUP_SKIPPED with zero parks and no new ownership evidence. Next: COM_31.P +0x0122 (caller +0x0040); check dated logs before claiming.
+
+## 2026-11-29 queue follow-up - COM_31 +0122
+
+COM_31.P [0x0122,0x01EE) is the same 204-byte COM initializer screened in COM_10/11/12/13/14/20/21/30 (SHA-256 b70bc2185edf70cdcfbae5d6ec83e651f3f0df3364b04cd196caf62bd1e6d903). Caller +0x0040 is BSR.W; the 31-instruction body returns at +0x01EC. COM_31 length/hash match inventory. The prior scan found 26 exact bodies and 31 aligned signatures; COM_22 has an operand variant. The attempt closed DEDUP_SKIPPED with zero parks and no attribution change. Next: COM_31.P +0x0224 (eight callers); check dated logs before claiming.

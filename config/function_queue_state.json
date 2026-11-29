@@ -4983,6 +4983,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_31.P:[0x122,extent-pending)": {
+      "approach": "Verify confirmed body hash, caller and COM_31 inventory against prior COM_11/COM_30 audits; reuse 26-body/31-signature scan without attribution rescan",
+      "at": "2026-11-29T03:20:43-05:00",
+      "attempt_id": "20261129-com31-0122-luna6m-01",
+      "canonical_target_sha256": "b70bc2185edf70cdcfbae5d6ec83e651f3f0df3364b04cd196caf62bd1e6d903",
+      "claimed_at": "2026-11-29T03:19:39-05:00",
+      "dedup_key": "7e84e75421b153c04744d5cbf6d3a6211574f763f9a87b5f7f618b09a1932311",
+      "event": "CLOSE",
+      "evidence": "Lead Capstone and GPT-6 Luna medium helper independently verify COM_31.P [0x0122,0x01EE), 204 bytes, SHA-256 b70bc2185edf70cdcfbae5d6ec83e651f3f0df3364b04cd196caf62bd1e6d903; exact bytes match the previously screened COM initializer at the same offset. COM_31 full file is 48,384 bytes with SHA-256 23effea96669993740e9e8d6b8cfaec165165808182172c2c60c15163c87032f, matching reference/inventory.json. Capstone decodes 31 instructions, first MOVE.L at +0x122 and final RTS +0x1EC; bytes at +0x40 are 61 00 00 E0, BSR.W to +0x122. Prior COM_11/COM_30 attempts and HANDOFF survey establish the same 26 exact bodies and 31 aligned signatures; no new attribution evidence, so zero parks and no rescan/decompilation.",
+      "evidence_digest": "98c2a639b9b8f797d96af96c14c789a38ed58250ffca820080322688536347aa",
+      "function_id": "COM_31.P:[0x122,extent-pending)",
+      "hypothesis": "com31-0122-known-com-initializer-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
