@@ -2748,6 +2748,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_21.P:[0x15AA,extent-pending)": {
+      "approach": "Verify known 52-byte extent, exact aliases, caller, both branch/return paths and inventories; reuse prior aligned cross-COM scan",
+      "at": "2026-11-28T22:19:05-05:00",
+      "attempt_id": "20261128-com21-15aa-luna6m-01",
+      "canonical_target_sha256": "958783b4c53c9ca4db0aa594d2507f671041374c362debd184a57bc08194827c",
+      "claimed_at": "2026-11-28T22:17:57-05:00",
+      "dedup_key": "2074aeffe6e801c65e39f45645c77158788610b93c3066007aa0061a4f4f84b9",
+      "event": "CLOSE",
+      "evidence": "Verified [0x15AA,0x15DE), 52 bytes, SHA-256 958783b4c53c9ca4db0aa594d2507f671041374c362debd184a57bc08194827c. Exact bytes equal COM_10.P through COM_14.P and COM_20.P at +0x15AA plus SRUN_A.P [0x193E,0x1972); all eight inventory hashes and lengths match. Capstone decodes 14 instructions. Caller +0x0084 is JSR(PC) to entry; BEQ.W +0x15B0 branches to +0x15B6 around RTS +0x15B4; BEQ.B +0x15DA loops to +0x15BC; terminal RTS is +0x15DC. Prior aligned 35-body/43-signature scan reused. Helper and lead independently verified; no new evidence changes ownership attribution, which remains unresolved. No broad rescan, source edit, or decompilation; zero parks.",
+      "evidence_digest": "9a0e2e3f12101539a7011d4a01ac7c9d9fb782104803d19083dff4790199cf51",
+      "function_id": "COM_21.P:[0x15AA,extent-pending)",
+      "hypothesis": "com21-15aa-exact-shared-dispatcher-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "COM_21.P:[0x224,extent-pending)": {
       "approach": "Verify known 30-byte extent, exact aliases, eight callers, poll loop, RTS and inventories; reuse prior cross-COM scan",
       "at": "2026-11-28T22:08:44-05:00",
