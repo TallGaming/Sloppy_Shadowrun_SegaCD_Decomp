@@ -6778,6 +6778,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_35.P:[0x15AA,extent-pending)": {
+      "approach": "GPT-6 Luna medium verification of current 52-byte body/hash, JSR(PC) caller, dispatch and exact aliases against prior COM scan",
+      "at": "2026-11-29T07:47:33-05:00",
+      "attempt_id": "20261129-com35-15aa-luna6m-01",
+      "canonical_target_sha256": "958783b4c53c9ca4db0aa594d2507f671041374c362debd184a57bc08194827c",
+      "claimed_at": "2026-11-29T07:46:53-05:00",
+      "dedup_key": "9c68764de0e54767d187fbdb6cab96547f38d3563d75fa57b02accad47ead473",
+      "event": "CLOSE",
+      "evidence": "GPT-6 Luna medium helper and independent lead verified COM_35.P [0x15AA,0x15DE): 52 bytes, SHA-256 958783b4c53c9ca4db0aa594d2507f671041374c362debd184a57bc08194827c; exact aliases COM_10/30/31/33/34.P and SRUN_A.P [0x193E,0x1972). COM_35 inventory length 48,384 and full SHA-256 6c87991814894a474c0f104eff978cfd0b3bf6fc171369a990ef622d6ba10ef4 verified. Caller +0x0084 bytes 4E BA 15 24 is JSR(PC) to +0x15AA. Fourteen instructions include BEQ.W +0x15B0 to +0x15B6 bypassing RTS +0x15B4, indirect table dispatch through JSR(A0) at +0x15D2, loop BEQ.B +0x15DA to +0x15BC, and RTS +0x15DC. Prior scan found 35 exact bodies/43 aligned signatures. COM_10 provenance remains PARTIAL; this alias adds no source match or ownership evidence. Zero parks.",
+      "evidence_digest": "a7410ffcd0723acd6bf36bf9f567baae9fee2fbdced56e911b3f301175086bac",
+      "function_id": "COM_35.P:[0x15AA,extent-pending)",
+      "hypothesis": "com35-15aa-shared-event-dispatcher-covered",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "COM_35.P:[0x224,extent-pending)": {
       "approach": "GPT-6 Luna medium verification of the 30-byte body, eight callers and inventory against the prior COM overlay scan",
       "at": "2026-11-29T07:41:16-05:00",

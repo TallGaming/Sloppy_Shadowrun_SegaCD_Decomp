@@ -869,3 +869,6 @@ Alias disposition (2026-11-29): COM_35.P [0x0224,0x0242) exactly matches the 30-
 
 
 Alias disposition (2026-11-29): COM_35.P [0x157C,0x15AA) exactly matches the 46-byte screened state-copy helper (SHA-256 ba46843bd875b5ac42efa4b53ba8d363f5bf08856d3aca198084c9c814eafa31), present in COM_10/30/31/33/34.P and SRUN_A.P [0x1910,0x193E). Caller +0x0178 is BSR.W; nine instructions include DBRA +0x158E -> +0x158C and RTS +0x15A8. GPT-6 Luna medium attempt 20261129-com35-157c-luna6m-01 closed DEDUP_SKIPPED with zero parks; ownership remains unresolved.
+
+
+Alias disposition (2026-11-29): COM_35.P [0x15AA,0x15DE) exactly matches the 52-byte event dispatcher (SHA-256 958783b4c53c9ca4db0aa594d2507f671041374c362debd184a57bc08194827c) in COM_10/30/31/33/34.P and SRUN_A.P [0x193E,0x1972). Caller +0x0084 is JSR(PC); BEQ.W +0x15B0 -> +0x15B6 bypasses RTS +0x15B4, JSR(A0) at +0x15D2 dispatches indirectly, BEQ.B +0x15DA -> +0x15BC loops, and RTS +0x15DC exits. Attempt 20261129-com35-15aa-luna6m-01 closed DEDUP_SKIPPED with zero parks; COM_10 source provenance remains partial.
