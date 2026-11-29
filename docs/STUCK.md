@@ -722,3 +722,6 @@ Alias disposition (2026-11-29): COM_32.P [0x3826,0x386C) is byte-identical to th
 
 
 Alias disposition (2026-11-29): COM_32.P [0x386C,0x3874) is byte-identical to the screened eight-byte indexed-byte helper in COM_10/20/30/31.P +0x386C and SRUN_A.P [0x4BB4,0x4BBC) (SHA-256 c3c51615b67c32fa876738af542bafc1d0ba89fdf67439ba24fa36a8f404213b). Caller +0x3846 is BSR.W; instructions are MOVE.B D2,(A1,D3.W), MOVE.B D3,D2 and RTS +0x3872. Attempt 20261129-com32-386c-luna6m-01 closed DEDUP_SKIPPED with zero parks; ownership remains unresolved.
+
+
+Alias disposition (2026-11-29): COM_32.P [0x3874,0x39DA) is byte-identical to the screened 358-byte dispatcher in COM_10/20/30/31.P +0x3874, SRUN_A.P +0x4BBC, SRUN_M.PRG +0x61CA and SRUN_X.P +0x332E (SHA-256 fe88380ae6af2f3cf751b47fb5969d811e0c3e6dfbe3c7178aeac171c3c8c370). Caller +0x3804 is BSR.W; 107 instructions, no internal BSR/JSR; RTS exits +0x38B6/+0x3904/+0x39D8. Attempt 20261129-com32-3874-luna6m-01 closed DEDUP_SKIPPED with zero parks. COM_10 ownership remains PARTIAL/unresolved; this alias adds no provenance.
