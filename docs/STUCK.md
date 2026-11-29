@@ -465,3 +465,8 @@ The 16-byte value-poll routine is exact only in COM_23.P/COM_24.P; its generic f
 ## 2026-11-29 - COM_23 +0x17F6 source attribution pending (park 1)
 
 The verified 46-byte table-copy helper is exact only in COM_23.P and COM_24.P; its instruction-size signature appears at 43 starts, including signature-only SRUN_A/M/X instances. A prior SRUN_A +0x1910 attempt established the broad template, not this operand variant. No source-level match or attributable supplier was found. Do not repeat the coarse template scan without new evidence. Retry on attributable source/supplier or materially new runtime/caller evidence; preserve the bytes pending that evidence.
+
+
+## 2026-11-29 - COM_23 +0x1824 dispatcher attribution pending (park 1)
+
+The verified 52-byte indirect dispatcher is exact only in COM_23/COM_24; its full instruction-size signature appears at 43 starts, including signature-only SRUN_A/M/X occurrences. No source-level match or attributable supplier was found. Do not repeat the coarse signature scan without new evidence. Retry on attributable source/supplier or materially new runtime/caller evidence; preserve the bytes pending that evidence.

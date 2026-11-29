@@ -3580,6 +3580,29 @@
       "result": "PARTIAL",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_23.P:[0x1824,extent-pending)": {
+      "approach": "Trace both conditional paths and indirect call to the true boundary, verify caller and inventory, then compare exact body and aligned signatures",
+      "at": "2026-11-29T00:11:54-05:00",
+      "attempt_id": "20261129-com23-1824-luna6m-01",
+      "canonical_target_sha256": "fc7dffc03004d13f836bc167e9d421575243413dce7158c765772d2966c08eef",
+      "claimed_at": "2026-11-29T00:11:27-05:00",
+      "dedup_key": "c7c1afe7490a1312205bdbedfed627611893fee0e677bd61a51e7fcd11be3ae8",
+      "event": "CLOSE",
+      "evidence": "Lead Capstone and GPT-6 Luna medium helper independently verify [0x1824,0x1858), 52 bytes, SHA-256 fc7dffc03004d13f836bc167e9d421575243413dce7158c765772d2966c08eef. All 46 executable inventory lengths/hashes agree. Caller +0x0064 is JSR(PC). CFG has early RTS +0x182E or BEQ.W to +0x1830; it clears a flag, reads/dequeues words, indexes the PC-relative table at +0x1858, calls indirectly at +0x184C, loops from +0x1854 back to +0x1836, and returns at +0x1856. Exact body occurs only in COM_23/COM_24 +0x1824; full 14-instruction-size signature occurs at 43 starts including signature-only SRUN_A/M/X. Generic dispatcher behavior provides no source or ownership attribution. PARTIAL: boundary and mismatch scope established, no source-level match. Preserve without decompilation; one park.",
+      "evidence_digest": "98d468561d3fd830f9a2ae1011ca330cf4e16ff0f9a456b61b08f7ac0a077e50",
+      "function_id": "COM_23.P:[0x1824,extent-pending)",
+      "hypothesis": "com23-1824-indirect-dispatch-loop-provenance",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "PARTIAL",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "COM_23.P:[0x1BA,extent-pending)": {
       "approach": "Verify 46-byte extent, caller and RTS; compare exact body and full-instruction-size signatures across verified executable inputs",
       "at": "2026-11-29T00:02:02-05:00",

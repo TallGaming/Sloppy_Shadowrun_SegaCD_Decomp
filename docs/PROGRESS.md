@@ -1086,3 +1086,8 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State - `COM_23.P [0x17F6,0x1824)` closed `PARTIAL`; park count is one; game-authored matched count remains 17.
 - Evidence - 46-byte routine copies eight longs and clears two flags; exact body in COM_23/COM_24, size signature at 43 starts including SRUN_A/M/X; ownership unconfirmed.
 - Next - Claim `COM_23.P +0x1824`; revisit this partial only with attributable source or materially new runtime/caller evidence.
+
+## 2026-11-29 - COM_23 indirect dispatcher at +1824
+- State - `COM_23.P [0x1824,0x1858)` closed `PARTIAL`; park count is one; game-authored matched count remains 17.
+- Evidence - 52-byte dispatcher has two returns, a flag-controlled loop and an indirect table call; exact body in COM_23/COM_24, size signature at 43 starts including SRUN_A/M/X; ownership unconfirmed.
+- Next - Claim `COM_23.P +0x2FE6`; revisit this partial only with attributable source or materially new runtime/caller evidence.

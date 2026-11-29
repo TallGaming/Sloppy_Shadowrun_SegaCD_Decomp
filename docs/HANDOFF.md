@@ -10,7 +10,7 @@ Full static and natural runtime gates are committed as `551ddd6`, with verified 
 
 ## Queue — exactly three tasks
 
-1. Check dated logs and claim `COM_23.P:[0x1824,extent-pending)` in the shared helper checkout; caller is +0x0064.
+1. Check dated logs and claim `COM_23.P:[0x2FE6,extent-pending)` in the shared helper checkout; callers are +0x00C8 and +0x013A.
 2. Continue the generated direct-call queue in priority order, reusing exact-alias evidence and preserving unknown or suspected vendor code until new provenance evidence changes ownership.
 3. For each close, update the queue journal, dated ledger, STATUS, STUCK, HANDOFF and exactly three PROGRESS lines; commit, verify a full-history bundle, import it into the canonical checkout, then verify both copies are synchronized.
 
@@ -47,7 +47,7 @@ A read-only GPT-6 Luna medium audit resolved the `COM_10.P +0x102` candidate bou
 
 ## Active dispatch
 
-The generated queue now returns `COM_23.P:[0x1824,extent-pending)` as a direct-call target, caller +0x0064, ownership unknown, priority 70 and zero parks. The preceding `COM_23.P [0x17F6,0x1824)` attempt closed `PARTIAL` with one park: its 46-byte helper (SHA-256 `562f879be0eb77c50bd482d8dba95138ea587823f0f2f4667782294eb1520d10`) copies eight longs from $210000 to $FFC5C0, updates state and returns. Exact bytes occur only in COM_23/COM_24 +0x17F6; its full nine-instruction size signature occurs at 43 starts, including signature-only SRUN_A/M/X occurrences. A prior SRUN_A +0x1910 attempt logged this broad template, but not this operand variant. All 46 executable-candidate inventories and caller were verified; authorship/source attribution remains unconfirmed. COM_23 +0x00AC, +0x00C8, +0x00E8, +0x01BA and +0x01E8 remain `PARTIAL`, each at park 1. Game-authored matched count remains 17. Claim the next candidate in the shared helper checkout and preserve unknown or suspected vendor bytes without decompilation.
+The generated queue now returns `COM_23.P:[0x2FE6,extent-pending)` as a direct-call target, callers +0x00C8/+0x013A, ownership unknown, priority 70 and zero parks. The preceding `COM_23.P [0x1824,0x1858)` attempt closed `PARTIAL` with one park: its 52-byte routine (SHA-256 `fc7dffc03004d13f836bc167e9d421575243413dce7158c765772d2966c08eef`) has two RTS paths, a flag-controlled loop and an indirect call through the table at +0x1858. Exact body occurs only in COM_23/COM_24 +0x1824; its full instruction-size signature occurs at 43 starts, including signature-only SRUN_A/M/X. All 46 executable-candidate inventories and caller were verified; ownership/source attribution remains unconfirmed. COM_23 +0x00AC, +0x00C8, +0x00E8, +0x01BA, +0x01E8 and +0x17F6 also remain `PARTIAL`, each at park 1. Game-authored matched count remains 17. Claim the next candidate in the shared helper checkout and preserve unknown or suspected vendor bytes without decompilation.
 
 ## 2026-11-28 reviewed queue update
 
@@ -527,3 +527,7 @@ COM_21.P +0x0224 was closed as DEDUP_SKIPPED with zero parks. Its 30-byte range 
 ## 2026-11-29 queue follow-up
 
 `COM_23.P [0x17F6,0x1824)` closed `PARTIAL` with one park. Its 46-byte helper (SHA-256 `562f879be0eb77c50bd482d8dba95138ea587823f0f2f4667782294eb1520d10`) copies eight longs from $210000 to $FFC5C0, copies a state long to $FFB90C, clears two flags and returns at +0x1822. Exact bytes occur only in COM_23/COM_24 +0x17F6; the full instruction-size signature appears at 43 starts, including signature-only SRUN_A/M/X +0x1910/+0x1C7E/+0x1660. All 46 executable-candidate inventories match. Authorship and source match remain unresolved. Next candidate: COM_23.P +0x1824 (caller +0x0064).
+
+## 2026-11-29 queue follow-up
+
+`COM_23.P [0x1824,0x1858)` closed `PARTIAL` with one park. Its 52-byte routine (SHA-256 `fc7dffc03004d13f836bc167e9d421575243413dce7158c765772d2966c08eef`) has early and terminal RTS paths, clears state, loops over words and calls indirectly through the table at +0x1858. Exact bytes occur only in COM_23/COM_24 +0x1824; 14-instruction signature occurs at 43 starts including SRUN_A/M/X signatures. All 46 inventories match. No source match or attribution. Next candidate: COM_23.P +0x2FE6 (callers +0x00C8/+0x013A).
