@@ -430,3 +430,8 @@ This is an exact 22-byte alias of the screened COM/SRUN_A overlay trampoline. It
 ## 2026-11-28 - COM_22 +0x906A loader attribution unresolved
 
 This is an exact 62-byte alias of the screened COM overlay loader routine. SRUN_A/M/X occurrences are signature-only, not exact bodies. It is `DEDUP_SKIPPED`, not a game-authored match; ownership remains unresolved. Revisit only with attributable source/supplier or materially new runtime/caller evidence; retain bytes unchanged.
+
+
+## 2026-11-28 - COM_22 +0x90A8 reset-helper attribution unresolved
+
+This is an exact 46-byte alias of the screened COM reset helper and SRUN_A.P [0x4E34,0x4E62). It is `DEDUP_SKIPPED`, not a game-authored match; ownership remains unresolved. Revisit only with attributable source/supplier or materially new runtime/caller evidence; retain bytes unchanged.

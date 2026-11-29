@@ -10,7 +10,7 @@ Full static and natural runtime gates are committed as `551ddd6`, with verified 
 
 ## Queue — exactly three tasks
 
-1. Check dated logs and claim `COM_22.P:[0x90A8,extent-pending)` in the shared helper checkout; caller is +0x9072.
+1. Check dated logs and claim `COM_23.P:[0xAC,extent-pending)` in the shared helper checkout; callers are +0x0054, +0x0132 and +0x353C.
 2. Continue the generated direct-call queue in priority order, reusing exact-alias evidence and preserving unknown or suspected vendor code until new provenance evidence changes ownership.
 3. For each close, update the queue journal, dated ledger, STATUS, STUCK, HANDOFF and exactly three PROGRESS lines; commit, verify a full-history bundle, import it into the canonical checkout, then verify both copies are synchronized.
 
@@ -47,7 +47,7 @@ A read-only GPT-6 Luna medium audit resolved the `COM_10.P +0x102` candidate bou
 
 ## Active dispatch
 
-The generated queue now returns `COM_22.P:[0x90A8,extent-pending)` as a direct-call target, caller +0x9072, ownership unknown, priority 70 and zero parks. The preceding `COM_22.P [0x906A,0x90A8)` attempt closed `DEDUP_SKIPPED`: its 62-byte body (SHA-256 `3361b39047fb909035795c2a957671058f2d2a46565e302ee7553656f2f9a011`) exactly matches COM_10/11/12/13/14/20/21 +0x906A. All 46 executable-candidate inventories match. Caller +0x9054 is JSR(PC); internal JSR +0x9072 reaches +0x90A8; BTST/BNE polls the Z80 bus and two DBRA loops copy the loader and ROM image; RTS +0x90A6 ends this helper. SRUN_A/M/X evidence remains signature-only, not exact attribution. Game-authored matched count remains 17. The earlier +0x0122 initializer remains `PARTIAL`, park count 1, pending ownership evidence for its `$FFA4AE`/`$FFA4A6` operand variance. Claim the next candidate in the shared helper checkout and preserve unknown or suspected vendor bytes without decompilation.
+The generated queue now returns `COM_23.P:[0xAC,extent-pending)` as a direct-call target, callers +0x0054/+0x0132/+0x353C, ownership unknown, priority 70 and zero parks. The preceding `COM_22.P [0x90A8,0x90D6)` attempt closed `DEDUP_SKIPPED`: its 46-byte reset helper (SHA-256 `98c74709841519ed62f56d575bf4691d8c0898fcb94cdd8a6aa3231f5f422170`) exactly matches COM_10/11/12/13/14/20/21 +0x90A8 and SRUN_A.P [0x4E34,0x4E62). All 46 executable-candidate inventories match. Caller +0x9072 is JSR(PC); 17 instructions write $0000 then $0100 to $A11200 with NOP delay and end in RTS +0x90D4. Game-authored matched count remains 17. The earlier +0x0122 initializer remains `PARTIAL`, park count 1, pending ownership evidence for its `$FFA4AE`/`$FFA4A6` operand variance. Claim the next candidate in the shared helper checkout and preserve unknown or suspected vendor bytes without decompilation.
 
 ## 2026-11-28 reviewed queue update
 
@@ -499,3 +499,7 @@ COM_21.P +0x0224 was closed as DEDUP_SKIPPED with zero parks. Its 30-byte range 
 ## 2026-11-28 queue follow-up
 
 `COM_22.P [0x906A,0x90A8)` closed as `DEDUP_SKIPPED` with zero parks. Its 62-byte routine (SHA-256 `3361b39047fb909035795c2a957671058f2d2a46565e302ee7553656f2f9a011`) exactly matches COM_10.P through COM_14.P and COM_20.P/COM_21.P at +0x906A. All 46 executable-candidate inventories match. Caller +0x9054 is JSR(PC); the helper calls +0x90A8, polls the Z80 bus, copies the loader and ROM image, and returns at +0x90A6. SRUN_A/M/X are aligned-signature-only. Ownership remains unresolved. Next candidate: COM_22.P +0x90A8 (caller +0x9072).
+
+## 2026-11-28 queue follow-up
+
+`COM_22.P [0x90A8,0x90D6)` closed as `DEDUP_SKIPPED` with zero parks. Its 46-byte reset helper (SHA-256 `98c74709841519ed62f56d575bf4691d8c0898fcb94cdd8a6aa3231f5f422170`) exactly matches COM_10.P through COM_14.P, COM_20.P/COM_21.P at +0x90A8 and SRUN_A.P [0x4E34,0x4E62). All 46 executable-candidate inventories match. Caller +0x9072 is JSR(PC); 17 instructions write $0000/$0100 to $A11200 with NOP delay and end in RTS +0x90D4. Ownership remains unresolved. Next candidate: COM_23.P +0x00AC (callers +0x0054/+0x0132/+0x353C).
