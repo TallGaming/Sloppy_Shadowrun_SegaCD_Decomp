@@ -934,3 +934,8 @@ COM_34.P [0x3B40,0x3B7E) is a 62-byte exact alias of the screened state initiali
 ## 2026-11-29 queue follow-up - COM_34 +3B7E
 
 COM_34.P [0x3B7E,0x3BE8) is a 106-byte exact alias of the screened COM dispatcher (SHA-256 ffd89fc35a85e4dfa406444d929a576c2a4cecfdd51503744e32f1c82c30df5a). Caller +0x0088 is JSR(PC); 27 instructions include BNE +0x3B84 to +0x3BC6, DBRA +0x3BC2 back to +0x3B9E, indirect JSR +0x3BB6, BSR.W +0x3BC6 to +0x325C, and RTS +0x3BE6. SRUN_A.P +0x30E4 is similar but not byte-identical. COM_34 inventory identity matches; prior scans found 30 exact COM bodies/34 aligned signatures. It closed DEDUP_SKIPPED with zero parks and no new attribution. Next: COM_34.P +0x9004 (callers +0x0092/+0x00C6/+0x2D74); check dated logs before claiming.
+
+
+## 2026-11-29 queue follow-up - COM_34 +9004
+
+COM_34.P [0x9004,0x9036) is a 50-byte exact alias of the screened COM setup helper (SHA-256 e187642c787b84c65f9e39aa1d477c5b219e8eb6d01c43aa49581271b0ba7e88), also present in COM_20/30/31/32.P and SRUN_A.P [0x4D90,0x4DC2). COM_34 inventory length and full hash match. Callers +0x0092/+0x00C6 are absolute JSR 0xFF9004 mapping to file +0x9004 under overlay base 0xFF0000; +0x2D74 is BSR.W. Eight instructions end at RTS +0x9034. The prior COM_33 screen covered 35 exact bodies across 46 executable candidates. This alias adds no ownership evidence; DEDUP_SKIPPED, zero parks. Next: COM_34.P +0x9054 (caller +0x0116); check dated logs before claiming.
