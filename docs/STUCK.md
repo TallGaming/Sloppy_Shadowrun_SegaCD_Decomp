@@ -728,3 +728,6 @@ Alias disposition (2026-11-29): COM_32.P [0x3874,0x39DA) is byte-identical to th
 
 
 Alias disposition (2026-11-29): COM_32.P [0x3B40,0x3B7E) is byte-identical to the screened 62-byte initializer in COM_10/20/30/31.P +0x3B40 and SRUN_A.P [0x30A6,0x30E4) (SHA-256 e79c050eecd09b092f199b5c29589b12c36663ba62ec97a8f025e750a3714121). Callers +0x00B6/+0x0102/+0x017C are BSR.W; BNE.B +0x3B4C targets +0x3B52; RTS +0x3B7C. Attempt 20261129-com32-3b40-luna6m-01 closed DEDUP_SKIPPED with zero parks; ownership remains unresolved.
+
+
+Alias disposition (2026-11-29): COM_32.P [0x3B7E,0x3BE8) is byte-identical to the screened 106-byte routine in COM_10/20/21/22/30/31.P +0x3B7E (SHA-256 ffd89fc35a85e4dfa406444d929a576c2a4cecfdd51503744e32f1c82c30df5a). SRUN_A.P +0x30E4 is similar but not byte-identical. Caller +0x0088 is JSR(PC); branches, DBRA loop, indirect call, BSR.W and RTS paths were verified. Attempt 20261129-com32-3b7e-luna6m-01 closed DEDUP_SKIPPED with zero parks; COM_10 ownership remains PARTIAL/unresolved.
