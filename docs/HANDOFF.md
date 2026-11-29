@@ -2,13 +2,13 @@
 
 ## Current checkpoint
 
-As of 2026-11-29, there are **19 total authored matches**: the historical 734-byte `SRUN_A.P [0x2A,0x308)` pilot plus 18 post-pilot units (5 `SRUN_A.P`, 5 `SRUN_M.PRG`, 6 `SRUN_S.PRG`, and 2 `SRUN_X.P`). Post-pilot source totals 1,940 bytes; total authored coverage including the pilot is 2,674 bytes. This is not a total-function percentage: the 946 generated queue entries are candidate identities, not a complete-function denominator.
+As of 2026-11-29, there are **20 total authored matches**: the historical 734-byte `SRUN_A.P [0x2A,0x308)` pilot plus 19 post-pilot units (5 `SRUN_A.P`, 5 `SRUN_M.PRG`, 7 `SRUN_S.PRG`, and 2 `SRUN_X.P`). Post-pilot source totals 2,006 bytes; total authored coverage including the pilot is 2,740 bytes. This is not a total-function percentage: the 945 generated queue entries are candidate identities, not a complete-function denominator.
 
-At the current matching checkpoint, the static gate passed for 19 assembled units (pilot plus 18 post-pilot), preserving 190,426,510 non-target bytes and reproducing canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Gate receipt SHA-256 48a3b09d6ec3396637e7a1b46ff27dc4aa00ea4f7b7d0d19f4e02aba126b05e2. The latest new routine is statically matched; its runtime execution is not yet observed.
+At the current matching checkpoint, the static gate passed for 20 assembled units (pilot plus 19 post-pilot), preserving 190,426,444 non-target bytes and reproducing canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Gate receipt SHA-256 0adf42d7b9c14e364ce8c929ba9e8c999212f62167234a3b062df4eadb2a650e. The latest new routine is statically matched; its runtime execution is not yet observed.
 
 ## Queue state after the exact-byte batch
 
-The generated queue now contains 946 entries from 46 hash-verified executable-bearing files (44 game-candidate files and two suspected-vendor modules). The CFG-bounded follow-up batch closed 52 direct-anchor exact aliases with zero helper calls and zero parks. `SRUN_A.P +0x193E` is a 52-byte shared-dispatcher DEDUP_SKIPPED. Two new functions are matched in this session: `SRUN_M.PRG +0x0348` and `SRUN_S.PRG +0x00EE`. Current queue state: 577 closed, 369 open, and no active claims.
+The generated queue now contains 945 entries from 46 hash-verified executable-bearing files (44 game-candidate files and two suspected-vendor modules). The CFG-bounded follow-up batch closed 52 direct-anchor exact aliases with zero helper calls and zero parks. `SRUN_A.P +0x193E` is a 52-byte shared-dispatcher DEDUP_SKIPPED. Three new functions are matched in this session: `SRUN_M.PRG +0x0348`, `SRUN_S.PRG +0x00EE`, and `SRUN_S.PRG +0x0124`. Current queue state: 577 closed, 368 open, and no active claims.
 
 `COM_42.P +0x00AC` is `PARTIAL` at park 1; its bytes are a distinct operand variant, and no source was written. `COM_42.P +0x00C8` is also `PARTIAL` at park 1: its 32 bytes differ from the screened COM_23/24 version, while its seven-instruction mnemonic/size template recurs. The bounded helper review was requested for 10 active minutes, but active elapsed time could not be independently measured; the ledger records that limit transparently. Both remain preserved and unauthored.
 
@@ -40,7 +40,7 @@ These 19 exact body hashes summarize the screened shared offsets. They identify 
 
 ## Next three tasks
 
-1. In the shared checkout, run `python -m tools.queue next`; the current Tier 1 preview is `SRUN_S.PRG +0x0124`, with decoded CFG span `[0x124,0x166)` (66 bytes). Check all dated logs and ownership evidence before claiming it.
+1. In the shared checkout, run `python -m tools.queue next`; the current Tier 1 preview is `SRUN_S.PRG +0x15FE`, with decoded CFG span `[0x15FE,0x167E)` (128 bytes). Check all dated logs and ownership evidence before claiming it.
 2. Continue unmatched game-candidate functions with the CFG-boundary and uniqueness tiers in [definitions](definitions.md); preserve shared templates and suspected-vendor ranges.
 3. After five substantive reviews or an immediate MATCH, reconcile queue/docs, create a uniquely named verified bundle, import it into the canonical checkout, then run required checks there. Runtime proof and vendor attribution remain separate open questions.
 

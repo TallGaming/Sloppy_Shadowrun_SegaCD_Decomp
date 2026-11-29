@@ -15256,6 +15256,29 @@
       "source_start": 20020,
       "toolchain": "Python hashlib; verified inventory bytes"
     },
+    "SRUN_S.PRG:[0x124,extent-pending)": {
+      "approach": "review decoded CFG and startup caller, confirm 46-file byte/signature uniqueness, author documented exact 68000 source and verify with pinned assembler/static gate",
+      "at": "2026-11-29T16:02:11-05:00",
+      "attempt_id": "20261129-srun-s-0124-lead-01",
+      "canonical_target_sha256": "a3eba44823ee57889e1a3b722de531b06543a2df1f3f5b1328611ff14cfd2d62",
+      "claimed_at": "2026-11-29T16:01:00-05:00",
+      "dedup_key": "e9c403b67a5d0e368ef922c9a3d538fdc775adf083b36037540f09bab6a7c87e",
+      "event": "CLOSE",
+      "evidence": "Decoded CFG [0x124,0x166), 66 bytes; exact bytes and complete aligned mnemonic/size signature occur once across 46 verified executable-bearing files; local startup-loop BSR.W caller at +0xE0. Readable address-based source assembled to the canonical span, and static whole-disc gate reproduced canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2 with 190426444 non-target bytes preserved. Runtime execution remains unobserved.",
+      "evidence_digest": "8d7bd883a91887d2162f74e83ec4635698368124d7c3ef72b7bf380f1713a8d4",
+      "function_id": "SRUN_S.PRG:[0x124,extent-pending)",
+      "hypothesis": "unique SRUN_S command-buffer handler is game-authored and reconstructable from its local dispatch table and startup caller",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "8d7bd883a91887d2162f74e83ec4635698368124d7c3ef72b7bf380f1713a8d4",
+      "result": "MATCH",
+      "toolchain": "Capstone 5.0.7; vasm 1.9a; inventory-verified canonical bytes"
+    },
     "SRUN_S.PRG:[0x12D2,extent-pending)": {
       "approach": "corrected CFG extent through the 0x138A cold path; exact and full 55-instruction mnemonic/size sequence scan; boundary [0x12D2,0x13A6)",
       "at": "2026-11-27T15:01:07-05:00",

@@ -7,10 +7,10 @@ For current matching rules and dated evidence, see [definitions](definitions.md)
 - Inventory and toolchain: established the immutable ISO/file inventory, pinned native build tools, and verified the canonical full-disc hash.
 - Pilot: authored the 734-byte `SRUN_A.P [0x2A,0x308)` unit with labeled data; component and reinsertion checks reproduce the canonical bytes.
 - Runtime: qualified a natural GX trace for the historical pilot and corrected the Sub-CPU program mapping to `$010000`; later function execution remains only partially observed.
-- Matching: enrolled 18 post-pilot units (5 SRUN_A, 5 SRUN_M, 6 SRUN_S, 2 SRUN_X) plus the pilot: 19 total matches and 2,674 authored bytes.
-- Queue audit: closed SRUN_A.P +0x193E as a shared-dispatcher DEDUP_SKIPPED (52 bytes, zero parks/helpers), then closed 52 exact aliases using complete CFG extents and direct PARTIAL/BLOCKED anchors. Current catalog: 946 candidates, 577 closed, 369 open, no claims.
-- Pipeline: ranking and exact dedupe now use complete decoded CFG extents; incomplete CFGs are unhashed and Tier 3. All 100 unit tests passed; doctor had 10 checks pass, 1 dirty-tree warning, 0 failed; static gate passed for all 19 units.
+- Matching: enrolled 19 post-pilot units (5 SRUN_A, 5 SRUN_M, 7 SRUN_S, 2 SRUN_X) plus the pilot: 20 total matches and 2,740 authored bytes.
+- Queue audit: closed SRUN_A.P +0x193E as a shared-dispatcher DEDUP_SKIPPED (52 bytes, zero parks/helpers), then closed 52 exact aliases using complete CFG extents and direct PARTIAL/BLOCKED anchors. Current catalog: 945 candidates, 577 closed, 368 open, no claims.
+- Pipeline: ranking and exact dedupe now use complete decoded CFG extents; incomplete CFGs are unhashed and Tier 3. All 100 unit tests passed; doctor had 10 checks pass, 1 dirty-tree warning, 0 failed; static gate passed for all 20 units.
 
-State: 19 total authored matches (1 pilot + 18 post-pilot), 2,674 authored bytes; queue 577 closed / 369 open of 946 candidates.
-Evidence: full doctor is pending after this checkpoint; static gate passed with canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2, 190,426,510 non-target bytes preserved.
-Next: review dated logs and ownership for Tier 1 SRUN_S.PRG +0x0124 [0x124,0x166), then claim only after boundary confirmation.
+State: 20 total authored matches (1 pilot + 19 post-pilot), 2,740 authored bytes; queue 577 closed / 368 open of 945 candidates.
+Evidence: full doctor is pending after this checkpoint; static gate passed with canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2, 190,426,444 non-target bytes preserved.
+Next: review dated logs and ownership for Tier 1 SRUN_S.PRG +0x15FE [0x15FE,0x167E), then claim only after boundary confirmation.
