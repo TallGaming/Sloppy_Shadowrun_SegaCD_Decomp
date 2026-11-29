@@ -1966,6 +1966,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_14.P:[0x2F7C,extent-pending)": {
+      "approach": "Verify known 12-byte extent [0x2F7C,0x2F88), exact equality to screened COM_10/11/12/13 and SRUN_A.P +0x42C4 helper, four callers, BEQ loop, RTS and six inventory hashes; reuse prior 43-copy scan",
+      "at": "2026-11-28T20:28:12-05:00",
+      "attempt_id": "20261128-com14-2f7c-luna6m-01",
+      "canonical_target_sha256": "c0718e62a22b36a2f531039000e747e7b24da2d069784fa022c18845a890b8fa",
+      "claimed_at": "2026-11-28T20:27:36-05:00",
+      "dedup_key": "6215854bc294f62c89ea247ca3acfa035b85f836e6bb04e6da3e57a96af55213",
+      "event": "CLOSE",
+      "evidence": "Verified [0x2F7C,0x2F88), 12 bytes 08 39 00 00 00 A1 20 03 67 F6 4E 75, SHA-256 c0718e62a22b36a2f531039000e747e7b24da2d069784fa022c18845a890b8fa; exact alias of COM_10/11/12/13.P +0x2F7C and SRUN_A.P [0x42C4,0x42D0), prior attempt 20261128-com13-2f7c-luna6m-01. All six inventory hashes/lengths match. BEQ.B +0x2F84 loops to entry; RTS +0x2F86. Four callers confirmed: +0x3C/+0x50 JSR(PC), +0x170/+0x2DA2 BSR.W. Prior 43-copy scan reused; ownership unresolved; preserve without decompilation. Zero parks.",
+      "evidence_digest": "0daa4d50f601d8fdbe26544c4793cca1c58db51b368b67a6fa2b16b7ee83552f",
+      "function_id": "COM_14.P:[0x2F7C,extent-pending)",
+      "hypothesis": "com14-2f7c-exact-status-wait-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
