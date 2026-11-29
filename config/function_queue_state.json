@@ -3856,6 +3856,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_23.P:[0x3F84,extent-pending)": {
+      "approach": "Verify provisional window, caller and inventory; disassemble from +0x3F84 to true boundary; compare exact bytes and aligned signature across verified executable inputs",
+      "at": "2026-11-29T00:48:46-05:00",
+      "attempt_id": "20261129-com23-3f84-luna6m-01",
+      "canonical_target_sha256": "cc89553d2730fb8a4e9b2cfa9b2e76b7f3dd1df367652391799364249b6230c3",
+      "claimed_at": "2026-11-29T00:47:15-05:00",
+      "dedup_key": "2ab4fb9d5b62f3115e3a7d0574a7d83da4a7f7a46a457cc0b958b7fd5361bf3e",
+      "event": "CLOSE",
+      "evidence": "Boundary correction: provisional [0x3F84,0x88C4) 18,752-byte window SHA-256 cc89553d2730fb8a4e9b2cfa9b2e76b7f3dd1df367652391799364249b6230c3 resolves to [0x3F84,0x4078), 244 bytes, SHA-256 f91bb17b3705fb17cdc3a3a6cd2714b55ac00f78ecf13999262710c1fdca65a5. Seventy-four instructions read per-object data, check ranges, update attributes/output, with sentinel RTS +0x3FDC and normal RTS +0x4076; no internal calls. Caller +0x3F14 BSR.W. Helper and lead independently verify all 46 inventory lengths/hashes. Exact body and full aligned 74-instruction-size signature only COM_23/COM_24 +0x3F84. Behavior appears game-specific, but authorship/source remain unproven. PARTIAL, park 1; preserve without decompilation.",
+      "evidence_digest": "cad7a1bbb90dda12908dace25b191338fd506ac0c0382c809588a8fb9629af5c",
+      "function_id": "COM_23.P:[0x3F84,extent-pending)",
+      "hypothesis": "com23-3f84-direct-entry-source-attribution",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "PARTIAL",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "COM_23.P:[0xAC,extent-pending)": {
       "approach": "Verify 28-byte extent, three callers, exact overlays and inventory; compare aligned full-instruction signatures without decompiling",
       "at": "2026-11-28T23:53:15-05:00",

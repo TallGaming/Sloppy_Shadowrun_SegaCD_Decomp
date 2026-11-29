@@ -1143,3 +1143,9 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State - `COM_23.P [0x3F7C,0x3F84)` closed `DEDUP_SKIPPED`; zero parks; game-authored matched count remains 17.
 - Evidence - 8-byte helper is exact with COM_22 +0x386C and was previously screened; caller +0x3F56 confirmed, no new provenance.
 - Next - Check dated logs and claim `COM_23.P +0x3F84` (caller +0x3F14); revisit only with attributable source/supplier or materially new runtime/caller evidence.
+
+
+## 2026-11-29 - COM_23 object-processing routine at +3F84
+- State - `COM_23.P [0x3F84,0x4078)` closed `PARTIAL`; park count is one; game-authored matched count remains 17.
+- Evidence - 244-byte routine reads object records, validates ranges, updates output attributes, and has sentinel/normal RTS exits. Exact body/signature only COM_23/COM_24. Behavior appears game-specific; source/ownership remain unproven.
+- Next - Check dated logs and claim `COM_23.P +0x88C4` (callers +0x0072/+0x350A); revisit only with attributable source or materially new runtime/caller evidence.
