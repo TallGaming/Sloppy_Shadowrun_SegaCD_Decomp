@@ -1874,6 +1874,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_14.P:[0x15AA,extent-pending)": {
+      "approach": "Verify known 52-byte extent [0x15AA,0x15DE), exact equality to screened COM_10/11/12/13 and SRUN_A.P +0x193E dispatch routine, caller +0x0084, both branch/return paths, and six inventories; reuse prior 35-copy scan",
+      "at": "2026-11-28T20:15:39-05:00",
+      "attempt_id": "20261128-com14-15aa-luna6m-01",
+      "canonical_target_sha256": "958783b4c53c9ca4db0aa594d2507f671041374c362debd184a57bc08194827c",
+      "claimed_at": "2026-11-28T20:15:04-05:00",
+      "dedup_key": "c33b7034023ae4ef551ed99146c6278a94535047baaa403bebad3b90879690dd",
+      "event": "CLOSE",
+      "evidence": "Verified [0x15AA,0x15DE), 52 bytes, SHA-256 958783b4c53c9ca4db0aa594d2507f671041374c362debd184a57bc08194827c; exact alias of COM_10/11/12/13.P +0x15AA and SRUN_A.P [0x193E,0x1972), prior attempt 20261128-com13-15aa-luna6m-01. All six inventory hashes/lengths match. Capstone decodes 14 instructions; BEQ.W +0x15B0 targets +0x15B6, bypassing RTS +0x15B4; final RTS +0x15DC. Caller +0x0084 is JSR(PC). Prior 35-body/43-signature scan reused; ownership unresolved; preserve without decompilation. Zero parks.",
+      "evidence_digest": "eef90930767ee0864875a78b4c437615820dd4c8988eba9d425481d5423d812f",
+      "function_id": "COM_14.P:[0x15AA,extent-pending)",
+      "hypothesis": "com14-15aa-exact-dispatch-helper-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "COM_14.P:[0x224,extent-pending)": {
       "approach": "Verify bounded 30-byte extent [0x0224,0x0242), exact equality to screened COM_10/11/12/13 and SRUN_A.P +0x053A handler, decode all eight callers and BEQ/RTS, and validate six inventories; reuse prior cross-overlay scan",
       "at": "2026-11-28T20:10:03-05:00",
@@ -1886,6 +1909,29 @@
       "evidence_digest": "91ab86375a394421e8b30ea7b925d9e8d3f3cf3f08a37285b88946dd0d50979c",
       "function_id": "COM_14.P:[0x224,extent-pending)",
       "hypothesis": "com14-0224-exact-status-loop-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
+    "COM_14.P:[0x2D12,extent-pending)": {
+      "approach": "Verify known eight-byte extent [0x2D12,0x2D1A), exact equality to screened COM_10/11/12/13 and SRUN_A.P +0x405A helper, caller +0x000E, RTS and six inventories; reuse prior 35-copy scan",
+      "at": "2026-11-28T20:16:44-05:00",
+      "attempt_id": "20261128-com14-2d12-luna6m-01",
+      "canonical_target_sha256": "8e1dec4fa78e295fe3627b1876b4242deb3f09fba37f7a8caaca7ffaddeed36e",
+      "claimed_at": "2026-11-28T20:16:11-05:00",
+      "dedup_key": "9076033a1b05139b8ee4db467f6a541372bd0b2496274d66b6a6aed0fddfcf19",
+      "event": "CLOSE",
+      "evidence": "Verified [0x2D12,0x2D1A), eight bytes 20 3C 00 00 BD 00 4E 75, SHA-256 8e1dec4fa78e295fe3627b1876b4242deb3f09fba37f7a8caaca7ffaddeed36e; exact alias of COM_10/11/12/13.P +0x2D12 and SRUN_A.P [0x405A,0x4062), prior attempt 20261128-com13-2d12-luna6m-01. All six inventory hashes/lengths match. Capstone decodes MOVE.L #$BD00,D0 and RTS +0x2D18; caller +0x000E is JSR(PC). Prior 35-copy scan reused; ownership unresolved; preserve without decompilation. Zero parks.",
+      "evidence_digest": "29e100ccf47a578670ff42bae6be0d64a99cca1fb512034dae9031685fa04e60",
+      "function_id": "COM_14.P:[0x2D12,extent-pending)",
+      "hypothesis": "com14-2d12-exact-constant-helper-alias",
       "ladder": {
         "budget_minutes": 10,
         "effort": "medium",
