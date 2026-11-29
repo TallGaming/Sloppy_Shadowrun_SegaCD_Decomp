@@ -7629,6 +7629,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_41.P:[0x157C,extent-pending)": {
+      "approach": "GPT-6 Luna medium verification of known 46-byte state-copy helper, caller, DBRA, state writes, RTS and inventory; reuse prior COM scan",
+      "at": "2026-11-29T09:44:49-05:00",
+      "attempt_id": "20261129-com41-157c-luna6m-01",
+      "canonical_target_sha256": "ba46843bd875b5ac42efa4b53ba8d363f5bf08856d3aca198084c9c814eafa31",
+      "claimed_at": "2026-11-29T09:44:15-05:00",
+      "dedup_key": "a32282399922fe73ce99e6f2ea6dab351408c7ed1e6e9f44e41cc48709b54c94",
+      "event": "CLOSE",
+      "evidence": "GPT-6 Luna medium helper and lead independently verify COM_41.P [0x157C,0x15AA), 46 bytes, SHA-256 ba46843bd875b5ac42efa4b53ba8d363f5bf08856d3aca198084c9c814eafa31; exact aliases COM_30/31/33/34/40.P +0x157C and SRUN_A.P [0x1910,0x193E). COM_41 inventory length 48,384 and full SHA-256 61403a26ae382746d98e78cc2a8f814862cea9d2f80a732673d74c10d3795645 verified. Caller +0x178 is BSR.W. Nine instructions copy ten longwords $210000->$FFCE82, store pointer and clear state bytes; DBRA +0x158E to +0x158C; RTS +0x15A8. Prior 33-copy scan applies. No discrepancy or new ownership/source evidence; no broad rescan or decompilation. Zero parks.",
+      "evidence_digest": "83a41c8199d974f082fecb306142935e0e95690dff4eeb9b179f6c6eadb79a31",
+      "function_id": "COM_41.P:[0x157C,extent-pending)",
+      "hypothesis": "com41-157c-shared-state-copy-covered",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "COM_41.P:[0x224,extent-pending)": {
       "approach": "GPT-6 Luna medium verification of known 30-byte polling helper, eight callers, branch, RTS and inventory; reuse prior COM scan",
       "at": "2026-11-29T09:42:06-05:00",
