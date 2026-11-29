@@ -1155,3 +1155,9 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State - `COM_23.P [0x88C4,0x88F6)` closed `PARTIAL`; park count is one; game-authored matched count remains 17.
 - Evidence - 50-byte interrupt/device setup writes `$FFB842-$FFB845` and `$FFB8D2`; exact only COM_23/COM_24, while similar instruction-size pattern uses different registers in other modules. Source/ownership unresolved.
 - Next - Check dated logs and claim `COM_23.P +0x8942` (caller +0x00DC); revisit only with attributable source or materially new runtime/caller evidence.
+
+
+## 2026-11-29 - COM_23 trampoline alias at +8942
+- State - `COM_23.P [0x8942,0x8958)` closed `DEDUP_SKIPPED`; zero parks; game-authored matched count remains 17.
+- Evidence - 22-byte trampoline is byte-identical to screened COM_22 +0x9054 and SRUN_A +0x4DE0; absolute caller +0x00DC verified; no new attribution.
+- Next - Check dated logs and claim `COM_23.P +0x8958` (caller +0x8942); revisit only with attributable source or materially new runtime/caller evidence.

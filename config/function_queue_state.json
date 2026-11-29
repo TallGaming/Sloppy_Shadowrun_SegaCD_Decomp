@@ -3902,6 +3902,29 @@
       "result": "PARTIAL",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_23.P:[0x8942,extent-pending)": {
+      "approach": "Verify provisional window, caller and inventory; disassemble from +0x8942 to true boundary; compare exact bytes and aligned signature across verified executable inputs",
+      "at": "2026-11-29T00:53:51-05:00",
+      "attempt_id": "20261129-com23-8942-luna6m-01",
+      "canonical_target_sha256": "0016c5f3a9cc9b117dd45f647eb5ba14b45ebc0e2ca3526ff2bec866f821f682",
+      "claimed_at": "2026-11-29T00:53:05-05:00",
+      "dedup_key": "34f798061dd4fa4e19425d8260dbb3ea6df298ff511945253a6ec045283ebc67",
+      "event": "CLOSE",
+      "evidence": "Verified [0x8942,0x8958), 22 bytes, SHA-256 0016c5f3a9cc9b117dd45f647eb5ba14b45ebc0e2ca3526ff2bec866f821f682. This is byte-identical to the already screened COM_22.P trampoline [0x9054,0x906A) in attempt 20261128-com22-9054-luna6m-01 and SRUN_A.P [0x4DE0,0x4DF6); prior scan covered all 46 executable candidates. Caller +0x00DC is absolute JSR $FF8942, mapping through overlay base $FF0000 to +0x8942; internal JSR(PC) +0x8942 to +0x8958, JSR $FFE010, LEA $A00008,A2, tail JMP $FFE000. Lead independently verifies exact equality with COM_22 and SRUN_A and all 46 inventory hashes/lengths. No new attribution; DEDUP_SKIPPED, zero parks, ownership unresolved; preserve bytes.",
+      "evidence_digest": "704003a887efc02f2f1182121d370805a4a7ed8a57c1258d749c54dc345874e3",
+      "function_id": "COM_23.P:[0x8942,extent-pending)",
+      "hypothesis": "com23-8942-direct-entry-source-attribution",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "COM_23.P:[0xAC,extent-pending)": {
       "approach": "Verify 28-byte extent, three callers, exact overlays and inventory; compare aligned full-instruction signatures without decompiling",
       "at": "2026-11-28T23:53:15-05:00",

@@ -521,3 +521,6 @@ The 244-byte routine processes per-object records, validates ranges, updates att
 ## 2026-11-29 - COM_23 +0x88C4 setup routine attribution pending (park 1)
 
 The 50-byte routine masks interrupts, sets `$FFB842-$FFB845`, restores the mask, and writes `$FF` to `$FFB8D2`. Its exact body occurs only in COM_23/COM_24. A related instruction-size pattern appears broadly with different register operands. No source-level match or supplier attribution was found. Preserve the bytes; retry on attributable source/supplier or materially new runtime/caller evidence.
+
+
+Alias disposition (2026-11-29): `COM_23.P [0x8942,0x8958)` is byte-identical to the screened 22-byte trampoline at COM_22.P +0x9054 and SRUN_A.P +0x4DE0 (SHA-256 `0016c5f3a9cc9b117dd45f647eb5ba14b45ebc0e2ca3526ff2bec866f821f682`). Caller +0x00DC is absolute JSR `$FF8942` and maps to the overlay offset. Attempt `20261129-com23-8942-luna6m-01` closed `DEDUP_SKIPPED` with zero parks; ownership remains unresolved.
