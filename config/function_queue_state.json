@@ -15256,6 +15256,29 @@
       "source_start": 20020,
       "toolchain": "Python hashlib; verified inventory bytes"
     },
+    "SRUN_S.PRG:[0x123C,extent-pending)": {
+      "approach": "verify dated logs, decode complete CFG and local caller/thunk, confirm 46-file byte/signature uniqueness, reconstruct readable 68000 parser branches, assemble and run static whole-disc gate",
+      "at": "2026-11-29T16:21:15-05:00",
+      "attempt_id": "20261129-srun-s-123c-lead-01",
+      "canonical_target_sha256": "0a8995cc04b874fd920275656359405baef25137c490344189bff445f85b4abe",
+      "claimed_at": "2026-11-29T16:18:11-05:00",
+      "dedup_key": "5310531e6ed577b1032014197a30e8ca2e579be9e61a30be19c47f47ca8226f6",
+      "event": "CLOSE",
+      "evidence": "Decoded CFG [0x123C,0x12D2), 150 bytes; exact bytes and complete aligned mnemonic/size signature each occur once across 46 verified executable-bearing files. Startup-loop BSR.W caller +0xE8; the body calls the preserved veneer +0x1238, which branches to the matched record expander +0x12D2. Commented source reproduces the canonical bytes; static whole-disc gate reproduced ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2 with 190426166 non-target bytes preserved. Runtime execution remains unobserved.",
+      "evidence_digest": "00722cb05f7a7b54837e4470413c0ccbfe423118e92bbf89c0b91f5dd3796704",
+      "function_id": "SRUN_S.PRG:[0x123C,extent-pending)",
+      "hypothesis": "unique SRUN_S startup token parser is game-authored and reconstructable from its canonical CFG and local expansion veneer",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "00722cb05f7a7b54837e4470413c0ccbfe423118e92bbf89c0b91f5dd3796704",
+      "result": "MATCH",
+      "toolchain": "Capstone 5.0.7; vasm 1.9a; inventory-verified canonical bytes"
+    },
     "SRUN_S.PRG:[0x124,extent-pending)": {
       "approach": "review decoded CFG and startup caller, confirm 46-file byte/signature uniqueness, author documented exact 68000 source and verify with pinned assembler/static gate",
       "at": "2026-11-29T16:02:11-05:00",

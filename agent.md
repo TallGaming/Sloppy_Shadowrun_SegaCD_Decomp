@@ -4,7 +4,7 @@ Start with [the authoritative matching procedure](docs/definitions.md), check th
 
 ## Current matching checkpoint
 
-There are **21 total authored matches**: the historical 734-byte `SRUN_A.P [0x2A,0x308)` pilot plus 20 post-pilot units (5 `SRUN_A.P`, 5 `SRUN_M.PRG`, 8 `SRUN_S.PRG`, 2 `SRUN_X.P`). Post-pilot source is 2,134 bytes; total authored coverage is 2,868 bytes. The generated 944-entry queue is not a total-function denominator. Latest unit: `SRUN_S.PRG +0x15FE` (128 bytes); the static whole-disc gate passed with canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Full doctor is READY: 11 passed, 0 warned, 0 failed, with 100 tests.
+There are **22 total authored matches**: the historical 734-byte `SRUN_A.P [0x2A,0x308)` pilot plus 21 post-pilot units (5 `SRUN_A.P`, 5 `SRUN_M.PRG`, 9 `SRUN_S.PRG`, 2 `SRUN_X.P`). Post-pilot source is 2,284 bytes; total authored coverage is 3,018 bytes. The generated 943-entry queue is not a total-function denominator. Latest unit: `SRUN_S.PRG +0x123C` (150 bytes); the static whole-disc gate passed with canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. The five-match batch static gate passed; the final full doctor run is pending.
 
 ## Verified functions since the pilot
 
@@ -28,6 +28,7 @@ There are **21 total authored matches**: the historical 734-byte `SRUN_A.P [0x2A
 | sub 68000 | SRUN_S.PRG +0x00EE | 54 | [srun_s_flag_handshake_00ee](src/units/srun_s_flag_handshake_00ee.asm) |
 | sub 68000 | SRUN_S.PRG +0x0124 | 66 | [srun_s_command_buffer_dispatch_0124](src/units/srun_s_command_buffer_dispatch_0124.asm) |
 | sub 68000 | SRUN_S.PRG +0x15FE | 128 | [srun_s_startup_data_process_15fe](src/units/srun_s_startup_data_process_15fe.asm) |
+| sub 68000 | SRUN_S.PRG +0x123C | 150 | [srun_s_startup_token_parser_123c](src/units/srun_s_startup_token_parser_123c.asm) |
 | main 68000 | SRUN_X.P +0x01A6 | 30 | [srun_x_startup_gate_01a6](src/units/srun_x_startup_gate_01a6.asm) |
 | main 68000 | SRUN_X.P +0x01D8 | 186 | [srun_x_session_init_01d8](src/units/srun_x_session_init_01d8.asm) |
 
@@ -76,6 +77,6 @@ The [2026-11-27 ledger](docs/pre-park-2026-11-27.md) records the attempts, the `
 | [Queue command](tools/queue.py) | Lists tier-ranked candidates and manages claims and attempt transitions. | Update when claim, recovery, ranking, deduplication, or park-count behavior changes; run queue tests. |
 | [Priority scorer](tools/queue_priority.py) | Verifies all 46 inventory-listed executable-bearing files, computes complete CFG extents before hashing, ranks exact bytes and aligned mnemonic/size signatures, and emits no operands or reconstructed code. | Update when corpus verification, CFG boundaries or tier scoring changes. |
 | [Exact dedup batch](tools/queue_dedupe.py) | Reconciles prior batches and closes exact CFG-bounded aliases anchored directly to PARTIAL/BLOCKED spans; zero parks and helper calls. | Update when CFG extent, verified-span or batch event rules change. |
-| [Candidate inventory](reference/function_queue.json) | Reproducible direct-control-flow candidates; 944 identities are not a total-function count. | Regenerate when inventory inputs or enrollment changes. Indirect entries require independent evidence. |
+| [Candidate inventory](reference/function_queue.json) | Reproducible direct-control-flow candidates; 943 identities are not a total-function count. | Regenerate when inventory inputs or enrollment changes. Indirect entries require independent evidence. |
 | [Queue pipeline tests](tests/test_queue_pipeline.py) | Ten focused tests for uniqueness tiers, CFG extent boundaries, corpus hashes, exact-only planning, batch persistence/recovery, and reopening unanchored aliases. | Extend when queue ranking or deduplication behavior changes. |
 | [Queue journal](config/function_queue_attempts.jsonl) and [claim state](config/function_queue_state.json) | Attempt ownership and outcomes in this shared checkout. | Use the queue commands for transitions. Add the interpretation and next hypothesis to the dated ledger. |
