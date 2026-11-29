@@ -15325,6 +15325,29 @@
       "result": "MATCH",
       "toolchain": "vasm-1.9a--Fbin--m68000--no-opt"
     },
+    "SRUN_S.PRG:[0x15FE,extent-pending)": {
+      "approach": "verify decoded CFG and caller, confirm all-corpus byte/signature uniqueness, reconstruct readable 68000 loops with explicit widths, assemble and run static whole-disc gate",
+      "at": "2026-11-29T16:12:59-05:00",
+      "attempt_id": "20261129-srun-s-15fe-lead-01",
+      "canonical_target_sha256": "4e95f4b14440c0b89bdff7030afd70eebeadefefc6c3ed43c364ae9b5808bc92",
+      "claimed_at": "2026-11-29T16:11:47-05:00",
+      "dedup_key": "c13c4b8b6106816b157e40ba04e291e371f104d55205f4f21f3ef7db5eeafd30",
+      "event": "CLOSE",
+      "evidence": "Decoded CFG [0x15FE,0x167E), 128 bytes; exact bytes and complete aligned mnemonic/size signature each occur once across 46 verified executable-bearing files. Startup-loop caller +0xE4; inner BSR.W calls matched SRUN_S routine +0x12D2. Commented address-based 68000 source reproduced the canonical range; static whole-disc gate reproduced ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2 with 190426316 non-target bytes preserved. Runtime execution remains unobserved.",
+      "evidence_digest": "5b4c2f45ed548bce7cbe887316f35226166559ca80e8cbcea16385b03ce610b7",
+      "function_id": "SRUN_S.PRG:[0x15FE,extent-pending)",
+      "hypothesis": "unique SRUN_S startup data processor is game-authored and reconstructable from its canonical CFG and local record-expansion call",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "5b4c2f45ed548bce7cbe887316f35226166559ca80e8cbcea16385b03ce610b7",
+      "result": "MATCH",
+      "toolchain": "Capstone 5.0.7; vasm 1.9a; inventory-verified canonical bytes"
+    },
     "SRUN_S.PRG:[0x166,extent-pending)": {
       "approach": "exact and ten-instruction sequence scan; boundary [0x166,0x18C)",
       "at": "2026-11-27T14:53:41-05:00",
