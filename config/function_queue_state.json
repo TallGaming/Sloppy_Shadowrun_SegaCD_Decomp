@@ -5328,6 +5328,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_31.P:[0x9054,extent-pending)": {
+      "approach": "Verify exact 22-byte body/hash, absolute caller mapping, tail jump and inventory against screened COM_10/30 and SRUN_A aliases; reuse prior copy scan",
+      "at": "2026-11-29T04:16:52-05:00",
+      "attempt_id": "20261129-com31-9054-luna6m-01",
+      "canonical_target_sha256": "0016c5f3a9cc9b117dd45f647eb5ba14b45ebc0e2ca3526ff2bec866f821f682",
+      "claimed_at": "2026-11-29T04:16:23-05:00",
+      "dedup_key": "20fc092ad9edf5bb7694b330c3d01b6e817e9e88b789733ba7289a14a2884ae4",
+      "event": "CLOSE",
+      "evidence": "Lead Capstone and GPT-6 Luna medium helper independently verify COM_31.P [0x9054,0x906A), 22 bytes, SHA-256 0016c5f3a9cc9b117dd45f647eb5ba14b45ebc0e2ca3526ff2bec866f821f682; exact aliases are COM_20/30.P +0x9054 and SRUN_A.P [0x4DE0,0x4DF6). COM_31 inventory length/hash match. Caller +0x0116 is absolute JSR $FF9054, mapping to +0x9054 under base $FF0000. Body is JSR(PC) to +0x906A, JSR $FFE010, LEA $A00008,A2, then JMP $FFE000. Prior scan applies. No contradiction or new attribution evidence; zero parks, no broad rescan or decompilation.",
+      "evidence_digest": "158e8cfe722b390d0bb291d957f2f88bd3b9dda77e505af39b85a9ce7774f3f3",
+      "function_id": "COM_31.P:[0x9054,extent-pending)",
+      "hypothesis": "com31-9054-overlay-tail-wrapper-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
