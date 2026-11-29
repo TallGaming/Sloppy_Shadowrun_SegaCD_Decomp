@@ -1200,3 +1200,8 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State - `COM_24.P [0x01E8,0x01F8)` closed `DEDUP_SKIPPED`; zero parks; game-authored matched count remains 17.
 - Evidence - 16-byte body SHA-256 `be14084aeee3b3ace94b41bf9443a9a1f3f37ade9caf67cf7d0cf76ea14c2ab8` exactly matches COM_23 +0x01E8 attempt `20261129-com23-01e8-luna6m-01`; prior ten-start aligned scan included COM_24. Lead and GPT-6 Luna medium helper verified all eight callers and all 46 inventory hashes/lengths.
 - Next - Check dated logs and claim `COM_24.P +0x17F6` (caller +0x0136); candidate catalog has 948 entries and 17 accepted match entries.
+
+## 2026-11-29 - COM_24 +17F6 alias
+- State - `COM_24.P [0x17F6,0x1824)` closed `DEDUP_SKIPPED`; zero parks; game-authored matched count remains 17.
+- Evidence - 46-byte body SHA-256 `562f879be0eb77c50bd482d8dba95138ea587823f0f2f4667782294eb1520d10` exactly matches COM_23 +0x17F6 attempt `20261129-com23-17f6-luna6m-01`; prior scan already included COM_24. Lead and GPT-6 Luna medium helper verified caller +0x0136 and all 46 inventory hashes/lengths.
+- Next - Check dated logs and claim `COM_24.P +0x1824` (caller +0x0064); candidate catalog has 948 entries and 17 accepted match entries.

@@ -4040,6 +4040,29 @@
       "result": "PARTIAL",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_24.P:[0x17F6,extent-pending)": {
+      "approach": "Verify exact body/hash/caller against prior COM_23 +0x17F6 alias evidence and recheck inventory; reuse prior aligned scan",
+      "at": "2026-11-29T01:18:42-05:00",
+      "attempt_id": "20261129-com24-17f6-luna6m-01",
+      "canonical_target_sha256": "562f879be0eb77c50bd482d8dba95138ea587823f0f2f4667782294eb1520d10",
+      "claimed_at": "2026-11-29T01:18:13-05:00",
+      "dedup_key": "b6641f80435538725a9e4fefc13efa14b8be7681978c90c272df751c56583d53",
+      "event": "CLOSE",
+      "evidence": "Lead Capstone and GPT-6 Luna medium helper independently verify COM_24.P [0x17F6,0x1824), 46 bytes, SHA-256 562f879be0eb77c50bd482d8dba95138ea587823f0f2f4667782294eb1520d10, byte-identical to COM_23.P [0x17F6,0x1824) screened in attempt 20261129-com23-17f6-luna6m-01. Prior evidence found exact bodies only in COM_23/24 and a nine-instruction aligned signature at 43 starts including COM_24, SRUN_A/M/X templates. Caller +0x0136 is BSR.W $17F6. All 46 executable inventory lengths/hashes validate. No new source/runtime attribution; DEDUP_SKIPPED, zero parks. Preserve bytes; no broad rescan/decompilation.",
+      "evidence_digest": "c691c45863714121edc909eb78cd4e7e811224037277bcc53eb0716631b799a7",
+      "function_id": "COM_24.P:[0x17F6,extent-pending)",
+      "hypothesis": "com24-17f6-alias-dedup",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "COM_24.P:[0x1BA,extent-pending)": {
       "approach": "Verify exact body/hash/caller against prior COM_23 +0x01BA alias evidence and recheck inventory; reuse previous cross-file scan",
       "at": "2026-11-29T01:13:42-05:00",

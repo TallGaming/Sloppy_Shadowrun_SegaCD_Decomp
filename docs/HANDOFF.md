@@ -10,7 +10,7 @@ Full static and natural runtime gates are committed as `551ddd6`, with verified 
 
 ## Queue — exactly three tasks
 
-1. Check dated logs and claim `COM_24.P:[0x17F6,extent-pending)` in the shared helper checkout; caller is +0x0136.
+1. Check dated logs and claim `COM_24.P:[0x1824,extent-pending)` in the shared helper checkout; caller is +0x0064.
 2. Continue the generated direct-call queue in priority order, reusing exact-alias evidence and preserving unknown or suspected vendor code until new provenance evidence changes ownership.
 3. For each close, update the queue journal, dated ledger, STATUS, STUCK, HANDOFF and exactly three PROGRESS lines; commit, verify a full-history bundle, import it into the canonical checkout, then verify both copies are synchronized.
 
@@ -621,3 +621,7 @@ COM_21.P +0x0224 was closed as DEDUP_SKIPPED with zero parks. Its 30-byte range 
 ## 2026-11-29 queue follow-up - COM_24 +01E8
 
 `COM_24.P [0x01E8,0x01F8)` is byte-identical to the previously screened `COM_23.P [0x01E8,0x01F8)` routine (16 bytes, SHA-256 `be14084aeee3b3ace94b41bf9443a9a1f3f37ade9caf67cf7d0cf76ea14c2ab8`). The prior ten-start aligned four-instruction scan included COM_24 and SRUN_S.PRG +0x264; all eight callers resolve to the entry. It closed `DEDUP_SKIPPED` with zero parks. Next: `COM_24.P +0x17F6` (caller +0x0136); check dated logs before claiming.
+
+## 2026-11-29 queue follow-up - COM_24 +17F6
+
+`COM_24.P [0x17F6,0x1824)` is byte-identical to the previously screened `COM_23.P [0x17F6,0x1824)` routine (46 bytes, SHA-256 `562f879be0eb77c50bd482d8dba95138ea587823f0f2f4667782294eb1520d10`). The prior exact-body and 43-start aligned scan included COM_24 and SRUN_A/M/X templates; caller +0x0136 is BSR.W. It closed `DEDUP_SKIPPED` with zero parks. Next: `COM_24.P +0x1824` (caller +0x0064); check dated logs before claiming.
