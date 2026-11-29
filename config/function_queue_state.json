@@ -1414,6 +1414,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7"
     },
+    "COM_13.P:[0x157C,extent-pending)": {
+      "approach": "Verify known 46-byte range [0x157C,0x15AA) against screened COM_10.P, COM_11.P, COM_12.P and SRUN_A.P +0x1910; confirm caller +0x0178, RTS and inventory; reuse prior 33-copy scan without broad rescanning or decompilation.",
+      "at": "2026-11-28T19:00:08-05:00",
+      "attempt_id": "20261128-com13-157c-luna6m-01",
+      "canonical_target_sha256": "ba46843bd875b5ac42efa4b53ba8d363f5bf08856d3aca198084c9c814eafa31",
+      "claimed_at": "2026-11-28T18:59:37-05:00",
+      "dedup_key": "5fcff1012641a32aeb20f45ca3bf2ea9db17968d65342b39beafdb97cc45ed21",
+      "event": "CLOSE",
+      "evidence": "Helper and lead independently verified [0x157C,0x15AA): 46 bytes, SHA-256 ba46843bd875b5ac42efa4b53ba8d363f5bf08856d3aca198084c9c814eafa31; exact-equal to COM_10.P, COM_11.P, COM_12.P at the same range and SRUN_A.P [0x1910,0x193E); all five inventory lengths/hashes match. Decode covers nine instructions, ending RTS +0x15A8; caller +0x0178 is BSR.W to +0x157C. Prior scan found 33 exact bodies; no rescan. Provenance remains unresolved; preserve bytes, no decompilation. DEDUP_SKIPPED, zero parks.",
+      "evidence_digest": "cf32bfdd47b75055e098e3afdc64a4dd8b65b0f44929dafdb118316184169f2b",
+      "function_id": "COM_13.P:[0x157C,extent-pending)",
+      "hypothesis": "com13-157c-exact-statecopy-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7"
+    },
     "COM_13.P:[0x224,extent-pending)": {
       "approach": "Verify known 30-byte range [0x0224,0x0242) against screened COM_10.P, COM_11.P, COM_12.P and SRUN_A.P +0x053A; confirm all eight callers, loop/RTS and inventory; reuse prior exact-body scan without broad rescanning or decompilation.",
       "at": "2026-11-28T18:58:02-05:00",
