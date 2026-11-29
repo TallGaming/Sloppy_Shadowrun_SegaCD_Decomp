@@ -4,7 +4,7 @@ Start with [the authoritative matching procedure](docs/definitions.md), check th
 
 ## Current matching checkpoint
 
-There are **24 total authored matches**: the historical 734-byte `SRUN_A.P [0x2A,0x308)` pilot plus 23 post-pilot units (5 `SRUN_A.P`, 5 `SRUN_M.PRG`, 9 `SRUN_S.PRG`, 3 `SRUN_X.P`, and 1 `COM_68.P`). Post-pilot source totals 2,562 bytes; total authored coverage is 3,296 bytes. The 941-entry generated queue is not a total-function denominator. Latest unit: `COM_68.P +0x0126` (172 bytes), classified as an overlay-specific startup initializer from its direct startup caller and unique body. The static whole-disc gate passed with canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; rerun the full doctor at the next checkpoint.
+There are **25 total authored matches**: the historical 734-byte `SRUN_A.P [0x2A,0x308)` pilot plus 24 post-pilot units (5 `SRUN_A.P`, 5 `SRUN_M.PRG`, 9 `SRUN_S.PRG`, 3 `SRUN_X.P`, and 2 `COM_68.P`). Post-pilot source totals 2,922 bytes; total authored coverage is 3,656 bytes. The 940-entry generated queue is not a total-function denominator. Latest unit: `COM_68.P +0x3AA6` (360 bytes), a unique per-record output builder called from the local scheduler; its ownership remains an inference from the local data path. The static whole-disc gate passed with canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; rerun the full doctor for this checkpoint.
 
 ## Verified functions since the pilot
 
@@ -33,6 +33,7 @@ There are **24 total authored matches**: the historical 734-byte `SRUN_A.P [0x2A
 | main 68000 | SRUN_X.P +0x01D8 | 186 | [srun_x_session_init_01d8](src/units/srun_x_session_init_01d8.asm) |
 | main 68000 | SRUN_X.P +0x0298 | 106 | [srun_x_startup_command_setup_0298](src/units/srun_x_startup_command_setup_0298.asm) |
 | main 68000 | COM_68.P +0x0126 | 172 | [com_68_startup_init_0126](src/units/com_68_startup_init_0126.asm) |
+| main 68000 | COM_68.P +0x3AA6 | 360 | [com_68_record_builder_3aa6](src/units/com_68_record_builder_3aa6.asm) |
 
 `SRUN_S.PRG` is the Sub-CPU 68000 program at Sub Program-RAM base `$010000` (headerless PRG), not `$000000`: a bounded GX trace observed the exact 16 KiB image at `$010000` after the core's 16-bit word swap and entered there at frame 892. The image accesses Sub-CPU gate-array registers `$FF8000-$FF81FF` and Program-RAM routines `$5F10/$5F22/$5F3A`, and has no main-CPU relocation header. The other enrolled modules are main 68000 at `$00FF0000`; they access `$A1200E` and carry the copy header. The same trace reached `$010314` at frame 1091 and `$0112D2` at frame 18895; the `$0113A6` cold-path tile expander was not reached and remains runtime-unobserved. Low-base `$000314`/`$0013A6` hits are bootstrap code, not SRUN_S.
 

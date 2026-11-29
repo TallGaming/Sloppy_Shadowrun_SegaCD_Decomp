@@ -2,13 +2,13 @@
 
 ## Current checkpoint
 
-As of 2026-11-29, there are **24 total authored matches**: the historical 734-byte `SRUN_A.P [0x2A,0x308)` pilot plus 23 post-pilot units (5 `SRUN_A.P`, 5 `SRUN_M.PRG`, 9 `SRUN_S.PRG`, 3 `SRUN_X.P`, and 1 `COM_68.P`). Post-pilot source totals 2,562 bytes; total authored coverage including the pilot is 3,296 bytes. The 941 generated queue entries are candidates, not a complete-function denominator.
+As of 2026-11-29, there are **25 total authored matches**: the historical 734-byte `SRUN_A.P [0x2A,0x308)` pilot plus 24 post-pilot units (5 `SRUN_A.P`, 5 `SRUN_M.PRG`, 9 `SRUN_S.PRG`, 3 `SRUN_X.P`, and 2 `COM_68.P`). Post-pilot source totals 2,922 bytes; total authored coverage including the pilot is 3,656 bytes. The 940 generated queue entries are candidates, not a complete-function denominator.
 
-The static whole-disc gate passed for 24 assembled units, preserving 190,425,888 non-target bytes and reproducing canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Current gate receipt SHA-256 is `1ef58b4640ca31ca1d646206bc5cf75147657fde7581b646b8477082a01c8139`. Runtime execution of the new COM_68 unit is not observed; rerun `python -m tools.doctor --full` at the next checkpoint.
+The static whole-disc gate passed for 25 assembled units, preserving 190,425,528 non-target bytes and reproducing canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Current gate receipt SHA-256 is `cbc6d9729cdf4b11943cc484d548556b9be43219a6f1ba4c72b21dffa5f22226`. Runtime execution of the newest units is not observed; run `python -m tools.doctor --full` for the final checkpoint.
 
 ## Queue state after the exact-byte batch
 
-The generated queue now contains 941 candidate entries from 46 hash-verified executable-bearing files (44 game-candidate files and two suspected-vendor modules). The CFG-bounded follow-up batch closed 52 direct-anchor exact aliases with zero helper calls and zero parks. `SRUN_A.P +0x193E` is a 52-byte shared-dispatcher DEDUP_SKIPPED. Seven functions were added on 2026-11-29: `SRUN_M.PRG +0x0348`, `SRUN_S.PRG +0x00EE`, `SRUN_S.PRG +0x0124`, `SRUN_S.PRG +0x15FE`, `SRUN_S.PRG +0x123C`, `SRUN_X.P +0x0298`, and `COM_68.P +0x0126`. `COM_68.P +0x3DB2` and `+0x39B6` were preserved as BLOCKED pending ownership evidence; both show generic callback/state-scheduler structure. Current queue state: 577 closed, 364 open, and no active claims; matched entries leave the candidate inventory.
+The generated queue contains 940 candidate entries from 46 hash-verified executable-bearing files (44 game-candidate files and two suspected-vendor modules). The CFG-bounded follow-up closed 52 direct-anchor exact aliases with zero helper calls and zero parks; `SRUN_A.P +0x193E` is a 52-byte shared-dispatcher DEDUP_SKIPPED. Eight functions were added on 2026-11-29: the five earlier matches in the dated log, `SRUN_X.P +0x0298`, and `COM_68.P +0x0126` and `+0x3AA6`. `COM_68.P +0x3DB2` and `+0x39B6` remain BLOCKED and preserved pending ownership evidence. Queue state: 579 closed, 361 open, no active claims. All 361 open candidates rank Tier 3; none rank Tier 1 or Tier 2.
 
 `COM_42.P +0x00AC` is `PARTIAL` at park 1; its bytes are a distinct operand variant, and no source was written. `COM_42.P +0x00C8` is also `PARTIAL` at park 1: its 32 bytes differ from the screened COM_23/24 version, while its seven-instruction mnemonic/size template recurs. The bounded helper review was requested for 10 active minutes, but active elapsed time could not be independently measured; the ledger records that limit transparently. Both remain preserved and unauthored.
 
@@ -40,9 +40,9 @@ These 19 exact body hashes summarize the screened shared offsets. They identify 
 
 ## Next three tasks
 
-1. In the shared checkout, run `python -m tools.queue next`; the current Tier 1 preview is `COM_68.P +0x3AA6` (360-byte decoded CFG), called from the preserved scheduler path. Check dated logs and ownership before claiming; preserve it if it belongs to the shared/vendor scheduler.
-2. Continue unmatched game-candidate functions with the CFG-boundary and uniqueness tiers in [definitions](definitions.md); preserve shared templates and suspected-vendor ranges.
-3. After five substantive reviews or an immediate MATCH, reconcile queue/docs, create a uniquely named verified bundle, import it into the canonical checkout, then run required checks there. Runtime proof and vendor attribution remain separate open questions.
+1. The current frontier is 361 Tier 3 candidates and zero Tier 1/Tier 2. `python -m tools.queue next` returns `SRUN_A.P +0x0504`, but the dated log already records it BLOCKED (2026-11-27) after a normalized analogue was found at `SRUN_X.P +0x02CC`; do not repeat without new evidence.
+2. Resume matching only when an authoritative source/symbol map or equivalent caller/data-flow evidence establishes game-specific ownership for a specific Tier 3 body and rules out shared/vendor code.
+3. Keep suspected Sega/Compile/shared-template bytes preserved. Runtime proof and vendor attribution remain separate open work.
 
 ## Fixed paths and session references
 

@@ -12816,6 +12816,29 @@
       "result": "BLOCKED",
       "toolchain": "Capstone 5.0.7; vasm 1.9a; inventory-verified canonical bytes"
     },
+    "COM_68.P:[0x3AA6,extent-pending)": {
+      "approach": "check dated logs; verify complete CFG and its only caller; inspect data effects and cross-overlay recurrence; preserve without source if it participates in the shared scheduler",
+      "at": "2026-11-29T17:07:21-05:00",
+      "attempt_id": "20261129-com68-3aa6-lead-01",
+      "canonical_target_sha256": "4848160d43cd5633279ef74760f90b40972d44bcd54f423bfbd6e943b8879437",
+      "claimed_at": "2026-11-29T17:02:32-05:00",
+      "dedup_key": "0bdf3974077101f5ab37ed648a412cc1464e3f1b63248eade8becba4993e8c31",
+      "event": "CLOSE",
+      "evidence": "Decoded CFG [0x3AA6,0x3C0E), 360 bytes, terminal RTS at +0x3C0C; only direct BSR.W caller at +0x3A36. Exact bytes and complete aligned mnemonic/size signature each occur once across 46 files; the adjacent +0x3A9E alias in history is a separate 8-byte span. The routine filters a record, resolves its two-level data table, clips two coordinates, and appends four words plus a companion byte. This appears to be an overlay-specific display-entry builder; ownership is inferred from the local caller/data path, not external symbols. Readable source output SHA-256 4848160d43cd5633279ef74760f90b40972d44bcd54f423bfbd6e943b8879437; helper/runtime bodies remain untouched. Static gate verified canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2 and 190425528 non-target bytes. Runtime behavior unobserved.",
+      "evidence_digest": "47f828b3ea7e92371733f135b517fbc9b3ba2697d3cb46f7fa943ed95634437a",
+      "function_id": "COM_68.P:[0x3AA6,extent-pending)",
+      "hypothesis": "the +0x3AA6 per-record helper is an overlay-specific callback handler, not part of the suspected shared scheduler runtime",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "47f828b3ea7e92371733f135b517fbc9b3ba2697d3cb46f7fa943ed95634437a",
+      "result": "MATCH",
+      "toolchain": "Capstone 5.0.7; vasm 1.9a; inventory-verified canonical bytes"
+    },
     "COM_68.P:[0x3DB2,extent-pending)": {
       "approach": "check dated logs; verify decoded CFG and direct caller; audit exact and aligned-template recurrence and ownership; preserve without reconstruction if shared/vendor evidence appears; otherwise author, assemble, and gate",
       "at": "2026-11-29T16:50:27-05:00",

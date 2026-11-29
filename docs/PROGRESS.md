@@ -1,3 +1,3 @@
-State: 24 total authored matches (1 pilot + 23 post-pilot), 3,296 authored bytes; queue 577 closed / 364 open of 941 candidate identities.
-Evidence: static gate passed for 24 units; canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; 190,425,888 non-target bytes preserved; full doctor pending.
-Next: audit COM_68.P +0x3AA6 logs, callers and provenance; preserve it if it belongs to the shared/vendor scheduler.
+State: 25 total authored matches (1 pilot + 24 post-pilot), 3,656 authored bytes; queue 579 closed / 361 open of 940 candidates.
+Evidence: static gate passed for 25 units; canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; 190,425,528 non-target bytes preserved; full doctor pending.
+Next: 361 open candidates rank Tier 3, with zero Tier 1/Tier 2; do not repeat the old SRUN_A.P +0x0504 provenance block without new evidence.

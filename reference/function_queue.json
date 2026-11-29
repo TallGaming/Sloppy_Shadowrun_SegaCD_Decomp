@@ -167,6 +167,13 @@
       "file": "COM_68.P",
       "start": "0x126",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x3c0e",
+      "evidence": "src/units/com_68_record_builder_3aa6.asm",
+      "file": "COM_68.P",
+      "start": "0x3aa6",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -8936,18 +8943,6 @@
       "first_instruction": "move.b",
       "kind": "direct_call_target",
       "offset": "0x3A9E",
-      "ownership": "unknown",
-      "priority": 70
-    },
-    {
-      "evidence": [
-        "direct BSR/JSR target reached by bounded CFG",
-        "call_sites=0x3A36"
-      ],
-      "file": "COM_68.P",
-      "first_instruction": "cmpi.w",
-      "kind": "direct_call_target",
-      "offset": "0x3AA6",
       "ownership": "unknown",
       "priority": 70
     },
