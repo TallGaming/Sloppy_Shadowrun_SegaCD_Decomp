@@ -1554,3 +1554,10 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State - COM_32.P [0x3874,0x39DA) closed DEDUP_SKIPPED; zero parks; game-authored matches remain 17.
 - Evidence - The 358-byte dispatcher matches screened COM_10/20/30/31 and SRUN_A/M/X; caller, 107-instruction decode, RTS exits and inventory were verified.
 - Next - Check dated logs for COM_32.P +0x3B40 (callers +0x00B6/+0x0102/+0x017C); COM_10 authorship remains PARTIAL.
+
+
+## 2026-11-29 — COM_32 +0x3B40 alias disposition
+
+- State - COM_32.P [0x3B40,0x3B7E) closed DEDUP_SKIPPED; zero parks; game-authored matches remain 17.
+- Evidence - The 62-byte initializer exactly matches screened COM_10/20/30/31 and SRUN_A; three callers, branch, RTS and inventory were verified.
+- Next - Check dated logs for COM_32.P +0x3B7E (caller +0x0088) before dispatch; reuse the prior 34-copy/35-signature scan.

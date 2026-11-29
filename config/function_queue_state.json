@@ -5696,6 +5696,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_32.P:[0x3B40,extent-pending)": {
+      "approach": "Verify corrected 62-byte body/hash, all three callers, branch/RTS and inventory against screened COM_31/30/10 and SRUN_A aliases; reuse prior 34-copy/35-signature scan",
+      "at": "2026-11-29T05:11:17-05:00",
+      "attempt_id": "20261129-com32-3b40-luna6m-01",
+      "canonical_target_sha256": "e79c050eecd09b092f199b5c29589b12c36663ba62ec97a8f025e750a3714121",
+      "claimed_at": "2026-11-29T05:10:44-05:00",
+      "dedup_key": "544ed9664740efed5e2ef9f84b6b286fc7bafaad85001ca578275cbecdf07178",
+      "event": "CLOSE",
+      "evidence": "Lead Capstone and GPT-6 Luna medium helper independently verified COM_32.P [0x3B40,0x3B7E), 62 bytes, SHA-256 e79c050eecd09b092f199b5c29589b12c36663ba62ec97a8f025e750a3714121; exact aliases are screened COM_10/20/30/31.P +0x3B40 and SRUN_A.P [0x30A6,0x30E4). COM_32 full length/hash match inventory. Callers +0x00B6/+0x0102/+0x017C are BSR.W; BNE.B +0x3B4C targets +0x3B52; RTS +0x3B7C. Prior 34-copy/35-signature scan applies. Zero parks; no new ownership evidence, broad rescan or decompilation.",
+      "evidence_digest": "0e07d2dfb4ec31560e5fb8227783f8d5402b8820e63465d04b11053f91e1c6bc",
+      "function_id": "COM_32.P:[0x3B40,extent-pending)",
+      "hypothesis": "com32-3b40-shared-initializer-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
