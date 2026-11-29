@@ -46,14 +46,14 @@ class QueueTests(unittest.TestCase):
         self.claim("three", "c3")
     def test_ladder_uses_revision_three_escalation(self):
         for number in range(3):
-            queue.append({"function_id": self.fid, "result": "PARTIAL", "dedup_key": str(number)})
+            queue.append({"function_id": self.fid, "result": "PARTIAL", "attempt_id": f"attempt-{number}", "dedup_key": str(number)})
         parks = queue.historical_parks(self.fid)
         assignment = queue.ladder(parks)
         self.assertEqual(assignment["model"], "GPT-6 Luna")
         self.assertEqual(assignment["effort"], "max")
         self.assertEqual(assignment["budget_minutes"], 30)
         for number in range(3, 6):
-            queue.append({"function_id": self.fid, "result": "PARTIAL", "dedup_key": str(number)})
+            queue.append({"function_id": self.fid, "result": "PARTIAL", "attempt_id": f"attempt-{number}", "dedup_key": str(number)})
         assignment = queue.ladder(queue.historical_parks(self.fid))
         self.assertEqual(assignment["model"], "GPT-6.1 Terra")
         self.assertEqual(assignment["effort"], "max")
