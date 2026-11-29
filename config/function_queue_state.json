@@ -7836,6 +7836,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_41.P:[0x386C,extent-pending)": {
+      "approach": "GPT-6 Luna medium verification of exact 8-byte helper/hash, BSR caller, copy instructions, RTS and COM_41 inventory against prior aliases",
+      "at": "2026-11-29T10:15:16-05:00",
+      "attempt_id": "20261129-com41-386c-luna6m-01",
+      "canonical_target_sha256": "c3c51615b67c32fa876738af542bafc1d0ba89fdf67439ba24fa36a8f404213b",
+      "claimed_at": "2026-11-29T10:14:46-05:00",
+      "dedup_key": "64cbcc39a964f251091ad4c01dfb7c0ff3596add0ebc4f33ce90c92a65d9f151",
+      "event": "CLOSE",
+      "evidence": "GPT-6 Luna medium helper and lead verify COM_41.P [0x386C,0x3874): 8 bytes 13 82 30 00 14 03 4E 75, SHA-256 c3c51615b67c32fa876738af542bafc1d0ba89fdf67439ba24fa36a8f404213b; exact COM_34/40 copies and prior COM33/34 scan. COM_41 inventory length 48,384 and SHA-256 61403a26ae382746d98e78cc2a8f814862cea9d2f80a732673d74c10d3795645. Caller +0x3846 bytes 61 00 00 24 is BSR.W to +0x386C. Body MOVE.B D2,(A1,D3.W); MOVE.B D3,D2; RTS +0x3872. Prior scan documents 43 copies/45 templates. No new authorship or ownership evidence; indexed-copy helper already screened; zero parks.",
+      "evidence_digest": "6caebee7f50f911fbacce282dd50ebf6831964ece600e613bb6d328daa5a8264",
+      "function_id": "COM_41.P:[0x386C,extent-pending)",
+      "hypothesis": "com41-386c-indexed-copy-helper-covered",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
