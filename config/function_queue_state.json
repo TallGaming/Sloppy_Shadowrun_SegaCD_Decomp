@@ -2794,6 +2794,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_21.P:[0x2D12,extent-pending)": {
+      "approach": "Verify exact eight-byte extent, COM_21 inventory, caller +0x000E, RTS and known aliases; reuse prior 35-copy scan",
+      "at": "2026-11-28T22:22:04-05:00",
+      "attempt_id": "20261128-com21-2d12-luna6m-01",
+      "canonical_target_sha256": "8e1dec4fa78e295fe3627b1876b4242deb3f09fba37f7a8caaca7ffaddeed36e",
+      "claimed_at": "2026-11-28T22:21:22-05:00",
+      "dedup_key": "84b2fd7dc7835037b16ef45229a5fc98a48d743314ba725d0f3d42b3efc4b011",
+      "event": "CLOSE",
+      "evidence": "Verified [0x2D12,0x2D1A), eight bytes, SHA-256 8e1dec4fa78e295fe3627b1876b4242deb3f09fba37f7a8caaca7ffaddeed36e. Bytes 20 3C 00 00 BD 00 4E 75 exactly match COM_10.P through COM_14.P and COM_20.P at +0x2D12 plus SRUN_A.P [0x405A,0x4062); all eight inventory hashes and lengths match. Capstone decodes MOVE.L #$BD00,D0 followed by RTS +0x2D18. Caller +0x000E is JSR(PC) to +0x2D12. Prior 35-copy scan reused. Helper and lead independently verified; no new evidence attributes authorship or supplier. No broad rescan, source edit or decompilation; zero parks.",
+      "evidence_digest": "5fd18598efb945b4bd100fd0e9d7d80e71bd6fe34cf5de162888c51810016f4d",
+      "function_id": "COM_21.P:[0x2D12,extent-pending)",
+      "hypothesis": "com21-2d12-exact-constant-helper-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
