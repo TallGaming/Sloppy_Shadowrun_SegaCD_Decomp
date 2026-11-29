@@ -395,3 +395,6 @@ COM_20.P [0x3826,0x386C) is an exact 70-byte alias of the screened COM_10.P thro
 
 
 COM_20.P [0x386C,0x3874) is an exact 8-byte alias of the screened COM_10.P through COM_14.P helper and SRUN_A.P [0x4BB4,0x4BBC) (SHA-256 `c3c51615b67c32fa876738af542bafc1d0ba89fdf67439ba24fa36a8f404213b`). All seven inventory hashes/lengths match. Caller +0x3846 is BSR.W; two MOVE.B instructions and RTS +0x3872 end the helper. Attempt `20261128-com20-386c-luna6m-01` closed `DEDUP_SKIPPED`; game-authored match count remains 17 and park count remains zero. Ownership unresolved; preserve without decompilation.
+
+
+COM_20.P [0x3874,0x39DA) is an exact 358-byte alias of the screened COM_10.P through COM_14.P dispatch routine, SRUN_A.P [0x4BBC,0x4D22), SRUN_M.PRG +0x61CA and SRUN_X.P +0x332E (SHA-256 `fe88380ae6af2f3cf751b47fb5969d811e0c3e6dfbe3c7178aeac171c3c8c370`). All nine inventory hashes/lengths match. Caller +0x3804 is BSR.W; 107 instructions have in-range branches and RTS exits at +0x38B6, +0x3904 and +0x39D8. Attempt `20261128-com20-3874-luna6m-01` closed `DEDUP_SKIPPED`; game-authored match count remains 17 and park count remains zero. Ownership unresolved; preserve without decompilation.
