@@ -4,7 +4,7 @@ Start with [the authoritative matching procedure](docs/definitions.md), check th
 
 ## Current matching checkpoint
 
-There are **17 total authored matches**: the historical 734-byte `SRUN_A.P [0x2A,0x308)` pilot plus 16 post-pilot units (5 `SRUN_A.P`, 4 `SRUN_M.PRG`, 5 `SRUN_S.PRG`, 2 `SRUN_X.P`). Post-pilot source is 1,648 bytes; total authored coverage is 2,382 bytes. The generated 948-entry queue is not a total-function denominator. The latest enrolled unit is `SRUN_X.P +0x1D8` (186 bytes). The canonical checkpoint `f2408d2` passed `doctor --full` (97 tests, 11 checks, 0 warnings/failures) and `baseline gate --static`.
+There are **19 total authored matches**: the historical 734-byte `SRUN_A.P [0x2A,0x308)` pilot plus 18 post-pilot units (5 `SRUN_A.P`, 5 `SRUN_M.PRG`, 6 `SRUN_S.PRG`, 2 `SRUN_X.P`). Post-pilot source is 1,940 bytes; total authored coverage is 2,674 bytes. The generated 946-entry queue is not a total-function denominator. Latest unit: `SRUN_S.PRG +0x00EE` (54 bytes); the static whole-disc gate passed with canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`.
 
 ## Verified functions since the pilot
 
@@ -16,6 +16,7 @@ There are **17 total authored matches**: the historical 734-byte `SRUN_A.P [0x2A
 | main 68000 | SRUN_A.P +0x034A | 198 | [srun_a_scene_initializer_034a](src/units/srun_a_scene_initializer_034a.asm) |
 | main 68000 | SRUN_A.P +0x18C4 | 76 | [srun_a_script_operand_18c4](src/units/srun_a_script_operand_18c4.asm) |
 | main 68000 | SRUN_M.PRG +0x0310 | 56 | [srun_m_ram_clear_0310](src/units/srun_m_ram_clear_0310.asm) |
+| main 68000 | SRUN_M.PRG +0x0348 | 238 | [srun_m_startup_data_setup_0348](src/units/srun_m_startup_data_setup_0348.asm) |
 | main 68000 | SRUN_M.PRG +0x0436 | 34 | [srun_m_startup_counters_0436](src/units/srun_m_startup_counters_0436.asm) |
 | main 68000 | SRUN_M.PRG +0x0220 | 184 | [srun_m_startup_init_0220](src/units/srun_m_startup_init_0220.asm) |
 | main 68000 | SRUN_M.PRG +0x0458 | 154 | [srun_m_startup_fields_0458](src/units/srun_m_startup_fields_0458.asm) |
@@ -24,6 +25,7 @@ There are **17 total authored matches**: the historical 734-byte `SRUN_A.P [0x2A
 | sub 68000 | SRUN_S.PRG +0x0314 | 114 | [srun_s_table_init_0314](src/units/srun_s_table_init_0314.asm) |
 | sub 68000 | SRUN_S.PRG +0x12D2 | 212 | [srun_s_record_expand_12d2](src/units/srun_s_record_expand_12d2.asm) |
 | sub 68000 | SRUN_S.PRG +0x13A6 | 74 | [srun_s_tile_expand_13a6](src/units/srun_s_tile_expand_13a6.asm) |
+| sub 68000 | SRUN_S.PRG +0x00EE | 54 | [srun_s_flag_handshake_00ee](src/units/srun_s_flag_handshake_00ee.asm) |
 | main 68000 | SRUN_X.P +0x01A6 | 30 | [srun_x_startup_gate_01a6](src/units/srun_x_startup_gate_01a6.asm) |
 | main 68000 | SRUN_X.P +0x01D8 | 186 | [srun_x_session_init_01d8](src/units/srun_x_session_init_01d8.asm) |
 
@@ -70,8 +72,8 @@ The [2026-11-27 ledger](docs/pre-park-2026-11-27.md) records the attempts, the `
 | [Historical receipts](reference/receipts/) | Revision-bound component comparisons and natural pilot trace. | After an enrolled source checkpoint passes the full gate, follow [WORKFLOW.md](docs/WORKFLOW.md) to publish a new set. Preserve previous sets. |
 | [Receipt verifier](tools/verify_receipts.py) | Checks committed receipt claims against Git history, manifest and source. | Update only with schema changes, preserving historical receipt validation. |
 | [Queue command](tools/queue.py) | Lists tier-ranked candidates and manages claims and attempt transitions. | Update when claim, recovery, ranking, deduplication, or park-count behavior changes; run queue tests. |
-| [Priority scorer](tools/queue_priority.py) | Verifies 46 inventory-listed executable-bearing files and ranks exact-byte and mnemonic/size uniqueness; emits no operands or reconstructed code. | Update only when corpus verification or tier scoring changes. |
-| [Exact dedup batch](tools/queue_dedupe.py) | Reconciles prior batches, then previews/applies exact-only closures anchored directly to PARTIAL/BLOCKED spans; zero parks and helper calls. | Update when verified-span rules or batch event schema changes. |
-| [Candidate inventory](reference/function_queue.json) | Reproducible direct-control-flow candidates; 948 identities are not a total-function count. | Regenerate when inventory inputs change. Indirect entries require independent evidence. |
-| [Queue pipeline tests](tests/test_queue_pipeline.py) | Seven focused tests for uniqueness tiers, corpus hashes, exact-only planning, batch persistence/recovery, and reopening unanchored aliases. | Extend when queue ranking or deduplication behavior changes. |
+| [Priority scorer](tools/queue_priority.py) | Verifies all 46 inventory-listed executable-bearing files, computes complete CFG extents before hashing, ranks exact bytes and aligned mnemonic/size signatures, and emits no operands or reconstructed code. | Update when corpus verification, CFG boundaries or tier scoring changes. |
+| [Exact dedup batch](tools/queue_dedupe.py) | Reconciles prior batches and closes exact CFG-bounded aliases anchored directly to PARTIAL/BLOCKED spans; zero parks and helper calls. | Update when CFG extent, verified-span or batch event rules change. |
+| [Candidate inventory](reference/function_queue.json) | Reproducible direct-control-flow candidates; 946 identities are not a total-function count. | Regenerate when inventory inputs or enrollment changes. Indirect entries require independent evidence. |
+| [Queue pipeline tests](tests/test_queue_pipeline.py) | Ten focused tests for uniqueness tiers, CFG extent boundaries, corpus hashes, exact-only planning, batch persistence/recovery, and reopening unanchored aliases. | Extend when queue ranking or deduplication behavior changes. |
 | [Queue journal](config/function_queue_attempts.jsonl) and [claim state](config/function_queue_state.json) | Attempt ownership and outcomes in this shared checkout. | Use the queue commands for transitions. Add the interpretation and next hypothesis to the dated ledger. |

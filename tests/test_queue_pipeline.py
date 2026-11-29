@@ -21,6 +21,32 @@ class QueuePipelineTests(unittest.TestCase):
         self.assertEqual(3, queue_priority.uniqueness_tier(1, 4, 2))
         self.assertEqual(3, queue_priority.uniqueness_tier(2, 1, 0))
 
+    def test_decoded_cfg_extent_follows_conditional_paths_to_returns(self):
+        body = bytes.fromhex(
+            "4a3900ffc414670000044e75423900ffc415207900ffc40c"
+            "3218301823c800ffc40ce549207b100e4e904a3900ffc41567e04e75"
+        )
+        extent = queue_priority.decoded_cfg_extent(body, 0)
+        self.assertIsNotNone(extent)
+        self.assertTrue(extent.complete)
+        self.assertEqual(len(body), extent.end)
+        self.assertEqual("decoded-cfg-terminators", extent.basis)
+
+    def test_decoded_cfg_stops_at_next_known_entry(self):
+        body = bytes.fromhex("67024e754e714e75")
+        extent = queue_priority.decoded_cfg_extent(body, 0, {4})
+        self.assertIsNotNone(extent)
+        self.assertTrue(extent.complete)
+        self.assertEqual(4, extent.end)
+        self.assertEqual("decoded-cfg-next-entry", extent.basis)
+
+    def test_decoded_cfg_treats_direct_calls_as_external_callees(self):
+        body = bytes.fromhex("61024e754e714e714e75")
+        extent = queue_priority.decoded_cfg_extent(body, 0)
+        self.assertIsNotNone(extent)
+        self.assertTrue(extent.complete)
+        self.assertEqual(4, extent.end)
+
     def test_corpus_loader_checks_inventory_hashes_and_vendor_files(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

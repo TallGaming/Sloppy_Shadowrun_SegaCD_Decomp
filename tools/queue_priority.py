@@ -35,6 +35,14 @@ class ScreenedSpan:
         return self.end - self.start
 
 
+@dataclass(frozen=True)
+class CFGExtent:
+    start: int
+    end: int
+    basis: str
+    complete: bool
+
+
 def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
@@ -138,38 +146,191 @@ def _family(file_name: str) -> str:
     return "COM_OVERLAY" if file_name.startswith("COM_") else file_name
 
 
-def candidate_slices(items, corpus, spans):
-    """Use a verified peer boundary when one exists; otherwise use a provisional window."""
-    by_file = defaultdict(list)
+def known_function_entries(root: Path, items, spans=()):
+    """Collect catalog, enrolled, and screened starts that bound CFG traversal."""
+    by_file = defaultdict(set)
+    queue_path = root / "reference" / "function_queue.json"
+    raw = json.loads(queue_path.read_text(encoding="utf-8"))
+    names = corpus_names(root)
+    for item in raw.get("queue", []):
+        name = item.get("file")
+        value = item.get("offset")
+        if name in names and value is not None:
+            by_file[name].add(int(value, 16))
+    for item in raw.get("accepted_coverage", []):
+        name = item.get("file")
+        value = item.get("start")
+        if name in names and value is not None:
+            by_file[name].add(int(value, 16) if isinstance(value, str) else int(value))
     for item in items:
-        by_file[item["file"]].append(int(item["offset"], 16))
-    for values in by_file.values():
-        values[:] = sorted(set(values))
-    known_lengths = defaultdict(set)
+        by_file[item["file"]].add(int(item["offset"], 16))
     for span in spans:
-        known_lengths[(_family(span.file), span.start)].add(span.length)
+        by_file[span.file].add(span.start)
+    return {name: sorted(values) for name, values in by_file.items()}
+
+
+def corpus_names(root: Path) -> set[str]:
+    """Return names from the inventory without rereading or hashing extracted files."""
+    inventory = json.loads((root / "reference" / "inventory.json").read_text(encoding="utf-8"))
+    return {
+        item["filename"] for item in inventory["files"]
+        if item.get("classification") in {"game_candidate", "suspected_vendor"}
+    }
+
+
+def _branch_target(insn, capstone) -> int | None:
+    branch_type = getattr(capstone.m68k, "M68K_OP_BR_DISP", None)
+    if branch_type is None:
+        return None
+    for operand in insn.operands:
+        if operand.type == branch_type:
+            # 68000 branch displacements are based at the extension word, two
+            # bytes after the opcode, even when the encoded displacement is .W.
+            return insn.address + 2 + int(operand.br_disp.disp)
+    return None
+
+
+def decoded_cfg_extent(data: bytes, start: int, known_entries=()) -> CFGExtent | None:
+    """Follow reachable 68000 control flow and stop at returns, JMPs, or known entries.
+
+    Direct calls are treated as calls: the callee is not part of this body, and
+    traversal continues at the instruction following BSR/JSR. Unknown or
+    overlapping control flow is marked incomplete so callers cannot hash a
+    guessed next-entry window as a function.
+    """
+    import capstone
+
+    if start < 0 or start >= len(data) or start & 1:
+        return None
+    entries = {int(value) for value in known_entries}
+    next_entry = min((value for value in entries if value > start), default=len(data))
+    limit = min(next_entry, len(data))
+    md = capstone.Cs(
+        capstone.CS_ARCH_M68K,
+        capstone.CS_MODE_BIG_ENDIAN | capstone.CS_MODE_M68K_000,
+    )
+    md.detail = True
+    work = [start]
+    decoded: dict[int, int] = {}
+    exits: set[str] = set()
+    incomplete = False
+
+    def route(target: int, *, explicit_branch: bool) -> None:
+        nonlocal incomplete
+        if target < start:
+            incomplete = True
+        elif target == limit and limit < len(data):
+            exits.add("next-entry")
+        elif target in entries and target != start:
+            exits.add("next-entry")
+        elif target >= limit:
+            if explicit_branch and target >= len(data):
+                exits.add("external-exit")
+            else:
+                incomplete = True
+        elif target & 1:
+            incomplete = True
+        elif any(address < target < end for address, end in decoded.items()):
+            incomplete = True
+        else:
+            work.append(target)
+
+    while work:
+        cursor = work.pop()
+        if cursor < start or cursor >= limit:
+            route(cursor, explicit_branch=False)
+            continue
+        if cursor in entries and cursor != start:
+            exits.add("next-entry")
+            continue
+        if any(address < cursor < end for address, end in decoded.items()):
+            incomplete = True
+            continue
+        while cursor < limit:
+            if cursor in decoded:
+                break
+            if any(address < cursor < end for address, end in decoded.items()):
+                incomplete = True
+                break
+            if cursor in entries and cursor != start:
+                exits.add("next-entry")
+                break
+            insn = next(md.disasm(data[cursor:limit], cursor, count=1), None)
+            if insn is None or insn.size <= 0 or cursor + insn.size > limit:
+                incomplete = True
+                break
+            decoded[cursor] = cursor + insn.size
+            mnemonic = insn.mnemonic.lower().split(".", 1)[0]
+            fallthrough = cursor + insn.size
+
+            if mnemonic in {"rts", "rte", "rtr", "rtd"} or mnemonic == "jmp":
+                exits.add("terminal")
+                break
+            if mnemonic in {"bsr", "jsr"}:
+                cursor = fallthrough
+                continue
+            if mnemonic == "bra":
+                target = _branch_target(insn, capstone)
+                if target is None:
+                    incomplete = True
+                else:
+                    route(target, explicit_branch=True)
+                break
+
+            is_dbcc = mnemonic.startswith("db")
+            is_jump = insn.group(capstone.CS_GRP_JUMP) or is_dbcc
+            if is_jump:
+                target = _branch_target(insn, capstone)
+                if target is None:
+                    incomplete = True
+                else:
+                    route(target, explicit_branch=True)
+                route(fallthrough, explicit_branch=False)
+                break
+
+            cursor = fallthrough
+        else:
+            # Reaching the next catalog entry is a usable conservative boundary;
+            # reaching the physical end of the file without an exit is not.
+            if limit < len(data):
+                exits.add("next-entry")
+            else:
+                incomplete = True
+
+    if not decoded:
+        return None
+    end = max(decoded.values())
+    if end <= start:
+        return None
+    if incomplete or not exits:
+        basis = "cfg-boundary-incomplete"
+        complete = False
+    elif "next-entry" in exits:
+        basis = "decoded-cfg-next-entry"
+        complete = True
+    elif "external-exit" in exits:
+        basis = "decoded-cfg-external-exit"
+        complete = True
+    else:
+        basis = "decoded-cfg-terminators"
+        complete = True
+    return CFGExtent(start, end, basis, complete)
+
+
+def candidate_slices(items, corpus, spans, root: Path | None = None):
+    """Return CFG-bounded candidate bodies; incomplete CFGs have no hashable body."""
+    root = root or Path(__file__).resolve().parents[1]
+    entries = known_function_entries(root, items, spans)
     output = []
     for item in items:
         file_name = item["file"]
-        data = corpus[file_name]
         start = int(item["offset"], 16)
-        next_start = next((value for value in by_file[file_name] if value > start), len(data))
-        provisional_length = next_start - start
-        peer_lengths = known_lengths.get((_family(file_name), start), set())
-        if len(peer_lengths) == 1:
-            length = next(iter(peer_lengths))
-            basis = "reviewed-peer-boundary"
-        elif provisional_length in peer_lengths:
-            length = provisional_length
-            basis = "next-candidate-boundary-matches-reviewed-length"
-        else:
-            length = provisional_length
-            basis = "provisional-next-candidate-window"
-        end = min(start + length, next_start, len(data))
-        if end > start:
-            if end != start + length:
-                basis = "provisional-next-candidate-window"
-            output.append((item, start, end, data[start:end], basis))
+        extent = decoded_cfg_extent(data=corpus[file_name], start=start,
+                                    known_entries=entries.get(file_name, ()))
+        if extent is None or not extent.complete:
+            output.append((item, start, None, b"", "cfg-boundary-incomplete"))
+            continue
+        output.append((item, start, extent.end, corpus[file_name][start:extent.end], extent.basis))
     return output
 
 
@@ -290,10 +451,10 @@ def rank_candidates(items, root: Path):
     """Rank entries by byte and instruction-template uniqueness across 46 files."""
     corpus = load_corpus(root)
     spans = screened_spans(root, corpus)
-    slices = candidate_slices(items, corpus, spans)
+    slices = candidate_slices(items, corpus, spans, root)
     signatures = {
         signature for _, start, _, body, _ in slices
-        if (signature := instruction_signature(body, start)) is not None
+        if body and (signature := instruction_signature(body, start)) is not None
     }
     token_ids, token_specs, index = _instruction_index(corpus)
     signature_counts = {
@@ -303,6 +464,23 @@ def rank_candidates(items, root: Path):
     byte_counts = {}
     ranked = []
     for item, start, end, body, extent_basis in slices:
+        if end is None:
+            out = dict(item)
+            out.update({
+                "priority": 3,
+                "priority_tier": 3,
+                "candidate_sha256": None,
+                "candidate_length": None,
+                "byte_occurrences": None,
+                "byte_file_count": None,
+                "signature_occurrences": None,
+                "signature_file_count": None,
+                "signature_com_file_count": None,
+                "signature_complete": False,
+                "extent_basis": extent_basis,
+            })
+            ranked.append(out)
+            continue
         body_hash = sha256(body)
         if body_hash not in byte_counts:
             byte_counts[body_hash] = _byte_occurrences(body, corpus)
@@ -314,10 +492,6 @@ def rank_candidates(items, root: Path):
         tier = uniqueness_tier(
             byte_occurrences, signature_occurrences, signature_files,
         )
-        # A provisional next-entry window is not yet a verified function body.
-        # Keep it out of Tier 1 until a reviewed or corroborated boundary exists.
-        if extent_basis == "provisional-next-candidate-window":
-            tier = max(tier, 2)
         out = dict(item)
         out.update({
             "priority": tier,
@@ -335,16 +509,17 @@ def rank_candidates(items, root: Path):
         ranked.append(out)
     kind_order = {"direct_call_target": 0, "post_copy_entry": 1, "entry_root": 2}
     boundary_order = {
-        "reviewed-peer-boundary": 0,
-        "next-candidate-boundary-matches-reviewed-length": 1,
-        "provisional-next-candidate-window": 2,
+        "decoded-cfg-terminators": 0,
+        "decoded-cfg-external-exit": 0,
+        "decoded-cfg-next-entry": 1,
+        "cfg-boundary-incomplete": 2,
     }
     ranked.sort(key=lambda item: (
         item["priority_tier"],
         *_file_order(item["file"]),
         kind_order.get(item.get("kind"), 3),
         boundary_order.get(item["extent_basis"], 3),
-        item["candidate_length"],
+        item["candidate_length"] if item["candidate_length"] is not None else float("inf"),
         int(item["offset"], 16),
     ))
     return ranked

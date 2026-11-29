@@ -10,7 +10,14 @@ from datetime import date, datetime
 from pathlib import Path
 
 from . import queue
-from .queue_priority import ScreenedSpan, load_corpus, screened_spans, sha256
+from .queue_priority import (
+    ScreenedSpan,
+    decoded_cfg_extent,
+    known_function_entries,
+    load_corpus,
+    screened_spans,
+    sha256,
+)
 
 ELIGIBLE_KINDS = {"direct_call_target", "post_copy_entry", "entry_root"}
 FUNCTION_RE = re.compile(r"^(.+?):\[(0x[0-9a-f]+),", re.I)
@@ -29,10 +36,6 @@ def _offset(value: str) -> int:
 
 def _fid(file_name: str, start: int) -> str:
     return f"{file_name}:[0x{start:X},extent-pending)"
-
-
-def _family(file_name: str) -> str:
-    return "COM_OVERLAY" if file_name.startswith("COM_") else file_name
 
 
 def _eligible_items(root: Path) -> tuple[list[dict], int]:
@@ -83,17 +86,10 @@ def _dedup_anchors(root: Path, corpus: dict[str, bytes]) -> list[ScreenedSpan]:
     return [span for span in screened_spans(root, corpus) if span.result in {"PARTIAL", "BLOCKED"}]
 
 
-def _batch_candidates(items, corpus, spans, state, parks, batch_id, timestamp, queue_digest, inventory_digest):
-    starts_by_file: dict[str, list[int]] = defaultdict(list)
-    for item in items:
-        starts_by_file[item["file"]].append(_offset(item["offset"]))
-    for starts in starts_by_file.values():
-        starts[:] = sorted(set(starts))
-
-    known_lengths: dict[tuple[str, int], set[int]] = defaultdict(set)
+def _batch_candidates(root, items, corpus, spans, state, parks, batch_id, timestamp, queue_digest, inventory_digest):
+    entries = known_function_entries(root, items, spans)
     known_bodies: dict[tuple[int, str], list[ScreenedSpan]] = defaultdict(list)
     for span in spans:
-        known_lengths[(_family(span.file), span.start)].add(span.length)
         known_bodies[(span.length, span.sha256)].append(span)
     for sources in known_bodies.values():
         sources.sort(key=lambda span: (span.result == "DEDUP_SKIPPED", span.attempt_id, span.file, span.start))
@@ -106,26 +102,13 @@ def _batch_candidates(items, corpus, spans, state, parks, batch_id, timestamp, q
         if function_id in state["claims"] or function_id in state["closed"]:
             continue
         data = corpus[file_name]
-        next_start = next((value for value in starts_by_file[file_name] if value > start), len(data))
-        peer_lengths = known_lengths.get((_family(file_name), start), set())
-        window_length = next_start - start
-
-        # Prefer a confirmed peer extent. Otherwise a queue window is usable only
-        # when its end equals the next direct-call candidate boundary.
-        if len(peer_lengths) == 1:
-            length = next(iter(peer_lengths))
-        elif window_length in peer_lengths:
-            length = window_length
-        elif not peer_lengths and any(span.length == window_length for span in spans):
-            length = window_length
-        else:
+        extent = decoded_cfg_extent(data, start, entries.get(file_name, ()))
+        if extent is None or not extent.complete:
             continue
-
-        end = start + length
-        if end > next_start or end > len(data):
+        end = extent.end
+        if end <= start or end > len(data):
             continue
-        if any(start < other < end for other in starts_by_file[file_name]):
-            continue
+        length = end - start
 
         body = data[start:end]
         body_hash = sha256(body)
@@ -179,11 +162,12 @@ def _batch_candidates(items, corpus, spans, state, parks, batch_id, timestamp, q
             "source_end": source.end,
             "candidate_start": start,
             "candidate_end": end,
+            "extent_basis": extent.basis,
             "evidence": (
                 f"Exact {length}-byte canonical slice SHA-256 {body_hash} matches "
                 f"{source.file} [0x{source.start:X},0x{source.end:X}) screened by "
-                f"{source.attempt_id} ({source.result}); candidate end is supported "
-                "by a verified peer boundary or the next listed candidate. "
+                f"{source.attempt_id} ({source.result}); candidate extent is "
+                f"{extent.basis} from reachable 68000 control flow. "
                 "No helper call, source write, or ownership claim."
             ),
         })
@@ -204,7 +188,7 @@ def build_plan(root: Path, state: dict, run_date: date | None = None, timestamp:
     batch_id = f"exact-dedup-{run_date.isoformat()}-{source_digest[:12]}"
     items, queue_count = _eligible_items(root)
     planned = _batch_candidates(
-        items, corpus, spans, state, _attempted_parks(root), batch_id,
+        root, items, corpus, spans, state, _attempted_parks(root), batch_id,
         timestamp, queue_digest, inventory_digest,
     )
     return {
@@ -246,7 +230,8 @@ def _ledger_section(batch: dict) -> str:
             f"proof SHA-256 {event['canonical_target_sha256']}; prior attempt "
             f"{event['source_attempt_id']} at {event['source_file']} "
             f"[0x{event['source_start']:04X},0x{event['source_end']:04X}); "
-            "candidate end verified; no helper or decompilation."
+            f"candidate end verified by {event.get('extent_basis', 'decoded CFG')}; "
+            "no helper or decompilation."
         )
     return "\n".join(lines) + "\n"
 

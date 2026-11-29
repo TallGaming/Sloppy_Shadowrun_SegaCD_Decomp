@@ -2,13 +2,13 @@
 
 ## Current checkpoint
 
-As of 2026-11-29, there are **17 total authored matches**: the historical 734-byte `SRUN_A.P [0x2A,0x308)` pilot plus 16 post-pilot units (5 `SRUN_A.P`, 4 `SRUN_M.PRG`, 5 `SRUN_S.PRG`, and 2 `SRUN_X.P`). Post-pilot source totals 1,648 bytes; total authored coverage including the pilot is 2,382 bytes. This is not a total-function percentage: the 948 generated queue entries are candidate identities, not a complete function denominator.
+As of 2026-11-29, there are **19 total authored matches**: the historical 734-byte `SRUN_A.P [0x2A,0x308)` pilot plus 18 post-pilot units (5 `SRUN_A.P`, 5 `SRUN_M.PRG`, 6 `SRUN_S.PRG`, and 2 `SRUN_X.P`). Post-pilot source totals 1,940 bytes; total authored coverage including the pilot is 2,674 bytes. This is not a total-function percentage: the 946 generated queue entries are candidate identities, not a complete-function denominator.
 
-At canonical commit `f2408d2`, `python -m tools.doctor --full` returned READY (11 passed, 0 warned, 0 failed; 97 unit tests passed), and `python -m tools.baseline gate --static` passed. The rebuilt ISO hash is `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. The verified full-history bundle is `shadowrun-queue-test-fix-f2408d2.bundle` (SHA-256 `940d8cee441fca22565d553fadc8b1cd44846dea69876f7384e56b60a06910d8`). Runtime evidence remains limited to the historical pilot and previously observed Sub-CPU startup paths; no claim is made that all 17 units have been observed at runtime.
+At the current matching checkpoint, the static gate passed for 19 assembled units (pilot plus 18 post-pilot), preserving 190,426,510 non-target bytes and reproducing canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Gate receipt SHA-256 48a3b09d6ec3396637e7a1b46ff27dc4aa00ea4f7b7d0d19f4e02aba126b05e2. The latest new routine is statically matched; its runtime execution is not yet observed.
 
 ## Queue state after the exact-byte batch
 
-The generated queue contains 948 entries from 46 hash-verified executable-bearing files (44 game-candidate files and two suspected-vendor modules). The first deterministic batch proposed 290 exact aliases. Anchor audit retained 114 direct matches to logged PARTIAL/BLOCKED spans and reopened 176 entries whose only source was a prior DEDUP row. A second direct-anchor pass closed 41 more aliases. Net: **155 exact aliases closed**, 176 reopened, zero helper calls, zero parks. Queue state now has 534 closed entries, 414 open entries, and no active claims. Do not interpret any queue or match count as proof of complete function coverage.
+The generated queue now contains 946 entries from 46 hash-verified executable-bearing files (44 game-candidate files and two suspected-vendor modules). The CFG-bounded follow-up batch closed 52 direct-anchor exact aliases with zero helper calls and zero parks. `SRUN_A.P +0x193E` is a 52-byte shared-dispatcher DEDUP_SKIPPED. Two new functions are matched in this session: `SRUN_M.PRG +0x0348` and `SRUN_S.PRG +0x00EE`. Current queue state: 577 closed, 369 open, and no active claims.
 
 `COM_42.P +0x00AC` is `PARTIAL` at park 1; its bytes are a distinct operand variant, and no source was written. `COM_42.P +0x00C8` is also `PARTIAL` at park 1: its 32 bytes differ from the screened COM_23/24 version, while its seven-instruction mnemonic/size template recurs. The bounded helper review was requested for 10 active minutes, but active elapsed time could not be independently measured; the ledger records that limit transparently. Both remain preserved and unauthored.
 
@@ -40,9 +40,9 @@ These 19 exact body hashes summarize the screened shared offsets. They identify 
 
 ## Next three tasks
 
-1. In the shared checkout, run `python -m tools.queue next`; boundary-check the selected candidate before claiming it. The current preview is `SRUN_A.P +0x193E` with a provisional end, so confirm its actual extent and ownership first.
-2. Continue the unmatched queue using the uniqueness tiers in [definitions](definitions.md). Review each substantive candidate once per logged hypothesis; keep shared templates and suspected vendor ranges preserved.
-3. After five substantive reviews or an immediate MATCH, reconcile the queue/docs, create a uniquely named verified bundle, import it into the canonical checkout, then run the required static checks there. Keep runtime proof and vendor attribution as separate open questions.
+1. In the shared checkout, run `python -m tools.queue next`; the current Tier 1 preview is `SRUN_S.PRG +0x0124`, with decoded CFG span `[0x124,0x166)` (66 bytes). Check all dated logs and ownership evidence before claiming it.
+2. Continue unmatched game-candidate functions with the CFG-boundary and uniqueness tiers in [definitions](definitions.md); preserve shared templates and suspected-vendor ranges.
+3. After five substantive reviews or an immediate MATCH, reconcile queue/docs, create a uniquely named verified bundle, import it into the canonical checkout, then run required checks there. Runtime proof and vendor attribution remain separate open questions.
 
 ## Fixed paths and session references
 
