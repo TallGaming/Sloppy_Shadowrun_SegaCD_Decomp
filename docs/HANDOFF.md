@@ -864,3 +864,6 @@ COM_33.P [0x3B40,0x3B7E) is a 62-byte exact alias of the screened COM initialize
 ## 2026-11-29 queue follow-up - COM_33 +3B7E
 
 COM_33.P [0x3B7E,0x3BE8) is a 106-byte exact alias of the screened COM routine at +0x3B7E (SHA-256 ffd89fc35a85e4dfa406444d929a576c2a4cecfdd51503744e32f1c82c30df5a). SRUN_A.P +0x30E4 is similar but byte-different. Caller +0x0088 is JSR(PC); 27 instructions include BNE +0x3B84 to +0x3BC6, DBRA +0x3BC2 to +0x3B9E, indirect JSR +0x3BB6, and BSR.W +0x3BC6 to +0x325C; RTS +0x3BE6. COM_33 inventory identity matches; prior COM scan applies. It closed DEDUP_SKIPPED with zero parks and no new attribution. Next: COM_33.P +0x9004 (callers +0x0092/+0x00C6/+0x2D74); check dated logs before claiming.
+## 2026-11-29 queue follow-up - COM_33 +9004
+
+COM_33.P [0x9004,0x9036) is a 50-byte exact alias of the screened COM setup helper at +0x9004 and SRUN_A.P [0x4D90,0x4DC2) (SHA-256 e187642c787b84c65f9e39aa1d477c5b219e8eb6d01c43aa49581271b0ba7e88). Eight instructions end at RTS +0x9034. Callers +0x0092/+0x00C6 use absolute JSR 0xFF9004 mapped to file +0x9004 under overlay base 0xFF0000; +0x2D74 is BSR.W. COM_33 inventory identity matches and prior COM cross-image screens apply. It closed DEDUP_SKIPPED with zero parks and no new provenance. Next: COM_33.P +0x9054 (caller +0x0116); check dated logs before claiming.
