@@ -926,3 +926,7 @@ COM_34.P [0x386C,0x3874) is an 8-byte exact alias of the indexed-byte-copy helpe
 ## 2026-11-29 queue follow-up - COM_34 +3874
 
 COM_34.P [0x3874,0x39DA) is a 358-byte exact alias of the screened shared dispatcher in the COM overlays, SRUN_A.P [0x4BBC,0x4D22), SRUN_M.PRG +0x61CA and SRUN_X.P +0x332E (SHA-256 fe88380ae6af2f3cf751b47fb5969d811e0c3e6dfbe3c7178aeac171c3c8c370). Caller +0x3804 is BSR.W; 107 instructions have RTS exits +0x38B6/+0x3904/+0x39D8 and no internal calls. COM_34 inventory identity matches; prior scan found 34 exact bodies/signatures. It closed DEDUP_SKIPPED with zero parks and no new attribution. Next: COM_34.P +0x3B40 (callers +0x00B6/+0x0102/+0x017C); check dated logs before claiming.
+
+## 2026-11-29 queue follow-up - COM_34 +3B40
+
+COM_34.P [0x3B40,0x3B7E) is a 62-byte exact alias of the screened state initializer at +0x3B40 in the COM overlays and SRUN_A.P [0x30A6,0x30E4) (SHA-256 e79c050eecd09b092f199b5c29589b12c36663ba62ec97a8f025e750a3714121). Callers +0x00B6/+0x0102/+0x017C are BSR.W; 15 instructions include BNE.B +0x3B4C to +0x3B52 and RTS +0x3B7C. COM_34 inventory identity matches; the prior full scan found 34 exact bodies and 35 aligned signatures. It closed DEDUP_SKIPPED with zero parks and no new attribution. Next: COM_34.P +0x3B7E (caller +0x0088); check dated logs before claiming.

@@ -6571,6 +6571,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_34.P:[0x3B40,extent-pending)": {
+      "approach": "Reuse prior COM_33 full cross-image scan after verifying COM_34 bytes, hash, inventory and callers; do not repeat equivalent helper work",
+      "at": "2026-11-29T07:15:43-05:00",
+      "attempt_id": "20261129-com34-3b40-luna6m-01",
+      "canonical_target_sha256": "e79c050eecd09b092f199b5c29589b12c36663ba62ec97a8f025e750a3714121",
+      "claimed_at": "2026-11-29T07:15:35-05:00",
+      "dedup_key": "2145e3c0801c8ebfe3c777111dac6454c8c4d76a882f6819ff4260b0c9de62a4",
+      "event": "CLOSE",
+      "evidence": "Verified [0x3B40,0x3B7E), 62 bytes, SHA-256 e79c050eecd09b092f199b5c29589b12c36663ba62ec97a8f025e750a3714121; identical to COM_33.P and COM_34 inventory identity matches. Exact initializer alias also appears in SRUN_A.P [0x30A6,0x30E4). Callers +0x00B6/+0x0102/+0x017C are BSR.W; 15 instructions, BNE.B +0x3B4C to +0x3B52, RTS +0x3B7C. Prior full scan found 34 exact bodies/35 signatures. No new attribution; zero parks; DEDUP_SKIPPED.",
+      "evidence_digest": "f38d9755848edcd05b087ff07ac6e67fec2e70bbd284bd980148c50448f5d1d5",
+      "function_id": "COM_34.P:[0x3B40,extent-pending)",
+      "hypothesis": "com34-3b40-shared-state-initializer-covered",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
