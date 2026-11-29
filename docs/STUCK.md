@@ -493,3 +493,8 @@ The 34-byte hardware/system-register initializer is exact at eight COM overlay p
 
 
 Alias disposition (2026-11-29): `COM_23.P [0x36C2,0x36CE)` is byte-identical to the screened CD-register status-poll helper at COM_22.P +0x2F7C and SRUN_A.P +0x42C4 (12 bytes; SHA-256 `c0718e62a22b36a2f531039000e747e7b24da2d069784fa022c18845a890b8fa`). Its four callers were verified; no attribution was added. Attempt `20261129-com23-36c2-luna6m-01` closed `DEDUP_SKIPPED` with zero parks; ownership remains unresolved.
+
+
+## 2026-11-29 - COM_23 +0x3980 seed-mixing helper attribution pending (park 1)
+
+The 58-byte function at `[0x3980,0x39BA)` mixes `$FFB918`, substitutes `$2A6D365A` for a zero value, adds `$FFB8F4` and stores the result. Its exact body is only in COM_23/COM_24; aligned instruction-size signature appears at 43 starts including SRUN_A/M/X. An RNG-like purpose is inferred, not established. No source-level match or attributable supplier was found. Preserve the bytes; retry only with attributable source/supplier or materially new runtime/caller evidence.

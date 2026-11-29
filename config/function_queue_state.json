@@ -3764,6 +3764,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_23.P:[0x3980,extent-pending)": {
+      "approach": "Verify provisional window, caller and inventory; disassemble from +0x3980 to true boundary; compare exact bytes and aligned signature across verified executable inputs",
+      "at": "2026-11-29T00:38:12-05:00",
+      "attempt_id": "20261129-com23-3980-luna6m-01",
+      "canonical_target_sha256": "2cd5190a90487ea95662e967ceac7820bc23c587ba66a829cb2845f1553107fa",
+      "claimed_at": "2026-11-29T00:36:58-05:00",
+      "dedup_key": "af7fce24855127b0d8fba541acca471558a4bd0fa95bebb6d418c114091f2b67",
+      "event": "CLOSE",
+      "evidence": "Boundary correction: provisional window [0x3980,0x3EBA) SHA-256 2cd5190a90487ea95662e967ceac7820bc23c587ba66a829cb2845f1553107fa resolves to [0x3980,0x39BA), 58 bytes, SHA-256 2e175e80aa3619112e52c3a2b8912d8f5aeafd8c22d5f8d847090a6065932e81. Eighteen instructions save D1, read $FFB918 (use $2A6D365A when zero), mix the value, add $FFB8F4 and store updated state; BNE.W +0x398A to +0x3994; RTS +0x39B8. Caller +0x3042 BSR.W. Helper and lead independently verify all 46 inventory lengths/hashes. Exact body only COM_23/COM_24 +0x3980; aligned 18-instruction mnemonic/size signature at 43 locations, including SRUN_A/M/X. RNG-like role is an inference; source-level match and ownership remain unresolved. PARTIAL, park 1; preserve without decompilation.",
+      "evidence_digest": "d6782070382336c2de39507aba3bb70b28e900359be6398347ca783090417024",
+      "function_id": "COM_23.P:[0x3980,extent-pending)",
+      "hypothesis": "com23-3980-direct-entry-source-attribution",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "PARTIAL",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "COM_23.P:[0xAC,extent-pending)": {
       "approach": "Verify 28-byte extent, three callers, exact overlays and inventory; compare aligned full-instruction signatures without decompiling",
       "at": "2026-11-28T23:53:15-05:00",

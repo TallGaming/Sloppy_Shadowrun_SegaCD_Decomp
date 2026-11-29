@@ -1119,3 +1119,9 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State - `COM_23.P [0x36C2,0x36CE)` closed `DEDUP_SKIPPED`; zero parks; game-authored matched count remains 17.
 - Evidence - 12-byte helper SHA-256 `c0718e62a22b36a2f531039000e747e7b24da2d069784fa022c18845a890b8fa` is the previously screened COM_22 +0x2F7C/SRUN_A +0x42C4 poll; 43 exact copies. Four callers checked; no new attribution.
 - Next - Check dated logs and claim `COM_23.P +0x3980` (caller +0x3042); revisit alias only with attributable supplier/source or materially new runtime/caller evidence.
+
+
+## 2026-11-29 - COM_23 seed-mixing helper at +3980
+- State - `COM_23.P [0x3980,0x39BA)` closed `PARTIAL`; park count is one; game-authored matched count remains 17.
+- Evidence - 58-byte helper updates `$FFB918` using a zero-seed fallback and `$FFB8F4`; exact body only in COM_23/COM_24, aligned instruction-size signature at 43 starts including SRUN_A/M/X. Source and ownership unresolved.
+- Next - Check dated logs and claim `COM_23.P +0x3EBA` (caller +0x006C); revisit this partial only with attributable source or materially new runtime/caller evidence.

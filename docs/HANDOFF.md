@@ -10,7 +10,7 @@ Full static and natural runtime gates are committed as `551ddd6`, with verified 
 
 ## Queue — exactly three tasks
 
-1. Check dated logs and claim `COM_23.P:[0x3980,extent-pending)` in the shared helper checkout; caller is +0x3042.
+1. Check dated logs and claim `COM_23.P:[0x3EBA,extent-pending)` in the shared helper checkout; caller is +0x006C.
 2. Continue the generated direct-call queue in priority order, reusing exact-alias evidence and preserving unknown or suspected vendor code until new provenance evidence changes ownership.
 3. For each close, update the queue journal, dated ledger, STATUS, STUCK, HANDOFF and exactly three PROGRESS lines; commit, verify a full-history bundle, import it into the canonical checkout, then verify both copies are synchronized.
 
@@ -554,3 +554,8 @@ COM_21.P +0x0224 was closed as DEDUP_SKIPPED with zero parks. Its 30-byte range 
 ## 2026-11-29 queue follow-up - +36C2
 
 `COM_23.P [0x36C2,0x36CE)` is a 12-byte exact alias of the previously screened COM/SRUN_A CD-register poll helper (43 copies); it closed `DEDUP_SKIPPED`, with no park or match-count change. The four current callers were verified and do not change attribution. Continue with `COM_23.P +0x3980` (caller +0x3042) after checking dated logs.
+
+
+## 2026-11-29 queue follow-up - +3980
+
+`COM_23.P [0x3980,0x39BA)` closed `PARTIAL` at park 1. The 58-byte seed-mixing helper is exact only in COM_23/COM_24; its aligned 18-instruction signature appears at 43 starts including SRUN_A/M/X. An RNG-like role is an inference; ownership/source remain unresolved. Continue with `COM_23.P +0x3EBA` (caller +0x006C) after checking dated logs.
