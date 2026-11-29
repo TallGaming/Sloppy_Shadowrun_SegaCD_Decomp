@@ -867,3 +867,6 @@ COM_33.P [0x3B7E,0x3BE8) is a 106-byte exact alias of the screened COM routine a
 ## 2026-11-29 queue follow-up - COM_33 +9004
 
 COM_33.P [0x9004,0x9036) is a 50-byte exact alias of the screened COM setup helper at +0x9004 and SRUN_A.P [0x4D90,0x4DC2) (SHA-256 e187642c787b84c65f9e39aa1d477c5b219e8eb6d01c43aa49581271b0ba7e88). Eight instructions end at RTS +0x9034. Callers +0x0092/+0x00C6 use absolute JSR 0xFF9004 mapped to file +0x9004 under overlay base 0xFF0000; +0x2D74 is BSR.W. COM_33 inventory identity matches and prior COM cross-image screens apply. It closed DEDUP_SKIPPED with zero parks and no new provenance. Next: COM_33.P +0x9054 (caller +0x0116); check dated logs before claiming.
+## 2026-11-29 queue follow-up - COM_33 +9054
+
+COM_33.P [0x9054,0x906A) is a 22-byte exact alias of the screened COM load trampoline at +0x9054 and SRUN_A.P [0x4DE0,0x4DF6) (SHA-256 0016c5f3a9cc9b117dd45f647eb5ba14b45ebc0e2ca3526ff2bec866f821f682). Caller +0x0116 is absolute JSR 0xFF9054, mapped to file +0x9054 under overlay base 0xFF0000. Four instructions call +0x906A and 0xFFE010, load 0xA00008 into A2, then jump to 0xFFE000. COM_33 inventory identity matches; prior COM cross-image screens apply. It closed DEDUP_SKIPPED with zero parks and no new provenance. Next: COM_33.P +0x906A (caller +0x9054); check dated logs before claiming.

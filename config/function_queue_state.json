@@ -6203,6 +6203,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_33.P:[0x9054,extent-pending)": {
+      "approach": "Verify exact 22-byte body/hash, absolute overlay caller and transfer targets against screened COM_30/31/32 and SRUN_A aliases; reuse prior scan",
+      "at": "2026-11-29T06:30:09-05:00",
+      "attempt_id": "20261129-com33-9054-luna6m-01",
+      "canonical_target_sha256": "0016c5f3a9cc9b117dd45f647eb5ba14b45ebc0e2ca3526ff2bec866f821f682",
+      "claimed_at": "2026-11-29T06:29:36-05:00",
+      "dedup_key": "7eaf14d60e4d6924c6591d64f273591193f00bbda1cd39ff3b3645630acfeb93",
+      "event": "CLOSE",
+      "evidence": "Lead Capstone and GPT-6 Luna medium helper independently verify COM_33.P [0x9054,0x906A), 22 bytes, SHA-256 0016c5f3a9cc9b117dd45f647eb5ba14b45ebc0e2ca3526ff2bec866f821f682; exact aliases are screened COM_30/31/32.P +0x9054 and SRUN_A.P [0x4DE0,0x4DF6). COM_33 full file is 48,384 bytes, SHA-256 f12a256558dc1e9345f16ee8a2a46106eab578e372f997f3d2853db7210bf7d0, matching inventory. Caller +0x0116 is absolute JSR 0xFF9054, mapped to file +0x9054 under overlay base 0xFF0000. Four instructions call +0x906A PC-relative and 0xFFE010, load 0xA00008 into A2, then jump to 0xFFE000. Prior COM_30/31/32 scans apply. No discrepancy or new provenance; zero parks, no broad rescan, source edit or decompilation.",
+      "evidence_digest": "7f73eb1ecfa4a0d167e36d3be63632383ec5f15a4cf73761b0e35ae85d7de991",
+      "function_id": "COM_33.P:[0x9054,extent-pending)",
+      "hypothesis": "com33-9054-shared-overlay-load-helper-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
