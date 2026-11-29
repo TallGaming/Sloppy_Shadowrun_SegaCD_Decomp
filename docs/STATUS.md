@@ -544,3 +544,6 @@ COM_21.P [0x90A8,0x90D6) is an exact 46-byte alias of the screened COM_10.P thro
 
 
 2026-11-29 queue status: `COM_23.P [0x34A8,0x34B0)` closed `PARTIAL`; park count 1 for this identity. No source-level match or ownership attribution was established, so game-authored matches remain 17. All 46 executable-candidate hashes/lengths are verified. Next generated candidate: `COM_23.P +0x35EA` (caller +0x00D8, zero parks).
+
+
+2026-11-29 queue status: `COM_23.P [0x35EA,0x360C)` closed `PARTIAL`; park count 1 for this identity. No source-level match or ownership attribution was established, so game-authored matches remain 17. All 46 executable-candidate hashes/lengths are verified. Next generated candidate: `COM_23.P +0x36C2` (callers +0x003C/+0x0050/+0x012E/+0x3538, zero parks).

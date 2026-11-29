@@ -1107,3 +1107,9 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State - `COM_23.P [0x34A8,0x34B0)` closed `PARTIAL`; park count is one; game-authored matched count remains 17.
 - Evidence - 8-byte `MOVE.L #$B200,D0; RTS` body is exact at eight COM overlay positions; generic aligned size signature appears 1,920 times; source and ownership remain unresolved. All 46 executable inventory lengths and hashes validate.
 - Next - Check the dated log and claim `COM_23.P +0x35EA` (caller +0x00D8); revisit this partial only with attributable source or materially new runtime/caller evidence.
+
+
+## 2026-11-29 - COM_23 hardware-register initializer at +35EA
+- State - `COM_23.P [0x35EA,0x360C)` closed `PARTIAL`; park count is one; game-authored matched count remains 17.
+- Evidence - 34-byte initializer is exact at eight COM overlay positions; its aligned mnemonic/size signature appears at 43 starts, including SRUN_A/M/X. No source-level match or ownership attribution. All 46 inventory hashes and lengths validate.
+- Next - Check dated logs and claim `COM_23.P +0x36C2` (callers +0x003C/+0x0050/+0x012E/+0x3538); revisit this partial only on attributable source/supplier or materially new caller/runtime evidence.

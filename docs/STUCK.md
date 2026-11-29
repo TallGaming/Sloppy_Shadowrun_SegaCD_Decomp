@@ -485,3 +485,8 @@ The 84-byte routine processes a callback table and is exact only in COM_23.P/COM
 ## 2026-11-29 - COM_23 +0x34A8 constant-return helper attribution pending (park 1)
 
 The verified eight-byte `MOVE.L #$B200,D0; RTS` body occurs at eight COM overlay positions. Its generic aligned instruction-size signature appears at 1,920 starts and provides no useful attribution. No source-level match or attributable supplier was found. Preserve the bytes and do not repeat the broad signature scan without new evidence. Retry on attributable source/supplier or materially new runtime/caller evidence.
+
+
+## 2026-11-29 - COM_23 +0x35EA initializer attribution pending (park 1)
+
+The 34-byte hardware/system-register initializer is exact at eight COM overlay positions. Its aligned mnemonic/size signature appears at 43 starts, including SRUN_A/M/X. No source-level match or attributable supplier was found. Preserve the bytes and do not repeat the broad signature scan without new evidence. Retry on attributable source/supplier or materially new runtime/caller evidence.
