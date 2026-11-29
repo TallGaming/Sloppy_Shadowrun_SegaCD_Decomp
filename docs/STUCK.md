@@ -812,3 +812,6 @@ Alias disposition (2026-11-29): COM_34.P [0x0224,0x0242) is byte-identical to th
 
 
 Alias disposition (2026-11-29): COM_34.P [0x157C,0x15AA) is byte-identical to the 46-byte helper in COM_30/31/33.P +0x157C and SRUN_A.P [0x1910,0x193E) (SHA-256 ba46843bd875b5ac42efa4b53ba8d363f5bf08856d3aca198084c9c814eafa31). Caller +0x0178 is BSR.W; DBRA loop and RTS +0x15A8 were verified. The earlier 33-body scan applies. Attempt 20261129-com34-157c-luna6m-01 closed DEDUP_SKIPPED with zero parks; ownership remains unresolved and no new attribution was found.
+
+
+Alias disposition (2026-11-29): COM_34.P [0x15AA,0x15DE) is byte-identical to the 52-byte dispatcher in COM_10/11/12/13/14.P +0x15AA and SRUN_A.P [0x193E,0x1972) (SHA-256 958783b4c53c9ca4db0aa594d2507f671041374c362debd184a57bc08194827c). Caller +0x0084, both RTS paths and COM_34 inventory identity were verified; the prior 46-input scan found 35 exact bodies and 43 aligned signatures. Attempt 20261129-com34-15aa-luna6m-01 closed DEDUP_SKIPPED without helper dispatch or a park; ownership remains unresolved.

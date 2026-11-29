@@ -794,3 +794,6 @@ COM_21.P [0x90A8,0x90D6) is an exact 46-byte alias of the screened COM_10.P thro
 
 
 2026-11-29 queue status: COM_34.P [0x157C,0x15AA) closed DEDUP_SKIPPED; zero parks. Its 46-byte routine (SHA-256 ba46843bd875b5ac42efa4b53ba8d363f5bf08856d3aca198084c9c814eafa31) exactly matches screened COM_30/31/33.P and SRUN_A.P [0x1910,0x193E). Caller +0x0178, DBRA loop, RTS and inventory identity were verified by a GPT-6 Luna medium helper and lead. The earlier 33-body scan applies; no new authorship evidence. Game-authored matches remain 17; catalog entries 948, accepted coverage entries 17; all 46 executable-candidate hashes/lengths verify. Next: COM_34.P +0x15AA, 84 callers; check dated logs before claim.
+
+
+2026-11-29 queue status: COM_34.P [0x15AA,0x15DE) closed DEDUP_SKIPPED; zero parks. Its 52-byte dispatcher (SHA-256 958783b4c53c9ca4db0aa594d2507f671041374c362debd184a57bc08194827c) exactly matches screened COM_10/11/12/13/14.P and SRUN_A.P [0x193E,0x1972). Caller, both branch/return paths and inventory identity were checked against the prior full 46-input scan; no new ownership evidence. Game-authored matches remain 17; catalog entries 948, accepted coverage entries 17; all 46 executable-candidate hashes/lengths verify. Next: COM_34.P +0x2D12, caller +0x000E; check dated logs before claim.
