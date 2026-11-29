@@ -10,7 +10,7 @@ Full static and natural runtime gates are committed as `551ddd6`, with verified 
 
 ## Queue — exactly three tasks
 
-1. Check dated logs and claim `COM_21.P:[0x122,extent-pending)` in the shared helper checkout; listed caller is +0x0040.
+1. Check dated logs and claim `COM_21.P:[0x224,extent-pending)` in the shared helper checkout; listed callers are +0x004C, +0x016C, +0x2D78/+0x2D7C/+0x2D80/+0x2D84/+0x2D9E and +0x2DC2.
 2. Continue the generated direct-call queue in priority order, reusing exact-alias evidence and preserving unknown or suspected vendor code until new provenance evidence changes ownership.
 3. For each close, update the queue journal, dated ledger, STATUS, STUCK, HANDOFF and exactly three PROGRESS lines; commit, verify a full-history bundle, import it into the canonical checkout, then verify both copies are synchronized.
 
@@ -353,3 +353,8 @@ COM_20.P +0x90A8 was closed as DEDUP_SKIPPED with zero parks. Its 46-byte range 
 ## 2026-11-28 queue follow-up
 
 COM_21.P +0x0102 was closed as DEDUP_SKIPPED with zero parks. Its 32-byte range [0x0102,0x0122) (SHA-256 2cd3d5a0f7b9d04385ca9c10cc05a934b580e1524dc58b77b65f7800fda05c90) matches COM_10/11/12/13/14/20.P. Caller +0x0030, internal BSR.W to +0x3B40, RTS +0x0120 and all seven inventory records were verified; prior scan evidence was reused. Ownership remains unresolved. Next candidate: COM_21.P +0x0122.
+
+
+## 2026-11-28 queue follow-up
+
+COM_21.P +0x0122 was closed as DEDUP_SKIPPED with zero parks. The provisional boundary was already corrected in COM_20 to the 204-byte range [0x0122,0x01EE) (SHA-256 b70bc2185edf70cdcfbae5d6ec83e651f3f0df3364b04cd196caf62bd1e6d903); COM_21 matches COM_10/11/12/13/14/20.P. Caller +0x0040, DBRA +0x01BC to +0x01BA, RTS +0x01EC, and all seven inventory records were verified. Next candidate: COM_21.P +0x0224.
