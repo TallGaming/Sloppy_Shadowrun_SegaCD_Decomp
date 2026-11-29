@@ -7422,6 +7422,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_40.P:[0x3874,extent-pending)": {
+      "approach": "GPT-6 Luna medium verification of exact 358-byte body/hash, caller, internal-call absence, RTS exits and inventory against COM34/35 scan",
+      "at": "2026-11-29T09:09:00-05:00",
+      "attempt_id": "20261129-com40-3874-luna6m-01",
+      "canonical_target_sha256": "fe88380ae6af2f3cf751b47fb5969d811e0c3e6dfbe3c7178aeac171c3c8c370",
+      "claimed_at": "2026-11-29T09:08:24-05:00",
+      "dedup_key": "7573f381d5b9fbd71755ca611b7230e8ee277b23bafd724d865e4bf8a1237acf",
+      "event": "CLOSE",
+      "evidence": "GPT-6 Luna medium helper and lead verified COM_40.P [0x3874,0x39DA): 358 bytes, SHA-256 fe88380ae6af2f3cf751b47fb5969d811e0c3e6dfbe3c7178aeac171c3c8c370; byte-identical to COM_34/35 and SRUN_A/M/X aliases. COM_40 inventory length 48,384 and full SHA-256 186c4f38bdfcef029c4806444cb7a40db1ba2953c1307f8e25a29109870b31ac verified. Caller +0x3804 is BSR.W to +0x3874; 107 instructions, no internal BSR/JSR, RTS exits +0x38B6/+0x3904/+0x39D8. Prior 34-body scan covers it. COM_10 partial provenance remains unresolved; no new ownership evidence. Zero parks.",
+      "evidence_digest": "dfe59d31eb03ab9e40567fefc75d5ade6af172c2b3b4e71dfd0c24601cfced30",
+      "function_id": "COM_40.P:[0x3874,extent-pending)",
+      "hypothesis": "com40-3874-shared-com-dispatcher-covered",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
