@@ -800,3 +800,6 @@ Alias disposition (2026-11-29): COM_33.P [0x906A,0x90A8) is byte-identical to th
 
 
 Alias disposition (2026-11-29): COM_33.P [0x90A8,0x90D6) is byte-identical to the screened 46-byte Z80 reset helper in COM overlays and SRUN_A.P [0x4E34,0x4E62) (SHA-256 98c74709841519ed62f56d575bf4691d8c0898fcb94cdd8a6aa3231f5f422170). Caller +0x9072 is JSR(PC); reset writes, NOP delay and RTS +0x90D4 were verified. Attempt 20261129-com33-90a8-luna6m-01 closed DEDUP_SKIPPED with zero parks; no new provenance.
+
+
+Alias disposition (2026-11-29): COM_34.P [0x0102,0x0122) is byte-identical to the screened 32-byte COM startup handler (SHA-256 2cd3d5a0f7b9d04385ca9c10cc05a934b580e1524dc58b77b65f7800fda05c90). Caller +0x0030 is BSR.W; internal calls +0x3B40/+0x2E54 and RTS +0x0120 were confirmed. Attempt 20261129-com34-0102-luna6m-01 closed DEDUP_SKIPPED with zero parks; no new provenance.
