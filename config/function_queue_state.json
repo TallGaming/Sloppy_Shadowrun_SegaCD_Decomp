@@ -4362,6 +4362,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_24.P:[0x88C4,extent-pending)": {
+      "approach": "Verify the corrected 50-byte COM_24 body/hash and both callers against the already completed COM_23 exact-body/signature scan; do not repeat broad scans",
+      "at": "2026-11-29T01:49:38-05:00",
+      "attempt_id": "20261129-com24-88c4-luna6m-01",
+      "canonical_target_sha256": "d54e992ecd6f6479635808286eda5c7d45686ae828fc70e084e0238774b01f34",
+      "claimed_at": "2026-11-29T01:49:07-05:00",
+      "dedup_key": "2a91fde6490de3a96c37f7d50ef88220f462e97efdd68d644f8c724ca94d1eba",
+      "event": "CLOSE",
+      "evidence": "Lead and GPT-6 Luna medium helper independently verify COM_24.P [0x88C4,0x88F6), 50 bytes, SHA-256 d54e992ecd6f6479635808286eda5c7d45686ae828fc70e084e0238774b01f34, byte-identical to COM_23.P in prior attempt 20261129-com23-88c4-luna6m-01. That prior scan already included COM_24; exact body only at COM_23/24 and the 43-start instruction-size scan covered setup variants. All 46 executable inventory lengths/hashes validate. Caller +0x0072 is absolute JSR $FF88C4; +0x350A bytes 61 00 53 B8 are BSR.W. Caller confirmation adds no supplier/authorship evidence. DEDUP_SKIPPED, zero parks; preserve unresolved ownership; no repeated broad scan or decompilation.",
+      "evidence_digest": "84ba4bc75e45c8ddce355ff0438528401221b48c02fd4eb7d97497d5eb622a51",
+      "function_id": "COM_24.P:[0x88C4,extent-pending)",
+      "hypothesis": "com24-88c4-vdp-interrupt-setup-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "COM_24.P:[0xAC,extent-pending)": {
       "approach": "Check prior COM_23 +0x00AC screening; verify actual COM_24 extent/hash, callers and all inventory hashes; reuse prior exact/signature scan",
       "at": "2026-11-29T01:01:37-05:00",

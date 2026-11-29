@@ -10,7 +10,7 @@ Full static and natural runtime gates are committed as `551ddd6`, with verified 
 
 ## Queue — exactly three tasks
 
-1. Check dated logs and claim `COM_24.P:[0x88C4,extent-pending)` in the shared helper checkout; callers are +0x0072 and +0x350A.
+1. Check dated logs and claim `COM_24.P:[0x8942,extent-pending)` in the shared helper checkout; caller is +0x00DC.
 2. Continue the generated direct-call queue in priority order, reusing exact-alias evidence and preserving unknown or suspected vendor code until new provenance evidence changes ownership.
 3. For each close, update the queue journal, dated ledger, STATUS, STUCK, HANDOFF and exactly three PROGRESS lines; commit, verify a full-history bundle, import it into the canonical checkout, then verify both copies are synchronized.
 
@@ -665,3 +665,7 @@ COM_21.P +0x0224 was closed as DEDUP_SKIPPED with zero parks. Its 30-byte range 
 ## 2026-11-29 queue follow-up - COM_24 +3F84
 
 `COM_24.P [0x3F84,0x4078)` is byte-identical to the previously screened `COM_23.P [0x3F84,0x4078)` 244-byte object-record renderer (SHA-256 `f91bb17b3705fb17cdc3a3a6cd2714b55ac00f78ecf13999262710c1fdca65a5`). The full-body and aligned-signature scan already included COM_24 and found only COM_23/24 copies; caller +0x3F14 is BSR.W to +0x3F84. Lead and GPT-6 Luna medium independently verified the body, caller, and all 46 executable inventory hashes/lengths. No new authorship evidence; it closed `DEDUP_SKIPPED` with zero parks. Ownership remains unresolved. Next: `COM_24.P +0x88C4` (callers +0x0072/+0x350A); check dated logs before claiming.
+
+## 2026-11-29 queue follow-up - COM_24 +88C4
+
+`COM_24.P [0x88C4,0x88F6)` is byte-identical to the previously screened `COM_23.P [0x88C4,0x88F6)` 50-byte VDP/register setup routine (SHA-256 `d54e992ecd6f6479635808286eda5c7d45686ae828fc70e084e0238774b01f34`). The prior exact-body scan included COM_24 and found only COM_23/24 copies; the 43-start instruction-size scan covered related variants. Callers +0x0072 (absolute JSR `$FF88C4`) and +0x350A (BSR.W) were verified; all 46 executable inventory hashes/lengths match. No new supplier/authorship evidence; it closed `DEDUP_SKIPPED` with zero parks. Ownership remains unresolved. Next: `COM_24.P +0x8942` (caller +0x00DC); check dated logs before claiming.

@@ -580,3 +580,6 @@ Alias disposition (2026-11-29): `COM_24.P [0x3F36,0x3F7C)` is byte-identical to 
 
 
 Alias disposition (2026-11-29): `COM_24.P [0x3F84,0x4078)` is byte-identical to `COM_23.P [0x3F84,0x4078)` (244 bytes; SHA-256 `f91bb17b3705fb17cdc3a3a6cd2714b55ac00f78ecf13999262710c1fdca65a5`), screened in `20261129-com23-3f84-luna6m-01`. The prior exact-body/aligned-signature scan included COM_24 and only found the COM_23/24 bodies; caller +0x3F14 is BSR.W. Attempt `20261129-com24-3f84-luna6m-01` closed `DEDUP_SKIPPED` with zero parks; ownership/source attribution remain unresolved.
+
+
+Alias disposition (2026-11-29): `COM_24.P [0x88C4,0x88F6)` is byte-identical to `COM_23.P [0x88C4,0x88F6)` (50 bytes; SHA-256 `d54e992ecd6f6479635808286eda5c7d45686ae828fc70e084e0238774b01f34`), screened in `20261129-com23-88c4-luna6m-01`. The prior 43-start instruction-size scan included COM_24 and related register setup variants. Callers +0x0072 (absolute JSR) and +0x350A (BSR.W) were verified. Attempt `20261129-com24-88c4-luna6m-01` closed `DEDUP_SKIPPED` with zero parks; supplier/authorship remains unresolved.
