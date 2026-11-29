@@ -836,3 +836,8 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State — `COM_20.P [0x9004,0x9036)` closed `DEDUP_SKIPPED`; game-authored matched count remains 17, with zero parks.
 - Evidence — 50-byte exact alias of COM_10/11/12/13/14 and SRUN_A.P `[0x4D90,0x4DC2)`; seven inventory records, two absolute callers via `$FF0000`, relative caller and RTS verified.
 - Next — Claim `COM_20.P +0x9054`; ownership remains unresolved and no decompilation was performed.
+
+## 2026-11-28 — COM_20 trampoline duplicate at +9054
+- State — `COM_20.P [0x9054,0x906A)` closed `DEDUP_SKIPPED`; game-authored matched count remains 17, with zero parks.
+- Evidence — 22-byte exact alias of COM_10/11/12/13/14 and SRUN_A.P `[0x4DE0,0x4DF6)`; seven inventories, absolute caller mapping and all transfer instructions verified.
+- Next — Claim `COM_20.P +0x906A`; ownership remains unresolved and no decompilation was performed.

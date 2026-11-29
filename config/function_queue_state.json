@@ -2610,6 +2610,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_20.P:[0x9054,extent-pending)": {
+      "approach": "Verify known 22-byte extent, exact aliases, overlay caller mapping, internal transfers and inventories; reuse prior scan",
+      "at": "2026-11-28T21:57:54-05:00",
+      "attempt_id": "20261128-com20-9054-luna6m-01",
+      "canonical_target_sha256": "0016c5f3a9cc9b117dd45f647eb5ba14b45ebc0e2ca3526ff2bec866f821f682",
+      "claimed_at": "2026-11-28T21:57:18-05:00",
+      "dedup_key": "330eca0d11683ed7165b49370ff6330d589e16f51143ca307da70378ca6a156b",
+      "event": "CLOSE",
+      "evidence": "True range [0x9054,0x906A), 22 bytes, SHA-256 0016c5f3a9cc9b117dd45f647eb5ba14b45ebc0e2ca3526ff2bec866f821f682. Exact bytes match COM_10.P through COM_14.P at +0x9054 and SRUN_A.P [0x4DE0,0x4DF6); all seven inventory hashes/lengths match. Body JSR(PC) +0x9054\u2192+0x906A, JSR $FFE010, LEA $A00008,A2, tail JMP $FFE000 at +0x9064. Caller +0x0116 is JSR $FF9054, resolving to file +0x9054 under base $FF0000. Prior scan reused; authorship unresolved, so not a game-authored match. No source edits, broad rescan or decompilation; zero parks.",
+      "evidence_digest": "e25e1e8beb3b5eb5f902ce9eb0d03a5caa3d28d42ca0b45ba6a92c7dd494c1ee",
+      "function_id": "COM_20.P:[0x9054,extent-pending)",
+      "hypothesis": "com20-9054-exact-overlay-trampoline-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",

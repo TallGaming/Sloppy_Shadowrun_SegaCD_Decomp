@@ -10,7 +10,7 @@ Full static and natural runtime gates are committed as `551ddd6`, with verified 
 
 ## Queue — exactly three tasks
 
-1. Check dated logs and claim `COM_20.P:[0x9054,extent-pending)` in the shared helper checkout; listed caller is +0x0116.
+1. Check dated logs and claim `COM_20.P:[0x906A,extent-pending)` in the shared helper checkout; listed caller is +0x9054.
 2. Continue the generated direct-call queue in priority order, reusing exact-alias evidence and preserving unknown or suspected vendor code until new provenance evidence changes ownership.
 3. For each close, update the queue journal, dated ledger, STATUS, STUCK, HANDOFF and exactly three PROGRESS lines; commit, verify a full-history bundle, import it into the canonical checkout, then verify both copies are synchronized.
 
@@ -333,3 +333,8 @@ COM_20.P +0x3B7E was closed as DEDUP_SKIPPED with zero parks. Its 106-byte range
 ## 2026-11-28 queue follow-up
 
 COM_20.P +0x9004 was closed as DEDUP_SKIPPED with zero parks. Its 50-byte range [0x9004,0x9036) (SHA-256 e187642c787b84c65f9e39aa1d477c5b219e8eb6d01c43aa49581271b0ba7e88) matches COM_10/11/12/13/14.P and SRUN_A.P [0x4D90,0x4DC2). Absolute callers +0x0092/+0x00C6 map through `$FF0000`; BSR.W +0x2D74, RTS +0x9034, and all seven inventory records were verified. Ownership remains unresolved. Next candidate: COM_20.P +0x9054.
+
+
+## 2026-11-28 queue follow-up
+
+COM_20.P +0x9054 was closed as DEDUP_SKIPPED with zero parks. Its 22-byte range [0x9054,0x906A) (SHA-256 0016c5f3a9cc9b117dd45f647eb5ba14b45ebc0e2ca3526ff2bec866f821f682) matches COM_10/11/12/13/14.P and SRUN_A.P [0x4DE0,0x4DF6). Caller +0x0116 maps through `$FF0000`; internal JSR/LEA, tail JMP `$FFE000`, and all seven inventory records were verified. Ownership remains unresolved. Next candidate: COM_20.P +0x906A.
