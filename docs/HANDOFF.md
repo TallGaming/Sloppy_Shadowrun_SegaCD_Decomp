@@ -10,7 +10,7 @@ Full static and natural runtime gates are committed as `551ddd6`, with verified 
 
 ## Queue — exactly three tasks
 
-1. Check dated logs and claim `COM_22.P:[0x0122,extent-pending)` in the shared helper checkout; listed caller is +0x0040.
+1. Check dated logs and claim `COM_22.P:[0x0224,extent-pending)` in the shared helper checkout; listed caller is +0x004C.
 2. Continue the generated direct-call queue in priority order, reusing exact-alias evidence and preserving unknown or suspected vendor code until new provenance evidence changes ownership.
 3. For each close, update the queue journal, dated ledger, STATUS, STUCK, HANDOFF and exactly three PROGRESS lines; commit, verify a full-history bundle, import it into the canonical checkout, then verify both copies are synchronized.
 
@@ -47,7 +47,7 @@ A read-only GPT-6 Luna medium audit resolved the `COM_10.P +0x102` candidate bou
 
 ## Active dispatch
 
-The generated queue currently returns `COM_22.P:[0x0122,extent-pending)` as a direct-call target, with caller +0x0040, ownership unknown, priority 70 and zero parks. The immediately preceding `COM_22.P [0x0102,0x0122)` attempt closed `DEDUP_SKIPPED`: its 32-byte body exactly matches screened COM_10.P through COM_14.P and COM_20.P/COM_21.P at +0x0102; all 46 executable-candidate inventory hashes and lengths match. The game-authored matched count remains 17. Check the dated log, then claim the next candidate in the shared helper checkout. Preserve unknown or suspected vendor code without decompilation.
+The generated queue currently returns `COM_22.P:[0x0224,extent-pending)` as a direct-call target, with eight callers including +0x004C, ownership unknown, priority 70 and zero parks. The preceding `COM_22.P [0x0122,0x01EE)` attempt closed `PARTIAL` after one substantive attempt (one park). Its 204-byte body has SHA-256 `41f10cbfdd3fb55d9f031793e598dee00d9e7e9f6df83756c33f005d83552897`; exact copies occur in COM_22.P and COM_34.P, while the same 31-instruction mnemonic/size sequence appears in 31 COM overlays. Compared with the screened COM_10/11/12/13/14/20/21 body, the sole byte difference is +0x0141 (`$FFA4AE` vs `$FFA4A6`). This does not resolve authorship or supplier. Game-authored matched count remains 17. Retry the +0x0122 identity only with new attribution or runtime evidence explaining the changed field. Claim the next candidate in the shared helper checkout and preserve unknown or suspected vendor bytes without decompilation.
 
 ## 2026-11-28 reviewed queue update
 
@@ -431,3 +431,7 @@ COM_21.P +0x0224 was closed as DEDUP_SKIPPED with zero parks. Its 30-byte range 
 ## 2026-11-28 queue follow-up
 
 `COM_22.P [0x0102,0x0122)` closed as `DEDUP_SKIPPED` with zero parks. Its 32-byte body (SHA-256 `2cd3d5a0f7b9d04385ca9c10cc05a934b580e1524dc58b77b65f7800fda05c90`) exactly matches COM_10.P through COM_14.P and COM_20.P/COM_21.P at +0x0102. All 46 executable-candidate inventory hashes and lengths match. Caller +0x0030 is BSR.W; internal BSR.W reaches +0x3B40; RTS +0x0120 ends the handler. Ownership remains unresolved. Next candidate: COM_22.P +0x0122.
+
+## 2026-11-28 queue follow-up
+
+`COM_22.P [0x0122,0x01EE)` closed as `PARTIAL`, with one park and no new authored match. The 204-byte routine (SHA-256 `41f10cbfdd3fb55d9f031793e598dee00d9e7e9f6df83756c33f005d83552897`) occurs exactly at +0x0122 in COM_22.P and COM_34.P; its 31-instruction mnemonic/size template is aligned in 31 COM overlays. Against COM_10.P through COM_14.P and COM_20.P/COM_21.P, the only byte difference is +0x0141: `$FFA4AE` rather than `$FFA4A6`. All 46 executable-candidate inventory hashes and lengths match. Caller +0x0040 and internal BSR/DBRA/RTS control flow were verified. Ownership remains unresolved. Next candidate: COM_22.P +0x0224.

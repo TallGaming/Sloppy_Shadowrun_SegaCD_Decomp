@@ -3139,6 +3139,33 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_22.P:[0x122,extent-pending)": {
+      "approach": "Bound exact extent from RTS/CFG, compare prior COM aliases, verify caller +0x0040 and all 46 inventory hashes; reuse prior cross-COM screen",
+      "at": "2026-11-28T23:05:36-05:00",
+      "attempt_id": "20261128-com22-0122-luna6m-02",
+      "boundary": "[0x0122,0x01EE)",
+      "canonical_target_sha256": "41f10cbfdd3fb55d9f031793e598dee00d9e7e9f6df83756c33f005d83552897",
+      "claimed_at": "2026-11-28T23:01:10-05:00",
+      "correction": "The provisional target window extended beyond the RTS at +0x01EC into the next function; confirmed boundary is +0x01EE. Corrected target SHA-256 and evidence digest bind the 204-byte function and the one-byte operand variance.",
+      "dedup_key": "3a557667213d9c2135c53a667daa61cfc6d48d2a89cc83a949b9199a99db035a",
+      "event": "CLOSE",
+      "evidence": "Corrected span [0x0122,0x01EE), 204 bytes, SHA-256 41f10cbfdd3fb55d9f031793e598dee00d9e7e9f6df83756c33f005d83552897. Exact occurrences in the 46 executable candidates are COM_22.P and COM_34.P; the same 31-instruction mnemonic/size template is aligned in 31 COM overlays. Against COM_10/11/12/13/14/20/21 the sole byte difference is +0x0141, address byte AE vs A6. All 46 inventory hashes/lengths, caller +0x0040, internal BSR targets, DBRA and RTS are independently verified. Result remains PARTIAL, one park; attribution unresolved; preserve bytes without decompilation.",
+      "evidence_digest": "72b9bd37ac30042aa76ff59d8059a816af7f949cf7aaba5220e636eb3cccc767",
+      "function_id": "COM_22.P:[0x122,extent-pending)",
+      "hypothesis": "com22-0122-shared-handler-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "provisional_sha256": "f7ca9144bb3a97713bc0f086e29d47c3f26d3b9029729176db8f3f00ab80d2fa",
+      "provisional_span": "[0x0122,0x0224)",
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "PARTIAL",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",

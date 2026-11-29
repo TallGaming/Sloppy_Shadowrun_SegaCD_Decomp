@@ -460,3 +460,6 @@ COM_21.P [0x90A8,0x90D6) is an exact 46-byte alias of the screened COM_10.P thro
 
 
 2026-11-28 queue status: `COM_22.P [0x0102,0x0122)` was dispositioned `DEDUP_SKIPPED` after independent lead/helper verification. This does not increase the 17 game-authored function matches. All 46 executable-candidate hashes and lengths remain verified; ownership of the shared body is unresolved. The next generated candidate is `COM_22.P +0x0122` (caller +0x0040, zero parks).
+
+
+2026-11-28 queue status: `COM_22.P [0x0122,0x01EE)` is `PARTIAL` after one park, not an authored match. Its body is an exact copy in COM_34.P and has a one-byte absolute-address operand variation from the widely shared initializer; attribution remains unresolved. The matched authored-function count remains 17. Next generated candidate: `COM_22.P +0x0224` (caller +0x004C; zero parks).

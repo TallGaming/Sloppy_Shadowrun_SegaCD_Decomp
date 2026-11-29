@@ -345,3 +345,8 @@ Alias disposition (2026-11-28): COM_21.P [0x90A8,0x90D6) is byte-identical to CO
 ## 2026-11-28 — COM_22 +0x0102 ownership remains unresolved
 
 `COM_22.P [0x0102,0x0122)` is byte-identical to screened COM_10.P through COM_14.P and COM_20.P/COM_21.P at the same offset. The bounded scan and all 46 candidate inventory checks reveal no new attribution evidence. It is recorded as `DEDUP_SKIPPED` with zero parks, not a game-authored match. Retry only with attributable supplier/source evidence or materially new caller/runtime evidence; retain the bytes unchanged.
+
+
+## 2026-11-28 — COM_22 +0x0122 ownership unresolved after operand variant
+
+The 204-byte function has the same 31-instruction shape as the common COM initializer but uses `$FFA4AE` at +0x0141 where COM_10/11/12/13/14/20/21 use `$FFA4A6`. The exact COM_22 body also occurs in COM_34.P. This useful operand-level difference does not prove source ownership. Park count is 1. Retry condition: obtain attributable source/supplier evidence or runtime/caller evidence that explains the address mapping; preserve bytes and do not decompile suspected shared code.
