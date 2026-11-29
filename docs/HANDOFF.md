@@ -10,7 +10,7 @@ Full static and natural runtime gates are committed as `551ddd6`, with verified 
 
 ## Queue — exactly three tasks
 
-1. Check dated logs and claim `COM_24.P:[0x8958,extent-pending)` in the shared helper checkout; caller is +0x8942.
+1. Check dated logs and claim `COM_24.P:[0x8996,extent-pending)` in the shared helper checkout; caller is +0x8960.
 2. Continue the generated direct-call queue in priority order, reusing exact-alias evidence and preserving unknown or suspected vendor code until new provenance evidence changes ownership.
 3. For each close, update the queue journal, dated ledger, STATUS, STUCK, HANDOFF and exactly three PROGRESS lines; commit, verify a full-history bundle, import it into the canonical checkout, then verify both copies are synchronized.
 
@@ -673,3 +673,7 @@ COM_21.P +0x0224 was closed as DEDUP_SKIPPED with zero parks. Its 30-byte range 
 ## 2026-11-29 queue follow-up - COM_24 +8942
 
 `COM_24.P [0x8942,0x8958)` is byte-identical to the previously screened `COM_23.P` trampoline and also aliases `COM_22.P +0x9054` and `SRUN_A.P +0x4DE0` (22 bytes; SHA-256 `0016c5f3a9cc9b117dd45f647eb5ba14b45ebc0e2ca3526ff2bec866f821f682`). Caller +0x00DC is absolute JSR `$FF8942`; the veneer calls +0x8958 and shared addresses `$FFE010`/`$FFE000`. Lead and GPT-6 Luna medium independently verified the alias and all 46 executable inventory hashes/lengths. It closed `DEDUP_SKIPPED` with zero parks; ownership remains unresolved. Next: `COM_24.P +0x8958` (caller +0x8942); check dated logs before claiming.
+
+## 2026-11-29 queue follow-up - COM_24 +8958
+
+`COM_24.P [0x8958,0x8996)` is byte-identical to the previously screened `COM_23.P` 62-byte RAM-transfer support routine (SHA-256 `35ce74ebe2b3d1e073765278cc15f57422bb16a74ecb6f72e0d559586ccbe597`). The exact-body and 43-start aligned-signature scan already included COM_24 and SRUN_A/M/X; caller +0x8942 is JSR(PC). It copies 8 bytes from `$FF89C4` and 0x1FF8 bytes from `$220000` to `$A00000`, with RTS +0x8994. All 46 executable inventory hashes/lengths match. No new ownership evidence; it closed `DEDUP_SKIPPED` with zero parks. Next: `COM_24.P +0x8996` (caller +0x8960); check dated logs before claiming.

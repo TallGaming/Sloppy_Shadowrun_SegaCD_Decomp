@@ -4408,6 +4408,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_24.P:[0x8958,extent-pending)": {
+      "approach": "Verify the corrected 62-byte COM_24 body/hash and JSR caller against the already completed COM_23 exact-body/signature scan; do not repeat broad scans",
+      "at": "2026-11-29T01:54:48-05:00",
+      "attempt_id": "20261129-com24-8958-luna6m-01",
+      "canonical_target_sha256": "35ce74ebe2b3d1e073765278cc15f57422bb16a74ecb6f72e0d559586ccbe597",
+      "claimed_at": "2026-11-29T01:54:15-05:00",
+      "dedup_key": "bd5c10e12ef7ff02f5c2d893442715d17c2ce6db582989db493f4c3c45241827",
+      "event": "CLOSE",
+      "evidence": "Lead and GPT-6 Luna medium helper independently verify COM_24.P [0x8958,0x8996), 62 bytes, SHA-256 35ce74ebe2b3d1e073765278cc15f57422bb16a74ecb6f72e0d559586ccbe597, byte-identical to COM_23.P in prior attempt 20261129-com23-8958-luna6m-01. That exact-body and 43-start aligned-signature scan already included COM_24 and SRUN_A/M/X; all 46 executable inventory lengths/hashes validate. Caller +0x8942 bytes 4E BA 00 14 are JSR(PC) to +0x8958. Shared-runtime suspicion and supplier attribution do not change. DEDUP_SKIPPED, zero parks; preserve unresolved ownership; no broad rescan or decompilation.",
+      "evidence_digest": "f5af763a6e2641e408bf301edf8b1eb312d74bbe71d4e91d85a8bb611572b3e1",
+      "function_id": "COM_24.P:[0x8958,extent-pending)",
+      "hypothesis": "com24-8958-ram-transfer-support-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "COM_24.P:[0xAC,extent-pending)": {
       "approach": "Check prior COM_23 +0x00AC screening; verify actual COM_24 extent/hash, callers and all inventory hashes; reuse prior exact/signature scan",
       "at": "2026-11-29T01:01:37-05:00",
