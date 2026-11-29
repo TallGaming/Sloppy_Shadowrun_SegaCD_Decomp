@@ -5973,6 +5973,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_33.P:[0x2E54,extent-pending)": {
+      "approach": "Verify exact 34-byte body/hash and BSR caller against screened COM_21/22/32 aliases; confirm COM_33 inventory and RTS boundary; reuse prior 31-body/43-signature scan",
+      "at": "2026-11-29T05:58:44-05:00",
+      "attempt_id": "20261129-com33-2e54-luna6m-01",
+      "canonical_target_sha256": "45c23487f3cb41105e4710e6ceba2007dbf404e0bb4b2638c682395cebc95909",
+      "claimed_at": "2026-11-29T05:57:52-05:00",
+      "dedup_key": "11226cf213e403e43f26badeeb1fe779a7e675d7071d1e5bd9081e055d86712a",
+      "event": "CLOSE",
+      "evidence": "Lead Capstone and GPT-6 Luna medium helper independently verify COM_33.P [0x2E54,0x2E76), 34 bytes, SHA-256 45c23487f3cb41105e4710e6ceba2007dbf404e0bb4b2638c682395cebc95909; exact body matches screened COM_21/22/32.P +0x2E54. COM_33 file is 48,384 bytes, full SHA-256 f12a256558dc1e9345f16ee8a2a46106eab578e372f997f3d2853db7210bf7d0, matching inventory. Caller +0x0112 is BSR.W to +0x2E54; five instructions write FF030A/FF0242 to FFFD0E/FFFD08, write A12006, then RTS +0x2E74. Prior COM_21/22/32 attempts and 31-body/43-signature cross-COM scan establish the shared setup alias. No discrepancy, new ownership attribution, broad rescan, source edit or decompilation; zero parks.",
+      "evidence_digest": "b4cb4786f3f4d850db0a0bb49d8126bc34c078f896aae7c5eaf6ccb787fc2211",
+      "function_id": "COM_33.P:[0x2E54,extent-pending)",
+      "hypothesis": "com33-2e54-shared-com-setup-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",

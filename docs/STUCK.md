@@ -761,3 +761,6 @@ Alias disposition (2026-11-29): COM_33.P [0x15AA,0x15DE) is byte-identical to th
 
 
 Alias disposition (2026-11-29): COM_33.P [0x2D12,0x2D1A) is byte-identical to the screened eight-byte constant helper in COM_10/11/12/13/14/20/21/22/30/31.P +0x2D12 and SRUN_A.P [0x405A,0x4062) (SHA-256 8e1dec4fa78e295fe3627b1876b4242deb3f09fba37f7a8caaca7ffaddeed36e). Caller +0x000E is JSR(PC); body is MOVE.L #0xBD00,D0 and RTS +0x2D18. Attempt 20261129-com33-2d12-luna6m-01 closed DEDUP_SKIPPED with zero parks; no supplier attribution was added.
+
+
+Alias disposition (2026-11-29): COM_33.P [0x2E54,0x2E76) is byte-identical to the screened 34-byte COM setup helper in COM_10/11/12/13/14/20/21/22/30/31/32.P +0x2E54 (SHA-256 45c23487f3cb41105e4710e6ceba2007dbf404e0bb4b2638c682395cebc95909). Caller +0x0112 is BSR.W; five instructions terminate at RTS +0x2E74. Attempt 20261129-com33-2e54-luna6m-01 closed DEDUP_SKIPPED with zero parks and no new attribution.
