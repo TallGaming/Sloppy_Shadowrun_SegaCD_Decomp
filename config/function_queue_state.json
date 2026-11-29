@@ -6962,6 +6962,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_35.P:[0x386C,extent-pending)": {
+      "approach": "GPT-6 Luna medium verification of 8-byte body/hash, BSR caller, copy semantics, RTS and inventory against prior scan",
+      "at": "2026-11-29T08:04:41-05:00",
+      "attempt_id": "20261129-com35-386c-luna6m-01",
+      "canonical_target_sha256": "c3c51615b67c32fa876738af542bafc1d0ba89fdf67439ba24fa36a8f404213b",
+      "claimed_at": "2026-11-29T08:04:07-05:00",
+      "dedup_key": "f48b0724431b9170ba09c18dd3b86b8ea7fbc6988de13f16549cb565ae94bc20",
+      "event": "CLOSE",
+      "evidence": "GPT-6 Luna medium helper and lead verified COM_35.P [0x386C,0x3874): eight bytes 13 82 30 00 14 03 4E 75, SHA-256 c3c51615b67c32fa876738af542bafc1d0ba89fdf67439ba24fa36a8f404213b. Exact aliases COM_10/30/31/33/34.P and SRUN_A.P [0x4BB4,0x4BBC); prior scan found 43 exact copies/45 templates. COM_35 inventory length 48,384 and full SHA-256 6c87991814894a474c0f104eff978cfd0b3bf6fc171369a990ef622d6ba10ef4 verified. Caller +0x3846 bytes 61 00 00 24 is BSR.W. Body MOVE.B D2,(A1,D3.W); MOVE.B D3,D2; RTS +0x3872. No source match or attribution change. Zero parks.",
+      "evidence_digest": "d23ee51fdd739527a394280788cf2ecc0a112a4bde72fcf2cf67b3abd157b102",
+      "function_id": "COM_35.P:[0x386C,extent-pending)",
+      "hypothesis": "com35-386c-shared-indexed-copy-helper-covered",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
