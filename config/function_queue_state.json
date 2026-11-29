@@ -6870,6 +6870,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_35.P:[0x2F7C,extent-pending)": {
+      "approach": "GPT-6 Luna medium verification of 12-byte body/hash, four callers, polling branch, RTS and inventory against prior scan",
+      "at": "2026-11-29T07:54:56-05:00",
+      "attempt_id": "20261129-com35-2f7c-luna6m-01",
+      "canonical_target_sha256": "c0718e62a22b36a2f531039000e747e7b24da2d069784fa022c18845a890b8fa",
+      "claimed_at": "2026-11-29T07:54:18-05:00",
+      "dedup_key": "db2accefd28ebbb82a781047c411d0d100dc4e5abd41f1f17fdb2b82da17cf5b",
+      "event": "CLOSE",
+      "evidence": "GPT-6 Luna medium helper and lead verified COM_35.P [0x2F7C,0x2F88): 12 bytes, SHA-256 c0718e62a22b36a2f531039000e747e7b24da2d069784fa022c18845a890b8fa; exact aliases COM_10/30/31/33/34.P and SRUN_A.P. COM_35 inventory length 48,384 and full SHA-256 6c87991814894a474c0f104eff978cfd0b3bf6fc171369a990ef622d6ba10ef4 verified. Callers +0x003C/+0x0050 are JSR(PC), +0x0170/+0x2DA2 are BSR.W, all target +0x2F7C. Body BTST.B #0,$A12003; BEQ.B +0x2F84 to +0x2F7C; RTS +0x2F86. Prior scan found 43 exact copies. No new source match or ownership evidence. Zero parks.",
+      "evidence_digest": "6b8bc3b6b0c952a37d6a182592399806985d64359c28d94c9ce983a0dfd8216d",
+      "function_id": "COM_35.P:[0x2F7C,extent-pending)",
+      "hypothesis": "com35-2f7c-shared-vblank-poll-helper-covered",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",

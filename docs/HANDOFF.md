@@ -989,3 +989,8 @@ COM_35.P [0x2D12,0x2D1A) is an 8-byte exact alias of the screened constant helpe
 ## 2026-11-29 queue follow-up - COM_35 +2E54
 
 COM_35.P [0x2E54,0x2E76) is a 34-byte exact alias of the screened COM setup helper (SHA-256 45c23487f3cb41105e4710e6ceba2007dbf404e0bb4b2638c682395cebc95909), matching COM_10/30/31/33/34.P. COM_35 inventory length and full hash match. Caller +0x0112 is BSR.W. Five instructions write $FF030A/$FF0242 to $FFFD0E/$FFFD08, then $FF030A to $A12006, and return at +0x2E74. SRUN_A/M/X have only signature variants with different immediates. The prior 46-input scan found 31 exact COM bodies/43 aligned signatures. No new ownership evidence; DEDUP_SKIPPED, zero parks. Next: COM_35.P +0x2F7C (callers +0x003C/+0x0050/+0x0170/+0x2DA2); check dated logs before claiming.
+
+
+## 2026-11-29 queue follow-up - COM_35 +2F7C
+
+COM_35.P [0x2F7C,0x2F88) is a 12-byte exact alias of the screened VBlank poll helper (SHA-256 c0718e62a22b36a2f531039000e747e7b24da2d069784fa022c18845a890b8fa), matching COM_10/30/31/33/34.P and SRUN_A.P [0x42C4,0x42D0). COM_35 inventory length and full hash match. Four callers: +0x003C/+0x0050 JSR(PC), +0x0170/+0x2DA2 BSR.W. The helper polls bit 0 at $A12003 with BEQ.B +0x2F84 back to +0x2F7C and returns at +0x2F86. Prior scan found 43 exact copies. No new ownership evidence; DEDUP_SKIPPED, zero parks. Next: COM_35.P +0x325C (caller +0x3BC6); check dated logs before claiming.

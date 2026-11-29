@@ -878,3 +878,6 @@ Alias disposition (2026-11-29): COM_35.P [0x2D12,0x2D1A) exactly matches the eig
 
 
 Alias disposition (2026-11-29): COM_35.P [0x2E54,0x2E76) exactly matches the 34-byte screened COM helper (SHA-256 45c23487f3cb41105e4710e6ceba2007dbf404e0bb4b2638c682395cebc95909). Caller +0x0112 is BSR.W; five instructions write $FF030A/$FF0242 to $FFFD0E/$FFFD08, then $FF030A to $A12006, and RTS +0x2E74. SRUN_A/M/X have different immediate operands. GPT-6 Luna medium attempt 20261129-com35-2e54-luna6m-01 closed DEDUP_SKIPPED with zero parks; ownership remains unresolved.
+
+
+Alias disposition (2026-11-29): COM_35.P [0x2F7C,0x2F88) exactly matches the 12-byte screened VBlank poll helper (SHA-256 c0718e62a22b36a2f531039000e747e7b24da2d069784fa022c18845a890b8fa), including SRUN_A.P [0x42C4,0x42D0). Callers +0x003C/+0x0050 are JSR(PC); +0x0170/+0x2DA2 are BSR.W. BTST.B #0,$A12003; BEQ.B back to +0x2F7C; RTS +0x2F86. GPT-6 Luna medium attempt 20261129-com35-2f7c-luna6m-01 closed DEDUP_SKIPPED with zero parks; ownership remains unresolved.
