@@ -2101,3 +2101,9 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State - COM_41.P [0x0122,0x01EE) closed DEDUP_SKIPPED; zero parks; game-authored matches remain 17.
 - Evidence - Its 204-byte body matches COM_10/30/40 and differs from the COM_22/34 operand variant; caller and RTS were verified.
 - Next - After checkpoint sync, run `python -m tools.queue next` and check the selected candidate's dated log before dispatch.
+
+## 2026-11-29 COM_41 +0x0224 alias disposition
+
+- State - COM_41.P [0x0224,0x0242) closed DEDUP_SKIPPED; zero parks; game-authored matches remain 17.
+- Evidence - The 30-byte poll helper matches screened COM/SRUN_A copies; all eight callers, branch loop, RTS and inventory were verified.
+- Next - After checkpoint sync, run `python -m tools.queue next` and check the selected candidate's dated log before dispatch.
