@@ -490,3 +490,6 @@ The verified eight-byte `MOVE.L #$B200,D0; RTS` body occurs at eight COM overlay
 ## 2026-11-29 - COM_23 +0x35EA initializer attribution pending (park 1)
 
 The 34-byte hardware/system-register initializer is exact at eight COM overlay positions. Its aligned mnemonic/size signature appears at 43 starts, including SRUN_A/M/X. No source-level match or attributable supplier was found. Preserve the bytes and do not repeat the broad signature scan without new evidence. Retry on attributable source/supplier or materially new runtime/caller evidence.
+
+
+Alias disposition (2026-11-29): `COM_23.P [0x36C2,0x36CE)` is byte-identical to the screened CD-register status-poll helper at COM_22.P +0x2F7C and SRUN_A.P +0x42C4 (12 bytes; SHA-256 `c0718e62a22b36a2f531039000e747e7b24da2d069784fa022c18845a890b8fa`). Its four callers were verified; no attribution was added. Attempt `20261129-com23-36c2-luna6m-01` closed `DEDUP_SKIPPED` with zero parks; ownership remains unresolved.

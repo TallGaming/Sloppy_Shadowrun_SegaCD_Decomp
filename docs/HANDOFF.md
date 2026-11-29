@@ -10,7 +10,7 @@ Full static and natural runtime gates are committed as `551ddd6`, with verified 
 
 ## Queue — exactly three tasks
 
-1. Check dated logs and claim `COM_23.P:[0x36C2,extent-pending)` in the shared helper checkout; callers are +0x003C/+0x0050/+0x012E/+0x3538.
+1. Check dated logs and claim `COM_23.P:[0x3980,extent-pending)` in the shared helper checkout; caller is +0x3042.
 2. Continue the generated direct-call queue in priority order, reusing exact-alias evidence and preserving unknown or suspected vendor code until new provenance evidence changes ownership.
 3. For each close, update the queue journal, dated ledger, STATUS, STUCK, HANDOFF and exactly three PROGRESS lines; commit, verify a full-history bundle, import it into the canonical checkout, then verify both copies are synchronized.
 
@@ -549,3 +549,8 @@ COM_21.P +0x0224 was closed as DEDUP_SKIPPED with zero parks. Its 30-byte range 
 ## 2026-11-29 queue follow-up - +35EA
 
 `COM_23.P [0x35EA,0x360C)` closed `PARTIAL` at park 1. The 34-byte hardware-register initializer is exact at eight COM overlay positions, while its full aligned mnemonic/size signature appears at 43 starts, including SRUN_A/M/X. Source and ownership remain unresolved; preserve the bytes. Continue with `COM_23.P +0x36C2` (callers +0x003C/+0x0050/+0x012E/+0x3538) after checking dated logs.
+
+
+## 2026-11-29 queue follow-up - +36C2
+
+`COM_23.P [0x36C2,0x36CE)` is a 12-byte exact alias of the previously screened COM/SRUN_A CD-register poll helper (43 copies); it closed `DEDUP_SKIPPED`, with no park or match-count change. The four current callers were verified and do not change attribution. Continue with `COM_23.P +0x3980` (caller +0x3042) after checking dated logs.

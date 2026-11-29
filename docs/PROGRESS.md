@@ -1113,3 +1113,9 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State - `COM_23.P [0x35EA,0x360C)` closed `PARTIAL`; park count is one; game-authored matched count remains 17.
 - Evidence - 34-byte initializer is exact at eight COM overlay positions; its aligned mnemonic/size signature appears at 43 starts, including SRUN_A/M/X. No source-level match or ownership attribution. All 46 inventory hashes and lengths validate.
 - Next - Check dated logs and claim `COM_23.P +0x36C2` (callers +0x003C/+0x0050/+0x012E/+0x3538); revisit this partial only on attributable source/supplier or materially new caller/runtime evidence.
+
+
+## 2026-11-29 - COM_23 status-poll helper at +36C2
+- State - `COM_23.P [0x36C2,0x36CE)` closed `DEDUP_SKIPPED`; zero parks; game-authored matched count remains 17.
+- Evidence - 12-byte helper SHA-256 `c0718e62a22b36a2f531039000e747e7b24da2d069784fa022c18845a890b8fa` is the previously screened COM_22 +0x2F7C/SRUN_A +0x42C4 poll; 43 exact copies. Four callers checked; no new attribution.
+- Next - Check dated logs and claim `COM_23.P +0x3980` (caller +0x3042); revisit alias only with attributable supplier/source or materially new runtime/caller evidence.

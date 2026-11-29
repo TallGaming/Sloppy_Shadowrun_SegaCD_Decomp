@@ -3741,6 +3741,29 @@
       "result": "PARTIAL",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_23.P:[0x36C2,extent-pending)": {
+      "approach": "Verify provisional window, four callers and inventory; disassemble from +0x36C2 to true boundary; compare exact bytes and aligned signature across verified executable inputs",
+      "at": "2026-11-29T00:35:28-05:00",
+      "attempt_id": "20261129-com23-36c2-luna6m-01",
+      "canonical_target_sha256": "2583745d661828ac9e1b67465609e36b27ef2d6729fd969255d2cdac3a3cad2f",
+      "claimed_at": "2026-11-29T00:33:25-05:00",
+      "dedup_key": "dfe42f0399354ceeb04fbce558d3bc632dbf0d3f77dd939c1d783672e7186ede",
+      "event": "CLOSE",
+      "evidence": "Boundary correction: provisional [0x36C2,0x3980) window resolves to exact 12-byte helper [0x36C2,0x36CE), SHA-256 c0718e62a22b36a2f531039000e747e7b24da2d069784fa022c18845a890b8fa; BTST.B #0,$A12003; BEQ.B back to +0x36C2; RTS +0x36CC. This is byte-identical to COM_22.P [0x2F7C,0x2F88), previously screened in attempt 20261128-com22-2f7c-luna6m-01 (which cites earlier COM_21 scan). Prior exact scan found 43 copies across all 46 verified inputs. Current direct callers +0x003C/+0x0050 JSR(PC), +0x012E/+0x3538 BSR.W verified; these do not add attribution. Helper and lead verify extent/hash and all 46 inventory hashes/lengths. DEDUP_SKIPPED, zero parks; ownership/source unresolved; preserve without decompilation.",
+      "evidence_digest": "1bd3c27d8b292a3297eb248976b714210c28e1bd0a0f31aa9e2938711758d877",
+      "function_id": "COM_23.P:[0x36C2,extent-pending)",
+      "hypothesis": "com23-36c2-direct-entry-source-attribution",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "COM_23.P:[0xAC,extent-pending)": {
       "approach": "Verify 28-byte extent, three callers, exact overlays and inventory; compare aligned full-instruction signatures without decompiling",
       "at": "2026-11-28T23:53:15-05:00",
