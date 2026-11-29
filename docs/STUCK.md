@@ -616,3 +616,6 @@ Alias disposition (2026-11-29): `COM_30.P [0x2E54,0x2E76)` is byte-identical to 
 
 
 Alias disposition (2026-11-29): `COM_30.P [0x2F7C,0x2F88)` is byte-identical to the screened 12-byte CD status-poll helper at COM_22.P +0x2F7C and COM_23/24.P +0x36C2 (SHA-256 `c0718e62a22b36a2f531039000e747e7b24da2d069784fa022c18845a890b8fa`). Callers +0x003C/+0x0050 are JSR(PC), +0x0170/+0x2DA2 are BSR.W; BEQ.B loops to +0x2F7C and RTS is +0x2F86. Attempt `20261129-com30-2f7c-luna6m-01` closed `DEDUP_SKIPPED` with zero parks, citing the prior 43-copy scan. Ownership remains unresolved.
+
+
+Alias disposition (2026-11-29): `COM_30.P [0x325C,0x3296)` is byte-identical to screened `COM_20.P +0x325C` (58 bytes; SHA-256 `2de0ba7f7cbb89d45ab190666f4e3ccaf3aef7bc3047053d97aedc0b0514bc9b`). Caller +0x3BC6 is BSR.W; the 18-instruction routine returns at +0x3294. Attempt `20261129-com30-325c-luna6m-01` closed `DEDUP_SKIPPED` with zero parks; prior alias scan applies and ownership remains unresolved.
