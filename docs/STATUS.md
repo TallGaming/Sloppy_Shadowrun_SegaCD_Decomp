@@ -362,3 +362,6 @@ COM_14.P [0x90A8,0x90D6) is an exact 46-byte alias of the screened COM_10.P, COM
 
 
 COM_20.P [0x0102,0x0122) is an exact 32-byte alias of the screened COM_10.P, COM_11.P, COM_12.P, COM_13.P and COM_14.P handler (SHA-256 `2cd3d5a0f7b9d04385ca9c10cc05a934b580e1524dc58b77b65f7800fda05c90`). Caller +0x0030 is BSR.W; the body calls +0x3B40 and ends at RTS +0x0120. Attempt `20261128-com20-0102-luna6m-01` closed `DEDUP_SKIPPED`; game-authored match count remains 17 and park count remains zero. All six inventory hashes/lengths match. Ownership unresolved; preserve without decompilation.
+
+
+COM_20.P [0x0122,0x01EE) is an exact 204-byte alias of the screened COM_10.P, COM_11.P, COM_12.P, COM_13.P and COM_14.P routine (SHA-256 `b70bc2185edf70cdcfbae5d6ec83e651f3f0df3364b04cd196caf62bd1e6d903`). Attempt `20261128-com20-0122-luna6m-01` corrected its provisional `[0x0122,0x0224)` window to the true function extent; caller +0x0040 is BSR.W, DBRA +0x01BC loops to +0x01BA and RTS +0x01EC ends the routine. It closed `DEDUP_SKIPPED`; game-authored match count remains 17 and park count remains zero. All six inventory hashes/lengths match. Ownership unresolved; preserve without decompilation.

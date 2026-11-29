@@ -763,3 +763,6 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State — 2026-11-28. `COM_20.P +0x0102` closed as `DEDUP_SKIPPED`; game-authored match count remains 17 and park count remains zero.
 - Evidence — `[0x0102,0x0122)` is a 32-byte exact alias of COM_10/11/12/13/14, SHA-256 `2cd3d5a0f7b9d04385ca9c10cc05a934b580e1524dc58b77b65f7800fda05c90`; caller +0x0030, internal BSR.W to +0x3B40 and RTS +0x0120 verified; six inventories match.
 - Next — Check dated logs and claim `COM_20.P +0x0122` in the shared helper checkout; queue lists caller +0x0040.
+- State — 2026-11-28. `COM_20.P +0x0122` closed as `DEDUP_SKIPPED`; game-authored match count remains 17 and park count remains zero.
+- Evidence — The provisional `[0x0122,0x0224)` window corrected to `[0x0122,0x01EE)`, 204 bytes, SHA-256 `b70bc2185edf70cdcfbae5d6ec83e651f3f0df3364b04cd196caf62bd1e6d903`; exact alias of COM_10/11/12/13/14. Caller +0x0040, DBRA +0x01BC→+0x01BA, RTS +0x01EC and six inventories verified.
+- Next — Check dated logs and claim `COM_20.P +0x0224` in the shared helper checkout; queue lists eight callers.
