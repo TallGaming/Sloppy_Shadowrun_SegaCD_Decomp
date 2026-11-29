@@ -5144,6 +5144,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_31.P:[0x325C,extent-pending)": {
+      "approach": "Verify 58-byte span/hash, caller and COM_31 inventory against prior COM_20/COM_30 alias evidence; reuse prior 35-copy scan",
+      "at": "2026-11-29T03:45:11-05:00",
+      "attempt_id": "20261129-com31-325c-luna6m-01",
+      "canonical_target_sha256": "2de0ba7f7cbb89d45ab190666f4e3ccaf3aef7bc3047053d97aedc0b0514bc9b",
+      "claimed_at": "2026-11-29T03:44:42-05:00",
+      "dedup_key": "4bf3228c452e96bad1d9454a9853964dcec2ad1a844a2d41d3212e4cc71c4bb7",
+      "event": "CLOSE",
+      "evidence": "Lead Capstone and GPT-6 Luna medium helper independently verify COM_31.P [0x325C,0x3296), 58 bytes, SHA-256 2de0ba7f7cbb89d45ab190666f4e3ccaf3aef7bc3047053d97aedc0b0514bc9b, exactly matching COM_20.P and COM_30.P +0x325C. COM_31 full length/hash match inventory. Capstone decodes 18 instructions ending RTS +0x3294; caller +0x3BC6 is BSR.W to +0x325C. Prior scan across verified inputs already screened this helper. No new authorship evidence; zero parks, no broad rescan/decompilation.",
+      "evidence_digest": "ce3fe2d571e219d6f0722cf95c8b171ec99c1259dbcbf1c4c2206ddd8ff3b383",
+      "function_id": "COM_31.P:[0x325C,extent-pending)",
+      "hypothesis": "com31-325c-shared-routine-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
