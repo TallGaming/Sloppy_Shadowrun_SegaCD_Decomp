@@ -1101,3 +1101,9 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State - `COM_23.P [0x3010,0x3064)` closed `PARTIAL`; park count is one; game-authored matched count remains 17.
 - Evidence - 84-byte routine processes 48 callback records and updates state; exact only in COM_23/COM_24; source match and ownership unconfirmed.
 - Next - Claim `COM_23.P +0x34A8`; revisit this partial only with attributable source or materially new runtime/caller evidence.
+
+
+## 2026-11-29 - COM_23 constant-return helper at +34A8
+- State - `COM_23.P [0x34A8,0x34B0)` closed `PARTIAL`; park count is one; game-authored matched count remains 17.
+- Evidence - 8-byte `MOVE.L #$B200,D0; RTS` body is exact at eight COM overlay positions; generic aligned size signature appears 1,920 times; source and ownership remain unresolved. All 46 executable inventory lengths and hashes validate.
+- Next - Check the dated log and claim `COM_23.P +0x35EA` (caller +0x00D8); revisit this partial only with attributable source or materially new runtime/caller evidence.

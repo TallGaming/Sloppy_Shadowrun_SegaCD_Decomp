@@ -3695,6 +3695,29 @@
       "result": "PARTIAL",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_23.P:[0x34A8,extent-pending)": {
+      "approach": "Verify 8-byte extent, caller and return constant; compare exact body and aligned instruction-size signature over all verified inputs",
+      "at": "2026-11-29T00:21:36-05:00",
+      "attempt_id": "20261129-com23-34a8-luna6m-01",
+      "canonical_target_sha256": "7ed9e4f6cd7021a551b5829ed08b75ecc23e1a1f40bd3232fe058f7954e4cc9d",
+      "claimed_at": "2026-11-29T00:20:28-05:00",
+      "dedup_key": "abc0724dfad168247f3a55f000056c959adae997fe92d841273f1ed7d2bea47b",
+      "event": "CLOSE",
+      "evidence": "Verified [0x34A8,0x34B0) 8-byte body: MOVE.L #$B200,D0; RTS; caller +0x000E is JSR(PC). Exact body occurs in 8 COM overlays; aligned instruction-size signature occurs 1,920 times and is not attributable. Source match and ownership unresolved. All 46 inventory input hashes/lengths validate.",
+      "evidence_digest": "1884e57bccc341f3d12c0289e50f1cf3694fd8d6d715501ffb47d639811acdb0",
+      "function_id": "COM_23.P:[0x34A8,extent-pending)",
+      "hypothesis": "com23-34a8-constant-return-helper",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "PARTIAL",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "COM_23.P:[0xAC,extent-pending)": {
       "approach": "Verify 28-byte extent, three callers, exact overlays and inventory; compare aligned full-instruction signatures without decompiling",
       "at": "2026-11-28T23:53:15-05:00",
