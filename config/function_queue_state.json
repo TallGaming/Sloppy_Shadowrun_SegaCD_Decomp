@@ -7652,6 +7652,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_41.P:[0x15AA,extent-pending)": {
+      "approach": "GPT-6 Luna medium verification of known 52-byte dispatcher, caller, branches, indirect dispatch, RTS and inventory; reuse prior COM scan",
+      "at": "2026-11-29T09:47:33-05:00",
+      "attempt_id": "20261129-com41-15aa-luna6m-01",
+      "canonical_target_sha256": "958783b4c53c9ca4db0aa594d2507f671041374c362debd184a57bc08194827c",
+      "claimed_at": "2026-11-29T09:46:59-05:00",
+      "dedup_key": "98f68b2c00bb6ca5be049ec51a9d8368f376698a66ab198c831f4d7475bf129b",
+      "event": "CLOSE",
+      "evidence": "GPT-6 Luna medium helper and lead independently verify COM_41.P [0x15AA,0x15DE), 52 bytes, SHA-256 958783b4c53c9ca4db0aa594d2507f671041374c362debd184a57bc08194827c; exact aliases COM_30/31/33/34/40.P +0x15AA and SRUN_A.P [0x193E,0x1972). COM_41 inventory length 48,384 and full SHA-256 61403a26ae382746d98e78cc2a8f814862cea9d2f80a732673d74c10d3795645 verified. Caller +0x84 is JSR(PC). BEQ.W +0x15B0 to +0x15B6 bypasses RTS +0x15B4; BEQ.B +0x15DA to +0x15BC; indexed table begins +0x15DE; terminal RTS +0x15DC. Prior scan found 35 exact bodies/43 signatures. No discrepancy or new ownership/source evidence; no broad rescan or decompilation. Zero parks.",
+      "evidence_digest": "76027ac249cc19ba723f0b809bf3fb24d051593f20a95b1bbf6e3166e2f38ac6",
+      "function_id": "COM_41.P:[0x15AA,extent-pending)",
+      "hypothesis": "com41-15aa-shared-state-dispatcher-covered",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "COM_41.P:[0x224,extent-pending)": {
       "approach": "GPT-6 Luna medium verification of known 30-byte polling helper, eight callers, branch, RTS and inventory; reuse prior COM scan",
       "at": "2026-11-29T09:42:06-05:00",
