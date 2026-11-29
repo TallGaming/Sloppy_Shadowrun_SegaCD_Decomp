@@ -4546,6 +4546,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_30.P:[0x122,extent-pending)": {
+      "approach": "Verify the 204-byte COM_30 body/hash, caller and boundary against the already screened COM setup initializer; reuse prior cross-overlay scan",
+      "at": "2026-11-29T02:04:12-05:00",
+      "attempt_id": "20261129-com30-0122-luna6m-01",
+      "canonical_target_sha256": "b70bc2185edf70cdcfbae5d6ec83e651f3f0df3364b04cd196caf62bd1e6d903",
+      "claimed_at": "2026-11-29T02:03:35-05:00",
+      "dedup_key": "0a7adfb15534a381a8b05abbdf7c9bfc24d1478a659339d84baddbe25a6fa6c6",
+      "event": "CLOSE",
+      "evidence": "Lead and GPT-6 Luna medium helper independently verify COM_30.P [0x0122,0x01EE), 204 bytes, SHA-256 b70bc2185edf70cdcfbae5d6ec83e651f3f0df3364b04cd196caf62bd1e6d903, byte-identical to the previously screened COM_10/11/12/13/14/20/21 handler. Prior scan found 26 exact COM copies and 31 aligned instruction signatures. All 46 executable inventory lengths/hashes validate. Caller +0x0040 bytes 61 00 00 E0 are BSR.W to +0x0122; DBRA +0x01BC\u2192+0x01BA and RTS +0x01EC confirm the range. COM_22 has a separately documented operand variant. No new authorship/source evidence. DEDUP_SKIPPED, zero parks; no broad scan or decompilation.",
+      "evidence_digest": "1d25112b7550c128bad995bab6b61a3d43d136f2ff45bd4f7e590910c3e3f328",
+      "function_id": "COM_30.P:[0x122,extent-pending)",
+      "hypothesis": "com30-0122-shared-com-initializer-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",

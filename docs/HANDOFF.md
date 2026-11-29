@@ -10,7 +10,7 @@ Full static and natural runtime gates are committed as `551ddd6`, with verified 
 
 ## Queue — exactly three tasks
 
-1. Check dated logs and claim `COM_30.P:[0x122,extent-pending)` in the shared helper checkout; caller is +0x0040.
+1. Check dated logs and claim `COM_30.P:[0x224,extent-pending)` in the shared helper checkout; callers are +0x004C/+0x016C and +0x2D78/+0x2D7C/+0x2D80/+0x2D84/+0x2D9E/+0x2DC2.
 2. Continue the generated direct-call queue in priority order, reusing exact-alias evidence and preserving unknown or suspected vendor code until new provenance evidence changes ownership.
 3. For each close, update the queue journal, dated ledger, STATUS, STUCK, HANDOFF and exactly three PROGRESS lines; commit, verify a full-history bundle, import it into the canonical checkout, then verify both copies are synchronized.
 
@@ -685,3 +685,7 @@ COM_21.P +0x0224 was closed as DEDUP_SKIPPED with zero parks. Its 30-byte range 
 ## 2026-11-29 queue follow-up - COM_30 +0102
 
 `COM_30.P [0x0102,0x0122)` is byte-identical to the previously screened 32-byte shared COM handler at +0x0102 in COM_10/11/12/13/14/20/21/22 (SHA-256 `2cd3d5a0f7b9d04385ca9c10cc05a934b580e1524dc58b77b65f7800fda05c90`). Caller +0x0030 is BSR.W to +0x0102; all 46 executable inventory hashes/lengths match. The prior BIOS provenance check found only a common opcode prefix and did not identify source or supplier. No new authorship evidence; it closed `DEDUP_SKIPPED` with zero parks. Next: `COM_30.P +0x0122` (caller +0x0040); check dated logs before claiming.
+
+## 2026-11-29 queue follow-up - COM_30 +0122
+
+`COM_30.P [0x0122,0x01EE)` is byte-identical to the previously screened 204-byte COM initializer at +0x0122 in COM_10/11/12/13/14/20/21 (SHA-256 `b70bc2185edf70cdcfbae5d6ec83e651f3f0df3364b04cd196caf62bd1e6d903`). The prior scan found 26 exact COM bodies and 31 aligned instruction signatures; caller +0x0040 is BSR.W and RTS is +0x01EC. All 46 executable inventory hashes/lengths match. COM_22's operand variant remains separately documented; this exact alias adds no authorship evidence and closed `DEDUP_SKIPPED` with zero parks. Next: `COM_30.P +0x0224` (callers +0x004C/+0x016C and +0x2D78/+0x2D7C/+0x2D80/+0x2D84/+0x2D9E/+0x2DC2); check dated logs before claiming.

@@ -595,3 +595,6 @@ Alias disposition (2026-11-29): `COM_24.P [0x8996,0x89C4)` is byte-identical to 
 
 
 Alias disposition (2026-11-29): `COM_30.P [0x0102,0x0122)` is byte-identical to the previously screened handler in COM_10/11/12/13/14/20/21/22 at +0x0102 (32 bytes; SHA-256 `2cd3d5a0f7b9d04385ca9c10cc05a934b580e1524dc58b77b65f7800fda05c90`). Caller +0x0030 is BSR.W. The BIOS comparison found a common instruction prefix only, not source ownership. Attempt `20261129-com30-0102-luna6m-01` closed `DEDUP_SKIPPED` with zero parks; preserve unresolved attribution.
+
+
+Alias disposition (2026-11-29): `COM_30.P [0x0122,0x01EE)` is byte-identical to the screened COM_10/11/12/13/14/20/21 initializer at the same offset (204 bytes; SHA-256 `b70bc2185edf70cdcfbae5d6ec83e651f3f0df3364b04cd196caf62bd1e6d903`). Prior scanning found 26 exact COM bodies and 31 aligned signatures; caller +0x0040 is BSR.W; RTS +0x01EC. COM_22's operand variant is separate. Attempt `20261129-com30-0122-luna6m-01` closed `DEDUP_SKIPPED` with zero parks; source ownership unresolved.
