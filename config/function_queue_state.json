@@ -5029,6 +5029,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_31.P:[0x15AA,extent-pending)": {
+      "approach": "Verify corrected 52-byte body/hash, caller and branch/return paths against prior COM/SRUN_A aliases; reuse 35-body/43-signature scan",
+      "at": "2026-11-29T03:30:09-05:00",
+      "attempt_id": "20261129-com31-15aa-luna6m-01",
+      "canonical_target_sha256": "958783b4c53c9ca4db0aa594d2507f671041374c362debd184a57bc08194827c",
+      "claimed_at": "2026-11-29T03:29:34-05:00",
+      "dedup_key": "33bf4a1fd0a6db4d97199c86c496a482011b8988ff4ca432c35230b40a8f73ec",
+      "event": "CLOSE",
+      "evidence": "Lead Capstone and GPT-6 Luna medium helper independently verify COM_31.P [0x15AA,0x15DE), 52 bytes, SHA-256 958783b4c53c9ca4db0aa594d2507f671041374c362debd184a57bc08194827c, identical to screened COM_10/COM_30 and SRUN_A.P [0x193E,0x1972). COM_31 length/hash match inventory. Caller +0x0084 is JSR(PC); BEQ.W +0x15B0 targets +0x15B6 and bypasses RTS +0x15B4; BEQ.B +0x15DA targets +0x15BC; terminal RTS +0x15DC. Prior scan found 35 exact bodies and 43 aligned signatures. Earlier COM_10 partial ownership result remains unresolved; this alias adds no attribution evidence. Zero parks, no rescan/decompilation.",
+      "evidence_digest": "4490f23270192cde2e05ef0299e5ed44ec1769651626e8e6c18d076a27eda400",
+      "function_id": "COM_31.P:[0x15AA,extent-pending)",
+      "hypothesis": "com31-15aa-shared-state-dispatcher-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "COM_31.P:[0x224,extent-pending)": {
       "approach": "Verify COM_31 body hash, eight callers and inventory against prior COM_30/COM_22/SRUN_A scans; reuse 34-body/signature evidence without broad scan",
       "at": "2026-11-29T03:24:16-05:00",
