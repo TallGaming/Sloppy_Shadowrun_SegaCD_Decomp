@@ -3327,6 +3327,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_22.P:[0x3784,extent-pending)": {
+      "approach": "Verify the known 162-byte body against COM_21.P +0x3784; confirm caller +0x008C, branch/call/RTS bounds and all 46 inventories; reuse prior scan",
+      "at": "2026-11-28T23:25:12-05:00",
+      "attempt_id": "20261128-com22-3784-luna6m-01",
+      "canonical_target_sha256": "65782d870b5b6d50e4343cf56b4e609700a417487833f967d503032bb420d136",
+      "claimed_at": "2026-11-28T23:24:43-05:00",
+      "dedup_key": "e1d27a1440f954f60540d3569550a0f59cfff4796498d2eb4e88b2f50e8c1eec",
+      "event": "CLOSE",
+      "evidence": "Prior attempt 20261128-com21-3784-luna6m-01 established the 162-byte dispatcher and cross-COM alias scan. Lead and GPT-6 Luna medium helper independently confirm COM_22.P [0x3784,0x3826), SHA-256 65782d870b5b6d50e4343cf56b4e609700a417487833f967d503032bb420d136, byte-identical to COM_10/11/12/13/14/20/21 +0x3784. All 46 executable-candidate inventory hashes/lengths match. Caller +0x008C is JSR(PC); 37 instructions; internal BSR.W +0x3804\u2192+0x3874 and +0x3818\u2192+0x3826; RTS exits +0x3796/+0x3824; branches and DBRA stay in range. Prior 34-copy scan reused; no new attribution, source edits or decompilation; zero parks.",
+      "evidence_digest": "56cbde4a3a9f3bff8cc63ba379846f9910345b0c836231ada2d06cdbbaf539c8",
+      "function_id": "COM_22.P:[0x3784,extent-pending)",
+      "hypothesis": "com22-3784-exact-shared-dispatcher",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
