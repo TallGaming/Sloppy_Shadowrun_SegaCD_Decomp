@@ -1081,3 +1081,8 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State - `COM_23.P [0x01E8,0x01F8)` closed `PARTIAL`; park count is one; game-authored matched count remains 17.
 - Evidence - 16-byte routine polls $FFB8F4 until it changes; exact body in COM_23/COM_24, generic size signature at 10 starts including SRUN_S; ownership unconfirmed.
 - Next - Claim `COM_23.P +0x17F6`; revisit this partial only with attributable source or materially new runtime/caller evidence.
+
+## 2026-11-29 - COM_23 table-copy initializer at +17F6
+- State - `COM_23.P [0x17F6,0x1824)` closed `PARTIAL`; park count is one; game-authored matched count remains 17.
+- Evidence - 46-byte routine copies eight longs and clears two flags; exact body in COM_23/COM_24, size signature at 43 starts including SRUN_A/M/X; ownership unconfirmed.
+- Next - Claim `COM_23.P +0x1824`; revisit this partial only with attributable source or materially new runtime/caller evidence.

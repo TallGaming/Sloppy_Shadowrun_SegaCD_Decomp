@@ -3557,6 +3557,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_23.P:[0x17F6,extent-pending)": {
+      "approach": "Verify 46-byte extent, caller, copy loop and state writes; compare exact body and aligned instruction-size signatures across verified inputs",
+      "at": "2026-11-29T00:09:12-05:00",
+      "attempt_id": "20261129-com23-17f6-luna6m-01",
+      "canonical_target_sha256": "562f879be0eb77c50bd482d8dba95138ea587823f0f2f4667782294eb1520d10",
+      "claimed_at": "2026-11-29T00:08:34-05:00",
+      "dedup_key": "cb842edb6323f11016176c3d36d022d3279d121b3775528748f3e600e553bc48",
+      "event": "CLOSE",
+      "evidence": "Lead Capstone and GPT-6 Luna medium helper independently verify [0x17F6,0x1824), 46 bytes, SHA-256 562f879be0eb77c50bd482d8dba95138ea587823f0f2f4667782294eb1520d10. All 46 executable inventory lengths/hashes agree. Caller +0x0136 is BSR.W; body copies eight longs from $210000 to $FFC5C0, copies one state long to $FFB90C, clears flags $FFB916/$FFB914, and returns at +0x1822. Exact bytes occur only in COM_23/COM_24 +0x17F6. Nine-instruction size signature occurs at 43 starts, including signature-only SRUN_A +0x1910, SRUN_M +0x1C7E and SRUN_X +0x1660; prior SRUN_A attempt 20261128-srun-a-1910-luna6m-01 established this broad template, but not this body. PARTIAL: new operand variant/range established, no source-level match or ownership attribution. Preserve without decompilation; one park.",
+      "evidence_digest": "0312e3e77cbdd5bf1f674dd4120859b718c69828e5cb8c1e2df2c5fb75eb5987",
+      "function_id": "COM_23.P:[0x17F6,extent-pending)",
+      "hypothesis": "com23-17f6-parameter-table-initializer",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "PARTIAL",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "COM_23.P:[0x1BA,extent-pending)": {
       "approach": "Verify 46-byte extent, caller and RTS; compare exact body and full-instruction-size signatures across verified executable inputs",
       "at": "2026-11-29T00:02:02-05:00",
