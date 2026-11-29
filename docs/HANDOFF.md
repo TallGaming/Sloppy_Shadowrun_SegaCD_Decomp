@@ -840,3 +840,6 @@ COM_32.P [0x0102,0x0122) is a 32-byte exact alias of COM_10/31.P +0x0102 (SHA-25
 ## 2026-11-29 queue follow-up - COM_33 +2E54
 
 COM_33.P [0x2E54,0x2E76) is a 34-byte exact alias of the screened COM setup helper at +0x2E54 in COM_10/11/12/13/14/20/21/22/30/31/32.P (SHA-256 45c23487f3cb41105e4710e6ceba2007dbf404e0bb4b2638c682395cebc95909). Caller +0x0112 is BSR.W; five instructions write FF030A/FF0242 to FFFD0E/FFFD08, write A12006, and end at RTS +0x2E74. COM_33 full length/hash match inventory. The prior 31-body/43-signature scan applies. It closed DEDUP_SKIPPED with zero parks and no new ownership evidence. Next: COM_33.P +0x2F7C (callers +0x003C/+0x0050/+0x0170/+0x2DA2); check dated logs before claiming.
+## 2026-11-29 queue follow-up - COM_33 +2F7C
+
+COM_33.P [0x2F7C,0x2F88) is a 12-byte exact alias of the screened polling helper in COM_31/32.P +0x2F7C and SRUN_A.P [0x42C4,0x42D0) (SHA-256 c0718e62a22b36a2f531039000e747e7b24da2d069784fa022c18845a890b8fa). Callers +0x003C/+0x0050 are JSR(PC); +0x0170/+0x2DA2 are BSR.W. BTST.B #0,0xA12003; BEQ.B +0x2F84 loops to +0x2F7C; RTS +0x2F86. COM_33 inventory identity matches, and the prior 43-copy scan applies. It closed DEDUP_SKIPPED with zero parks and no new ownership evidence. Next: COM_33.P +0x325C (caller +0x3BC6); check dated logs before claiming.

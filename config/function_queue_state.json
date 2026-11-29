@@ -5996,6 +5996,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_33.P:[0x2F7C,extent-pending)": {
+      "approach": "Verify exact 12-byte extent/hash, four callers and inventory against screened COM_31/32/SRUN_A aliases; reuse prior 43-copy scan",
+      "at": "2026-11-29T06:02:48-05:00",
+      "attempt_id": "20261129-com33-2f7c-luna6m-01",
+      "canonical_target_sha256": "c0718e62a22b36a2f531039000e747e7b24da2d069784fa022c18845a890b8fa",
+      "claimed_at": "2026-11-29T06:02:12-05:00",
+      "dedup_key": "da1c115e688b0efa31c401f26d9c42762fc119525fd176f5542d9710ac533a24",
+      "event": "CLOSE",
+      "evidence": "Lead Capstone and GPT-6 Luna medium helper independently verify COM_33.P [0x2F7C,0x2F88), 12 bytes, SHA-256 c0718e62a22b36a2f531039000e747e7b24da2d069784fa022c18845a890b8fa; exact aliases include screened COM_31/32.P +0x2F7C and SRUN_A.P [0x42C4,0x42D0). COM_33 file is 48,384 bytes, full SHA-256 f12a256558dc1e9345f16ee8a2a46106eab578e372f997f3d2853db7210bf7d0, matching inventory. Callers +0x003C/+0x0050 are JSR(PC); +0x0170/+0x2DA2 are BSR.W. Body BTST.B #0,0xA12003; BEQ.B +0x2F84 loops to +0x2F7C; RTS +0x2F86. Prior 43-copy scan applies. No discrepancy, new authorship attribution, broad rescan, source edit or decompilation; zero parks.",
+      "evidence_digest": "671dfec67f58e39fa5944f7803b43c25005af71783c2c7d1c4ec4d4e9023259d",
+      "function_id": "COM_33.P:[0x2F7C,extent-pending)",
+      "hypothesis": "com33-2f7c-shared-vblank-poll-helper-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
