@@ -3580,6 +3580,29 @@
       "result": "PARTIAL",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_23.P:[0xC8,extent-pending)": {
+      "approach": "Confirm 32-byte extent, caller, internal calls, and inventory; compare exact body and aligned instruction-size signature across verified inputs",
+      "at": "2026-11-28T23:56:02-05:00",
+      "attempt_id": "20261128-com23-00c8-luna6m-01",
+      "canonical_target_sha256": "4ef610ddefb7d40a93ddb0c37df98c8b9d0900c5cde523c4297caefdb3071632",
+      "claimed_at": "2026-11-28T23:55:33-05:00",
+      "dedup_key": "65909ab4de51d04a05d6ce04e614607d113e288a816f6cec7e4c3397b224dd45",
+      "event": "CLOSE",
+      "evidence": "Lead Capstone and GPT-6 Luna medium helper independently verify [0x00C8,0x00E8), 32 bytes, SHA-256 4ef610ddefb7d40a93ddb0c37df98c8b9d0900c5cde523c4297caefdb3071632. All 46 executable inventory lengths/hashes agree. Caller +0x0030 is BSR.W. Seven instructions call +0x2FE6, manipulate SR and $FFB8D2, call +0x35EA and $FF8942, restore SR mask, then RTS +0x00E6. Exact body occurs only in COM_23.P/COM_24.P +0xC8; aligned seven-instruction mnemonic/size signature occurs at 40 starts across COM modules. The signature is coarse; no authorship or source-level match is established. PARTIAL: extent and duplicate/signature scope are established, but ownership remains unresolved. Preserve without decompilation; one park.",
+      "evidence_digest": "f53af687ac3276521aadc1eb381b640ea50c6c6d5517e41e6277e8de901c88f5",
+      "function_id": "COM_23.P:[0xC8,extent-pending)",
+      "hypothesis": "com23-00c8-startup-control-helper-attribution",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "PARTIAL",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
