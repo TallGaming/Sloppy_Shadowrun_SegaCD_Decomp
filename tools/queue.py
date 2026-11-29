@@ -130,7 +130,8 @@ def historical_parks(function_id: str) -> int:
         # Markdown ranges resolve an end offset; match only this identity's
         # file/start, and do not mirror a JSONL attempt already counted.
         for line in text.splitlines():
-            if not re.search(r"\b(?:NO_MATCH|PARTIAL)\b", line, re.I):
+            # Only count the structured outcome field; evidence prose may mention another attempt's failure.
+            if not re.match(r"^\s*(?:-\s*)?\d{4}-\d{2}-\d{2}T.*?[\u00b7|]\s*(?:NO_MATCH|PARTIAL)\s*[\u00b7|]", line, re.I):
                 continue
             if f"{file_name.lower()}:[{start}," not in line.lower():
                 continue

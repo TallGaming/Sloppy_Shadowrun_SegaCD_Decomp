@@ -10,7 +10,7 @@ Full static and natural runtime gates are committed as `551ddd6`, with verified 
 
 ## Queue — exactly three tasks
 
-1. Check dated logs and claim COM_31.P:[0x2D12,extent-pending) in the shared helper checkout; caller is +0x000E.
+1. Check dated logs and claim COM_31.P:[0x2E54,extent-pending) in the shared helper checkout; caller is +0x0112.
 2. Continue the generated direct-call queue in priority order, reusing exact-alias evidence and preserving unknown or suspected vendor code until new provenance evidence changes ownership.
 3. For each close, update the queue journal, dated ledger, STATUS, STUCK, HANDOFF and exactly three PROGRESS lines; commit, verify a full-history bundle, import it into the canonical checkout, then verify both copies are synchronized.
 
@@ -47,7 +47,7 @@ A read-only GPT-6 Luna medium audit resolved the `COM_10.P +0x102` candidate bou
 
 ## Active dispatch
 
-The generated queue now returns COM_31.P:[0x2D12,extent-pending) as a direct-call target, caller +0x000E, ownership unknown, priority 70 and zero parks. COM_31.P +0x15AA closed DEDUP_SKIPPED as the already screened 52-byte state dispatcher; its alias and caller do not resolve authorship. Preserve unknown or suspected vendor code and continue in queue order.
+The generated queue now returns COM_31.P:[0x2E54,extent-pending) as a direct-call target, caller +0x0112, ownership unknown, priority 70 and zero parks. COM_31.P +0x2D12 closed DEDUP_SKIPPED as the known eight-byte constant helper. The queue park parser now reads the structured outcome column only; this corrected a false park count caused by PARTIAL in the prior log's explanation text.
 
 ## 2026-11-28 reviewed queue update
 
@@ -777,3 +777,7 @@ COM_31.P [0x157C,0x15AA) is a 46-byte exact alias of COM_30.P +0x157C and SRUN_A
 ## 2026-11-29 queue follow-up - COM_31 +15AA
 
 COM_31.P [0x15AA,0x15DE) is a 52-byte exact alias of the screened COM_10/11/12/13/14/20/21/22/30 dispatcher and SRUN_A.P [0x193E,0x1972) (SHA-256 958783b4c53c9ca4db0aa594d2507f671041374c362debd184a57bc08194827c). Caller +0x0084 is JSR(PC); BEQ.W +0x15B0 bypasses RTS +0x15B4; BEQ.B +0x15DA loops to +0x15BC; RTS +0x15DC. The previous scan found 35 exact bodies and 43 aligned signatures. The COM_10 ownership result remains PARTIAL; this copy adds no provenance. It closed DEDUP_SKIPPED with zero parks. Next: COM_31.P +0x2D12 (caller +0x000E); check dated logs before claiming.
+
+## 2026-11-29 queue follow-up - COM_31 +2D12
+
+COM_31.P [0x2D12,0x2D1A) is an eight-byte exact alias of the screened helper at COM_30.P +0x2D12 and SRUN_A.P [0x405A,0x4062) (SHA-256 8e1dec4fa78e295fe3627b1876b4242deb3f09fba37f7a8caaca7ffaddeed36e). Caller +0x000E is JSR(PC); the body is MOVE.L #$BD00,D0 and RTS +0x2D18. Inventory identity and the prior 35-copy scan were verified. The queue initially reported one park because the old parser treated PARTIAL in an earlier log's prose as the row outcome. The parser now reads the outcome column; corrected history is zero prior parks for this function. It closed DEDUP_SKIPPED. Next: COM_31.P +0x2E54 (caller +0x0112); check dated logs before claiming.
