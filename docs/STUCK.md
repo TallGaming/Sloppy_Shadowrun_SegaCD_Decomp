@@ -899,3 +899,5 @@ Alias disposition (2026-11-29): COM_35.P [0x3874,0x39DA) exactly matches the 358
 
 
 Alias disposition (2026-11-29): COM_35.P [0x3B40,0x3B7E) exactly matches the 62-byte screened memory initializer (SHA-256 e79c050eecd09b092f199b5c29589b12c36663ba62ec97a8f025e750a3714121), including SRUN_A.P [0x30A6,0x30E4). Callers +0x00B6/+0x0102/+0x017C are BSR.W; BNE.B +0x3B4C -> +0x3B52, DBRA loops and RTS +0x3B7C were checked. GPT-6 Luna medium attempt 20261129-com35-3b40-luna6m-01 closed DEDUP_SKIPPED with zero parks; ownership remains unresolved.
+
+Alias disposition (2026-11-29): COM_35.P [0x3B7E,0x3BE8) exactly matches the 106-byte screened COM handler (SHA-256 ffd89fc35a85e4dfa406444d929a576c2a4cecfdd51503744e32f1c82c30df5a), also present in COM_10/30/31/33/34.P. Caller +0x0088 is JSR(PC); BNE/DBRA loops, indirect JSR, BSR.W to +0x325C and RTS +0x3BE6 were verified. SRUN_A.P +0x30E4 is similar but not identical. GPT-6 Luna medium attempt 20261129-com35-3b7e-luna6m-01 closed DEDUP_SKIPPED with zero parks; ownership remains unresolved.
