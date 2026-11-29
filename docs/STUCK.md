@@ -475,3 +475,8 @@ The verified 52-byte indirect dispatcher is exact only in COM_23/COM_24; its ful
 ## 2026-11-29 - COM_23 +0x2FE6 memory-clear attribution pending (park 1)
 
 The 42-byte clear helper is exact at eight COM overlay positions. No human-readable source match or attributable supplier was found. Preserve the helper and do not repeat its exact-copy scan without new evidence. Retry on attributable source/supplier or materially new runtime/caller evidence.
+
+
+## 2026-11-29 - COM_23 +0x3010 callback-walker attribution pending (park 1)
+
+The 84-byte routine processes a callback table and is exact only in COM_23.P/COM_24.P. No human-readable source match or attributable supplier was found. Do not repeat the exact scan without new evidence. Retry on attributable source/supplier or materially new runtime/caller evidence; preserve the bytes pending that evidence.

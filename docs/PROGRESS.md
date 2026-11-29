@@ -1096,3 +1096,8 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State - `COM_23.P [0x2FE6,0x3010)` closed `PARTIAL`; park count is one; game-authored matched count remains 17.
 - Evidence - 42-byte helper clears 6 KiB and four strided words; exact body at eight COM overlay starts; ownership/source match unconfirmed.
 - Next - Claim `COM_23.P +0x3010`; revisit this partial only with attributable source or materially new runtime/caller evidence.
+
+## 2026-11-29 - COM_23 callback walker at +3010
+- State - `COM_23.P [0x3010,0x3064)` closed `PARTIAL`; park count is one; game-authored matched count remains 17.
+- Evidence - 84-byte routine processes 48 callback records and updates state; exact only in COM_23/COM_24; source match and ownership unconfirmed.
+- Next - Claim `COM_23.P +0x34A8`; revisit this partial only with attributable source or materially new runtime/caller evidence.

@@ -10,7 +10,7 @@ Full static and natural runtime gates are committed as `551ddd6`, with verified 
 
 ## Queue — exactly three tasks
 
-1. Check dated logs and claim `COM_23.P:[0x3010,extent-pending)` in the shared helper checkout; caller is +0x0068.
+1. Check dated logs and claim `COM_23.P:[0x34A8,extent-pending)` in the shared helper checkout; caller is +0x000E.
 2. Continue the generated direct-call queue in priority order, reusing exact-alias evidence and preserving unknown or suspected vendor code until new provenance evidence changes ownership.
 3. For each close, update the queue journal, dated ledger, STATUS, STUCK, HANDOFF and exactly three PROGRESS lines; commit, verify a full-history bundle, import it into the canonical checkout, then verify both copies are synchronized.
 
@@ -47,7 +47,7 @@ A read-only GPT-6 Luna medium audit resolved the `COM_10.P +0x102` candidate bou
 
 ## Active dispatch
 
-The generated queue now returns `COM_23.P:[0x3010,extent-pending)` as a direct-call target, caller +0x0068, ownership unknown, priority 70 and zero parks. The preceding `COM_23.P [0x2FE6,0x3010)` attempt closed `PARTIAL` with one park: its 42-byte helper (SHA-256 `6ab0d8b1f7865be6cdb6dbbe6cd481f2c682ab4dcb447abc06a99c77d6eaf481`) clears 6 KiB at $FFC800 and four strided words at $23E4F8. The exact body occurs at eight starts: COM_23/24 +0x2FE6 and COM_42/43/44/53/54/74 +0x3592. All 46 executable-candidate inventories and both callers were verified, but ownership/source attribution remains unconfirmed. COM_23 +0x00AC, +0x00C8, +0x00E8, +0x01BA, +0x01E8, +0x17F6 and +0x1824 also remain `PARTIAL`, each at park 1. Game-authored matched count remains 17. Claim the next candidate in the shared helper checkout and preserve unknown or suspected vendor bytes without decompilation.
+The generated queue now returns `COM_23.P:[0x34A8,extent-pending)` as a direct-call target, caller +0x000E, ownership unknown, priority 70 and zero parks. The preceding `COM_23.P [0x3010,0x3064)` attempt closed `PARTIAL` with one park: its 84-byte routine (SHA-256 `08b8c445d5fcd8b2e7dbcf7bccdf47d0bbc82f2cd94df81623d47b10f0a767f0`) processes a 48-record callback table, calls +0x3980 and returns. Exact body/signature occurs only in COM_23/COM_24 +0x3010. All 46 executable-candidate inventories and caller were verified; authorship/source attribution remains unconfirmed. COM_23 +0x00AC, +0x00C8, +0x00E8, +0x01BA, +0x01E8, +0x17F6, +0x1824 and +0x2FE6 also remain `PARTIAL`, each at park 1. Game-authored matched count remains 17. Claim the next candidate in the shared helper checkout and preserve unknown or suspected vendor bytes without decompilation.
 
 ## 2026-11-28 reviewed queue update
 
@@ -535,3 +535,7 @@ COM_21.P +0x0224 was closed as DEDUP_SKIPPED with zero parks. Its 30-byte range 
 ## 2026-11-29 queue follow-up
 
 `COM_23.P [0x2FE6,0x3010)` closed `PARTIAL` with one park. Its 42-byte helper (SHA-256 `6ab0d8b1f7865be6cdb6dbbe6cd481f2c682ab4dcb447abc06a99c77d6eaf481`) clears 0x600 longwords at $FFC800 and four words at $23E4F8 with $82 stride. The exact body appears at COM_23/24 +0x2FE6 and COM_42/43/44/53/54/74 +0x3592. All 46 executable-candidate inventories match. No source match or ownership attribution. Next candidate: COM_23.P +0x3010 (caller +0x0068).
+
+## 2026-11-29 queue follow-up
+
+`COM_23.P [0x3010,0x3064)` closed `PARTIAL` with one park. The 84-byte routine (SHA-256 `08b8c445d5fcd8b2e7dbcf7bccdf47d0bbc82f2cd94df81623d47b10f0a767f0`) processes 48 records at $FFC800 with an 0x80 stride, invokes flagged callbacks indirectly, calls +0x3980, updates a 32-byte state table and returns at +0x3062. Exact body/signature occurs only in COM_23/COM_24 +0x3010; all 46 inventories match. No source match or ownership attribution. Next candidate: COM_23.P +0x34A8 (caller +0x000E).
