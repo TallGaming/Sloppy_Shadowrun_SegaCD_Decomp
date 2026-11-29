@@ -7767,6 +7767,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_41.P:[0x325C,extent-pending)": {
+      "approach": "GPT-6 Luna medium verification of exact 58-byte body/hash, caller, seed-mix flow, RTS and COM_41 inventory against prior aliases",
+      "at": "2026-11-29T10:06:00-05:00",
+      "attempt_id": "20261129-com41-325c-luna6m-01",
+      "canonical_target_sha256": "2de0ba7f7cbb89d45ab190666f4e3ccaf3aef7bc3047053d97aedc0b0514bc9b",
+      "claimed_at": "2026-11-29T10:04:43-05:00",
+      "dedup_key": "5d7d184c036030d12a242ae24ca9a7519d97b657fe4d140250a1aedac98d0c80",
+      "event": "CLOSE",
+      "evidence": "GPT-6 Luna medium helper and lead verify COM_41.P [0x325C,0x3296): 58 bytes, SHA-256 2de0ba7f7cbb89d45ab190666f4e3ccaf3aef7bc3047053d97aedc0b0514bc9b; exact COM_40 body and independently compared COM_33/34/35 plus SRUN_A.P [0x45A4,0x45DE). COM_41 inventory length 48,384 and SHA-256 61403a26ae382746d98e78cc2a8f814862cea9d2f80a732673d74c10d3795645. Caller +0x3BC6 bytes 61 00 F6 94 is BSR.W targeting +0x325C. Capstone confirms 18 instructions: save D1, read/write $FFC418, fallback seed $2A6D365A, shifts/adds mix, add $FFC3F4, restore D1, RTS +0x3294. Prior COM_40 screen recorded 35 exact bodies. No new ownership/source provenance or contradiction; shared seed-mix helper already screened; zero parks.",
+      "evidence_digest": "0cc045e7075f3741c73e28548329d709f87ea010e02f8aa2c58243974d73ce19",
+      "function_id": "COM_41.P:[0x325C,extent-pending)",
+      "hypothesis": "com41-325c-shared-seed-mix-helper-covered",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
