@@ -6479,6 +6479,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_34.P:[0x3784,extent-pending)": {
+      "approach": "Check the prior COM_33 cross-image scan first; compare exact 162-byte COM_34 body and inventory identity, then reuse the documented scan without rescanning",
+      "at": "2026-11-29T07:07:03-05:00",
+      "attempt_id": "20261129-com34-3784-luna6m-01",
+      "canonical_target_sha256": "65782d870b5b6d50e4343cf56b4e609700a417487833f967d503032bb420d136",
+      "claimed_at": "2026-11-29T07:06:54-05:00",
+      "dedup_key": "90f9f86ac23a2933d221bd25bb2673f00b1a7f73646dc462b8fc016aeb14e541",
+      "event": "CLOSE",
+      "evidence": "Verified [0x3784,0x3826), 162 bytes, SHA-256 65782d870b5b6d50e4343cf56b4e609700a417487833f967d503032bb420d136; identical to COM_33.P and COM_34 inventory identity matches. Caller +0x008C is JSR(PC); 37 instructions include BSR.W +0x3804 to +0x3874 and +0x3818 to +0x3826, DBRA +0x3814 back to +0x37EE, and RTS exits +0x3796/+0x3824. Prior scan found 34 exact bodies and full signatures, including SRUN_A/M/X. No new attribution; zero parks; DEDUP_SKIPPED.",
+      "evidence_digest": "59cce74806a15dd1eb5e6c92c28467df55e68cb41ef24d93aa87187d915ccf55",
+      "function_id": "COM_34.P:[0x3784,extent-pending)",
+      "hypothesis": "com34-3784-shared-com-state-dispatch-covered",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",

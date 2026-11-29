@@ -910,3 +910,7 @@ COM_34.P [0x2F7C,0x2F88) is a 12-byte exact alias of the screened VBlank polling
 ## 2026-11-29 queue follow-up - COM_34 +325C
 
 COM_34.P [0x325C,0x3296) is a 58-byte exact alias of the screened seed-mix helper at +0x325C in the COM overlays and SRUN_A.P [0x45A4,0x45DE) (SHA-256 2de0ba7f7cbb89d45ab190666f4e3ccaf3aef7bc3047053d97aedc0b0514bc9b). Caller +0x3BC6 is BSR.W; 18 instructions return at RTS +0x3294. COM_34 inventory identity matches. The prior cross-image scan found 35 exact bodies; this copy adds no attribution and closed DEDUP_SKIPPED with zero parks. Next: COM_34.P +0x3784 (caller +0x008C); check dated logs before claiming.
+
+## 2026-11-29 queue follow-up - COM_34 +3784
+
+COM_34.P [0x3784,0x3826) is a 162-byte exact alias of the screened state-dispatch routine at +0x3784 in the COM overlays and SRUN_A/M/X (SHA-256 65782d870b5b6d50e4343cf56b4e609700a417833f967d503032bb420d136). Caller +0x008C is JSR(PC); the 37-instruction body contains BSR.W calls at +0x3804/+0x3818 and DBRA +0x3814 back to +0x37EE, with RTS exits +0x3796/+0x3824. COM_34 inventory identity matches. The prior scan found 34 exact bodies and aligned signatures; it closed DEDUP_SKIPPED with zero parks and no new attribution. Next: COM_34.P +0x3826 (caller +0x3818); check dated logs before claiming.
