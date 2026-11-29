@@ -619,3 +619,6 @@ Alias disposition (2026-11-29): `COM_30.P [0x2F7C,0x2F88)` is byte-identical to 
 
 
 Alias disposition (2026-11-29): `COM_30.P [0x325C,0x3296)` is byte-identical to screened `COM_20.P +0x325C` (58 bytes; SHA-256 `2de0ba7f7cbb89d45ab190666f4e3ccaf3aef7bc3047053d97aedc0b0514bc9b`). Caller +0x3BC6 is BSR.W; the 18-instruction routine returns at +0x3294. Attempt `20261129-com30-325c-luna6m-01` closed `DEDUP_SKIPPED` with zero parks; prior alias scan applies and ownership remains unresolved.
+
+
+Alias disposition (2026-11-29): `COM_30.P [0x3784,0x3826)` is byte-identical to screened COM_20/21/22.P +0x3784 (162 bytes; SHA-256 `65782d870b5b6d50e4343cf56b4e609700a417487833f967d503032bb420d136`). Caller +0x008C is JSR(PC); internal BSR.W calls are +0x3804 to +0x3874 and +0x3818 to +0x3826; RTS exits +0x3796/+0x3824. Attempt `20261129-com30-3784-luna6m-01` closed `DEDUP_SKIPPED` with zero parks, citing the prior 34-copy scan. Ownership remains unresolved.

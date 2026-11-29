@@ -10,7 +10,7 @@ Full static and natural runtime gates are committed as `551ddd6`, with verified 
 
 ## Queue — exactly three tasks
 
-1. Check dated logs and claim `COM_30.P:[0x3784,extent-pending)` in the shared helper checkout; caller is +0x008C.
+1. Check dated logs and claim `COM_30.P:[0x3826,extent-pending)` in the shared helper checkout; caller is +0x3818.
 2. Continue the generated direct-call queue in priority order, reusing exact-alias evidence and preserving unknown or suspected vendor code until new provenance evidence changes ownership.
 3. For each close, update the queue journal, dated ledger, STATUS, STUCK, HANDOFF and exactly three PROGRESS lines; commit, verify a full-history bundle, import it into the canonical checkout, then verify both copies are synchronized.
 
@@ -47,7 +47,7 @@ A read-only GPT-6 Luna medium audit resolved the `COM_10.P +0x102` candidate bou
 
 ## Active dispatch
 
-The generated queue now returns `COM_30.P:[0x3784,extent-pending)` as a direct-call target, caller +0x008C, ownership unknown, priority 70 and zero parks. The preceding `COM_30.P +0x325C` attempt closed `DEDUP_SKIPPED` with zero parks after confirming an exact alias of a previously screened shared routine; no new ownership evidence was found. Continue with the generated queue in priority order and preserve unknown or suspected vendor code until attribution evidence changes ownership.
+The generated queue now returns `COM_30.P:[0x3826,extent-pending)` as a direct-call target, caller +0x3818, ownership unknown, priority 70 and zero parks. The preceding `COM_30.P +0x3784` attempt closed `DEDUP_SKIPPED` with zero parks after confirming an exact alias of a previously screened shared dispatcher; no new ownership evidence was found. Continue with the generated queue in priority order and preserve unknown or suspected vendor code until attribution evidence changes ownership.
 
 ## 2026-11-28 reviewed queue update
 
@@ -717,3 +717,7 @@ COM_21.P +0x0224 was closed as DEDUP_SKIPPED with zero parks. Its 30-byte range 
 ## 2026-11-29 queue follow-up - COM_30 +325C
 
 `COM_30.P [0x325C,0x3296)` is byte-identical to `COM_20.P +0x325C` (58 bytes; SHA-256 `2de0ba7f7cbb89d45ab190666f4e3ccaf3aef7bc3047053d97aedc0b0514bc9b`). The 18-instruction routine ends with RTS at +0x3294; caller +0x3BC6 is BSR.W. The helper verified COM_30 file length/hash against inventory and confirmed the prior seven-input alias scan in `20261128-com20-325c-luna6m-01` applies. It closed `DEDUP_SKIPPED` with zero parks. Next: `COM_30.P +0x3784` (caller +0x008C); check dated logs before claiming.
+
+## 2026-11-29 queue follow-up - COM_30 +3784
+
+`COM_30.P [0x3784,0x3826)` is byte-identical to the 162-byte dispatcher at COM_20/21/22.P +0x3784 (SHA-256 `65782d870b5b6d50e4343cf56b4e609700a417487833f967d503032bb420d136`). The 37-instruction body has caller +0x008C JSR(PC), internal BSR.W calls at +0x3804/+0x3818, and RTS exits at +0x3796/+0x3824; all branches and loop targets stay in range. The prior 34-copy scan in `20261128-com20-3784-luna6m-01` and follow-up COM_21/22 audits cover this alias. It closed `DEDUP_SKIPPED` with zero parks. Next: `COM_30.P +0x3826` (caller +0x3818); check dated logs before claiming.

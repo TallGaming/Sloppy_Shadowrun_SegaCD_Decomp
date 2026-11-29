@@ -1320,3 +1320,8 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State - `COM_30.P [0x325C,0x3296)` closed `DEDUP_SKIPPED`; zero parks; game-authored matched count remains 17.
 - Evidence - 58-byte SHA-256 `2de0ba7f7cbb89d45ab190666f4e3ccaf3aef7bc3047053d97aedc0b0514bc9b` matches screened COM_20.P +0x325C. Caller, 18 instructions, RTS, and COM_30 inventory identity verified; prior seven-input scan reused.
 - Next - Check dated logs and claim `COM_30.P +0x3784` (caller +0x008C); candidate catalog has 948 entries and 17 accepted match entries.
+
+## 2026-11-29 - COM_30 +3784 shared dispatcher alias
+- State - `COM_30.P [0x3784,0x3826)` closed `DEDUP_SKIPPED`; zero parks; game-authored matched count remains 17.
+- Evidence - 162-byte SHA-256 `65782d870b5b6d50e4343cf56b4e609700a417487833f967d503032bb420d136` matches screened COM_20/21/22.P +0x3784. Caller, internal calls, branch/loop bounds, and RTS exits verified; prior 34-copy scan reused.
+- Next - Check dated logs and claim `COM_30.P +0x3826` (caller +0x3818); candidate catalog has 948 entries and 17 accepted match entries.
