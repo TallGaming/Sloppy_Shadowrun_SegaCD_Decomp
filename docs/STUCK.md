@@ -794,3 +794,6 @@ Alias disposition (2026-11-29): COM_33.P [0x9004,0x9036) is byte-identical to th
 
 
 Alias disposition (2026-11-29): COM_33.P [0x9054,0x906A) is byte-identical to the screened 22-byte COM trampoline and SRUN_A.P [0x4DE0,0x4DF6) (SHA-256 0016c5f3a9cc9b117dd45f647eb5ba14b45ebc0e2ca3526ff2bec866f821f682). Caller +0x0116 absolute JSR 0xFF9054 maps to file +0x9054 under base 0xFF0000; transfer targets +0x906A/0xFFE010/0xFFE000 were confirmed. Attempt 20261129-com33-9054-luna6m-01 closed DEDUP_SKIPPED with zero parks; no new attribution.
+
+
+Alias disposition (2026-11-29): COM_33.P [0x906A,0x90A8) is byte-identical to the screened 62-byte COM Z80 loader helper (SHA-256 3361b39047fb909035795c2a957671058f2d2a46565e302ee7553656f2f9a011); SRUN_A/M/X are signature-only. Caller +0x9054, internal call +0x9072, bus poll, copy loops and RTS +0x90A6 were verified. Attempt 20261129-com33-906a-luna6m-01 closed DEDUP_SKIPPED with zero parks; ownership remains unresolved.
