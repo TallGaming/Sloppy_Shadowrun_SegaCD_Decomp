@@ -5006,6 +5006,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_31.P:[0x224,extent-pending)": {
+      "approach": "Verify COM_31 body hash, eight callers and inventory against prior COM_30/COM_22/SRUN_A scans; reuse 34-body/signature evidence without broad scan",
+      "at": "2026-11-29T03:24:16-05:00",
+      "attempt_id": "20261129-com31-0224-luna6m-01",
+      "canonical_target_sha256": "7a95cf1b1c46d62b3f261c86f3df627a15f084c9e53ffc2205cc1edda1857d12",
+      "claimed_at": "2026-11-29T03:23:39-05:00",
+      "dedup_key": "5bdb2bcd65e7e1c7159695cd50aea3ccbd4f2c855ad13a539e0b343df7543643",
+      "event": "CLOSE",
+      "evidence": "Lead Capstone and GPT-6 Luna medium helper independently verify COM_31.P [0x0224,0x0242), 30 bytes, SHA-256 7a95cf1b1c46d62b3f261c86f3df627a15f084c9e53ffc2205cc1edda1857d12, exactly matching COM_30.P +0x0224 and SRUN_A.P +0x053A. COM_31 file length/hash match inventory. Capstone confirms eight callers: JSR(PC) +0x004C and BSR.W +0x016C/+0x2D78/+0x2D7C/+0x2D80/+0x2D84/+0x2D9E/+0x2DC2; BEQ.B +0x0236 loops to +0x0230; RTS +0x0240. Prior logs establish 34 exact/template locations and already screen this body. No new ownership evidence; zero parks, no broad rescan/decompilation.",
+      "evidence_digest": "e665dcc35aed1e315ac564fae0ff9c9e5414a3bbdce1a814c07aa02a08ccdf26",
+      "function_id": "COM_31.P:[0x224,extent-pending)",
+      "hypothesis": "com31-0224-known-polling-helper-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
