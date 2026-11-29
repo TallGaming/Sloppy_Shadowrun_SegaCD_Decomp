@@ -671,3 +671,7 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State — 2026-11-28. `COM_13.P +0x3784` closed as `DEDUP_SKIPPED`; game-authored match count remains 17 and park count remains zero.
 - Evidence — `[0x3784,0x3826)` is the confirmed 162-byte extent, SHA-256 `65782d870b5b6d50e4343cf56b4e609700a417487833f967d503032bb420d136`; exact alias of COM_10/11/12. Its 37-instruction decode has RTS exits +0x3796/+0x3824 and in-range branches; caller +0x008C is JSR(PC). All four inventory hashes/lengths verified; prior scan reused.
 - Next — Check dated logs and claim `COM_13.P +0x3826` in the shared helper checkout; queue lists caller +0x3818.
+
+- State — 2026-11-28. `COM_13.P +0x386C` closed as `DEDUP_SKIPPED`; game-authored match count remains 17 and park count remains zero.
+- Evidence — `[0x386C,0x3874)` is the confirmed 8-byte extent, SHA-256 `c3c51615b67c32fa876738af542bafc1d0ba89fdf67439ba24fa36a8f404213b`; exact alias of COM_10/11/12 and SRUN_A.P +0x4BB4. MOVE.B/MOVE.B/RTS decode and caller +0x3846 BSR.W were verified; all five inventory hashes/lengths match; prior scan reused.
+- Next — Check dated logs and claim `COM_13.P +0x3874` in the shared helper checkout; queue lists caller +0x3804.

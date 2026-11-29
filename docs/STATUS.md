@@ -289,3 +289,6 @@ COM_13.P +0x325C is an exact 58-byte alias of the screened shared routine in COM
 
 
 COM_13.P +0x3784 is an exact 162-byte alias of the screened shared routine in COM_10.P, COM_11.P and COM_12.P at the same range (SHA-256 `65782d870b5b6d50e4343cf56b4e609700a417487833f967d503032bb420d136`). Caller +0x008C and RTS exits +0x3796/+0x3824 were verified. Attempt `20261128-com13-3784-luna6m-01` closed `DEDUP_SKIPPED`; match count remains 17 and park count remains zero. Preserve pending attribution evidence.
+
+
+COM_13.P +0x386C is an exact 8-byte alias of the screened shared indexed-byte helper in COM_10.P, COM_11.P and COM_12.P at +0x386C and SRUN_A.P +0x4BB4 (SHA-256 `c3c51615b67c32fa876738af542bafc1d0ba89fdf67439ba24fa36a8f404213b`). Caller +0x3846 and RTS +0x3872 were verified. Attempt `20261128-com13-386c-luna6m-01` closed `DEDUP_SKIPPED`; match count remains 17 and park count remains zero. Preserve pending attribution evidence.
