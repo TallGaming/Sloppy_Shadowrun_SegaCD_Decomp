@@ -4293,6 +4293,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_24.P:[0x3F36,extent-pending)": {
+      "approach": "Reuse prior COM_23 +0x3F36 corrected boundary and exact/signature scan; verify COM_24 body/hash and caller",
+      "at": "2026-11-29T01:39:24-05:00",
+      "attempt_id": "20261129-com24-3f36-luna6m-01",
+      "canonical_target_sha256": "034498408f9fa82830336b0b43d09d162c68b0b6f15e953a2b250064b7b99395",
+      "claimed_at": "2026-11-29T01:38:57-05:00",
+      "dedup_key": "72895ed82a21e36eeabdb8fa5104734023c63b02a9e5f5568a3966a754e0a256",
+      "event": "CLOSE",
+      "evidence": "Lead Capstone and GPT-6 Luna medium helper independently verify COM_24.P [0x3F36,0x3F7C), 70 bytes, SHA-256 034498408f9fa82830336b0b43d09d162c68b0b6f15e953a2b250064b7b99395, byte-identical to COM_23.P [0x3F36,0x3F7C) screened in attempt 20261129-com23-3f36-luna6m-01. Prior exact-body scan found only COM_23/24; full aligned 18-instruction signature occurred at 43 starts including SRUN_A/M/X. Caller +0x3F28 is BSR.W. The 18-instruction routine has nested DBRA loops, calls +0x3F7C and returns at +0x3F7A. All 46 executable inventory lengths/hashes validate. No source/ownership attribution; DEDUP_SKIPPED, zero parks. Preserve bytes; no broad rescan/decompilation.",
+      "evidence_digest": "c79936fd385107febd9c7bc29bbeb5eb462cc20dfb5f4afea16a6b5dddb4f2e2",
+      "function_id": "COM_24.P:[0x3F36,extent-pending)",
+      "hypothesis": "com24-3f36-table-walker-alias-dedup",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "COM_24.P:[0xAC,extent-pending)": {
       "approach": "Check prior COM_23 +0x00AC screening; verify actual COM_24 extent/hash, callers and all inventory hashes; reuse prior exact/signature scan",
       "at": "2026-11-29T01:01:37-05:00",
