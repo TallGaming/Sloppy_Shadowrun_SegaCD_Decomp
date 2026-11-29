@@ -5236,6 +5236,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_31.P:[0x3874,extent-pending)": {
+      "approach": "Verify exact 358-byte body/hash, true extent, caller, branch/return paths and inventory against screened COM_10/20/30 and SRUN_A/M/X aliases; reuse prior 34-copy scan; preserve unresolved ownership",
+      "at": "2026-11-29T04:02:47-05:00",
+      "attempt_id": "20261129-com31-3874-luna6m-01",
+      "canonical_target_sha256": "fe88380ae6af2f3cf751b47fb5969d811e0c3e6dfbe3c7178aeac171c3c8c370",
+      "claimed_at": "2026-11-29T04:02:11-05:00",
+      "dedup_key": "5e2e907817fa2955106245f94ed6856dad8878a3486a45dd6fd9c2c9e89773e5",
+      "event": "CLOSE",
+      "evidence": "Lead Capstone and GPT-6 Luna medium helper independently verify COM_31.P [0x3874,0x39DA), 358 bytes, SHA-256 fe88380ae6af2f3cf751b47fb5969d811e0c3e6dfbe3c7178aeac171c3c8c370; exact aliases are COM_10/20/30.P +0x3874, SRUN_A.P +0x4BBC, SRUN_M.PRG +0x61CA and SRUN_X.P +0x332E. COM_31 inventory length/hash match. Capstone decodes 107 instructions; caller +0x3804 is BSR.W; no internal calls; RTS exits +0x38B6/+0x3904/+0x39D8; branches stay in the established range. Prior 34-copy scan applies. Preserve COM_10 PARTIAL ownership uncertainty; no contradiction or new attribution evidence; zero parks, no broad rescan or decompilation.",
+      "evidence_digest": "bdffdb07c2bc58a642d68c650127046e486efed95ae72f4314a8a4a08fb70f0a",
+      "function_id": "COM_31.P:[0x3874,extent-pending)",
+      "hypothesis": "com31-3874-shared-dispatcher-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
