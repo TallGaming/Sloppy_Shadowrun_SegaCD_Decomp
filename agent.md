@@ -4,7 +4,7 @@ Start with [the authoritative matching procedure](docs/definitions.md), check th
 
 ## Current matching checkpoint
 
-There are **17 total authored matches**: the historical 734-byte `SRUN_A.P [0x2A,0x308)` pilot plus 16 post-pilot units (5 `SRUN_A.P`, 4 `SRUN_M.PRG`, 5 `SRUN_S.PRG`, 2 `SRUN_X.P`). Post-pilot source is 1,648 bytes; total authored coverage is 2,382 bytes. The generated 948-entry queue is not a total-function denominator. The latest enrolled unit is `SRUN_X.P +0x1D8` (186 bytes).
+There are **17 total authored matches**: the historical 734-byte `SRUN_A.P [0x2A,0x308)` pilot plus 16 post-pilot units (5 `SRUN_A.P`, 4 `SRUN_M.PRG`, 5 `SRUN_S.PRG`, 2 `SRUN_X.P`). Post-pilot source is 1,648 bytes; total authored coverage is 2,382 bytes. The generated 948-entry queue is not a total-function denominator. The latest enrolled unit is `SRUN_X.P +0x1D8` (186 bytes). The canonical checkpoint `f2408d2` passed `doctor --full` (97 tests, 11 checks, 0 warnings/failures) and `baseline gate --static`.
 
 ## Verified functions since the pilot
 

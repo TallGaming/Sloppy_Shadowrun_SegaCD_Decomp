@@ -4,7 +4,7 @@
 
 As of 2026-11-29, there are **17 total authored matches**: the historical 734-byte `SRUN_A.P [0x2A,0x308)` pilot plus 16 post-pilot units (5 `SRUN_A.P`, 4 `SRUN_M.PRG`, 5 `SRUN_S.PRG`, and 2 `SRUN_X.P`). Post-pilot source totals 1,648 bytes; total authored coverage including the pilot is 2,382 bytes. This is not a total-function percentage: the 948 generated queue entries are candidate identities, not a complete function denominator.
 
-The previous static whole-disc gate passed with the pilot and all 16 units; the rebuilt ISO hash remained `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. The queue tooling checkpoint still requires the requested fresh `doctor --full` and `baseline gate --static` runs in the canonical workstation checkout. Runtime evidence remains limited to the historical pilot and previously observed Sub-CPU startup paths; no claim is made that all 17 units have been observed at runtime.
+At canonical commit `f2408d2`, `python -m tools.doctor --full` returned READY (11 passed, 0 warned, 0 failed; 97 unit tests passed), and `python -m tools.baseline gate --static` passed. The rebuilt ISO hash is `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. The verified full-history bundle is `shadowrun-queue-test-fix-f2408d2.bundle` (SHA-256 `940d8cee441fca22565d553fadc8b1cd44846dea69876f7384e56b60a06910d8`). Runtime evidence remains limited to the historical pilot and previously observed Sub-CPU startup paths; no claim is made that all 17 units have been observed at runtime.
 
 ## Queue state after the exact-byte batch
 
