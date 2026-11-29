@@ -1477,3 +1477,10 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State - COM_32.P [0x0122,0x01EE) closed DEDUP_SKIPPED; game-authored matches remain 17.
 - Evidence - 204 bytes exactly match COM_10/30/31.P +0x0122; the caller, 31-instruction decode, RTS, file inventory hash and separate COM_22 operand variant were verified.
 - Next - Check the dated logs for COM_32.P +0x0224 before dispatch; retain unknown ownership and do not decompile the alias.
+
+
+## 2026-11-29 — COM_32 +0x0224 alias disposition
+
+- State - COM_32.P [0x0224,0x0242) closed DEDUP_SKIPPED; zero parks; game-authored matches remain 17.
+- Evidence - Its 30-byte body matches the screened COM poll routine, including SRUN_A.P +0x053A, SRUN_X.P +0x0302 and SRUN_M.PRG +0x05F6; callers, loop, RTS and inventory were verified.
+- Next - Check dated logs for COM_32.P +0x157C (caller +0x0178) before dispatch; preserve unresolved ownership.

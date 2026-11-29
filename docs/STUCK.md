@@ -692,3 +692,6 @@ Alias disposition (2026-11-29): COM_32.P [0x0102,0x0122) is byte-identical to th
 
 
 Alias disposition (2026-11-29): COM_32.P [0x0122,0x01EE) is byte-identical to the screened 204-byte common COM body at COM_10/30/31.P +0x0122 (SHA-256 b70bc2185edf70cdcfbae5d6ec83e651f3f0df3364b04cd196caf62bd1e6d903). Caller +0x0040 is BSR.W; the 31-instruction body ends in RTS +0x01EC. GPT-6 Luna medium helper and lead verified the body and COM_32 inventory identity. COM_22's distinct operand variant remains separate with its existing PARTIAL disposition. Attempt 20261129-com32-0122-luna6m-01 closed DEDUP_SKIPPED with zero parks; ownership remains unresolved.
+
+
+Alias disposition (2026-11-29): COM_32.P [0x0224,0x0242) is byte-identical to the screened 30-byte shared poll loop (SHA-256 7a95cf1b1c46d62b3f261c86f3df627a15f084c9e53ffc2205cc1edda1857d12). It matches 31 COM overlays at +0x0224 and SRUN_A.P +0x053A, SRUN_X.P +0x0302 and SRUN_M.PRG +0x05F6. Caller +0x004C is JSR(PC), seven BSR.W callers were verified, BEQ +0x0236 loops to +0x0230 and RTS +0x0240 ends it. Attempt 20261129-com32-0224-luna6m-01 closed DEDUP_SKIPPED with zero parks; ownership remains unresolved.
