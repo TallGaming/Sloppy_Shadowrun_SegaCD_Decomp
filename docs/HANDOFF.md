@@ -10,7 +10,7 @@ Full static and natural runtime gates are committed as `551ddd6`, with verified 
 
 ## Queue — exactly three tasks
 
-1. Check dated logs and claim COM_32.P:[0x102,extent-pending) in the shared helper checkout; caller is +0x0030.
+1. Check dated logs and claim COM_32.P:[0x122,extent-pending) in the shared helper checkout; caller is +0x0040.
 2. Continue the generated direct-call queue in priority order, reusing exact-alias evidence and preserving unknown or suspected vendor code until new provenance evidence changes ownership.
 3. For each close, update the queue journal, dated ledger, STATUS, STUCK, HANDOFF and exactly three PROGRESS lines; commit, verify a full-history bundle, import it into the canonical checkout, then verify both copies are synchronized.
 
@@ -47,7 +47,7 @@ A read-only GPT-6 Luna medium audit resolved the `COM_10.P +0x102` candidate bou
 
 ## Active dispatch
 
-The generated queue now returns COM_32.P:[0x102,extent-pending) as a direct-call target, caller +0x0030, ownership unknown, priority 70 and zero parks. COM_31.P +0x90A8 closed DEDUP_SKIPPED as an exact 46-byte alias of the screened helper; no new authorship evidence.
+The generated queue now returns COM_32.P:[0x122,extent-pending) as a direct-call target, caller +0x0040, ownership unknown, priority 70 and zero parks. COM_32.P +0x0102 closed DEDUP_SKIPPED as an exact 32-byte alias of the screened COM overlay handler; no new authorship evidence.
 
 ## 2026-11-28 reviewed queue update
 
@@ -833,3 +833,7 @@ COM_31.P [0x906A,0x90A8) is a 62-byte exact alias of COM_20/30.P +0x906A (SHA-25
 ## 2026-11-29 queue follow-up - COM_31 +90A8
 
 COM_31.P [0x90A8,0x90D6) is a 46-byte exact alias of COM_10/20/30.P +0x90A8 and SRUN_A.P [0x4E34,0x4E62) (SHA-256 98c74709841519ed62f56d575bf4691d8c0898fcb94cdd8a6aa3231f5f422170). Caller +0x9072 is JSR(PC); 17 instructions end at RTS +0x90D4. The prior cross-image scan applies. It closed DEDUP_SKIPPED with zero parks and no new authorship evidence. Next: COM_32.P +0x0102 (caller +0x0030); check dated logs before claiming.
+
+## 2026-11-29 queue follow-up - COM_32 +0102
+
+COM_32.P [0x0102,0x0122) is a 32-byte exact alias of COM_10/31.P +0x0102 (SHA-256 2cd3d5a0f7b9d04385ca9c10cc05a934b580e1524dc58b77b65f7800fda05c90). Caller +0x0030 is BSR.W; seven instructions include calls to +0x3B40/+0x2E54 and end at RTS +0x0120. The prior survey found 30 exact COM bodies and 40 aligned templates; it applies, with no SRUN occurrence. It closed DEDUP_SKIPPED with zero parks and no new ownership evidence. Next: COM_32.P +0x0122 (caller +0x0040); check dated logs before claiming.
