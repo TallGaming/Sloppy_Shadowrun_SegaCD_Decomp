@@ -538,3 +538,6 @@ Alias disposition (2026-11-29): `COM_24.P [0x00AC,0x00C8)` is byte-identical to 
 
 
 Alias disposition (2026-11-29): `COM_24.P [0x00C8,0x00E8)` is byte-identical to COM_23.P `[0x00C8,0x00E8)` (32 bytes; SHA-256 `4ef610ddefb7d40a93ddb0c37df98c8b9d0900c5cde523c4297caefdb3071632`), screened in `20261128-com23-00c8-luna6m-01`. Caller +0x0030 is BSR.W. Attempt `20261129-com24-00c8-luna6m-01` closed `DEDUP_SKIPPED` with zero parks; ownership remains unresolved.
+
+
+Alias disposition (2026-11-29): `COM_24.P [0x00E8,0x0184)` is byte-identical to `COM_23.P [0x00E8,0x0184)` (156 bytes; SHA-256 `7a5473df481811cf7fa53e54856c84920c6182706b84e4f8a11c9618363f5b4b`), screened in `20261128-com23-00e8-luna6m-01`. The prior eight-start aligned signature scan included COM_24; caller +0x0040 is BSR.W. Attempt `20261129-com24-00e8-luna6m-01` closed `DEDUP_SKIPPED` with zero parks; ownership and source attribution remain unresolved.
