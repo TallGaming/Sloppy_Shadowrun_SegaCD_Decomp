@@ -896,3 +896,6 @@ Alias disposition (2026-11-29): COM_35.P [0x386C,0x3874) exactly matches the eig
 
 
 Alias disposition (2026-11-29): COM_35.P [0x3874,0x39DA) exactly matches the 358-byte COM dispatcher (SHA-256 fe88380ae6af2f3cf751b47fb5969d811e0c3e6dfbe3c7178aeac171c3c8c370), also found in SRUN_A.P [0x4BBC,0x4D22), SRUN_M.PRG +0x61CA and SRUN_X.P +0x332E. Caller +0x3804 is BSR.W; 107 instructions contain no internal BSR/JSR and exit via RTS +0x38B6/+0x3904/+0x39D8. Attempt 20261129-com35-3874-luna6m-01 closed DEDUP_SKIPPED with zero parks; COM_10 provenance remains partial.
+
+
+Alias disposition (2026-11-29): COM_35.P [0x3B40,0x3B7E) exactly matches the 62-byte screened memory initializer (SHA-256 e79c050eecd09b092f199b5c29589b12c36663ba62ec97a8f025e750a3714121), including SRUN_A.P [0x30A6,0x30E4). Callers +0x00B6/+0x0102/+0x017C are BSR.W; BNE.B +0x3B4C -> +0x3B52, DBRA loops and RTS +0x3B7C were checked. GPT-6 Luna medium attempt 20261129-com35-3b40-luna6m-01 closed DEDUP_SKIPPED with zero parks; ownership remains unresolved.
