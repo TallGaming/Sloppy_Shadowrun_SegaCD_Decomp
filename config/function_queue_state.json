@@ -1506,6 +1506,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7"
     },
+    "COM_13.P:[0x2E54,extent-pending)": {
+      "approach": "Verify known 34-byte range [0x2E54,0x2E76) against screened COM_10.P, COM_11.P and COM_12.P; confirm caller +0x0112, RTS and inventory; reuse prior 31-body/43-signature scan without broad rescanning or decompilation.",
+      "at": "2026-11-28T19:06:35-05:00",
+      "attempt_id": "20261128-com13-2e54-luna6m-01",
+      "canonical_target_sha256": "45c23487f3cb41105e4710e6ceba2007dbf404e0bb4b2638c682395cebc95909",
+      "claimed_at": "2026-11-28T19:06:01-05:00",
+      "dedup_key": "a1badc7cdb6baf90ff139535942342b59a6b2941d9a42b6253b403b83576917e",
+      "event": "CLOSE",
+      "evidence": "Helper and lead independently verified [0x2E54,0x2E76): 34 bytes, SHA-256 45c23487f3cb41105e4710e6ceba2007dbf404e0bb4b2638c682395cebc95909; exact-equal to COM_10.P, COM_11.P and COM_12.P; all four module inventory hashes/lengths match. Caller +0x0112 is BSR.W to +0x2E54; RTS +0x2E74. Prior scan found the body in 31 COM overlays and the aligned five-instruction signature at 43 locations; no rescan. Provenance remains unresolved; preserve bytes, no decompilation. DEDUP_SKIPPED, zero parks.",
+      "evidence_digest": "cf32bfdd47b75055e098e3afdc64a4dd8b65b0f44929dafdb118316184169f2b",
+      "function_id": "COM_13.P:[0x2E54,extent-pending)",
+      "hypothesis": "com13-2e54-exact-com-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",

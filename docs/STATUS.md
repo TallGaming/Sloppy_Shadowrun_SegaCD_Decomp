@@ -277,3 +277,6 @@ COM_13.P +0x15AA is an exact 52-byte alias of the screened shared dispatcher in 
 
 
 COM_13.P +0x2D12 is an exact 8-byte alias of the screened shared constant helper in COM_10.P, COM_11.P, COM_12.P and SRUN_A.P +0x405A (SHA-256 `8e1dec4fa78e295fe3627b1876b4242deb3f09fba37f7a8caaca7ffaddeed36e`). Caller +0x000E and RTS +0x2D18 were verified. Attempt `20261128-com13-2d12-luna6m-01` closed `DEDUP_SKIPPED`; it adds no match or park. Preserve pending provenance evidence.
+
+
+COM_13.P +0x2E54 is an exact 34-byte alias of the screened shared COM helper in COM_10.P, COM_11.P and COM_12.P (SHA-256 `45c23487f3cb41105e4710e6ceba2007dbf404e0bb4b2638c682395cebc95909`). Caller +0x0112 and RTS +0x2E74 were verified. Attempt `20261128-com13-2e54-luna6m-01` closed `DEDUP_SKIPPED`; it adds no match or park. Preserve pending provenance evidence.
