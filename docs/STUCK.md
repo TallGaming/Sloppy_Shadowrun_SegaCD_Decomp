@@ -782,3 +782,6 @@ Alias disposition (2026-11-29): COM_33.P [0x386C,0x3874) is byte-identical to th
 
 
 Alias disposition (2026-11-29): COM_33.P [0x3874,0x39DA) is byte-identical to the screened 358-byte routine in COM overlays and SRUN_A.P +0x4BBC, SRUN_M.PRG +0x61CA, SRUN_X.P +0x332E (SHA-256 fe88380ae6af2f3cf751b47fb5969d811e0c3e6dfbe3c7178aeac171c3c8c370). Caller +0x3804 is BSR.W; RTS exits +0x38B6/+0x3904/+0x39D8. Attempt 20261129-com33-3874-luna6m-01 closed DEDUP_SKIPPED with zero parks; no new provenance.
+
+
+Alias disposition (2026-11-29): COM_33.P [0x3B40,0x3B7E) is byte-identical to the screened 62-byte COM initializer and SRUN_A.P [0x30A6,0x30E4) (SHA-256 e79c050eecd09b092f199b5c29589b12c36663ba62ec97a8f025e750a3714121). Three callers were verified; BNE.B +0x3B4C targets +0x3B52 and RTS is +0x3B7C. Attempt 20261129-com33-3b40-luna6m-01 closed DEDUP_SKIPPED with zero parks; no new provenance.
