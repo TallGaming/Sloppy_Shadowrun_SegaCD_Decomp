@@ -2495,6 +2495,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_20.P:[0x386C,extent-pending)": {
+      "approach": "Verify known eight-byte extent, exact aliases, caller, bytes, RTS and inventories; reuse prior scan",
+      "at": "2026-11-28T21:46:42-05:00",
+      "attempt_id": "20261128-com20-386c-luna6m-01",
+      "canonical_target_sha256": "c3c51615b67c32fa876738af542bafc1d0ba89fdf67439ba24fa36a8f404213b",
+      "claimed_at": "2026-11-28T21:46:07-05:00",
+      "dedup_key": "26aa413ca4bb7f8ed8560defffd2384d97d0cb569a51344d4b9b8a8388c9cc05",
+      "event": "CLOSE",
+      "evidence": "True range [0x386C,0x3874), 8 bytes 13 82 30 00 14 03 4E 75, SHA-256 c3c51615b67c32fa876738af542bafc1d0ba89fdf67439ba24fa36a8f404213b. Exact bytes match COM_10.P through COM_14.P at +0x386C and SRUN_A.P [0x4BB4,0x4BBC); all seven inventory hashes/lengths match. Capstone decodes MOVE.B D2,(A1,D3.W), MOVE.B D3,D2, RTS +0x3872. Caller +0x3846 is BSR.W to entry, followed by DBRA. Prior cross-overlay scan reused; authorship unresolved, so not a game-authored match. No source edits, broad rescan or decompilation; zero parks.",
+      "evidence_digest": "77a27432fad62723df982a4828ad5be448a8980438854c90e973058b8ab3cc81",
+      "function_id": "COM_20.P:[0x386C,extent-pending)",
+      "hypothesis": "com20-386c-exact-shared-byte-helper-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
