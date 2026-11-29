@@ -3001,6 +3001,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_21.P:[0x3B7E,extent-pending)": {
+      "approach": "Verify known 106-byte extent, exact COM aliases, caller, branch/loop/indirect-call/RTS paths and inventories; reuse prior scan",
+      "at": "2026-11-28T22:43:04-05:00",
+      "attempt_id": "20261128-com21-3b7e-luna6m-01",
+      "canonical_target_sha256": "ffd89fc35a85e4dfa406444d929a576c2a4cecfdd51503744e32f1c82c30df5a",
+      "claimed_at": "2026-11-28T22:42:18-05:00",
+      "dedup_key": "145c168d083bbdbea249ae825e7151ba0c5de7cfb09e51c31eaf1e08e4b83ab1",
+      "event": "CLOSE",
+      "evidence": "Verified [0x3B7E,0x3BE8), 106 bytes, SHA-256 ffd89fc35a85e4dfa406444d929a576c2a4cecfdd51503744e32f1c82c30df5a. Exact bytes match COM_10.P through COM_14.P and COM_20.P at +0x3B7E; all 46 executable-candidate inventory hashes and lengths match. Related SRUN_A.P +0x30E4 is not byte-identical and remains a signature-only near-match. Capstone confirms caller +0x0088 is JSR(PC); BNE +0x3B84 reaches +0x3BC6, DBRA +0x3BC2 loops to +0x3B9E, indirect JSR (A1) is at +0x3BB6, and RTS +0x3BE6 ends the body. Prior 30-body/34-signature scan reused. Helper and lead independently verified; no new evidence changes unresolved attribution. No broad rescan, source edit or decompilation; zero parks.",
+      "evidence_digest": "77516cb22eabdca82cd540f7a0bef6706d2fef5711598413662ff87ba3defe09",
+      "function_id": "COM_21.P:[0x3B7E,extent-pending)",
+      "hypothesis": "com21-3b7e-exact-com-shared-body-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
