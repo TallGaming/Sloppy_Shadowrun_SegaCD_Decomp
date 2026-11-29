@@ -10,7 +10,7 @@ Full static and natural runtime gates are committed as `551ddd6`, with verified 
 
 ## Queue — exactly three tasks
 
-1. Review the next candidate, `COM_13.P:[0x2F7C,extent-pending)`, after checking dated logs; claim it in the shared helper checkout before analysis. Queue evidence lists four callers: +0x003C, +0x0050, +0x0170 and +0x2DA2; ownership is unknown.
+1. Review the next candidate, `COM_13.P:[0x325C,extent-pending)`, after checking dated logs; claim it in the shared helper checkout before analysis. Queue evidence lists caller +0x3BC6; ownership is unknown.
 2. Continue ownership triage for unknown/shared candidates using only new evidence; preserve suspected vendor or unattributed bytes and do not decompile them. Reuse prior scans when exact aliases are already established.
 3. For every close, update the queue journal, dated ledger, STATUS, STUCK, HANDOFF and the three-line PROGRESS entry; checkpoint and verify a full-history bundle, import it into the canonical checkout, then sync the state back to the shared helper checkout. Run build/reintegration gates only for an actual MATCH or when the workflow requires them.
 
@@ -47,7 +47,7 @@ A read-only GPT-6 Luna medium audit resolved the `COM_10.P +0x102` candidate bou
 
 ## Active dispatch
 
-The queue currently returns `COM_13.P:[0x2F7C,extent-pending)` with ownership unknown, priority 70, and four callers at +0x003C, +0x0050, +0x0170 and +0x2DA2. Check dated logs and claim it in the shared helper checkout before analysis. The latest closed candidate is `COM_13.P +0x2E54`, an exact 34-byte alias of the screened shared COM helper. Preserve bytes pending attribution; do not decompile.
+The queue currently returns `COM_13.P:[0x325C,extent-pending)` with ownership unknown, priority 70, and caller +0x3BC6. Check dated logs and claim it in the shared helper checkout before analysis. The latest closed candidate is `COM_13.P +0x2F7C`, an exact 12-byte alias of the screened COM CD-register wait helper and `SRUN_A.P +0x42C4`. Preserve bytes pending attribution; do not decompile.
 
 ## 2026-11-28 reviewed queue update
 

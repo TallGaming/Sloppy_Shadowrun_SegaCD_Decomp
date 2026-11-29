@@ -280,3 +280,6 @@ COM_13.P +0x2D12 is an exact 8-byte alias of the screened shared constant helper
 
 
 COM_13.P +0x2E54 is an exact 34-byte alias of the screened shared COM helper in COM_10.P, COM_11.P and COM_12.P (SHA-256 `45c23487f3cb41105e4710e6ceba2007dbf404e0bb4b2638c682395cebc95909`). Caller +0x0112 and RTS +0x2E74 were verified. Attempt `20261128-com13-2e54-luna6m-01` closed `DEDUP_SKIPPED`; it adds no match or park. Preserve pending provenance evidence.
+
+
+COM_13.P +0x2F7C is an exact 12-byte alias of the screened COM CD-register wait helper in COM_10.P, COM_11.P and COM_12.P at +0x2F7C and SRUN_A.P +0x42C4 (SHA-256 `c0718e62a22b36a2f531039000e747e7b24da2d069784fa022c18845a890b8fa`). BEQ.B +0x2F84 loops to +0x2F7C; RTS +0x2F86 and all four callers were verified. Attempt `20261128-com13-2f7c-luna6m-01` closed `DEDUP_SKIPPED`; match count remains 17 and park count remains zero. Preserve pending attribution evidence.
