@@ -4270,6 +4270,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_24.P:[0x3EBA,extent-pending)": {
+      "approach": "Reuse prior COM_23 +0x3EBA corrected boundary, exact-body and aligned-signature scan; verify COM_24 hash and caller",
+      "at": "2026-11-29T01:37:04-05:00",
+      "attempt_id": "20261129-com24-3eba-luna6m-01",
+      "canonical_target_sha256": "74f63b246fbe4eb70f2e2b651362341c7f3f7b669893e4352c535fb8945c25c5",
+      "claimed_at": "2026-11-29T01:36:36-05:00",
+      "dedup_key": "ea0b503f34a5451c350f3ab626ccea2f8d2e06e9557f4def4fa442f743346e7d",
+      "event": "CLOSE",
+      "evidence": "Lead Capstone and GPT-6 Luna medium helper independently verify COM_24.P [0x3EBA,0x3F36), 124 bytes, SHA-256 74f63b246fbe4eb70f2e2b651362341c7f3f7b669893e4352c535fb8945c25c5, byte-identical to COM_23.P [0x3EBA,0x3F36) screened in attempt 20261129-com23-3eba-luna6m-01. Prior exact-body/full-aligned-signature evidence found COM_23/24 only. Caller +0x006C is JSR(PC); RTS exits +0x3ECC/+0x3F34. All 46 executable inventory lengths/hashes validate. No new source/ownership attribution; DEDUP_SKIPPED, zero parks. Preserve bytes; no broad rescan/decompilation.",
+      "evidence_digest": "b6ab1590bf04acbf348671b2df69401c863374c82cfd62724f93852c2093e384",
+      "function_id": "COM_24.P:[0x3EBA,extent-pending)",
+      "hypothesis": "com24-3eba-record-handler-alias-dedup",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "COM_24.P:[0xAC,extent-pending)": {
       "approach": "Check prior COM_23 +0x00AC screening; verify actual COM_24 extent/hash, callers and all inventory hashes; reuse prior exact/signature scan",
       "at": "2026-11-29T01:01:37-05:00",
