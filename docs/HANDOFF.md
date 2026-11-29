@@ -10,7 +10,7 @@ Full static and natural runtime gates are committed as `551ddd6`, with verified 
 
 ## Queue — exactly three tasks
 
-1. Check dated logs and claim `COM_14.P:[0x9004,extent-pending)` in the shared helper checkout; listed callers are +0x0092, +0x00C6 and +0x2D74.
+1. Check dated logs and claim `COM_14.P:[0x9054,extent-pending)` in the shared helper checkout; listed caller is +0x0116.
 2. Continue the generated direct-call queue in priority order, reusing exact-alias evidence and preserving unknown or suspected vendor code until new provenance evidence changes ownership.
 3. For each close, update the queue journal, dated ledger, STATUS, STUCK, HANDOFF and exactly three PROGRESS lines; commit, verify a full-history bundle, import it into the canonical checkout, then verify both copies are synchronized.
 
@@ -233,3 +233,8 @@ COM_14.P +0x3B40 was closed as DEDUP_SKIPPED with zero parks. Its 62-byte range 
 ## 2026-11-28 queue follow-up
 
 COM_14.P +0x3B7E was closed as DEDUP_SKIPPED with zero parks. The corrected 106-byte range [0x3B7E,0x3BE8) (SHA-256 ffd89fc35a85e4dfa406444d929a576c2a4cecfdd51503744e32f1c82c30df5a) matches COM_10/11/12/13.P. Caller +0x0088, BNE/DBRA paths and RTS +0x3BE6 were verified; SRUN_A.P +0x30E4 is only signature-related and is not byte-identical. Prior scans were reused. Next candidate: COM_14.P +0x9004.
+
+
+## 2026-11-28 queue follow-up
+
+COM_14.P +0x9004 was closed as DEDUP_SKIPPED with zero parks. Its 50-byte range [0x9004,0x9036) (SHA-256 e187642c787b84c65f9e39aa1d477c5b219e8eb6d01c43aa49581271b0ba7e88) matches COM_10/11/12/13.P and SRUN_A.P [0x4D90,0x4DC2). Absolute JSRs at +0x92/+0xC6 map through overlay base $FF0000, and BSR.W +0x2D74 calls the same helper; RTS +0x9034 ends it. Prior scan evidence was reused. Next candidate: COM_14.P +0x9054.

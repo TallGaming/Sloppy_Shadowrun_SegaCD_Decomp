@@ -748,3 +748,6 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State — 2026-11-28. `COM_14.P +0x3B7E` closed as `DEDUP_SKIPPED`; game-authored match count remains 17 and park count remains zero.
 - Evidence — `[0x3B7E,0x3BE8)` is a 106-byte exact alias of COM_10/11/12/13, SHA-256 `ffd89fc35a85e4dfa406444d929a576c2a4cecfdd51503744e32f1c82c30df5a`; caller +0x0088, BNE/DBRA paths, RTS +0x3BE6 and six inventories verified. SRUN_A.P +0x30E4 is not byte-identical; prior 30-body/34-signature evidence reused.
 - Next — Check dated logs and claim `COM_14.P +0x9004` in the shared helper checkout; queue lists callers +0x0092, +0x00C6 and +0x2D74.
+- State — 2026-11-28. `COM_14.P +0x9004` closed as `DEDUP_SKIPPED`; game-authored match count remains 17 and park count remains zero.
+- Evidence — `[0x9004,0x9036)` is a 50-byte exact alias of COM_10/11/12/13 and SRUN_A.P +0x4D90, SHA-256 `e187642c787b84c65f9e39aa1d477c5b219e8eb6d01c43aa49581271b0ba7e88`. Absolute JSRs +0x92/+0xC6 resolve through overlay base `$FF0000`; BSR.W +0x2D74 and RTS +0x9034 verified; six inventories match. Prior 35-body/43-signature scan reused.
+- Next — Check dated logs and claim `COM_14.P +0x9054` in the shared helper checkout; queue lists caller +0x0116.
