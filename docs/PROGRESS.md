@@ -1066,3 +1066,8 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State - `COM_23.P [0x00C8,0x00E8)` closed `PARTIAL`; park count is now one; game-authored matched count remains 17.
 - Evidence - 32-byte routine calls +0x2FE6/+0x35EA/$FF8942, manipulates SR/device state and returns; exact body in COM_23/COM_24; aligned size signature at 40 starts; authorship unconfirmed.
 - Next - Claim `COM_23.P +0x00E8`; revisit this partial only with attributable source or materially new runtime/caller evidence.
+
+## 2026-11-28 - COM_23 overlay initializer at +00E8
+- State - `COM_23.P [0x00E8,0x0184)` closed `PARTIAL`; park count is one; game-authored matched count remains 17.
+- Evidence - 156-byte linear initializer with six calls and RTS; exact body in COM_23/COM_24; aligned size signature at eight starts; ownership/source match unconfirmed.
+- Next - Claim `COM_23.P +0x01BA`; revisit this partial only with attributable source or materially new runtime/caller evidence.

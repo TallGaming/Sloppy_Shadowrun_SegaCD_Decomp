@@ -445,3 +445,8 @@ The verified 28-byte copy-and-clear helper occurs exactly in COM_23.P and COM_24
 ## 2026-11-28 - COM_23 +0x00C8 source attribution pending (park 1)
 
 The verified 32-byte routine manipulates SR/device state and calls three helpers; its exact body occurs in COM_23.P and COM_24.P, while the full instruction-size signature is a coarse match at 40 starts. No source-level match or attributable supplier was found. Do not repeat the aligned scan without new evidence. Retry on attributable source/supplier or materially new runtime/caller evidence; preserve the bytes pending that evidence.
+
+
+## 2026-11-28 - COM_23 +0x00E8 initializer attribution pending (park 1)
+
+The 156-byte linear initializer is exact only in COM_23.P and COM_24.P; its instruction-size signature appears eight times. No human-readable source match or attributable supplier was found. Do not repeat the aligned scan without new evidence. Retry on attributable source/supplier or materially new runtime/caller evidence; preserve the bytes pending that evidence.
