@@ -863,3 +863,6 @@ Alias disposition (2026-11-29): COM_35.P [0x0102,0x0122) exactly matches the 32-
 
 
 Alias disposition (2026-11-29): COM_35.P [0x0122,0x01EE) is byte-identical to the 204-byte screened initializer in COM_31.P/COM_10.P (SHA-256 b70bc2185edf70cdcfbae5d6ec83e651f3f0df3364b04cd196caf62bd1e6d903). Caller +0x0040 is BSR.W; the 31-instruction body has DBRA +0x01BC -> +0x01BA and RTS +0x01EC. Prior cross-image scan covered 26 exact bodies/31 aligned signatures; COM_22's operand variant is distinct. Attempt 20261129-com35-0122-luna6m-01 used GPT-6 Luna medium and closed DEDUP_SKIPPED with zero parks; ownership remains unresolved.
+
+
+Alias disposition (2026-11-29): COM_35.P [0x0224,0x0242) exactly matches the 30-byte screened status-poll helper (SHA-256 7a95cf1b1c46d62b3f261c86f3df627a15f084c9e53ffc2205cc1edda1857d12), matching prior COM aliases and the 34-location cross-overlay scan. Caller +0x004C is JSR(PC); seven BSR.W callers are +0x016C/+0x2D78/+0x2D7C/+0x2D80/+0x2D84/+0x2D9E/+0x2DC2. BEQ loop and RTS +0x0240 were verified. GPT-6 Luna medium attempt 20261129-com35-0224-luna6m-01 closed DEDUP_SKIPPED with zero parks; ownership remains unresolved.

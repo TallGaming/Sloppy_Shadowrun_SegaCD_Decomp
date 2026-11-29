@@ -964,3 +964,8 @@ COM_35.P [0x0102,0x0122) is a 32-byte exact alias of the previously screened COM
 ## 2026-11-29 queue follow-up - COM_35 +0122
 
 COM_35.P [0x0122,0x01EE) is a 204-byte exact alias of the screened COM initializer at the same range in COM_31.P and COM_10.P (SHA-256 b70bc2185edf70cdcfbae5d6ec83e651f3f0df3364b04cd196caf62bd1e6d903). COM_35 inventory length and full hash match. Caller +0x0040 is BSR.W. The 31-instruction body includes DBRA +0x01BC to +0x01BA and RTS +0x01EC. The prior COM_31 scan covered 26 exact bodies and 31 aligned signatures; COM_22's operand variant remains distinct. The current alias adds no ownership evidence; DEDUP_SKIPPED, zero parks. Next: COM_35.P +0x0224 (eight callers); check dated logs before claiming.
+
+
+## 2026-11-29 queue follow-up - COM_35 +0224
+
+COM_35.P [0x0224,0x0242) is a 30-byte exact alias of the screened status-poll helper (SHA-256 7a95cf1b1c46d62b3f261c86f3df627a15f084c9e53ffc2205cc1edda1857d12), matching COM_30/31/33/34.P and the prior cross-overlay screen. COM_35 inventory length and full hash match. Eight callers: +0x004C JSR(PC); +0x016C/+0x2D78/+0x2D7C/+0x2D80/+0x2D84/+0x2D9E/+0x2DC2 BSR.W. The helper loops on BEQ +0x0236 to +0x0230 and returns at +0x0240. Prior scans covered 34 exact/template locations; COM_22's operand variant remains distinct. No new ownership evidence; DEDUP_SKIPPED, zero parks. Next: COM_35.P +0x157C (caller +0x0178); check dated logs before claiming.
