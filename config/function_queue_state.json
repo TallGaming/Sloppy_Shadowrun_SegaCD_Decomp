@@ -2426,6 +2426,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_20.P:[0x325C,extent-pending)": {
+      "approach": "Verify corrected 58-byte extent, exact aliases, caller, RTS and inventories; reuse prior cross-overlay scan",
+      "at": "2026-11-28T21:40:18-05:00",
+      "attempt_id": "20261128-com20-325c-luna6m-01",
+      "canonical_target_sha256": "2de0ba7f7cbb89d45ab190666f4e3ccaf3aef7bc3047053d97aedc0b0514bc9b",
+      "claimed_at": "2026-11-28T21:39:42-05:00",
+      "dedup_key": "e0441486180ade7909f644400f63cb1eb04162e54bc0e8645f6c25daf2fcb13a",
+      "event": "CLOSE",
+      "evidence": "Correct range [0x325C,0x3296), 58 bytes, SHA-256 2de0ba7f7cbb89d45ab190666f4e3ccaf3aef7bc3047053d97aedc0b0514bc9b. Exact bytes match COM_10.P through COM_14.P at +0x325C and SRUN_A.P [0x45A4,0x45DE); all seven inventory hashes/lengths match. Capstone decodes 18 instructions; caller +0x3BC6 is BSR.W to entry; RTS +0x3294 ends the routine. Prior cross-overlay evidence reused; ownership unresolved, so not a game-authored match. No source edits, broad rescan or decompilation; zero parks.",
+      "evidence_digest": "a7b788967931e1b02744616d767b3a3d96cedd87307f5992ea89bab43bfc51dd",
+      "function_id": "COM_20.P:[0x325C,extent-pending)",
+      "hypothesis": "com20-325c-exact-shared-routine-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
