@@ -683,3 +683,7 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State — 2026-11-28. `COM_13.P +0x3B40` closed as `DEDUP_SKIPPED`; game-authored match count remains 17 and park count remains zero.
 - Evidence — `[0x3B40,0x3B7E)` is the confirmed 62-byte extent, SHA-256 `e79c050eecd09b092f199b5c29589b12c36663ba62ec97a8f025e750a3714121`; exact alias of COM_10/11/12 and SRUN_A.P +0x30A6. Its 15-instruction decode has an in-range branch and RTS +0x3B7C; all three BSR.W callers and five inventory hashes/lengths verified; prior scan reused.
 - Next — Check dated logs and claim `COM_13.P +0x3B7E` in the shared helper checkout; queue lists caller +0x0088.
+
+- State — 2026-11-28. `COM_13.P +0x3B7E` closed as `DEDUP_SKIPPED`; game-authored match count remains 17 and park count remains zero.
+- Evidence — Corrected extent `[0x3B7E,0x3BE8)` is 106 bytes, SHA-256 `ffd89fc35a85e4dfa406444d929a576c2a4cecfdd51503744e32f1c82c30df5a`; exact alias of COM_10/11/12, not SRUN_A.P +0x30E4. Its 27-instruction body, branch/loop bounds, RTS +0x3BE6, caller +0x0088 and five module inventory hashes/lengths were verified; prior scan reused.
+- Next — Check dated logs and claim `COM_13.P +0x9004` in the shared helper checkout; queue lists callers +0x0092, +0x00C6 and +0x2D74.
