@@ -7560,6 +7560,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_40.P:[0x90A8,extent-pending)": {
+      "approach": "GPT-6 Luna medium verification of known 46-byte reset helper, caller, control writes, delay and inventory; reuse prior cross-image scan",
+      "at": "2026-11-29T09:32:11-05:00",
+      "attempt_id": "20261129-com40-90a8-luna6m-01",
+      "canonical_target_sha256": "98c74709841519ed62f56d575bf4691d8c0898fcb94cdd8a6aa3231f5f422170",
+      "claimed_at": "2026-11-29T09:31:35-05:00",
+      "dedup_key": "35c10db6d241dd5013f14eed85c9e063572115dc88ec9d353800e1c2618e4177",
+      "event": "CLOSE",
+      "evidence": "GPT-6 Luna medium helper and lead independently verify COM_40.P [0x90A8,0x90D6), 46 bytes, SHA-256 98c74709841519ed62f56d575bf4691d8c0898fcb94cdd8a6aa3231f5f422170; exact aliases COM_10/20/30/31/32/33/34/35.P +0x90A8 and SRUN_A.P [0x4E34,0x4E62). COM_40 inventory length 48,384 and full SHA-256 186c4f38bdfcef029c4806444cb7a40db1ba2953c1307f8e25a29109870b31ac verified. Caller +0x9072 is JSR(PC) to +0x90A8. Seventeen instructions write 0 to $A11200, execute fourteen NOPs, write $0100, then RTS +0x90D4. Prior COM_32/33/34 records and cross-image scan cover it. No discrepancy or new ownership/source evidence; no broad rescan or decompilation. Zero parks.",
+      "evidence_digest": "a29730e9665fd007e1b3c6d68caaa6dc74b926c5206ea4392b06b20155a324f1",
+      "function_id": "COM_40.P:[0x90A8,extent-pending)",
+      "hypothesis": "com40-90a8-shared-z80-reset-helper-covered",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
