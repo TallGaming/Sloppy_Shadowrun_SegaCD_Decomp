@@ -918,3 +918,7 @@ COM_34.P [0x3784,0x3826) is a 162-byte exact alias of the screened state-dispatc
 ## 2026-11-29 queue follow-up - COM_34 +3826
 
 COM_34.P [0x3826,0x386C) is a 70-byte exact alias of the screened table-walk helper in the COM overlays and SRUN_A.P [0x4B6E,0x4BB4) (SHA-256 a80ab5bde5e179852c7d154d3b362837545e919160f7ee136d8be1a94bde10cc). Caller +0x3818 is BSR.W; 18 instructions include BNE.W +0x3842 to +0x384A, BSR.W +0x3846 to +0x386C, and RTS +0x386A. COM_34 inventory identity matches; prior scan found 35 copies. It closed DEDUP_SKIPPED with zero parks and no new attribution. Next: COM_34.P +0x386C (caller +0x3846); check dated logs before claiming.
+
+## 2026-11-29 queue follow-up - COM_34 +386C
+
+COM_34.P [0x386C,0x3874) is an 8-byte exact alias of the indexed-byte-copy helper at the same offset in screened COM overlays and SRUN_A.P [0x4BB4,0x4BBC) (SHA-256 c3c51615b67c32fa876738af542bafc1d0ba89fdf67439ba24fa36a8f404213b). Caller +0x3846 is BSR.W; the body copies D2 through indexed A1, copies D3 into D2, and returns at +0x3872. COM_34 inventory identity matches; the prior scan found 43 exact copies/45 template hits. It closed DEDUP_SKIPPED with zero parks and no new attribution. Next: COM_34.P +0x3874 (caller +0x3804); check dated logs before claiming.
