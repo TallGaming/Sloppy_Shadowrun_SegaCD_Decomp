@@ -3396,6 +3396,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_22.P:[0x3874,extent-pending)": {
+      "approach": "Verify the known 358-byte body against COM_21.P +0x3874 and prior SRUN aliases; confirm caller +0x3804, RTS/branch bounds and all 46 inventories; reuse prior scan",
+      "at": "2026-11-28T23:31:18-05:00",
+      "attempt_id": "20261128-com22-3874-luna6m-01",
+      "canonical_target_sha256": "fe88380ae6af2f3cf751b47fb5969d811e0c3e6dfbe3c7178aeac171c3c8c370",
+      "claimed_at": "2026-11-28T23:30:47-05:00",
+      "dedup_key": "bc99cbe6fd915d515ee4165ef95d2ee2fa4c0094f6d7ab96b5d46dac48e7d915",
+      "event": "CLOSE",
+      "evidence": "Prior attempt 20261128-com21-3874-luna6m-01 established the 358-byte dispatcher and cross-module aliases. Lead and GPT-6 Luna medium helper independently confirm COM_22.P [0x3874,0x39DA), SHA-256 fe88380ae6af2f3cf751b47fb5969d811e0c3e6dfbe3c7178aeac171c3c8c370, exact at COM_10/11/12/13/14/20/21 +0x3874, SRUN_A.P [0x4BBC,0x4D22), SRUN_M.PRG +0x61CA and SRUN_X.P +0x332E. All 46 executable-candidate inventory hashes/lengths match. Caller +0x3804 is BSR.W; 107 instructions; no internal calls; RTS exits +0x38B6/+0x3904/+0x39D8; all branches stay in range. Prior 34-copy scan reused; authorship unresolved, no new attribution evidence or decompilation; zero parks.",
+      "evidence_digest": "941b726e5fbfde6d64f24d32a584dd6e00dfd69dc5b9ca8b27d9573d4dcfadbd",
+      "function_id": "COM_22.P:[0x3874,extent-pending)",
+      "hypothesis": "com22-3874-exact-shared-dispatcher",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",

@@ -10,7 +10,7 @@ Full static and natural runtime gates are committed as `551ddd6`, with verified 
 
 ## Queue — exactly three tasks
 
-1. Check dated logs and claim `COM_22.P:[0x3874,extent-pending)` in the shared helper checkout; listed caller is +0x3804.
+1. Check dated logs and claim `COM_22.P:[0x3B40,extent-pending)` in the shared helper checkout; listed callers are +0x00B6, +0x0102, and +0x017C.
 2. Continue the generated direct-call queue in priority order, reusing exact-alias evidence and preserving unknown or suspected vendor code until new provenance evidence changes ownership.
 3. For each close, update the queue journal, dated ledger, STATUS, STUCK, HANDOFF and exactly three PROGRESS lines; commit, verify a full-history bundle, import it into the canonical checkout, then verify both copies are synchronized.
 
@@ -47,7 +47,7 @@ A read-only GPT-6 Luna medium audit resolved the `COM_10.P +0x102` candidate bou
 
 ## Active dispatch
 
-The generated queue now returns `COM_22.P:[0x3874,extent-pending)` as a direct-call target, caller +0x3804, ownership unknown, priority 70 and zero parks. The preceding `COM_22.P [0x386C,0x3874)` attempt closed `DEDUP_SKIPPED`: its eight-byte helper (SHA-256 `c3c51615b67c32fa876738af542bafc1d0ba89fdf67439ba24fa36a8f404213b`) exactly matches COM_10/11/12/13/14/20/21 +0x386C and SRUN_A.P [0x4BB4,0x4BBC); all 46 executable-candidate inventories match. Caller +0x3846 and the three-instruction body were verified; prior scan was reused. Game-authored matched count remains 17. The earlier +0x0122 initializer remains `PARTIAL`, park count 1, pending ownership evidence for its `$FFA4AE`/`$FFA4A6` operand variance. Claim the next candidate in the shared helper checkout and preserve unknown or suspected vendor bytes without decompilation.
+The generated queue now returns `COM_22.P:[0x3B40,extent-pending)` as a direct-call target, callers +0x00B6/+0x0102/+0x017C, ownership unknown, priority 70 and zero parks. The preceding `COM_22.P [0x3874,0x39DA)` attempt closed `DEDUP_SKIPPED`: its 358-byte dispatcher (SHA-256 `fe88380ae6af2f3cf751b47fb5969d811e0c3e6dfbe3c7178aeac171c3c8c370`) exactly matches COM_10/11/12/13/14/20/21 +0x3874 and SRUN_A/M/X aliases; all 46 executable-candidate inventories match. Caller, branch bounds and RTS exits were verified; prior scan was reused. Game-authored matched count remains 17. The earlier +0x0122 initializer remains `PARTIAL`, park count 1, pending ownership evidence for its `$FFA4AE`/`$FFA4A6` operand variance. Claim the next candidate in the shared helper checkout and preserve unknown or suspected vendor bytes without decompilation.
 
 ## 2026-11-28 reviewed queue update
 
@@ -475,3 +475,7 @@ COM_21.P +0x0224 was closed as DEDUP_SKIPPED with zero parks. Its 30-byte range 
 ## 2026-11-28 queue follow-up
 
 `COM_22.P [0x386C,0x3874)` closed as `DEDUP_SKIPPED` with zero parks. Its eight-byte helper (SHA-256 `c3c51615b67c32fa876738af542bafc1d0ba89fdf67439ba24fa36a8f404213b`) exactly matches COM_10.P through COM_14.P and COM_20.P/COM_21.P at +0x386C and SRUN_A.P [0x4BB4,0x4BBC). All 46 executable-candidate inventories match. Caller +0x3846 is BSR.W; body is MOVE.B D2,(A1,D3.W); MOVE.B D3,D2; RTS +0x3872. Ownership remains unresolved. Next candidate: COM_22.P +0x3874.
+
+## 2026-11-28 queue follow-up
+
+`COM_22.P [0x3874,0x39DA)` closed as `DEDUP_SKIPPED` with zero parks. Its 358-byte dispatcher (SHA-256 `fe88380ae6af2f3cf751b47fb5969d811e0c3e6dfbe3c7178aeac171c3c8c370`) exactly matches COM_10.P through COM_14.P and COM_20.P/COM_21.P at +0x3874, SRUN_A.P [0x4BBC,0x4D22), SRUN_M.PRG +0x61CA and SRUN_X.P +0x332E. All 46 executable-candidate inventories match. Caller +0x3804 is BSR.W; 107 instructions; no internal calls; RTS exits +0x38B6/+0x3904/+0x39D8; branches stay in range. Ownership remains unresolved. Next candidate: COM_22.P +0x3B40.
