@@ -4,7 +4,7 @@ Start with [the authoritative matching procedure](docs/definitions.md), check th
 
 ## Current matching checkpoint
 
-There are **22 total authored matches**: the historical 734-byte `SRUN_A.P [0x2A,0x308)` pilot plus 21 post-pilot units (5 `SRUN_A.P`, 5 `SRUN_M.PRG`, 9 `SRUN_S.PRG`, 2 `SRUN_X.P`). Post-pilot source is 2,284 bytes; total authored coverage is 3,018 bytes. The generated 943-entry queue is not a total-function denominator. Latest unit: `SRUN_S.PRG +0x123C` (150 bytes); the static whole-disc gate passed with canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. The five-match batch static gate passed; the final full doctor run is pending.
+There are **22 total authored matches**: the historical 734-byte `SRUN_A.P [0x2A,0x308)` pilot plus 21 post-pilot units (5 `SRUN_A.P`, 5 `SRUN_M.PRG`, 9 `SRUN_S.PRG`, 2 `SRUN_X.P`). Post-pilot source is 2,284 bytes; total authored coverage is 3,018 bytes. The generated 943-entry queue is not a total-function denominator. Latest unit: `SRUN_S.PRG +0x123C` (150 bytes); the static whole-disc gate passed with canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. The five-match full doctor is READY: 11 passed, 0 warned, 0 failed, with 100 tests.
 
 ## Verified functions since the pilot
 

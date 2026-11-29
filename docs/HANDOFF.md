@@ -4,7 +4,7 @@
 
 As of 2026-11-29, there are **22 total authored matches**: the historical 734-byte `SRUN_A.P [0x2A,0x308)` pilot plus 21 post-pilot units (5 `SRUN_A.P`, 5 `SRUN_M.PRG`, 9 `SRUN_S.PRG`, and 2 `SRUN_X.P`). Post-pilot source totals 2,284 bytes; total authored coverage including the pilot is 3,018 bytes. This is not a total-function percentage: the 943 generated queue entries are candidate identities, not a complete-function denominator.
 
-At the current matching checkpoint, the static gate passed for 22 assembled units (pilot plus 21 post-pilot), preserving 190,426,166 non-target bytes and reproducing canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Gate receipt SHA-256 d973872619c7cc6c175a65d3cf5beaecffaa78a373424ba5725f8ab12bf7d06d. The latest new routine is statically matched; its runtime execution is not yet observed. The previous committed checkpoint had a clean full doctor run: 11 passed, 0 warned, 0 failed, including 100 unit tests; the full doctor for this five-match checkpoint is pending.
+At the current matching checkpoint, the static gate passed for 22 assembled units (pilot plus 21 post-pilot), preserving 190,426,166 non-target bytes and reproducing canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Gate receipt SHA-256 d973872619c7cc6c175a65d3cf5beaecffaa78a373424ba5725f8ab12bf7d06d. The latest new routine is statically matched; its runtime execution is not yet observed. Full doctor on the five-match checkpoint is READY: 11 passed, 0 warned, 0 failed, including 100 unit tests.
 
 ## Queue state after the exact-byte batch
 
