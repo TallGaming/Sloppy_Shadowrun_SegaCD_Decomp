@@ -1882,3 +1882,10 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State - COM_35.P [0x15AA,0x15DE) closed DEDUP_SKIPPED; zero parks; game-authored matches remain 17.
 - Evidence - Its 52-byte hash matches prior COM/SRUN_A copies; caller, branch paths, indirect dispatch, both RTS exits and inventory were checked. COM_10 provenance remains partial.
 - Next - Check dated logs for COM_35.P +0x2D12 (caller +0x000E) before dispatch; preserve the unresolved provenance.
+
+
+## 2026-11-29 COM_35 +0x2D12 alias disposition
+
+- State - COM_35.P [0x2D12,0x2D1A) closed DEDUP_SKIPPED; zero parks; game-authored matches remain 17.
+- Evidence - Its eight-byte body/hash and inventory match the prior scan; caller +0x000E, MOVE.L #$BD00,D0 and RTS +0x2D18 were verified.
+- Next - Check dated logs for COM_35.P +0x2E54 (caller +0x0112) before dispatch; ownership remains unresolved.

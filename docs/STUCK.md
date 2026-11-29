@@ -872,3 +872,6 @@ Alias disposition (2026-11-29): COM_35.P [0x157C,0x15AA) exactly matches the 46-
 
 
 Alias disposition (2026-11-29): COM_35.P [0x15AA,0x15DE) exactly matches the 52-byte event dispatcher (SHA-256 958783b4c53c9ca4db0aa594d2507f671041374c362debd184a57bc08194827c) in COM_10/30/31/33/34.P and SRUN_A.P [0x193E,0x1972). Caller +0x0084 is JSR(PC); BEQ.W +0x15B0 -> +0x15B6 bypasses RTS +0x15B4, JSR(A0) at +0x15D2 dispatches indirectly, BEQ.B +0x15DA -> +0x15BC loops, and RTS +0x15DC exits. Attempt 20261129-com35-15aa-luna6m-01 closed DEDUP_SKIPPED with zero parks; COM_10 source provenance remains partial.
+
+
+Alias disposition (2026-11-29): COM_35.P [0x2D12,0x2D1A) exactly matches the eight-byte screened constant helper (SHA-256 8e1dec4fa78e295fe3627b1876b4242deb3f09fba37f7a8caaca7ffaddeed36e), including SRUN_A.P [0x405A,0x4062). Caller +0x000E is JSR(PC); body MOVE.L #$BD00,D0; RTS +0x2D18. GPT-6 Luna medium attempt 20261129-com35-2d12-luna6m-01 closed DEDUP_SKIPPED with zero parks; ownership remains unresolved.

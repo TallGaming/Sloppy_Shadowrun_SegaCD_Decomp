@@ -6824,6 +6824,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_35.P:[0x2D12,extent-pending)": {
+      "approach": "GPT-6 Luna medium verification of exact 8-byte helper, caller and inventory against the prior 46-input screen",
+      "at": "2026-11-29T07:50:03-05:00",
+      "attempt_id": "20261129-com35-2d12-luna6m-01",
+      "canonical_target_sha256": "8e1dec4fa78e295fe3627b1876b4242deb3f09fba37f7a8caaca7ffaddeed36e",
+      "claimed_at": "2026-11-29T07:49:28-05:00",
+      "dedup_key": "60f8b2d8b937dcbb55102da8c66fc217ff60cac87b0eb1cd313030262c2781a8",
+      "event": "CLOSE",
+      "evidence": "GPT-6 Luna medium helper and lead verified COM_35.P [0x2D12,0x2D1A): eight bytes 20 3C 00 00 BD 00 4E 75, SHA-256 8e1dec4fa78e295fe3627b1876b4242deb3f09fba37f7a8caaca7ffaddeed36e. Exact aliases COM_10/30/31/33/34.P; prior scan found 35 exact copies across 46 executable inputs. COM_35 inventory length 48,384 and full SHA-256 6c87991814894a474c0f104eff978cfd0b3bf6fc171369a990ef622d6ba10ef4 verified. Caller +0x000E bytes 4E BA 2D 02 is JSR(PC) to +0x2D12; body is MOVE.L #$BD00,D0; RTS +0x2D18. No new source match or attribution. Zero parks.",
+      "evidence_digest": "8af90e1a20ee9753d2bc35828bfc3974ecd2c1dabbd0dafd956c25e21d56e6c1",
+      "function_id": "COM_35.P:[0x2D12,extent-pending)",
+      "hypothesis": "com35-2d12-shared-constant-helper-covered",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",

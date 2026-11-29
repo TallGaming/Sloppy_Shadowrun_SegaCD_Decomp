@@ -979,3 +979,8 @@ COM_35.P [0x157C,0x15AA) is a 46-byte exact alias of the screened state-copy hel
 ## 2026-11-29 queue follow-up - COM_35 +15AA
 
 COM_35.P [0x15AA,0x15DE) is a 52-byte exact alias of the screened event dispatcher (SHA-256 958783b4c53c9ca4db0aa594d2507f671041374c362debd184a57bc08194827c), matching COM_10/30/31/33/34.P and SRUN_A.P [0x193E,0x1972). COM_35 inventory length and full hash match. Caller +0x0084 is JSR(PC). The 14-instruction body branches around RTS +0x15B4, dispatches through a table at +0x15DE with JSR(A0), loops via BEQ.B +0x15DA to +0x15BC, and returns at +0x15DC. Prior scans found 35 exact bodies/43 aligned signatures. COM_10 provenance remains partial; no new attribution. DEDUP_SKIPPED, zero parks. Next: COM_35.P +0x2D12 (caller +0x000E); check dated logs before claiming.
+
+
+## 2026-11-29 queue follow-up - COM_35 +2D12
+
+COM_35.P [0x2D12,0x2D1A) is an 8-byte exact alias of the screened constant helper (bytes `20 3C 00 00 BD 00 4E 75`; SHA-256 8e1dec4fa78e295fe3627b1876b4242deb3f09fba37f7a8caaca7ffaddeed36e), matching prior COM aliases and SRUN_A.P [0x405A,0x4062). COM_35 inventory length and full hash match. Caller +0x000E is JSR(PC). The two instructions load #$BD00 into D0 and return at +0x2D18. The prior 46-input scan found 35 exact copies. This alias adds no ownership evidence; DEDUP_SKIPPED, zero parks. Next: COM_35.P +0x2E54 (caller +0x0112); check dated logs before claiming.
