@@ -10,7 +10,7 @@ Full static and natural runtime gates are committed as `551ddd6`, with verified 
 
 ## Queue — exactly three tasks
 
-1. Check dated logs and claim `COM_21.P:[0x906A,extent-pending)` in the shared helper checkout; listed caller is +0x9054.
+1. Check dated logs and claim `COM_21.P:[0x90A8,extent-pending)` in the shared helper checkout; listed caller is +0x9072.
 2. Continue the generated direct-call queue in priority order, reusing exact-alias evidence and preserving unknown or suspected vendor code until new provenance evidence changes ownership.
 3. For each close, update the queue journal, dated ledger, STATUS, STUCK, HANDOFF and exactly three PROGRESS lines; commit, verify a full-history bundle, import it into the canonical checkout, then verify both copies are synchronized.
 
@@ -419,3 +419,7 @@ COM_21.P +0x0224 was closed as DEDUP_SKIPPED with zero parks. Its 30-byte range 
 ## 2026-11-28 queue follow-up
 
 `COM_21.P [0x9054,0x906A)` closed as `DEDUP_SKIPPED` with zero parks. Its 22-byte trampoline (SHA-256 `0016c5f3a9cc9b117dd45f647eb5ba14b45ebc0e2ca3526ff2bec866f821f682`) exactly matches COM_10.P through COM_14.P and COM_20.P at +0x9054 plus SRUN_A.P `[0x4DE0,0x4DF6)`. All 46 executable-candidate inventories match. Caller +0x0116 maps absolute JSR `$FF9054` to file +0x9054 under base `$FF0000`; internal JSR/LEA and tail JMP were verified. Ownership remains unresolved. Next candidate: COM_21.P +0x906A.
+
+## 2026-11-28 queue follow-up
+
+`COM_21.P [0x906A,0x90A8)` closed as `DEDUP_SKIPPED` with zero parks. Its 62-byte poll helper (SHA-256 `3361b39047fb909035795c2a957671058f2d2a46565e302ee7553656f2f9a011`) exactly matches COM_10.P through COM_14.P and COM_20.P at +0x906A. All 46 executable-candidate inventories match. Caller +0x9054, internal JSR to +0x90A8, BTST/BNE poll loop and RTS +0x90A6 were verified. SRUN_A/M/X are signature-only, not exact copies. Ownership remains unresolved. Next candidate: COM_21.P +0x90A8.
