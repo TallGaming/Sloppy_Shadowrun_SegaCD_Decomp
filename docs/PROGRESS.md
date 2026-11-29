@@ -754,3 +754,6 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State — 2026-11-28. `COM_14.P +0x9054` closed as `DEDUP_SKIPPED`; game-authored match count remains 17 and park count remains zero.
 - Evidence — `[0x9054,0x906A)` is a 22-byte exact alias of COM_10/11/12/13 and SRUN_A.P +0x4DE0, SHA-256 `0016c5f3a9cc9b117dd45f647eb5ba14b45ebc0e2ca3526ff2bec866f821f682`. Caller +0x0116 maps through `$FF0000`; JSR/LEA sequence and tail JMP `$FFE000` verified; six inventories match.
 - Next — Check dated logs and claim `COM_14.P +0x906A` in the shared helper checkout; queue lists caller +0x9054.
+- State — 2026-11-28. `COM_14.P +0x906A` closed as `DEDUP_SKIPPED`; game-authored match count remains 17 and park count remains zero.
+- Evidence — `[0x906A,0x90A8)` is a 62-byte exact alias of COM_10/11/12/13, SHA-256 `3361b39047fb909035795c2a957671058f2d2a46565e302ee7553656f2f9a011`. Caller +0x9054, adjacent call +0x9072, poll loop, RTS +0x90A6 and five COM inventories verified; SRUN_A/M/X match only the aligned signature.
+- Next — Check dated logs and claim `COM_14.P +0x90A8` in the shared helper checkout; queue lists caller +0x9072.

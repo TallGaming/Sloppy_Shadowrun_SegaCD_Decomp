@@ -353,3 +353,6 @@ COM_14.P [0x9004,0x9036) is an exact 50-byte alias of the screened COM_10.P, COM
 
 
 COM_14.P [0x9054,0x906A) is an exact 22-byte alias of COM_10.P, COM_11.P, COM_12.P, COM_13.P and SRUN_A.P [0x4DE0,0x4DF6) trampoline (SHA-256 `0016c5f3a9cc9b117dd45f647eb5ba14b45ebc0e2ca3526ff2bec866f821f682`). Caller +0x0116 is absolute JSR `$FF9054`, mapping to file +0x9054 under overlay base `$FF0000`; the body ends with tail JMP `$FFE000`. Attempt `20261128-com14-9054-luna6m-01` closed `DEDUP_SKIPPED`; game-authored match count remains 17 and park count remains zero. All six inventory hashes/lengths match. Supplier remains unresolved; preserve without decompilation.
+
+
+COM_14.P [0x906A,0x90A8) is an exact 62-byte alias of the screened COM_10.P, COM_11.P, COM_12.P and COM_13.P polling helper (SHA-256 `3361b39047fb909035795c2a957671058f2d2a46565e302ee7553656f2f9a011`). Caller +0x9054 is JSR(PC); internal JSR +0x9072 calls adjacent +0x90A8; BTST +0x9076 is polled by BNE +0x907E; RTS +0x90A6 ends the routine. SRUN_A/M/X share only an aligned signature, not exact bytes. Attempt `20261128-com14-906a-luna6m-01` closed `DEDUP_SKIPPED`; game-authored match count remains 17 and park count remains zero. All five COM inventory hashes/lengths match. Ownership remains unresolved; preserve without decompilation.
