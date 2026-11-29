@@ -3350,6 +3350,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_22.P:[0x3826,extent-pending)": {
+      "approach": "Verify the known 70-byte body against COM_21.P +0x3826 and SRUN_A.P +0x4B6E; confirm caller +0x3818, branch/internal-call/RTS bounds and all 46 inventories; reuse prior scan",
+      "at": "2026-11-28T23:27:15-05:00",
+      "attempt_id": "20261128-com22-3826-luna6m-01",
+      "canonical_target_sha256": "a80ab5bde5e179852c7d154d3b362837545e919160f7ee136d8be1a94bde10cc",
+      "claimed_at": "2026-11-28T23:26:46-05:00",
+      "dedup_key": "aa55b3d8a41e825b6918f67877a57a9d0ae197e602b747ecc83ad46aa8e45eb3",
+      "event": "CLOSE",
+      "evidence": "Prior attempt 20261128-com21-3826-luna6m-01 established the exact 70-byte table-walk helper and cross-overlay aliases. Lead and GPT-6 Luna medium helper independently confirm COM_22.P [0x3826,0x386C), SHA-256 a80ab5bde5e179852c7d154d3b362837545e919160f7ee136d8be1a94bde10cc, byte-identical to COM_10/11/12/13/14/20/21 +0x3826 and SRUN_A.P [0x4B6E,0x4BB4). All 46 executable-candidate inventory hashes/lengths match. Eighteen instructions; caller +0x3818 is BSR.W; BNE.W +0x3842\u2192+0x384A; internal BSR.W +0x3846\u2192+0x386C; DBRA loops stay within range; RTS +0x386A. Prior 35-copy scan reused; no new attribution/source evidence or decompilation; zero parks.",
+      "evidence_digest": "ad140a02c57a6cb4cf0ea0ce7fda81f727da36a2e26d9a6f89933a496b2f15f3",
+      "function_id": "COM_22.P:[0x3826,extent-pending)",
+      "hypothesis": "com22-3826-exact-shared-table-walk-helper",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
