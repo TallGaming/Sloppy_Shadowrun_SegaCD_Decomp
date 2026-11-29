@@ -2288,6 +2288,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_20.P:[0x224,extent-pending)": {
+      "approach": "Verify provisional window through next listed target, correct the function boundary, compare prior COM alias, caller and inventory; reuse scan",
+      "at": "2026-11-28T21:25:06-05:00",
+      "attempt_id": "20261128-com20-0224-luna6m-01",
+      "canonical_target_sha256": "e9118870c0a1201ee953b294f52d22b4e755df59b52f01fd25cfcb37d22c99ae",
+      "claimed_at": "2026-11-28T21:24:15-05:00",
+      "dedup_key": "791fc5bb8a1ea313e2d2be1a26162c3168ddb0f18444feef279f8ccda90fecec",
+      "event": "CLOSE",
+      "evidence": "True range [0x0224,0x0242), 30 bytes, SHA-256 7a95cf1b1c46d62b3f261c86f3df627a15f084c9e53ffc2205cc1edda1857d12. Exact bytes match COM_10.P through COM_14.P at +0x224 and SRUN_A.P [0x053A,0x0558); all seven extracted inventory hashes and lengths match. Six Capstone instructions: CLR.W, MOVE.W, CMP.W, BEQ.B +0x0236 to +0x0230, MOVE.W, RTS +0x0240. All eight listed callers verified (JSR(PC) +0x004C; BSR.W +0x016C,+0x2D78,+0x2D7C,+0x2D80,+0x2D84,+0x2D9E,+0x2DC2). Prior cross-COM scan reused; exact alias and provenance unresolved, so not a game-authored match. No source edits, broad rescan or decompilation; zero parks.",
+      "evidence_digest": "be2df98636d78add4bb8d99298c88f207bbede893562bb10708f50195bdb9413",
+      "function_id": "COM_20.P:[0x224,extent-pending)",
+      "hypothesis": "com20-0224-exact-com-status-loop-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
