@@ -10,7 +10,7 @@ Full static and natural runtime gates are committed as `551ddd6`, with verified 
 
 ## Queue — exactly three tasks
 
-1. Check dated logs and claim `COM_30.P:[0x224,extent-pending)` in the shared helper checkout; callers are +0x004C/+0x016C and +0x2D78/+0x2D7C/+0x2D80/+0x2D84/+0x2D9E/+0x2DC2.
+1. Check dated logs and claim `COM_30.P:[0x157C,extent-pending)` in the shared helper checkout; caller is +0x0178.
 2. Continue the generated direct-call queue in priority order, reusing exact-alias evidence and preserving unknown or suspected vendor code until new provenance evidence changes ownership.
 3. For each close, update the queue journal, dated ledger, STATUS, STUCK, HANDOFF and exactly three PROGRESS lines; commit, verify a full-history bundle, import it into the canonical checkout, then verify both copies are synchronized.
 
@@ -689,3 +689,7 @@ COM_21.P +0x0224 was closed as DEDUP_SKIPPED with zero parks. Its 30-byte range 
 ## 2026-11-29 queue follow-up - COM_30 +0122
 
 `COM_30.P [0x0122,0x01EE)` is byte-identical to the previously screened 204-byte COM initializer at +0x0122 in COM_10/11/12/13/14/20/21 (SHA-256 `b70bc2185edf70cdcfbae5d6ec83e651f3f0df3364b04cd196caf62bd1e6d903`). The prior scan found 26 exact COM bodies and 31 aligned instruction signatures; caller +0x0040 is BSR.W and RTS is +0x01EC. All 46 executable inventory hashes/lengths match. COM_22's operand variant remains separately documented; this exact alias adds no authorship evidence and closed `DEDUP_SKIPPED` with zero parks. Next: `COM_30.P +0x0224` (callers +0x004C/+0x016C and +0x2D78/+0x2D7C/+0x2D80/+0x2D84/+0x2D9E/+0x2DC2); check dated logs before claiming.
+
+## 2026-11-29 queue follow-up - COM_30 +0224
+
+`COM_30.P [0x0224,0x0242)` is byte-identical to the previously screened 30-byte status-loop handler at COM_10/11/12/13/14/20/21/22 +0x0224 and `SRUN_A.P +0x053A` (SHA-256 `7a95cf1b1c46d62b3f261c86f3df627a15f084c9e53ffc2205cc1edda1857d12`). The prior scan found 34 exact/template locations. All eight direct callers and the BEQ loop/RTS boundary were verified; all 46 executable inventory hashes/lengths match. It closed `DEDUP_SKIPPED` with zero parks; ownership remains unresolved. Next: `COM_30.P +0x157C` (caller +0x0178); check dated logs before claiming.
