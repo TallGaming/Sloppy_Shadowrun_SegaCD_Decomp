@@ -7997,6 +7997,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_41.P:[0x90A8,extent-pending)": {
+      "approach": "GPT-6 Luna medium verification of exact 46-byte reset helper/hash, caller, $A11200 writes, NOP delay, RTS and COM_41 inventory against prior aliases",
+      "at": "2026-11-29T10:37:41-05:00",
+      "attempt_id": "20261129-com41-90a8-luna6m-01",
+      "canonical_target_sha256": "98c74709841519ed62f56d575bf4691d8c0898fcb94cdd8a6aa3231f5f422170",
+      "claimed_at": "2026-11-29T10:37:07-05:00",
+      "dedup_key": "07681cb0afd635f04c007ccf083832db24bd460b7c34e1db331f48e144e06108",
+      "event": "CLOSE",
+      "evidence": "GPT-6 Luna medium helper and lead verify COM_41.P [0x90A8,0x90D6): 46 bytes, SHA-256 98c74709841519ed62f56d575bf4691d8c0898fcb94cdd8a6aa3231f5f422170; exact COM_10/20/30/31/32/33/34/35/40 and SRUN_A.P [0x4E34,0x4E62). COM_41 inventory length 48,384 and SHA-256 61403a26ae382746d98e78cc2a8f814862cea9d2f80a732673d74c10d3795645. Caller +0x9072 bytes 4E BA 00 34 is JSR(PC) to +0x90A8. Capstone confirms 17 instructions: MOVE.W #0,$A11200, fourteen NOPs, MOVE.W #$100,$A11200, RTS +0x90D4. Prior COM cross-image scan applies; no new provenance or discrepancy; zero parks.",
+      "evidence_digest": "6688fed6cdace724500fae86b49fef36a52c99598e0e8274afc7673518dcd3e5",
+      "function_id": "COM_41.P:[0x90A8,extent-pending)",
+      "hypothesis": "com41-90a8-shared-z80-reset-covered",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",

@@ -2197,3 +2197,9 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State - COM_41.P [0x906A,0x90A8) closed DEDUP_SKIPPED; zero parks; game-authored matches remain 17.
 - Evidence - The 62-byte loader matches screened COM modules; SRUN variants remain signature-only; caller, internal call, loops and RTS were verified.
 - Next - After checkpoint sync, run python -m tools.queue next and check the selected candidate's dated log before dispatch.
+
+## 2026-11-29 COM_41 +0x90A8 alias disposition
+
+- State - COM_41.P [0x90A8,0x90D6) closed DEDUP_SKIPPED; zero parks; game-authored matches remain 17.
+- Evidence - The 46-byte Z80 reset helper matches screened COM/SRUN_A copies; caller, register writes, delay and RTS were verified.
+- Next - After checkpoint sync, run python -m tools.queue next and check the selected candidate's dated log before dispatch.
