@@ -7491,6 +7491,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_40.P:[0x9004,extent-pending)": {
+      "approach": "GPT-6 Luna medium verification of known 50-byte helper, overlay address mapping, callers and inventory; reuse prior COM scan",
+      "at": "2026-11-29T09:24:01-05:00",
+      "attempt_id": "20261129-com40-9004-luna6m-01",
+      "canonical_target_sha256": "e187642c787b84c65f9e39aa1d477c5b219e8eb6d01c43aa49581271b0ba7e88",
+      "claimed_at": "2026-11-29T09:23:23-05:00",
+      "dedup_key": "6071ff17ccc59d8f8555ea341da4f41725d0fe926e57d06a16a60ae24622e644",
+      "event": "CLOSE",
+      "evidence": "GPT-6 Luna medium helper and lead independently verify COM_40.P [0x9004,0x9036), 50 bytes, SHA-256 e187642c787b84c65f9e39aa1d477c5b219e8eb6d01c43aa49581271b0ba7e88; exact aliases COM_30/31/33/34/35.P +0x9004 and SRUN_A.P [0x4D90,0x4DC2). COM_40 inventory length 48,384 and full SHA-256 186c4f38bdfcef029c4806444cb7a40db1ba2953c1307f8e25a29109870b31ac verified against inventory.json. Absolute JSR callers +0x92/+0xC6 target $FF9004, which maps to file +0x9004 under overlay base $FF0000; BSR.W caller +0x2D74 targets +0x9004. Eight instructions end RTS +0x9034. Prior scan found 35 exact bodies across 46 executable candidates. No discrepancy or new ownership/source evidence; no broad rescan or decompilation. Zero parks.",
+      "evidence_digest": "21f816dd9736e82f45e829c25284845d946d27ae7575c6c13de69937e5eaa73a",
+      "function_id": "COM_40.P:[0x9004,extent-pending)",
+      "hypothesis": "com40-9004-shared-state-helper-covered",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
