@@ -710,3 +710,6 @@ Alias disposition (2026-11-29): COM_32.P [0x2E54,0x2E76) is byte-identical to th
 
 
 Alias disposition (2026-11-29): COM_32.P [0x2F7C,0x2F88) is byte-identical to the screened 12-byte CD-status polling helper (SHA-256 c0718e62a22b36a2f531039000e747e7b24da2d069784fa022c18845a890b8fa), matching COM_30/31.P +0x2F7C and previously screened COM/SRUN locations. JSR(PC) callers are +0x003C/+0x0050; BSR.W callers are +0x0170/+0x2DA2. BEQ.B +0x2F84 loops to +0x2F7C; RTS +0x2F86 ends the function. Attempt 20261129-com32-2f7c-luna6m-01 closed DEDUP_SKIPPED with zero parks; ownership remains unresolved.
+
+
+Alias disposition (2026-11-29): COM_32.P [0x325C,0x3296) is byte-identical to the screened 58-byte routine at COM_20/30/31.P +0x325C (SHA-256 2de0ba7f7cbb89d45ab190666f4e3ccaf3aef7bc3047053d97aedc0b0514bc9b). Caller +0x3BC6 is BSR.W; the 18-instruction body ends at RTS +0x3294. Attempt 20261129-com32-325c-luna6m-01 closed DEDUP_SKIPPED with zero parks; ownership remains unresolved.
