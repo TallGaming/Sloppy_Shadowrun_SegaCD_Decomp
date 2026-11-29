@@ -1149,3 +1149,9 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State - `COM_23.P [0x3F84,0x4078)` closed `PARTIAL`; park count is one; game-authored matched count remains 17.
 - Evidence - 244-byte routine reads object records, validates ranges, updates output attributes, and has sentinel/normal RTS exits. Exact body/signature only COM_23/COM_24. Behavior appears game-specific; source/ownership remain unproven.
 - Next - Check dated logs and claim `COM_23.P +0x88C4` (callers +0x0072/+0x350A); revisit only with attributable source or materially new runtime/caller evidence.
+
+
+## 2026-11-29 - COM_23 setup routine at +88C4
+- State - `COM_23.P [0x88C4,0x88F6)` closed `PARTIAL`; park count is one; game-authored matched count remains 17.
+- Evidence - 50-byte interrupt/device setup writes `$FFB842-$FFB845` and `$FFB8D2`; exact only COM_23/COM_24, while similar instruction-size pattern uses different registers in other modules. Source/ownership unresolved.
+- Next - Check dated logs and claim `COM_23.P +0x8942` (caller +0x00DC); revisit only with attributable source or materially new runtime/caller evidence.

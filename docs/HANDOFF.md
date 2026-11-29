@@ -10,7 +10,7 @@ Full static and natural runtime gates are committed as `551ddd6`, with verified 
 
 ## Queue — exactly three tasks
 
-1. Check dated logs and claim `COM_23.P:[0x88C4,extent-pending)` in the shared helper checkout; callers are +0x0072/+0x350A.
+1. Check dated logs and claim `COM_23.P:[0x8942,extent-pending)` in the shared helper checkout; caller is +0x00DC.
 2. Continue the generated direct-call queue in priority order, reusing exact-alias evidence and preserving unknown or suspected vendor code until new provenance evidence changes ownership.
 3. For each close, update the queue journal, dated ledger, STATUS, STUCK, HANDOFF and exactly three PROGRESS lines; commit, verify a full-history bundle, import it into the canonical checkout, then verify both copies are synchronized.
 
@@ -579,3 +579,8 @@ COM_21.P +0x0224 was closed as DEDUP_SKIPPED with zero parks. Its 30-byte range 
 ## 2026-11-29 queue follow-up - +3F84
 
 `COM_23.P [0x3F84,0x4078)` closed `PARTIAL` at park 1. The 244-byte object-processing routine is exact only in COM_23/COM_24; its full aligned signature is also unique to those inputs. It appears game-specific, but authorship is unproven. Continue with `COM_23.P +0x88C4` (callers +0x0072/+0x350A) after checking dated logs.
+
+
+## 2026-11-29 queue follow-up - +88C4
+
+`COM_23.P [0x88C4,0x88F6)` closed `PARTIAL` at park 1. The 50-byte routine sets `$FFB842-$FFB845` and `$FFB8D2`; its exact bytes occur only in COM_23/COM_24, while a size-only setup pattern appears broadly with different register operands. Source and ownership remain unresolved. Continue with `COM_23.P +0x8942` (caller +0x00DC) after checking dated logs.

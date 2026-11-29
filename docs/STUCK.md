@@ -516,3 +516,8 @@ Alias disposition (2026-11-29): `COM_23.P [0x3F7C,0x3F84)` is byte-identical to 
 ## 2026-11-29 - COM_23 +0x3F84 object-processing routine source pending (park 1)
 
 The 244-byte routine processes per-object records, validates ranges, updates attributes/output, and has a sentinel return at +0x3FDC plus normal return at +0x4076. Its exact body and aligned signature occur only in COM_23/COM_24. Behavior appears game-specific, but no source-level match or ownership attribution was found. Preserve the bytes; retry on attributable source/supplier or materially new runtime/caller evidence.
+
+
+## 2026-11-29 - COM_23 +0x88C4 setup routine attribution pending (park 1)
+
+The 50-byte routine masks interrupts, sets `$FFB842-$FFB845`, restores the mask, and writes `$FF` to `$FFB8D2`. Its exact body occurs only in COM_23/COM_24. A related instruction-size pattern appears broadly with different register operands. No source-level match or supplier attribution was found. Preserve the bytes; retry on attributable source/supplier or materially new runtime/caller evidence.
