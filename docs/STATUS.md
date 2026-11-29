@@ -271,3 +271,6 @@ COM_13.P +0x0224 is an exact 30-byte alias of the screened shared status loop in
 
 
 COM_13.P +0x157C is an exact 46-byte alias of the screened shared state-copy helper in COM_10.P, COM_11.P, COM_12.P and SRUN_A.P +0x1910 (SHA-256 `ba46843bd875b5ac42efa4b53ba8d363f5bf08856d3aca198084c9c814eafa31`). Caller +0x0178 and RTS +0x15A8 were verified. Attempt `20261128-com13-157c-luna6m-01` closed `DEDUP_SKIPPED`; it adds no match or park. Preserve pending provenance evidence.
+
+
+COM_13.P +0x15AA is an exact 52-byte alias of the screened shared dispatcher in COM_10.P, COM_11.P, COM_12.P and SRUN_A.P +0x193E (SHA-256 `958783b4c53c9ca4db0aa594d2507f671041374c362debd184a57bc08194827c`). Branch +0x15B0 bypasses RTS +0x15B4; terminal RTS is +0x15DC; caller +0x0084 was verified. Attempt `20261128-com13-15aa-luna6m-01` closed `DEDUP_SKIPPED`; it adds no match or park.
