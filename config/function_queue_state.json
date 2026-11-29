@@ -3787,6 +3787,29 @@
       "result": "PARTIAL",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_23.P:[0x3EBA,extent-pending)": {
+      "approach": "Verify provisional window, caller and inventory; disassemble from +0x3EBA to true boundary; compare exact bytes and aligned signature across verified executable inputs",
+      "at": "2026-11-29T00:40:51-05:00",
+      "attempt_id": "20261129-com23-3eba-luna6m-01",
+      "canonical_target_sha256": "74f63b246fbe4eb70f2e2b651362341c7f3f7b669893e4352c535fb8945c25c5",
+      "claimed_at": "2026-11-29T00:39:42-05:00",
+      "dedup_key": "4b586825ea2fe0719f8c32c951a48ed6af461d5e4c384e9751e76ae0dcc3ef9a",
+      "event": "CLOSE",
+      "evidence": "Verified extent [0x3EBA,0x3F36), 124 bytes, SHA-256 74f63b246fbe4eb70f2e2b651362341c7f3f7b669893e4352c535fb8945c25c5. Twenty-nine instructions perform two early-return checks, then process 48 records from $FFC800 or $FFDF80 depending on state; flagged entries call +0x3F84 and the routine calls +0x3F36; RTS +0x3F34. Caller +0x006C is JSR(PC). Helper and lead independently verify all 46 inventory lengths/hashes. Exact body and full aligned instruction-size signature occur only in COM_23/COM_24 +0x3EBA. No source-level match or ownership attribution; preserve without decompilation. PARTIAL, park 1.",
+      "evidence_digest": "acfd70de6a3a06aa352ce7aff2ea7a4ebf4db4bf975d3ff5678652fe2a69776e",
+      "function_id": "COM_23.P:[0x3EBA,extent-pending)",
+      "hypothesis": "com23-3eba-direct-entry-source-attribution",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "PARTIAL",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "COM_23.P:[0xAC,extent-pending)": {
       "approach": "Verify 28-byte extent, three callers, exact overlays and inventory; compare aligned full-instruction signatures without decompiling",
       "at": "2026-11-28T23:53:15-05:00",

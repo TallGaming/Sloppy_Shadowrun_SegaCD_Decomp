@@ -498,3 +498,8 @@ Alias disposition (2026-11-29): `COM_23.P [0x36C2,0x36CE)` is byte-identical to 
 ## 2026-11-29 - COM_23 +0x3980 seed-mixing helper attribution pending (park 1)
 
 The 58-byte function at `[0x3980,0x39BA)` mixes `$FFB918`, substitutes `$2A6D365A` for a zero value, adds `$FFB8F4` and stores the result. Its exact body is only in COM_23/COM_24; aligned instruction-size signature appears at 43 starts including SRUN_A/M/X. An RNG-like purpose is inferred, not established. No source-level match or attributable supplier was found. Preserve the bytes; retry only with attributable source/supplier or materially new runtime/caller evidence.
+
+
+## 2026-11-29 - COM_23 +0x3EBA table-handler attribution pending (park 1)
+
+The 124-byte handler checks state, iterates 48 records from `$FFC800` or `$FFDF80`, and calls +0x3F84/+0x3F36. Its exact body and full aligned instruction-size signature occur only in COM_23/COM_24. No source-level match or ownership attribution was found. Preserve the bytes; retry only on attributable source/supplier or materially new runtime/caller evidence.
