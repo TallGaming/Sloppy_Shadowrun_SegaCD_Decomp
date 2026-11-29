@@ -1071,3 +1071,8 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State - `COM_23.P [0x00E8,0x0184)` closed `PARTIAL`; park count is one; game-authored matched count remains 17.
 - Evidence - 156-byte linear initializer with six calls and RTS; exact body in COM_23/COM_24; aligned size signature at eight starts; ownership/source match unconfirmed.
 - Next - Claim `COM_23.P +0x01BA`; revisit this partial only with attributable source or materially new runtime/caller evidence.
+
+## 2026-11-29 - COM_23 hardware-state helper at +01BA
+- State - `COM_23.P [0x01BA,0x01E8)` closed `PARTIAL`; park count is one; game-authored matched count remains 17.
+- Evidence - 46-byte helper writes mapped values and fills eight bytes; exact body in COM_23/COM_24; aligned size signature at 40 starts; ownership unconfirmed.
+- Next - Claim `COM_23.P +0x01E8`; revisit this partial only with attributable source or materially new runtime/caller evidence.

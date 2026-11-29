@@ -3557,6 +3557,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_23.P:[0x1BA,extent-pending)": {
+      "approach": "Verify 46-byte extent, caller and RTS; compare exact body and full-instruction-size signatures across verified executable inputs",
+      "at": "2026-11-29T00:02:02-05:00",
+      "attempt_id": "20261129-com23-01ba-luna6m-01",
+      "canonical_target_sha256": "c10a72024a371ffe7bc7fea26c31b3478a595ca0e0d1aea2568c318d8c220f6c",
+      "claimed_at": "2026-11-29T00:01:21-05:00",
+      "dedup_key": "4aa60dc9722003e67e9ba0884741316d252524b6ac75bfc993048f112f438011",
+      "event": "CLOSE",
+      "evidence": "Lead Capstone and GPT-6 Luna medium helper independently verify [0x01BA,0x01E8), 46 bytes, SHA-256 c10a72024a371ffe7bc7fea26c31b3478a595ca0e0d1aea2568c318d8c220f6c. All 46 executable inventory lengths/hashes agree. Caller +0x017E is BSR.W to entry; the six-instruction body writes fixed values to $FFB8B8/$FFB8BA/$FFB8BC and fills $FFB8BE-$FFB8C5 with $DD, then RTS +0x01E6. Exact body occurs only in COM_23.P/COM_24.P +0x1BA; aligned six-instruction mnemonic/size signature occurs at 40 starts, including many other COM modules. These repeated patterns suggest shared initialization templates but do not establish authorship or vendor/game provenance. PARTIAL: extent and alias/template scope verified, no source-level match or attribution. Preserve without decompilation; one park.",
+      "evidence_digest": "3aeb9d5f612623b975c572a869028c5a5669d4d2f46493c6326b9182d6f23cb5",
+      "function_id": "COM_23.P:[0x1BA,extent-pending)",
+      "hypothesis": "com23-01ba-hardware-state-clear-helper",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "PARTIAL",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "COM_23.P:[0xAC,extent-pending)": {
       "approach": "Verify 28-byte extent, three callers, exact overlays and inventory; compare aligned full-instruction signatures without decompiling",
       "at": "2026-11-28T23:53:15-05:00",

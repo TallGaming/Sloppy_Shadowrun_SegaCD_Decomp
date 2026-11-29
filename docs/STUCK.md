@@ -450,3 +450,8 @@ The verified 32-byte routine manipulates SR/device state and calls three helpers
 ## 2026-11-28 - COM_23 +0x00E8 initializer attribution pending (park 1)
 
 The 156-byte linear initializer is exact only in COM_23.P and COM_24.P; its instruction-size signature appears eight times. No human-readable source match or attributable supplier was found. Do not repeat the aligned scan without new evidence. Retry on attributable source/supplier or materially new runtime/caller evidence; preserve the bytes pending that evidence.
+
+
+## 2026-11-29 - COM_23 +0x01BA source attribution pending (park 1)
+
+The verified 46-byte fixed-value helper occurs exactly in COM_23.P and COM_24.P; its aligned instruction-size signature appears at 40 starts. No human-readable source match or attributable supplier was found. Do not repeat the coarse signature scan without new evidence. Retry on attributable source/supplier or materially new runtime/caller evidence; preserve the bytes pending that evidence.
