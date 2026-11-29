@@ -749,3 +749,6 @@ Alias disposition (2026-11-29): COM_33.P [0x0102,0x0122) is byte-identical to th
 
 
 Alias disposition (2026-11-29): COM_33.P [0x0122,0x01EE) is byte-identical to the screened 204-byte COM initializer in COM_10/11/12/13/14/20/21/30/31.P +0x0122 (SHA-256 b70bc2185edf70cdcfbae5d6ec83e651f3f0df3364b04cd196caf62bd1e6d903). Caller +0x0040 is BSR.W; DBRA +0x01BC loops to +0x01BA; RTS +0x01EC. COM_22 retains its separately documented operand variant. Attempt 20261129-com33-0122-luna6m-01 closed DEDUP_SKIPPED with zero parks; no supplier attribution was added.
+
+
+Alias disposition (2026-11-29): COM_33.P [0x0224,0x0242) is byte-identical to the screened 30-byte polling helper in COM_10/11/12/13/14/20/21/22/30/31.P +0x0224 and SRUN_A.P +0x053A (SHA-256 7a95cf1b1c46d62b3f261c86f3df627a15f084c9e53ffc2205cc1edda1857d12). Eight callers are verified; BEQ +0x0236 loops to +0x0230 and RTS is +0x0240. Attempt 20261129-com33-0224-luna6m-01 closed DEDUP_SKIPPED with zero parks; no new ownership evidence.
