@@ -1470,3 +1470,10 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State - COM_32.P [0x0102,0x0122) closed DEDUP_SKIPPED; zero parks; game-authored matched count remains 17.
 - Evidence - 32-byte SHA-256 2cd3d5a0f7b9d04385ca9c10cc05a934b580e1524dc58b77b65f7800fda05c90 matches COM_10/31. Caller, seven instructions, internal calls, RTS, inventory, and prior 30-body/40-template scan verified; no SRUN occurrence.
 - Next - Check dated logs and claim COM_32.P +0x0122 (caller +0x0040); catalog has 948 entries and 17 accepted match entries.
+
+
+## 2026-11-29 — COM_32 +0x0122 alias disposition
+
+- State - COM_32.P [0x0122,0x01EE) closed DEDUP_SKIPPED; game-authored matches remain 17.
+- Evidence - 204 bytes exactly match COM_10/30/31.P +0x0122; the caller, 31-instruction decode, RTS, file inventory hash and separate COM_22 operand variant were verified.
+- Next - Check the dated logs for COM_32.P +0x0224 before dispatch; retain unknown ownership and do not decompile the alias.

@@ -5420,6 +5420,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_32.P:[0x122,extent-pending)": {
+      "approach": "Verify exact 204-byte body/hash, caller, calls/RTS and inventory against screened COM_10/31/30 aliases; reuse prior 26-body/31-signature scan and keep COM_22 operand variant separate",
+      "at": "2026-11-29T04:32:11-05:00",
+      "attempt_id": "20261129-com32-0122-luna6m-01",
+      "canonical_target_sha256": "b70bc2185edf70cdcfbae5d6ec83e651f3f0df3364b04cd196caf62bd1e6d903",
+      "claimed_at": "2026-11-29T04:31:30-05:00",
+      "dedup_key": "5d61e6ef94373c852340e2477410758a9b21d652f61702883e570e7d3bb97366",
+      "event": "CLOSE",
+      "evidence": "Lead Capstone and GPT-6 Luna medium helper independently verified COM_32.P [0x122,0x1EE), 204 bytes, SHA-256 b70bc2185edf70cdcfbae5d6ec83e651f3f0df3364b04cd196caf62bd1e6d903; exact byte aliases are COM_10/30/31.P +0x122. COM_32 file length 48,384 and full SHA-256 match inventory. Caller +0x0040 is BSR.W to +0x0122; Capstone decodes 31 instructions ending RTS +0x01EC. COM_22 has a separately logged operand variant and is not byte-identical. Prior exact-body/signature survey applies. No new ownership evidence; zero parks.",
+      "evidence_digest": "fab26be971429f8f73d5a78f15730fc555f934f7d01da7e541a0b8c356ba1a8c",
+      "function_id": "COM_32.P:[0x122,extent-pending)",
+      "hypothesis": "com32-0122-shared-com-initializer-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",

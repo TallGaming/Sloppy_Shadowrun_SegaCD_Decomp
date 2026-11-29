@@ -2,7 +2,7 @@
 
 ## Current checkpoint
 
-The dated ledger and [agent.md](../agent.md) track the current function-matching exercise. On 2026-11-27 sixteen post-pilot functions passed the static integrated gate; the latest is `SRUN_X.P [0x1D8,0x292)`, a 186-byte session initializer, following `SRUN_X.P [0x1A6,0x1C4)`, a 30-byte startup gate service. The adjacent `SRUN_X.P [0x1C4,0x1D8)` is withheld: its 20-byte Word-RAM clear and complete six-instruction sequence recur in COM_10..COM_74, `SRUN_A.P+0x4A7C`, `SRUN_M.PRG+0x334/+0x608A` and `SRUN_X.P+0x31EE`. The five `SRUN_S.PRG` units are `[0x0166,0x18C)`, `[0x0216,0x238)`, `[0x0314,0x386)`, `[0x12D2,0x13A6)` and `[0x13A6,0x13F0)`; `[0x18C,0x19E)` is withheld because its complete clear-loop sequence is shared with `SRUN_M.PRG`. The four `SRUN_M.PRG` units are `[0x220,0x2D8)`, `[0x310,0x348)`, `[0x436,0x458)` and `[0x458,0x4F2)`. The adjacent `SRUN_A.P [0x1E78,0x1ED6)` transition routine is withheld because its instruction template recurs in 32 overlays and `SRUN_M.PRG`.
+The dated ledger and [agent.md](../agent.md) track the current function-matching exercise. As of 2026-11-29, seventeen post-pilot functions have passed the static integrated gate. The generated direct-call queue contains 948 entries; recent COM overlay candidates are being screened for exact duplicates while ownership remains unresolved. The adjacent `SRUN_X.P [0x1C4,0x1D8)` is withheld: its 20-byte Word-RAM clear and complete six-instruction sequence recur in COM_10..COM_74, `SRUN_A.P+0x4A7C`, `SRUN_M.PRG+0x334/+0x608A` and `SRUN_X.P+0x31EE`. The five `SRUN_S.PRG` units are `[0x0166,0x18C)`, `[0x0216,0x238)`, `[0x0314,0x386)`, `[0x12D2,0x13A6)` and `[0x13A6,0x13F0)`; `[0x18C,0x19E)` is withheld because its complete clear-loop sequence is shared with `SRUN_M.PRG`. The four `SRUN_M.PRG` units are `[0x220,0x2D8)`, `[0x310,0x348)`, `[0x436,0x458)` and `[0x458,0x4F2)`. The adjacent `SRUN_A.P [0x1E78,0x1ED6)` transition routine is withheld because its instruction template recurs in 32 overlays and `SRUN_M.PRG`.
 
 Runtime tracing corrected the SRUN_S load mapping: the exact 16 KiB image is at Sub Program-RAM `$010000`, not `$000000`, after Genesis Plus GX's 16-bit word swap. The bounded natural run entered `$010000` at frame 892, `$010314` at 1091 and `$0112D2` at 18895; the `$0113A6` cold-path tile expander was not reached and remains runtime-unobserved. Static exactness for `[0x13A6,0x13F0)` is unchanged. The following paragraph records the foundational milestone and earlier library audit.
 
@@ -10,7 +10,7 @@ Full static and natural runtime gates are committed as `551ddd6`, with verified 
 
 ## Queue — exactly three tasks
 
-1. Check dated logs and claim COM_32.P:[0x122,extent-pending) in the shared helper checkout; caller is +0x0040.
+1. Check dated logs and claim COM_32.P:[0x224,extent-pending) in the shared helper checkout; callers are +0x004C, +0x016C, +0x2D78, +0x2D7C, +0x2D80, +0x2D84, +0x2D9E and +0x2DC2.
 2. Continue the generated direct-call queue in priority order, reusing exact-alias evidence and preserving unknown or suspected vendor code until new provenance evidence changes ownership.
 3. For each close, update the queue journal, dated ledger, STATUS, STUCK, HANDOFF and exactly three PROGRESS lines; commit, verify a full-history bundle, import it into the canonical checkout, then verify both copies are synchronized.
 
