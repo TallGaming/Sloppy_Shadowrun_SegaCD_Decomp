@@ -529,3 +529,6 @@ Alias disposition (2026-11-29): `COM_23.P [0x8942,0x8958)` is byte-identical to 
 ## 2026-11-29 - COM_23 +0x8958 suspected shared Z80 support (park 1)
 
 The 62-byte routine requests the Z80 bus at `$A11100`, waits for readiness, copies 8 bytes from `$FF89C4` then 0x1FF8 bytes from `$220000` to `$A00000`, and returns. Exact body only in COM_23/COM_24; aligned signature at 43 starts across COM/SRUN. This suggests common support code, but supplier ownership is unconfirmed. Preserve without decompilation; retry only with attributable source/supplier or materially new runtime/caller evidence.
+
+
+Alias disposition (2026-11-29): `COM_23.P [0x8996,0x89C4)` is byte-identical to the screened Z80-reset helper at COM_22.P `[0x90A8,0x90D6)` and SRUN_A.P `[0x4E34,0x4E62)` (46 bytes; SHA-256 `98c74709841519ed62f56d575bf4691d8c0898fcb94cdd8a6aa3231f5f422170`). Caller +0x8960 is JSR(PC). Attempt `20261129-com23-8996-luna6m-01` closed `DEDUP_SKIPPED` with zero parks; ownership remains unresolved.

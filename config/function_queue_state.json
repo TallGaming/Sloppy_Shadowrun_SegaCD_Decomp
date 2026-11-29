@@ -3948,6 +3948,29 @@
       "result": "PARTIAL",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_23.P:[0x8996,extent-pending)": {
+      "approach": "Verify provisional window, caller and inventory; disassemble from +0x8996 to true boundary; compare exact bytes and aligned signature across verified executable inputs",
+      "at": "2026-11-29T00:59:18-05:00",
+      "attempt_id": "20261129-com23-8996-luna6m-01",
+      "canonical_target_sha256": "1ec3a8c8bb3cabc65ee79af4e4e3fa659ec410d2bafcbdeb73458ed18b001259",
+      "claimed_at": "2026-11-29T00:58:29-05:00",
+      "dedup_key": "a76309c3c981fdca2d87633358a735c73145428044526d29f4a8df1f921a7a68",
+      "event": "CLOSE",
+      "evidence": "Boundary [0x8996,0x89C4), 46 bytes, SHA-256 98c74709841519ed62f56d575bf4691d8c0898fcb94cdd8a6aa3231f5f422170, is byte-identical to previously screened COM_22.P [0x90A8,0x90D6) in attempt 20261128-com22-90a8-luna6m-01 and SRUN_A.P [0x4E34,0x4E62); prior full scan covers all 46 inventory inputs. Caller +0x8960 is JSR(PC). The helper masks/resets Z80 at $A11200, waits through NOPs, releases with $0100 and RTS +0x89C2. Lead independently confirms alias equality and all 46 input lengths/hashes. No new ownership evidence; DEDUP_SKIPPED, zero parks; preserve without decompilation.",
+      "evidence_digest": "13dcb2ac43a27d96d76d2faf3c9176b9ded55a8bfb36acca0e2c765a863312f7",
+      "function_id": "COM_23.P:[0x8996,extent-pending)",
+      "hypothesis": "com23-8996-direct-entry-source-attribution",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "COM_23.P:[0xAC,extent-pending)": {
       "approach": "Verify 28-byte extent, three callers, exact overlays and inventory; compare aligned full-instruction signatures without decompiling",
       "at": "2026-11-28T23:53:15-05:00",
