@@ -10,7 +10,7 @@ Full static and natural runtime gates are committed as `551ddd6`, with verified 
 
 ## Queue — exactly three tasks
 
-1. Check dated logs and claim `COM_24.P:[0x3F7C,extent-pending)` in the shared helper checkout; caller is +0x3F56.
+1. Check dated logs and claim `COM_24.P:[0x88C4,extent-pending)` in the shared helper checkout; callers are +0x0072 and +0x350A.
 2. Continue the generated direct-call queue in priority order, reusing exact-alias evidence and preserving unknown or suspected vendor code until new provenance evidence changes ownership.
 3. For each close, update the queue journal, dated ledger, STATUS, STUCK, HANDOFF and exactly three PROGRESS lines; commit, verify a full-history bundle, import it into the canonical checkout, then verify both copies are synchronized.
 
@@ -661,3 +661,7 @@ COM_21.P +0x0224 was closed as DEDUP_SKIPPED with zero parks. Its 30-byte range 
 ## 2026-11-29 queue follow-up - COM_24 +3F36
 
 `COM_24.P [0x3F36,0x3F7C)` is byte-identical to the previously screened `COM_23.P [0x3F36,0x3F7C)` 70-byte table walker (SHA-256 `034498408f9fa82830336b0b43d09d162c68b0b6f15e953a2b250064b7b99395`). The prior exact scan included COM_24; its full 18-instruction-size signature appears at 43 starts including SRUN_A/M/X. Caller +0x3F28 is BSR.W. It closed `DEDUP_SKIPPED` with zero parks. Next: `COM_24.P +0x3F7C` (caller +0x3F56); check dated logs before claiming.
+
+## 2026-11-29 queue follow-up - COM_24 +3F84
+
+`COM_24.P [0x3F84,0x4078)` is byte-identical to the previously screened `COM_23.P [0x3F84,0x4078)` 244-byte object-record renderer (SHA-256 `f91bb17b3705fb17cdc3a3a6cd2714b55ac00f78ecf13999262710c1fdca65a5`). The full-body and aligned-signature scan already included COM_24 and found only COM_23/24 copies; caller +0x3F14 is BSR.W to +0x3F84. Lead and GPT-6 Luna medium independently verified the body, caller, and all 46 executable inventory hashes/lengths. No new authorship evidence; it closed `DEDUP_SKIPPED` with zero parks. Ownership remains unresolved. Next: `COM_24.P +0x88C4` (callers +0x0072/+0x350A); check dated logs before claiming.
