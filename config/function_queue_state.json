@@ -2081,6 +2081,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_14.P:[0x3874,extent-pending)": {
+      "approach": "Verify the known 358-byte extent and prior shared aliases, caller and control-flow exits; reuse prior scan",
+      "at": "2026-11-28T20:50:58-05:00",
+      "attempt_id": "20261128-com14-3874-luna6m-01",
+      "canonical_target_sha256": "fe88380ae6af2f3cf751b47fb5969d811e0c3e6dfbe3c7178aeac171c3c8c370",
+      "claimed_at": "2026-11-28T20:49:44-05:00",
+      "dedup_key": "9d9c2a52bb799b3193d14a084501cf0c175ae484399c6df049be05f769bad8e6",
+      "event": "CLOSE",
+      "evidence": "Verified corrected [0x3874,0x39DA), 358 bytes, SHA-256 fe88380ae6af2f3cf751b47fb5969d811e0c3e6dfbe3c7178aeac171c3c8c370; exact alias of COM_10/11/12/13.P same range, SRUN_A.P [0x4BBC,0x4D22), SRUN_M.PRG +0x61CA, and SRUN_X.P +0x332E. All eight inventory lengths/hashes match. Capstone decodes 107 instructions; RTS exits +0x38B6/+0x3904/+0x39D8; branches remain in extent, including +0x39D4 to RTS +0x39D8. Caller +0x3804 is BSR.W. Prior 34-copy scan reused; ownership/supplier unresolved; preserve without source edit or decompilation. Zero parks.",
+      "evidence_digest": "0030669592238338e7742c4f9c49e919c3a7f3aedf50ead4bb4fab3ecfe5622b",
+      "function_id": "COM_14.P:[0x3874,extent-pending)",
+      "hypothesis": "com14-3874-exact-shared-dispatch-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",

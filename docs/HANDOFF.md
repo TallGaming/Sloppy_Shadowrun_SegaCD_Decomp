@@ -10,9 +10,9 @@ Full static and natural runtime gates are committed as `551ddd6`, with verified 
 
 ## Queue — exactly three tasks
 
-1. Review `COM_14.P:[0x386C,extent-pending)` after checking dated logs; claim it in the shared helper checkout. Queue evidence lists caller +0x3846; ownership is unknown.
-2. Continue ownership triage for unknown/shared candidates using only new evidence; preserve suspected vendor or unattributed bytes and do not decompile them. Reuse prior scans when exact aliases are already established.
-3. For every close, update the queue journal, dated ledger, STATUS, STUCK, HANDOFF and the three-line PROGRESS entry; checkpoint and verify a full-history bundle, import it into the canonical checkout, then sync the state back to the shared helper checkout. Run build/reintegration gates only for an actual MATCH or when the workflow requires them.
+1. Check dated logs and claim `COM_14.P:[0x3B40,extent-pending)` in the shared helper checkout; listed callers are +0x00B6, +0x0102 and +0x017C.
+2. Continue the generated direct-call queue in priority order, reusing exact-alias evidence and preserving unknown or suspected vendor code until new provenance evidence changes ownership.
+3. For each close, update the queue journal, dated ledger, STATUS, STUCK, HANDOFF and exactly three PROGRESS lines; commit, verify a full-history bundle, import it into the canonical checkout, then verify both copies are synchronized.
 
 ## Fixed paths
 
@@ -218,3 +218,8 @@ COM_12.P +0x2F7C was closed as DEDUP_SKIPPED with zero parks. Its 12-byte range 
 ## 2026-11-28 queue follow-up
 
 COM_14.P +0x386C was closed as DEDUP_SKIPPED with zero parks. Its 8-byte range [0x386C,0x3874) matches COM_10/11/12/13.P at +0x386C and SRUN_A.P [0x4BB4,0x4BBC); the BSR.W caller is +0x3846 and RTS is +0x3872. The prior COM_13 attempt established the exact helper; no broad scan was repeated. The helper verification preceded the formal queue claim, so the ledger records the sequencing deviation and charges no attempt budget. Next candidate: COM_14.P +0x3874; check all dated logs and claim it in the shared helper checkout.
+
+
+## 2026-11-28 queue follow-up
+
+COM_14.P +0x3874 was closed as DEDUP_SKIPPED with zero parks. The corrected 358-byte range [0x3874,0x39DA) is byte-identical to COM_10/11/12/13.P and the previously screened SRUN_A.P, SRUN_M.PRG and SRUN_X.P copies; its SHA-256 is fe88380ae6af2f3cf751b47fb5969d811e0c3e6dfbe3c7178aeac171c3c8c370. Caller +0x3804 is BSR.W, and the three RTS exits and internal branches were verified. The prior 34-copy scan was reused. Next candidate: COM_14.P +0x3B40.

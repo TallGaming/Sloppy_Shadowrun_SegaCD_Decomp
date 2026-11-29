@@ -338,3 +338,6 @@ COM_14.P [0x3826,0x386C) is an exact 70-byte alias of the screened COM_10.P, COM
 
 
 COM_14.P [0x386C,0x3874) is an exact 8-byte alias of the screened COM_10.P, COM_11.P, COM_12.P, COM_13.P and SRUN_A.P [0x4BB4,0x4BBC) helper (SHA-256 `c3c51615b67c32fa876738af542bafc1d0ba89fdf67439ba24fa36a8f404213b`). Caller +0x3846 is BSR.W; MOVE.B d2,(a1,d3.w), MOVE.B d3,d2, then RTS +0x3872. Attempt `20261128-com14-386c-luna6m-01` closed `DEDUP_SKIPPED`; game-authored match count remains 17 and park count remains zero. The helper verification preceded the formal claim; the deviation is recorded and no budget was charged. Ownership unresolved; preserve bytes without decompilation.
+
+
+COM_14.P [0x3874,0x39DA) is an exact 358-byte alias of the screened COM_10.P, COM_11.P, COM_12.P, COM_13.P, SRUN_A.P [0x4BBC,0x4D22), SRUN_M.PRG +0x61CA and SRUN_X.P +0x332E routine (SHA-256 `fe88380ae6af2f3cf751b47fb5969d811e0c3e6dfbe3c7178aeac171c3c8c370`). Caller +0x3804 is BSR.W; Capstone decodes 107 instructions with RTS exits +0x38B6/+0x3904/+0x39D8 and in-range branches. Attempt `20261128-com14-3874-luna6m-01` closed `DEDUP_SKIPPED`; game-authored match count remains 17 and park count remains zero. All eight inventory hashes/lengths match. Supplier remains unresolved; preserve bytes without decompilation.
