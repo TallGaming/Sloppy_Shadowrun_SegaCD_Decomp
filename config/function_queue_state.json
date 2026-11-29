@@ -3511,6 +3511,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_22.P:[0x906A,extent-pending)": {
+      "approach": "Verify known 62-byte extent, exact COM aliases, caller/internal transfers, polling loop and inventory; reuse prior scan",
+      "at": "2026-11-28T23:46:52-05:00",
+      "attempt_id": "20261128-com22-906a-luna6m-01",
+      "canonical_target_sha256": "3361b39047fb909035795c2a957671058f2d2a46565e302ee7553656f2f9a011",
+      "claimed_at": "2026-11-28T23:46:31-05:00",
+      "dedup_key": "f00094e720ca6e8f11a1962e541a25a2201464de9e7aa6e4b304b989370a39c0",
+      "event": "CLOSE",
+      "evidence": "Lead Capstone and GPT-6 Luna medium helper independently verify exact [0x906A,0x90A8) 62-byte body, SHA-256 3361b39047fb909035795c2a957671058f2d2a46565e302ee7553656f2f9a011, equal to COM_10/11/12/13/14/20/21 at +0x906A. All 46 executable inventory lengths/hashes agree. Caller +0x9054 is JSR(PC); internal JSR +0x9072 targets +0x90A8; BTST +0x9076/BNE +0x907E polls the Z80 bus; two DBRA loops copy 8 bytes to $A00000 and $1FF8 bytes to $A00008; RTS +0x90A6 ends the body. SRUN_A/M/X evidence is aligned-signature-only, not exact bytes. Ownership remains unresolved; no source edits or decompilation. Zero parks.",
+      "evidence_digest": "c66469230fb4a33d987143336b8ae1c96de262dc880740f7f6f1ad2e538af729",
+      "function_id": "COM_22.P:[0x906A,extent-pending)",
+      "hypothesis": "com22-906a-exact-com-overlay-z80-loader-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",
