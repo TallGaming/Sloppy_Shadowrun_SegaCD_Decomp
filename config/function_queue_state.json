@@ -3557,6 +3557,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_23.P:[0xAC,extent-pending)": {
+      "approach": "Verify 28-byte extent, three callers, exact overlays and inventory; compare aligned full-instruction signatures without decompiling",
+      "at": "2026-11-28T23:53:15-05:00",
+      "attempt_id": "20261128-com23-00ac-luna6m-01",
+      "canonical_target_sha256": "3efb3c1c7adb8b7eda6c5fc7ba88aaef82dd9b472562485e1249b1463733f980",
+      "claimed_at": "2026-11-28T23:52:26-05:00",
+      "dedup_key": "03d8a12b3a18132018d6c883974241af65e7ea0b573e2b9c8d351d726fa876b4",
+      "event": "CLOSE",
+      "evidence": "Lead Capstone and GPT-6 Luna medium helper independently verify [0x00AC,0x00C8), 28 bytes, SHA-256 3efb3c1c7adb8b7eda6c5fc7ba88aaef82dd9b472562485e1249b1463733f980. All 46 executable inventory lengths/hashes agree. Callers +0x0054 JSR(PC), +0x0132 BSR.W and +0x353C BSR.W reach entry. Routine copies 128 bytes from $200000 to $FFB852, clears the first word, and returns at +0x00C6. Exact body occurs in COM_23.P and COM_24.P only; seven-instruction mnemonic/size signature occurs at nine aligned starts (those two plus COM_42/43/44/53/54 +0xAC and COM_68.P +0xEA). Behavior could be game initialization, but no authored source or attribution confirms ownership. PARTIAL: extent and mismatch scope are established, but no source-level match. Preserve without decompilation; one park.",
+      "evidence_digest": "c3edfa49f1d3760551d3155f1d63a5dd3792e770d25e62082a435329d9877c60",
+      "function_id": "COM_23.P:[0xAC,extent-pending)",
+      "hypothesis": "com23-00ac-copy-clear-helper-provenance",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "PARTIAL",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",

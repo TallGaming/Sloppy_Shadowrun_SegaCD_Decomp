@@ -1056,3 +1056,8 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State - `COM_22.P [0x90A8,0x90D6)` closed `DEDUP_SKIPPED`; park count remains zero for this identity; game-authored matched count remains 17.
 - Evidence - Exact 46-byte alias of COM_10/11/12/13/14/20/21 and SRUN_A.P +0x4E34; all 46 inventories, caller and RTS verified by lead and helper.
 - Next - Claim `COM_23.P +0x00AC`; ownership remains unknown and no decompilation was performed.
+
+## 2026-11-28 - COM_23 copy-clear initializer at +00AC
+- State - `COM_23.P [0x00AC,0x00C8)` closed `PARTIAL`; park count is now one; game-authored matched count remains 17.
+- Evidence - 28 bytes copy 128 bytes from $200000 to $FFB852 and clear the first word; exact body at COM_23/COM_24 +0xAC, aligned size signature at nine starts; no authorship evidence.
+- Next - Claim `COM_23.P +0x00C8`; revisit this partial only with new attributable source or runtime/caller evidence.

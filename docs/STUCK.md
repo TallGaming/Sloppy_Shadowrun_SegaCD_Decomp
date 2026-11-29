@@ -435,3 +435,8 @@ This is an exact 62-byte alias of the screened COM overlay loader routine. SRUN_
 ## 2026-11-28 - COM_22 +0x90A8 reset-helper attribution unresolved
 
 This is an exact 46-byte alias of the screened COM reset helper and SRUN_A.P [0x4E34,0x4E62). It is `DEDUP_SKIPPED`, not a game-authored match; ownership remains unresolved. Revisit only with attributable source/supplier or materially new runtime/caller evidence; retain bytes unchanged.
+
+
+## 2026-11-28 - COM_23 +0x00AC source attribution pending (park 1)
+
+The verified 28-byte copy-and-clear helper occurs exactly in COM_23.P and COM_24.P; its aligned instruction-size signature appears nine times. No human-readable source match or attributable supplier was found. Do not repeat the aligned scan without new evidence. Retry on attributable source/supplier or materially new runtime/caller evidence; preserve the bytes pending that evidence.
