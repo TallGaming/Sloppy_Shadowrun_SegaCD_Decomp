@@ -999,3 +999,8 @@ COM_35.P [0x2F7C,0x2F88) is a 12-byte exact alias of the screened VBlank poll he
 ## 2026-11-29 queue follow-up - COM_35 +325C
 
 COM_35.P [0x325C,0x3296) is a 58-byte exact alias of the screened seed-mix helper (SHA-256 2de0ba7f7cbb89d45ab190666f4e3ccaf3aef7bc3047053d97aedc0b0514bc9b), matching COM_10/30/31/33/34.P and SRUN_A.P [0x45A4,0x45DE). COM_35 inventory length and full hash match. Caller +0x3BC6 is BSR.W. Eighteen instructions save D1, mix/fallback-seed the $FFC418 value with shifts/adds and $FFC3F4, store the state, restore D1, and return at +0x3294. The prior scan found 35 exact bodies. No new ownership evidence; DEDUP_SKIPPED, zero parks. Next: COM_35.P +0x3784 (caller +0x008C); check dated logs before claiming.
+
+
+## 2026-11-29 queue follow-up - COM_35 +3784
+
+COM_35.P [0x3784,0x3826) is a 162-byte exact alias of the screened state dispatcher (SHA-256 65782d870b5b6d50e4343cf56b4e609700a417487833f967d503032bb420d136), matching COM_10/30/31/33/34.P. COM_35 inventory length and full hash match. Caller +0x008C is JSR(PC). The 37-instruction body has RTS exits +0x3796/+0x3824, internal BSRs to +0x3874/+0x3826, DBRA +0x3814 to +0x37EE and internal conditional branches. The prior scan found 34 exact bodies/signatures, including SRUN_A/M/X. No new ownership evidence; DEDUP_SKIPPED, zero parks. Next: COM_35.P +0x3826 (caller +0x3818); check dated logs before claiming.

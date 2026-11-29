@@ -884,3 +884,6 @@ Alias disposition (2026-11-29): COM_35.P [0x2F7C,0x2F88) exactly matches the 12-
 
 
 Alias disposition (2026-11-29): COM_35.P [0x325C,0x3296) exactly matches the 58-byte seed-mix helper (SHA-256 2de0ba7f7cbb89d45ab190666f4e3ccaf3aef7bc3047053d97aedc0b0514bc9b), including SRUN_A.P [0x45A4,0x45DE). Caller +0x3BC6 is BSR.W; eighteen instructions mix/fallback-seed $FFC418 and RTS +0x3294. GPT-6 Luna medium attempt 20261129-com35-325c-luna6m-01 closed DEDUP_SKIPPED with zero parks; ownership remains unresolved.
+
+
+Alias disposition (2026-11-29): COM_35.P [0x3784,0x3826) exactly matches the 162-byte screened state dispatcher (SHA-256 65782d870b5b6d50e4343cf56b4e609700a417487833f967d503032bb420d136), matching COM_10/30/31/33/34.P. Caller +0x008C is JSR(PC); branch/DBRA flow, BSR targets +0x3874/+0x3826 and RTS exits +0x3796/+0x3824 were verified. GPT-6 Luna medium attempt 20261129-com35-3784-luna6m-01 closed DEDUP_SKIPPED with zero parks; ownership remains unresolved.
