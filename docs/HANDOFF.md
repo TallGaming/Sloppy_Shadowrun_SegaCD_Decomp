@@ -10,7 +10,7 @@ Full static and natural runtime gates are committed as `551ddd6`, with verified 
 
 ## Queue — exactly three tasks
 
-1. Check dated logs and claim `COM_24.P:[0x2FE6,extent-pending)` in the shared helper checkout; callers are +0x00C8/+0x013A.
+1. Check dated logs and claim `COM_24.P:[0x3010,extent-pending)` in the shared helper checkout; caller is +0x0068.
 2. Continue the generated direct-call queue in priority order, reusing exact-alias evidence and preserving unknown or suspected vendor code until new provenance evidence changes ownership.
 3. For each close, update the queue journal, dated ledger, STATUS, STUCK, HANDOFF and exactly three PROGRESS lines; commit, verify a full-history bundle, import it into the canonical checkout, then verify both copies are synchronized.
 
@@ -629,3 +629,7 @@ COM_21.P +0x0224 was closed as DEDUP_SKIPPED with zero parks. Its 30-byte range 
 ## 2026-11-29 queue follow-up - COM_24 +1824
 
 `COM_24.P [0x1824,0x1858)` is byte-identical to the previously screened `COM_23.P [0x1824,0x1858)` routine (52 bytes, SHA-256 `fc7dffc03004d13f836bc167e9d421575243413dce7158c765772d2966c08eef`). The prior 43-start aligned scan included COM_24; caller +0x0064 is JSR(PC). The two RTS exits are +0x182E/+0x1856, and the indirect jump table starts at +0x1858 outside the function. It closed `DEDUP_SKIPPED` with zero parks. Next: `COM_24.P +0x2FE6` (callers +0x00C8/+0x013A); check dated logs before claiming.
+
+## 2026-11-29 queue follow-up - COM_24 +2FE6
+
+`COM_24.P [0x2FE6,0x3010)` is byte-identical to the previously screened `COM_23.P [0x2FE6,0x3010)` routine (42 bytes, SHA-256 `6ab0d8b1f7865be6cdb6dbbe6cd481f2c682ab4dcb447abc06a99c77d6eaf481`). The prior scan found the same 11-instruction body in COM_23/24 and six other overlays; callers +0x00C8/+0x013A are BSR.W. It closed `DEDUP_SKIPPED` with zero parks. Next: `COM_24.P +0x3010` (caller +0x0068); check dated logs before claiming.

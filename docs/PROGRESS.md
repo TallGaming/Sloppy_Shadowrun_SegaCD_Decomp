@@ -1210,3 +1210,8 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State - `COM_24.P [0x1824,0x1858)` closed `DEDUP_SKIPPED`; zero parks; game-authored matched count remains 17.
 - Evidence - 52-byte body SHA-256 `fc7dffc03004d13f836bc167e9d421575243413dce7158c765772d2966c08eef` exactly matches COM_23 +0x1824 attempt `20261129-com23-1824-luna6m-01`; prior 43-start signature scan included COM_24. Caller +0x0064 and both RTS exits verified; the jump table begins at +0x1858 outside the function. All 46 inventory hashes/lengths match.
 - Next - Check dated logs and claim `COM_24.P +0x2FE6` (callers +0x00C8/+0x013A); catalog has 948 entries and 17 accepted match entries.
+
+## 2026-11-29 - COM_24 +2FE6 overlay alias
+- State - `COM_24.P [0x2FE6,0x3010)` closed `DEDUP_SKIPPED`; zero parks; game-authored matched count remains 17.
+- Evidence - 42-byte body SHA-256 `6ab0d8b1f7865be6cdb6dbbe6cd481f2c682ab4dcb447abc06a99c77d6eaf481` exactly matches COM_23 +0x2FE6 attempt `20261129-com23-2fe6-luna6m-01`; prior scan found the same body at eight locations. Both callers and all 46 inventory hashes/lengths verified.
+- Next - Check dated logs and claim `COM_24.P +0x3010` (caller +0x0068); candidate catalog has 948 entries and 17 accepted match entries.
