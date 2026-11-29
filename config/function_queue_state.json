@@ -4178,6 +4178,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_24.P:[0x34A8,extent-pending)": {
+      "approach": "Verify exact eight-byte body/hash and caller against prior COM_23 +0x34A8 scan; reuse prior eight-overlay exact-copy evidence",
+      "at": "2026-11-29T01:27:56-05:00",
+      "attempt_id": "20261129-com24-34a8-luna6m-01",
+      "canonical_target_sha256": "7ed9e4f6cd7021a551b5829ed08b75ecc23e1a1f40bd3232fe058f7954e4cc9d",
+      "claimed_at": "2026-11-29T01:27:26-05:00",
+      "dedup_key": "6acc38f1d8767176fae30f0e04f1af53a4a2785c5d7ddefa43f49a9579c0f4d1",
+      "event": "CLOSE",
+      "evidence": "Lead Capstone and GPT-6 Luna medium helper independently verify COM_24.P [0x34A8,0x34B0), eight bytes, SHA-256 7ed9e4f6cd7021a551b5829ed08b75ecc23e1a1f40bd3232fe058f7954e4cc9d, byte-identical to COM_23.P [0x34A8,0x34B0) screened in attempt 20261129-com23-34a8-luna6m-01. Prior exact-body scan found eight COM overlay copies including COM_24; its 1,920-start instruction-size-only scan is not attributable and was not repeated. Caller +0x000E is JSR(PC). Body is MOVE.L #$B200,D0; RTS. All 46 executable inventory lengths/hashes validate. No new ownership/source evidence; DEDUP_SKIPPED, zero parks. Preserve bytes; no broad scan/decompilation.",
+      "evidence_digest": "4a89b51066833497a96406f64d580856bea3420793661ee893eeeb5ff3045e98",
+      "function_id": "COM_24.P:[0x34A8,extent-pending)",
+      "hypothesis": "com24-34a8-constant-return-alias",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "COM_24.P:[0xAC,extent-pending)": {
       "approach": "Check prior COM_23 +0x00AC screening; verify actual COM_24 extent/hash, callers and all inventory hashes; reuse prior exact/signature scan",
       "at": "2026-11-29T01:01:37-05:00",
