@@ -4040,6 +4040,29 @@
       "result": "PARTIAL",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_24.P:[0xAC,extent-pending)": {
+      "approach": "Check prior COM_23 +0x00AC screening; verify actual COM_24 extent/hash, callers and all inventory hashes; reuse prior exact/signature scan",
+      "at": "2026-11-29T01:01:37-05:00",
+      "attempt_id": "20261129-com24-00ac-luna6m-01",
+      "canonical_target_sha256": "3efb3c1c7adb8b7eda6c5fc7ba88aaef82dd9b472562485e1249b1463733f980",
+      "claimed_at": "2026-11-29T01:00:56-05:00",
+      "dedup_key": "f2c3bdd65657e4839a3ef851f4ae80484254bef3f4a3245306b7492f9d549dba",
+      "event": "CLOSE",
+      "evidence": "Verified COM_24.P [0x00AC,0x00C8), 28 bytes, SHA-256 3efb3c1c7adb8b7eda6c5fc7ba88aaef82dd9b472562485e1249b1463733f980, byte-identical to COM_23.P [0x00AC,0x00C8) already screened in attempt 20261128-com23-00ac-luna6m-01. Prior scan found exact copies at COM_23/24/42/43/44/53/54 and a nine-location aligned signature; no new attribution. Callers +0x0054 JSR(PC), +0x0132/+0x353C BSR.W verified; all 46 inventory lengths/hashes validate. DEDUP_SKIPPED, zero parks; preserve bytes.",
+      "evidence_digest": "51d51e47262217bd71ff939f7339159b0c23b17ff76eb482d5813b672f84fcf2",
+      "function_id": "COM_24.P:[0xAC,extent-pending)",
+      "hypothesis": "com24-00ac-alias-dedup",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
+      "result": "DEDUP_SKIPPED",
+      "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
     "SRUN_A.P:[0x1910,extent-pending)": {
       "approach": "RTS-bounded extent; exact-byte and full mnemonic-size scan across all 46 executable modules",
       "at": "2026-11-28T13:24:41-05:00",

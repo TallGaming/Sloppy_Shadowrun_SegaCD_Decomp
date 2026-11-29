@@ -532,3 +532,6 @@ The 62-byte routine requests the Z80 bus at `$A11100`, waits for readiness, copi
 
 
 Alias disposition (2026-11-29): `COM_23.P [0x8996,0x89C4)` is byte-identical to the screened Z80-reset helper at COM_22.P `[0x90A8,0x90D6)` and SRUN_A.P `[0x4E34,0x4E62)` (46 bytes; SHA-256 `98c74709841519ed62f56d575bf4691d8c0898fcb94cdd8a6aa3231f5f422170`). Caller +0x8960 is JSR(PC). Attempt `20261129-com23-8996-luna6m-01` closed `DEDUP_SKIPPED` with zero parks; ownership remains unresolved.
+
+
+Alias disposition (2026-11-29): `COM_24.P [0x00AC,0x00C8)` is byte-identical to COM_23.P `[0x00AC,0x00C8)` (28 bytes; SHA-256 `3efb3c1c7adb8b7eda6c5fc7ba88aaef82dd9b472562485e1249b1463733f980`), screened in `20261128-com23-00ac-luna6m-01`. Callers +0x0054/+0x0132/+0x353C confirmed. Attempt `20261129-com24-00ac-luna6m-01` closed `DEDUP_SKIPPED` with zero parks; ownership remains unresolved.

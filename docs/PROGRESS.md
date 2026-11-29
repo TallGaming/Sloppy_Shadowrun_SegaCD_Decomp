@@ -1173,3 +1173,9 @@ Next: continue the remaining SRUN_X queue; natural `$0113A6` reachability remain
 - State - `COM_23.P [0x8996,0x89C4)` closed `DEDUP_SKIPPED`; zero parks; game-authored matched count remains 17.
 - Evidence - 46-byte Z80 reset helper is byte-identical to screened COM_22 +0x90A8 and SRUN_A +0x4E34; caller +0x8960 verified; no new ownership evidence.
 - Next - Check dated logs and claim `COM_24.P +0x00AC` (callers +0x0054/+0x0132/+0x353C); revisit the alias only with attributable supplier/source evidence.
+
+
+## 2026-11-29 - COM_24 helper alias at +00AC
+- State - `COM_24.P [0x00AC,0x00C8)` closed `DEDUP_SKIPPED`; zero parks; game-authored matched count remains 17.
+- Evidence - 28-byte body is exact with COM_23 +0x00AC in prior attempt `20261128-com23-00ac-luna6m-01`; three callers/all 46 inventory entries rechecked; no new attribution.
+- Next - Check dated logs and claim `COM_24.P +0x00C8` (caller +0x0030); revisit the alias only with attributable source/supplier evidence.
