@@ -770,3 +770,6 @@ Alias disposition (2026-11-29): COM_33.P [0x2F7C,0x2F88) is byte-identical to th
 
 
 Alias disposition (2026-11-29): COM_33.P [0x325C,0x3296) is byte-identical to the screened 58-byte seed-mix helper in COM_31/32.P +0x325C and SRUN_A.P [0x45A4,0x45DE) (SHA-256 2de0ba7f7cbb89d45ab190666f4e3ccaf3aef7bc3047053d97aedc0b0514bc9b). Caller +0x3BC6 is BSR.W; RTS is +0x3294. Attempt 20261129-com33-325c-luna6m-01 closed DEDUP_SKIPPED with zero parks. Supplier ownership remains unresolved; no new provenance was found.
+
+
+Alias disposition (2026-11-29): COM_33.P [0x3784,0x3826) is byte-identical to the screened 162-byte COM body at +0x3784 and earlier exact SRUN_A.P +0x4ACC, SRUN_M.PRG +0x60DA, SRUN_X.P +0x323E locations (SHA-256 65782d870b5b6d50e4343cf56b4e609700a417487833f967d503032bb420d136). Caller +0x008C is JSR(PC); RTS exits +0x3796/+0x3824. Attempt 20261129-com33-3784-luna6m-01 closed DEDUP_SKIPPED with zero parks; supplier attribution remains unresolved.
