@@ -293,6 +293,13 @@
       "file": "SRUN_A.P",
       "start": "0x54d8",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x66ec",
+      "evidence": "src/units/srun_a_display_helper_66ca.asm",
+      "file": "SRUN_A.P",
+      "start": "0x66ca",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -827,7 +834,7 @@
     "algorithm_version": 2,
     "code_gaps": {
       "SRUN_A.P": {
-        "candidate_entries_added": 82,
+        "candidate_entries_added": 81,
         "even_offsets_scanned": 15069,
         "uncovered_bytes": 30564,
         "uncovered_intervals": 118
@@ -852,7 +859,7 @@
       }
     },
     "indexed_dispatch_sites": [],
-    "new_gap_candidates": 221,
+    "new_gap_candidates": 220,
     "new_pointer_candidates": 4760,
     "pointer_tables": [
       {
@@ -53836,7 +53843,7 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x630E,0x7DC2); clean terminal CFG [0x63A0,0x63C0), 32 bytes; heuristic candidate, boundary and ownership need review"
+        "unclaimed gap [0x630E,0x66CA); clean terminal CFG [0x63A0,0x63C0), 32 bytes; heuristic candidate, boundary and ownership need review"
       ],
       "file": "SRUN_A.P",
       "first_instruction": "lea",
@@ -53847,7 +53854,7 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x630E,0x7DC2); clean terminal CFG [0x6440,0x647E), 62 bytes; heuristic candidate, boundary and ownership need review"
+        "unclaimed gap [0x630E,0x66CA); clean terminal CFG [0x6440,0x647E), 62 bytes; heuristic candidate, boundary and ownership need review"
       ],
       "file": "SRUN_A.P",
       "first_instruction": "lea",
@@ -53858,7 +53865,7 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x630E,0x7DC2); clean terminal CFG [0x647E,0x64EC), 110 bytes; heuristic candidate, boundary and ownership need review"
+        "unclaimed gap [0x630E,0x66CA); clean terminal CFG [0x647E,0x64EC), 110 bytes; heuristic candidate, boundary and ownership need review"
       ],
       "file": "SRUN_A.P",
       "first_instruction": "move",
@@ -53869,7 +53876,7 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x630E,0x7DC2); clean terminal CFG [0x64EC,0x651A), 46 bytes; heuristic candidate, boundary and ownership need review"
+        "unclaimed gap [0x630E,0x66CA); clean terminal CFG [0x64EC,0x651A), 46 bytes; heuristic candidate, boundary and ownership need review"
       ],
       "file": "SRUN_A.P",
       "first_instruction": "lea",
@@ -53880,7 +53887,7 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x630E,0x7DC2); clean terminal CFG [0x65D2,0x661C), 74 bytes; heuristic candidate, boundary and ownership need review"
+        "unclaimed gap [0x630E,0x66CA); clean terminal CFG [0x65D2,0x661C), 74 bytes; heuristic candidate, boundary and ownership need review"
       ],
       "file": "SRUN_A.P",
       "first_instruction": "move",
@@ -53891,7 +53898,7 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x630E,0x7DC2); clean terminal CFG [0x661C,0x664E), 50 bytes; heuristic candidate, boundary and ownership need review"
+        "unclaimed gap [0x630E,0x66CA); clean terminal CFG [0x661C,0x664E), 50 bytes; heuristic candidate, boundary and ownership need review"
       ],
       "file": "SRUN_A.P",
       "first_instruction": "lea",
@@ -53902,7 +53909,7 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x630E,0x7DC2); clean terminal CFG [0x664E,0x6680), 50 bytes; heuristic candidate, boundary and ownership need review"
+        "unclaimed gap [0x630E,0x66CA); clean terminal CFG [0x664E,0x6680), 50 bytes; heuristic candidate, boundary and ownership need review"
       ],
       "file": "SRUN_A.P",
       "first_instruction": "lea",
@@ -53913,7 +53920,7 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x630E,0x7DC2); clean terminal CFG [0x6680,0x66CA), 74 bytes; heuristic candidate, boundary and ownership need review"
+        "unclaimed gap [0x630E,0x66CA); clean terminal CFG [0x6680,0x66CA), 74 bytes; heuristic candidate, boundary and ownership need review"
       ],
       "file": "SRUN_A.P",
       "first_instruction": "move",
@@ -53924,18 +53931,7 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x630E,0x7DC2); clean terminal CFG [0x66CA,0x66EC), 34 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "movem",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x66CA",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x630E,0x7DC2); clean terminal CFG [0x6774,0x67A2), 46 bytes; heuristic candidate, boundary and ownership need review"
+        "unclaimed gap [0x66EC,0x7DC2); clean terminal CFG [0x6774,0x67A2), 46 bytes; heuristic candidate, boundary and ownership need review"
       ],
       "file": "SRUN_A.P",
       "first_instruction": "lea",
