@@ -790,6 +790,13 @@
       "file": "SRUN_X.P",
       "start": "0x3494",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x3acc",
+      "evidence": "src/units/srun_x_scene_record_transfer_modes_3a6e.asm",
+      "file": "SRUN_X.P",
+      "start": "0x3a6e",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -1342,14 +1349,14 @@
         "uncovered_intervals": 15
       },
       "SRUN_X.P": {
-        "candidate_entries_added": 36,
-        "even_offsets_scanned": 20656,
-        "uncovered_bytes": 41438,
-        "uncovered_intervals": 42
+        "candidate_entries_added": 35,
+        "even_offsets_scanned": 20609,
+        "uncovered_bytes": 41344,
+        "uncovered_intervals": 43
       }
     },
     "indexed_dispatch_sites": [],
-    "new_gap_candidates": 125,
+    "new_gap_candidates": 124,
     "new_pointer_candidates": 4802,
     "pointer_tables": [
       {
@@ -57767,7 +57774,7 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x3938,0x3BFA); clean terminal CFG [0x39AA,0x3A3A), 144 bytes; heuristic candidate, boundary and ownership need review"
+        "unclaimed gap [0x3938,0x3A6E); clean terminal CFG [0x39AA,0x3A3A), 144 bytes; heuristic candidate, boundary and ownership need review"
       ],
       "file": "SRUN_X.P",
       "first_instruction": "movem",
@@ -57778,18 +57785,7 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x3938,0x3BFA); clean terminal CFG [0x3A6E,0x3ACC), 94 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_X.P",
-      "first_instruction": "movea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x3A6E",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x3938,0x3BFA); clean terminal CFG [0x3ACC,0x3AF0), 36 bytes; heuristic candidate, boundary and ownership need review"
+        "unclaimed gap [0x3ACC,0x3BFA); clean terminal CFG [0x3ACC,0x3AF0), 36 bytes; heuristic candidate, boundary and ownership need review"
       ],
       "file": "SRUN_X.P",
       "first_instruction": "move",
@@ -57800,7 +57796,7 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x3938,0x3BFA); clean terminal CFG [0x3AF0,0x3B7E), 142 bytes; heuristic candidate, boundary and ownership need review"
+        "unclaimed gap [0x3ACC,0x3BFA); clean terminal CFG [0x3AF0,0x3B7E), 142 bytes; heuristic candidate, boundary and ownership need review"
       ],
       "file": "SRUN_X.P",
       "first_instruction": "move",
@@ -57811,7 +57807,7 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x3938,0x3BFA); clean terminal CFG [0x3B7E,0x3BF6), 120 bytes; heuristic candidate, boundary and ownership need review"
+        "unclaimed gap [0x3ACC,0x3BFA); clean terminal CFG [0x3B7E,0x3BF6), 120 bytes; heuristic candidate, boundary and ownership need review"
       ],
       "file": "SRUN_X.P",
       "first_instruction": "clr",
@@ -57822,7 +57818,7 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x3C40,0x4348); clean terminal CFG [0x3C48,0x3C8C), 68 bytes; repeated direct-call root with 14 aligned call sites +0x3AAC, +0x3ABC, +0x3AE0, +0x3B38, +0x3B4A, +0x3B68, +0x3B70, +0x3B78, +0x3B98, +0x3BAA, +0x3BC0, +0x3BE0; heuristic candidate, boundary and ownership need review"
+        "unclaimed gap [0x3C40,0x4348); clean terminal CFG [0x3C48,0x3C8C), 68 bytes; repeated direct-call root with 12 aligned call sites +0x3AE0, +0x3B38, +0x3B4A, +0x3B68, +0x3B70, +0x3B78, +0x3B98, +0x3BAA, +0x3BC0, +0x3BE0, +0x3BE8, +0x3BF0; heuristic candidate, boundary and ownership need review"
       ],
       "file": "SRUN_X.P",
       "first_instruction": "movem",
@@ -57833,7 +57829,7 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x3C40,0x4348); clean terminal CFG [0x3CC8,0x3D0A), 66 bytes; repeated direct-call root with 4 aligned call sites +0x3AC6, +0x3AEA, +0x3B60, +0x3BD8; heuristic candidate, boundary and ownership need review"
+        "unclaimed gap [0x3C40,0x4348); clean terminal CFG [0x3CC8,0x3D0A), 66 bytes; repeated direct-call root with 3 aligned call sites +0x3AEA, +0x3B60, +0x3BD8; heuristic candidate, boundary and ownership need review"
       ],
       "file": "SRUN_X.P",
       "first_instruction": "movem",
