@@ -615,6 +615,13 @@
       "file": "SRUN_M.PRG",
       "start": "0x4dd6",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x4270",
+      "evidence": "src/units/srun_m_resource_sequence_callback_41d6.asm",
+      "file": "SRUN_M.PRG",
+      "start": "0x41d6",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -1155,9 +1162,9 @@
         "uncovered_intervals": 96
       },
       "SRUN_M.PRG": {
-        "candidate_entries_added": 41,
-        "even_offsets_scanned": 19490,
-        "uncovered_bytes": 39176,
+        "candidate_entries_added": 40,
+        "even_offsets_scanned": 19413,
+        "uncovered_bytes": 39022,
         "uncovered_intervals": 70
       },
       "SRUN_S.PRG": {
@@ -1174,7 +1181,7 @@
       }
     },
     "indexed_dispatch_sites": [],
-    "new_gap_candidates": 139,
+    "new_gap_candidates": 138,
     "new_pointer_candidates": 4808,
     "pointer_tables": [
       {
@@ -56193,17 +56200,6 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x41D6,0x4470); clean terminal CFG [0x41D6,0x4270), 154 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x41D6",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "validated 32-bit runtime pointer table SRUN_M.PRG:[0x3414,0x3448) entry 7/13; target CFG [0x4470,0x44C2)"
       ],
       "file": "SRUN_M.PRG",
@@ -56237,7 +56233,7 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x5232,0x5668); clean terminal CFG [0x5334,0x534E), 26 bytes; repeated direct-call root with 127 aligned call sites +0x18CC, +0x1950, +0x19BA, +0x1A42, +0x1A80, +0x1A9C, +0x1AAA, +0x1ABC, +0x1AE4, +0x1AEC, +0x1EF6, +0x2E66; heuristic candidate, boundary and ownership need review"
+        "unclaimed gap [0x5232,0x5668); clean terminal CFG [0x5334,0x534E), 26 bytes; repeated direct-call root with 123 aligned call sites +0x18CC, +0x1950, +0x19BA, +0x1A42, +0x1A80, +0x1A9C, +0x1AAA, +0x1ABC, +0x1AE4, +0x1AEC, +0x1EF6, +0x2E66; heuristic candidate, boundary and ownership need review"
       ],
       "file": "SRUN_M.PRG",
       "first_instruction": "tst",
@@ -56292,7 +56288,7 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x5232,0x5668); clean terminal CFG [0x561A,0x5668), 78 bytes; repeated direct-call root with 41 aligned call sites +0x1A20, +0x1A28, +0x1BD4, +0x1BE6, +0x2D28, +0x2EA6, +0x34BA, +0x352A, +0x3540, +0x3556, +0x356C, +0x3640; heuristic candidate, boundary and ownership need review"
+        "unclaimed gap [0x5232,0x5668); clean terminal CFG [0x561A,0x5668), 78 bytes; repeated direct-call root with 40 aligned call sites +0x1A20, +0x1A28, +0x1BD4, +0x1BE6, +0x2D28, +0x2EA6, +0x34BA, +0x352A, +0x3540, +0x3556, +0x356C, +0x3640; heuristic candidate, boundary and ownership need review"
       ],
       "file": "SRUN_M.PRG",
       "first_instruction": "movem",
