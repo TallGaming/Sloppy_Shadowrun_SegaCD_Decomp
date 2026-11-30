@@ -201,8 +201,10 @@ def _add_candidate(items_by_key: dict, file_name: str, start: int, kind: str,
 
 
 def _merge_ghidra_functions(root: Path, output: dict, items_by_key: dict,
-                            by_file: dict[str, set[int]], corpus: dict[str, bytes]) -> dict:
+                            by_file: dict[str, set[int]], corpus: dict[str, bytes],
+                            ghidra_ranges_by_file: dict[str, list[tuple[int, int]]] | None = None) -> dict:
     """Attach verified Ghidra function/xref evidence without changing queue state."""
+    ghidra_ranges_by_file = ghidra_ranges_by_file if ghidra_ranges_by_file is not None else {}
     metadata_path = root / "reference" / "ghidra_function_discovery.json"
     summary = {
         "catalog_sha256": None,
@@ -246,6 +248,20 @@ def _merge_ghidra_functions(root: Path, output: dict, items_by_key: dict,
             summary["function_entries"] += 1
             if start < expected_start or start & 1 or not start < end <= len(data):
                 raise ValueError(f"invalid Ghidra function span {file_name}:[0x{start:X},0x{end:X})")
+            body_ranges = function.get("body_ranges") or [{"file_start": start, "file_end": end}]
+            for body_range in body_ranges:
+                body_start_value = body_range["file_start"]
+                body_end_value = body_range["file_end"]
+                body_start = (int(body_start_value, 0) if isinstance(body_start_value, str)
+                              else int(body_start_value))
+                body_end = (int(body_end_value, 0) if isinstance(body_end_value, str)
+                            else int(body_end_value))
+                if (body_start < expected_start or body_start & 1 or
+                        not body_start < body_end <= len(data)):
+                    raise ValueError(
+                        f"invalid Ghidra body range {file_name}:[0x{body_start:X},0x{body_end:X})"
+                    )
+                ghidra_ranges_by_file.setdefault(file_name, []).append((body_start, body_end))
             if any(start < high and low < end for low, high in accepted):
                 summary["skipped_accepted_overlap"] += 1
                 continue
@@ -640,7 +656,7 @@ def _gap_candidates(file_name: str, data: bytes, gaps: list[tuple[int, int]],
             # standalone routine. Keep explicit entries established by calls,
             # pointer tables, or other discovery passes.
             if (offset not in independent_entries and
-                    any(function_start < offset < function_end
+                    any(function_start <= offset < function_end
                         for function_start, function_end in ghidra_ranges)):
                 continue
             if any(a <= offset < b for a, b in table_ranges):
@@ -721,15 +737,10 @@ def augment(root: Path, queue_data: dict, corpus: dict[str, bytes] | None = None
     for span in spans:
         by_file[span.file].add(span.start)
 
-    ghidra_summary = _merge_ghidra_functions(root, output, items_by_key, by_file, corpus)
     ghidra_ranges_by_file: dict[str, list[tuple[int, int]]] = defaultdict(list)
-    for item in items_by_key.values():
-        ghidra = item.get("ghidra")
-        if not ghidra:
-            continue
-        start = int(item["offset"], 16)
-        end = int(ghidra["file_end"], 16)
-        ghidra_ranges_by_file[item["file"]].append((start, end))
+    ghidra_summary = _merge_ghidra_functions(
+        root, output, items_by_key, by_file, corpus, ghidra_ranges_by_file,
+    )
 
     indexed_sites = _indexed_dispatch_sites(corpus, output)
     for site in indexed_sites:
@@ -889,19 +900,19 @@ def augment(root: Path, queue_data: dict, corpus: dict[str, bytes] | None = None
     output["method"] = (
         "Capstone 68000 direct CFG plus validated absolute runtime pointer tables and "
         "terminal-CFG scans at linear instruction boundaries after terminators or independent entries in unclaimed core-executable gaps; "
-        "Ghidra-reported function spans suppress interior gap starts unless independently rooted"
+        "Ghidra-reported body ranges suppress internal gap starts, including disjoint-body starts, unless independently rooted"
     )
     output["limitations"] = sorted(set(output.get("limitations", [])) | {
         "indexed JMP/JSR sites without a proven index bound or table encoding are recorded as unresolved evidence, not guessed targets",
         "unclaimed-code-gap heuristics require a linear instruction boundary after a terminator or independently established entry and exclude conditional-branch targets without independent entry evidence; opaque data may conservatively hide later code",
-        "unclaimed-code-gap starts strictly inside Ghidra-reported function spans are excluded unless an independent call, pointer-table, or other known entry exists",
+        "unclaimed-code-gap starts within Ghidra-reported body ranges, including disjoint-body starts, are excluded unless an independent call, pointer-table, or other known entry exists",
         "repeated aligned direct-call encodings in uncovered gaps may establish heuristic entries; verify call instructions and caller context before attribution",
         "unclaimed-code-gap entries remain heuristic candidates requiring boundary, uniqueness, and ownership review",
         "pointer-table targets and CFG uniqueness do not establish game authorship or vendor provenance",
     })
     output["discovery"] = {
         "schema_version": 1,
-        "algorithm_version": 8,
+        "algorithm_version": 9,
         "pointer_tables": pointer_tables,
         "validated_pointer_targets": pointer_valid_count,
         "new_pointer_candidates": pointer_candidate_count,

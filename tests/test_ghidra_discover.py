@@ -198,6 +198,47 @@ class GhidraDiscoveryTests(unittest.TestCase):
             self.assertEqual(3, item["ghidra"]["incoming_xref_count"])
             self.assertEqual(1, result["merged_existing_candidates"])
 
+    def test_body_ranges_survive_a_skipped_function_envelope_overlap(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            reference = root / "reference"
+            reference.mkdir()
+            data = bytes(0x100)
+            function = {
+                "file_start": 0x40,
+                "file_end": 0x80,
+                "body_ranges": [
+                    {"file_start": 0x2A, "file_end": 0x2E},
+                    {"file_start": 0x40, "file_end": 0x60},
+                    {"file_start": 0x62, "file_end": 0x90},
+                ],
+                "function_name": "disjoint_body",
+            }
+            file_record = {
+                "file": "SRUN_A.P",
+                "processor": "68000:BE:32:default",
+                "image_base": "0x00FF0000",
+                "code_start_file_offset": 42,
+                "input_sha256": hashlib.sha256(data).hexdigest(),
+                "functions": [function],
+            }
+            (reference / "ghidra_function_discovery.json").write_text(json.dumps({
+                "schema_version": 2,
+                "processor": "68000:BE:32:default",
+                "files": [file_record],
+            }), encoding="utf-8")
+            output = {"accepted_coverage": [{
+                "file": "SRUN_A.P", "start": "0x60", "end_exclusive": "0x62",
+                "status": "enrolled_exclude_from_assignment",
+            }]}
+            ranges_by_file = {}
+            with mock.patch.object(queue_discovery, "_first_instruction", return_value="move"):
+                summary = queue_discovery._merge_ghidra_functions(
+                    root, output, {}, {"SRUN_A.P": set()}, {"SRUN_A.P": data}, ranges_by_file)
+            self.assertEqual(1, summary["skipped_accepted_overlap"])
+            self.assertEqual([(0x2A, 0x2E), (0x40, 0x60), (0x62, 0x90)],
+                             ranges_by_file["SRUN_A.P"])
+
     def test_catalog_load_metadata_is_revalidated_before_queue_merge(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

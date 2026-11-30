@@ -137,6 +137,10 @@ class CodeGapTests(unittest.TestCase):
             'SRUN_S.PRG', data, gaps, set(), [], [(0, 16 + len(body))])
         self.assertEqual([], internal)
 
+        body_start, _ = queue_discovery._gap_candidates(
+            'SRUN_S.PRG', data, gaps, set(), [], [(16, 16 + len(body))])
+        self.assertEqual([], body_start)
+
         explicit_entry, _ = queue_discovery._gap_candidates(
             'SRUN_S.PRG', data, gaps, {16}, [], [(16, 16 + len(body))])
         self.assertEqual([(16, 16 + len(body))],

@@ -68,12 +68,15 @@ Conditional-branch targets remain excluded unless an independent call or table
 root supports them. A BLOCKED record explicitly saying its candidate is not a
 complete function does not screen those bytes from a possible enclosing CFG.
 
-When a validated Ghidra function/XREF catalog is present, starts strictly
-inside a Ghidra-reported function span are also excluded from code-gap
-candidates unless a call, pointer table or another known entry independently
-roots them. This prevents switch-case blocks such as SRUN_A.P +0x6A0C and
-+0x6B76 from being ranked as separate routines while preserving Ghidra entries
-and independently referenced targets.
+When a validated schema-2 Ghidra function/XREF catalog is present, its exact
+disjoint body ranges suppress code-gap candidates at internal block starts,
+including the first byte of each body range, unless a call, pointer table or
+another known entry independently roots them. These body ranges remain
+available for suppression even when a broader function envelope overlaps an
+already accepted range and its queue candidate is skipped. This prevents
+switch-case blocks such as SRUN_A.P +0x6A0C, +0x6B76, and the body block at
++0x6F2A from being ranked as separate routines while preserving independently
+referenced targets.
 
 
 Gap candidates are hypotheses, not established entries. Aligned call-shaped
