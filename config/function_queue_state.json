@@ -20755,6 +20755,37 @@
       "result": "BLOCKED",
       "toolchain": "capstone-5.0.7"
     },
+    "SRUN_A.P:[0x54D8,extent-pending)": {
+      "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",
+      "at": "2026-11-29T22:40:45-05:00",
+      "attempt_id": "20261129-srun-a-54d8-codex-01",
+      "baseline_receipt_sha256": "1b74bb51ba56fdcb54d25ddc83abda911737f438acdc9645d968b087b83c9447",
+      "canonical_target_sha256": "05ef913fb8c160319ab9b2486adde409a2bc1f3daca8b33537ee77bff4c4e851",
+      "claimed_at": "2026-11-29T22:33:34-05:00",
+      "dedup_key": "c5fc8aa58fb9c3db5e5d23ae67e7a4bfa9230f5f6eaf832513c8656a91be4b90",
+      "event": "CLOSE",
+      "evidence": "The runtime 32-bit pointer table [0x5008,0x5028) contains $00FF54D8 at +0x5020; the validated aligned code target is unique in both exact bytes and complete aligned instruction signature across 46 verified executable-bearing files. Its D1-zero conditional branch targets +0x55F6, the independent next pointer-table root at +0x5024, so that sibling remains outside this 72-byte unit. With same-table roots supplied as known entries, all reachable local instructions fit [0x54D8,0x5520): the nonzero path passes the separately referenced +0x5520 block to preserved +0x314E, returns on carry set, and on carry clear writes the literal fields at A1+$12, A1+$06, A1+$26, A1+$28, calls preserved +0x42DC with D0.W=4, sets $FFC414/$FFC415, and returns at +0x551E. The +0x5520 address is reached by LEA as helper data, not sequential code; the conditional sibling transfer is a recognized table entry, not an authored overlap. This overlay-local table-selected state setup and its unique code support inferred game-specific ownership without assigning gameplay meanings. Helper bodies and sibling handler are preserved. Pinned vasm and canonical static whole-disc gate passed at 42 units / 5110 authored bytes; ISO ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2, non-target bytes unchanged. Runtime behavior remains unobserved. Exact bytes and complete aligned signature each occur once across 46 hash-verified files. Game-specific ownership is inferred from the reviewed local dispatch/data path; helper bodies remain unauthored. Pinned vasm and canonical static gate passed 42 units, 5110 authored bytes; ISO ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Runtime unobserved.",
+      "evidence_digest": "ee4ffcb169d66cc73904f3b0a6860df87cb6c3c2cd90fbc2d93db92f8d488b56",
+      "function_id": "SRUN_A.P:[0x54D8,extent-pending)",
+      "hypothesis": "A newly discovered unique CFG can be established as game-specific from its dispatch and local data flow.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session setting not exposed",
+        "model": "Codex lead / current session (model ID not exposed)"
+      },
+      "owner": "codex-lead",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "15bb675ac374e59db14548fda05aa7eec67f0f7b686c0688e5b5feef312ab6ab",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
+    },
     "SRUN_A.P:[0x55F6,extent-pending)": {
       "approach": "Review table consumer and complete boundary, reconstruct readable commented assembly, compare pinned vasm output, enroll and gate the canonical disc.",
       "at": "2026-11-29T21:27:13-05:00",
