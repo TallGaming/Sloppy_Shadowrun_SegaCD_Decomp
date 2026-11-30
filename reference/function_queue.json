@@ -832,6 +832,13 @@
       "file": "COM_30.P",
       "start": "0xa562",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0xa516",
+      "evidence": "src/units/com_31_record_pool_continuation_select_a4de.asm",
+      "file": "COM_31.P",
+      "start": "0xa4de",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -1392,7 +1399,7 @@
     },
     "indexed_dispatch_sites": [],
     "new_gap_candidates": 122,
-    "new_pointer_candidates": 4801,
+    "new_pointer_candidates": 4800,
     "pointer_tables": [
       {
         "end_exclusive": "0x550",
@@ -3277,7 +3284,7 @@
       }
     ],
     "schema_version": 1,
-    "validated_pointer_targets": 5086
+    "validated_pointer_targets": 5085
   },
   "limitations": [
     "identical bytes across overlays are reuse evidence only",
@@ -18128,17 +18135,6 @@
       "first_instruction": "lea.l",
       "kind": "indirect_table_target",
       "offset": "0x8E96",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "validated 32-bit runtime pointer table COM_31.P:[0xA4B4,0xA4D4) entry 7/8; target CFG [0xA4DE,0xA516)"
-      ],
-      "file": "COM_31.P",
-      "first_instruction": "lea.l",
-      "kind": "indirect_table_target",
-      "offset": "0xA4DE",
       "ownership": "unknown",
       "priority": 60
     },

@@ -5528,6 +5528,37 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_31.P:[0xA4DE,extent-pending)": {
+      "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",
+      "at": "2026-11-30T06:59:31-05:00",
+      "attempt_id": "20261130-com-31-a4de-codex-01",
+      "baseline_receipt_sha256": "88086257b7362424f2194480a7e81086f1743ca5aa5fe469cb73fce18c0a393f",
+      "canonical_target_sha256": "6338c21c9fd861260ab3f3cda8fde318ad7de6550cd24477b224fcf45691bde1",
+      "claimed_at": "2026-11-30T06:57:40-05:00",
+      "dedup_key": "e4e6122776e4e268364da96265151351a2d18a6ed3d65fe3c174ff96cb06fd93",
+      "event": "CLOSE",
+      "evidence": "Complete decoded CFG [0xA4DE,0xA516), 56 bytes. The 8-entry pointer table [0xA4B4,0xA4D4) has $FFA4DE in slot 7 at file offset 0xA4D0. Dispatch at +0x8A6E reads the current record's byte at $01(A2), scales it by four, loads the indexed table pointer, and calls through A3. The handler scans up to 32 $80-byte records from $FFD000, looking for byte $47 equal to 3 and byte $44 equal to zero; if no record matches it selects $FFD080. It copies the selected record's longword at offset $02 to offset $38, then writes $FFA516 at offset $02. The destination routine at +0xA516 continues a local helper path. Record-field meanings and runtime behavior remain unverified. The direct local table entry and record-selection/continuation update support game-specific ownership. Tier 1 exact bytes and complete instruction signature each occur once across 46 hash-verified executable files. Pinned vasm output matches all 56 canonical bytes. The static gate passed 120 units / 12,894 authored bytes, preserving 190,416,290 non-target bytes; ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Exact bytes and complete aligned signature each occur once across 46 hash-verified files. Game-specific ownership is inferred from the reviewed local dispatch/data path; helper bodies remain unauthored. Pinned vasm and canonical static gate passed 120 units, 12894 authored bytes; ISO ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Runtime unobserved.",
+      "evidence_digest": "40049a8cf45e57143bfc6da0354ba312bb3f56a832f750f56f4e10633af7aba3",
+      "function_id": "COM_31.P:[0xA4DE,extent-pending)",
+      "hypothesis": "A newly discovered unique CFG can be established as game-specific from its dispatch and local data flow.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session setting not exposed",
+        "model": "Codex lead / current session (model ID not exposed)"
+      },
+      "owner": "codex-lead",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "38f74fe3d519c6b8a237138f2f75aeee5ce438f965846d6dbdf540fef0520fec",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
+    },
     "COM_32.P:[0x102,extent-pending)": {
       "approach": "Verify exact 32-byte body/hash, caller, internal calls/RTS and inventory against screened COM_10/31 aliases; reuse prior 30-body/40-signature scan",
       "at": "2026-11-29T04:26:43-05:00",

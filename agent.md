@@ -4,17 +4,17 @@ Start with [the authoritative matching procedure](docs/definitions.md), check th
 
 ## Current matching checkpoint
 
-There are **119 total authored matches**: the historical 734-byte pilot plus 118 post-pilot units. Total authored coverage is 12,838 bytes.
+There are **120 total authored matches**: the historical 734-byte pilot plus 119 post-pilot units. Total authored coverage is 12,894 bytes.
 
-The static whole-disc gate passed for 119 assembled units, preserving 190,416,346 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `88086257b7362424f2194480a7e81086f1743ca5aa5fe469cb73fce18c0a393f`. Runtime execution of the new functions remains unobserved.
+The static whole-disc gate passed for 120 assembled units, preserving 190,416,290 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `38f74fe3d519c6b8a237138f2f75aeee5ce438f965846d6dbdf540fef0520fec`. Runtime execution of the new functions remains unobserved.
 
-Overnight continuation from the 29-unit checkpoint: 90 additional matched functions, 9022 bytes. Latest accepted units: SRUN_X.P +0x48E (84 bytes), SRUN_X.P +0x3494 (86 bytes), SRUN_X.P +0x3A6E (94 bytes), SRUN_X.P +0x3F76 (126 bytes), SRUN_X.P +0x39AA (144 bytes), SRUN_X.P +0x3628 (294 bytes), COM_22.P +0xA570 (146 bytes), COM_30.P +0xA562 (36 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
+Overnight continuation from the 29-unit checkpoint: 91 additional matched functions, 9078 bytes. Latest accepted units: SRUN_X.P +0x3494 (86 bytes), SRUN_X.P +0x3A6E (94 bytes), SRUN_X.P +0x3F76 (126 bytes), SRUN_X.P +0x39AA (144 bytes), SRUN_X.P +0x3628 (294 bytes), COM_22.P +0xA570 (146 bytes), COM_30.P +0xA562 (36 bytes), COM_31.P +0xA4DE (56 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
 
-The 5,863-entry candidate queue has 893 journal closures (691 DEDUP_SKIPPED, 112 MATCH, 63 BLOCKED, 27 PARTIAL), 0 active claims, and 5,045 selectable entries: 35 Tier 1, 11 Tier 2 and 4,999 Tier 3. These are candidates, not a complete-function denominator.
+The 5,862-entry candidate queue has 894 journal closures (691 DEDUP_SKIPPED, 113 MATCH, 63 BLOCKED, 27 PARTIAL), 0 active claims, and 5,044 selectable entries: 34 Tier 1, 11 Tier 2 and 4,999 Tier 3. These are candidates, not a complete-function denominator.
 
 Tier 3 multi-overlay templates remain preserved unless materially new supplier/provenance evidence emerges. MSCDM.BIN and MSCDS.BIN remain comparison-only. COM_50.P +0x122 stays BLOCKED at zero parks; no template source reconstruction is authorized.
 
-Review COM_31.P +0xA4DE (56 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, entry/consumer and game-specific data flow.
+Review COM_32.P +0xA512 (40 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, entry/consumer and game-specific data flow.
 
 ## Verified functions since the pilot
 
@@ -22,6 +22,7 @@ Review COM_31.P +0xA4DE (56 bytes, Tier 1) after a shared-queue claim; verify th
 |---|---|---:|---|
 | main 68000 | COM_22.P +0xA570 | 146 | [com_22_record_pool_attribute_update_a570](src/units/com_22_record_pool_attribute_update_a570.asm) |
 | main 68000 | COM_30.P +0xA562 | 36 | [com_30_record_action_state_set_a562](src/units/com_30_record_action_state_set_a562.asm) |
+| main 68000 | COM_31.P +0xA4DE | 56 | [com_31_record_pool_continuation_select_a4de](src/units/com_31_record_pool_continuation_select_a4de.asm) |
 | main 68000 | COM_68.P +0x0126 | 172 | [com_68_startup_init_0126](src/units/com_68_startup_init_0126.asm) |
 | main 68000 | COM_68.P +0x3AA6 | 360 | [com_68_record_builder_3aa6](src/units/com_68_record_builder_3aa6.asm) |
 | main 68000 | SRUN_A.P +0x032C | 30 | [srun_a_interrupt_guard_032c](src/units/srun_a_interrupt_guard_032c.asm) |
