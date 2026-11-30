@@ -619,6 +619,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7"
     },
+    "COM_11.P:[0x2A,extent-pending)": {
+      "approach": "Read-only CFG and byte-level prefix comparison against the recently screened COM_10 entry; trace calls/loops and known shared entries, preserve suspected COM template code, no source reconstruction.",
+      "at": "2026-11-29T19:39:07-05:00",
+      "attempt_id": "20261129-com11-002a-luna-medium-01",
+      "canonical_target_sha256": "ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6c0b6cadd90e96b2",
+      "claimed_at": "2026-11-29T19:36:59-05:00",
+      "dedup_key": "b3599918f0d7a3cd73110befb7e1a3a06994bd73033e92c43d31060b4b7cef38",
+      "event": "CLOSE",
+      "evidence": "Header +4 tail-jumps to runtime +0x2A. CFG is incomplete; conservative prefix [0x2A,0xDE), no hash/signature, byte-identical to COM_10 [0x2A,0xDE) but not a complete function extent. Startup/loop/known calls mirror COM_10: calls +0x102/+0x122/+0x224 and shared helpers +0x2F7C/+0xDE/+0x15AA/+0x3B7E/+0x3784/+0x3B40/$FF9004, loops at +0x44, dispatches remotely to +0x2D1A. No accepted MATCH in COM_11. The complete remote handler [0x2D1A,0x2DF8) is 222 bytes and exactly identical in COM_10 and COM_11, SHA-256 1697301cdb8e4e42d415128e2c913a18509f13f2a068cc7b611dcb0fa2d9ea9a, but it is a separate out-of-line block; a contiguous root extent would cross known entries. No bounded independent root function established. Preserve suspected shared COM code and do not decompile; retry with an authoritative function/block map and ownership attribution.",
+      "evidence_digest": "5baaf2f24d9fa413f04f91ec5424c4aabec320aaed7d48dbc7074675de7b2cbb",
+      "function_id": "COM_11.P:[0x2A,extent-pending)",
+      "hypothesis": "Establish whether COM_11 has an independently bounded game-authored handler at the post-copy entry or the same shared overlay dispatcher as COM_10.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "tallgaming",
+      "parks": 0,
+      "receipt_sha256": "cbc6d9729cdf4b11943cc484d548556b9be43219a6f1ba4c72b21dffa5f22226",
+      "result": "BLOCKED",
+      "toolchain": "python queue metadata; capstone 5.0.7 candidate CFG inventory"
+    },
     "COM_11.P:[0x2D12,extent-pending)": {
       "approach": "Verify the bounded 8-byte body against the screened COM_10.P +0x2D12 and SRUN_A.P +0x405A helper; confirm caller +0x0E and RTS; do not repeat broad scan.",
       "at": "2026-11-28T17:13:27-05:00",
@@ -1067,6 +1090,29 @@
       "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7"
+    },
+    "COM_12.P:[0x2A,extent-pending)": {
+      "approach": "Read-only CFG and exact-prefix comparison against the two logged roots; verify remote dispatch/body and known entries, preserving shared template code without decompilation.",
+      "at": "2026-11-29T19:41:39-05:00",
+      "attempt_id": "20261129-com12-002a-luna-medium-01",
+      "canonical_target_sha256": "ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6c0b6cadd90e96b2",
+      "claimed_at": "2026-11-29T19:40:11-05:00",
+      "dedup_key": "0e35b0fcc23787c1514d2370e09c58c7bfd80d02efc8a45768a239e6cc83e5f3",
+      "event": "CLOSE",
+      "evidence": "Verified +4 header tail-jumps to runtime +0x2A. CFG is the same incomplete [0x2A,0xDE) prefix as COM_10/11; no candidate hash/signature. Prefix bytes are identical across COM_10, COM_11, and COM_12; known starts +0x102/+0x122/+0x224 and COM_12 has no accepted MATCH span. Remote handler [0x2D1A,0x2DF8) is a separate complete 222-byte block identical in all three files, SHA-256 1697301cdb8e4e42d415128e2c913a18509f13f2a068cc7b611dcb0fa2d9ea9a. The dispatch/call topology remains the shared COM skeleton; no bounded independent root function exists and a contiguous span would cross entries. Preserve and do not decompile suspected shared overlay code; retry only with authoritative boundary map or ownership attribution.",
+      "evidence_digest": "add30f4e6333fc7f346fb6f2003acbe2a4f42875a4bf975e9994ffb6eb499d33",
+      "function_id": "COM_12.P:[0x2A,extent-pending)",
+      "hypothesis": "Determine whether the third COM overlay post-copy entry is the same unresolved shared dispatcher pattern as COM_10/11 or contains a separately bounded game-authored unit.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "tallgaming",
+      "parks": 0,
+      "receipt_sha256": "cbc6d9729cdf4b11943cc484d548556b9be43219a6f1ba4c72b21dffa5f22226",
+      "result": "BLOCKED",
+      "toolchain": "python queue metadata; capstone 5.0.7 candidate CFG inventory"
     },
     "COM_12.P:[0x2D12,extent-pending)": {
       "approach": "Verify the known 8-byte extent [0x2D12,0x2D1A) against screened COM_10.P, COM_11.P and SRUN_A.P +0x405A; confirm caller +0x000E, RTS and inventory; reuse prior scan without a broad rescan or decompilation.",
@@ -8959,6 +9005,29 @@
       "source_start": 200,
       "toolchain": "Python hashlib; verified inventory bytes"
     },
+    "COM_50.P:[0x122,extent-pending)": {
+      "approach": "Bounded read-only CFG, caller and data-reference audit, compare 31 full aligned signatures and exact bytes, assess ownership and matched-range boundaries; reconstruct only if evidence supports game authorship.",
+      "at": "2026-11-29T19:53:52-05:00",
+      "attempt_id": "20261129-com50-0122-luna-medium-01",
+      "canonical_target_sha256": "d902be4cd09432a9c201f85b9a6a1c86271985355d9836d6068ff1655678f2fb",
+      "claimed_at": "2026-11-29T19:51:10-05:00",
+      "dedup_key": "86f9437e70585b0dea4e822fdf08f5aa65ed1ea0f1f0fadca9da3d4ac548d624",
+      "event": "CLOSE",
+      "evidence": "GPT-6 Luna medium read-only review: complete CFG [0x0122,0x01EE), 204 bytes, SHA-256 d902be4cd09432a9c201f85b9a6a1c86271985355d9836d6068ff1655678f2fb. Startup caller +0x0040. The 31-instruction signature occurs in 31 COM overlays; only table operand (26 use $FFA4A6, two $FFA4AE, two $FFA4AA, COM_50 $FFA4FE) and helper target (30 call +$3B40, COM_50 +$3B90) vary. Local operands do not establish game-authored ownership. Matches no enrolled range. COM_22 +0x122 previously recorded the same template without ownership proof. Preserve bytes; retry only with source/symbol attribution or differentiated runtime evidence. No source reconstruction.",
+      "evidence_digest": "d902be4cd09432a9c201f85b9a6a1c86271985355d9836d6068ff1655678f2fb",
+      "function_id": "COM_50.P:[0x122,extent-pending)",
+      "hypothesis": "Determine whether this 204-byte byte-unique COM_50 routine implements game-specific behavior or a reused overlay startup/support template.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "tallgaming",
+      "parks": 0,
+      "receipt_sha256": "cbc6d9729cdf4b11943cc484d548556b9be43219a6f1ba4c72b21dffa5f22226",
+      "result": "BLOCKED",
+      "toolchain": "python queue metadata; capstone 5.0.7 candidate CFG inventory"
+    },
     "COM_50.P:[0x157C,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
       "at": "2026-11-29T18:16:31-05:00",
@@ -16730,6 +16799,29 @@
       "source_start": 5546,
       "toolchain": "Python hashlib; verified inventory bytes"
     },
+    "COM_68.P:[0x236,extent-pending)": {
+      "approach": "Bounded read-only CFG, eight call-site/dataflow review, exact-byte and aligned-signature comparison, overlay-specific operands and matched-range check; reconstruct only if authorship is supported.",
+      "at": "2026-11-29T19:50:32-05:00",
+      "attempt_id": "20261129-com68-0236-luna-medium-01",
+      "canonical_target_sha256": "d82bae203d5c377dd7e23ad197cad775d97e09dfab490237c7746e29cac7a0d4",
+      "claimed_at": "2026-11-29T19:48:19-05:00",
+      "dedup_key": "792a534386bc3e660d7a9203295878e3f58a5f481d46f3d288f96bde65244b93",
+      "event": "CLOSE",
+      "evidence": "Confirmed complete CFG [0x0236,0x0246), 16 bytes, SHA-256 d82bae203d5c377dd7e23ad197cad775d97e09dfab490237c7746e29cac7a0d4. Repeatedly reads $FFC3F4 until consecutive values differ, then RTS. Eight callers verify local use; +0x168 is inside matched COM_68 initializer [0x126,0x1D2), but the candidate itself does not overlap matched +0x126/+0x3AA6. No data refs beyond status operand. The same complete signature occurs 10 times across 10 files (9 COM plus SRUN_S), using overlay-specific status addresses. Prior COM_23 +0x01E8 attempt 20261129-com23-01e8-luna6m-01 was PARTIAL and COM_24 +0x01E8 attempt 20261129-com24-01e8-luna6m-01 was DEDUP_SKIPPED for the exact alias. This is an operand variant of a generic stable-read poll; no ownership evidence. Preserve; do not source without attribution or differentiated runtime evidence.",
+      "evidence_digest": "d82bae203d5c377dd7e23ad197cad775d97e09dfab490237c7746e29cac7a0d4",
+      "function_id": "COM_68.P:[0x236,extent-pending)",
+      "hypothesis": "Determine whether the byte-unique COM_68 routine is game-specific despite a recurring 10-file instruction template and multiple local callers.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "tallgaming",
+      "parks": 0,
+      "receipt_sha256": "cbc6d9729cdf4b11943cc484d548556b9be43219a6f1ba4c72b21dffa5f22226",
+      "result": "BLOCKED",
+      "toolchain": "python queue metadata; capstone 5.0.7 candidate CFG inventory"
+    },
     "COM_68.P:[0x2FB6,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
       "at": "2026-11-29T18:16:31-05:00",
@@ -17094,6 +17186,29 @@
       "source_result": "BLOCKED",
       "source_start": 20020,
       "toolchain": "Python hashlib; verified inventory bytes"
+    },
+    "COM_68.P:[0xEA,extent-pending)": {
+      "approach": "Bounded read-only CFG, three call-site/data-flow review, exact-byte/signature recurrence across the 46 inputs, comparison of nine aligned template instances, and matched-range check; reconstruct only if ownership is evidenced.",
+      "at": "2026-11-29T19:47:37-05:00",
+      "attempt_id": "20261129-com68-00ea-luna-medium-01",
+      "canonical_target_sha256": "f6002c4aaf9e6837b7ecfbecc1277ae987c8aa2140b9f5a0ae9c0275602f189f",
+      "claimed_at": "2026-11-29T19:45:34-05:00",
+      "dedup_key": "337319152ae5bc29787c49f5a1d1bb5a0ee783490e91a07e81d753417e5af656",
+      "event": "CLOSE",
+      "evidence": "Confirmed complete CFG [0x00EA,0x0106), 28 bytes, SHA-256 f6002c4aaf9e6837b7ecfbecc1277ae987c8aa2140b9f5a0ae9c0275602f189f. Copies 32 longwords from $200000 to $FFC352, clears $FFC352, then RTS. Callers +0x6E/+0x170/+0x304A show local startup/state use; +0x170 lies inside matched COM_68 initializer [0x126,0x1D2), but the candidate itself does not overlap matched +0x126 or +0x3AA6. Nine overlays use the same 7-instruction 128-byte copy/clear template with different destinations; exact bytes are unique only due the destination operand. Prior COM_23 +0x00AC attempt 20261128-com23-00ac-luna6m-01 recorded COM_68 +0x00EA as a signature instance; COM_42 +0x00AC later confirmed another operand variant. This is suspected shared overlay state-copy support. Operand variant is not DEDUP_SKIPPED; authorship remains unsupported. Preserve; retry only with source/library attribution or differentiated runtime evidence.",
+      "evidence_digest": "f6002c4aaf9e6837b7ecfbecc1277ae987c8aa2140b9f5a0ae9c0275602f189f",
+      "function_id": "COM_68.P:[0xEA,extent-pending)",
+      "hypothesis": "Determine whether this byte-unique COM_68 routine has module-specific behavior despite a recurring instruction template, and whether a readable exact source match is justified.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "tallgaming",
+      "parks": 0,
+      "receipt_sha256": "cbc6d9729cdf4b11943cc484d548556b9be43219a6f1ba4c72b21dffa5f22226",
+      "result": "BLOCKED",
+      "toolchain": "python queue metadata; capstone 5.0.7 candidate CFG inventory"
     },
     "COM_70.P:[0x102,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",

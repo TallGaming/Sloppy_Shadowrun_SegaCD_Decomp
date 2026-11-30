@@ -4,13 +4,13 @@
 
 As of 2026-11-29, there are **25 total authored matches**: the historical 734-byte SRUN_A.P [0x2A,0x308) pilot plus 24 post-pilot units (5 SRUN_A.P, 5 SRUN_M.PRG, 9 SRUN_S.PRG, 3 SRUN_X.P, and 2 COM_68.P). Post-pilot source totals 2,922 bytes; total authored coverage including the pilot is 3,656 bytes. The 940 queue entries are candidates, not a complete-function denominator.
 
-The static whole-disc gate passed after syncing this queue/parser checkpoint: 25 assembled units, 190,425,528 non-target bytes preserved, and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6c0b6cadd90e96b2. `python -m tools.doctor --full` passed 108 tests and 11 checks with 0 warnings and 0 failures; the working tree is clean and the verified bundle contains HEAD. Runtime execution was not checked.
+The static whole-disc gate passed after syncing this queue/parser checkpoint: 25 assembled units, 190,425,528 non-target bytes preserved, and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6c0b6cadd90e96b2. python -m tools.doctor --full ran 110 tests and passed 10 checks with 0 failures; its single pre-commit warning was the expected uncommitted-path warning. A clean post-commit doctor and bundle check are pending. Runtime execution was not checked.
 
 ## Queue state after legacy-history reconciliation
 
-The queue has 940 candidates from 46 hash-verified executable-bearing files. The journal records 779 closures (688 DEDUP_SKIPPED, 18 MATCH, 46 BLOCKED, 27 PARTIAL), no active claims, and 161 entries without journal closures. Dated-history filtering leaves 128 currently selectable candidates; all rank Tier 3, with no Tier 1 or Tier 2.
+The queue has 940 candidates from 46 hash-verified executable-bearing files. The journal records 784 closures (688 DEDUP_SKIPPED, 18 MATCH, 51 BLOCKED, 27 PARTIAL), no active claims, and 156 entries without journal closures. Dated-history filtering leaves 123 currently selectable candidates; all rank Tier 3, with no Tier 1 or Tier 2.
 
-The history parser reads legacy middle-dot and pipe outcomes, including Markdown-wrapped fields, then verifies exact CFG extents and hashes before accepting BLOCKED/PARTIAL spans as dedup anchors. Since the prior checkpoint, deterministic exact-byte batches closed 160 aliases with zero helper calls and parks. The five latest GPT-6 Luna medium reviews added no matches: three SRUN_X Word-RAM/status helpers are blocked on shared-code provenance, while SRUN_X and COM_10 +0x2A are incomplete state dispatchers blocked on boundary/provenance. Preserve the canonical bytes; see the dated ledger for evidence and retry triggers. The next preview is COM_11.P +0x2A, an incomplete post-copy entry.
+The history parser reads legacy middle-dot and pipe outcomes, including Markdown-wrapped fields, then verifies exact CFG extents and hashes before accepting BLOCKED/PARTIAL spans as dedup anchors. Since the prior checkpoint, deterministic exact-byte batches closed 160 aliases with zero helper calls and parks. The five latest GPT-6 Luna medium reviews added no matches: COM_11/12 +0x2A remain incomplete shared dispatchers, COM_68 +0xEA/+0x236 are repeated copy/poll templates, and COM_50 +0x122 is a near-identical initializer in 31 COM overlays. The Tier 3 scorer now ranks complete bodies globally by exact-byte recurrence, signature recurrence, extent length, then module/offset; incomplete roots follow complete bodies. Preserve suspected shared code. Next preview: COM_50.P +0x3BCE, 106 bytes, with its aligned signature in 34 files.
 
 ## Screened COM_10–COM_41 shared overlay skeleton
 
@@ -41,7 +41,7 @@ These 19 exact body hashes summarize the screened shared offsets. They identify 
 
 ## Next three tasks
 
-1. Check the dated ledger and journal for COM_11.P +0x2A, then trace its post-copy boundary and shared-code ownership without decompiling presumed shared overlay code.
+1. Check the dated ledger and journal for COM_50.P +0x3BCE, verify the complete CFG extent and ownership evidence, and preserve it if shared-code provenance remains unresolved.
 2. Continue in queue order; use exact-anchor batches only for complete byte-identical CFG extents, preserve suspected shared/vendor bodies, and checkpoint every five substantive reviews or on MATCH.
 3. Keep runtime execution evidence and vendor attribution as separate open milestones; do not treat byte-matching as runtime proof or ownership evidence.
 

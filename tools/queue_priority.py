@@ -448,7 +448,7 @@ def _file_order(name):
 
 
 def candidate_sort_key(item):
-    """Put less-recurrent Tier 3 bodies ahead of ubiquitous tiny templates."""
+    """Rank Tier 3 globally by byte/template recurrence before module order."""
     tier = item["priority_tier"]
     kind_order = {"direct_call_target": 0, "post_copy_entry": 1, "entry_root": 2}
     boundary_order = {
@@ -457,8 +457,6 @@ def candidate_sort_key(item):
         "decoded-cfg-next-entry": 1,
         "cfg-boundary-incomplete": 2,
     }
-    prefix = (tier, *_file_order(item["file"]), kind_order.get(item.get("kind"), 3),
-              boundary_order.get(item.get("extent_basis"), 3))
     offset = int(item["offset"], 16)
     length = item.get("candidate_length")
     if tier == 3:
@@ -471,7 +469,20 @@ def candidate_sort_key(item):
             signature_occurrences if signature_occurrences is not None else float("inf"),
             -int(length) if length is not None else float("inf"),
         )
-        return (*prefix, *specificity, offset)
+        return (
+            tier,
+            *specificity,
+            *_file_order(item["file"]),
+            kind_order.get(item.get("kind"), 3),
+            boundary_order.get(item.get("extent_basis"), 3),
+            offset,
+        )
+    prefix = (
+        tier,
+        *_file_order(item["file"]),
+        kind_order.get(item.get("kind"), 3),
+        boundary_order.get(item.get("extent_basis"), 3),
+    )
     return (*prefix, int(length) if length is not None else float("inf"), offset)
 
 

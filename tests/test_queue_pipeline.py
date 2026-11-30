@@ -39,6 +39,42 @@ class QueuePipelineTests(unittest.TestCase):
             queue_priority.candidate_sort_key(common_return),
         )
 
+    def test_tier_three_uniqueness_precedes_module_order(self):
+        unique_late_overlay = {
+            "priority_tier": 3, "file": "COM_74.P", "offset": "0x200",
+            "kind": "direct_call_target", "extent_basis": "decoded-cfg-terminators",
+            "byte_occurrences": 1, "signature_file_count": 3,
+            "signature_occurrences": 3, "candidate_length": 24,
+        }
+        common_early_game = {
+            "priority_tier": 3, "file": "SRUN_A.P", "offset": "0x200",
+            "kind": "direct_call_target", "extent_basis": "decoded-cfg-terminators",
+            "byte_occurrences": 35, "signature_file_count": 43,
+            "signature_occurrences": 43, "candidate_length": 12,
+        }
+        self.assertLess(
+            queue_priority.candidate_sort_key(unique_late_overlay),
+            queue_priority.candidate_sort_key(common_early_game),
+        )
+
+    def test_complete_tier_three_candidates_precede_unbounded_roots(self):
+        incomplete_root = {
+            "priority_tier": 3, "file": "SRUN_A.P", "offset": "0x2A",
+            "kind": "post_copy_entry", "extent_basis": "cfg-boundary-incomplete",
+            "byte_occurrences": None, "signature_file_count": None,
+            "signature_occurrences": None, "candidate_length": None,
+        }
+        complete_shared_body = {
+            "priority_tier": 3, "file": "COM_74.P", "offset": "0x200",
+            "kind": "direct_call_target", "extent_basis": "decoded-cfg-terminators",
+            "byte_occurrences": 35, "signature_file_count": 43,
+            "signature_occurrences": 43, "candidate_length": 12,
+        }
+        self.assertLess(
+            queue_priority.candidate_sort_key(complete_shared_body),
+            queue_priority.candidate_sort_key(incomplete_root),
+        )
+
     def test_decoded_cfg_extent_follows_conditional_paths_to_returns(self):
         body = bytes.fromhex(
             "4a3900ffc414670000044e75423900ffc415207900ffc40c"
