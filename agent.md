@@ -4,17 +4,17 @@ Start with [the authoritative matching procedure](docs/definitions.md), check th
 
 ## Current matching checkpoint
 
-There are **43 total authored matches**: the historical 734-byte pilot plus 42 post-pilot units. Total authored coverage is 5,144 bytes.
+There are **44 total authored matches**: the historical 734-byte pilot plus 43 post-pilot units. Total authored coverage is 5,186 bytes.
 
-The static whole-disc gate passed for 43 assembled units, preserving 190,424,040 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `96c7ca073547e68cd28f424d8897c8af00a200f57f1425edaadeb26a2c2169b3`. Runtime execution of the new functions remains unobserved.
+The static whole-disc gate passed for 44 assembled units, preserving 190,423,998 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `7c6f4fd708a71fd6ecce42949f8bd770ac9daa8ed2062246676f855ef99ed1a4`. Runtime execution of the new functions remains unobserved.
 
-Overnight continuation from the 29-unit checkpoint: 14 additional matched functions, 1328 bytes. Latest accepted units: SRUN_A.P +0xAA0E (90 bytes), SRUN_A.P +0x7EC8 (94 bytes), SRUN_A.P +0x1562 (100 bytes), SRUN_A.P +0x16D4 (126 bytes), SRUN_A.P +0x8016 (130 bytes), SRUN_A.P +0x13C8 (284 bytes), SRUN_A.P +0x54D8 (72 bytes), SRUN_A.P +0x66CA (34 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
+Overnight continuation from the 29-unit checkpoint: 15 additional matched functions, 1370 bytes. Latest accepted units: SRUN_A.P +0x7EC8 (94 bytes), SRUN_A.P +0x1562 (100 bytes), SRUN_A.P +0x16D4 (126 bytes), SRUN_A.P +0x8016 (130 bytes), SRUN_A.P +0x13C8 (284 bytes), SRUN_A.P +0x54D8 (72 bytes), SRUN_A.P +0x66CA (34 bytes), SRUN_A.P +0x4FDE (42 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
 
-The 5,920-entry candidate queue has 809 journal closures (691 DEDUP_SKIPPED, 36 MATCH, 55 BLOCKED, 27 PARTIAL), 0 active claims, and 5,102 selectable entries: 116 Tier 1, 10 Tier 2 and 4,976 Tier 3. These are candidates, not a complete-function denominator.
+The 5,919-entry candidate queue has 810 journal closures (691 DEDUP_SKIPPED, 37 MATCH, 55 BLOCKED, 27 PARTIAL), 0 active claims, and 5,101 selectable entries: 115 Tier 1, 10 Tier 2 and 4,976 Tier 3. These are candidates, not a complete-function denominator.
 
 Tier 3 multi-overlay templates remain preserved unless materially new supplier/provenance evidence emerges. MSCDM.BIN and MSCDS.BIN remain comparison-only. COM_50.P +0x122 stays BLOCKED at zero parks; no template source reconstruction is authorized.
 
-Review SRUN_A.P +0x4FDE (42 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, entry/consumer and game-specific data flow.
+Review SRUN_A.P +0x607E (42 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, entry/consumer and game-specific data flow.
 
 ## Verified functions since the pilot
 
@@ -30,6 +30,7 @@ Review SRUN_A.P +0x4FDE (42 bytes, Tier 1) after a shared-queue claim; verify th
 | main 68000 | SRUN_A.P +0x1562 | 100 | [srun_a_slot_mark_1562](src/units/srun_a_slot_mark_1562.asm) |
 | main 68000 | SRUN_A.P +0x16D4 | 126 | [srun_a_pair_block_16d4](src/units/srun_a_pair_block_16d4.asm) |
 | main 68000 | SRUN_A.P +0x18C4 | 76 | [srun_a_script_operand_18c4](src/units/srun_a_script_operand_18c4.asm) |
+| main 68000 | SRUN_A.P +0x4FDE | 42 | [srun_a_indexed_dispatch_4fde](src/units/srun_a_indexed_dispatch_4fde.asm) |
 | main 68000 | SRUN_A.P +0x54D8 | 72 | [srun_a_table_handler_54d8](src/units/srun_a_table_handler_54d8.asm) |
 | main 68000 | SRUN_A.P +0x55F6 | 46 | [srun_a_record_flags_55f6](src/units/srun_a_record_flags_55f6.asm) |
 | main 68000 | SRUN_A.P +0x5CC8 | 50 | [srun_a_record_fields_5cc8](src/units/srun_a_record_fields_5cc8.asm) |

@@ -20761,6 +20761,37 @@
       "result": "BLOCKED",
       "toolchain": "capstone-5.0.7"
     },
+    "SRUN_A.P:[0x4FDE,extent-pending)": {
+      "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",
+      "at": "2026-11-29T23:05:29-05:00",
+      "attempt_id": "20261129-srun-a-4fde-codex-01",
+      "baseline_receipt_sha256": "96c7ca073547e68cd28f424d8897c8af00a200f57f1425edaadeb26a2c2169b3",
+      "canonical_target_sha256": "4a959d067c37fbbdf6e00f10fef224397fa34965d653b7b7a6369c7b7086abf8",
+      "claimed_at": "2026-11-29T23:03:15-05:00",
+      "dedup_key": "a41044a46e8088844865529abd73d9ea4185f489c7c3fefdf34eebbab8849069",
+      "event": "CLOSE",
+      "evidence": "The complete 42-byte dispatcher [0x4FDE,0x5008) is reached by the direct BRA.W at +0x190A after the preceding overlay path reads a selector word, masks it, adds $42000 into A2 and advances $FFC40C. The dispatcher saves D0/A2, calls preserved +0x47BC with A2=$FF0E1A and D0.B=2, restores D0/A2, exchanges the prior A2 value through $FFCDB4, scales D0.W by four, then executes the PC-relative indexed MOVEA from table +0x5008 and JMP (A1). The validated table has eight main-overlay handler pointers; those handlers and helper bodies remain separate and untouched. This direct local dispatch path, overlay-owned table and unique implementation support inferred game-specific ownership without naming the selector or context fields. Exact bytes and complete aligned instruction signature each occur once across 46 verified executable-bearing files. Pinned vasm and canonical static gate passed at 44 units / 5186 authored bytes; ISO ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2, non-target bytes unchanged. Runtime remains unobserved. Exact bytes and complete aligned signature each occur once across 46 hash-verified files. Game-specific ownership is inferred from the reviewed local dispatch/data path; helper bodies remain unauthored. Pinned vasm and canonical static gate passed 44 units, 5186 authored bytes; ISO ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Runtime unobserved.",
+      "evidence_digest": "769231d9bf20870a3c9baf8f6c4ca1ff2bd59cc28ff8613990abd673cc74ec46",
+      "function_id": "SRUN_A.P:[0x4FDE,extent-pending)",
+      "hypothesis": "A newly discovered unique CFG can be established as game-specific from its dispatch and local data flow.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session setting not exposed",
+        "model": "Codex lead / current session (model ID not exposed)"
+      },
+      "owner": "codex-lead",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "7c6f4fd708a71fd6ecce42949f8bd770ac9daa8ed2062246676f855ef99ed1a4",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
+    },
     "SRUN_A.P:[0x53A,extent-pending)": {
       "approach": "bounded RTS extent; exact-byte and complete mnemonic-size scan across 46 executable modules",
       "at": "2026-11-28T13:19:20-05:00",

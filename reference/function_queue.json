@@ -300,6 +300,13 @@
       "file": "SRUN_A.P",
       "start": "0x66ca",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x5008",
+      "evidence": "src/units/srun_a_indexed_dispatch_4fde.asm",
+      "file": "SRUN_A.P",
+      "start": "0x4fde",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -834,7 +841,7 @@
     "algorithm_version": 2,
     "code_gaps": {
       "SRUN_A.P": {
-        "candidate_entries_added": 81,
+        "candidate_entries_added": 80,
         "even_offsets_scanned": 15069,
         "uncovered_bytes": 30564,
         "uncovered_intervals": 118
@@ -859,7 +866,7 @@
       }
     },
     "indexed_dispatch_sites": [],
-    "new_gap_candidates": 220,
+    "new_gap_candidates": 219,
     "new_pointer_candidates": 4760,
     "pointer_tables": [
       {
@@ -53618,17 +53625,6 @@
       "first_instruction": "cmp",
       "kind": "unclaimed_code_gap",
       "offset": "0x4D52",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x4FDE,0x5008); clean terminal CFG [0x4FDE,0x5008), 42 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "movem",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x4FDE",
       "ownership": "unknown",
       "priority": 60
     },
