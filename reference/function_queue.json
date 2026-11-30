@@ -762,6 +762,13 @@
       "file": "SRUN_X.P",
       "start": "0x38fe",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x37d0",
+      "evidence": "src/units/srun_x_script_queue_record_378c.asm",
+      "file": "SRUN_X.P",
+      "start": "0x378c",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -1314,14 +1321,14 @@
         "uncovered_intervals": 15
       },
       "SRUN_X.P": {
-        "candidate_entries_added": 40,
-        "even_offsets_scanned": 20818,
-        "uncovered_bytes": 41746,
+        "candidate_entries_added": 39,
+        "even_offsets_scanned": 20784,
+        "uncovered_bytes": 41678,
         "uncovered_intervals": 41
       }
     },
     "indexed_dispatch_sites": [],
-    "new_gap_candidates": 129,
+    "new_gap_candidates": 128,
     "new_pointer_candidates": 4802,
     "pointer_tables": [
       {
@@ -57745,17 +57752,6 @@
       "first_instruction": "move",
       "kind": "unclaimed_code_gap",
       "offset": "0x3628",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x378C,0x3830); clean terminal CFG [0x378C,0x37D0), 68 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_X.P",
-      "first_instruction": "lea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x378C",
       "ownership": "unknown",
       "priority": 60
     },

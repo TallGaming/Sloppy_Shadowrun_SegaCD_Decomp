@@ -25392,6 +25392,37 @@
       "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
     },
+    "SRUN_X.P:[0x378C,extent-pending)": {
+      "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",
+      "at": "2026-11-30T06:07:15-05:00",
+      "attempt_id": "20261130-srun-x-378c-codex-01",
+      "baseline_receipt_sha256": "d388c5a2861ab883307fdd5a53d134680aa3132622eb1d48578dba0369848534",
+      "canonical_target_sha256": "8139fda5df1824c4e78ed99cee76ad897b91e5899a62fbb2b592ed786a22d461",
+      "claimed_at": "2026-11-30T06:05:45-05:00",
+      "dedup_key": "4c9c4320e903e7b2c87569a0d35fd53b1fbf6898fbc9ea795cbdcc65b53a818f",
+      "event": "CLOSE",
+      "evidence": "Complete CFG [0x378C,0x37D0), 68 bytes. The handler at +0x376C directly calls this routine after reading the next callback and script-data pointer from the state stream. This routine submits local callback code at +0x37DA to queue manager +0x2396; on success it stores A0 and A2 as queue context, copies two words and one longword from the script data into the queue record, and initializes additional record fields including continuation $FF37D0. Queue field and event meanings remain unknown; runtime behavior was not observed. The Tier 1 bytes and complete instruction signature each occur once across 46 hash-verified files. Pinned vasm output matches all 68 canonical bytes. The static gate passed 110 units / 11,758 authored bytes, preserving 190,417,426 non-target bytes and ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Exact bytes and complete aligned signature each occur once across 46 hash-verified files. Game-specific ownership is inferred from the reviewed local dispatch/data path; helper bodies remain unauthored. Pinned vasm and canonical static gate passed 110 units, 11758 authored bytes; ISO ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Runtime unobserved.",
+      "evidence_digest": "c429e7459c2f41233916375a81a82d197722d1620a8e81d2fe61e85f984ae868",
+      "function_id": "SRUN_X.P:[0x378C,extent-pending)",
+      "hypothesis": "A newly discovered unique CFG can be established as game-specific from its dispatch and local data flow.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session setting not exposed",
+        "model": "Codex lead / current session (model ID not exposed)"
+      },
+      "owner": "codex-lead",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "01de6181384d6da26ed577ef3312ec453c691d792f9f2c2f6dca48ec5abea242",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
+    },
     "SRUN_X.P:[0x3830,extent-pending)": {
       "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",
       "at": "2026-11-30T05:59:12-05:00",
