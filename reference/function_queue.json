@@ -692,6 +692,13 @@
       "file": "SRUN_S.PRG",
       "start": "0x7ca",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x14d0",
+      "evidence": "src/units/srun_s_alternate_record_expand_13f0.asm",
+      "file": "SRUN_S.PRG",
+      "start": "0x13f0",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -1238,9 +1245,9 @@
         "uncovered_intervals": 70
       },
       "SRUN_S.PRG": {
-        "candidate_entries_added": 3,
-        "even_offsets_scanned": 7322,
-        "uncovered_bytes": 14646,
+        "candidate_entries_added": 2,
+        "even_offsets_scanned": 7210,
+        "uncovered_bytes": 14422,
         "uncovered_intervals": 14
       },
       "SRUN_X.P": {
@@ -1251,7 +1258,7 @@
       }
     },
     "indexed_dispatch_sites": [],
-    "new_gap_candidates": 129,
+    "new_gap_candidates": 128,
     "new_pointer_candidates": 4805,
     "pointer_tables": [
       {
@@ -56575,17 +56582,6 @@
       "first_instruction": "jsr",
       "kind": "indirect_table_target",
       "offset": "0xABC",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x13F0,0x153C); clean terminal CFG [0x13F0,0x14D0), 224 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_S.PRG",
-      "first_instruction": "cmpi",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x13F0",
       "ownership": "unknown",
       "priority": 60
     },

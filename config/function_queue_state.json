@@ -23958,6 +23958,37 @@
       "result": "MATCH",
       "toolchain": "vasm-1.9a--Fbin--m68000--no-opt"
     },
+    "SRUN_S.PRG:[0x13F0,extent-pending)": {
+      "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",
+      "at": "2026-11-30T05:09:50-05:00",
+      "attempt_id": "20261130-srun-s-13f0-codex-01",
+      "baseline_receipt_sha256": "c3546bee4e90bbb6174c02e1b602024ab2c928a2d99847923c35f424faef6b33",
+      "canonical_target_sha256": "1cd29e85c54f0f3addb80a7c417d536ab6be6802e0bedd5e23297fa9e3f8e8b0",
+      "claimed_at": "2026-11-30T05:04:22-05:00",
+      "dedup_key": "959525fd3bdbb6d2a6870dfc6a818979600cec0954762e03d7b86022e23ec7b5",
+      "event": "CLOSE",
+      "evidence": "Complete CFG [0x13F0,0x14D0), 224 bytes, begins immediately after the independent RTS at +0x13EE. It validates D0 in [$8000,$9A00), selects 28-byte records from the local $54000 table, expands fourteen source rows into two four-bit planes, writes observed fill values $80808080 and $08080808 around the output, and advances A3 by $80. The invalid-index path calls the adjacent local tile expander at +0x14D0 twice. A companion record expander at +0x12D2 uses the same table with a different fill/palette path; this candidate has its own complete, byte-unique and signature-unique body. No local direct incoming transfer or validated absolute-pointer-table entry was found, so its caller and runtime use remain unknown. Its integration with the SRUN_S-specific record table, local alternate-palette byte $141A2, and adjacent tile expansion path supports inferred game-specific ownership; the visual meaning is not established. Pinned vasm output matches all 224 canonical bytes; the static gate passed 100 units / 10,802 authored bytes, preserving 190,418,382 non-target bytes and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Runtime behavior remains unobserved. Exact bytes and complete aligned signature each occur once across 46 hash-verified files. Game-specific ownership is inferred from the reviewed local dispatch/data path; helper bodies remain unauthored. Pinned vasm and canonical static gate passed 100 units, 10802 authored bytes; ISO ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Runtime unobserved.",
+      "evidence_digest": "9e71f9dd110a0065e4dd6c85f3fc18b32452f90bcab503cfb0a03150c2ec08a6",
+      "function_id": "SRUN_S.PRG:[0x13F0,extent-pending)",
+      "hypothesis": "A newly discovered unique CFG can be established as game-specific from its dispatch and local data flow.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session setting not exposed",
+        "model": "Codex lead / current session (model ID not exposed)"
+      },
+      "owner": "codex-lead",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "141b4811376ac2c6381c4025978bc245f04f5a0c52d9644f1391a3497ad26bf7",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
+    },
     "SRUN_S.PRG:[0x153C,extent-pending)": {
       "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",
       "at": "2026-11-30T04:56:39-05:00",
