@@ -4,17 +4,17 @@ Start with [the authoritative matching procedure](docs/definitions.md), check th
 
 ## Current matching checkpoint
 
-There are **74 total authored matches**: the historical 734-byte pilot plus 73 post-pilot units. Total authored coverage is 7,732 bytes.
+There are **75 total authored matches**: the historical 734-byte pilot plus 74 post-pilot units. Total authored coverage is 8,076 bytes.
 
-The static whole-disc gate passed for 74 assembled units, preserving 190,421,452 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `745ad21db01224d5af3bebde16285fe73211b123fba4a9613e2526a7fead9400`. Runtime execution of the new functions remains unobserved.
+The static whole-disc gate passed for 75 assembled units, preserving 190,421,108 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `af0bd236dd16c8d560936d979e7fb49c7aacf308ae909cf2b9daa9feb46e4920`. Runtime execution of the new functions remains unobserved.
 
-Overnight continuation from the 29-unit checkpoint: 45 additional matched functions, 3916 bytes. Latest accepted units: SRUN_A.P +0xA522 (140 bytes), SRUN_A.P +0x7A2E (154 bytes), SRUN_A.P +0x7C6C (42 bytes), SRUN_A.P +0xADBE (188 bytes), SRUN_A.P +0x719C (208 bytes), SRUN_A.P +0xA896 (250 bytes), SRUN_A.P +0x56BE (82 bytes), SRUN_A.P +0x70FA (132 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
+Overnight continuation from the 29-unit checkpoint: 46 additional matched functions, 4260 bytes. Latest accepted units: SRUN_A.P +0x7A2E (154 bytes), SRUN_A.P +0x7C6C (42 bytes), SRUN_A.P +0xADBE (188 bytes), SRUN_A.P +0x719C (208 bytes), SRUN_A.P +0xA896 (250 bytes), SRUN_A.P +0x56BE (82 bytes), SRUN_A.P +0x70FA (132 bytes), SRUN_A.P +0x7AD8 (344 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
 
-The 5,901-entry candidate queue has 845 journal closures (691 DEDUP_SKIPPED, 67 MATCH, 60 BLOCKED, 27 PARTIAL), 0 active claims, and 5,083 selectable entries: 79 Tier 1, 11 Tier 2 and 4,993 Tier 3. These are candidates, not a complete-function denominator.
+The 5,900-entry candidate queue has 846 journal closures (691 DEDUP_SKIPPED, 68 MATCH, 60 BLOCKED, 27 PARTIAL), 0 active claims, and 5,082 selectable entries: 78 Tier 1, 11 Tier 2 and 4,993 Tier 3. These are candidates, not a complete-function denominator.
 
 Tier 3 multi-overlay templates remain preserved unless materially new supplier/provenance evidence emerges. MSCDM.BIN and MSCDS.BIN remain comparison-only. COM_50.P +0x122 stays BLOCKED at zero parks; no template source reconstruction is authorized.
 
-Review SRUN_A.P +0x7AD8 (344 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, entry/consumer and game-specific data flow.
+Review SRUN_M.PRG +0x3CF6 (50 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, entry/consumer and game-specific data flow.
 
 ## Verified functions since the pilot
 
@@ -61,6 +61,7 @@ Review SRUN_A.P +0x7AD8 (344 bytes, Tier 1) after a shared-queue claim; verify t
 | main 68000 | SRUN_A.P +0x717E | 30 | [srun_a_table_text_renderer_717e](src/units/srun_a_table_text_renderer_717e.asm) |
 | main 68000 | SRUN_A.P +0x719C | 208 | [srun_a_panel_field_renderer_719c](src/units/srun_a_panel_field_renderer_719c.asm) |
 | main 68000 | SRUN_A.P +0x7A2E | 154 | [srun_a_glyph_and_decimal_stager_7a2e](src/units/srun_a_glyph_and_decimal_stager_7a2e.asm) |
+| main 68000 | SRUN_A.P +0x7AD8 | 344 | [srun_a_list_selection_callback_7ad8](src/units/srun_a_list_selection_callback_7ad8.asm) |
 | main 68000 | SRUN_A.P +0x7C6C | 42 | [srun_a_compact_selection_index_resolver_7c6c](src/units/srun_a_compact_selection_index_resolver_7c6c.asm) |
 | main 68000 | SRUN_A.P +0x7CA4 | 126 | [srun_a_selection_row_renderer_7ca4](src/units/srun_a_selection_row_renderer_7ca4.asm) |
 | main 68000 | SRUN_A.P +0x7EC8 | 94 | [srun_a_state_branch_7ec8](src/units/srun_a_state_branch_7ec8.asm) |
