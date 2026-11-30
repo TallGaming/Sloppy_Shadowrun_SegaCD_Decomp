@@ -824,36 +824,36 @@
     }
   ],
   "discovery": {
-    "algorithm_version": 1,
+    "algorithm_version": 2,
     "code_gaps": {
       "SRUN_A.P": {
-        "candidate_entries_added": 192,
-        "even_offsets_scanned": 10168,
-        "uncovered_bytes": 21094,
-        "uncovered_intervals": 180
+        "candidate_entries_added": 82,
+        "even_offsets_scanned": 15069,
+        "uncovered_bytes": 30564,
+        "uncovered_intervals": 118
       },
       "SRUN_M.PRG": {
-        "candidate_entries_added": 104,
-        "even_offsets_scanned": 14514,
-        "uncovered_bytes": 29582,
-        "uncovered_intervals": 120
+        "candidate_entries_added": 71,
+        "even_offsets_scanned": 15913,
+        "uncovered_bytes": 32264,
+        "uncovered_intervals": 100
       },
       "SRUN_S.PRG": {
-        "candidate_entries_added": 23,
-        "even_offsets_scanned": 6133,
-        "uncovered_bytes": 12408,
-        "uncovered_intervals": 24
+        "candidate_entries_added": 19,
+        "even_offsets_scanned": 6295,
+        "uncovered_bytes": 12732,
+        "uncovered_intervals": 22
       },
       "SRUN_X.P": {
-        "candidate_entries_added": 73,
-        "even_offsets_scanned": 17820,
-        "uncovered_bytes": 36012,
-        "uncovered_intervals": 73
+        "candidate_entries_added": 49,
+        "even_offsets_scanned": 18786,
+        "uncovered_bytes": 37842,
+        "uncovered_intervals": 57
       }
     },
     "indexed_dispatch_sites": [],
-    "new_gap_candidates": 392,
-    "new_pointer_candidates": 4761,
+    "new_gap_candidates": 221,
+    "new_pointer_candidates": 4760,
     "pointer_tables": [
       {
         "end_exclusive": "0x550",
@@ -2680,20 +2680,21 @@
         "start": "0x16C2",
         "table_id": "SRUN_X.P:0x16C2-0x17BE",
         "unique_target_count": 63,
-        "validated_target_count": 53
+        "validated_target_count": 52
       }
     ],
     "schema_version": 1,
-    "validated_pointer_targets": 5047
+    "validated_pointer_targets": 5046
   },
   "limitations": [
     "identical bytes across overlays are reuse evidence only",
     "indexed JMP/JSR sites without a proven index bound or table encoding are recorded as unresolved evidence, not guessed targets",
     "ownership labels are not supplier attribution",
     "pointer-table targets and CFG uniqueness do not establish game authorship or vendor provenance",
-    "unclaimed-code-gap entries are heuristic candidates requiring boundary, uniqueness, and ownership review"
+    "unclaimed-code-gap entries remain heuristic candidates requiring boundary, uniqueness, and ownership review",
+    "unclaimed-code-gap heuristics require a linear instruction boundary and exclude branch-only targets without independent entry evidence; code after opaque data may be missed"
   ],
-  "method": "Capstone 68000 direct CFG plus validated absolute runtime pointer tables and conservative terminal-CFG scans of unclaimed core-executable gaps",
+  "method": "Capstone 68000 direct CFG plus validated absolute runtime pointer tables and terminal-CFG scans at linear instruction boundaries in unclaimed core-executable gaps",
   "parked_regions": [
     {
       "classification": "unknown_shared_helper",
@@ -52019,177 +52020,12 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x6C6,0x13C8); clean terminal CFG [0x6E0,0x77A), 154 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x6E0",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x6C6,0x13C8); clean terminal CFG [0x77A,0x7E2), 104 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x77A",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x6C6,0x13C8); clean terminal CFG [0x7E2,0x838), 86 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "tst",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x7E2",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x6C6,0x13C8); clean terminal CFG [0x84A,0x8A6), 92 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "movem",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x84A",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x6C6,0x13C8); clean terminal CFG [0x8A6,0x9B0), 266 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "movem",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x8A6",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x6C6,0x13C8); clean terminal CFG [0x9B2,0xA14), 98 bytes; heuristic candidate, boundary and ownership need review"
+        "unclaimed gap [0x15C6,0x16D4); clean terminal CFG [0x169C,0x16D4), 56 bytes; heuristic candidate, boundary and ownership need review"
       ],
       "file": "SRUN_A.P",
       "first_instruction": "lea",
       "kind": "unclaimed_code_gap",
-      "offset": "0x9B2",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x6C6,0x13C8); clean terminal CFG [0xA14,0xA84), 112 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "lea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xA14",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x6C6,0x13C8); clean terminal CFG [0xCD0,0xD30), 96 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xCD0",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x6C6,0x13C8); clean terminal CFG [0xD30,0xD62), 50 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "lea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xD30",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x6C6,0x13C8); clean terminal CFG [0xDB8,0xDE0), 40 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xDB8",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x6C6,0x13C8); clean terminal CFG [0xE3E,0xE68), 42 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "lea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xE3E",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x6C6,0x13C8); clean terminal CFG [0xEAE,0xEF4), 70 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xEAE",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x6C6,0x13C8); clean terminal CFG [0x1302,0x1324), 34 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x1302",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x6C6,0x13C8); clean terminal CFG [0x1324,0x1346), 34 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x1324",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x6C6,0x13C8); clean terminal CFG [0x1372,0x13C8), 86 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x1372",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x15C6,0x16D4); clean terminal CFG [0x169A,0x16D4), 58 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x169A",
+      "offset": "0x169C",
       "ownership": "unknown",
       "priority": 60
     },
@@ -53097,17 +52933,6 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x2ADE,0x2D9E); clean terminal CFG [0x2CB0,0x2CC8), 24 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "movea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x2CB0",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "unclaimed gap [0x2ADE,0x2D9E); clean terminal CFG [0x2CC8,0x2CE0), 24 bytes; heuristic candidate, boundary and ownership need review"
       ],
       "file": "SRUN_A.P",
@@ -53373,28 +53198,6 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x314E,0x35E4); clean terminal CFG [0x3536,0x3584), 78 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "movem",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x3536",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x314E,0x35E4); clean terminal CFG [0x3584,0x35C6), 66 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x3584",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "validated 32-bit runtime pointer table SRUN_A.P:[0x35E4,0x3630) entry 17/19; target CFG [0x3692,0x36E4)"
       ],
       "file": "SRUN_A.P",
@@ -53522,17 +53325,6 @@
       "first_instruction": "movea",
       "kind": "unclaimed_code_gap",
       "offset": "0x3B40",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x3ACE,0x3C2E); clean terminal CFG [0x3BC8,0x3C1A), 82 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x3BC8",
       "ownership": "unknown",
       "priority": 60
     },
@@ -53802,17 +53594,6 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x45DE,0x4ACC); clean terminal CFG [0x4A68,0x4A90), 40 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x4A68",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "unclaimed gap [0x4D22,0x4D6E); clean terminal CFG [0x4D22,0x4D52), 48 bytes; heuristic candidate, boundary and ownership need review"
       ],
       "file": "SRUN_A.P",
@@ -53830,28 +53611,6 @@
       "first_instruction": "cmp",
       "kind": "unclaimed_code_gap",
       "offset": "0x4D52",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x4E62,0x4F82); clean terminal CFG [0x4EA8,0x4F56), 174 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "tst",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x4EA8",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x4E62,0x4F82); clean terminal CFG [0x4F56,0x4F82), 44 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "tst",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x4F56",
       "ownership": "unknown",
       "priority": 60
     },
@@ -54022,39 +53781,6 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x587E,0x5CC8); clean terminal CFG [0x5C1C,0x5C48), 44 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "lea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x5C1C",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x587E,0x5CC8); clean terminal CFG [0x5C48,0x5C7C), 52 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x5C48",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x587E,0x5CC8); clean terminal CFG [0x5C7C,0x5CAE), 50 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x5C7C",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "unclaimed gap [0x5DF4,0x5F56); clean terminal CFG [0x5EA0,0x5F00), 96 bytes; heuristic candidate, boundary and ownership need review"
       ],
       "file": "SRUN_A.P",
@@ -54220,446 +53946,6 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x630E,0x7DC2); clean terminal CFG [0x6826,0x6852), 44 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x6826",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x630E,0x7DC2); clean terminal CFG [0x688A,0x68B2), 40 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x688A",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x630E,0x7DC2); clean terminal CFG [0x68B2,0x694C), 154 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x68B2",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x630E,0x7DC2); clean terminal CFG [0x6966,0x6986), 32 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "lea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x6966",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x630E,0x7DC2); clean terminal CFG [0x69E4,0x6A0C), 40 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x69E4",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x630E,0x7DC2); clean terminal CFG [0x6A0C,0x6A3C), 48 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x6A0C",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x630E,0x7DC2); clean terminal CFG [0x6A56,0x6A76), 32 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "lea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x6A56",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x630E,0x7DC2); clean terminal CFG [0x6AD2,0x6AF2), 32 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "lea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x6AD2",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x630E,0x7DC2); clean terminal CFG [0x6B10,0x6B30), 32 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "lea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x6B10",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x630E,0x7DC2); clean terminal CFG [0x6B4E,0x6B76), 40 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x6B4E",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x630E,0x7DC2); clean terminal CFG [0x6B76,0x6C02), 140 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x6B76",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x630E,0x7DC2); clean terminal CFG [0x6C08,0x6C36), 46 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "lea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x6C08",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x630E,0x7DC2); clean terminal CFG [0x6D52,0x6D76), 36 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x6D52",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x630E,0x7DC2); clean terminal CFG [0x6D76,0x6DD0), 90 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x6D76",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x630E,0x7DC2); clean terminal CFG [0x6DD0,0x6E58), 136 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x6DD0",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x630E,0x7DC2); clean terminal CFG [0x6E70,0x6F20), 176 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x6E70",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x630E,0x7DC2); clean terminal CFG [0x6F2A,0x701E), 244 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x6F2A",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x630E,0x7DC2); clean terminal CFG [0x701E,0x7052), 52 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x701E",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x630E,0x7DC2); clean terminal CFG [0x7052,0x70A4), 82 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x7052",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x630E,0x7DC2); clean terminal CFG [0x70B8,0x70FA), 66 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x70B8",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x630E,0x7DC2); clean terminal CFG [0x70FA,0x719C), 162 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x70FA",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x630E,0x7DC2); clean terminal CFG [0x719C,0x726C), 208 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x719C",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x630E,0x7DC2); clean terminal CFG [0x726C,0x728E), 34 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "movem",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x726C",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x630E,0x7DC2); clean terminal CFG [0x72A4,0x72C2), 30 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x72A4",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x630E,0x7DC2); clean terminal CFG [0x7322,0x7342), 32 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "lea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x7322",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x630E,0x7DC2); clean terminal CFG [0x73C8,0x7400), 56 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "cmp",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x73C8",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x630E,0x7DC2); clean terminal CFG [0x7402,0x7460), 94 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x7402",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x630E,0x7DC2); clean terminal CFG [0x748C,0x74D8), 76 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x748C",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x630E,0x7DC2); clean terminal CFG [0x7542,0x758C), 74 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x7542",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x630E,0x7DC2); clean terminal CFG [0x75A8,0x7864), 700 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "movea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x75A8",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x630E,0x7DC2); clean terminal CFG [0x7944,0x799A), 86 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "movea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x7944",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x630E,0x7DC2); clean terminal CFG [0x79BE,0x79E8), 42 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "movem",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x79BE",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x630E,0x7DC2); clean terminal CFG [0x79E8,0x7A2E), 70 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x79E8",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x630E,0x7DC2); clean terminal CFG [0x7A2E,0x7AC8), 154 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "movem",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x7A2E",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x630E,0x7DC2); clean terminal CFG [0x7BF2,0x7C10), 30 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x7BF2",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x630E,0x7DC2); clean terminal CFG [0x7C10,0x7C30), 32 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x7C10",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x630E,0x7DC2); clean terminal CFG [0x7C6C,0x7C96), 42 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "clr",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x7C6C",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x630E,0x7DC2); clean terminal CFG [0x7CA4,0x7D22), 126 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x7CA4",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x630E,0x7DC2); clean terminal CFG [0x7D2A,0x7D64), 58 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x7D2A",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x630E,0x7DC2); clean terminal CFG [0x7D96,0x7DB4), 30 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "movea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x7D96",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "validated 32-bit runtime pointer table SRUN_A.P:[0x4F82,0x4FDE) entry 19/23; target CFG [0x7DC2,0x7E1E)"
       ],
       "file": "SRUN_A.P",
@@ -54682,12 +53968,12 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x7E1E,0x7EC8); clean terminal CFG [0x7E6A,0x7E9C), 50 bytes; heuristic candidate, boundary and ownership need review"
+        "unclaimed gap [0x7E1E,0x7EC8); clean terminal CFG [0x7E74,0x7E9C), 40 bytes; heuristic candidate, boundary and ownership need review"
       ],
       "file": "SRUN_A.P",
       "first_instruction": "move",
       "kind": "unclaimed_code_gap",
-      "offset": "0x7E6A",
+      "offset": "0x7E74",
       "ownership": "unknown",
       "priority": 60
     },
@@ -54704,12 +53990,12 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x8098,0x8AEA); clean terminal CFG [0x8152,0x81D4), 130 bytes; heuristic candidate, boundary and ownership need review"
+        "unclaimed gap [0x8098,0x8AEA); clean terminal CFG [0x815E,0x81D4), 118 bytes; heuristic candidate, boundary and ownership need review"
       ],
       "file": "SRUN_A.P",
-      "first_instruction": "cmp",
+      "first_instruction": "move",
       "kind": "unclaimed_code_gap",
-      "offset": "0x8152",
+      "offset": "0x815E",
       "ownership": "unknown",
       "priority": 60
     },
@@ -54770,67 +54056,12 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x8098,0x8AEA); clean terminal CFG [0x84C2,0x862C), 362 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "movem",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x84C2",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x8098,0x8AEA); clean terminal CFG [0x8992,0x89C4), 50 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "lea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x8992",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x8098,0x8AEA); clean terminal CFG [0x89D2,0x8A06), 52 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "lea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x89D2",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x8098,0x8AEA); clean terminal CFG [0x8A18,0x8A76), 94 bytes; heuristic candidate, boundary and ownership need review"
+        "unclaimed gap [0x8098,0x8AEA); clean terminal CFG [0x84C6,0x862C), 358 bytes; heuristic candidate, boundary and ownership need review"
       ],
       "file": "SRUN_A.P",
       "first_instruction": "move",
       "kind": "unclaimed_code_gap",
-      "offset": "0x8A18",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x8098,0x8AEA); clean terminal CFG [0x8A76,0x8ABE), 72 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "lea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x8A76",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x8098,0x8AEA); clean terminal CFG [0x8ABE,0x8AEA), 44 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "lea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x8ABE",
+      "offset": "0x84C6",
       "ownership": "unknown",
       "priority": 60
     },
@@ -54891,149 +54122,6 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x8B0A,0xAA0E); clean terminal CFG [0x9082,0x90C2), 64 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "lea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x9082",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x8B0A,0xAA0E); clean terminal CFG [0x9C2C,0x9C4A), 30 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "lea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x9C2C",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x8B0A,0xAA0E); clean terminal CFG [0x9C4A,0x9C84), 58 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "subq",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x9C4A",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x8B0A,0xAA0E); clean terminal CFG [0x9C84,0x9CEA), 102 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x9C84",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x8B0A,0xAA0E); clean terminal CFG [0xA350,0xA3A6), 86 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xA350",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x8B0A,0xAA0E); clean terminal CFG [0xA522,0xA5AE), 140 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xA522",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x8B0A,0xAA0E); clean terminal CFG [0xA5BA,0xA5E4), 42 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xA5BA",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x8B0A,0xAA0E); clean terminal CFG [0xA5E4,0xA692), 174 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xA5E4",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x8B0A,0xAA0E); clean terminal CFG [0xA69E,0xA6C8), 42 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xA69E",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x8B0A,0xAA0E); clean terminal CFG [0xA6E0,0xA716), 54 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xA6E0",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x8B0A,0xAA0E); clean terminal CFG [0xA7DA,0xA7F2), 24 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xA7DA",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x8B0A,0xAA0E); clean terminal CFG [0xA816,0xA896), 128 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xA816",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x8B0A,0xAA0E); clean terminal CFG [0xA896,0xA990), 250 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xA896",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "unclaimed gap [0xAA68,0xBD00); clean terminal CFG [0xAC7E,0xACB0), 50 bytes; heuristic candidate, boundary and ownership need review"
       ],
       "file": "SRUN_A.P",
@@ -55073,303 +54161,6 @@
       "first_instruction": "movem",
       "kind": "unclaimed_code_gap",
       "offset": "0xADBE",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0xAA68,0xBD00); clean terminal CFG [0xAFE8,0xB01E), 54 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "lea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xAFE8",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0xAA68,0xBD00); clean terminal CFG [0xB01E,0xB03C), 30 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "lea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xB01E",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0xAA68,0xBD00); clean terminal CFG [0xB03C,0xB066), 42 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "lea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xB03C",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0xAA68,0xBD00); clean terminal CFG [0xB066,0xB0A2), 60 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "clr",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xB066",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0xAA68,0xBD00); clean terminal CFG [0xB0A2,0xB0C6), 36 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "movem",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xB0A2",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0xAA68,0xBD00); clean terminal CFG [0xB0DC,0xB0FC), 32 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "tst",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xB0DC",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0xAA68,0xBD00); clean terminal CFG [0xB104,0xB120), 28 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xB104",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0xAA68,0xBD00); clean terminal CFG [0xB158,0xB1C2), 106 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xB158",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0xAA68,0xBD00); clean terminal CFG [0xB1C2,0xB312), 336 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xB1C2",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0xAA68,0xBD00); clean terminal CFG [0xB312,0xB348), 54 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "movea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xB312",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0xAA68,0xBD00); clean terminal CFG [0xB348,0xB378), 48 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "clr",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xB348",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0xAA68,0xBD00); clean terminal CFG [0xB38A,0xB3B8), 46 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "movea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xB38A",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0xAA68,0xBD00); clean terminal CFG [0xB3B8,0xB41E), 102 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "clr",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xB3B8",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0xAA68,0xBD00); clean terminal CFG [0xB422,0xB452), 48 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "clr",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xB422",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0xAA68,0xBD00); clean terminal CFG [0xB452,0xB47E), 44 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "clr",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xB452",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0xAA68,0xBD00); clean terminal CFG [0xB47E,0xB4B0), 50 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "movea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xB47E",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0xAA68,0xBD00); clean terminal CFG [0xB4F8,0xB572), 122 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "clr",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xB4F8",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0xAA68,0xBD00); clean terminal CFG [0xB572,0xB58C), 26 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xB572",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0xAA68,0xBD00); clean terminal CFG [0xB58C,0xB5F0), 100 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "movea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xB58C",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0xAA68,0xBD00); clean terminal CFG [0xB60E,0xB63E), 48 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xB60E",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0xAA68,0xBD00); clean terminal CFG [0xB63E,0xB682), 68 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "clr",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xB63E",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0xAA68,0xBD00); clean terminal CFG [0xB696,0xB704), 110 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "clr",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xB696",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0xAA68,0xBD00); clean terminal CFG [0xB704,0xB736), 50 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "movea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xB704",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0xAA68,0xBD00); clean terminal CFG [0xB75E,0xB794), 54 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "clr",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xB75E",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0xAA68,0xBD00); clean terminal CFG [0xB7AA,0xB8E4), 314 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xB7AA",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0xAA68,0xBD00); clean terminal CFG [0xB8EC,0xB98C), 160 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xB8EC",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0xAA68,0xBD00); clean terminal CFG [0xB98C,0xB9C0), 52 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "movea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xB98C",
       "ownership": "unknown",
       "priority": 60
     },
@@ -55491,72 +54282,6 @@
       "first_instruction": "lea",
       "kind": "unclaimed_code_gap",
       "offset": "0x7AE",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x8BC,0xC06); clean terminal CFG [0x8D6,0x91A), 68 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x8D6",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x8BC,0xC06); clean terminal CFG [0x91A,0x982), 104 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x91A",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x8BC,0xC06); clean terminal CFG [0x99A,0x9F0), 86 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "tst",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x99A",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x8BC,0xC06); clean terminal CFG [0x9F0,0xA16), 38 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "tst",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x9F0",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x8BC,0xC06); clean terminal CFG [0xA16,0xA6C), 86 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "tst",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xA16",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x8BC,0xC06); clean terminal CFG [0xBA6,0xBE8), 66 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xBA6",
       "ownership": "unknown",
       "priority": 60
     },
@@ -55689,17 +54414,6 @@
       "first_instruction": "movea",
       "kind": "unclaimed_code_gap",
       "offset": "0x1162",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x10F0,0x1250); clean terminal CFG [0x11EA,0x123C), 82 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x11EA",
       "ownership": "unknown",
       "priority": 60
     },
@@ -55892,12 +54606,12 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x1638,0x1CAC); clean terminal CFG [0x1B14,0x1B74), 96 bytes; heuristic candidate, boundary and ownership need review"
+        "unclaimed gap [0x1638,0x1CAC); clean terminal CFG [0x1B16,0x1B74), 94 bytes; heuristic candidate, boundary and ownership need review"
       ],
       "file": "SRUN_M.PRG",
-      "first_instruction": "subq",
+      "first_instruction": "lea",
       "kind": "unclaimed_code_gap",
-      "offset": "0x1B14",
+      "offset": "0x1B16",
       "ownership": "unknown",
       "priority": 60
     },
@@ -55914,12 +54628,12 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x1638,0x1CAC); clean terminal CFG [0x1BFA,0x1C24), 42 bytes; heuristic candidate, boundary and ownership need review"
+        "unclaimed gap [0x1638,0x1CAC); clean terminal CFG [0x1BFC,0x1C24), 40 bytes; heuristic candidate, boundary and ownership need review"
       ],
       "file": "SRUN_M.PRG",
       "first_instruction": "move",
       "kind": "unclaimed_code_gap",
-      "offset": "0x1BFA",
+      "offset": "0x1BFC",
       "ownership": "unknown",
       "priority": 60
     },
@@ -56783,17 +55497,6 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x2E4C,0x310C); clean terminal CFG [0x301E,0x3036), 24 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x301E",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "unclaimed gap [0x2E4C,0x310C); clean terminal CFG [0x3036,0x304E), 24 bytes; heuristic candidate, boundary and ownership need review"
       ],
       "file": "SRUN_M.PRG",
@@ -56915,39 +55618,6 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x3448,0x36E4); clean terminal CFG [0x3464,0x349C), 56 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "lea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x3464",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x3448,0x36E4); clean terminal CFG [0x358A,0x35C2), 56 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "lea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x358A",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x3448,0x36E4); clean terminal CFG [0x36AC,0x36E4), 56 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x36AC",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "validated 32-bit runtime pointer table SRUN_M.PRG:[0x3414,0x3448) entry 1/13; target CFG [0x36E4,0x371E)"
       ],
       "file": "SRUN_M.PRG",
@@ -56959,12 +55629,12 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x371E,0x3CF6); clean terminal CFG [0x3A56,0x3BF0), 410 bytes; heuristic candidate, boundary and ownership need review"
+        "unclaimed gap [0x371E,0x3CF6); clean terminal CFG [0x3A58,0x3BF0), 408 bytes; heuristic candidate, boundary and ownership need review"
       ],
       "file": "SRUN_M.PRG",
       "first_instruction": "move",
       "kind": "unclaimed_code_gap",
-      "offset": "0x3A56",
+      "offset": "0x3A58",
       "ownership": "unknown",
       "priority": 60
     },
@@ -57201,17 +55871,6 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x4D86,0x50F4); clean terminal CFG [0x4F9E,0x4FD6), 56 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "lea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x4F9E",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "validated 32-bit runtime pointer table SRUN_M.PRG:[0x3414,0x3448) entry 11/13; target CFG [0x50F4,0x5132)"
       ],
       "file": "SRUN_M.PRG",
@@ -57383,17 +56042,6 @@
       "first_instruction": "move",
       "kind": "unclaimed_code_gap",
       "offset": "0x558C",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x5232,0x5668); clean terminal CFG [0x561A,0x5668), 78 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "movem",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x561A",
       "ownership": "unknown",
       "priority": 60
     },
@@ -57575,182 +56223,6 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x6470,0x7138); clean terminal CFG [0x64B6,0x6564), 174 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "tst",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x64B6",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x6470,0x7138); clean terminal CFG [0x6564,0x6590), 44 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "tst",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x6564",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x6470,0x7138); clean terminal CFG [0x6598,0x660E), 118 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x6598",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x6470,0x7138); clean terminal CFG [0x660E,0x6642), 52 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x660E",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x6470,0x7138); clean terminal CFG [0x66A8,0x66D8), 48 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x66A8",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x6470,0x7138); clean terminal CFG [0x67DA,0x684A), 112 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x67DA",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x6470,0x7138); clean terminal CFG [0x686E,0x6894), 38 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x686E",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x6470,0x7138); clean terminal CFG [0x68D6,0x68F4), 30 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x68D6",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x6470,0x7138); clean terminal CFG [0x68FC,0x6A66), 362 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "movem",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x68FC",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x6470,0x7138); clean terminal CFG [0x6DCC,0x6DFE), 50 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "lea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x6DCC",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x6470,0x7138); clean terminal CFG [0x6E0C,0x6E40), 52 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "lea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x6E0C",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x6470,0x7138); clean terminal CFG [0x6E52,0x6EB0), 94 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x6E52",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x6470,0x7138); clean terminal CFG [0x6EB0,0x6EF8), 72 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "lea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x6EB0",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x6470,0x7138); clean terminal CFG [0x6EF8,0x6F24), 44 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "lea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x6EF8",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x6470,0x7138); clean terminal CFG [0x6F24,0x6F44), 32 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "lea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x6F24",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x6470,0x7138); clean terminal CFG [0x702E,0x7122), 244 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "movem",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x702E",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "unclaimed gap [0x720C,0xBD00); clean terminal CFG [0x720C,0x730C), 256 bytes; heuristic candidate, boundary and ownership need review"
       ],
       "file": "SRUN_M.PRG",
@@ -57768,50 +56240,6 @@
       "first_instruction": "movem",
       "kind": "unclaimed_code_gap",
       "offset": "0x730C",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x720C,0xBD00); clean terminal CFG [0x74BC,0x74FC), 64 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "lea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x74BC",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x720C,0xBD00); clean terminal CFG [0x8066,0x8084), 30 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "lea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x8066",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x720C,0xBD00); clean terminal CFG [0x8084,0x80BE), 58 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "subq",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x8084",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x720C,0xBD00); clean terminal CFG [0x80BE,0x8124), 102 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x80BE",
       "ownership": "unknown",
       "priority": 60
     },
@@ -57894,39 +56322,6 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x386,0xA0E); clean terminal CFG [0x7CA,0x856), 140 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_S.PRG",
-      "first_instruction": "movem",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x7CA",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x386,0xA0E); clean terminal CFG [0x8BE,0x8DC), 30 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_S.PRG",
-      "first_instruction": "movem",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x8BE",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x386,0xA0E); clean terminal CFG [0x9E8,0xA0E), 38 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_S.PRG",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x9E8",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "validated 32-bit runtime pointer table SRUN_S.PRG:[0xA0E,0xA36) entry 0/10; target CFG [0xA36,0xA5A)"
       ],
       "file": "SRUN_S.PRG",
@@ -57991,17 +56386,6 @@
       "first_instruction": "move.w",
       "kind": "indirect_table_target",
       "offset": "0xAD6",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0xB38,0x1238); clean terminal CFG [0x11C4,0x1238), 116 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_S.PRG",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x11C4",
       "ownership": "unknown",
       "priority": 60
     },
@@ -58227,17 +56611,6 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x320,0x422); clean terminal CFG [0x3C2,0x3F6), 52 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_X.P",
-      "first_instruction": "lea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x3C2",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "unclaimed gap [0x48E,0x5E8); clean terminal CFG [0x48E,0x4E2), 84 bytes; heuristic candidate, boundary and ownership need review"
       ],
       "file": "SRUN_X.P",
@@ -58271,17 +56644,6 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x48E,0x5E8); clean terminal CFG [0x588,0x5CA), 66 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_X.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x588",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "validated 32-bit runtime pointer table SRUN_X.P:[0x5E8,0x634) entry 17/19; target CFG [0x696,0x6E8)"
       ],
       "file": "SRUN_X.P",
@@ -58304,12 +56666,12 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x748,0x7A0); clean terminal CFG [0x74A,0x7A0), 86 bytes; heuristic candidate, boundary and ownership need review"
+        "unclaimed gap [0x748,0x7A0); clean terminal CFG [0x750,0x7A0), 80 bytes; heuristic candidate, boundary and ownership need review"
       ],
       "file": "SRUN_X.P",
-      "first_instruction": "move",
+      "first_instruction": "subq",
       "kind": "unclaimed_code_gap",
-      "offset": "0x74A",
+      "offset": "0x750",
       "ownership": "unknown",
       "priority": 60
     },
@@ -58409,17 +56771,6 @@
       "first_instruction": "movea",
       "kind": "unclaimed_code_gap",
       "offset": "0xB44",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0xAD2,0xC32); clean terminal CFG [0xBCC,0xC1E), 82 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_X.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xBCC",
       "ownership": "unknown",
       "priority": 60
     },
@@ -58953,17 +57304,6 @@
     },
     {
       "evidence": [
-        "validated 32-bit runtime pointer table SRUN_X.P:[0x16C2,0x17BE) entry 22/63; target CFG [0x1BEC,0x1BF8)"
-      ],
-      "file": "SRUN_X.P",
-      "first_instruction": "move.b",
-      "kind": "indirect_table_target",
-      "offset": "0x1BEC",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "validated 32-bit runtime pointer table SRUN_X.P:[0x16C2,0x17BE) entry 25/63; target CFG [0x1BF8,0x1C1E)"
       ],
       "file": "SRUN_X.P",
@@ -59426,17 +57766,6 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x2396,0x27CC); clean terminal CFG [0x277E,0x27CC), 78 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_X.P",
-      "first_instruction": "movem",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x277E",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "unclaimed gap [0x27D4,0x290E); clean terminal CFG [0x27DE,0x28B2), 212 bytes; heuristic candidate, boundary and ownership need review"
       ],
       "file": "SRUN_X.P",
@@ -59580,204 +57909,6 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x3494,0x4348); clean terminal CFG [0x37F2,0x381C), 42 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_X.P",
-      "first_instruction": "movea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x37F2",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x3494,0x4348); clean terminal CFG [0x3830,0x3866), 54 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_X.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x3830",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x3494,0x4348); clean terminal CFG [0x3866,0x3882), 28 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_X.P",
-      "first_instruction": "clr",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x3866",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x3494,0x4348); clean terminal CFG [0x3882,0x38A2), 32 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_X.P",
-      "first_instruction": "lea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x3882",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x3494,0x4348); clean terminal CFG [0x38FE,0x3938), 58 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_X.P",
-      "first_instruction": "clr",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x38FE",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x3494,0x4348); clean terminal CFG [0x39AA,0x3A3A), 144 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_X.P",
-      "first_instruction": "movem",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x39AA",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x3494,0x4348); clean terminal CFG [0x3A6E,0x3ACC), 94 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_X.P",
-      "first_instruction": "movea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x3A6E",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x3494,0x4348); clean terminal CFG [0x3ACC,0x3AF0), 36 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_X.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x3ACC",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x3494,0x4348); clean terminal CFG [0x3AF0,0x3B7E), 142 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_X.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x3AF0",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x3494,0x4348); clean terminal CFG [0x3B7E,0x3BF6), 120 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_X.P",
-      "first_instruction": "clr",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x3B7E",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x3494,0x4348); clean terminal CFG [0x3BFA,0x3C40), 70 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_X.P",
-      "first_instruction": "movem",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x3BFA",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x3494,0x4348); clean terminal CFG [0x3C48,0x3C8C), 68 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_X.P",
-      "first_instruction": "movem",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x3C48",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x3494,0x4348); clean terminal CFG [0x3CC6,0x3D0A), 68 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_X.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x3CC6",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x3494,0x4348); clean terminal CFG [0x3F2A,0x3F76), 76 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_X.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x3F2A",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x3494,0x4348); clean terminal CFG [0x3F76,0x3FF4), 126 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_X.P",
-      "first_instruction": "lea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x3F76",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x3494,0x4348); clean terminal CFG [0x41F4,0x4226), 50 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_X.P",
-      "first_instruction": "lea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x41F4",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x3494,0x4348); clean terminal CFG [0x4246,0x427E), 56 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_X.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x4246",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x3494,0x4348); clean terminal CFG [0x42CE,0x4302), 52 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_X.P",
-      "first_instruction": "movea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x42CE",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "validated 32-bit runtime pointer table SRUN_X.P:[0x5E8,0x634) entry 13/19; target CFG [0x4348,0x4378)",
         "validated 32-bit runtime pointer table SRUN_X.P:[0x5E8,0x634) entry 15/19; target CFG [0x4348,0x4378)",
         "validated 32-bit runtime pointer table SRUN_X.P:[0x5E8,0x634) entry 16/19; target CFG [0x4348,0x4378)",
@@ -59798,28 +57929,6 @@
       "first_instruction": "cmp",
       "kind": "unclaimed_code_gap",
       "offset": "0x4378",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x4488,0xBD00); clean terminal CFG [0x44CE,0x457C), 174 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_X.P",
-      "first_instruction": "tst",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x44CE",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x4488,0xBD00); clean terminal CFG [0x457C,0x45A8), 44 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_X.P",
-      "first_instruction": "tst",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x457C",
       "ownership": "unknown",
       "priority": 60
     },

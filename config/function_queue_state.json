@@ -20259,6 +20259,35 @@
       "source_result": "PARTIAL",
       "source_start": 5546
     },
+    "SRUN_A.P:[0x2CB0,extent-pending)": {
+      "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",
+      "at": "2026-11-29T22:45:15-05:00",
+      "attempt_id": "20261129-srun-a-2cb0-codex-01",
+      "canonical_target_sha256": "a5b227d7c1d21de8da949e011fb7a7a817ffae513a44d0f9ef9bc4e8709eb5e0",
+      "claimed_at": "2026-11-29T22:43:01-05:00",
+      "dedup_key": "767f8df9c0cac74112e97392f50d71a01fee15e2fc4539c42e86433d927a3436",
+      "event": "CLOSE",
+      "evidence": "BOUNDARY / provenance: candidate +0x2CB0 is not an instruction boundary. The aligned linear decode from +0x2ADE shows BRA.W at +0x2CAE with extension word at +0x2CB0 and actual target +0x4D22; the candidate byte range therefore begins inside that branch operand. The nearby control-flow target is +0x2CB2 from BNE.W +0x2C42, which is an internal basic block and has no independent pointer-table or direct-call entry evidence. No source, manifest enrollment, helper call, or ownership claim. Retry trigger: identify a validated function entry at a non-overlapping instruction boundary (pointer-table target, direct BSR/JSR root, or code gap bounded by verified adjacent functions); then rerun python -m tools.build_function_queue --check and python -m tools.queue next.",
+      "evidence_digest": "18c6e0bc28f2487670bede214b37216763b9aafd14b361e9b7b4ab38bba9c6b4",
+      "function_id": "SRUN_A.P:[0x2CB0,extent-pending)",
+      "hypothesis": "A newly discovered unique CFG can be established as game-specific from its dispatch and local data flow.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session setting not exposed",
+        "model": "Codex lead / current session (model ID not exposed)"
+      },
+      "owner": "codex-lead",
+      "parks": 0,
+      "receipt_sha256": "15bb675ac374e59db14548fda05aa7eec67f0f7b686c0688e5b5feef312ab6ab",
+      "result": "BLOCKED",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
+    },
     "SRUN_A.P:[0x30A6,extent-pending)": {
       "approach": "RTS-boundary, overlap check, exact-byte and instruction-size scan across 46 executable modules",
       "at": "2026-11-28T13:27:55-05:00",
@@ -21065,6 +21094,64 @@
       "source_result": "BLOCKED",
       "source_start": 2128,
       "toolchain": "Python hashlib; verified inventory bytes"
+    },
+    "SRUN_A.P:[0x7BF2,extent-pending)": {
+      "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",
+      "at": "2026-11-29T22:48:47-05:00",
+      "attempt_id": "20261129-srun-a-7bf2-codex-01",
+      "canonical_target_sha256": "a4dba1f8a18b8aed95d2e9673150ce560ae414f5c95b1a9e319374126310ef9b",
+      "claimed_at": "2026-11-29T22:46:49-05:00",
+      "dedup_key": "aab67c987bcd99b847f4005f17f44c9e3e9b3a349303f7b313cfce5b67c71c07",
+      "event": "CLOSE",
+      "evidence": "BOUNDARY / provenance: +0x7BF2 is a complete 30-byte basic block, but the exhaustive aligned branch/call scan finds an inbound BNE.W at +0x7AFA targeting +0x7BF2 and no independent pointer-table or direct-call entry. The block sets D0.W=2, calls preserved +0x4D22, sets $FFCFFA, updates the A0 dispatcher fields and ends with JMP (A2); current evidence places it as an internal branch target in the large unclaimed region, not a separately established function. No source, manifest enrollment, helper body, or ownership claim. Retry trigger: find an independent dispatch/call root for +0x7BF2 or new adjacent-boundary evidence that separates it from its parent CFG; otherwise retain as an internal block. Recheck with python -m tools.build_function_queue --check and inspect the discovered root.",
+      "evidence_digest": "f048e30b96d50c15c60503ddaaeb3c614a049d56a3bf681b49f4a87d2699d975",
+      "function_id": "SRUN_A.P:[0x7BF2,extent-pending)",
+      "hypothesis": "A newly discovered unique CFG can be established as game-specific from its dispatch and local data flow.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session setting not exposed",
+        "model": "Codex lead / current session (model ID not exposed)"
+      },
+      "owner": "codex-lead",
+      "parks": 0,
+      "receipt_sha256": "15bb675ac374e59db14548fda05aa7eec67f0f7b686c0688e5b5feef312ab6ab",
+      "result": "BLOCKED",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
+    },
+    "SRUN_A.P:[0x7D96,extent-pending)": {
+      "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",
+      "at": "2026-11-29T22:50:30-05:00",
+      "attempt_id": "20261129-srun-a-7d96-codex-01",
+      "canonical_target_sha256": "aff95e9a9bfb4665fbce2b5e5793fdcc5b142f90fca3d0209380eefe881ba827",
+      "claimed_at": "2026-11-29T22:49:39-05:00",
+      "dedup_key": "531a9fbd33819d36167eda886f7332e87815e38699e4f4f295e051b1805b44da",
+      "event": "CLOSE",
+      "evidence": "BOUNDARY / provenance: candidate +0x7D96 begins inside the extension word of the unconditional BRA.W at +0x7D94 (bytes 60 00 2A 5C); the branch target is +0xA7F2. The first instruction after that branch is at +0x7D98, not +0x7D96. An exhaustive aligned scan finds no independent table/call root at +0x7D96. The isolated 30-byte decode is therefore an overlapping heuristic slice, not a valid function span. No source, manifest enrollment, helper call, or ownership claim. Retry trigger: establish a table/call root or new boundary evidence at an instruction-aligned start, then rerun python -m tools.build_function_queue --check and review python -m tools.queue next.",
+      "evidence_digest": "4480a553ac76e36e4a5cffae006a06c66cfe153d3aca89ca2d893e6f0e1ab901",
+      "function_id": "SRUN_A.P:[0x7D96,extent-pending)",
+      "hypothesis": "A newly discovered unique CFG can be established as game-specific from its dispatch and local data flow.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session setting not exposed",
+        "model": "Codex lead / current session (model ID not exposed)"
+      },
+      "owner": "codex-lead",
+      "parks": 0,
+      "receipt_sha256": "15bb675ac374e59db14548fda05aa7eec67f0f7b686c0688e5b5feef312ab6ab",
+      "result": "BLOCKED",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
     },
     "SRUN_A.P:[0x7DC2,extent-pending)": {
       "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",

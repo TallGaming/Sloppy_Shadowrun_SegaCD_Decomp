@@ -378,7 +378,16 @@ def _indexed_dispatch_sites(corpus: dict[str, bytes], queue_data: dict) -> list[
 
 def _gap_candidates(file_name: str, data: bytes, gaps: list[tuple[int, int]],
                     known_entries: set[int], table_ranges: list[tuple[int, int]]) -> tuple[list[dict], int]:
-    """Return disjoint, conservative terminal CFG candidates from uncovered gaps."""
+    """Return disjoint terminal CFG candidates at linear boundaries in uncovered gaps.
+
+    Gap scans are heuristic, so require a start to agree with a sequential
+    instruction boundary from the verified left edge of the uncovered range.
+    Also omit branch-only targets unless another discovery pass established
+    them as independent entries. This avoids ranking operand words and internal
+    basic blocks as standalone functions.
+    """
+    import capstone
+
     output = []
     scanned = 0
     prologues = {"link", "movem", "move", "movea", "pea", "lea", "tst", "cmp", "clr", "subq"}
@@ -393,9 +402,30 @@ def _gap_candidates(file_name: str, data: bytes, gaps: list[tuple[int, int]],
         for table_start, table_end in table_ranges:
             boundaries.add(table_start)
             boundaries.add(table_end)
+        linear_boundaries: set[int] = set()
+        internal_branch_targets: set[int] = set()
+        cursor = start
+        while cursor < gap_end:
+            instruction = next(md.disasm(data[cursor:min(gap_end, cursor + 12)], cursor, count=1), None)
+            if instruction is None or instruction.size <= 0 or cursor + instruction.size > gap_end:
+                break
+            linear_boundaries.add(cursor)
+            try:
+                is_direct_branch = instruction.group(capstone.CS_GRP_JUMP)
+            except capstone.CsError:
+                is_direct_branch = False
+            if is_direct_branch:
+                target = queue_priority._branch_target(instruction, capstone)
+                if target is not None and gap_start <= target < gap_end:
+                    internal_branch_targets.add(target)
+            cursor += instruction.size
         found = []
         for offset in range(start, gap_end - 1, 2):
             scanned += 1
+            if offset not in linear_boundaries:
+                continue
+            if offset in internal_branch_targets and offset not in known_entries:
+                continue
             if any(a <= offset < b for a, b in table_ranges):
                 continue
             first = next(md.disasm(data[offset:min(gap_end, offset + 12)], offset, count=1), None)
@@ -597,7 +627,7 @@ def augment(root: Path, queue_data: dict, corpus: dict[str, bytes] | None = None
     # the original scan statistics. A fresh build starts without this block
     # and recomputes them from the canonical manifest and inventory.
     previous_discovery = queue_data.get("discovery", {})
-    if previous_discovery.get("algorithm_version") == 1:
+    if previous_discovery.get("algorithm_version") == 2:
         gap_totals = previous_discovery.get("code_gaps", gap_totals)
         gap_candidate_count = previous_discovery.get("new_gap_candidates", gap_candidate_count)
         pointer_candidate_count = previous_discovery.get("new_pointer_candidates", pointer_candidate_count)
@@ -618,16 +648,17 @@ def augment(root: Path, queue_data: dict, corpus: dict[str, bytes] | None = None
     )
     output["method"] = (
         "Capstone 68000 direct CFG plus validated absolute runtime pointer tables and "
-        "conservative terminal-CFG scans of unclaimed core-executable gaps"
+        "terminal-CFG scans at linear instruction boundaries in unclaimed core-executable gaps"
     )
     output["limitations"] = sorted(set(output.get("limitations", [])) | {
         "indexed JMP/JSR sites without a proven index bound or table encoding are recorded as unresolved evidence, not guessed targets",
-        "unclaimed-code-gap entries are heuristic candidates requiring boundary, uniqueness, and ownership review",
+        "unclaimed-code-gap heuristics require a linear instruction boundary and exclude branch-only targets without independent entry evidence; code after opaque data may be missed",
+        "unclaimed-code-gap entries remain heuristic candidates requiring boundary, uniqueness, and ownership review",
         "pointer-table targets and CFG uniqueness do not establish game authorship or vendor provenance",
     })
     output["discovery"] = {
         "schema_version": 1,
-        "algorithm_version": 1,
+        "algorithm_version": 2,
         "pointer_tables": pointer_tables,
         "validated_pointer_targets": pointer_valid_count,
         "new_pointer_candidates": pointer_candidate_count,
