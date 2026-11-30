@@ -200,6 +200,106 @@ def _add_candidate(items_by_key: dict, file_name: str, start: int, kind: str,
     return created
 
 
+def _merge_ghidra_functions(root: Path, output: dict, items_by_key: dict,
+                            by_file: dict[str, set[int]], corpus: dict[str, bytes]) -> dict:
+    """Attach verified Ghidra function/xref evidence without changing queue state."""
+    metadata_path = root / "reference" / "ghidra_function_discovery.json"
+    summary = {
+        "catalog_sha256": None,
+        "files": 0,
+        "function_entries": 0,
+        "new_queue_candidates": 0,
+        "merged_existing_candidates": 0,
+        "skipped_accepted_overlap": 0,
+    }
+    if not metadata_path.is_file():
+        return summary
+    import hashlib
+    metadata_bytes = metadata_path.read_bytes()
+    metadata = json.loads(metadata_bytes)
+    if metadata.get("schema_version") != 1 or metadata.get("processor") != "68000:BE:32:default":
+        raise ValueError("Ghidra discovery catalog has an unsupported schema or processor")
+    summary["catalog_sha256"] = hashlib.sha256(metadata_bytes).hexdigest()
+
+    for file_record in metadata.get("files", []):
+        file_name = file_record.get("file")
+        if file_name not in corpus:
+            raise ValueError(f"Ghidra catalog names an ineligible executable: {file_name}")
+        data = corpus[file_name]
+        if queue_priority.sha256(data) != file_record.get("input_sha256"):
+            raise ValueError(f"Ghidra catalog input hash is stale for {file_name}")
+        expected_base = 0x00010000 if file_name == "SRUN_S.PRG" else 0x00FF0000
+        expected_start = 0 if file_name == "SRUN_S.PRG" else 0x2A
+        try:
+            recorded_base = int(str(file_record.get("image_base", "")), 0)
+            recorded_start = int(file_record.get("code_start_file_offset", -1))
+        except ValueError as exc:
+            raise ValueError(f"Ghidra catalog has invalid load metadata for {file_name}") from exc
+        if (file_record.get("processor") != "68000:BE:32:default" or
+                recorded_base != expected_base or recorded_start != expected_start):
+            raise ValueError(f"Ghidra catalog has incorrect processor/base/code start for {file_name}")
+        summary["files"] += 1
+        accepted = _accepted_ranges(output, file_name, len(data))
+        for function in file_record.get("functions", []):
+            start = int(function["file_start"])
+            end = int(function["file_end"])
+            summary["function_entries"] += 1
+            if start < expected_start or start & 1 or not start < end <= len(data):
+                raise ValueError(f"invalid Ghidra function span {file_name}:[0x{start:X},0x{end:X})")
+            if any(start < high and low < end for low, high in accepted):
+                summary["skipped_accepted_overlap"] += 1
+                continue
+            first_instruction = _first_instruction(data, start)
+            if first_instruction is None:
+                continue
+            xrefs = int(function.get("incoming_xref_count", 0))
+            table_reached = bool(function.get("reached_via_switch_or_jump_table", False))
+            evidence = (
+                f"Ghidra function span [0x{start:X},0x{end:X}); incoming XREFs={xrefs}; "
+                f"switch/jump-table reach={'yes' if table_reached else 'not observed'}; "
+                "heuristic discovery only, verify CFG boundary and ownership"
+            )
+            key = (file_name, start)
+            item = items_by_key.get(key)
+            if item is None:
+                _add_candidate(items_by_key, file_name, start, "ghidra_function",
+                               evidence, first_instruction)
+                item = items_by_key[key]
+                summary["new_queue_candidates"] += 1
+            else:
+                if evidence not in item.setdefault("evidence", []):
+                    item["evidence"].append(evidence)
+                    item["evidence"].sort()
+                if item.get("kind") != "ghidra_function":
+                    summary["merged_existing_candidates"] += 1
+            item["ghidra"] = {
+                "file_end": f"0x{end:X}",
+                "function_name": str(function.get("function_name", "")),
+                "incoming_xref_count": xrefs,
+                "reached_via_switch_or_jump_table": table_reached,
+                "switch_or_jump_table_evidence": sorted(
+                    str(value) for value in function.get("switch_or_jump_table_evidence", [])
+                ),
+            }
+            by_file[file_name].add(start)
+    ghidra_keys = {
+        (record["file"], int(function["file_start"]))
+        for record in metadata.get("files", [])
+        for function in record.get("functions", [])
+        if record.get("file") in corpus
+    }
+    summary["new_queue_candidates"] = sum(
+        1 for key in ghidra_keys
+        if key in items_by_key and items_by_key[key].get("kind") == "ghidra_function"
+    )
+    summary["merged_existing_candidates"] = sum(
+        1 for key in ghidra_keys
+        if key in items_by_key and items_by_key[key].get("kind") != "ghidra_function"
+        and items_by_key[key].get("ghidra")
+    )
+    return summary
+
+
 def _call_roots_in_gaps(file_name: str, data: bytes,
                         gaps: list[tuple[int, int]]) -> dict[int, tuple[int, ...]]:
     """Recover repeated direct-call roots whose callers are in unclaimed gaps.
@@ -611,6 +711,8 @@ def augment(root: Path, queue_data: dict, corpus: dict[str, bytes] | None = None
     for span in spans:
         by_file[span.file].add(span.start)
 
+    ghidra_summary = _merge_ghidra_functions(root, output, items_by_key, by_file, corpus)
+
     indexed_sites = _indexed_dispatch_sites(corpus, output)
     for site in indexed_sites:
         if site["status"] != "resolved_bounded_instruction_slots":
@@ -746,7 +848,7 @@ def augment(root: Path, queue_data: dict, corpus: dict[str, bytes] | None = None
     # the original scan statistics. A fresh build starts without this block
     # and recomputes them from the canonical manifest and inventory.
     previous_discovery = queue_data.get("discovery", {})
-    if previous_discovery.get("algorithm_version") == 6:
+    if previous_discovery.get("algorithm_version") == 7:
         gap_totals = previous_discovery.get("code_gaps", gap_totals)
         gap_candidate_count = previous_discovery.get("new_gap_candidates", gap_candidate_count)
         pointer_candidate_count = previous_discovery.get("new_pointer_candidates", pointer_candidate_count)
@@ -778,13 +880,14 @@ def augment(root: Path, queue_data: dict, corpus: dict[str, bytes] | None = None
     })
     output["discovery"] = {
         "schema_version": 1,
-        "algorithm_version": 6,
+        "algorithm_version": 7,
         "pointer_tables": pointer_tables,
         "validated_pointer_targets": pointer_valid_count,
         "new_pointer_candidates": pointer_candidate_count,
         "indexed_dispatch_sites": indexed_sites,
         "code_gaps": gap_totals,
         "new_gap_candidates": gap_candidate_count,
+        "ghidra_function_discovery": ghidra_summary,
     }
     return output
 

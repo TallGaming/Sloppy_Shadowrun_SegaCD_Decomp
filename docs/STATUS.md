@@ -22,6 +22,7 @@ Use [definitions](definitions.md) and [agent.md](../agent.md) for the procedure 
 - COM_42.P +0xAC/+0xC8 remain PARTIAL at park 1; COM_68.P +0x39B6/+0x3DB2 remain BLOCKED at park 0 for shared-runtime provenance. Their historical retry triggers remain in the dated ledgers.
 - SRUN_A.P +0x7DC2 is BLOCKED at park 0: its provisional envelope spans independently called +0x7DD4/+0x7DE2 entries and a reused decimal-formatting core. Retry after direct-call descendants of indirect roots are promoted into the entry map and the narrow wrapper receives separate boundary/ownership review. No source was authored.
 - Code-gap entries can start inside data or an existing routine; validate true entry/boundary and ownership before authoring. Pointer runs can contain data addresses; table association alone proves no ownership.
+- The Ghidra headless discovery wrapper, post-script, and queue import integration are implemented, and the 44-file dry run plus nine focused tests pass. No local `analyzeHeadless` executable was found in Ubuntu WSL's PATH/common install directories, so actual Ghidra functions, XREFs, and Ghidra-derived ranking remain unverified until its path is configured.
 - Review COM_32.P +0xA558 (48 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, entry/consumer and game-specific data flow.
 
 ## Static evidence

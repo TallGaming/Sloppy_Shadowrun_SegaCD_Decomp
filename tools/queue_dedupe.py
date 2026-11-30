@@ -9,7 +9,7 @@ from collections import defaultdict
 from datetime import date, datetime
 from pathlib import Path
 
-from . import queue
+from . import queue, queue_priority
 from .queue_priority import (
     ScreenedSpan,
     decoded_cfg_extent,
@@ -21,7 +21,7 @@ from .queue_priority import (
 
 ELIGIBLE_KINDS = {
     "direct_call_target", "indirect_table_target", "indexed_dispatch_target",
-    "unclaimed_code_gap", "post_copy_entry", "entry_root",
+    "unclaimed_code_gap", "post_copy_entry", "entry_root", "ghidra_function",
 }
 FUNCTION_RE = re.compile(r"^(.+?):\[(0x[0-9a-f]+),", re.I)
 RESULT_RE = re.compile(r"[|·]\s*\x60?(MATCH|NO_MATCH|PARTIAL|BLOCKED|DEDUP_SKIPPED)\x60?\s*[|·]", re.I)
@@ -115,6 +115,9 @@ def _batch_candidates(root, items, corpus, spans, state, parks, batch_id, timest
 
         body = data[start:end]
         body_hash = sha256(body)
+        ghidra_end = queue_priority.ghidra_span_end(item, len(data))
+        if ghidra_end is not None and ghidra_end != end:
+            continue
         sources = known_bodies.get((length, body_hash), [])
         source = next(
             (span for span in sources if not (span.file == file_name and span.start == start)),

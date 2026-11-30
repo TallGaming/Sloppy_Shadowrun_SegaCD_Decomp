@@ -119,7 +119,7 @@ def candidate_inventory() -> list[dict]:
         if key in claimed or item.get("ownership") == "unknown_shared_helper": continue
         if item["kind"] not in {
             "direct_call_target", "indirect_table_target", "indexed_dispatch_target",
-            "unclaimed_code_gap", "post_copy_entry", "entry_root",
+            "unclaimed_code_gap", "post_copy_entry", "entry_root", "ghidra_function",
         }: continue
         output.append(item)
     roots = [item for item in output if item["kind"] == "entry_root"]
@@ -393,6 +393,31 @@ def command_dedupe(args):
     run_date = date.fromisoformat(args.date) if args.date else None
     run(apply=args.apply, run_date=run_date, reconcile=args.reconcile)
 
+def command_ghidra_import(args):
+    """Import validated per-binary Ghidra reports and rebuild ranked candidates.
+
+    The append-only queue journal and active claim state are not rewritten.
+    """
+    from .ghidra_discover import import_reports
+    from .build_function_queue import build
+    before_state = STATE.read_bytes() if STATE.exists() else None
+    imported = import_reports(ROOT, args.report_dir)
+    result = build()
+    QUEUE.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+    after_state = STATE.read_bytes() if STATE.exists() else None
+    if before_state != after_state:
+        raise RuntimeError("Ghidra import unexpectedly changed the closed/active queue journal")
+    ghidra_candidates = sum(item.get("kind") == "ghidra_function" for item in result.get("queue", []))
+    ranked = candidates()
+    tier_counts = {str(tier): sum(item.get("priority_tier") == tier for item in ranked)
+                   for tier in (1, 2, 3)}
+    top_ghidra = [item for item in ranked if item.get("kind") == "ghidra_function"][:12]
+    print(json.dumps({**imported, "queue_entries": len(result.get("queue", [])),
+                      "ghidra_function_candidates": ghidra_candidates,
+                      "ranked_tier_counts": tier_counts,
+                      "top_ghidra_candidates": top_ghidra,
+                      "closed_or_active_journal_unchanged": True}, indent=2, sort_keys=True))
+
 def main():
     parser=argparse.ArgumentParser(); sub=parser.add_subparsers(dest="cmd",required=True)
     sub.add_parser("next").set_defaults(func=command_next)
@@ -417,6 +442,9 @@ def main():
     d.add_argument("--reconcile", action="store_true", help="reopen previous batch skips without a direct PARTIAL/BLOCKED anchor")
     d.add_argument("--date", help="ledger date in YYYY-MM-DD form; defaults to local date")
     d.set_defaults(func=command_dedupe)
+    g=sub.add_parser("ghidra-import", help="merge validated Ghidra per-binary function/XREF reports into the ranked candidate queue")
+    g.add_argument("--report-dir", type=Path, required=True)
+    g.set_defaults(func=command_ghidra_import)
     try:
         args=parser.parse_args()
         args.func(args)

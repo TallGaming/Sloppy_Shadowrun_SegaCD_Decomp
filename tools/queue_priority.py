@@ -359,8 +359,29 @@ def candidate_slices(items, corpus, spans, root: Path | None = None):
         if extent is None or not extent.complete:
             output.append((item, start, None, b"", "cfg-boundary-incomplete"))
             continue
-        output.append((item, start, extent.end, corpus[file_name][start:extent.end], extent.basis))
+        ghidra_end = ghidra_span_end(item, len(corpus[file_name]))
+        if ghidra_end is not None and ghidra_end != extent.end:
+            output.append((item, start, None, b"", "ghidra-span-cfg-disagreement"))
+            continue
+        basis = f"ghidra-span-confirmed:{extent.basis}" if ghidra_end is not None else extent.basis
+        output.append((item, start, extent.end, corpus[file_name][start:extent.end], basis))
     return output
+
+
+def ghidra_span_end(item: dict, file_length: int) -> int | None:
+    """Parse an imported Ghidra end offset and validate its half-open range."""
+    metadata = item.get("ghidra")
+    if not isinstance(metadata, dict) or metadata.get("file_end") is None:
+        return None
+    value = metadata["file_end"]
+    try:
+        end = int(value, 0) if isinstance(value, str) else int(value)
+    except (TypeError, ValueError) as exc:
+        raise ValueError(f"invalid Ghidra function end for {item.get('file')}+{item.get('offset')}") from exc
+    start = int(item["offset"], 16)
+    if start < 0 or not start < end <= file_length:
+        raise ValueError(f"invalid Ghidra function span for {item.get('file')}+{item.get('offset')}")
+    return end
 
 
 def instruction_signature(data: bytes, offset: int = 0):

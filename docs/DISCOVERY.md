@@ -99,3 +99,33 @@ and final integrated gate receipts. See [definitions.md](definitions.md) for
 matching acceptance and the task-scoped model exception.
 
 The [2026-11-29 static audit](../reference/static-checkpoints/indirect-handlers-2026-11-29/evidence.json) records the completed four-handler checkpoint and clean doctor result against committed source revision `048a49a`. Its companion `gate.json` is static evidence only.
+
+## Ghidra headless functions and XREFs
+
+Set `ghidra_install` in ignored `config/local.paths.json` to the Ghidra
+installation directory. For a WSL installation, also set
+`ghidra_wsl_distribution` (for example, `Ubuntu`). The wrapper accepts either
+the installation directory or the `analyzeHeadless` launcher path.
+
+Run `python -m tools.ghidra_discover` to analyze the 44 hash-verified game
+executables from `extracted/full/files/`. It excludes `MSCDM.BIN` and
+`MSCDS.BIN`, imports main-CPU overlays at `$00FF0000` with code seeded at
+file offset `0x2A`, and imports `SRUN_S.PRG` at `$00010000` with its file root
+as the seed. Ghidra uses processor `68000:BE:32:default`, `BinaryLoader`, and
+read-only headless projects. Per-binary function/XREF JSON, logs, and any
+temporary project files stay under ignored `build/scratch/ghidra/`.
+
+Import a completed run into the reproducible candidate catalog with
+`python -m tools.queue ghidra-import --report-dir <run>/reports`. The import
+verifies each report's input hash, base address, and file bounds, then stores
+the normalized metadata in `reference/ghidra_function_discovery.json`. The
+queue builder merges its function entries without editing the append-only
+closed/active queue journal. Ghidra spans remain hypotheses; `queue_priority`
+independently decodes each CFG and only ranks or deduplicates a Ghidra
+`[start,end)` span when its end agrees with that decoded complete CFG. It then
+ranks each entry against the full 46-file corpus, and `queue_dedupe` screens
+exact aliases. Run `python -m tools.queue dedupe
+--reconcile`, `python -m tools.queue dedupe`, and `python -m tools.queue next`
+after import. A Ghidra `switch_or_jump_table` flag records computed flow or a
+validated in-file pointer run; each function still needs local boundary and
+ownership review.

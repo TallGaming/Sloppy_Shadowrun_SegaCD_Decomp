@@ -18,6 +18,8 @@ User goal remains active: match as many eligible game-authored functions as poss
 
 Discovery covers runtime pointer tables in all 44 game executables and conservative terminal CFG candidates in unclaimed gaps of the four core executables: 209 plausible tables, 4,799 queued table targets and 122 code-gap entries. Bounded indexed JMP/JSR instruction slots are supported; no qualifying direct indexed site was found in this corpus. Each candidate requires boundary and ownership review; see [DISCOVERY.md](DISCOVERY.md).
 
+The Ghidra headless wrapper, metadata exporter, and queue import path are implemented in the current working checkpoint. The wrapper dry run validates the 44-file input plan, 68000 processor, load bases, and vendor-module exclusions; nine focused integration tests pass. Actual `analyzeHeadless` reports have not been produced: no Ghidra installation was found in Ubuntu WSL's PATH or common install directories, and `config/local.paths.json` keeps `ghidra_install` unset. After the local path is supplied, run `python -m tools.ghidra_discover`, import its reports with `python -m tools.queue ghidra-import --report-dir <run>/reports`, preview deduplication, then inspect `python -m tools.queue next`. No Ghidra-derived priority or authorship result is claimed yet.
+
 ## Screened COM_10–COM_41 shared overlay skeleton
 
 
