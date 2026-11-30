@@ -21,6 +21,24 @@ class QueuePipelineTests(unittest.TestCase):
         self.assertEqual(3, queue_priority.uniqueness_tier(1, 4, 2))
         self.assertEqual(3, queue_priority.uniqueness_tier(2, 1, 0))
 
+    def test_tier_three_prefers_unique_bodies_over_common_tiny_templates(self):
+        common_return = {
+            "priority_tier": 3, "file": "SRUN_M.PRG", "offset": "0x5A44",
+            "kind": "direct_call_target", "extent_basis": "decoded-cfg-terminators",
+            "byte_occurrences": 28978, "signature_file_count": 46,
+            "signature_occurrences": 28978, "candidate_length": 2,
+        }
+        unique_template = {
+            "priority_tier": 3, "file": "SRUN_M.PRG", "offset": "0x7138",
+            "kind": "direct_call_target", "extent_basis": "decoded-cfg-terminators",
+            "byte_occurrences": 1, "signature_file_count": 2,
+            "signature_occurrences": 2, "candidate_length": 212,
+        }
+        self.assertLess(
+            queue_priority.candidate_sort_key(unique_template),
+            queue_priority.candidate_sort_key(common_return),
+        )
+
     def test_decoded_cfg_extent_follows_conditional_paths_to_returns(self):
         body = bytes.fromhex(
             "4a3900ffc414670000044e75423900ffc415207900ffc40c"
@@ -103,6 +121,65 @@ class QueuePipelineTests(unittest.TestCase):
             "screened-attempt-1", "PARTIAL", "pre-park-2026-11-29.md",
         )
         return data, source
+
+    def test_legacy_middle_dot_logs_are_screened_as_exact_anchors(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            docs = root / "docs"
+            docs.mkdir()
+            start = 0x10
+            body = b"\x4e\x75"
+            digest = hashlib.sha256(body).hexdigest()
+            line = (
+                "- 2026-11-28T13:47:14-05:00 · BLOCKED · attempt_id old-block · "
+                "function_id UNIT.P:[0x10,0x12) · proof SHA-256 " + digest
+            )
+            (docs / "pre-park-2026-11-28.md").write_text(line + "\n", encoding="utf-8")
+            spans = queue_priority.screened_spans(root, {"UNIT.P": bytes(start) + body})
+            self.assertEqual(1, len(spans))
+            self.assertEqual(("UNIT.P", 0x10, 0x12, "BLOCKED"),
+                             (spans[0].file, spans[0].start, spans[0].end, spans[0].result))
+            self.assertEqual(digest, spans[0].sha256)
+
+    def test_backtick_wrapped_legacy_identity_is_screened_and_counted(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            docs = root / "docs"
+            docs.mkdir()
+            body = b"\x4e\x75"
+            digest = hashlib.sha256(body).hexdigest()
+            tick = chr(96)
+            blocked = (
+                f"- 2026-11-28T13:47:14-05:00 · {tick}BLOCKED{tick} · "
+                f"attempt_id {tick}old-block{tick} · function_id {tick}UNIT.P:[0x10,0x12){tick} · "
+                f"proof SHA-256 {digest}"
+            )
+            partial = (
+                f"- 2026-11-28T13:48:00-05:00 · {tick}PARTIAL{tick} · "
+                f"attempt_id {tick}old-partial{tick} · function_id {tick}UNIT.P:[0x20,extent-pending){tick} · reason"
+            )
+            (docs / "pre-park-2026-11-28.md").write_text(
+                blocked + "\n" + partial + "\n", encoding="utf-8"
+            )
+            spans = queue_priority.screened_spans(root, {"UNIT.P": bytes(0x10) + body})
+            self.assertEqual(1, len(spans))
+            self.assertEqual(("UNIT.P", 0x10, 0x12, "BLOCKED"),
+                             (spans[0].file, spans[0].start, spans[0].end, spans[0].result))
+            parks = queue_dedupe._attempted_parks(root)
+            self.assertEqual({"old-partial"}, parks["UNIT.P:[0x20,extent-pending)"])
+
+    def test_legacy_middle_dot_partial_counts_as_a_park(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            docs = root / "docs"
+            docs.mkdir()
+            line = (
+                "- 2026-11-28T13:47:14-05:00 · PARTIAL · attempt_id old-partial · "
+                "function_id UNIT.P:[0x10,extent-pending) · reason earlier review"
+            )
+            (docs / "pre-park-2026-11-28.md").write_text(line + "\n", encoding="utf-8")
+            parks = queue_dedupe._attempted_parks(root)
+            self.assertEqual({"old-partial"}, parks["UNIT.P:[0x10,extent-pending)"])
 
     def test_batch_plan_skips_exact_alias_but_keeps_near_match(self):
         with tempfile.TemporaryDirectory() as temp:

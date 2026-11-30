@@ -59,6 +59,46 @@ class QueueTests(unittest.TestCase):
         self.assertEqual(assignment["effort"], "max")
         self.assertEqual(assignment["budget_minutes"], 30)
 
+    def test_next_skips_an_overlapping_legacy_block_with_a_different_start(self):
+        later = {"file": "OTHER.P", "offset": "0x20"}
+        (self.docs / "pre-park-2026-11-27.md").write_text(
+            "- 2026-11-27T09:15:29-05:00 | `BLOCKED` | attempt_id `old` | function_id `UNIT.P:[0x08,0x18)` | reason `shared template`\n",
+            encoding="utf-8",
+        )
+        with mock.patch.object(queue, "candidates", return_value=[{"file": "UNIT.P", "offset": "0x10"}, later]):
+            selected = queue.next_item({"claims": {}, "closed": {}})
+        self.assertEqual("OTHER.P:[0x20,extent-pending)", queue.fid(selected))
+
+    def test_queue_start_reopens_a_legacy_block_after_new_evidence(self):
+        later = {"file": "OTHER.P", "offset": "0x20"}
+        (self.docs / "pre-park-2026-11-27.md").write_text(
+            "- 2026-11-27T09:15:29-05:00 | `BLOCKED` | attempt_id `old` | function_id `UNIT.P:[0x08,0x18)` | reason `shared template`\n",
+            encoding="utf-8",
+        )
+        queue.append({"event": "START", "function_id": self.fid, "attempt_id": "new", "claimed_at": "2026-11-29T18:00:00-05:00"})
+        with mock.patch.object(queue, "candidates", return_value=[{"file": "UNIT.P", "offset": "0x10"}, later]):
+            selected = queue.next_item({"claims": {}, "closed": {}})
+        self.assertEqual(self.fid, queue.fid(selected))
+
+    def test_candidate_inventory_keeps_bra_with_uncataloged_destination(self):
+        self.queue_path.write_text(json.dumps({"accepted_coverage": [], "queue": [
+            {"file": "UNIT.P", "offset": "0x0", "kind": "entry_root", "ownership": "game_candidate"},
+        ]}), encoding="utf-8")
+        data = bytes.fromhex("6000000e") + bytes(32)
+        with mock.patch("tools.queue_priority.load_corpus", return_value={"UNIT.P": data}):
+            items = queue.candidate_inventory()
+        self.assertEqual([("UNIT.P", "0x0")], [(item["file"], item["offset"]) for item in items])
+
+    def test_candidate_inventory_omits_file_entry_bra_transfer_stub(self):
+        self.queue_path.write_text(json.dumps({"accepted_coverage": [], "queue": [
+            {"file": "UNIT.P", "offset": "0x0", "kind": "entry_root", "ownership": "game_candidate"},
+            {"file": "UNIT.P", "offset": "0x10", "kind": "direct_call_target", "ownership": "game_candidate"},
+        ]}), encoding="utf-8")
+        data = bytes.fromhex("6000000e") + bytes(32)
+        with mock.patch("tools.queue_priority.load_corpus", return_value={"UNIT.P": data}):
+            items = queue.candidate_inventory()
+        self.assertEqual([("UNIT.P", "0x10")], [(item["file"], item["offset"]) for item in items])
+
     def test_journal_recovers_when_state_replace_fails(self):
         with mock.patch.object(queue, "save_state", side_effect=OSError("simulated disk failure")):
             with self.assertRaisesRegex(OSError, "simulated"):

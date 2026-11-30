@@ -1,3 +1,3 @@
-State: 25 total authored matches (1 pilot + 24 post-pilot), 3,656 authored bytes; queue 579 closed / 361 open of 940 candidates.
-Evidence: static gate passed for 25 units; canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; 190,425,528 non-target bytes preserved; full doctor passed: 100 tests, 11 passed, 0 warned, 0 failed.
-Next: 361 open candidates rank Tier 3, with zero Tier 1/Tier 2; do not repeat the old SRUN_A.P +0x0504 provenance block without new evidence.
+State: 25 total authored matches (1 pilot + 24 post-pilot), 3,656 authored bytes; queue 774 journal-closed / 166 unclosed of 940, with 133 selectable and no active claims; five reviews added zero matches.
+Evidence: All five GPT-6 Luna medium reviews are logged BLOCKED on ownership or boundary evidence, with no new source written. Canonical doctor passed 108 tests and 10 checks with one uncommitted-path warning; the static gate passed with the expected ISO SHA-256. Repeat doctor after commit and bundle for a clean result.
+Next: Check logs for SRUN_X.P +0x3202 and review its 26-byte candidate; keep runtime proof and vendor attribution as separate open work.

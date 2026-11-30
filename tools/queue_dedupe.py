@@ -21,7 +21,7 @@ from .queue_priority import (
 
 ELIGIBLE_KINDS = {"direct_call_target", "post_copy_entry", "entry_root"}
 FUNCTION_RE = re.compile(r"^(.+?):\[(0x[0-9a-f]+),", re.I)
-RESULT_RE = re.compile(r"\|\s*(MATCH|NO_MATCH|PARTIAL|BLOCKED|DEDUP_SKIPPED)\s*\|", re.I)
+RESULT_RE = re.compile(r"[|·]\s*\x60?(MATCH|NO_MATCH|PARTIAL|BLOCKED|DEDUP_SKIPPED)\x60?\s*[|·]", re.I)
 ATTEMPT_RE = re.compile(r"attempt_id\s+\x60?([A-Za-z0-9_.-]+)", re.I)
 
 
@@ -75,7 +75,7 @@ def _attempted_parks(root: Path) -> dict[str, set[str]]:
             identity = re.search(r"function_id\s+([^\s|]+)", line)
             if not result or result.group(1).upper() not in {"NO_MATCH", "PARTIAL"} or not attempt or not identity:
                 continue
-            match = FUNCTION_RE.match(identity.group(1))
+            match = FUNCTION_RE.match(identity.group(1).strip(chr(96)))
             if match:
                 parks[_fid(match.group(1), int(match.group(2), 16))].add(attempt.group(1))
     return parks

@@ -119,7 +119,31 @@ def candidate_inventory() -> list[dict]:
         if key in claimed or item.get("ownership") == "unknown_shared_helper": continue
         if item["kind"] not in {"direct_call_target", "post_copy_entry", "entry_root"}: continue
         output.append(item)
-    return output
+    roots = [item for item in output if item["kind"] == "entry_root"]
+    if not roots:
+        return output
+    # Skip a file-entry BRA only when it transfers to another known in-file entry.
+    # Keep uncataloged targets in the queue for boundary review.
+    from . import queue_priority
+    import capstone
+    corpus = queue_priority.load_corpus(ROOT)
+    md = capstone.Cs(capstone.CS_ARCH_M68K, capstone.CS_MODE_BIG_ENDIAN | capstone.CS_MODE_M68K_000)
+    md.detail = True
+    transfer_stubs = set()
+    known_starts = set(claimed)
+    known_starts.update((item["file"], integer(item["offset"])) for item in output)
+    for item in roots:
+        name = item["file"]
+        if name not in corpus:
+            continue
+        offset = integer(item["offset"])
+        insn = next(md.disasm(corpus[name][offset:offset + 6], offset, count=1), None)
+        if insn is None or insn.mnemonic.lower().split(".", 1)[0] != "bra":
+            continue
+        target = queue_priority._branch_target(insn, capstone)
+        if target is not None and target != offset and 0 <= target < len(corpus[name]) and (name, target) in known_starts:
+            transfer_stubs.add((name, offset))
+    return [item for item in output if (item["file"], integer(item["offset"])) not in transfer_stubs]
 
 def candidates() -> list[dict]:
     """Return the queue ordered by verified byte/template uniqueness."""
@@ -166,10 +190,101 @@ def sha256_argument(value: str, name: str) -> str:
     return value
 def find(function_id: str) -> dict:
     return next((x for x in candidate_inventory() if fid(x)==function_id), None) or (_ for _ in ()).throw(ValueError("unknown or ineligible function_id"))
+
+def function_identity(function_id: str) -> tuple[str, int] | None:
+    match = re.match(r"^([^:]+):\[(0x[0-9a-f]+),", function_id, re.I)
+    if not match:
+        return None
+    return match.group(1).casefold(), int(match.group(2), 16)
+
+def function_span(function_id: str) -> tuple[str, int, int | None] | None:
+    match = re.match(r"^([^:]+):\[(0x[0-9a-f]+),(0x[0-9a-f]+|extent-pending)", function_id, re.I)
+    if not match:
+        return None
+    start = int(match.group(2), 16)
+    end = int(match.group(3), 16) if match.group(3).lower().startswith("0x") else None
+    if end is not None and end <= start:
+        end = None
+    return match.group(1).casefold(), start, end
+
+def _event_time(value: str | None) -> datetime:
+    if value:
+        try:
+            return datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(timezone.utc)
+        except ValueError:
+            pass
+    return datetime.min.replace(tzinfo=timezone.utc)
+
+def documented_outcomes() -> list[tuple[str, int, int | None, datetime, int, str]]:
+    """Return latest structured outcomes with any decoded spans preserved.
+
+    Older dated ledgers predate the JSONL queue journal. Their BLOCKED and
+    DEDUP_SKIPPED outcomes must still suppress automatic selection. A later
+    queue START or REOPEN records an explicit new-evidence retry and takes
+    precedence; a later CLOSE records its result. Keeping logged end offsets
+    lets a blocked body suppress overlapping queue entries whose catalog
+    start differs from the older reviewed function start.
+    """
+    latest: dict[tuple[str, int, int | None], tuple[datetime, int, str]] = {}
+    order = 0
+
+    def record(function_id: str, result: str, at: str | None) -> None:
+        nonlocal order
+        span = function_span(function_id)
+        if span is None:
+            return
+        order += 1
+        value = (_event_time(at), order, result.upper())
+        if span not in latest or value[:2] >= latest[span][:2]:
+            latest[span] = value
+
+    result_pattern = re.compile(r"[\u00b7|]\s*`?(MATCH|NO_MATCH|PARTIAL|BLOCKED|DEDUP_SKIPPED)`?\s*[\u00b7|]", re.I)
+    function_pattern = re.compile(r"function_id\s+`?([^\s|`]+)", re.I)
+    time_pattern = re.compile(r"^\s*(?:-\s*)?(\d{4}-\d{2}-\d{2}T\S+)")
+    for path in sorted(DOCS.glob("pre-park-*.md")):
+        for line in path.read_text(encoding="utf-8").splitlines():
+            result = result_pattern.search(line)
+            identity = function_pattern.search(line)
+            timestamp = time_pattern.search(line)
+            if result and identity and timestamp:
+                record(identity.group(1), result.group(1), timestamp.group(1))
+
+    for event in events():
+        event_name = event.get("event")
+        if event_name == "CLOSE" and event.get("result"):
+            record(event.get("function_id", ""), event["result"], event.get("at"))
+        elif event_name in {"START", "REOPEN"}:
+            record(event.get("function_id", ""), "REOPEN", event.get("claimed_at") or event.get("at"))
+    return [(*span, *value) for span, value in latest.items()]
+
+def _candidate_outcome(item: dict, outcomes) -> str | None:
+    name = item["file"].casefold()
+    start = int(item["offset"], 16)
+    length = item.get("candidate_length")
+    end = start + int(length) if length is not None else None
+    matches = []
+    for file_name, prior_start, prior_end, at, order, result in outcomes:
+        if file_name != name:
+            continue
+        if prior_end is None:
+            overlaps = prior_start == start
+        elif end is None:
+            overlaps = prior_start <= start < prior_end
+        else:
+            overlaps = prior_start < end and start < prior_end
+        if overlaps:
+            matches.append((at, order, result))
+    return max(matches)[2] if matches else None
+
 def next_item(state: dict) -> dict:
+    outcomes = documented_outcomes()
     for item in candidates():
         key=fid(item)
-        if key not in state["claims"] and key not in state["closed"]: return item
+        if key in state["claims"] or key in state["closed"]:
+            continue
+        if _candidate_outcome(item, outcomes) in {"BLOCKED", "DEDUP_SKIPPED", "MATCH"}:
+            continue
+        return item
     raise ValueError("no eligible unclaimed function")
 
 def command_next(args):

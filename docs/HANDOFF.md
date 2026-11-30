@@ -2,17 +2,18 @@
 
 ## Current checkpoint
 
-As of 2026-11-29, there are **25 total authored matches**: the historical 734-byte `SRUN_A.P [0x2A,0x308)` pilot plus 24 post-pilot units (5 `SRUN_A.P`, 5 `SRUN_M.PRG`, 9 `SRUN_S.PRG`, 3 `SRUN_X.P`, and 2 `COM_68.P`). Post-pilot source totals 2,922 bytes; total authored coverage including the pilot is 3,656 bytes. The 940 generated queue entries are candidates, not a complete-function denominator.
+As of 2026-11-29, there are **25 total authored matches**: the historical 734-byte SRUN_A.P [0x2A,0x308) pilot plus 24 post-pilot units (5 SRUN_A.P, 5 SRUN_M.PRG, 9 SRUN_S.PRG, 3 SRUN_X.P, and 2 COM_68.P). Post-pilot source totals 2,922 bytes; total authored coverage including the pilot is 3,656 bytes. The 940 queue entries are candidates, not a complete-function denominator.
 
-The static whole-disc gate passed for 25 assembled units, preserving 190,425,528 non-target bytes and reproducing canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Current gate receipt SHA-256 is `cbc6d9729cdf4b11943cc484d548556b9be43219a6f1ba4c72b21dffa5f22226`. The final `python -m tools.doctor --full` passed 100 tests with 11 checks passed, 0 warned, and 0 failed. Runtime execution of the newest units is not observed.
+The static whole-disc gate passed after syncing the queue/parser checkpoint: 25 assembled units, 190,425,528 non-target bytes preserved, and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6c0b6cadd90e96b2. `python -m tools.doctor --full` passed 108 tests and 10 checks with 1 warning for the 13 uncommitted checkpoint paths and 0 failures; repeat after commit and bundle for a clean checkout.
 
-## Queue state after the exact-byte batch
+## Queue state after legacy-history reconciliation
 
-The generated queue contains 940 candidate entries from 46 hash-verified executable-bearing files (44 game-candidate files and two suspected-vendor modules). The CFG-bounded follow-up closed 52 direct-anchor exact aliases with zero helper calls and zero parks; `SRUN_A.P +0x193E` is a 52-byte shared-dispatcher DEDUP_SKIPPED. Eight functions were added on 2026-11-29: the five earlier matches in the dated log, `SRUN_X.P +0x0298`, and `COM_68.P +0x0126` and `+0x3AA6`. `COM_68.P +0x3DB2` and `+0x39B6` remain BLOCKED and preserved pending ownership evidence. Queue state: 579 closed, 361 open, no active claims. All 361 open candidates rank Tier 3; none rank Tier 1 or Tier 2.
+The queue has 940 candidates from 46 hash-verified executable-bearing files. The journal records 774 closures (688 DEDUP_SKIPPED, 18 MATCH, 41 BLOCKED, 27 PARTIAL), no active claims, and 166 entries without journal closures. Dated-history filtering leaves 133 currently selectable candidates; all rank Tier 3, with no Tier 1 or Tier 2.
 
-`COM_42.P +0x00AC` is `PARTIAL` at park 1; its bytes are a distinct operand variant, and no source was written. `COM_42.P +0x00C8` is also `PARTIAL` at park 1: its 32 bytes differ from the screened COM_23/24 version, while its seven-instruction mnemonic/size template recurs. The bounded helper review was requested for 10 active minutes, but active elapsed time could not be independently measured; the ledger records that limit transparently. Both remain preserved and unauthored.
+The history parser reads legacy middle-dot and pipe outcomes, including Markdown-wrapped fields, then verifies exact CFG extents and hashes before accepting BLOCKED/PARTIAL spans as dedup anchors. Since the prior checkpoint, deterministic exact-byte batches closed 160 aliases with zero helper calls and parks. The five latest GPT-6 Luna medium reviews added no matches; each is logged BLOCKED on shared-code provenance or incomplete startup boundaries. Preserve their canonical bytes; details and retry triggers are in the dated ledger. The current preview is SRUN_X.P +0x3202 (26 bytes; exact bytes and aligned signature recur in 35 files).
 
 ## Screened COM_10–COM_41 shared overlay skeleton
+
 
 These 19 exact body hashes summarize the screened shared offsets. They identify byte reuse only; they do not prove Sega, Compile, or third-party ownership. Preserve the canonical bytes and do not decompile these routines.
 
@@ -40,9 +41,9 @@ These 19 exact body hashes summarize the screened shared offsets. They identify 
 
 ## Next three tasks
 
-1. The current frontier is 361 Tier 3 candidates and zero Tier 1/Tier 2. `python -m tools.queue next` returns `SRUN_A.P +0x0504`, but the dated log already records it BLOCKED (2026-11-27) after a normalized analogue was found at `SRUN_X.P +0x02CC`; do not repeat without new evidence.
-2. Resume matching only when an authoritative source/symbol map or equivalent caller/data-flow evidence establishes game-specific ownership for a specific Tier 3 body and rules out shared/vendor code.
-3. Keep suspected Sega/Compile/shared-template bytes preserved. Runtime proof and vendor attribution remain separate open work.
+1. Check the dated ledger and journal for SRUN_X.P +0x3202, then review its decoded extent, callers, and ownership under the Tier 3 procedure.
+2. Continue in queue order; use exact-anchor batches only for complete byte-identical CFG extents, preserve suspected shared/vendor bodies, and checkpoint every five substantive reviews or on MATCH.
+3. Keep runtime execution evidence and vendor attribution as separate open milestones; do not treat byte-matching as runtime proof or ownership evidence.
 
 ## Fixed paths and session references
 

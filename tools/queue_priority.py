@@ -16,7 +16,7 @@ RESULTS = {"MATCH", "NO_MATCH", "PARTIAL", "BLOCKED", "DEDUP_SKIPPED"}
 RANGE_RE = re.compile(r"\[\s*0x([0-9a-f]+)\s*,\s*0x([0-9a-f]+)\s*\)", re.I)
 HASH_RE = re.compile(r"\b[0-9a-f]{64}\b", re.I)
 FUNCTION_RE = re.compile(r"^(.+?):\[(0x[0-9a-f]+),", re.I)
-RESULT_RE = re.compile(r"\|\s*(MATCH|NO_MATCH|PARTIAL|BLOCKED|DEDUP_SKIPPED)\s*\|", re.I)
+RESULT_RE = re.compile(r"[|·]\s*\x60?(MATCH|NO_MATCH|PARTIAL|BLOCKED|DEDUP_SKIPPED)\x60?\s*[|·]", re.I)
 GAME_FILES = ("SRUN_A.P", "SRUN_M.PRG", "SRUN_S.PRG", "SRUN_X.P")
 
 
@@ -73,7 +73,7 @@ def load_corpus(root: Path, expected_count: int = 46) -> dict[str, bytes]:
 
 
 def _function_identity(function_id: str) -> tuple[str, int] | None:
-    match = FUNCTION_RE.match(function_id)
+    match = FUNCTION_RE.match(function_id.strip(chr(96)))
     if not match:
         return None
     return match.group(1), int(match.group(2), 16)
@@ -447,6 +447,34 @@ def _file_order(name):
         return len(game_files) + 1, name
 
 
+def candidate_sort_key(item):
+    """Put less-recurrent Tier 3 bodies ahead of ubiquitous tiny templates."""
+    tier = item["priority_tier"]
+    kind_order = {"direct_call_target": 0, "post_copy_entry": 1, "entry_root": 2}
+    boundary_order = {
+        "decoded-cfg-terminators": 0,
+        "decoded-cfg-external-exit": 0,
+        "decoded-cfg-next-entry": 1,
+        "cfg-boundary-incomplete": 2,
+    }
+    prefix = (tier, *_file_order(item["file"]), kind_order.get(item.get("kind"), 3),
+              boundary_order.get(item.get("extent_basis"), 3))
+    offset = int(item["offset"], 16)
+    length = item.get("candidate_length")
+    if tier == 3:
+        byte_occurrences = item.get("byte_occurrences")
+        signature_files = item.get("signature_file_count")
+        signature_occurrences = item.get("signature_occurrences")
+        specificity = (
+            byte_occurrences if byte_occurrences is not None else float("inf"),
+            signature_files if signature_files is not None else float("inf"),
+            signature_occurrences if signature_occurrences is not None else float("inf"),
+            -int(length) if length is not None else float("inf"),
+        )
+        return (*prefix, *specificity, offset)
+    return (*prefix, int(length) if length is not None else float("inf"), offset)
+
+
 def rank_candidates(items, root: Path):
     """Rank entries by byte and instruction-template uniqueness across 46 files."""
     corpus = load_corpus(root)
@@ -507,19 +535,5 @@ def rank_candidates(items, root: Path):
             "extent_basis": extent_basis,
         })
         ranked.append(out)
-    kind_order = {"direct_call_target": 0, "post_copy_entry": 1, "entry_root": 2}
-    boundary_order = {
-        "decoded-cfg-terminators": 0,
-        "decoded-cfg-external-exit": 0,
-        "decoded-cfg-next-entry": 1,
-        "cfg-boundary-incomplete": 2,
-    }
-    ranked.sort(key=lambda item: (
-        item["priority_tier"],
-        *_file_order(item["file"]),
-        kind_order.get(item.get("kind"), 3),
-        boundary_order.get(item["extent_basis"], 3),
-        item["candidate_length"] if item["candidate_length"] is not None else float("inf"),
-        int(item["offset"], 16),
-    ))
+    ranked.sort(key=candidate_sort_key)
     return ranked
