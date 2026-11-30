@@ -34,5 +34,5 @@ Clean overnight source checkpoint `b74f2e0` passed 124 unit tests and all 11 doc
 ## Latest canonical gates
 
 - Static gate: VERIFIED as above.
-- Current source and queue commits passed the static whole-disc gate for 122 units. Full doctor is being rerun after this checkpoint sync; report its result below when verified.
+- Full doctor passed 133 unit tests and all 11 checks with zero warnings or failures at canonical commit `7170655`; it also passed the 122-unit static whole-disc gate. The verified full-history bundle contains `HEAD`.
 - Runtime execution of the newly matched functions remains unobserved.
