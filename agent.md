@@ -4,17 +4,17 @@ Start with [the authoritative matching procedure](docs/definitions.md), check th
 
 ## Current matching checkpoint
 
-There are **85 total authored matches**: the historical 734-byte pilot plus 84 post-pilot units. Total authored coverage is 8,840 bytes.
+There are **86 total authored matches**: the historical 734-byte pilot plus 85 post-pilot units. Total authored coverage is 8,926 bytes.
 
-The static whole-disc gate passed for 85 assembled units, preserving 190,420,344 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `22abfaaec0002ca85f1ee2693928a0ba00294a5d187843ee33dae986675603ab`. Runtime execution of the new functions remains unobserved.
+The static whole-disc gate passed for 86 assembled units, preserving 190,420,258 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `6f8071259d6406a2b7ef00edeffdb9871d1e4cf602347b92e327fdfe106925d0`. Runtime execution of the new functions remains unobserved.
 
-Overnight continuation from the 29-unit checkpoint: 56 additional matched functions, 5024 bytes. Latest accepted units: SRUN_M.PRG +0x47C0 (62 bytes), SRUN_M.PRG +0x50F4 (62 bytes), SRUN_M.PRG +0x4D44 (66 bytes), SRUN_M.PRG +0x3E74 (86 bytes), SRUN_M.PRG +0x4C90 (86 bytes), SRUN_M.PRG +0x409C (104 bytes), SRUN_M.PRG +0x3EF6 (134 bytes), SRUN_M.PRG +0x2D8 (56 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
+Overnight continuation from the 29-unit checkpoint: 57 additional matched functions, 5110 bytes. Latest accepted units: SRUN_M.PRG +0x50F4 (62 bytes), SRUN_M.PRG +0x4D44 (66 bytes), SRUN_M.PRG +0x3E74 (86 bytes), SRUN_M.PRG +0x4C90 (86 bytes), SRUN_M.PRG +0x409C (104 bytes), SRUN_M.PRG +0x3EF6 (134 bytes), SRUN_M.PRG +0x2D8 (56 bytes), SRUN_M.PRG +0x4038 (86 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
 
-The 5,890-entry candidate queue has 856 journal closures (691 DEDUP_SKIPPED, 78 MATCH, 60 BLOCKED, 27 PARTIAL), 0 active claims, and 5,072 selectable entries: 68 Tier 1, 11 Tier 2 and 4,993 Tier 3. These are candidates, not a complete-function denominator.
+The 5,889-entry candidate queue has 857 journal closures (691 DEDUP_SKIPPED, 79 MATCH, 60 BLOCKED, 27 PARTIAL), 0 active claims, and 5,071 selectable entries: 67 Tier 1, 11 Tier 2 and 4,993 Tier 3. These are candidates, not a complete-function denominator.
 
 Tier 3 multi-overlay templates remain preserved unless materially new supplier/provenance evidence emerges. MSCDM.BIN and MSCDS.BIN remain comparison-only. COM_50.P +0x122 stays BLOCKED at zero parks; no template source reconstruction is authorized.
 
-Review SRUN_M.PRG +0x4038 (86 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, entry/consumer and game-specific data flow.
+Review SRUN_M.PRG +0x470A (90 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, entry/consumer and game-specific data flow.
 
 ## Verified functions since the pilot
 
@@ -87,6 +87,7 @@ Review SRUN_M.PRG +0x4038 (86 bytes, Tier 1) after a shared-queue claim; verify 
 | main 68000 | SRUN_M.PRG +0x3CF6 | 50 | [srun_m_table_record_field_writer_3cf6](src/units/srun_m_table_record_field_writer_3cf6.asm) |
 | main 68000 | SRUN_M.PRG +0x3E74 | 86 | [srun_m_table_pointer_record_handler_3e74](src/units/srun_m_table_pointer_record_handler_3e74.asm) |
 | main 68000 | SRUN_M.PRG +0x3EF6 | 134 | [srun_m_table_record_setup_3ef6](src/units/srun_m_table_record_setup_3ef6.asm) |
+| main 68000 | SRUN_M.PRG +0x4038 | 86 | [srun_m_record_pair_setup_helper_4038](src/units/srun_m_record_pair_setup_helper_4038.asm) |
 | main 68000 | SRUN_M.PRG +0x409C | 104 | [srun_m_table_record_mode_initializer_409c](src/units/srun_m_table_record_mode_initializer_409c.asm) |
 | main 68000 | SRUN_M.PRG +0x47C0 | 62 | [srun_m_table_record_initializer_47c0](src/units/srun_m_table_record_initializer_47c0.asm) |
 | main 68000 | SRUN_M.PRG +0x4C90 | 86 | [srun_m_table_record_dispatch_4c90](src/units/srun_m_table_record_dispatch_4c90.asm) |
