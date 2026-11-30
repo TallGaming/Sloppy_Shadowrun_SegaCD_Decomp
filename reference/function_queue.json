@@ -531,6 +531,13 @@
       "file": "SRUN_M.PRG",
       "start": "0x3cf6",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x371e",
+      "evidence": "src/units/srun_m_table_record_resource_initializer_36e4.asm",
+      "file": "SRUN_M.PRG",
+      "start": "0x36e4",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -1091,7 +1098,7 @@
     },
     "indexed_dispatch_sites": [],
     "new_gap_candidates": 143,
-    "new_pointer_candidates": 4816,
+    "new_pointer_candidates": 4815,
     "pointer_tables": [
       {
         "end_exclusive": "0x550",
@@ -2976,7 +2983,7 @@
       }
     ],
     "schema_version": 1,
-    "validated_pointer_targets": 5102
+    "validated_pointer_targets": 5101
   },
   "limitations": [
     "identical bytes across overlays are reuse evidence only",
@@ -56071,17 +56078,6 @@
       "first_instruction": "move",
       "kind": "unclaimed_code_gap",
       "offset": "0x36AC",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "validated 32-bit runtime pointer table SRUN_M.PRG:[0x3414,0x3448) entry 1/13; target CFG [0x36E4,0x371E)"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "lea.l",
-      "kind": "indirect_table_target",
-      "offset": "0x36E4",
       "ownership": "unknown",
       "priority": 60
     },
