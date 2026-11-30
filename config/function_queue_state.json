@@ -24066,6 +24066,37 @@
       "result": "MATCH",
       "toolchain": "vasm-1.9a--Fbin--m68000--no-opt"
     },
+    "SRUN_S.PRG:[0x167E,extent-pending)": {
+      "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",
+      "at": "2026-11-30T05:14:55-05:00",
+      "attempt_id": "20261130-srun-s-167e-codex-01",
+      "baseline_receipt_sha256": "141b4811376ac2c6381c4025978bc245f04f5a0c52d9644f1391a3497ad26bf7",
+      "canonical_target_sha256": "7477327ed6921b85cb44353893844b1b3ad7d06171901f3f6ecad442e57651b3",
+      "claimed_at": "2026-11-30T05:11:56-05:00",
+      "dedup_key": "ed6db600198f0b07688ead6fd428591c9befdb54510334b9bc78c273a0aa861a",
+      "event": "CLOSE",
+      "evidence": "Complete CFG [0x167E,0x1766), 232 bytes, directly called by the matched stream parser at +0x1590. It accepts record words in [$8000,$9A00), selects 28-byte entries at $54000, reads fourteen paired row-byte positions, and expands the encoded bits into two four-bit planes at the caller-supplied A3 output. Its invalid-index path splits D0 into high/low byte indices and expands each from the local $5C000 tile table; the tile decoder is the in-range tail portion of this contiguous CFG. This direct parser-to-record-table-to-output path supports inferred game-specific ownership. The higher-level record and tile meanings remain unverified. The Tier 1 bytes and complete instruction signature each occur once across 46 hash-verified files. Pinned vasm output matches all 232 canonical bytes; the static gate passed 101 units / 11,034 authored bytes, preserving 190,418,150 non-target bytes and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Runtime behavior remains unobserved. Exact bytes and complete aligned signature each occur once across 46 hash-verified files. Game-specific ownership is inferred from the reviewed local dispatch/data path; helper bodies remain unauthored. Pinned vasm and canonical static gate passed 101 units, 11034 authored bytes; ISO ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Runtime unobserved.",
+      "evidence_digest": "cfae544a40e731438b68becbd79dc6c52b0bc199b3c15fece9f7712aadd96731",
+      "function_id": "SRUN_S.PRG:[0x167E,extent-pending)",
+      "hypothesis": "A newly discovered unique CFG can be established as game-specific from its dispatch and local data flow.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session setting not exposed",
+        "model": "Codex lead / current session (model ID not exposed)"
+      },
+      "owner": "codex-lead",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "40f8d5e2abddc173078383035c804bda69ccf7c1baea7a57a5ef940f978dec89",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
+    },
     "SRUN_S.PRG:[0x186A,extent-pending)": {
       "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",
       "at": "2026-11-30T04:47:41-05:00",

@@ -4,17 +4,17 @@ Start with [the authoritative matching procedure](docs/definitions.md), check th
 
 ## Current matching checkpoint
 
-There are **100 total authored matches**: the historical 734-byte pilot plus 99 post-pilot units. Total authored coverage is 10,802 bytes.
+There are **101 total authored matches**: the historical 734-byte pilot plus 100 post-pilot units. Total authored coverage is 11,034 bytes.
 
-The static whole-disc gate passed for 100 assembled units, preserving 190,418,382 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `141b4811376ac2c6381c4025978bc245f04f5a0c52d9644f1391a3497ad26bf7`. Runtime execution of the new functions remains unobserved.
+The static whole-disc gate passed for 101 assembled units, preserving 190,418,150 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `40f8d5e2abddc173078383035c804bda69ccf7c1baea7a57a5ef940f978dec89`. Runtime execution of the new functions remains unobserved.
 
-Overnight continuation from the 29-unit checkpoint: 71 additional matched functions, 6986 bytes. Latest accepted units: SRUN_S.PRG +0xA96 (38 bytes), SRUN_S.PRG +0xAD6 (98 bytes), SRUN_S.PRG +0x274 (28 bytes), SRUN_S.PRG +0x504 (54 bytes), SRUN_S.PRG +0x4C8 (60 bytes), SRUN_S.PRG +0x153C (90 bytes), SRUN_S.PRG +0x7CA (140 bytes), SRUN_S.PRG +0x13F0 (224 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
+Overnight continuation from the 29-unit checkpoint: 72 additional matched functions, 7218 bytes. Latest accepted units: SRUN_S.PRG +0xAD6 (98 bytes), SRUN_S.PRG +0x274 (28 bytes), SRUN_S.PRG +0x504 (54 bytes), SRUN_S.PRG +0x4C8 (60 bytes), SRUN_S.PRG +0x153C (90 bytes), SRUN_S.PRG +0x7CA (140 bytes), SRUN_S.PRG +0x13F0 (224 bytes), SRUN_S.PRG +0x167E (232 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
 
-The 5,873-entry candidate queue has 873 journal closures (691 DEDUP_SKIPPED, 93 MATCH, 62 BLOCKED, 27 PARTIAL), 0 active claims, and 5,055 selectable entries: 51 Tier 1, 11 Tier 2 and 4,993 Tier 3. These are candidates, not a complete-function denominator.
+The 5,872-entry candidate queue has 874 journal closures (691 DEDUP_SKIPPED, 94 MATCH, 62 BLOCKED, 27 PARTIAL), 0 active claims, and 5,054 selectable entries: 50 Tier 1, 11 Tier 2 and 4,993 Tier 3. These are candidates, not a complete-function denominator.
 
 Tier 3 multi-overlay templates remain preserved unless materially new supplier/provenance evidence emerges. MSCDM.BIN and MSCDS.BIN remain comparison-only. COM_50.P +0x122 stays BLOCKED at zero parks; no template source reconstruction is authorized.
 
-Review SRUN_S.PRG +0x167E (232 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, entry/consumer and game-specific data flow.
+Review SRUN_S.PRG +0x618 (242 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, entry/consumer and game-specific data flow.
 
 ## Verified functions since the pilot
 
@@ -116,6 +116,7 @@ Review SRUN_S.PRG +0x167E (232 bytes, Tier 1) after a shared-queue claim; verify
 | sub 68000 | SRUN_S.PRG +0x13F0 | 224 | [srun_s_alternate_record_expand_13f0](src/units/srun_s_alternate_record_expand_13f0.asm) |
 | sub 68000 | SRUN_S.PRG +0x153C | 90 | [srun_s_status_record_handler_153c](src/units/srun_s_status_record_handler_153c.asm) |
 | sub 68000 | SRUN_S.PRG +0x15FE | 128 | [srun_s_startup_data_process_15fe](src/units/srun_s_startup_data_process_15fe.asm) |
+| sub 68000 | SRUN_S.PRG +0x167E | 232 | [srun_s_record_payload_expand_167e](src/units/srun_s_record_payload_expand_167e.asm) |
 | main 68000 | SRUN_X.P +0x01A6 | 30 | [srun_x_startup_gate_01a6](src/units/srun_x_startup_gate_01a6.asm) |
 | main 68000 | SRUN_X.P +0x01D8 | 186 | [srun_x_session_init_01d8](src/units/srun_x_session_init_01d8.asm) |
 | main 68000 | SRUN_X.P +0x0298 | 106 | [srun_x_startup_command_setup_0298](src/units/srun_x_startup_command_setup_0298.asm) |
