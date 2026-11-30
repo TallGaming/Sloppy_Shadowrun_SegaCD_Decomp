@@ -22593,6 +22593,37 @@
       "result": "BLOCKED",
       "toolchain": "python queue metadata; capstone 5.0.7 candidate CFG inventory"
     },
+    "SRUN_M.PRG:[0x2D8,extent-pending)": {
+      "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",
+      "at": "2026-11-30T03:30:32-05:00",
+      "attempt_id": "20261130-srun-m-2d8-codex-01",
+      "baseline_receipt_sha256": "9daf433c64258d1c868c8f0e3be01ec5f416be3e61f7db9b2f9a7d2f8c3a1b07",
+      "canonical_target_sha256": "f8f54271cf9b6680adbf1eb6379fab366ca774f23104d06c03e6b292cbbc862d",
+      "claimed_at": "2026-11-30T03:28:14-05:00",
+      "dedup_key": "fda181eea3a292a4ad58f289ee2a396814a8bac9eaddc61459d2bed4e8ca5022",
+      "event": "CLOSE",
+      "evidence": "Complete 56-byte CFG [0x02D8,0x0310), SHA-256 f8f54271cf9b6680adbf1eb6379fab366ca774f23104d06c03e6b292cbbc862d. It clears $FFCEAE, calls local helpers +0x0310/+0x0348/+0x518A, raises the SR interrupt mask, writes $FF to $FFC3D2, calls local entries +0x57AA/+0x63EE, restores the SR mask, writes $0673 to $FFCE6C and returns. The main SRUN_M entry at +0x0220 tests $FFCE6C for the same $0673 state and selects a reset path. This local state/helper chain supports inferred overlay-specific ownership; a bounded CFG walk and literal-address scan recovered no direct incoming reference, so runtime reachability remains unobserved. Helper bodies and field meanings remain outside this source. Exact bytes and the complete aligned instruction signature each occur once across 46 hash-verified executable-bearing files. Pinned vasm reproduces the canonical 56-byte slice; canonical static whole-disc gate passed with non-target bytes preserved. Exact bytes and complete aligned signature each occur once across 46 hash-verified files. Game-specific ownership is inferred from the reviewed local dispatch/data path; helper bodies remain unauthored. Pinned vasm and canonical static gate passed 85 units, 8840 authored bytes; ISO ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Runtime unobserved.",
+      "evidence_digest": "57cf62025c3ee5a6e978995465da6a19a4008501ae652476927f2a9b87ada647",
+      "function_id": "SRUN_M.PRG:[0x2D8,extent-pending)",
+      "hypothesis": "A newly discovered unique CFG can be established as game-specific from its dispatch and local data flow.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session setting not exposed",
+        "model": "Codex lead / current session (model ID not exposed)"
+      },
+      "owner": "codex-lead",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "22abfaaec0002ca85f1ee2693928a0ba00294a5d187843ee33dae986675603ab",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
+    },
     "SRUN_M.PRG:[0x348,extent-pending)": {
       "approach": "decoded CFG boundary, caller and ownership review, readable commented 68000 source, pinned assembler byte comparison, integrated static gate",
       "at": "2026-11-29T15:26:34-05:00",
