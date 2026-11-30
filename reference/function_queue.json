@@ -510,6 +510,13 @@
       "file": "SRUN_A.P",
       "start": "0x56be",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x717e",
+      "evidence": "src/units/srun_a_selection_text_dispatcher_70fa.asm",
+      "file": "SRUN_A.P",
+      "start": "0x70fa",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -1044,9 +1051,9 @@
     "algorithm_version": 6,
     "code_gaps": {
       "SRUN_A.P": {
-        "candidate_entries_added": 53,
-        "even_offsets_scanned": 17223,
-        "uncovered_bytes": 34690,
+        "candidate_entries_added": 52,
+        "even_offsets_scanned": 17157,
+        "uncovered_bytes": 34558,
         "uncovered_intervals": 95
       },
       "SRUN_M.PRG": {
@@ -1069,7 +1076,7 @@
       }
     },
     "indexed_dispatch_sites": [],
-    "new_gap_candidates": 145,
+    "new_gap_candidates": 144,
     "new_pointer_candidates": 4817,
     "pointer_tables": [
       {
@@ -54543,17 +54550,6 @@
       "first_instruction": "lea",
       "kind": "unclaimed_code_gap",
       "offset": "0x64EC",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x66EC,0x717E); clean terminal CFG [0x70FA,0x717E), 132 bytes; repeated direct-call root with 2 aligned call sites +0x6E2A, +0x70F4; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x70FA",
       "ownership": "unknown",
       "priority": 60
     },
