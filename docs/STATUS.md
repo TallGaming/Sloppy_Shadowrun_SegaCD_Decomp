@@ -10,7 +10,7 @@ For current matching rules and the audit trail, use [definitions](definitions.md
 - The pilot source and all 24 post-pilot units passed the static integrated gate. It preserved all non-target bytes, file layout, WAV/CUE and trailing zero sectors; rebuilt ISO SHA-256 matches canonical. Latest gate receipt SHA-256: `cbc6d9729cdf4b11943cc484d548556b9be43219a6f1ba4c72b21dffa5f22226`.
 - All 24 post-pilot byte slices and complete aligned mnemonic/size signatures were checked as unique across the 46 executable-bearing files. Two suspected-vendor modules were comparison-only; this does not assign ownership to unclassified code.
 - The legacy-ledger parser reads historical middle-dot and pipe outcomes, including Markdown-wrapped fields, and hash-verifies exact spans before using BLOCKED/PARTIAL entries as dedup anchors. Since the prior checkpoint, deterministic exact-byte batches closed 160 aliases with zero helpers and parks. Current queue totals and the five latest substantive reviews are summarized below.
-- The pinned native toolchain and Japanese BIOS are qualified in the canonical workstation checkout. The static gate passed after this five-review sync for 25 assembled units: 3,656 authored bytes, 190,425,528 non-target bytes preserved, and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6c0b6cadd90e96b2; gate receipt SHA-256 is cbc6d9729cdf4b11943cc484d548556b9be43219a6f1ba4c72b21dffa5f22226. The canonical doctor ran 110 tests and passed 10 checks with 0 failures; its single pre-commit warning was the uncommitted-path warning. Clean post-commit verification remains pending.
+- The pinned native toolchain and Japanese BIOS are qualified in the canonical workstation checkout. After this five-review queue/ledger sync, the static gate passed for 25 assembled units: 3,656 authored bytes, 190,425,528 non-target bytes preserved, and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6c0b6cadd90e96b2; source receipt SHA-256 is cbc6d9729cdf4b11943cc484d548556b9be43219a6f1ba4c72b21dffa5f22226. The clean doctor passed 110 tests and 11 checks with 0 warnings and 0 failures; the verified bundle contains HEAD.
 - Historical natural GX evidence captured the pilot and observed Sub-CPU startup paths. It does not show that all 24 post-pilot units execute at runtime.
 
 ## OPEN
@@ -24,6 +24,6 @@ For current matching rules and the audit trail, use [definitions](definitions.md
 
 ## Latest canonical gates
 
-- Latest python -m tools.doctor --full: passed 110 unit tests and 10 checks with 0 failures; the one pre-commit warning was the expected uncommitted-path warning.
+- Latest python -m tools.doctor --full: passed 110 unit tests, 11 checks, 0 warnings, and 0 failures; the working tree is clean and the verified backup bundle contains HEAD.
 - `python -m tools.baseline gate --static`: passed for 25 units; pilot map 734 bytes/8 spans/620 code/114 data; ISO `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; 190,425,528 non-target bytes preserved; receipt SHA-256 `cbc6d9729cdf4b11943cc484d548556b9be43219a6f1ba4c72b21dffa5f22226`.
 - The static gate does not check runtime execution. Runtime proof and vendor attribution remain separate open work.

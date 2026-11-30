@@ -4,7 +4,7 @@
 
 As of 2026-11-29, there are **25 total authored matches**: the historical 734-byte SRUN_A.P [0x2A,0x308) pilot plus 24 post-pilot units (5 SRUN_A.P, 5 SRUN_M.PRG, 9 SRUN_S.PRG, 3 SRUN_X.P, and 2 COM_68.P). Post-pilot source totals 2,922 bytes; total authored coverage including the pilot is 3,656 bytes. The 940 queue entries are candidates, not a complete-function denominator.
 
-The static whole-disc gate passed after syncing this queue/parser checkpoint: 25 assembled units, 190,425,528 non-target bytes preserved, and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6c0b6cadd90e96b2. python -m tools.doctor --full ran 110 tests and passed 10 checks with 0 failures; its single pre-commit warning was the expected uncommitted-path warning. A clean post-commit doctor and bundle check are pending. Runtime execution was not checked.
+The static whole-disc gate passed after syncing this queue/parser checkpoint: 25 assembled units, 190,425,528 non-target bytes preserved, and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6c0b6cadd90e96b2. The clean canonical doctor passed 110 tests and 11 checks with 0 warnings and 0 failures; the verified bundle contains HEAD. Runtime execution was not checked.
 
 ## Queue state after legacy-history reconciliation
 
