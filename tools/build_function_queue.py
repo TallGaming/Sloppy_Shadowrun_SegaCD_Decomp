@@ -203,10 +203,11 @@ def _manifest_additions(old_units: list[dict], new_units: list[dict]) -> list[di
     return [unit for unit in new_units if unit["id"] not in old_by_id]
 
 
-def _apply_manifest_additions(result: dict, additions: list[dict]) -> dict:
+def _apply_manifest_additions(result: dict, additions: list[dict], root: Path | None = None) -> dict:
     """Advance accepted coverage without rescanning immutable executable bytes."""
     if not additions:
         return result
+    root = root or REPO_ROOT
     ranges: dict[str, list[tuple[int, int]]] = defaultdict(list)
     accepted = result.setdefault("accepted_coverage", [])
     for unit in additions:
@@ -241,13 +242,26 @@ def _apply_manifest_additions(result: dict, additions: list[dict]) -> dict:
         discovery["new_gap_candidates"] = kinds["unclaimed_code_gap"]
         discovery["new_pointer_candidates"] = kinds["indirect_table_target"]
         ghidra = discovery.get("ghidra_function_discovery")
-        if isinstance(ghidra, dict) and removed_ghidra:
+        if isinstance(ghidra, dict):
             ghidra["new_queue_candidates"] = max(
                 0, ghidra.get("new_queue_candidates", 0) - removed_ghidra
             )
-            ghidra["skipped_accepted_overlap"] = (
-                ghidra.get("skipped_accepted_overlap", 0) + removed_ghidra
-            )
+            metadata_path = root / "reference" / "ghidra_function_discovery.json"
+            if metadata_path.is_file():
+                metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+                overlap_count = 0
+                for file_record in metadata.get("files", []):
+                    file_name = file_record.get("file")
+                    if file_name not in ranges:
+                        continue
+                    for function in file_record.get("functions", []):
+                        start, end = int(function["file_start"]), int(function["file_end"])
+                        if any(start < high and low < end
+                               for low, high in ranges[file_name]):
+                            overlap_count += 1
+                ghidra["skipped_accepted_overlap"] = (
+                    ghidra.get("skipped_accepted_overlap", 0) + overlap_count
+                )
         for file_name, stats in discovery.get("code_gaps", {}).items():
             stats["candidate_entries_added"] = by_file[file_name]
     return result
@@ -300,7 +314,7 @@ def _read_incremental_cache(output: Path, cache_path: Path, root: Path,
         if additions is None:
             return None
         result = json.loads(output_bytes.decode("utf-8"))
-        _apply_manifest_additions(result, additions)
+        _apply_manifest_additions(result, additions, root)
         cache["files"] = _cache_file_metadata(result, current_files, cache)
         cache["manifest_units"] = new_manifest
         return result, cache, len(additions)

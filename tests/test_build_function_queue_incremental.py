@@ -15,6 +15,12 @@ class IncrementalQueueCacheTests(unittest.TestCase):
         manifest = root / "reference" / "manifest.json"
         manifest.parent.mkdir(parents=True, exist_ok=True)
         manifest.write_text('{"assembly_units": []}', encoding="utf-8")
+        (root / "reference" / "ghidra_function_discovery.json").write_text(
+            '{"files":[{"file":"SRUN_A.P","functions":['
+            '{"file_start":16,"file_end":24},'
+            '{"file_start":12,"file_end":20}]}]}',
+            encoding="utf-8",
+        )
         result = {
             "queue": [{"file": "SRUN_A.P", "offset": "0x10", "kind": "ghidra_function"}],
             "accepted_coverage": [],
@@ -67,7 +73,7 @@ class IncrementalQueueCacheTests(unittest.TestCase):
             self.assertEqual("0x10", result["accepted_coverage"][0]["start"])
             ghidra = result["discovery"]["ghidra_function_discovery"]
             self.assertEqual(0, ghidra["new_queue_candidates"])
-            self.assertEqual(1, ghidra["skipped_accepted_overlap"])
+            self.assertEqual(2, ghidra["skipped_accepted_overlap"])
 
     def test_changed_binary_hash_invalidates_reuse(self):
         with tempfile.TemporaryDirectory() as temporary:

@@ -972,6 +972,13 @@
       "file": "SRUN_A.P",
       "start": "0x7e1e",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x7400",
+      "evidence": "src/units/srun_a_two_row_vdp_pattern_run_writer_73ca.asm",
+      "file": "SRUN_A.P",
+      "start": "0x73ca",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -1535,8 +1542,8 @@
       "files": 44,
       "function_entries": 21479,
       "merged_existing_candidates": 852,
-      "new_queue_candidates": 20468,
-      "skipped_accepted_overlap": 159
+      "new_queue_candidates": 20466,
+      "skipped_accepted_overlap": 161
     },
     "indexed_dispatch_sites": [],
     "new_gap_candidates": 9,
@@ -384596,44 +384603,6 @@
       },
       "kind": "ghidra_function",
       "offset": "0x72A4",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0x72EA,0x7826); incoming XREFs=0; switch/jump-table reach=yes; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "cmpi.w",
-      "ghidra": {
-        "file_end": "0x7826",
-        "function_name": "FUN_00ff72ea",
-        "incoming_xref_count": 0,
-        "reached_via_switch_or_jump_table": true,
-        "switch_or_jump_table_evidence": [
-          "pointer_table_file_offset=0x4FC6"
-        ]
-      },
-      "kind": "ghidra_function",
-      "offset": "0x72EA",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0x73CA,0x7400); incoming XREFs=2; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "ori.w",
-      "ghidra": {
-        "file_end": "0x7400",
-        "function_name": "FUN_00ff73ca",
-        "incoming_xref_count": 2,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0x73CA",
       "ownership": "unknown",
       "priority": 60
     },
