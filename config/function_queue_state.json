@@ -47154,6 +47154,37 @@
       "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
     },
+    "SRUN_A.P:[0x7D98,extent-pending)": {
+      "approach": "Verify the complete Ghidra body and eight caller paths, trace the carry semantics and $FFBD28 initialization/updates, prove exact byte and signature uniqueness across 46 verified executables, reconstruct readable assembly, and pass the canonical static gate.",
+      "at": "2026-11-30T13:27:45-05:00",
+      "attempt_id": "20261130-srun-a-7d98-codex-01",
+      "baseline_receipt_sha256": "c42282d5782b4f54fd67206d87dd01ca90d85dafaaa9a86cd7ccb7f56e2a638e",
+      "canonical_target_sha256": "44d7a7a86a25a8e5de98df7e547f83dd4c586b4d7eba67538b58b932d9eaa795",
+      "claimed_at": "2026-11-30T13:25:39-05:00",
+      "dedup_key": "2c6f1a6974e702d7a334f2cd1c724ee888f423f48c589b1466bb4b9c79fdcdee",
+      "event": "CLOSE",
+      "evidence": "MATCH: Reconstructed the complete 28-byte Tier 1 Ghidra body [0x7D98,0x7DB4), SHA-256 44d7a7a86a25a8e5de98df7e547f83dd4c586b4d7eba67538b58b932d9eaa795. Eight strict M68000 instructions return C set iff the unsigned long at $FFBD28 is less than D0 masked to its low word; otherwise C is cleared. All eight direct local callers test carry with BCC. SRUN_M.PRG +0x0436 initializes $FFBD28 to $2710; adjacent SRUN_A routines +0x7DB4 and +0x7DC2 adjust/read the value, supporting game-specific ownership as an inference while its meaning remains unknown. Exact bytes and complete aligned signature each occur once across 46 hash-verified executable files. Pinned vasm matched all 28 bytes. Static gate passed 128 assembled ranges including pilot (127 manifest assembly_units), preserving 190416092 non-target bytes and ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6c0b6cadd90e96b2; receipt SHA-256 5c4a3e3c621ab7a5df9fa1da9a21173a1d5e5150018e8ed2be116e198cb25acf. Authored total 127 to 128 matches, coverage 13064 to 13092 bytes. Runtime unobserved.",
+      "evidence_digest": "3d4b2bfc6dedbfaf0c167fbd9b52d7e5f8382f057efaa01cdedbed0e54b910cb",
+      "function_id": "SRUN_A.P:[0x7D98,extent-pending)",
+      "hypothesis": "srun-a-global-value-compare-carry-is-game-authored",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed by current session",
+        "model": "Codex lead / current session (model ID and effort not exposed)"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "5c4a3e3c621ab7a5df9fa1da9a21173a1d5e5150018e8ed2be116e198cb25acf",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Ghidra 12.2 schema-2; Capstone 5.0.7 strict M68000; pinned vasm 1.9a",
+      "worker_authorization": "2026-11-29 user authorization: use current Codex model for remaining bounded indirect-table and code-gap matching attempts because GPT-6 Luna is unavailable; record actual identity; 10-minute cap at parks 0-2."
+    },
     "SRUN_A.P:[0x7DB4,extent-pending)": {
       "approach": "Inspect Ghidra XREF callers and complete CFG; verify exact 68000 body and 46-file uniqueness; infer game-specific ownership from caller context; assemble with pinned vasm and enroll only after static gate proof.",
       "at": "2026-11-30T08:47:03-05:00",

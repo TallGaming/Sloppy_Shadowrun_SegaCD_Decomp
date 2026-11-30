@@ -6,19 +6,21 @@ For the game-function total and coverage denominator, follow the [function censu
 
 ## Current matching checkpoint
 
-There are **127 total authored matches**: the historical 734-byte pilot plus 126 post-pilot units. Total authored coverage is 13,064 bytes.
+There are **128 total authored matches**: the historical 734-byte pilot plus 127 post-pilot units. Total authored coverage is 13,092 bytes.
 
-The static whole-disc gate passed for 127 assembled ranges including the pilot (126 manifest assembly units), preserving 190,416,120 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6c0b6cadd90e96b2`. Receipt SHA-256: `c42282d5782b4f54fd67206d87dd01ca90d85dafaaa9a86cd7ccb7f56e2a638e`. Runtime execution of the new functions remains unobserved.
+The static whole-disc gate passed for 128 assembled ranges including the pilot (127 manifest assembly units), preserving 190,416,092 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6c0b6cadd90e96b2`. Receipt SHA-256: `5c4a3e3c621ab7a5df9fa1da9a21173a1d5e5150018e8ed2be116e198cb25acf`. Runtime execution of the new functions remains unobserved.
 
-Overnight continuation from the 29-unit checkpoint: 97 additional matched functions, 9,220 bytes. Latest accepted units include SRUN_A.P +0x7DB4 (14 bytes), +0x7AC8 (16 bytes), +0x564A (20 bytes), +0x5CAE (26 bytes), +0x7A14 (26 bytes), and +0x132A (28 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
+Overnight continuation from the 29-unit checkpoint: 97 additional matched functions, 9,220 bytes. Latest accepted units include SRUN_A.P +0x7DB4 (14 bytes), +0x7AC8 (16 bytes), +0x564A (20 bytes), +0x5CAE (26 bytes), +0x7A14 (26 bytes), +0x132A (28 bytes), and +0x7D98 (28 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
 
-The pre-Ghidra 5,861-entry queue had 895 journal closures. The refreshed candidate inventory has 21,550 entries and the authoritative queue has 1,582 closed identities (1,369 DEDUP_SKIPPED, 120 MATCH, 66 BLOCKED, 27 PARTIAL), with 0 active claims. These are candidates, not a complete-function denominator.
+The pre-Ghidra 5,861-entry queue had 895 journal closures. The refreshed candidate inventory has 21,549 entries and the authoritative queue has 1,583 closed identities (1,369 DEDUP_SKIPPED, 121 MATCH, 66 BLOCKED, 27 PARTIAL), with 0 active claims. These are candidates, not a complete-function denominator.
 
 Tier 3 multi-overlay templates remain preserved unless materially new supplier/provenance evidence emerges. MSCDM.BIN and MSCDS.BIN remain comparison-only. COM_50.P +0x122 stays BLOCKED at zero parks; no template source reconstruction is authorized.
 
 SRUN_A.P +0x7A14 is now matched as a 26-byte Tier 1 body; its only incoming direct call is +0x6792 in +0x66EC. The preceding unclassified +0x79E8 path falls through into the suffix and remains outside the enrolled range.
 
 SRUN_A.P +0x132A is a 28-byte Tier 1 lookup routine. It compares D1's high byte with eight bytes at $FFCF9A and returns a zero-based index on a match; no match also returns zero. Its direct caller stores the result at A0+$4C and indexes a state byte at $FFC8A0. Exact bytes and complete signature are unique across the 46-file corpus. See the dated ledger and [matching notes](docs/MATCHING.md). Runtime remains unobserved.
+
+SRUN_A.P +0x7D98 is a 28-byte Tier 1 carry-return comparison. It sets C when unsigned $FFBD28 is below D0 masked to its low word; all eight local callers test C with BCC. SRUN_M.PRG +0x0436 initializes $FFBD28, while adjacent SRUN_A routines +0x7DB4/+0x7DC2 adjust and read it. This supports game-specific ownership as an inference; the value meaning remains unknown. See [matching notes](docs/MATCHING.md). Runtime remains unobserved.
 
 ## Verified functions since the pilot
 
@@ -75,6 +77,7 @@ SRUN_A.P +0x132A is a 28-byte Tier 1 lookup routine. It compares D1's high byte 
 | main 68000 | SRUN_A.P +0x7CA4 | 126 | [srun_a_selection_row_renderer_7ca4](src/units/srun_a_selection_row_renderer_7ca4.asm) |
 | main 68000 | SRUN_A.P +0x7AC8 | 16 | [srun_a_digit_glyph_record_writer_7ac8](src/units/srun_a_digit_glyph_record_writer_7ac8.asm) |
 | main 68000 | SRUN_A.P +0x7A14 | 26 | [srun_a_dispatch_state_initializer_7a14](src/units/srun_a_dispatch_state_initializer_7a14.asm) |
+| main 68000 | SRUN_A.P +0x7D98 | 28 | [srun_a_global_value_compare_carry_7d98](src/units/srun_a_global_value_compare_carry_7d98.asm) |
 | main 68000 | SRUN_A.P +0x7DB4 | 14 | [srun_a_state_value_counter_adjustment_7db4](src/units/srun_a_state_value_counter_adjustment_7db4.asm) |
 | main 68000 | SRUN_A.P +0x7EC8 | 94 | [srun_a_state_branch_7ec8](src/units/srun_a_state_branch_7ec8.asm) |
 | main 68000 | SRUN_A.P +0x7F26 | 66 | [srun_a_record_mask_7f26](src/units/srun_a_record_mask_7f26.asm) |
