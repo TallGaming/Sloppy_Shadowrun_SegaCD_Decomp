@@ -30,6 +30,38 @@ Reconstruct game-authored Shadowrun Sega CD code with human-readable, well-comme
 
 [agent.md](agent.md) is the central index for every project document, procedure, queue record, and dated pre-park ledger. Update it when a document is added, a procedure changes, or a match is accepted.
 
+Live summaries must remove superseded counts, receipts, gate claims and next actions after each checkpoint. Preserve historical outcomes in append-only ledgers and immutable evidence. Add every new Markdown file to this index and to agent.md.
+
+### Document index
+
+| Document | What it holds | Read when | Update and stale-information rule |
+|---|---|---|---|
+| [AGENTS.md](AGENTS.md) | Session startup order, hard rules, queue loop, commands and this index. | Every session start and whenever a path, preservation rule or command is unclear. | Change standing rules only; keep checkpoint facts in live summary documents. |
+| [agent.md](agent.md) | Central project index, current match checkpoint, maintained-source table and record/tool index. | Immediately after this file and when resuming work. | Update after matches or workflow/document changes; remove old live counts and next steps while retaining ledger history. |
+| [README.md](README.md) | Project purpose, setup, quickstart and top-level commands. | First setup or when entry points change. | Update setup, commands or high-level verified state; remove obsolete instructions. |
+| [docs/definitions.md](docs/definitions.md) | Match outcomes, worker rules, budgets, parks, ranking, dedupe and decision history. | Before every new claim, retry or queue-result interpretation. | Record approved rules/assumptions with dates; retain history and mark superseded rules. |
+| [docs/HANDOFF.md](docs/HANDOFF.md) | Current checkpoint, discovery state, constraints and next three priorities. | Before candidate selection or a session handoff. | Refresh after matches, material queue/tool changes or blockers; replace stale counts, receipts and priorities. |
+| [docs/PROGRESS.md](docs/PROGRESS.md) | Exactly three current State/Evidence/Next lines. | When resuming or reporting the latest checkpoint. | Replace all three lines at each match/checkpoint; never accumulate stale summaries. |
+| [docs/STATUS.md](docs/STATUS.md) | Verified results, open questions, queue/census metrics and current gates. | Before reporting counts, gate status, ownership or completion. | Refresh verified/open claims after each match or gate; remove stale live figures and retain historical proof elsewhere. |
+| [docs/WORKFLOW.md](docs/WORKFLOW.md) | Hard gates and source/build/reintegration/receipt/backup/runtime procedures. | Before authoring, builds, gates, commits, bundles or runtime claims; always read section 0. | Update changed acceptance rules and verified procedures; remove obsolete commands. |
+| [docs/DISCOVERY.md](docs/DISCOVERY.md) | Pointer tables, indexed dispatch, code-gap filters, ranking and limitations. | Before indirect/gap discovery or interpreting candidate counts. | Update algorithm, thresholds and counts only after discovery checks pass; remove superseded methods. |
+| [docs/FUNCTION_CENSUS.md](docs/FUNCTION_CENSUS.md) | Function/body/authored denominator definitions, staged plan and current census. | For game-function totals, coverage percentages, Ghidra counts or census work. | Check steps only after evidence passes; refresh after catalog/manifest changes; keep denominator open until exit criteria pass. |
+| [docs/FLAG_EVIDENCE.md](docs/FLAG_EVIDENCE.md) | Verified compiler/assembler flags, byte effects, fixtures and rejected choices. | Before changing flags or diagnosing encoding mismatches. | Record bounded verified experiments; retire unsupported current claims. |
+| [docs/LAYOUT.md](docs/LAYOUT.md) | Disc geometry, file offsets, load bases and mapping evidence. | Before address/file-offset conversions or span changes. | Update verified/corrected maps and boundaries; mark superseded mappings clearly. |
+| [docs/LINKER.md](docs/LINKER.md) | Linker status, relocation constraints and reinsertion layout. | Before introducing a linker or changing link layout. | Update verified linker/relocation evidence; remove inactive plans. |
+| [docs/MATCHING.md](docs/MATCHING.md) | Per-function boundaries, callers, uniqueness, ownership inference, source and gate evidence. | Before changing matching procedure or reviewing prior match evidence. | Append outcomes; correct only with dated evidence and remove obsolete current-summary text, not audit history. |
+| [docs/PERMUTER.md](docs/PERMUTER.md) | Permuter status and scope limits. | Before proposing or using compiler/permuter search. | Update only after a justified, bounded experiment; remove stale install/planning status. |
+| [docs/PLAN.md](docs/PLAN.md) | Project milestones, scope decisions and acceptance gates. | Before project-wide prioritization or scope changes. | Update scope/decision changes and verified milestones; distinguish planned, static and runtime proof. |
+| [docs/PRAGMAS.md](docs/PRAGMAS.md) | Exceptional assembler directives and exact-encoding rationale. | Before an exceptional directive or forced encoding. | Add verified exceptions with byte proof; remove unneeded current guidance while preserving rationale. |
+| [docs/REFERENCE.md](docs/REFERENCE.md) | Canonical ISO/WAV/CUE and BIOS fingerprints plus address terminology. | Before baseline, identity, inventory or byte-comparison work. | Change only after input verification or stronger primary evidence; remove superseded claims. |
+| [docs/STUCK.md](docs/STUCK.md) | Active provenance, ownership and dependency blockers with retry triggers. | Before revisiting blocked work or vendor/shared attribution. | Update changed evidence/triggers; remove resolved issues from the live list and keep resolution in ledger. |
+| [docs/TOOLCHAIN.md](docs/TOOLCHAIN.md) | Pinned tools, versions, hashes, licenses, invocations and runtime setup. | Before tool install/update or reproducing a build/runtime qualification. | Update verified tool/config changes; remove stale versions and invocations. |
+| [docs/pre-park-2026-11-26.md](docs/pre-park-2026-11-26.md) | 2026-11-26 attempts, initial baseline and decisions. | Before retry/park reconstruction involving that date. | Append evidence corrections only; never delete or rewrite attempts. |
+| [docs/pre-park-2026-11-27.md](docs/pre-park-2026-11-27.md) | 2026-11-27 attempts and Sub-CPU mapping correction. | Before retry or mapping review involving that date. | Append evidence corrections only; never delete or rewrite attempts. |
+| [docs/pre-park-2026-11-28.md](docs/pre-park-2026-11-28.md) | 2026-11-28 attempts, ladder decisions and retry evidence. | Before retry/park reconstruction involving that date. | Append authorized corrections only; never delete or rewrite attempts. |
+| [docs/pre-park-2026-11-29.md](docs/pre-park-2026-11-29.md) | 2026-11-29 attempts, escalation transitions and dedup batches. | Before retry/park reconstruction involving that date. | Append authorized corrections only; preserve the historical sequence. |
+| [docs/pre-park-2026-11-30.md](docs/pre-park-2026-11-30.md) | Current-day attempt starts, outcomes, evidence and retry hypotheses. | Before every current-day selection or retry; also read prior ledgers. | Append START/CLOSE/corrections; never overwrite the audit trail. |
+
 ## Implemented commands
 
 Run at the repository root:
@@ -69,6 +101,9 @@ python -m tools.compare_afterburner3 --track <user-owned-raw-track-1>
 python -m tools.map_shared_sound_interface --track <user-owned-raw-track-1>
 python -m tools.queue_discovery --check
 python -m tools.build_function_queue --check
+python -m tools.build_function_queue --incremental
+python -m tools.sync_workspaces
+python -m tools.sync_workspaces --check
 python -m tools.function_census
 python -m tools.function_census --check
 python -m unittest discover -s tests -q

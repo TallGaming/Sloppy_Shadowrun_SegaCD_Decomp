@@ -958,6 +958,13 @@
       "file": "SRUN_A.P",
       "start": "0xae92",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x7052",
+      "evidence": "src/units/srun_a_state_four_entry_map_carry_test_701e.asm",
+      "file": "SRUN_A.P",
+      "start": "0x701e",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -1489,16 +1496,16 @@
     }
   ],
   "discovery": {
-    "algorithm_version": 9,
+    "algorithm_version": 10,
     "code_gaps": {
       "SRUN_A.P": {
-        "candidate_entries_added": 30,
+        "candidate_entries_added": 5,
         "even_offsets_scanned": 12132,
         "uncovered_bytes": 24526,
         "uncovered_intervals": 108
       },
       "SRUN_M.PRG": {
-        "candidate_entries_added": 10,
+        "candidate_entries_added": 1,
         "even_offsets_scanned": 15492,
         "uncovered_bytes": 31238,
         "uncovered_intervals": 81
@@ -1510,7 +1517,7 @@
         "uncovered_intervals": 15
       },
       "SRUN_X.P": {
-        "candidate_entries_added": 18,
+        "candidate_entries_added": 3,
         "even_offsets_scanned": 18948,
         "uncovered_bytes": 38034,
         "uncovered_intervals": 49
@@ -1521,11 +1528,11 @@
       "files": 44,
       "function_entries": 21479,
       "merged_existing_candidates": 852,
-      "new_queue_candidates": 20470,
-      "skipped_accepted_overlap": 157
+      "new_queue_candidates": 20469,
+      "skipped_accepted_overlap": 158
     },
     "indexed_dispatch_sites": [],
-    "new_gap_candidates": 58,
+    "new_gap_candidates": 9,
     "new_pointer_candidates": 71,
     "pointer_tables": [
       {
@@ -3531,16 +3538,16 @@
     "validated_pointer_targets": 6065
   },
   "limitations": [
+    "Discovery v6 code-gap candidates require explicit incoming direct-call XREFs or validated pointer/jump-table roots and must not overlap any Ghidra function body",
+    "Discovery v6 code-gap candidates require three or more valid linear instructions ending at RTS, RTE, or JMP; a complete CFG alone is insufficient",
     "identical bytes across overlays are reuse evidence only",
     "indexed JMP/JSR sites without a proven index bound or table encoding are recorded as unresolved evidence, not guessed targets",
     "ownership labels are not supplier attribution",
     "pointer-table targets and CFG uniqueness do not establish game authorship or vendor provenance",
-    "repeated aligned direct-call encodings in uncovered gaps may establish heuristic entries; verify call instructions and caller context before attribution",
-    "unclaimed-code-gap entries remain heuristic candidates requiring boundary, uniqueness, and ownership review",
-    "unclaimed-code-gap heuristics require a linear instruction boundary after a terminator or independently established entry and exclude conditional-branch targets without independent entry evidence; opaque data may conservatively hide later code",
-    "unclaimed-code-gap starts within Ghidra-reported body ranges, including disjoint-body starts, are excluded unless an independent call, pointer-table, or other known entry exists"
+    "repeated aligned direct-call encodings in uncovered gaps are decoded and destination-checked before they count as XREF evidence",
+    "unclaimed-code-gap entries remain heuristic candidates requiring boundary, uniqueness, and ownership review"
   ],
-  "method": "Capstone 68000 direct CFG plus validated absolute runtime pointer tables and terminal-CFG scans at linear instruction boundaries after terminators or independent entries in unclaimed core-executable gaps; Ghidra-reported body ranges suppress internal gap starts, including disjoint-body starts, unless independently rooted",
+  "method": "Capstone 68000 direct CFG plus validated absolute runtime pointer tables and Discovery v6 code-gap candidates require at least three clean linear instructions ending in RTS/RTE/JMP, explicit incoming call/table-root evidence, and no overlap with a Ghidra body range",
   "parked_regions": [
     {
       "classification": "unknown_shared_helper",
@@ -379798,17 +379805,6 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x4,0x2A); clean terminal CFG [0x4,0x2A), 38 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "lea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x4",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "Ghidra function span [0x308,0x32C); incoming XREFs=10; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
       ],
       "file": "SRUN_A.P",
@@ -382427,17 +382423,6 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x2E4C,0x2EB8); clean terminal CFG [0x2E4C,0x2E86), 58 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "subq",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x2E4C",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "Ghidra function span [0x2E86,0x2E90); incoming XREFs=0; switch/jump-table reach=yes; heuristic discovery only, verify CFG boundary and ownership"
       ],
       "file": "SRUN_A.P",
@@ -382837,39 +382822,6 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x3376,0x3536); clean terminal CFG [0x33A2,0x33FE), 92 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "subq",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x33A2",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x3376,0x3536); clean terminal CFG [0x33FE,0x3460), 98 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "subq",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x33FE",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x3376,0x3536); clean terminal CFG [0x34A8,0x3506), 94 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x34A8",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "Ghidra function span [0x3536,0x3584); incoming XREFs=30; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
       ],
       "file": "SRUN_A.P",
@@ -382883,17 +382835,6 @@
       },
       "kind": "ghidra_function",
       "offset": "0x3536",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x3584,0x35E4); clean terminal CFG [0x3584,0x35C6), 66 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x3584",
       "ownership": "unknown",
       "priority": 60
     },
@@ -383828,17 +383769,6 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x446A,0x4588); clean terminal CFG [0x446A,0x449E), 52 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "lea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x446A",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "Ghidra function span [0x4588,0x459C); incoming XREFs=12; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
       ],
       "file": "SRUN_A.P",
@@ -384574,24 +384504,6 @@
     },
     {
       "evidence": [
-        "Ghidra function span [0x701E,0x7052); incoming XREFs=1; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move.w",
-      "ghidra": {
-        "file_end": "0x7052",
-        "function_name": "FUN_00ff701e",
-        "incoming_xref_count": 1,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0x701E",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "Ghidra function span [0x7052,0x70A4); incoming XREFs=1; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
       ],
       "file": "SRUN_A.P",
@@ -385104,29 +385016,7 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x8156,0x8AEA); clean terminal CFG [0x81D4,0x8208), 52 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x81D4",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x8156,0x8AEA); clean terminal CFG [0x83A0,0x8410), 112 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x83A0",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x8156,0x8AEA); clean terminal CFG [0x849C,0x84BA), 30 bytes; repeated direct-call root with 2 aligned call sites +0x841A, +0x8422; heuristic candidate, boundary and ownership need review"
+        "unclaimed gap [0x8156,0x8AEA); clean terminal CFG [0x849C,0x84BA), 30 bytes, 9 instructions; entry support=incoming direct-call XREF; repeated direct-call root with 2 aligned call sites +0x841A, +0x8422; heuristic candidate, ownership needs review"
       ],
       "file": "SRUN_A.P",
       "first_instruction": "move",
@@ -385137,7 +385027,7 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x8156,0x8AEA); clean terminal CFG [0x84C2,0x862C), 362 bytes; repeated direct-call root with 5 aligned call sites +0x8376, +0x8394, +0x83F4, +0x8478, +0x8490; heuristic candidate, boundary and ownership need review"
+        "unclaimed gap [0x8156,0x8AEA); clean terminal CFG [0x84C2,0x862C), 362 bytes, 78 instructions; entry support=incoming direct-call XREF; repeated direct-call root with 5 aligned call sites +0x8376, +0x8394, +0x83F4, +0x8478, +0x8490; heuristic candidate, ownership needs review"
       ],
       "file": "SRUN_A.P",
       "first_instruction": "movem",
@@ -385148,7 +385038,7 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x8156,0x8AEA); clean terminal CFG [0x89D2,0x8A06), 52 bytes; repeated direct-call root with 2 aligned call sites +0x8706, +0x87A4; heuristic candidate, boundary and ownership need review"
+        "unclaimed gap [0x8156,0x8AEA); clean terminal CFG [0x89D2,0x8A06), 52 bytes, 12 instructions; entry support=incoming direct-call XREF; repeated direct-call root with 2 aligned call sites +0x8706, +0x87A4; heuristic candidate, ownership needs review"
       ],
       "file": "SRUN_A.P",
       "first_instruction": "lea",
@@ -385486,17 +385376,6 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x9C4A,0x9C84); clean terminal CFG [0x9C4A,0x9C84), 58 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "subq",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x9C4A",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "Ghidra function span [0x9C84,0x9CEA); incoming XREFs=1; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
       ],
       "file": "SRUN_A.P",
@@ -385767,7 +385646,7 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0xAEC0,0xB03C); clean terminal CFG [0xB01E,0xB03C), 30 bytes; repeated direct-call root with 4 aligned call sites +0xB296, +0xB2B8, +0xB2CA, +0xB2D4; heuristic candidate, boundary and ownership need review"
+        "unclaimed gap [0xAEC0,0xB03C); clean terminal CFG [0xB01E,0xB03C), 30 bytes, 9 instructions; entry support=incoming direct-call XREF; repeated direct-call root with 4 aligned call sites +0xB296, +0xB2B8, +0xB2CA, +0xB2D4; heuristic candidate, ownership needs review"
       ],
       "file": "SRUN_A.P",
       "first_instruction": "lea",
@@ -385791,17 +385670,6 @@
       },
       "kind": "ghidra_function",
       "offset": "0xB03C",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0xB066,0xB0A2); clean terminal CFG [0xB066,0xB0A2), 60 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "clr",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xB066",
       "ownership": "unknown",
       "priority": 60
     },
@@ -385838,160 +385706,6 @@
       },
       "kind": "ghidra_function",
       "offset": "0xB120",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0xB148,0xB8EC); clean terminal CFG [0xB1C2,0xB312), 336 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xB1C2",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0xB148,0xB8EC); clean terminal CFG [0xB312,0xB348), 54 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "movea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xB312",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0xB148,0xB8EC); clean terminal CFG [0xB348,0xB378), 48 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "clr",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xB348",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0xB148,0xB8EC); clean terminal CFG [0xB3B8,0xB41E), 102 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "clr",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xB3B8",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0xB148,0xB8EC); clean terminal CFG [0xB452,0xB47E), 44 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "clr",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xB452",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0xB148,0xB8EC); clean terminal CFG [0xB47E,0xB4B0), 50 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "movea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xB47E",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0xB148,0xB8EC); clean terminal CFG [0xB4F8,0xB572), 122 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "clr",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xB4F8",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0xB148,0xB8EC); clean terminal CFG [0xB572,0xB58C), 26 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xB572",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0xB148,0xB8EC); clean terminal CFG [0xB58C,0xB5F0), 100 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "movea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xB58C",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0xB148,0xB8EC); clean terminal CFG [0xB60E,0xB63E), 48 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xB60E",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0xB148,0xB8EC); clean terminal CFG [0xB63E,0xB682), 68 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "clr",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xB63E",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0xB148,0xB8EC); clean terminal CFG [0xB696,0xB704), 110 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "clr",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xB696",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0xB148,0xB8EC); clean terminal CFG [0xB704,0xB736), 50 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "movea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xB704",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0xB148,0xB8EC); clean terminal CFG [0xB75E,0xB794), 54 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "clr",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xB75E",
       "ownership": "unknown",
       "priority": 60
     },
@@ -386141,23 +385855,12 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0xB98C,0xBD00); clean terminal CFG [0xB98C,0xB9C0), 52 bytes; repeated direct-call root with 2 aligned call sites +0xB154, +0xB41E; heuristic candidate, boundary and ownership need review"
+        "unclaimed gap [0xB98C,0xBD00); clean terminal CFG [0xB98C,0xB9C0), 52 bytes, 12 instructions; entry support=incoming direct-call XREF; repeated direct-call root with 2 aligned call sites +0xB154, +0xB41E; heuristic candidate, ownership needs review"
       ],
       "file": "SRUN_A.P",
       "first_instruction": "movea",
       "kind": "unclaimed_code_gap",
       "offset": "0xB98C",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x4,0x1FC); clean terminal CFG [0x4,0x2A), 38 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "lea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x4",
       "ownership": "unknown",
       "priority": 60
     },
@@ -389681,17 +389384,6 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x31BA,0x3288); clean terminal CFG [0x31BA,0x31F4), 58 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "subq",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x31BA",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "Ghidra function span [0x31F4,0x31FE); incoming XREFs=1; switch/jump-table reach=yes; heuristic discovery only, verify CFG boundary and ownership"
       ],
       "file": "SRUN_M.PRG",
@@ -389850,7 +389542,7 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x3448,0x36E4); clean terminal CFG [0x36AC,0x36E4), 56 bytes; repeated direct-call root with 2 aligned call sites +0x3492, +0x35B8; heuristic candidate, boundary and ownership need review"
+        "unclaimed gap [0x3448,0x36E4); clean terminal CFG [0x36AC,0x36E4), 56 bytes, 14 instructions; entry support=incoming direct-call XREF; repeated direct-call root with 2 aligned call sites +0x3492, +0x35B8; heuristic candidate, ownership needs review"
       ],
       "file": "SRUN_M.PRG",
       "first_instruction": "move",
@@ -390251,39 +389943,6 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x545A,0x561A); clean terminal CFG [0x5486,0x54E2), 92 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "subq",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x5486",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x545A,0x561A); clean terminal CFG [0x54E2,0x5544), 98 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "subq",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x54E2",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x545A,0x561A); clean terminal CFG [0x558C,0x55EA), 94 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x558C",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "Ghidra function span [0x561A,0x5668); incoming XREFs=30; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
       ],
       "file": "SRUN_M.PRG",
@@ -390351,17 +390010,6 @@
       },
       "kind": "ghidra_function",
       "offset": "0x592E",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x5A78,0x5B96); clean terminal CFG [0x5A78,0x5AAC), 52 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "lea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x5A78",
       "ownership": "unknown",
       "priority": 60
     },
@@ -390747,17 +390395,6 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x6642,0x68D6); clean terminal CFG [0x67DA,0x684A), 112 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x67DA",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "Ghidra function span [0x68D6,0x68F4); incoming XREFs=2; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
       ],
       "file": "SRUN_M.PRG",
@@ -390897,17 +390534,6 @@
       },
       "kind": "ghidra_function",
       "offset": "0x6EF8",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x6F24,0x702E); clean terminal CFG [0x6F24,0x6F44), 32 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "lea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x6F24",
       "ownership": "unknown",
       "priority": 60
     },
@@ -391201,17 +390827,6 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x8084,0x80BE); clean terminal CFG [0x8084,0x80BE), 58 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "subq",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x8084",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "Ghidra function span [0x80BE,0x8124); incoming XREFs=1; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
       ],
       "file": "SRUN_M.PRG",
@@ -391353,17 +390968,6 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x4,0x118); clean terminal CFG [0x4,0x2A), 38 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_X.P",
-      "first_instruction": "lea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x4",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "Ghidra function span [0x134,0x14C); incoming XREFs=1; switch/jump-table reach=yes; heuristic discovery only, verify CFG boundary and ownership",
         "validated 32-bit runtime pointer table SRUN_X.P:[0x118,0x134) entry 0/7; target CFG [0x134,0x13E)"
       ],
@@ -391470,28 +391074,6 @@
       },
       "kind": "ghidra_function",
       "offset": "0x3F6",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x4E2,0x5E8); clean terminal CFG [0x4E2,0x526), 68 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_X.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x4E2",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x4E2,0x5E8); clean terminal CFG [0x526,0x57C), 86 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_X.P",
-      "first_instruction": "tst",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x526",
       "ownership": "unknown",
       "priority": 60
     },
@@ -392541,29 +392123,7 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x123A,0x168E); clean terminal CFG [0x123A,0x12AA), 112 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_X.P",
-      "first_instruction": "lea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x123A",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x123A,0x168E); clean terminal CFG [0x15A8,0x15DE), 54 bytes; repeated direct-call root with 2 aligned call sites +0x12AA, +0x1488; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_X.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x15A8",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x123A,0x168E); clean terminal CFG [0x15DE,0x1606), 40 bytes; repeated direct-call root with 2 aligned call sites +0x127A, +0x147A; heuristic candidate, boundary and ownership need review"
+        "unclaimed gap [0x123A,0x168E); clean terminal CFG [0x15DE,0x1606), 40 bytes, 7 instructions; entry support=incoming direct-call XREF; repeated direct-call root with 2 aligned call sites +0x127A, +0x147A; heuristic candidate, ownership needs review"
       ],
       "file": "SRUN_X.P",
       "first_instruction": "move",
@@ -392884,17 +392444,6 @@
       },
       "kind": "ghidra_function",
       "offset": "0x19C4",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x19EE,0x1A14); clean terminal CFG [0x19EE,0x1A14), 38 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_X.P",
-      "first_instruction": "movea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x19EE",
       "ownership": "unknown",
       "priority": 60
     },
@@ -393856,17 +393405,6 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x2232,0x226C); clean terminal CFG [0x2232,0x226C), 58 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_X.P",
-      "first_instruction": "subq",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x2232",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "Ghidra function span [0x226C,0x227A); incoming XREFs=0; switch/jump-table reach=yes; heuristic discovery only, verify CFG boundary and ownership",
         "validated 32-bit runtime pointer table SRUN_X.P:[0x16C2,0x17BE) entry 60/63; target CFG [0x226C,0x227A)"
       ],
@@ -394020,17 +393558,6 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x24B2,0x25BE); clean terminal CFG [0x24B2,0x24CC), 26 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_X.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x24B2",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "Ghidra function span [0x25BE,0x25EA); incoming XREFs=1; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
       ],
       "file": "SRUN_X.P",
@@ -394062,28 +393589,6 @@
       },
       "kind": "ghidra_function",
       "offset": "0x25EA",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x2646,0x277E); clean terminal CFG [0x2646,0x26A8), 98 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_X.P",
-      "first_instruction": "subq",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x2646",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x2646,0x277E); clean terminal CFG [0x26F0,0x274E), 94 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_X.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x26F0",
       "ownership": "unknown",
       "priority": 60
     },
@@ -394494,51 +393999,7 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x3882,0x38FE); clean terminal CFG [0x3882,0x38A2), 32 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_X.P",
-      "first_instruction": "lea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x3882",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x3ACC,0x3BFA); clean terminal CFG [0x3ACC,0x3AF0), 36 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_X.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x3ACC",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x3ACC,0x3BFA); clean terminal CFG [0x3AF0,0x3B7E), 142 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_X.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x3AF0",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x3ACC,0x3BFA); clean terminal CFG [0x3B7E,0x3BF6), 120 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_X.P",
-      "first_instruction": "clr",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x3B7E",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x3C40,0x3D1C); clean terminal CFG [0x3C48,0x3C8C), 68 bytes; repeated direct-call root with 12 aligned call sites +0x3AE0, +0x3B38, +0x3B4A, +0x3B68, +0x3B70, +0x3B78, +0x3B98, +0x3BAA, +0x3BC0, +0x3BE0, +0x3BE8, +0x3BF0; heuristic candidate, boundary and ownership need review"
+        "unclaimed gap [0x3C40,0x3D1C); clean terminal CFG [0x3C48,0x3C8C), 68 bytes, 18 instructions; entry support=incoming direct-call XREF; repeated direct-call root with 12 aligned call sites +0x3AE0, +0x3B38, +0x3B4A, +0x3B68, +0x3B70, +0x3B78, +0x3B98, +0x3BAA, +0x3BC0, +0x3BE0, +0x3BE8, +0x3BF0; heuristic candidate, ownership needs review"
       ],
       "file": "SRUN_X.P",
       "first_instruction": "movem",
@@ -394549,7 +394010,7 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x3C40,0x3D1C); clean terminal CFG [0x3CC8,0x3D0A), 66 bytes; repeated direct-call root with 3 aligned call sites +0x3AEA, +0x3B60, +0x3BD8; heuristic candidate, boundary and ownership need review"
+        "unclaimed gap [0x3C40,0x3D1C); clean terminal CFG [0x3CC8,0x3D0A), 66 bytes, 20 instructions; entry support=incoming direct-call XREF; repeated direct-call root with 3 aligned call sites +0x3AEA, +0x3B60, +0x3BD8; heuristic candidate, ownership needs review"
       ],
       "file": "SRUN_X.P",
       "first_instruction": "movem",
@@ -394665,17 +394126,6 @@
       },
       "kind": "ghidra_function",
       "offset": "0x42B2",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x42CE,0x4348); clean terminal CFG [0x42CE,0x4302), 52 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_X.P",
-      "first_instruction": "movea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x42CE",
       "ownership": "unknown",
       "priority": 60
     },

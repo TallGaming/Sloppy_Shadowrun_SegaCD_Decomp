@@ -2,13 +2,13 @@
 
 ## Current checkpoint
 
-As of 2026-11-30, there are **137 total authored matches**: the historical 734-byte pilot plus 136 post-pilot assembly units. Total authored coverage is 13,452 bytes.
+As of 2026-11-30, there are **138 total authored matches**: the historical 734-byte pilot plus 137 post-pilot assembly units. Total authored coverage is 13,504 bytes.
 
-The static whole-disc gate passed for 137 assembled ranges including the pilot (136 manifest assembly units), preserving 190,415,732 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6c0b6cadd90e96b2`. Receipt SHA-256: `ea7d9375e2b93ffd096959f5828c57e05a717661545b027f3b4dbc3db34ab419`. Runtime execution of the new functions remains unobserved.
+The static whole-disc gate passed for 138 assembled ranges including the pilot (137 manifest assembly units), preserving 190,415,680 non-target bytes and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Receipt SHA-256: b04e4bd877d4de3ff6e1cdf34a94e0e40d874886fec6d28dc2660a9b16ffa082. Runtime execution of the new functions remains unobserved.
 
-The pre-Ghidra 5,861-entry candidate queue had 895 journal closures (691 DEDUP_SKIPPED, 114 MATCH, 63 BLOCKED, 27 PARTIAL). The refreshed candidate inventory has 21,539 entries and the authoritative queue has 1,592 closed identities (1,369 DEDUP_SKIPPED, 130 MATCH, 66 BLOCKED, 27 PARTIAL), with 0 active claims. These are candidates, not a complete-function denominator.
+The pre-Ghidra 5,861-entry candidate queue had 895 journal closures (691 DEDUP_SKIPPED, 114 MATCH, 63 BLOCKED, 27 PARTIAL). The refreshed candidate inventory has 21,489 entries and the authoritative queue has 1,593 closed identities (1,369 DEDUP_SKIPPED, 131 MATCH, 66 BLOCKED, 27 PARTIAL), with 0 active claims. These are candidates, not a complete-function denominator.
 
-Recent Tier 1 additions include SRUN_A.P +0x7DB4 (14 bytes), +0x7AC8 (16 bytes), +0x564A (20 bytes), +0x5CAE (26 bytes), +0x7A14 (26 bytes), +0x132A (28 bytes), +0x7D98 (28 bytes), +0x0E68 (36 bytes), +0x0E8C (36 bytes), +0x6D52 (36 bytes), +0x799A (36 bytes), +0xAD04 (38 bytes), +0x79BE (42 bytes), +0x6826 (44 bytes), +0x0E3A (46 bytes), and +0xAE92 (46 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
+Recent Tier 1 additions include SRUN_A.P +0x7DB4 (14 bytes), +0x7AC8 (16 bytes), +0x564A (20 bytes), +0x5CAE (26 bytes), +0x7A14 (26 bytes), +0x132A (28 bytes), +0x7D98 (28 bytes), +0x0E68 (36 bytes), +0x0E8C (36 bytes), +0x6D52 (36 bytes), +0x799A (36 bytes), +0xAD04 (38 bytes), +0x79BE (42 bytes), +0x6826 (44 bytes), +0x0E3A (46 bytes), +0xAE92 (46 bytes), and +0x701E (52 bytes).
 
 Tier 3 multi-overlay templates remain preserved unless materially new supplier/provenance evidence emerges. MSCDM.BIN and MSCDS.BIN remain comparison-only. COM_50.P +0x122 stays BLOCKED at zero parks; no template source reconstruction is authorized.
 
@@ -38,9 +38,9 @@ SRUN_A.P +0xAE92 is now a matched 46-byte Tier 1 page copy/fill helper. Its sole
 
 ## Discovery checkpoint
 
-Discovery covers runtime pointer tables in all 44 game executables and conservative terminal CFG candidates in unclaimed gaps of the four core executables: 222 pointer tables, 6,065 validated pointer targets, 71 new table-target candidates and 58 code-gap candidates. The refreshed queue has 21,539 entries. The gap scanner uses schema-2 Ghidra body ranges, including disjoint block starts, to suppress internal blocks unless separately rooted; this rebuild removed 10 internal-block false positives and surfaced one new SRUN_M.PRG +0x67DA gap candidate. Bounded indexed JMP/JSR instruction slots are supported; no qualifying direct indexed site was found in this corpus. Each remaining candidate requires boundary and ownership review; see [DISCOVERY.md](DISCOVERY.md).
+Discovery v6 covers runtime pointer tables in all 44 game executables: 222 pointer tables, 6,065 validated pointer targets, 71 new table-target candidates, 9 code-gap candidates, and 21,489 queue entries. New gaps require 3+ clean instructions ending RTS/RTE/JMP, explicit incoming call/table-root evidence, and zero overlap with a Ghidra body range; see DISCOVERY.md.
 
-Ghidra 12.2 and Temurin JDK 25.0.5.1 are installed outside Git in Ubuntu WSL. The ignored `config/local.paths.json` points to the WSL `analyzeHeadless` wrapper, and all scratch projects and reports are under ignored `build/scratch/ghidra/`. The headless candidate pass covered all 44 game executables, exporting 21,479 functions and 59,684 incoming XREFs; it added 20,487 Ghidra-derived queue candidates. The two suspected vendor modules were excluded from candidate generation. Exact-byte and complete instruction-signature uniqueness still compares all 46 files. The comparison-only vendor pass found 12 MSCDM and 5 MSCDS functions, 0 full-span matches, and 32 complete signature matches, all recurring 14-byte COM shapes. This supports shared-template classification only, not supplier attribution. The refreshed candidate inventory contains 21,539 entries across 44 game executables; local boundary and ownership review remains required.
+Ghidra 12.2 and Temurin JDK 25.0.5.1 are installed outside Git in Ubuntu WSL. The ignored `config/local.paths.json` points to the WSL `analyzeHeadless` wrapper, and all scratch projects and reports are under ignored `build/scratch/ghidra/`. The headless candidate pass covered all 44 game executables, exporting 21,479 functions and 59,684 incoming XREFs; it added 20,487 Ghidra-derived queue candidates. The two suspected vendor modules were excluded from candidate generation. Exact-byte and complete instruction-signature uniqueness still compares all 46 files. The comparison-only vendor pass found 12 MSCDM and 5 MSCDS functions, 0 full-span matches, and 32 complete signature matches, all recurring 14-byte COM shapes. This supports shared-template classification only, not supplier attribution. Discovery v6 retains 9 independently rooted code-gap candidates; the candidate inventory contains 21,489 entries across 44 game executables, and local boundary and ownership review remains required.
 
 The 2026-11-30 schema-2 census run (`20261130-110315-7cc3f6d2`) exported exact body ranges for all 21,479 entries. Capstone strict M68000 decoding accepted 21,479/21,479 entries and complete bodies, covering 338,277 decoded instructions, with no missing ranges or body/count disagreements. Exact-byte grouping produced 3,320 groups, of which 1,546 recur (18,159 instances beyond each group's first). This is an audited Ghidra-body inventory, not a complete authored-function denominator: entry-root/residual-code and ownership reconciliation remain open. See [FUNCTION_CENSUS.md](FUNCTION_CENSUS.md) and [function_census.json](../reference/function_census.json).
 
@@ -73,9 +73,9 @@ These 19 exact body hashes summarize the screened shared offsets. They identify 
 
 ## Next three tasks
 
-1. Reconcile function entry roots and residual executable bytes against the census; classify remaining spans as body, data, or unresolved before publishing a denominator.
-2. Run `python -m tools.queue next` and inspect the highest-ranked eligible Tier 1/Tier 2 function. Continue after any local blocker or match; the census's 21,479 entries and 3,320 exact-body groups are discovery counts, not a reason to resume Tier 3 template work.
-3. Preserve runtime/vendor uncertainty separately; run the source/static checks, commit coherent verified work and create a fresh verified full-history bundle for each accepted checkpoint.
+1. Run queue dedupe reconciliation and preview; apply only exact canonical PARTIAL/BLOCKED anchors with complete bodies.
+2. Run queue next and inspect the highest-ranked eligible Tier 1/Tier 2 candidate; continue after local blockers or matches.
+3. Reconcile function roots and residual code/data coverage; preserve vendor modules and shared templates.
 
 ## Fixed paths and session references
 
@@ -83,3 +83,7 @@ These 19 exact body hashes summarize the screened shared offsets. They identify 
 - Authoritative queue: `C:\Users\Yellow\Documents\Codex\ShadowrunAgentWorkspace`
 - Immutable dump and append-only backups: parent workspace, `Shadowrun (1996)(Compile)(NTSC)(JP)[!]` and `_backups/`.
 - Procedures and ledger index: [agent.md](../agent.md), [WORKFLOW.md](WORKFLOW.md), [definitions.md](definitions.md).
+
+## Pipeline tooling checkpoint
+
+tools/sync_workspaces.py copied and hash-verified 163 managed files from canonical to shared; its parity check passed. It manages only src/, docs/, reference/manifest.json, reference/function_queue.json, and reference/function_census.json, leaving queue journals/state and Git metadata untouched; divergent append-only ledgers are protected. tools/build_function_queue.py --incremental keeps an ignored mtime/SHA-256 ledger for all 46 executable inputs and verifies every current binary against the pinned inventory before cache reuse; unexpected hashes fail closed. The verified cache seed took 62.96 seconds and an unchanged run took 0.40 seconds with 0/46 binaries re-indexed. Discovery v6 is integrated and queue_discovery --check reports 21,489 entries and 9 code gaps.

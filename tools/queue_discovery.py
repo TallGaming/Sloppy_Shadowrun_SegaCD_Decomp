@@ -148,6 +148,26 @@ def _valid_target_extent(data: bytes, target: int, known_entries: set[int]):
     return extent, signature
 
 
+def _linear_terminal_instruction_count(data: bytes, start: int, end: int) -> int | None:
+    """Count a clean linear decode ending exactly at RTS, RTE, or JMP."""
+    md = queue_priority._decoder(False)
+    pc = start
+    count = 0
+    final_mnemonic = None
+    while pc < end:
+        instruction = next(md.disasm(data[pc:min(end, pc + 12)], pc, count=1), None)
+        if instruction is None or instruction.address != pc or instruction.size <= 0:
+            return None
+        if pc + instruction.size > end:
+            return None
+        final_mnemonic = instruction.mnemonic.lower().split(".", 1)[0]
+        count += 1
+        pc += instruction.size
+    if pc != end or count < 3 or final_mnemonic not in {"rts", "rte", "jmp"}:
+        return None
+    return count
+
+
 def _validated_pointer_tables(file_name: str, data: bytes, runs: list[dict],
                               known_entries: set[int]) -> list[dict]:
     raw_targets = {target for run in runs for target in run["targets"]}
@@ -574,7 +594,8 @@ def _indexed_dispatch_sites(corpus: dict[str, bytes], queue_data: dict) -> list[
 
 def _gap_candidates(file_name: str, data: bytes, gaps: list[tuple[int, int]],
                     known_entries: set[int], table_ranges: list[tuple[int, int]],
-                    ghidra_ranges: list[tuple[int, int]] | None = None) -> tuple[list[dict], int]:
+                    ghidra_ranges: list[tuple[int, int]] | None = None,
+                    supported_entries: set[int] | None = None) -> tuple[list[dict], int]:
     """Return disjoint terminal CFG candidates at linear boundaries in uncovered gaps.
 
     Gap scans are heuristic, so require a start to agree with a sequential
@@ -597,7 +618,9 @@ def _gap_candidates(file_name: str, data: bytes, gaps: list[tuple[int, int]],
     # that also follow an unconditional branch).
     md = queue_priority._decoder(True)
     direct_call_roots = _call_roots_in_gaps(file_name, data, gaps)
-    independent_entries = set(known_entries) | set(direct_call_roots)
+    table_roots = set(supported_entries or ())
+    explicit_xrefs = set(direct_call_roots) | table_roots
+    independent_entries = set(known_entries) | explicit_xrefs
     for gap_start, gap_end in gaps:
         if gap_end - gap_start < MIN_GAP_BYTES:
             continue
@@ -609,7 +632,7 @@ def _gap_candidates(file_name: str, data: bytes, gaps: list[tuple[int, int]],
             boundaries.add(table_end)
         linear_boundaries: set[int] = set()
         entry_boundaries: set[int] = {start}
-        entry_boundaries.update(target for target in direct_call_roots if gap_start <= target < gap_end)
+        entry_boundaries.update(target for target in explicit_xrefs if gap_start <= target < gap_end)
         internal_branch_targets: set[int] = set()
         cursor = start
         previous_terminates = True
@@ -649,15 +672,11 @@ def _gap_candidates(file_name: str, data: bytes, gaps: list[tuple[int, int]],
                 continue
             if offset not in entry_boundaries and offset not in known_entries:
                 continue
-            if offset in internal_branch_targets and offset not in independent_entries:
+            # Discovery v6 accepts code gaps only with an explicit incoming
+            # call XREF or a separately validated function/jump-table root.
+            if offset not in explicit_xrefs:
                 continue
-            # Ghidra spans provide an additional boundary check: do not treat
-            # an RTS-terminated case block inside a discovered function as a
-            # standalone routine. Keep explicit entries established by calls,
-            # pointer tables, or other discovery passes.
-            if (offset not in independent_entries and
-                    any(function_start <= offset < function_end
-                        for function_start, function_end in ghidra_ranges)):
+            if offset in internal_branch_targets and offset not in independent_entries:
                 continue
             if any(a <= offset < b for a, b in table_ranges):
                 continue
@@ -671,11 +690,13 @@ def _gap_candidates(file_name: str, data: bytes, gaps: list[tuple[int, int]],
                 continue
             extent, signature = result
             length = extent.end - offset
-            if (extent.basis not in {"decoded-cfg-terminators", "decoded-cfg-next-entry"}
-                    or (extent.basis == "decoded-cfg-next-entry"
-                        and offset not in independent_entries)
+            instruction_count = _linear_terminal_instruction_count(data, offset, extent.end)
+            if (extent.basis != "decoded-cfg-terminators"
+                    or instruction_count is None
                     or length < MIN_GAP_BYTES or length > MAX_GAP_BODY
-                    or extent.end > gap_end or len(signature) < MIN_GAP_INSTRUCTIONS):
+                    or extent.end > gap_end or len(signature) < MIN_GAP_INSTRUCTIONS
+                    or any(offset < function_end and function_start < extent.end
+                           for function_start, function_end in ghidra_ranges)):
                 continue
             mnemonics = [mnemonic.split(".", 1)[0] for mnemonic, _ in signature]
             if mnemonics[0] in {"rts", "rte", "rtr", "rtd", "bra", "jmp"}:
@@ -695,6 +716,8 @@ def _gap_candidates(file_name: str, data: bytes, gaps: list[tuple[int, int]],
                 "gap_start": gap_start,
                 "gap_end": gap_end,
                 "call_sites": direct_call_roots.get(offset, ()),
+                "table_root": offset in table_roots,
+                "instruction_count": instruction_count,
             })
 
         # Multiple even offsets inside one body can decode to the same return.
@@ -828,6 +851,10 @@ def augment(root: Path, queue_data: dict, corpus: dict[str, bytes] | None = None
 
     gap_totals = {}
     gap_candidate_count = 0
+    table_roots_by_file: dict[str, set[int]] = defaultdict(set)
+    for item in items:
+        if item.get("kind") in {"indirect_table_target", "indexed_dispatch_target"}:
+            table_roots_by_file[item["file"]].add(int(item["offset"], 16))
     for file_name in CORE_FILES:
         data = corpus.get(file_name)
         if data is None:
@@ -847,6 +874,7 @@ def augment(root: Path, queue_data: dict, corpus: dict[str, bytes] | None = None
         candidates, scanned = _gap_candidates(
             file_name, data, gaps, entries, qualified_ranges.get(file_name, []),
             ghidra_ranges_by_file.get(file_name, []),
+            table_roots_by_file.get(file_name, set()),
         )
         for candidate in candidates:
             call_sites = candidate.get("call_sites", ())
@@ -858,7 +886,9 @@ def augment(root: Path, queue_data: dict, corpus: dict[str, bytes] | None = None
             evidence = (
                 f"unclaimed gap [0x{candidate['gap_start']:X},0x{candidate['gap_end']:X}); "
                 f"clean terminal CFG [0x{candidate['start']:X},0x{candidate['end']:X}), "
-                f"{candidate['length']} bytes{call_evidence}; heuristic candidate, boundary and ownership need review"
+                f"{candidate['length']} bytes, {candidate['instruction_count']} instructions; "
+                f"entry support={'validated table root' if candidate['table_root'] else 'incoming direct-call XREF'}"
+                f"{call_evidence}; heuristic candidate, ownership needs review"
             )
             _add_candidate(
                 items_by_key, file_name, candidate["start"], "unclaimed_code_gap",
@@ -878,7 +908,7 @@ def augment(root: Path, queue_data: dict, corpus: dict[str, bytes] | None = None
     # the original scan statistics. A fresh build starts without this block
     # and recomputes them from the canonical manifest and inventory.
     previous_discovery = queue_data.get("discovery", {})
-    if previous_discovery.get("algorithm_version") == 8:
+    if previous_discovery.get("algorithm_version") == 10:
         gap_totals = previous_discovery.get("code_gaps", gap_totals)
         gap_candidate_count = previous_discovery.get("new_gap_candidates", gap_candidate_count)
         pointer_candidate_count = previous_discovery.get("new_pointer_candidates", pointer_candidate_count)
@@ -899,20 +929,19 @@ def augment(root: Path, queue_data: dict, corpus: dict[str, bytes] | None = None
     )
     output["method"] = (
         "Capstone 68000 direct CFG plus validated absolute runtime pointer tables and "
-        "terminal-CFG scans at linear instruction boundaries after terminators or independent entries in unclaimed core-executable gaps; "
-        "Ghidra-reported body ranges suppress internal gap starts, including disjoint-body starts, unless independently rooted"
+        "Discovery v6 code-gap candidates require at least three clean linear instructions ending in RTS/RTE/JMP, explicit incoming call/table-root evidence, and no overlap with a Ghidra body range"
     )
     output["limitations"] = sorted(set(output.get("limitations", [])) | {
         "indexed JMP/JSR sites without a proven index bound or table encoding are recorded as unresolved evidence, not guessed targets",
-        "unclaimed-code-gap heuristics require a linear instruction boundary after a terminator or independently established entry and exclude conditional-branch targets without independent entry evidence; opaque data may conservatively hide later code",
-        "unclaimed-code-gap starts within Ghidra-reported body ranges, including disjoint-body starts, are excluded unless an independent call, pointer-table, or other known entry exists",
-        "repeated aligned direct-call encodings in uncovered gaps may establish heuristic entries; verify call instructions and caller context before attribution",
+        "Discovery v6 code-gap candidates require three or more valid linear instructions ending at RTS, RTE, or JMP; a complete CFG alone is insufficient",
+        "Discovery v6 code-gap candidates require explicit incoming direct-call XREFs or validated pointer/jump-table roots and must not overlap any Ghidra function body",
+        "repeated aligned direct-call encodings in uncovered gaps are decoded and destination-checked before they count as XREF evidence",
         "unclaimed-code-gap entries remain heuristic candidates requiring boundary, uniqueness, and ownership review",
         "pointer-table targets and CFG uniqueness do not establish game authorship or vendor provenance",
     })
     output["discovery"] = {
         "schema_version": 1,
-        "algorithm_version": 9,
+        "algorithm_version": 10,
         "pointer_tables": pointer_tables,
         "validated_pointer_targets": pointer_valid_count,
         "new_pointer_candidates": pointer_candidate_count,

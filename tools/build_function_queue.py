@@ -11,6 +11,9 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
+import tempfile
+import time
 from collections import defaultdict, deque
 from pathlib import Path
 
@@ -21,8 +24,11 @@ ROOT = Path(__file__).resolve().parents[1]
 INVENTORY = ROOT / "reference" / "inventory.json"
 PATHS = ROOT / "config" / "local.paths.json"
 OUTPUT = ROOT / "reference" / "function_queue.json"
+CACHE = ROOT / "build" / "cache" / "function_queue_incremental.json"
 GAME_NAMES = {"SRUN_A.P", "SRUN_M.PRG", "SRUN_S.PRG", "SRUN_X.P"}
+VENDOR_NAMES = {"MSCDM.BIN", "MSCDS.BIN"}
 OVERLAY_RUNTIME_BASE = 0xFF0000
+INCREMENTAL_SCHEMA = 1
 
 
 def direct_target(insn, runtime_base):
@@ -103,6 +109,205 @@ def decode_prefix(data: bytes, start: int) -> str | None:
 
 def sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
+
+
+def _manifest_snapshot(root: Path) -> list[dict]:
+    manifest = json.loads((root / "reference" / "manifest.json").read_text(encoding="utf-8"))
+    return [
+        {
+            "id": unit["id"], "file": unit["file"], "start": int(unit["start"]),
+            "end_exclusive": int(unit["end_exclusive"]), "sha256": unit["sha256"],
+        }
+        for unit in manifest.get("assembly_units", [])
+    ]
+
+
+def _binary_fingerprints(root: Path) -> dict[str, dict]:
+    """Hash/stat all 46 verified executable inputs for the incremental ledger."""
+    inventory = json.loads((root / "reference" / "inventory.json").read_text(encoding="utf-8"))
+    wanted = [
+        item for item in inventory["files"]
+        if item["filename"] in GAME_NAMES
+        or item["filename"].startswith("COM_")
+        or item["filename"] in VENDOR_NAMES
+    ]
+    if len(wanted) != 46:
+        raise ValueError(f"incremental queue cache expects 46 executable inputs, got {len(wanted)}")
+    binary_root = root / "extracted" / "full" / "files"
+    result = {}
+    for item in wanted:
+        name = item["filename"]
+        path = binary_root / name
+        if not path.is_file():
+            raise FileNotFoundError(f"incremental queue cache requires verified extracted binary {path}")
+        stat = path.stat()
+        data = path.read_bytes()
+        digest = sha(data)
+        if len(data) != item["length"] or digest != item["sha256"]:
+            raise ValueError(f"executable input differs from canonical inventory; refusing incremental re-index: {name}")
+        result[name] = {
+            "mtime_ns": stat.st_mtime_ns,
+            "size": len(data),
+            "sha256": digest,
+            "binary_metadata": {
+                "classification": item["classification"],
+                "canonical_length": item["length"],
+                "canonical_sha256": item["sha256"],
+            },
+        }
+    return result
+
+
+def _incremental_context_sha256(root: Path) -> str:
+    """Invalidate the cache when discovery logic or non-manifest inputs change."""
+    paths = (
+        root / "reference" / "inventory.json",
+        root / "reference" / "ghidra_function_discovery.json",
+        root / "config" / "local.paths.json",
+        root / "tools" / "build_function_queue.py",
+        root / "tools" / "queue_discovery.py",
+        root / "tools" / "queue_priority.py",
+    )
+    digest = hashlib.sha256()
+    for path in paths:
+        digest.update(path.relative_to(root).as_posix().encode("utf-8"))
+        digest.update(b"\0")
+        digest.update(path.read_bytes())
+        digest.update(b"\0")
+    return digest.hexdigest()
+
+
+def _json_bytes(value: dict) -> bytes:
+    return (json.dumps(value, indent=2, sort_keys=True) + "\n").encode("utf-8")
+
+
+def _atomic_write(path: Path, content: bytes) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, temporary = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=path.parent)
+    try:
+        with os.fdopen(fd, "wb") as stream:
+            stream.write(content)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temporary, path)
+    finally:
+        if os.path.exists(temporary):
+            os.unlink(temporary)
+
+
+def _manifest_additions(old_units: list[dict], new_units: list[dict]) -> list[dict] | None:
+    old_by_id = {unit["id"]: unit for unit in old_units}
+    new_by_id = {unit["id"]: unit for unit in new_units}
+    if any(new_by_id.get(unit_id) != unit for unit_id, unit in old_by_id.items()):
+        return None
+    return [unit for unit in new_units if unit["id"] not in old_by_id]
+
+
+def _apply_manifest_additions(result: dict, additions: list[dict]) -> dict:
+    """Advance accepted coverage without rescanning immutable executable bytes."""
+    if not additions:
+        return result
+    ranges: dict[str, list[tuple[int, int]]] = defaultdict(list)
+    accepted = result.setdefault("accepted_coverage", [])
+    for unit in additions:
+        start, end = unit["start"], unit["end_exclusive"]
+        ranges[unit["file"]].append((start, end))
+        accepted.append({
+            "file": unit["file"], "start": hex(start), "end_exclusive": hex(end),
+            "status": "enrolled_exclude_from_assignment",
+            "evidence": f"src manifest: {unit['id']}",
+        })
+    result["queue"] = [
+        item for item in result.get("queue", [])
+        if not any(
+            item["file"] == file_name
+            and start <= int(item["offset"], 16) < end
+            for file_name, spans in ranges.items() for start, end in spans
+        )
+    ]
+    discovery = result.get("discovery")
+    if isinstance(discovery, dict):
+        kinds = defaultdict(int)
+        by_file = defaultdict(int)
+        for item in result["queue"]:
+            kinds[item.get("kind", "unknown")] += 1
+            if item.get("kind") == "unclaimed_code_gap":
+                by_file[item["file"]] += 1
+        discovery["new_gap_candidates"] = kinds["unclaimed_code_gap"]
+        discovery["new_pointer_candidates"] = kinds["indirect_table_target"]
+        for file_name, stats in discovery.get("code_gaps", {}).items():
+            stats["candidate_entries_added"] = by_file[file_name]
+    return result
+
+
+def _cache_file_metadata(result: dict, fingerprints: dict[str, dict], old_cache: dict | None) -> dict[str, dict]:
+    queue_counts: dict[str, dict] = defaultdict(lambda: {"candidate_entries": 0, "kind_counts": {}})
+    for item in result.get("queue", []):
+        info = queue_counts[item["file"]]
+        info["candidate_entries"] += 1
+        kind = item.get("kind", "unknown")
+        info["kind_counts"][kind] = info["kind_counts"].get(kind, 0) + 1
+    old_files = (old_cache or {}).get("files", {})
+    output = {}
+    for name, current in fingerprints.items():
+        prior = old_files.get(name, {})
+        same_content = prior.get("sha256") == current["sha256"]
+        output[name] = {
+            **current,
+            "binary_metadata": prior.get("binary_metadata", current["binary_metadata"]) if same_content else current["binary_metadata"],
+            "index_metadata": queue_counts.get(name, {"candidate_entries": 0, "kind_counts": {}}),
+        }
+    return output
+
+
+def _read_incremental_cache(output: Path, cache_path: Path, root: Path,
+                            fingerprints: dict[str, dict] | None = None):
+    """Reuse a verified queue snapshot; return None when a full rebuild is needed."""
+    if not cache_path.is_file() or not output.is_file():
+        return None
+    try:
+        cache = json.loads(cache_path.read_text(encoding="utf-8"))
+        output_bytes = output.read_bytes()
+        if cache.get("schema_version") != INCREMENTAL_SCHEMA:
+            return None
+        if cache.get("output_sha256") != sha(output_bytes):
+            return None
+        if cache.get("context_sha256") != _incremental_context_sha256(root):
+            return None
+        current_files = fingerprints if fingerprints is not None else _binary_fingerprints(root)
+        old_files = cache.get("files", {})
+        if set(current_files) != set(old_files):
+            return None
+        if any(current_files[name]["sha256"] != old_files[name].get("sha256") for name in current_files):
+            # Input hashes have already been checked against the immutable
+            # inventory. Any legitimate new binary set requires a full build.
+            return None
+        new_manifest = _manifest_snapshot(root)
+        additions = _manifest_additions(cache.get("manifest_units", []), new_manifest)
+        if additions is None:
+            return None
+        result = json.loads(output_bytes.decode("utf-8"))
+        _apply_manifest_additions(result, additions)
+        cache["files"] = _cache_file_metadata(result, current_files, cache)
+        cache["manifest_units"] = new_manifest
+        return result, cache, len(additions)
+    except (OSError, KeyError, TypeError, ValueError, json.JSONDecodeError):
+        return None
+
+
+def _write_incremental_cache(output: Path, cache_path: Path, result: dict,
+                             old_cache: dict | None = None,
+                             fingerprints: dict[str, dict] | None = None) -> None:
+    root = ROOT
+    fingerprints = fingerprints if fingerprints is not None else _binary_fingerprints(root)
+    cache = {
+        "schema_version": INCREMENTAL_SCHEMA,
+        "context_sha256": _incremental_context_sha256(root),
+        "manifest_units": _manifest_snapshot(root),
+        "files": _cache_file_metadata(result, fingerprints, old_cache),
+        "output_sha256": sha(output.read_bytes()),
+    }
+    _atomic_write(cache_path, _json_bytes(cache))
 
 
 def build() -> dict:
@@ -218,16 +423,51 @@ def build() -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, default=OUTPUT)
+    parser.add_argument("--incremental", action="store_true",
+                        help="reuse the hash-verified 46-binary cache; apply additive manifest coverage without a corpus rescan")
     parser.add_argument("--check", action="store_true", help="verify the saved candidate inventory without rewriting it")
     args = parser.parse_args()
-    result = build()
+    output = args.output if args.output.is_absolute() else ROOT / args.output
+    cache_path = CACHE if output == OUTPUT else output.with_name(output.name + ".incremental.json")
+    started = time.perf_counter()
+    old_cache = None
+    if cache_path.is_file():
+        try:
+            old_cache = json.loads(cache_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            old_cache = None
+    fingerprints = _binary_fingerprints(ROOT) if args.incremental else None
+    manifest_updates = 0
+    cache_hit = False
+    cached = (
+        _read_incremental_cache(output, cache_path, ROOT, fingerprints=fingerprints)
+        if args.incremental else None
+    )
+    if cached is not None:
+        result, old_cache, manifest_updates = cached
+        cache_hit = True
+    else:
+        result = build()
     if args.check:
-        if not args.output.exists() or json.loads(args.output.read_text(encoding="utf-8")) != result:
+        if not output.exists() or json.loads(output.read_text(encoding="utf-8")) != result:
             parser.exit(1, "candidate inventory is stale; regenerate with python -m tools.build_function_queue\n")
         print(f"candidate inventory current: {len(result['queue'])} entries")
         return
-    args.output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
-    print(f"wrote {args.output}: {len(result['queue'])} entries across {len(result['coverage'])} files")
+    _atomic_write(output, _json_bytes(result))
+    _write_incremental_cache(output, cache_path, result, old_cache, fingerprints=fingerprints)
+    elapsed = time.perf_counter() - started
+    if args.incremental and cache_hit:
+        print(
+            f"incremental cache hit: re-indexed 0/46 binaries; applied {manifest_updates} additive manifest units; "
+            f"{len(result['queue'])} queue entries in {elapsed:.2f}s"
+        )
+    elif args.incremental:
+        print(
+            f"incremental cache miss: full verified rebuild; {len(result['queue'])} queue entries "
+            f"across {len(result['coverage'])} files in {elapsed:.2f}s"
+        )
+    else:
+        print(f"wrote {output}: {len(result['queue'])} entries across {len(result['coverage'])} files")
 
 
 if __name__ == "__main__":

@@ -124,9 +124,11 @@ class CodeGapTests(unittest.TestCase):
         body = bytes.fromhex('41f9000101002039000101044a80670652804e714e714e75')
         data = b'\xff' * 16 + body + b'\xff' * 16
         gaps = queue_discovery._uncovered_intervals(len(data), [(0, 16), (16 + len(body), len(data))])
-        found, _ = queue_discovery._gap_candidates('SRUN_S.PRG', data, gaps, set(), [])
+        found, _ = queue_discovery._gap_candidates(
+            'SRUN_S.PRG', data, gaps, set(), [], supported_entries={16})
         self.assertEqual([(16, 16 + len(body))], [(item['start'], item['end']) for item in found])
-        excluded, _ = queue_discovery._gap_candidates('SRUN_S.PRG', data, gaps, set(), [(16, 16 + len(body))])
+        excluded, _ = queue_discovery._gap_candidates(
+            'SRUN_S.PRG', data, gaps, set(), [(16, 16 + len(body))], supported_entries={16})
         self.assertEqual([], excluded)
 
     def test_gap_scan_ignores_internal_blocks_in_ghidra_function(self):
@@ -138,13 +140,34 @@ class CodeGapTests(unittest.TestCase):
         self.assertEqual([], internal)
 
         body_start, _ = queue_discovery._gap_candidates(
-            'SRUN_S.PRG', data, gaps, set(), [], [(16, 16 + len(body))])
+            'SRUN_S.PRG', data, gaps, set(), [], [(16, 16 + len(body))], supported_entries={16})
         self.assertEqual([], body_start)
 
         explicit_entry, _ = queue_discovery._gap_candidates(
-            'SRUN_S.PRG', data, gaps, {16}, [], [(16, 16 + len(body))])
+            'SRUN_S.PRG', data, gaps, {16}, [], [(16, 16 + len(body))], supported_entries={16})
+        self.assertEqual([], explicit_entry)
+
+        non_overlapping, _ = queue_discovery._gap_candidates(
+            'SRUN_S.PRG', data, gaps, {16}, [], [(0, 16)], supported_entries={16})
         self.assertEqual([(16, 16 + len(body))],
-                         [(item['start'], item['end']) for item in explicit_entry])
+                         [(item['start'], item['end']) for item in non_overlapping])
+
+    def test_gap_scan_requires_explicit_incoming_xref_or_table_root(self):
+        body = bytes.fromhex('41f9000101002039000101044a80670652804e714e714e75')
+        data = b'\xff' * 16 + body + b'\xff' * 16
+        gaps = [(16, 16 + len(body))]
+        unrooted, _ = queue_discovery._gap_candidates('SRUN_S.PRG', data, gaps, set(), [])
+        self.assertEqual([], unrooted)
+
+    def test_linear_gap_terminal_requires_three_instructions_and_exit(self):
+        self.assertEqual(3, queue_discovery._linear_terminal_instruction_count(
+            bytes.fromhex('4e714e714e75'), 0, 6))
+        self.assertEqual(3, queue_discovery._linear_terminal_instruction_count(
+            bytes.fromhex('4e714e714ef900010000'), 0, 10))
+        self.assertIsNone(queue_discovery._linear_terminal_instruction_count(
+            bytes.fromhex('4e714e75'), 0, 4))
+        self.assertIsNone(queue_discovery._linear_terminal_instruction_count(
+            bytes.fromhex('4e714e714e71'), 0, 6))
 
 
 if __name__ == "__main__":

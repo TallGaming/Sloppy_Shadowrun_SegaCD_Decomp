@@ -52,31 +52,40 @@ harvested by the address-table scan above. For example:
 
 For `SRUN_A.P`, `SRUN_M.PRG`, `SRUN_S.PRG` and `SRUN_X.P`, subtract enrolled
 ranges, verified screened ranges, qualified pointer-table bytes and complete
-queued CFG extents. Probe even offsets in the remaining intervals. Require a
-complete CFG, a complete instruction signature and a plausible entry
-instruction. Current conservative limits are 24–2,048 bytes and at least six
-instructions. Score entry shape, a call/branch and extent length; retain
-stronger and longer disjoint candidates to suppress interior suffixes.
+queued CFG extents. Discovery v6 applies three mandatory filters to every new
+code-gap candidate:
+
+1. Capstone must decode at least three consecutive valid instructions through
+   the candidate span, and the final instruction must be an unambiguous
+   `RTS`, `RTE` or `JMP` exit. A complete CFG or plausible first instruction
+   alone is insufficient.
+2. The entry must have explicit incoming-reference evidence: a direct-call
+   XREF whose instruction and in-file destination were decoded and validated,
+   or a target from a validated function-pointer/jump table.
+3. The candidate span must not overlap any existing Ghidra function body
+   range, including disjoint body blocks.
+
+These filters deliberately suppress unrooted linear decodes, internal branch
+blocks and operand starts. The scan currently retains 9 code-gap candidates;
+each still requires manual boundary and ownership review.
 
 The gap scan also checks aligned BSR/JSR encodings within uncovered intervals.
-A call root is considered independent only after Capstone decodes the call at
-that address to the same in-file destination and at least two distinct sites
-target it. These roots can recover helpers whose callers were outside the
-original seeded direct-CFG walk. A complete CFG may exit by tail-branching to
-another independently established entry, including an earlier shared helper.
-Conditional-branch targets remain excluded unless an independent call or table
-root supports them. A BLOCKED record explicitly saying its candidate is not a
-complete function does not screen those bytes from a possible enclosing CFG.
+The scanner accepts a call root only after Capstone decodes the instruction at
+that address to the same even, in-file destination; repeated aligned call
+sites are required before the scanner treats an otherwise-unmapped target as
+an incoming XREF. A complete CFG may exit by tail-branching to another
+independently established entry, including a preserved helper, but the v6
+linear decode must itself finish on an allowed exit. Conditional-branch
+targets remain excluded unless independently rooted. A BLOCKED record
+explicitly saying its candidate is not a complete function does not screen
+those bytes from a possible enclosing CFG.
 
-When a validated schema-2 Ghidra function/XREF catalog is present, its exact
-disjoint body ranges suppress code-gap candidates at internal block starts,
-including the first byte of each body range, unless a call, pointer table or
-another known entry independently roots them. These body ranges remain
-available for suppression even when a broader function envelope overlaps an
-already accepted range and its queue candidate is skipped. This prevents
+When a validated schema-2 Ghidra function/XREF catalog is present, every exact
+disjoint body range suppresses an overlapping code-gap candidate, even when
+the candidate has an independent call or table root. This prevents
 switch-case blocks such as SRUN_A.P +0x6A0C, +0x6B76, and the body block at
-+0x6F2A from being ranked as separate routines while preserving independently
-referenced targets.
++0x6F2A from being ranked as separate routines. The scanner records the
+current algorithm as v6 (queue discovery algorithm version 10).
 
 
 Gap candidates are hypotheses, not established entries. Aligned call-shaped
