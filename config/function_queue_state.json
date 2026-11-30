@@ -25325,6 +25325,37 @@
       "source_start": 14452,
       "toolchain": "Python hashlib; verified inventory bytes"
     },
+    "SRUN_X.P:[0x3866,extent-pending)": {
+      "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",
+      "at": "2026-11-30T05:37:31-05:00",
+      "attempt_id": "20261130-srun-x-3866-codex-01",
+      "baseline_receipt_sha256": "1b0cd914d65a6d0aa4d77ae1216bd55a7dec7ad436a2c979e3fcc490b183c92b",
+      "canonical_target_sha256": "0e56499e54752d0631ef99eeb783acb2d02fab6a206beb1d49599340a1acfd32",
+      "claimed_at": "2026-11-30T05:34:48-05:00",
+      "dedup_key": "e28f8f36f9d07a3a9068edd73ab7646bd36e0f7527b2fd48fb7b5af36b59b54d",
+      "event": "CLOSE",
+      "evidence": "Complete CFG [0x3866,0x3882), 28 bytes. Direct BSR.W callers at +0x35C6, +0x364A, +0x38C6 and +0x38EC invoke it from mailbox, record-building and menu paths. The helper reads the selected row index from $FFCE7B, multiplies by 32, adds it to the record-table pointer at $FFCE8E, sets D0 to 0, and dispatches through the local routine at +0x2F2E. Repeated direct callers and the local state/table/dispatcher path support inferred game-specific ownership; row and operation meanings remain unverified. The Tier 1 bytes and complete instruction signature each occur once across 46 hash-verified files. Pinned vasm output matches all 28 canonical bytes; the static gate passed 105 units / 11,496 authored bytes, preserving 190,417,688 non-target bytes and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Runtime behavior remains unobserved. Exact bytes and complete aligned signature each occur once across 46 hash-verified files. Game-specific ownership is inferred from the reviewed local dispatch/data path; helper bodies remain unauthored. Pinned vasm and canonical static gate passed 105 units, 11496 authored bytes; ISO ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Runtime unobserved.",
+      "evidence_digest": "164d9855081ded2fb6a1f11e3e734e4316ee12daa92bcfcd56841099f179b915",
+      "function_id": "SRUN_X.P:[0x3866,extent-pending)",
+      "hypothesis": "A newly discovered unique CFG can be established as game-specific from its dispatch and local data flow.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session setting not exposed",
+        "model": "Codex lead / current session (model ID not exposed)"
+      },
+      "owner": "codex-lead",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "d891b50c07ce565aa9ab7ca1a7208ac95b57ac15e027dcd88df5d92d42e747e5",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
+    },
     "SRUN_X.P:[0x422,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
       "at": "2026-11-29T20:52:18-05:00",
