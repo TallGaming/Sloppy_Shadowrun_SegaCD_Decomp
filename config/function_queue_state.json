@@ -22292,6 +22292,37 @@
       "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
     },
+    "SRUN_A.P:[0xA896,extent-pending)": {
+      "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",
+      "at": "2026-11-30T02:32:06-05:00",
+      "attempt_id": "20261130-srun-a-a896-codex-01",
+      "baseline_receipt_sha256": "b988974f01403e99256d80c2d2a782692ea3e113364467b8b3cf6ec572c9ab71",
+      "canonical_target_sha256": "8fcedb499e396272b84e2f9c96b91330aa65c7eced779fd25c5ff05260044641",
+      "claimed_at": "2026-11-30T02:28:17-05:00",
+      "dedup_key": "d2c1de251fa5395799673436a2493cd38ac8dbda91be03201666125acc640a4e",
+      "event": "CLOSE",
+      "evidence": "Complete 250-byte CFG [0xA896,0xA990), SHA-256 8fcedb499e396272b84e2f9c96b91330aa65c7eced779fd25c5ff05260044641. The local selector at $FFBFE6 selects either of two pointer/index table pairs for values zero and one, or indexed tables for values two and above. The indexed path uses (selector-2)*32 plus subindex*2 for the first lookup and (selector-2)*16 plus subindex for the second. All paths resolve word offsets from $00210000 and store the resulting pointer at $FFC40C. Selector value two also calls preserved helper +0x4D6E; if $FFC006 is set, the routine clears it and calls preserved code +0x21D6 with the state index from $FFBD34. The neighboring matched +0xA816 transfer also consumes $FFBD34, and the adjacent selection/asset subsystem reads the same selector and private tables. A bounded direct-CFG walk and literal absolute-address scan found no incoming reference to +0xA896; runtime reachability remains unobserved. The local state, table flow and adjacent game-specific routines support inferred game-specific ownership without assigning table meanings. Exact bytes and the complete aligned instruction signature each occur once across 46 hash-verified executable-bearing files. Pinned vasm reproduces the canonical 250-byte slice; canonical static whole-disc gate passed with non-target bytes preserved. Exact bytes and complete aligned signature each occur once across 46 hash-verified files. Game-specific ownership is inferred from the reviewed local dispatch/data path; helper bodies remain unauthored. Pinned vasm and canonical static gate passed 72 units, 7518 authored bytes; ISO ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Runtime unobserved.",
+      "evidence_digest": "1f4ce1cce1a1f90e241db3364554cbd1591f2ccd8effdff942bb832887db7a78",
+      "function_id": "SRUN_A.P:[0xA896,extent-pending)",
+      "hypothesis": "A newly discovered unique CFG can be established as game-specific from its dispatch and local data flow.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session setting not exposed",
+        "model": "Codex lead / current session (model ID not exposed)"
+      },
+      "owner": "codex-lead",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "5a469e5de8c50ea08f1845c05bf783dd159da207658e6a4ae1b56599af72b37d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
+    },
     "SRUN_A.P:[0xAA0E,extent-pending)": {
       "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",
       "at": "2026-11-29T22:01:42-05:00",

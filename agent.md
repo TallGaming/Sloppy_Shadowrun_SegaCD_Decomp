@@ -4,17 +4,17 @@ Start with [the authoritative matching procedure](docs/definitions.md), check th
 
 ## Current matching checkpoint
 
-There are **71 total authored matches**: the historical 734-byte pilot plus 70 post-pilot units. Total authored coverage is 7,268 bytes.
+There are **72 total authored matches**: the historical 734-byte pilot plus 71 post-pilot units. Total authored coverage is 7,518 bytes.
 
-The static whole-disc gate passed for 71 assembled units, preserving 190,421,916 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `b988974f01403e99256d80c2d2a782692ea3e113364467b8b3cf6ec572c9ab71`. Runtime execution of the new functions remains unobserved.
+The static whole-disc gate passed for 72 assembled units, preserving 190,421,666 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `5a469e5de8c50ea08f1845c05bf783dd159da207658e6a4ae1b56599af72b37d`. Runtime execution of the new functions remains unobserved.
 
-Overnight continuation from the 29-unit checkpoint: 42 additional matched functions, 3452 bytes. Latest accepted units: SRUN_A.P +0x661C (50 bytes), SRUN_A.P +0x65D2 (74 bytes), SRUN_A.P +0xA816 (128 bytes), SRUN_A.P +0xA522 (140 bytes), SRUN_A.P +0x7A2E (154 bytes), SRUN_A.P +0x7C6C (42 bytes), SRUN_A.P +0xADBE (188 bytes), SRUN_A.P +0x719C (208 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
+Overnight continuation from the 29-unit checkpoint: 43 additional matched functions, 3702 bytes. Latest accepted units: SRUN_A.P +0x65D2 (74 bytes), SRUN_A.P +0xA816 (128 bytes), SRUN_A.P +0xA522 (140 bytes), SRUN_A.P +0x7A2E (154 bytes), SRUN_A.P +0x7C6C (42 bytes), SRUN_A.P +0xADBE (188 bytes), SRUN_A.P +0x719C (208 bytes), SRUN_A.P +0xA896 (250 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
 
-The 5,904-entry candidate queue has 842 journal closures (691 DEDUP_SKIPPED, 64 MATCH, 60 BLOCKED, 27 PARTIAL), 0 active claims, and 5,086 selectable entries: 82 Tier 1, 11 Tier 2 and 4,993 Tier 3. These are candidates, not a complete-function denominator.
+The 5,903-entry candidate queue has 843 journal closures (691 DEDUP_SKIPPED, 65 MATCH, 60 BLOCKED, 27 PARTIAL), 0 active claims, and 5,085 selectable entries: 81 Tier 1, 11 Tier 2 and 4,993 Tier 3. These are candidates, not a complete-function denominator.
 
 Tier 3 multi-overlay templates remain preserved unless materially new supplier/provenance evidence emerges. MSCDM.BIN and MSCDS.BIN remain comparison-only. COM_50.P +0x122 stays BLOCKED at zero parks; no template source reconstruction is authorized.
 
-Review SRUN_A.P +0xA896 (250 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, entry/consumer and game-specific data flow.
+Review SRUN_A.P +0x56BE (82 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, entry/consumer and game-specific data flow.
 
 ## Verified functions since the pilot
 
@@ -70,6 +70,7 @@ Review SRUN_A.P +0xA896 (250 bytes, Tier 1) after a shared-queue claim; verify t
 | main 68000 | SRUN_A.P +0xA69E | 42 | [srun_a_selected_group_index_lookup_a69e](src/units/srun_a_selected_group_index_lookup_a69e.asm) |
 | main 68000 | SRUN_A.P +0xA6E0 | 54 | [srun_a_state_table_index_lookup_a6e0](src/units/srun_a_state_table_index_lookup_a6e0.asm) |
 | main 68000 | SRUN_A.P +0xA816 | 128 | [srun_a_overlay_state_field_transfer_a816](src/units/srun_a_overlay_state_field_transfer_a816.asm) |
+| main 68000 | SRUN_A.P +0xA896 | 250 | [srun_a_state_pointer_resolver_a896](src/units/srun_a_state_pointer_resolver_a896.asm) |
 | main 68000 | SRUN_A.P +0xAA0E | 90 | [srun_a_state_publish_aa0e](src/units/srun_a_state_publish_aa0e.asm) |
 | main 68000 | SRUN_A.P +0xAC7E | 50 | [srun_a_state_object_setup_ac7e](src/units/srun_a_state_object_setup_ac7e.asm) |
 | main 68000 | SRUN_A.P +0xADBE | 188 | [srun_a_script_text_stream_handler_adbe](src/units/srun_a_script_text_stream_handler_adbe.asm) |
