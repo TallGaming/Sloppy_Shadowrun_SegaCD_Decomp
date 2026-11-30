@@ -45,7 +45,7 @@ harvested by the address-table scan above. For example:
 
 | Table in SRUN_A.P | Consumer evidence | Accepted handlers in this task |
 |---|---|---|
-| `[0x4F82,0x4FDE)` | `+0x1F8C/+0x1F9A` scale D0; indexed MOVEA loads A2; JMP (A2). The second path fetches a longword script operand. | `+0x5DC6`, `+0x60A8` |
+| `[0x4F82,0x4FDE)` | `+0x1F8C/+0x1F9A` scale D0; indexed MOVEA loads A2; JMP (A2). The second path fetches a longword script operand. | `+0x5DC6`, `+0x60A8`, `+0x60D4` |
 | `[0x5008,0x5028)` | `+0x5000` scales D0; `+0x5002` loads A1 from the PC-indexed table; `+0x5006` JMPs through A1. | `+0x55F6` |
 
 ## Unclaimed core-code gaps

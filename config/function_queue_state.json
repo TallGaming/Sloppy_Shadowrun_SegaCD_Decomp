@@ -20749,6 +20749,37 @@
       "result": "MATCH",
       "toolchain": "Capstone 5.0.7; pinned vasm on canonical workstation for assembly and gate"
     },
+    "SRUN_A.P:[0x60D4,extent-pending)": {
+      "approach": "Review table consumer and complete boundary, reconstruct readable commented assembly, compare pinned vasm output, enroll and gate the canonical disc.",
+      "at": "2026-11-29T21:34:39-05:00",
+      "attempt_id": "20261129-srun-a-60d4-codex-01",
+      "baseline_receipt_sha256": "730e0c67596acc49fe76bdfb5bdc070148b067cd6c7d1bd88daf63ee5da38e0d",
+      "canonical_target_sha256": "3a2fc02d052122cca30b5f13a110ce469c9d181bee2599557cec77803b9d2ccf",
+      "claimed_at": "2026-11-29T21:33:48-05:00",
+      "dedup_key": "617a78cd30884faba68365117e143b72bfcbeab4b747574717d22a82b0fd51a0",
+      "event": "CLOSE",
+      "evidence": "Table +0x4F82 entry 8/23 selects [0x60D4,0x6104); consumers +0x1F8C/+0x1F9A load the indexed pointer and JMP (A2), with the latter fetching a longword script operand. The handler passes local base +0x6104 to the preserved helper, then conditionally shifts D0.W left eight, writes $FFCF96, writes 1 at $FFCF98 and sets bytes C414/C415. Both return paths fit the complete 48-byte CFG, ending with RTS +0x6102; no enrolled overlap. Exact bytes and complete aligned signature each occur once across 46 hash-verified files. Game-specific ownership is inferred from the local dispatch/data path; helper +0x314E remains unauthored. Pinned vasm and canonical static gate passed 29 units, 3816 authored bytes; ISO ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Runtime unobserved.",
+      "evidence_digest": "f73531566369f222f3794e719c6496444ba686a7897ec4cd86b3741d55d3dcc0",
+      "function_id": "SRUN_A.P:[0x60D4,extent-pending)",
+      "hypothesis": "The local runtime pointer table selects a game-specific record handler with a complete unique CFG.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session setting not exposed",
+        "model": "Codex lead / current session (model ID not exposed)"
+      },
+      "owner": "codex-lead",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "7623d9e9d4e08e7fba91dd6bec551043f1f531e962b6d62b0fd26eafd2ba77eb",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-11-29 user reply: Use the current Codex model; definitions rev6, task-scoped"
+    },
     "SRUN_A.P:[0x65A,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
       "at": "2026-11-29T20:52:18-05:00",

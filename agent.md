@@ -4,19 +4,19 @@ Start with [the authoritative matching procedure](docs/definitions.md), check th
 
 ## Current matching checkpoint
 
-There are **28 total authored matches**: the historical 734-byte pilot plus 27 post-pilot units. Total authored coverage is 3,768 bytes.
+There are **29 total authored matches**: the historical 734-byte pilot plus 28 post-pilot units. Total authored coverage is 3,816 bytes.
 
-The static whole-disc gate passed for 28 assembled units, preserving 190,425,416 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `730e0c67596acc49fe76bdfb5bdc070148b067cd6c7d1bd88daf63ee5da38e0d`. Runtime execution of the new handlers was not observed.
+The static whole-disc gate passed for 29 assembled units, preserving 190,425,368 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `7623d9e9d4e08e7fba91dd6bec551043f1f531e962b6d62b0fd26eafd2ba77eb`. Runtime execution of the new handlers was not observed.
 
-The 6,107-entry candidate queue has 790 journal closures (691 DEDUP_SKIPPED, 21 MATCH, 51 BLOCKED, 27 PARTIAL), 0 active claims, and 5,290 selectable entries: 199 Tier 1, 17 Tier 2 and 5,074 Tier 3. These are candidates, not a complete-function denominator.
+The 6,106-entry candidate queue has 791 journal closures (691 DEDUP_SKIPPED, 22 MATCH, 51 BLOCKED, 27 PARTIAL), 0 active claims, and 5,289 selectable entries: 198 Tier 1, 17 Tier 2 and 5,074 Tier 3. These are candidates, not a complete-function denominator.
 
-Discovery covers validated runtime pointer tables in all 44 game executables and terminal CFG candidates in unclaimed gaps of the four core executables: 203 plausible tables, 4,775 queued table targets and 392 code-gap entries. Bounded masked/scaled indexed JMP/JSR instruction-slot tables are supported; no qualifying indexed instruction site was found in this corpus. Unknown index bounds remain unresolved. Every candidate requires boundary and ownership review.
+Discovery covers validated runtime pointer tables in all 44 game executables and terminal CFG candidates in unclaimed gaps of the four core executables: 203 plausible tables, 4,774 queued table targets and 392 code-gap entries. Bounded masked/scaled indexed JMP/JSR instruction-slot tables are supported; no qualifying indexed instruction site was found in this corpus. Unknown index bounds remain unresolved. Every candidate requires boundary and ownership review.
 
-Current indirect-handler batch: +0x60A8 (20 bytes), +0x55F6 (46 bytes), +0x5DC6 (46 bytes); 3 accepted units, 112 bytes. Game-specific classification is inferred from the local dispatch/data paths plus full-corpus uniqueness; no external symbols are available. Shared helper bodies remain preserved.
+Current indirect-handler batch: +0x60A8 (20 bytes), +0x55F6 (46 bytes), +0x5DC6 (46 bytes), +0x60D4 (48 bytes); 4 accepted units, 160 bytes. Game-specific classification is inferred from the local dispatch/data paths plus full-corpus uniqueness; no external symbols are available. Shared helper bodies remain preserved.
 
 COM_50.P +0x0122 is closed BLOCKED: [0x122,0x1EE), 204 bytes, initializer signature in 31 COM overlays, parks 0. Journal and dated ledger agree. Stop Tier 3 template reviews unless new supplier/provenance evidence emerges.
 
-Review SRUN_A.P +0x60D4 (48 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, table consumer and game-specific data flow.
+Review SRUN_A.P +0x5CC8 (50 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, table consumer and game-specific data flow.
 
 ## Verified functions since the pilot
 
@@ -32,6 +32,7 @@ Review SRUN_A.P +0x60D4 (48 bytes, Tier 1) after a shared-queue claim; verify th
 | main 68000 | SRUN_A.P +0x55F6 | 46 | [srun_a_record_flags_55f6](src/units/srun_a_record_flags_55f6.asm) |
 | main 68000 | SRUN_A.P +0x5DC6 | 46 | [srun_a_record_setup_5dc6](src/units/srun_a_record_setup_5dc6.asm) |
 | main 68000 | SRUN_A.P +0x60A8 | 20 | [srun_a_pointer_handler_60a8](src/units/srun_a_pointer_handler_60a8.asm) |
+| main 68000 | SRUN_A.P +0x60D4 | 48 | [srun_a_operand_flags_60d4](src/units/srun_a_operand_flags_60d4.asm) |
 | main 68000 | SRUN_M.PRG +0x0220 | 184 | [srun_m_startup_init_0220](src/units/srun_m_startup_init_0220.asm) |
 | main 68000 | SRUN_M.PRG +0x0310 | 56 | [srun_m_ram_clear_0310](src/units/srun_m_ram_clear_0310.asm) |
 | main 68000 | SRUN_M.PRG +0x0348 | 238 | [srun_m_startup_data_setup_0348](src/units/srun_m_startup_data_setup_0348.asm) |
