@@ -804,6 +804,13 @@
       "file": "SRUN_X.P",
       "start": "0x3f76",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x3a3a",
+      "evidence": "src/units/srun_x_scene_snapshot_dispatch_39aa.asm",
+      "file": "SRUN_X.P",
+      "start": "0x39aa",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -1356,14 +1363,14 @@
         "uncovered_intervals": 15
       },
       "SRUN_X.P": {
-        "candidate_entries_added": 35,
-        "even_offsets_scanned": 20534,
-        "uncovered_bytes": 41206,
-        "uncovered_intervals": 44
+        "candidate_entries_added": 34,
+        "even_offsets_scanned": 20462,
+        "uncovered_bytes": 41062,
+        "uncovered_intervals": 45
       }
     },
     "indexed_dispatch_sites": [],
-    "new_gap_candidates": 124,
+    "new_gap_candidates": 123,
     "new_pointer_candidates": 4803,
     "pointer_tables": [
       {
@@ -57649,7 +57656,7 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x2396,0x27CC); clean terminal CFG [0x2498,0x24B2), 26 bytes; repeated direct-call root with 44 aligned call sites +0x12AE, +0x1332, +0x139C, +0x1424, +0x1462, +0x147E, +0x148C, +0x149E, +0x14C6, +0x14CE, +0x180C, +0x1FF6; heuristic candidate, boundary and ownership need review"
+        "unclaimed gap [0x2396,0x27CC); clean terminal CFG [0x2498,0x24B2), 26 bytes; repeated direct-call root with 42 aligned call sites +0x12AE, +0x1332, +0x139C, +0x1424, +0x1462, +0x147E, +0x148C, +0x149E, +0x14C6, +0x14CE, +0x180C, +0x1FF6; heuristic candidate, boundary and ownership need review"
       ],
       "file": "SRUN_X.P",
       "first_instruction": "tst",
@@ -57787,17 +57794,6 @@
       "first_instruction": "lea",
       "kind": "unclaimed_code_gap",
       "offset": "0x3882",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x3938,0x3A6E); clean terminal CFG [0x39AA,0x3A3A), 144 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_X.P",
-      "first_instruction": "movem",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x39AA",
       "ownership": "unknown",
       "priority": 60
     },

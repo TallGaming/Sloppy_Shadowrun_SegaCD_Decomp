@@ -4,17 +4,17 @@ Start with [the authoritative matching procedure](docs/definitions.md), check th
 
 ## Current matching checkpoint
 
-There are **115 total authored matches**: the historical 734-byte pilot plus 114 post-pilot units. Total authored coverage is 12,218 bytes.
+There are **116 total authored matches**: the historical 734-byte pilot plus 115 post-pilot units. Total authored coverage is 12,362 bytes.
 
-The static whole-disc gate passed for 115 assembled units, preserving 190,416,966 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `87bc0eea48e11d535205d9a631c93e2a4514e6d27d02dea2ad29dca3b07c3d91`. Runtime execution of the new functions remains unobserved.
+The static whole-disc gate passed for 116 assembled units, preserving 190,416,822 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `7bc3ef0cc33e488c6326ff9f13c955053f561f4507ae2d86fa2f18e456dca642`. Runtime execution of the new functions remains unobserved.
 
-Overnight continuation from the 29-unit checkpoint: 86 additional matched functions, 8402 bytes. Latest accepted units: SRUN_X.P +0x3830 (54 bytes), SRUN_X.P +0x38FE (58 bytes), SRUN_X.P +0x378C (68 bytes), SRUN_X.P +0x3BFA (70 bytes), SRUN_X.P +0x48E (84 bytes), SRUN_X.P +0x3494 (86 bytes), SRUN_X.P +0x3A6E (94 bytes), SRUN_X.P +0x3F76 (126 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
+Overnight continuation from the 29-unit checkpoint: 87 additional matched functions, 8546 bytes. Latest accepted units: SRUN_X.P +0x38FE (58 bytes), SRUN_X.P +0x378C (68 bytes), SRUN_X.P +0x3BFA (70 bytes), SRUN_X.P +0x48E (84 bytes), SRUN_X.P +0x3494 (86 bytes), SRUN_X.P +0x3A6E (94 bytes), SRUN_X.P +0x3F76 (126 bytes), SRUN_X.P +0x39AA (144 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
 
-The 5,867-entry candidate queue has 889 journal closures (691 DEDUP_SKIPPED, 108 MATCH, 63 BLOCKED, 27 PARTIAL), 0 active claims, and 5,049 selectable entries: 39 Tier 1, 11 Tier 2 and 4,999 Tier 3. These are candidates, not a complete-function denominator.
+The 5,866-entry candidate queue has 890 journal closures (691 DEDUP_SKIPPED, 109 MATCH, 63 BLOCKED, 27 PARTIAL), 0 active claims, and 5,048 selectable entries: 38 Tier 1, 11 Tier 2 and 4,999 Tier 3. These are candidates, not a complete-function denominator.
 
 Tier 3 multi-overlay templates remain preserved unless materially new supplier/provenance evidence emerges. MSCDM.BIN and MSCDS.BIN remain comparison-only. COM_50.P +0x122 stays BLOCKED at zero parks; no template source reconstruction is authorized.
 
-Review SRUN_X.P +0x39AA (144 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, entry/consumer and game-specific data flow.
+Review SRUN_X.P +0x3628 (294 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, entry/consumer and game-specific data flow.
 
 ## Verified functions since the pilot
 
@@ -131,6 +131,7 @@ Review SRUN_X.P +0x39AA (144 bytes, Tier 1) after a shared-queue claim; verify t
 | main 68000 | SRUN_X.P +0x3830 | 54 | [srun_x_state_table_record_load_3830](src/units/srun_x_state_table_record_load_3830.asm) |
 | main 68000 | SRUN_X.P +0x3866 | 28 | [srun_x_selected_record_dispatch_3866](src/units/srun_x_selected_record_dispatch_3866.asm) |
 | main 68000 | SRUN_X.P +0x38FE | 58 | [srun_x_state_random_callback_gate_38fe](src/units/srun_x_state_random_callback_gate_38fe.asm) |
+| main 68000 | SRUN_X.P +0x39AA | 144 | [srun_x_scene_snapshot_dispatch_39aa](src/units/srun_x_scene_snapshot_dispatch_39aa.asm) |
 | main 68000 | SRUN_X.P +0x3A6E | 94 | [srun_x_scene_record_transfer_modes_3a6e](src/units/srun_x_scene_record_transfer_modes_3a6e.asm) |
 | main 68000 | SRUN_X.P +0x3BFA | 70 | [srun_x_scene_buffer_record_transfer_3bfa](src/units/srun_x_scene_buffer_record_transfer_3bfa.asm) |
 | main 68000 | SRUN_X.P +0x3F76 | 126 | [srun_x_script_transfer_queue_setup_3f76](src/units/srun_x_script_transfer_queue_setup_3f76.asm) |
