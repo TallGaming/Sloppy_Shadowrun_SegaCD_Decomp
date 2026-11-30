@@ -8,13 +8,13 @@ For the game-function total and coverage denominator, follow the [function censu
 
 ## Current matching checkpoint
 
-There are **133 total authored matches**: the historical 734-byte pilot plus 132 post-pilot units. Total authored coverage is 13,274 bytes.
+There are **134 total authored matches**: the historical 734-byte pilot plus 133 post-pilot units. Total authored coverage is 13,316 bytes.
 
-The static whole-disc gate passed for 133 assembled ranges including the pilot (132 manifest assembly units), preserving 190,415,910 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6c0b6cadd90e96b2`. Receipt SHA-256: `228552668a734319b943dbb0ba4c8785e7673bb9cd429ce916c6be3067249df6`. Runtime execution of the new functions remains unobserved.
+The static whole-disc gate passed for 134 assembled ranges including the pilot (133 manifest assembly units), preserving 190,415,868 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6c0b6cadd90e96b2`. Receipt SHA-256: `1051e5da1e5919ee50aa9c3900ee2d3f8138349da7a3624e385bd7acb0ee68ae`. Runtime execution of the new functions remains unobserved.
 
 Latest accepted Tier 1 additions include SRUN_A.P +0x7DB4 (14 bytes), +0x7AC8 (16 bytes), +0x564A (20 bytes), +0x5CAE (26 bytes), +0x7A14 (26 bytes), +0x132A (28 bytes), +0x7D98 (28 bytes), +0x0E68 (36 bytes), +0x0E8C (36 bytes), +0x6D52 (36 bytes), and +0x799A (36 bytes). Exact spans, caller evidence, uniqueness checks, caveats, and gate receipts are recorded in the dated ledger and [matching notes](docs/MATCHING.md); ownership remains an evidence-based inference, and shared helper bodies remain preserved.
 
-The pre-Ghidra 5,861-entry queue had 895 journal closures. The refreshed candidate inventory has 21,543 entries and the authoritative queue has 1,588 closed identities (1,369 DEDUP_SKIPPED, 126 MATCH, 66 BLOCKED, 27 PARTIAL), with 0 active claims. These are candidates, not a complete-function denominator.
+The pre-Ghidra 5,861-entry queue had 895 journal closures. The refreshed candidate inventory has 21,542 entries and the authoritative queue has 1,589 closed identities (1,369 DEDUP_SKIPPED, 127 MATCH, 66 BLOCKED, 27 PARTIAL), with 0 active claims. These are candidates, not a complete-function denominator.
 
 Tier 3 multi-overlay templates remain preserved unless materially new supplier/provenance evidence emerges. MSCDM.BIN and MSCDS.BIN remain comparison-only. COM_50.P +0x122 stays BLOCKED at zero parks; no template source reconstruction is authorized.
 
@@ -33,6 +33,8 @@ SRUN_A.P +0x6D52 is a 36-byte Tier 1 helper-derived state flag setter. The sole 
 SRUN_A.P +0x799A is a 36-byte Tier 1 selection-record value loader. Its normal path reads the indexed row word at +$12 into $21AB00 and clears carry; selector value 2 tail-branches to preserved +0x79BE for a carry result the caller consumes. The direct caller, matched +0x7A2E stager, +0x7CA4 row renderer, and +0x719C panel reader support inferred game-specific ownership. Selector and record meanings remain unnamed; see [matching notes](docs/MATCHING.md).
 
 SRUN_A.P +0xAD04 is a 38-byte Tier 1 callback-continuation dispatcher. It pops the BSR continuation, saves it at A0+$38, invokes preserved +0xAD2A with D0=1, waits through +0x3250, and either returns on A0+$2C or restores the continuation at A0+$02 and jumps to it. The local +0xABF0 call path and matched +0xADBE stream handler support inferred game-specific ownership; caller-block root and object-field meanings remain unknown. See [matching notes](docs/MATCHING.md).
+
+SRUN_A.P +0x79BE is a 42-byte Tier 1 state-byte comparison gate reached from matched +0x799A on the selector-2 path. It preserves D0-D1/A4, calls preserved +0xB8EC, compares $FFC039 with $21AB04, and returns carry set on mismatch or clear on equality. The matched caller skips the row on carry. Helper and field meanings remain unknown; see [matching notes](docs/MATCHING.md).
 
 ## Verified functions since the pilot
 
@@ -94,6 +96,7 @@ SRUN_A.P +0xAD04 is a 38-byte Tier 1 callback-continuation dispatcher. It pops t
 | main 68000 | SRUN_A.P +0x0E8C | 36 | [srun_a_record_transfer_setup_0e8c](src/units/srun_a_record_transfer_setup_0e8c.asm) |
 | main 68000 | SRUN_A.P +0x6D52 | 36 | [srun_a_derived_runtime_flag_6d52](src/units/srun_a_derived_runtime_flag_6d52.asm) |
 | main 68000 | SRUN_A.P +0x799A | 36 | [srun_a_selection_record_value_loader_799a](src/units/srun_a_selection_record_value_loader_799a.asm) |
+| main 68000 | SRUN_A.P +0x79BE | 42 | [srun_a_selected_state_byte_match_gate_79be](src/units/srun_a_selected_state_byte_match_gate_79be.asm) |
 | main 68000 | SRUN_A.P +0x7DB4 | 14 | [srun_a_state_value_counter_adjustment_7db4](src/units/srun_a_state_value_counter_adjustment_7db4.asm) |
 | main 68000 | SRUN_A.P +0x7EC8 | 94 | [srun_a_state_branch_7ec8](src/units/srun_a_state_branch_7ec8.asm) |
 | main 68000 | SRUN_A.P +0x7F26 | 66 | [srun_a_record_mask_7f26](src/units/srun_a_record_mask_7f26.asm) |
