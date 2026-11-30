@@ -20880,6 +20880,37 @@
       "source_start": 2128,
       "toolchain": "Python hashlib; verified inventory bytes"
     },
+    "SRUN_A.P:[0x7F26,extent-pending)": {
+      "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",
+      "at": "2026-11-29T21:52:41-05:00",
+      "attempt_id": "20261129-srun-a-7f26-codex-01",
+      "baseline_receipt_sha256": "658bde7fcfe1b3554cf0f473dab61d5034d3eb38ea5d873c5fc5064d4836d6c1",
+      "canonical_target_sha256": "8ee00bfe67e91ddc0938ae571628e76a92c76d56e5e63f361ad67b852fedf792",
+      "claimed_at": "2026-11-29T21:51:43-05:00",
+      "dedup_key": "79f6f553a7c86f98db112ad65b732c1e0d14e35d74a10c7e3ba3a9ad75b96958",
+      "event": "CLOSE",
+      "evidence": "Table +0x4F82 entry 20/23 selects [0x7F26,0x7F68), through the established +0x1F8C/+0x1F9A indexed MOVEA/JMP script consumers. The routine scans four banks at $FFC21A (stride $40) and $FFC090 (stride $50): a nonzero selector indexes a four-byte entry, whose byte is masked with $7F, compared unsigned against $FFC04D, conditionally written back and passed to preserved +0x7F68. This distinct selector/threshold rule over four overlay-state banks supports game-specific classification. The DBRA back edge and both forward skips rejoin the single RTS at +0x7F66, producing a complete 66-byte CFG; +0x7F68 is a separate callee and remains unauthored. Exact bytes and complete aligned signature each occur once across 46 hash-verified files. Game-specific ownership is inferred from the reviewed local dispatch/data path; helper bodies remain unauthored. Pinned vasm and canonical static gate passed 32 units, 3988 authored bytes; ISO ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Runtime unobserved.",
+      "evidence_digest": "df9056e6aa1c388f6f7cc54303dddabc701edddf5955fea982498cb2b4e82b9f",
+      "function_id": "SRUN_A.P:[0x7F26,extent-pending)",
+      "hypothesis": "A newly discovered unique CFG can be established as game-specific from its dispatch and local data flow.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session setting not exposed",
+        "model": "Codex lead / current session (model ID not exposed)"
+      },
+      "owner": "codex-lead",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "dd97d0912d058397baf6e32f76a4e6115500353d4933ef441cd1a6c0ac126956",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
+    },
     "SRUN_M.PRG:[0x1CAC,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
       "at": "2026-11-29T15:27:40-05:00",
