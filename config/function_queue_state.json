@@ -20942,6 +20942,66 @@
       "source_start": 2128,
       "toolchain": "Python hashlib; verified inventory bytes"
     },
+    "SRUN_A.P:[0x7DC2,extent-pending)": {
+      "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",
+      "at": "2026-11-29T22:06:39-05:00",
+      "attempt_id": "20261129-srun-a-7dc2-codex-01",
+      "canonical_target_sha256": "29ff45de823fa47c5d17a49d30445671823d1cf7ac06877b9b1760ba7eaeedc6",
+      "claimed_at": "2026-11-29T22:03:06-05:00",
+      "dedup_key": "7d236409ae383e8d477e9a039dc2042a8a8bbaf095ecf1dfb65f640544e2a68c",
+      "event": "CLOSE",
+      "evidence": "Boundary/provenance BLOCKED. The provisional 92-byte envelope contains the +0x7DC2 state-value wrapper, an unreachable-from-root alternate entry at +0x7DD4 (direct caller +0x7A10), and the common +0x7DE2 decimal-formatting entry (direct callers +0x66E6/+0x71B8/+0x71EA/+0x7236/+0x724A). The common 60-byte sequence occurs twice within SRUN_A.P; the 18-byte state-value wrapper and 14-byte alternate header each have unique exact bytes and complete signatures. The original min/max CFG therefore conflates separately invoked entry paths. The wrapper loads $FFBD28 and formatting constants, while the reusable decimal core ownership is unresolved. No source authored, enrollment or match. Retry trigger: boundary/provenance / promote independently called entries into the authoritative function map and review the narrow wrapper separately from the reusable formatting core / changed entry evidence and separate bounded ranks / expand direct-call descendants of indirect roots, rerun CFG/ranking and ownership review. No complete canonical screened span is asserted for dedup anchoring.",
+      "evidence_digest": "f37a1a9f770a64eb78f273fffd54287ced74cfe6e20c756167dd2b9973478f44",
+      "function_id": "SRUN_A.P:[0x7DC2,extent-pending)",
+      "hypothesis": "A newly discovered unique CFG can be established as game-specific from its dispatch and local data flow.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session setting not exposed",
+        "model": "Codex lead / current session (model ID not exposed)"
+      },
+      "owner": "codex-lead",
+      "parks": 0,
+      "receipt_sha256": "d8fcb536d87b4b1d07848324ca040f837806dfbe0ffa6b48170c880d8dbac2ee",
+      "result": "BLOCKED",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
+    },
+    "SRUN_A.P:[0x7EC8,extent-pending)": {
+      "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",
+      "at": "2026-11-29T22:09:00-05:00",
+      "attempt_id": "20261129-srun-a-7ec8-codex-01",
+      "baseline_receipt_sha256": "d8fcb536d87b4b1d07848324ca040f837806dfbe0ffa6b48170c880d8dbac2ee",
+      "canonical_target_sha256": "af8e3498c7b928d6ae3d9873d5f2559e279f85c58c77e1fb54bc77a2a69b264c",
+      "claimed_at": "2026-11-29T22:06:50-05:00",
+      "dedup_key": "728b77f2da4ea47cab20471cdabe190de09b83c36081fdc15a4ba16ada7b09f4",
+      "event": "CLOSE",
+      "evidence": "Table +0x4F82 entry 18/23 selects [0x7EC8,0x7F26), through the established +0x1F8C/+0x1F9A indexed script consumers. Root tests $FFCF4C: zero clears $FFCFD8/$FFC448; nonzero passes +0x7EFA to preserved +0x314E, sets C415/C414 and clears CFAA/CA66. The explicitly referenced embedded continuation at +0x7EFA calls preserved +0x8CE8, copies $FFCF56 to $FFCED4, calls preserved +0x9082, stores $FFFE at $FFCFD8 and tail-branches to preserved +0x320E. No direct callers of the continuation were found. The 50-byte main hot path and 30-byte continuation each have unique exact bytes and complete signatures; the 14-byte cold clear block is an internal branch target, not an independently established shared routine. The component is counted once, with both entry labels and the unreachable-from-direct-root island documented; all related state paths support game-specific classification and external services remain unauthored. Complete min/max CFG span is 94 bytes, terminating at +0x7F24 before the already matched +0x7F26 unit. Exact bytes and complete aligned signature each occur once across 46 hash-verified files. Game-specific ownership is inferred from the reviewed local dispatch/data path; helper bodies remain unauthored. Pinned vasm and canonical static gate passed 37 units, 4398 authored bytes; ISO ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Runtime unobserved.",
+      "evidence_digest": "d30a8e123c79aaff5cf712d9303655e41d5cc3dfe0ed7350cdc5171b8a83df98",
+      "function_id": "SRUN_A.P:[0x7EC8,extent-pending)",
+      "hypothesis": "A newly discovered unique CFG can be established as game-specific from its dispatch and local data flow.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session setting not exposed",
+        "model": "Codex lead / current session (model ID not exposed)"
+      },
+      "owner": "codex-lead",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "68250af74641d399a6781534bcaaf9631e7e2689930a13fbb32b157fe1d5caca",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
+    },
     "SRUN_A.P:[0x7F26,extent-pending)": {
       "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",
       "at": "2026-11-29T21:52:41-05:00",
