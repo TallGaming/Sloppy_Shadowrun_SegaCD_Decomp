@@ -25609,6 +25609,37 @@
       "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
     },
+    "SRUN_X.P:[0x3F76,extent-pending)": {
+      "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",
+      "at": "2026-11-30T06:31:06-05:00",
+      "attempt_id": "20261130-srun-x-3f76-codex-01",
+      "baseline_receipt_sha256": "a744bc4e86d073603e85fb91213b254f7e88b50f64fa005e9d2922a0589a839b",
+      "canonical_target_sha256": "0162377596ff342b9973d80c04a63ea2efcca8c954f92863e37fe14b24693e09",
+      "claimed_at": "2026-11-30T06:28:15-05:00",
+      "dedup_key": "65ed91aac5064b0effae301d4436751c6f555909a20de693a3c8e3c6daeab984",
+      "event": "CLOSE",
+      "evidence": "Complete CFG [0x3F76,0x3FF4), 126 bytes. Direct BSR.W callers at +0x1C4A and +0x1C58 reach this routine from the local script-command handler. It reserves queue callback +0x3FF4 through +0x2396, sets two script status bytes, clears local state, stores a $200200-based input pointer in the queue record, and invokes mailbox setup helper +0x427E. It then reads one pair of longwords from $20006C/$200070 and repeats that pair 256 times into $FFD800 before calling +0x42B2 and clearing $FFCDB2. Script and mailbox field meanings remain unknown; runtime behavior was not observed. The Tier 1 bytes and complete instruction signature each occur once across 46 hash-verified files. Pinned vasm output matches all 126 canonical bytes. The static gate passed 115 units / 12,218 authored bytes, preserving 190,416,966 non-target bytes and ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6c0badd90e96b2. Exact bytes and complete aligned signature each occur once across 46 hash-verified files. Game-specific ownership is inferred from the reviewed local dispatch/data path; helper bodies remain unauthored. Pinned vasm and canonical static gate passed 115 units, 12218 authored bytes; ISO ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Runtime unobserved.",
+      "evidence_digest": "0d46bb51ffe5116ac896742aa36af30ef8c2f8bc64d09ab5e415e6537f6dc592",
+      "function_id": "SRUN_X.P:[0x3F76,extent-pending)",
+      "hypothesis": "A newly discovered unique CFG can be established as game-specific from its dispatch and local data flow.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session setting not exposed",
+        "model": "Codex lead / current session (model ID not exposed)"
+      },
+      "owner": "codex-lead",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "87bc0eea48e11d535205d9a631c93e2a4514e6d27d02dea2ad29dca3b07c3d91",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
+    },
     "SRUN_X.P:[0x422,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
       "at": "2026-11-29T20:52:18-05:00",
