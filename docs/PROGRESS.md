@@ -1,3 +1,3 @@
 State: 25 total authored matches (1 pilot + 24 post-pilot), 3,656 authored bytes; queue 774 journal-closed / 166 unclosed of 940, with 133 selectable and no active claims; five reviews added zero matches.
-Evidence: All five GPT-6 Luna medium reviews are logged BLOCKED on ownership or boundary evidence, with no new source written. Canonical doctor passed 108 tests and 10 checks with one uncommitted-path warning; the static gate passed with the expected ISO SHA-256. Repeat doctor after commit and bundle for a clean result.
+Evidence: All five GPT-6 Luna medium reviews are logged BLOCKED on ownership or boundary evidence, with no new source written. The canonical doctor passed 108 tests and 11 checks with 0 warnings and 0 failures; the static gate passed and the verified bundle contains HEAD.
 Next: Check logs for SRUN_X.P +0x3202 and review its 26-byte candidate; keep runtime proof and vendor attribution as separate open work.
