@@ -21004,6 +21004,37 @@
       "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
     },
+    "SRUN_A.P:[0xAA0E,extent-pending)": {
+      "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",
+      "at": "2026-11-29T22:01:42-05:00",
+      "attempt_id": "20261129-srun-a-aa0e-codex-01",
+      "baseline_receipt_sha256": "635160a865fec86bf1321ed8b5739fd95e37cfa9b8cca4f7a3b77a82cc82e9a1",
+      "canonical_target_sha256": "b79052fd81c20de292e92606c049d8f1ec8b1cf974a5f0e837c19c105025e304",
+      "claimed_at": "2026-11-29T22:00:53-05:00",
+      "dedup_key": "0c89f02ae10dacb5bbd9f08d1bcbf2a193db6529dcb47834e4aa8bfb488e1233",
+      "event": "CLOSE",
+      "evidence": "Table +0x4F82 entry 0/23 selects [0xAA0E,0xAA68), through the established +0x1F8C/+0x1F9A indexed script consumers. After preserved +0x314E receives local block +0xAA68, carry clear sets C415/C414, calls the already screened/preserved +0x4D6E through the original absolute-long JSR, writes $FFFF at $FFCE36 and $FFCFAC, publishes $47000/$84400/$07FF at $FFC36E/$FFC372/$FFC376 and sets bit 3 at $FFC352. The distinct script-selected state/resource publication supports game-specific classification while the known shared callee is preserved. Both RTS paths fit the complete 90-byte CFG ending +0xAA66; field meanings remain unnamed and no enrolled range overlaps. Exact bytes and complete aligned signature each occur once across 46 hash-verified files. Game-specific ownership is inferred from the reviewed local dispatch/data path; helper bodies remain unauthored. Pinned vasm and canonical static gate passed 36 units, 4304 authored bytes; ISO ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Runtime unobserved.",
+      "evidence_digest": "6cfb81a6ea9a06e183fcbf578904b172fe218d4423598d45f96a0dacbb80ed4b",
+      "function_id": "SRUN_A.P:[0xAA0E,extent-pending)",
+      "hypothesis": "A newly discovered unique CFG can be established as game-specific from its dispatch and local data flow.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session setting not exposed",
+        "model": "Codex lead / current session (model ID not exposed)"
+      },
+      "owner": "codex-lead",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "d8fcb536d87b4b1d07848324ca040f837806dfbe0ffa6b48170c880d8dbac2ee",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
+    },
     "SRUN_M.PRG:[0x1CAC,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
       "at": "2026-11-29T15:27:40-05:00",
