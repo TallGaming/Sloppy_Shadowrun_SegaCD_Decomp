@@ -1,3 +1,3 @@
-State: Authored matches remain 125 / 13,010 bytes; schema-2 Ghidra census covers 44 files and 21,479 entries, with 3,320 exact-body groups; authored denominator remains OPEN.
-Evidence: Strict Capstone M68000 decoded all 21,479 entries and complete bodies (338,277 instructions), with zero missing ranges or invalid bodies. Static receipt 8348d8c875cb1a574f69470a239337718ce29d2323be47974b40ffcc7a3c12fb preserves 190,416,174 non-target bytes; runtime unobserved.
-Next: Reconcile entry roots, residual code/data and ownership to close the denominator; then resume eligible Tier 1/Tier 2 matching. Preserve shared/vendor code.
+State: 126 authored matches / 13,036 bytes (125 assembly units plus the pilot); SRUN_A.P +0x7A14 added 26 bytes. Authored denominator remains OPEN.
+Evidence: Exact 26-byte body occurs once across 46 verified executables; sole BSR caller is +0x6792 in +0x66EC. Static receipt 594fe64fcb570ad697f490e1d9bd1bd56858606584a8ca0b132a2b7dcf06c3c1 preserves 190,416,148 non-target bytes and the canonical ISO hash; runtime unobserved.
+Next: Run queue.next and review the next eligible Tier 1/Tier 2 candidate. The unclassified +0x79E8 fallthrough path and the total-function denominator remain open; preserve shared/vendor code.

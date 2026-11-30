@@ -2,19 +2,21 @@
 
 Start with [the authoritative matching procedure](docs/definitions.md), check the dated attempt logs, and then select an eligible function from the handoff. The lead reviews each result and dispatches the next action.
 
+For the game-function total and coverage denominator, follow the [function census and authored denominator plan](docs/FUNCTION_CENSUS.md). It tracks which Ghidra/census steps are verified and which root, code/data, and ownership reconciliation remains open; the current 21,479 Ghidra entries are not a confirmed game-function total.
+
 ## Current matching checkpoint
 
-There are **125 total authored matches**: the historical 734-byte pilot plus 124 post-pilot units. Total authored coverage is 13,010 bytes.
+There are **126 total authored matches**: the historical 734-byte pilot plus 125 post-pilot units. Total authored coverage is 13,036 bytes.
 
-The static whole-disc gate passed for 125 assembled units, preserving 190,416,174 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6c0b6cadd90e96b2`. Receipt SHA-256: `8348d8c875cb1a574f69470a239337718ce29d2323be47974b40ffcc7a3c12fb`. Runtime execution of the new functions remains unobserved.
+The static whole-disc gate passed for 126 assembled ranges including the pilot, preserving 190,416,148 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6c0b6cadd90e96b2`. Receipt SHA-256: `594fe64fcb570ad697f490e1d9bd1bd56858606584a8ca0b132a2b7dcf06c3c1`. Runtime execution of the new functions remains unobserved.
 
-Overnight continuation from the 29-unit checkpoint: 96 additional matched functions, 9,194 bytes. Latest accepted units include SRUN_A.P +0x7DB4 (14 bytes), +0x7AC8 (16 bytes), +0x564A (20 bytes) and +0x5CAE (26 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
+Overnight continuation from the 29-unit checkpoint: 97 additional matched functions, 9,220 bytes. Latest accepted units include SRUN_A.P +0x7DB4 (14 bytes), +0x7AC8 (16 bytes), +0x564A (20 bytes), +0x5CAE (26 bytes) and +0x7A14 (26 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
 
-The pre-Ghidra 5,861-entry queue had 895 journal closures. The expanded catalog has 21,552 entries and 1,579 closures (1,369 DEDUP_SKIPPED, 118 MATCH, 65 BLOCKED, 27 PARTIAL), with 0 active claims and ranking 127 Tier 1, 19 Tier 2 and 21,363 Tier 3. These are candidates, not a complete-function denominator.
+The pre-Ghidra 5,861-entry queue had 895 journal closures. The refreshed candidate inventory has 21,563 entries and the authoritative queue has 1,580 closures (1,369 DEDUP_SKIPPED, 119 MATCH, 65 BLOCKED, 27 PARTIAL), with 0 active claims. These are candidates, not a complete-function denominator.
 
 Tier 3 multi-overlay templates remain preserved unless materially new supplier/provenance evidence emerges. MSCDM.BIN and MSCDS.BIN remain comparison-only. COM_50.P +0x122 stays BLOCKED at zero parks; no template source reconstruction is authorized.
 
-Inspect queue.next Tier 1 SRUN_A.P +0x7A14, a 26-byte Ghidra function with one incoming XREF; verify its caller and complete boundary.
+SRUN_A.P +0x7A14 is now matched as a 26-byte Tier 1 body; its only incoming direct call is +0x6792 in +0x66EC. The preceding unclassified +0x79E8 path falls through into the suffix and remains outside the enrolled range.
 
 ## Verified functions since the pilot
 
@@ -69,6 +71,7 @@ Inspect queue.next Tier 1 SRUN_A.P +0x7A14, a 26-byte Ghidra function with one i
 | main 68000 | SRUN_A.P +0x7C6C | 42 | [srun_a_compact_selection_index_resolver_7c6c](src/units/srun_a_compact_selection_index_resolver_7c6c.asm) |
 | main 68000 | SRUN_A.P +0x7CA4 | 126 | [srun_a_selection_row_renderer_7ca4](src/units/srun_a_selection_row_renderer_7ca4.asm) |
 | main 68000 | SRUN_A.P +0x7AC8 | 16 | [srun_a_digit_glyph_record_writer_7ac8](src/units/srun_a_digit_glyph_record_writer_7ac8.asm) |
+| main 68000 | SRUN_A.P +0x7A14 | 26 | [srun_a_dispatch_state_initializer_7a14](src/units/srun_a_dispatch_state_initializer_7a14.asm) |
 | main 68000 | SRUN_A.P +0x7DB4 | 14 | [srun_a_state_value_counter_adjustment_7db4](src/units/srun_a_state_value_counter_adjustment_7db4.asm) |
 | main 68000 | SRUN_A.P +0x7EC8 | 94 | [srun_a_state_branch_7ec8](src/units/srun_a_state_branch_7ec8.asm) |
 | main 68000 | SRUN_A.P +0x7F26 | 66 | [srun_a_record_mask_7f26](src/units/srun_a_record_mask_7f26.asm) |
