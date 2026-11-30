@@ -1,4 +1,5 @@
 import unittest
+import tempfile
 from pathlib import Path
 from unittest import mock
 
@@ -45,14 +46,15 @@ class AbsolutePointerTableTests(unittest.TestCase):
         self.assertEqual([], runs)
 
     def test_augmentation_is_idempotent_for_an_already_enriched_queue(self):
-        root = Path(".")
         data = bytearray(64)
         data[4:14] = bytes.fromhex("41fafffa43f900ff0000")
         queue_data = {"accepted_coverage": [], "queue": []}
         corpus = {"SRUN_A.P": bytes(data)}
-        with mock.patch.object(queue_discovery.queue_priority, "screened_spans", return_value=[]):
-            first = queue_discovery.augment(root, queue_data, corpus)
-            second = queue_discovery.augment(root, first, corpus)
+        with tempfile.TemporaryDirectory() as temporary_root:
+            root = Path(temporary_root)
+            with mock.patch.object(queue_discovery.queue_priority, "screened_spans", return_value=[]):
+                first = queue_discovery.augment(root, queue_data, corpus)
+                second = queue_discovery.augment(root, first, corpus)
         self.assertEqual(first, second)
 
     def test_data_targets_and_enrolled_interiors_are_not_promoted(self):
@@ -68,8 +70,9 @@ class AbsolutePointerTableTests(unittest.TestCase):
             "file": "SRUN_S.PRG", "start": "0x20", "end_exclusive": "0x2C",
             "status": "enrolled_exclude_from_assignment",
         }]}
-        with mock.patch.object(queue_discovery.queue_priority, "screened_spans", return_value=[]):
-            result = queue_discovery.augment(Path('.'), queue_data, {"SRUN_S.PRG": data})
+        with tempfile.TemporaryDirectory() as temporary_root:
+            with mock.patch.object(queue_discovery.queue_priority, "screened_spans", return_value=[]):
+                result = queue_discovery.augment(Path(temporary_root), queue_data, {"SRUN_S.PRG": data})
         self.assertFalse(any(0x20 <= int(item['offset'], 16) < 0x2C for item in result['queue']))
 
 
@@ -91,9 +94,10 @@ class IndexedDispatchTests(unittest.TestCase):
         site, = self.sites(self.fixture())
         self.assertEqual("resolved_bounded_instruction_slots", site['status'])
         self.assertEqual(["0x28", "0x2E", "0x34", "0x3A"], site['targets'])
-        with mock.patch.object(queue_discovery.queue_priority, "screened_spans", return_value=[]):
-            result = queue_discovery.augment(Path('.'), {"queue": [], "accepted_coverage": []},
-                                             {"SRUN_S.PRG": self.fixture()})
+        with tempfile.TemporaryDirectory() as temporary_root:
+            with mock.patch.object(queue_discovery.queue_priority, "screened_spans", return_value=[]):
+                result = queue_discovery.augment(Path(temporary_root), {"queue": [], "accepted_coverage": []},
+                                                 {"SRUN_S.PRG": self.fixture()})
         indexed = {int(item['offset'], 16) for item in result['queue']
                    if item['kind'] == 'indexed_dispatch_target'}
         self.assertEqual({40, 46, 52, 58}, indexed)

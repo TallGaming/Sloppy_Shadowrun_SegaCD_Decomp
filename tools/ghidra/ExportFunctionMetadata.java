@@ -16,6 +16,7 @@ import ghidra.program.model.symbol.Reference;
 import ghidra.program.model.symbol.ReferenceIterator;
 import ghidra.program.model.symbol.ReferenceManager;
 import ghidra.program.model.symbol.RefType;
+import ghidra.util.exception.CancelledException;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -48,16 +49,11 @@ public class ExportFunctionMetadata extends GhidraScript {
         Path reportDirectory = Paths.get(args[0]);
         long imageBaseValue = parseHex(args[1]);
         long codeStartFileOffset = parseHex(args[2]);
-        Address imageBase = currentProgram.getImageBase();
-        if (imageBase.getOffset() != imageBaseValue) {
-            throw new IllegalStateException(String.format(
-                "image base mismatch: program=0x%08X expected=0x%08X",
-                imageBase.getOffset(), imageBaseValue));
-        }
-
+        Address imageBase = currentProgram.getAddressFactory().getDefaultAddressSpace()
+            .getAddress(imageBaseValue);
         Memory memory = currentProgram.getMemory();
         MemoryBlock imageBlock = memory.getBlock(imageBase);
-        if (imageBlock == null || !imageBlock.getStart().equals(imageBase)) {
+        if (imageBlock == null || imageBlock.getStart().getOffset() != imageBaseValue) {
             throw new IllegalStateException("raw image block does not begin at its configured base");
         }
         long fileLengthLong = imageBlock.getSize();
@@ -129,7 +125,7 @@ public class ExportFunctionMetadata extends GhidraScript {
 
         StringBuilder output = new StringBuilder(64 * 1024);
         output.append("{\n");
-        field(output, "schema_version", "1", false, 1);
+        field(output, "schema_version", "1", true, 1);
         field(output, "file", quote(currentProgram.getName()), true, 1);
         field(output, "processor", quote(PROCESSOR), true, 1);
         field(output, "ghidra_version", quote(getGhidraVersion()), true, 1);
@@ -165,7 +161,7 @@ public class ExportFunctionMetadata extends GhidraScript {
 
     private void appendFunction(StringBuilder output, Function function, long imageBase,
             int fileLength, long codeStart, List<Long> tableOffsets,
-            FunctionManager functionManager) throws MemoryAccessException {
+            FunctionManager functionManager) throws MemoryAccessException, CancelledException {
         Address entry = function.getEntryPoint();
         AddressSetView body = function.getBody();
         long fileStart = entry.getOffset() - imageBase;
@@ -222,7 +218,7 @@ public class ExportFunctionMetadata extends GhidraScript {
         Collections.sort(tableEvidence);
 
         output.append("    {\n");
-        field(output, "file_start", Long.toString(fileStart), false, 3);
+        field(output, "file_start", Long.toString(fileStart), true, 3);
         field(output, "file_end", Long.toString(fileEnd), true, 3);
         field(output, "file_start_hex", quote(hexOffset(fileStart)), true, 3);
         field(output, "file_end_hex", quote(hexOffset(fileEnd)), true, 3);
@@ -241,7 +237,7 @@ public class ExportFunctionMetadata extends GhidraScript {
     }
 
     private void seedPointerTableFunctions(Map<Long, List<Long>> tableOffsetsByTarget,
-            long imageBase) {
+            long imageBase) throws CancelledException {
         FunctionManager functionManager = currentProgram.getFunctionManager();
         for (Long offset : tableOffsetsByTarget.keySet()) {
             monitor.checkCancelled();

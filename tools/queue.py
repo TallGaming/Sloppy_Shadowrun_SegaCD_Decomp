@@ -412,7 +412,9 @@ def command_ghidra_import(args):
     tier_counts = {str(tier): sum(item.get("priority_tier") == tier for item in ranked)
                    for tier in (1, 2, 3)}
     top_ghidra = [item for item in ranked if item.get("kind") == "ghidra_function"][:12]
-    print(json.dumps({**imported, "queue_entries": len(result.get("queue", [])),
+    print(json.dumps({**imported,
+                      "metadata_path": str(imported["metadata_path"]) if imported.get("metadata_path") else None,
+                      "queue_entries": len(result.get("queue", [])),
                       "ghidra_function_candidates": ghidra_candidates,
                       "ranked_tier_counts": tier_counts,
                       "top_ghidra_candidates": top_ghidra,

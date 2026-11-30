@@ -6,7 +6,7 @@ As of 2026-11-30, there are **121 total authored matches**: the historical 734-b
 
 The static whole-disc gate passed for 121 assembled units, preserving 190,416,250 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `afe1679ea652960192fedec6fcadf6713b96d9223ac7bb9a4f7bdb2b29cfcf41`. Runtime execution of the new functions remains unobserved.
 
-The 5,861-entry candidate queue has 895 journal closures (691 DEDUP_SKIPPED, 114 MATCH, 63 BLOCKED, 27 PARTIAL), 0 active claims, and 5,043 selectable entries: 33 Tier 1, 11 Tier 2 and 4,999 Tier 3. These are candidates, not a complete-function denominator.
+The pre-Ghidra 5,861-entry candidate queue had 895 journal closures (691 DEDUP_SKIPPED, 114 MATCH, 63 BLOCKED, 27 PARTIAL) and 0 active claims. The expanded candidate catalog now has 21,568 entries; its ranking pass reports 136 Tier 1, 22 Tier 2 and 21,367 Tier 3 candidates. These are candidates, not a complete-function denominator.
 
 Overnight continuation from the 29-unit checkpoint: 92 additional matched functions, 9118 bytes. Latest accepted units: SRUN_X.P +0x3A6E (94 bytes), SRUN_X.P +0x3F76 (126 bytes), SRUN_X.P +0x39AA (144 bytes), SRUN_X.P +0x3628 (294 bytes), COM_22.P +0xA570 (146 bytes), COM_30.P +0xA562 (36 bytes), COM_31.P +0xA4DE (56 bytes), COM_32.P +0xA512 (40 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
 
@@ -16,9 +16,9 @@ User goal remains active: match as many eligible game-authored functions as poss
 
 ## Discovery checkpoint
 
-Discovery covers runtime pointer tables in all 44 game executables and conservative terminal CFG candidates in unclaimed gaps of the four core executables: 209 plausible tables, 4,799 queued table targets and 122 code-gap entries. Bounded indexed JMP/JSR instruction slots are supported; no qualifying direct indexed site was found in this corpus. Each candidate requires boundary and ownership review; see [DISCOVERY.md](DISCOVERY.md).
+Discovery covers runtime pointer tables in all 44 game executables and conservative terminal CFG candidates in unclaimed gaps of the four core executables: 222 pointer tables, 6,065 validated pointer targets, 71 new table-target candidates and 70 code-gap candidates. Bounded indexed JMP/JSR instruction slots are supported; no qualifying direct indexed site was found in this corpus. Each candidate requires boundary and ownership review; see [DISCOVERY.md](DISCOVERY.md).
 
-The Ghidra headless wrapper, metadata exporter, and queue import path are implemented in the current working checkpoint. The wrapper dry run validates the 44-file input plan, 68000 processor, load bases, and vendor-module exclusions; nine focused integration tests pass. Actual `analyzeHeadless` reports have not been produced: no Ghidra installation was found in Ubuntu WSL's PATH or common install directories, and `config/local.paths.json` keeps `ghidra_install` unset. After the local path is supplied, run `python -m tools.ghidra_discover`, import its reports with `python -m tools.queue ghidra-import --report-dir <run>/reports`, preview deduplication, then inspect `python -m tools.queue next`. No Ghidra-derived priority or authorship result is claimed yet.
+Ghidra 12.2 and Temurin JDK 25.0.5.1 are installed outside Git in Ubuntu WSL. The ignored `config/local.paths.json` points to the WSL `analyzeHeadless` wrapper, and all scratch projects and reports are under ignored `build/scratch/ghidra/`. A full headless pass completed for all 44 game executables (vendor modules excluded), exporting 21,479 functions and 59,684 incoming XREFs. Import added 20,487 Ghidra-derived candidates to the catalog; the ranking pass reports 136 Tier 1, 22 Tier 2 and 21,367 Tier 3 candidates. Import verified input hashes and left the closed/active journal unchanged. These are discovery hypotheses; every candidate still needs local boundary and ownership review.
 
 ## Screened COM_10–COM_41 shared overlay skeleton
 
@@ -49,7 +49,7 @@ These 19 exact body hashes summarize the screened shared offsets. They identify 
 
 ## Next three tasks
 
-1. Review COM_32.P +0xA558 (48 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, entry/consumer and game-specific data flow.
+1. Claim the current top Tier 1 candidate from the shared queue, then verify its complete CFG, entry/consumer and game-specific data flow.
 2. Continue eligible Tier 1/Tier 2 functions without pausing after a match or local blocker. Log every substantive attempt and checkpoint immediately on MATCH.
 3. Preserve runtime/vendor uncertainty separately; run the source/static checks, commit coherent verified work and create a fresh verified full-history bundle for each accepted checkpoint.
 
