@@ -720,6 +720,13 @@
       "file": "SRUN_X.P",
       "start": "0x1a8a",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x1fa0",
+      "evidence": "src/units/srun_x_script_record_handler_1f1e.asm",
+      "file": "SRUN_X.P",
+      "start": "0x1f1e",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -1280,7 +1287,7 @@
     },
     "indexed_dispatch_sites": [],
     "new_gap_candidates": 126,
-    "new_pointer_candidates": 4803,
+    "new_pointer_candidates": 4802,
     "pointer_tables": [
       {
         "end_exclusive": "0x550",
@@ -3165,7 +3172,7 @@
       }
     ],
     "schema_version": 1,
-    "validated_pointer_targets": 5088
+    "validated_pointer_targets": 5087
   },
   "limitations": [
     "identical bytes across overlays are reuse evidence only",
@@ -57483,17 +57490,6 @@
       "first_instruction": "lsl.w",
       "kind": "indirect_table_target",
       "offset": "0x1E12",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "validated 32-bit runtime pointer table SRUN_X.P:[0x16C2,0x17BE) entry 55/63; target CFG [0x1F1E,0x1FA0)"
-      ],
-      "file": "SRUN_X.P",
-      "first_instruction": "move.b",
-      "kind": "indirect_table_target",
-      "offset": "0x1F1E",
       "ownership": "unknown",
       "priority": 60
     },
