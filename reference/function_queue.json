@@ -818,6 +818,13 @@
       "file": "SRUN_X.P",
       "start": "0x3628",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0xa602",
+      "evidence": "src/units/com_22_record_pool_attribute_update_a570.asm",
+      "file": "COM_22.P",
+      "start": "0xa570",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -1378,7 +1385,7 @@
     },
     "indexed_dispatch_sites": [],
     "new_gap_candidates": 122,
-    "new_pointer_candidates": 4803,
+    "new_pointer_candidates": 4802,
     "pointer_tables": [
       {
         "end_exclusive": "0x550",
@@ -3263,7 +3270,7 @@
       }
     ],
     "schema_version": 1,
-    "validated_pointer_targets": 5088
+    "validated_pointer_targets": 5087
   },
   "limitations": [
     "identical bytes across overlays are reuse evidence only",
@@ -13024,17 +13031,6 @@
       "first_instruction": "lea.l",
       "kind": "indirect_table_target",
       "offset": "0xA4E8",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "validated 32-bit runtime pointer table COM_22.P:[0xA466,0xA4AE) entry 17/18; target CFG [0xA570,0xA602)"
-      ],
-      "file": "COM_22.P",
-      "first_instruction": "movea.l",
-      "kind": "indirect_table_target",
-      "offset": "0xA570",
       "ownership": "unknown",
       "priority": 60
     },
