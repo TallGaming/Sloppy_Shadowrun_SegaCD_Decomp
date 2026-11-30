@@ -4,17 +4,17 @@ Start with [the authoritative matching procedure](docs/definitions.md), check th
 
 ## Current matching checkpoint
 
-There are **50 total authored matches**: the historical 734-byte pilot plus 49 post-pilot units. Total authored coverage is 5,430 bytes.
+There are **51 total authored matches**: the historical 734-byte pilot plus 50 post-pilot units. Total authored coverage is 5,478 bytes.
 
-The static whole-disc gate passed for 50 assembled units, preserving 190,423,754 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `e0405d7994b72b7a27200cff59284f19321c05dd1240fb63ebe5ec11b2c3def4`. Runtime execution of the new functions remains unobserved.
+The static whole-disc gate passed for 51 assembled units, preserving 190,423,706 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `4e9ef276762b7696365e44fa13aaa794d315b971261f9d2164627a4e20333af1`. Runtime execution of the new functions remains unobserved.
 
-Overnight continuation from the 29-unit checkpoint: 21 additional matched functions, 1614 bytes. Latest accepted units: SRUN_A.P +0x66CA (34 bytes), SRUN_A.P +0x4FDE (42 bytes), SRUN_A.P +0x607E (42 bytes), SRUN_A.P +0x53A8 (48 bytes), SRUN_A.P +0x7F68 (48 bytes), SRUN_A.P +0x717E (30 bytes), SRUN_A.P +0x5C26 (34 bytes), SRUN_A.P +0xA69E (42 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
+Overnight continuation from the 29-unit checkpoint: 22 additional matched functions, 1662 bytes. Latest accepted units: SRUN_A.P +0x4FDE (42 bytes), SRUN_A.P +0x607E (42 bytes), SRUN_A.P +0x53A8 (48 bytes), SRUN_A.P +0x7F68 (48 bytes), SRUN_A.P +0x717E (30 bytes), SRUN_A.P +0x5C26 (34 bytes), SRUN_A.P +0xA69E (42 bytes), SRUN_A.P +0x1346 (48 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
 
-The 5,921-entry candidate queue has 819 journal closures (691 DEDUP_SKIPPED, 43 MATCH, 58 BLOCKED, 27 PARTIAL), 0 active claims, and 5,103 selectable entries: 101 Tier 1, 10 Tier 2 and 4,992 Tier 3. These are candidates, not a complete-function denominator.
+The 5,920-entry candidate queue has 820 journal closures (691 DEDUP_SKIPPED, 44 MATCH, 58 BLOCKED, 27 PARTIAL), 0 active claims, and 5,102 selectable entries: 100 Tier 1, 10 Tier 2 and 4,992 Tier 3. These are candidates, not a complete-function denominator.
 
 Tier 3 multi-overlay templates remain preserved unless materially new supplier/provenance evidence emerges. MSCDM.BIN and MSCDS.BIN remain comparison-only. COM_50.P +0x122 stays BLOCKED at zero parks; no template source reconstruction is authorized.
 
-Review SRUN_A.P +0x1346 (48 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, entry/consumer and game-specific data flow.
+Review SRUN_A.P +0x5BDA (50 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, entry/consumer and game-specific data flow.
 
 ## Verified functions since the pilot
 
@@ -26,6 +26,7 @@ Review SRUN_A.P +0x1346 (48 bytes, Tier 1) after a shared-queue claim; verify th
 | main 68000 | SRUN_A.P +0x034A | 198 | [srun_a_scene_initializer_034a](src/units/srun_a_scene_initializer_034a.asm) |
 | main 68000 | SRUN_A.P +0x0420 | 158 | [srun_a_init_0420](src/units/srun_a_init_0420.asm) |
 | main 68000 | SRUN_A.P +0x04BE | 70 | [srun_a_config_04be](src/units/srun_a_config_04be.asm) |
+| main 68000 | SRUN_A.P +0x1346 | 48 | [srun_a_state_asset_transfer_selector_1346](src/units/srun_a_state_asset_transfer_selector_1346.asm) |
 | main 68000 | SRUN_A.P +0x13C8 | 284 | [srun_a_slot_insert_13c8](src/units/srun_a_slot_insert_13c8.asm) |
 | main 68000 | SRUN_A.P +0x1562 | 100 | [srun_a_slot_mark_1562](src/units/srun_a_slot_mark_1562.asm) |
 | main 68000 | SRUN_A.P +0x16D4 | 126 | [srun_a_pair_block_16d4](src/units/srun_a_pair_block_16d4.asm) |
