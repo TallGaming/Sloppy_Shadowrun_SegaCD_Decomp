@@ -6,12 +6,12 @@ Use [definitions](definitions.md) and [agent.md](../agent.md) for the procedure 
 
 - Canonical ISO: 190,429,184 bytes, SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`, including all 450 trailing zero sectors. The supplied files remain the canonical byte reference; raw-disc provenance is unresolved.
 - Inventory: 1,211 regular ISO files; comparison corpus: 46 hash-verified executable-bearing files (44 game candidates, two suspected vendor modules).
-- Authored matching count is **93 total**: one historical pilot plus 92 post-pilot units; total authored coverage is 10,108 bytes.
-- Post-pilot coverage: COM_68.P: 2 units / 532 bytes; SRUN_A.P: 55 units / 4952 bytes; SRUN_M.PRG: 21 units / 2636 bytes; SRUN_S.PRG: 11 units / 932 bytes; SRUN_X.P: 3 units / 322 bytes. The separate SRUN_A pilot contributes 734 bytes.
-- The static whole-disc gate passed for 93 assembled units, preserving 190,419,076 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `a1fc03c8f096bea0bb29f79bc92826f0e751ecc9a7cfad3d460de1851fe10a6d`. Runtime execution of the new functions remains unobserved.
-- Overnight continuation from the 29-unit checkpoint: 64 additional matched functions, 6292 bytes. Latest accepted units: SRUN_M.PRG +0x4038 (86 bytes), SRUN_M.PRG +0x470A (90 bytes), SRUN_M.PRG +0x4DD6 (96 bytes), SRUN_M.PRG +0x41D6 (154 bytes), SRUN_M.PRG +0x3B2C (196 bytes), SRUN_M.PRG +0x44C2 (584 bytes), SRUN_S.PRG +0xA5A (24 bytes), SRUN_S.PRG +0xA96 (38 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
-- Discovery covers runtime pointer tables in all 44 game executables and conservative terminal CFG candidates in unclaimed gaps of the four core executables: 209 plausible tables, 4,806 queued table targets and 136 code-gap entries. Bounded indexed JMP/JSR instruction slots are supported; no qualifying direct indexed site was found in this corpus. Each candidate requires boundary and ownership review; see [DISCOVERY.md](DISCOVERY.md).
-- The 5,882-entry candidate queue has 864 journal closures (691 DEDUP_SKIPPED, 86 MATCH, 60 BLOCKED, 27 PARTIAL), 0 active claims, and 5,064 selectable entries: 60 Tier 1, 11 Tier 2 and 4,993 Tier 3. These are candidates, not a complete-function denominator.
+- Authored matching count is **94 total**: one historical pilot plus 93 post-pilot units; total authored coverage is 10,206 bytes.
+- Post-pilot coverage: COM_68.P: 2 units / 532 bytes; SRUN_A.P: 55 units / 4952 bytes; SRUN_M.PRG: 21 units / 2636 bytes; SRUN_S.PRG: 12 units / 1030 bytes; SRUN_X.P: 3 units / 322 bytes. The separate SRUN_A pilot contributes 734 bytes.
+- The static whole-disc gate passed for 94 assembled units, preserving 190,418,978 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `83bd95e7c339d410caac532911c51d572819b5a779bb0fbae475a16dc1819cb3`. Runtime execution of the new functions remains unobserved.
+- Overnight continuation from the 29-unit checkpoint: 65 additional matched functions, 6390 bytes. Latest accepted units: SRUN_M.PRG +0x470A (90 bytes), SRUN_M.PRG +0x4DD6 (96 bytes), SRUN_M.PRG +0x41D6 (154 bytes), SRUN_M.PRG +0x3B2C (196 bytes), SRUN_M.PRG +0x44C2 (584 bytes), SRUN_S.PRG +0xA5A (24 bytes), SRUN_S.PRG +0xA96 (38 bytes), SRUN_S.PRG +0xAD6 (98 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
+- Discovery covers runtime pointer tables in all 44 game executables and conservative terminal CFG candidates in unclaimed gaps of the four core executables: 209 plausible tables, 4,805 queued table targets and 136 code-gap entries. Bounded indexed JMP/JSR instruction slots are supported; no qualifying direct indexed site was found in this corpus. Each candidate requires boundary and ownership review; see [DISCOVERY.md](DISCOVERY.md).
+- The 5,881-entry candidate queue has 865 journal closures (691 DEDUP_SKIPPED, 87 MATCH, 60 BLOCKED, 27 PARTIAL), 0 active claims, and 5,063 selectable entries: 59 Tier 1, 11 Tier 2 and 4,993 Tier 3. These are candidates, not a complete-function denominator.
 - Tier 3 multi-overlay templates remain preserved unless materially new supplier/provenance evidence emerges. MSCDM.BIN and MSCDS.BIN remain comparison-only. COM_50.P +0x122 stays BLOCKED at zero parks; no template source reconstruction is authorized.
 - Historical GX evidence captures the pilot and selected Sub-CPU startup paths; it does not show every enrolled function executing.
 
@@ -22,7 +22,7 @@ Use [definitions](definitions.md) and [agent.md](../agent.md) for the procedure 
 - COM_42.P +0xAC/+0xC8 remain PARTIAL at park 1; COM_68.P +0x39B6/+0x3DB2 remain BLOCKED at park 0 for shared-runtime provenance. Their historical retry triggers remain in the dated ledgers.
 - SRUN_A.P +0x7DC2 is BLOCKED at park 0: its provisional envelope spans independently called +0x7DD4/+0x7DE2 entries and a reused decimal-formatting core. Retry after direct-call descendants of indirect roots are promoted into the entry map and the narrow wrapper receives separate boundary/ownership review. No source was authored.
 - Code-gap entries can start inside data or an existing routine; validate true entry/boundary and ownership before authoring. Pointer runs can contain data addresses; table association alone proves no ownership.
-- Review SRUN_S.PRG +0xAD6 (98 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, entry/consumer and game-specific data flow.
+- Review SRUN_S.PRG +0x274 (28 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, entry/consumer and game-specific data flow.
 
 ## Static evidence
 
@@ -33,5 +33,5 @@ Clean overnight source checkpoint `b74f2e0` passed 124 unit tests and all 11 doc
 ## Latest canonical gates
 
 - Static gate: VERIFIED as above.
-- Full doctor for the current 93-unit checkpoint passed 124 tests and the static gate with zero failures; it reported the expected 11 pre-commit changed paths, which this verified commit resolves.
+- Full doctor for the current 94-unit checkpoint passed 124 tests and the static gate with zero failures; it reported the expected 11 pre-commit changed paths, which this verified commit resolves.
 - Runtime execution of the newly matched functions remains unobserved.
