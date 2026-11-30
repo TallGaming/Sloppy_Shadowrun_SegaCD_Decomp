@@ -384,6 +384,13 @@
       "file": "SRUN_A.P",
       "start": "0x5710",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x5c7c",
+      "evidence": "src/units/srun_a_pair_numeric_field_setup_5c48.asm",
+      "file": "SRUN_A.P",
+      "start": "0x5c48",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -918,10 +925,10 @@
     "algorithm_version": 6,
     "code_gaps": {
       "SRUN_A.P": {
-        "candidate_entries_added": 67,
-        "even_offsets_scanned": 18253,
-        "uncovered_bytes": 36720,
-        "uncovered_intervals": 88
+        "candidate_entries_added": 66,
+        "even_offsets_scanned": 18227,
+        "uncovered_bytes": 36668,
+        "uncovered_intervals": 87
       },
       "SRUN_M.PRG": {
         "candidate_entries_added": 45,
@@ -943,7 +950,7 @@
       }
     },
     "indexed_dispatch_sites": [],
-    "new_gap_candidates": 159,
+    "new_gap_candidates": 158,
     "new_pointer_candidates": 4817,
     "pointer_tables": [
       {
@@ -54417,17 +54424,6 @@
       "first_instruction": "lea.l",
       "kind": "indirect_table_target",
       "offset": "0x5856",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x5C48,0x5C7C); clean terminal CFG [0x5C48,0x5C7C), 52 bytes; repeated direct-call root with 2 aligned call sites +0x5AB6, +0x5ADC; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x5C48",
       "ownership": "unknown",
       "priority": 60
     },
