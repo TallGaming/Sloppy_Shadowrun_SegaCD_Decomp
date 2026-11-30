@@ -129,3 +129,24 @@ exact aliases. Run `python -m tools.queue dedupe
 after import. A Ghidra `switch_or_jump_table` flag records computed flow or a
 validated in-file pointer run; each function still needs local boundary and
 ownership review.
+
+### Comparison-only suspected-vendor analysis
+
+Run `python -m tools.ghidra_vendor_compare` for a separate, read-only Ghidra
+function/XREF pass over `MSCDM.BIN` and `MSCDS.BIN`. It hash-checks both
+inputs against inventory, imports them at neutral file-relative base 0 because
+their runtime mapping is unresolved, and writes the normalized comparison to
+`reference/ghidra_vendor_comparison.json`. Per-binary reports and Ghidra
+projects stay under ignored
+`build/scratch/ghidra/vendor-comparison-only/`; this command never imports
+entries into the candidate queue. Neutral-base analysis follows relative flow
+but can miss roots that depend on absolute runtime pointers.
+
+The 2026-11-30 pass found 12 functions in `MSCDM.BIN` and 5 in `MSCDS.BIN`
+and compared their Ghidra spans with 21,479 game functions. It found no exact
+function-span matches and 32 complete instruction-signature matches (at least
+8 bytes and 4 instructions): two 14-byte spans in `MSCDM.BIN`, each repeated
+across eight COM overlays. Those repeated instruction shapes support the
+existing shared-template demotion: the example COM functions rank Tier 3
+(8 byte occurrences and 11 instruction-signature files in the 46-file corpus).
+They do not identify a supplier or author.

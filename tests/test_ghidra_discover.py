@@ -8,10 +8,72 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from tools import ghidra_discover, queue, queue_discovery
+from tools import ghidra_discover, ghidra_vendor_compare, queue, queue_discovery
 
 
 class GhidraDiscoveryTests(unittest.TestCase):
+    def test_vendor_inputs_are_hash_verified_and_neutral_base(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            input_dir = root / "extracted" / "full" / "files"
+            input_dir.mkdir(parents=True)
+            blobs = {
+                "MSCDM.BIN": bytes.fromhex("4e754e71"),
+                "MSCDS.BIN": bytes.fromhex("4e754e75"),
+            }
+            for name, data in blobs.items():
+                (input_dir / name).write_bytes(data)
+            inventory = {
+                "files": [{
+                    "filename": name, "classification": "suspected_vendor",
+                    "length": len(data), "sha256": hashlib.sha256(data).hexdigest(),
+                } for name, data in blobs.items()]
+            }
+            (root / "reference").mkdir()
+            (root / "reference" / "inventory.json").write_text(json.dumps(inventory), encoding="utf-8")
+            found = ghidra_vendor_compare.load_vendor_inputs(root)
+            self.assertEqual(["MSCDM.BIN", "MSCDS.BIN"], [item.name for item in found])
+            self.assertTrue(all((item.image_base, item.code_start) == (0, 0) for item in found))
+
+            (input_dir / "MSCDS.BIN").write_bytes(bytes.fromhex("4e754e74"))
+            with self.assertRaisesRegex(ValueError, "differs from verified inventory"):
+                ghidra_vendor_compare.load_vendor_inputs(root)
+
+    def test_vendor_span_comparison_is_exact_and_never_generates_candidates(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            reference = root / "reference"
+            reference.mkdir()
+            vendor = b"\x4e\x75\x4e\x71"
+            game = b"\x00\x00" + vendor + b"\x00\x00"
+            catalog = {"files": [{
+                "file": "SRUN_X.P", "input_sha256": hashlib.sha256(game).hexdigest(),
+                "functions": [{
+                    "file_start": 2, "file_end": 6, "function_name": "game_fn",
+                    "incoming_xref_count": 2,
+                }],
+            }]}
+            catalog_path = reference / "ghidra_function_discovery.json"
+            catalog_path.write_text(json.dumps(catalog), encoding="utf-8")
+            report = root / "MSCDM.BIN.json"
+            report.write_text(json.dumps({
+                "file": "MSCDM.BIN", "input_sha256": hashlib.sha256(vendor).hexdigest(),
+                "file_length": len(vendor), "processor": ghidra_discover.PROCESSOR,
+                "ghidra_version": "test-version", "functions": [{
+                    "file_start": 0, "file_end": 4, "function_name": "vendor_fn",
+                    "incoming_xref_count": 1,
+                }],
+            }), encoding="utf-8")
+            with mock.patch.object(ghidra_vendor_compare.queue_priority, "load_corpus",
+                                   return_value={"SRUN_X.P": game, "MSCDM.BIN": vendor}):
+                result = ghidra_vendor_compare._compare_function_spans(root, [report])
+            self.assertFalse(result["candidate_generation"])
+            self.assertEqual(1, result["exact_function_span_matches"])
+            self.assertEqual("vendor_fn", result["vendor_function_maps"][0]["functions"][0]["function_name"])
+            self.assertEqual("SRUN_X.P", result["matches"][0]["game_file"])
+            self.assertEqual("MSCDM.BIN", result["matches"][0]["vendor_file"])
+            self.assertIn("supplier or author", result["attribution_limit"])
+
     def test_candidate_inputs_use_the_requested_main_and_sub_bases(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
