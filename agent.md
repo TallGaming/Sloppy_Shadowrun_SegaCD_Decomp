@@ -4,17 +4,17 @@ Start with [the authoritative matching procedure](docs/definitions.md), check th
 
 ## Current matching checkpoint
 
-There are **49 total authored matches**: the historical 734-byte pilot plus 48 post-pilot units. Total authored coverage is 5,388 bytes.
+There are **50 total authored matches**: the historical 734-byte pilot plus 49 post-pilot units. Total authored coverage is 5,430 bytes.
 
-The static whole-disc gate passed for 49 assembled units, preserving 190,423,796 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `e2fbbf85d86c94796f77e358caa8b8502b17039a70b3ae16f2e89bed9e4a77e3`. Runtime execution of the new functions remains unobserved.
+The static whole-disc gate passed for 50 assembled units, preserving 190,423,754 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `e0405d7994b72b7a27200cff59284f19321c05dd1240fb63ebe5ec11b2c3def4`. Runtime execution of the new functions remains unobserved.
 
-Overnight continuation from the 29-unit checkpoint: 20 additional matched functions, 1572 bytes. Latest accepted units: SRUN_A.P +0x54D8 (72 bytes), SRUN_A.P +0x66CA (34 bytes), SRUN_A.P +0x4FDE (42 bytes), SRUN_A.P +0x607E (42 bytes), SRUN_A.P +0x53A8 (48 bytes), SRUN_A.P +0x7F68 (48 bytes), SRUN_A.P +0x717E (30 bytes), SRUN_A.P +0x5C26 (34 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
+Overnight continuation from the 29-unit checkpoint: 21 additional matched functions, 1614 bytes. Latest accepted units: SRUN_A.P +0x66CA (34 bytes), SRUN_A.P +0x4FDE (42 bytes), SRUN_A.P +0x607E (42 bytes), SRUN_A.P +0x53A8 (48 bytes), SRUN_A.P +0x7F68 (48 bytes), SRUN_A.P +0x717E (30 bytes), SRUN_A.P +0x5C26 (34 bytes), SRUN_A.P +0xA69E (42 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
 
-The 5,919-entry candidate queue has 818 journal closures (691 DEDUP_SKIPPED, 42 MATCH, 58 BLOCKED, 27 PARTIAL), 0 active claims, and 5,101 selectable entries: 99 Tier 1, 10 Tier 2 and 4,992 Tier 3. These are candidates, not a complete-function denominator.
+The 5,921-entry candidate queue has 819 journal closures (691 DEDUP_SKIPPED, 43 MATCH, 58 BLOCKED, 27 PARTIAL), 0 active claims, and 5,103 selectable entries: 101 Tier 1, 10 Tier 2 and 4,992 Tier 3. These are candidates, not a complete-function denominator.
 
 Tier 3 multi-overlay templates remain preserved unless materially new supplier/provenance evidence emerges. MSCDM.BIN and MSCDS.BIN remain comparison-only. COM_50.P +0x122 stays BLOCKED at zero parks; no template source reconstruction is authorized.
 
-Review SRUN_A.P +0xA69E (42 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, entry/consumer and game-specific data flow.
+Review SRUN_A.P +0x1346 (48 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, entry/consumer and game-specific data flow.
 
 ## Verified functions since the pilot
 
@@ -50,6 +50,7 @@ Review SRUN_A.P +0xA69E (42 bytes, Tier 1) after a shared-queue claim; verify th
 | main 68000 | SRUN_A.P +0x7F68 | 48 | [srun_a_threshold_table_mark_7f68](src/units/srun_a_threshold_table_mark_7f68.asm) |
 | main 68000 | SRUN_A.P +0x7F98 | 70 | [srun_a_entry_filter_7f98](src/units/srun_a_entry_filter_7f98.asm) |
 | main 68000 | SRUN_A.P +0x8016 | 130 | [srun_a_record_setup_8016](src/units/srun_a_record_setup_8016.asm) |
+| main 68000 | SRUN_A.P +0xA69E | 42 | [srun_a_selected_group_index_lookup_a69e](src/units/srun_a_selected_group_index_lookup_a69e.asm) |
 | main 68000 | SRUN_A.P +0xAA0E | 90 | [srun_a_state_publish_aa0e](src/units/srun_a_state_publish_aa0e.asm) |
 | main 68000 | SRUN_M.PRG +0x0220 | 184 | [srun_m_startup_init_0220](src/units/srun_m_startup_init_0220.asm) |
 | main 68000 | SRUN_M.PRG +0x0310 | 56 | [srun_m_ram_clear_0310](src/units/srun_m_ram_clear_0310.asm) |
