@@ -42,5 +42,5 @@ Clean overnight source checkpoint `b74f2e0` passed 124 unit tests and all 11 doc
 ## Latest canonical gates
 
 - Static gate: VERIFIED as above.
-- `python -m tools.doctor --full` passed all 146 unit tests and the static gate for this checkpoint. Before commit, the doctor reported 10 checks passed, 1 warning for 19 uncommitted paths at base `d80637a`, and 0 failures. The gate verified 138 assembled ranges including the pilot (137 manifest units), preserving 190,415,680 non-target bytes and the canonical ISO SHA-256 above.
+- `python -m tools.doctor --full` passed all 146 unit tests with 0 failures, and its static gate verified 138 assembled ranges including the pilot (137 manifest units), preserving 190,415,680 non-target bytes and the canonical ISO SHA-256 above. Runtime execution of the newly matched functions remains unobserved.
 - Runtime execution of the newly matched functions remains unobserved.
