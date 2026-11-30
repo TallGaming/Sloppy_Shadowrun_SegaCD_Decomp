@@ -401,6 +401,7 @@ class QueuePipelineTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             corpus, source = self._fixture(root)
+            run_day = date.fromisoformat(queue.now()[:10])
             state_path = root / "config" / "queue_state.json"
             log_path = root / "config" / "attempts.jsonl"
             docs = root / "docs"
@@ -417,10 +418,10 @@ class QueuePipelineTests(unittest.TestCase):
                 mock.patch.object(queue_dedupe, "screened_spans", return_value=[source]),
                 redirect_stdout(StringIO()),
             ):
-                queue_dedupe.run(apply=True, run_date=date(2026, 11, 29))
+                queue_dedupe.run(apply=True, run_date=run_day)
                 events = queue.events()
                 saved = queue.load_state()
-                ledger_path = docs / "pre-park-2026-11-29.md"
+                ledger_path = docs / f"pre-park-{run_day.isoformat()}.md"
                 ledger = ledger_path.read_text(encoding="utf-8")
                 self.assertIn("deterministic exact-byte dedup batch", ledger)
                 self.assertIn("helper calls 0", ledger)
@@ -429,7 +430,7 @@ class QueuePipelineTests(unittest.TestCase):
 
                 # A crash after the journal/state write must be recoverable into the ledger.
                 ledger_path.unlink()
-                queue_dedupe.run(apply=True, run_date=date(2026, 11, 29))
+                queue_dedupe.run(apply=True, run_date=run_day)
             recovered = ledger_path.read_text(encoding="utf-8")
             self.assertIn("deterministic exact-byte dedup batch", recovered)
             self.assertIn("screened-attempt-1", recovered)

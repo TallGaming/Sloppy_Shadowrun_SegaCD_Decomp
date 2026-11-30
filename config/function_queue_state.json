@@ -20908,6 +20908,35 @@
       "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "2026-11-29 user reply: Use the current Codex model; definitions rev6, task-scoped"
     },
+    "SRUN_A.P:[0x56DC,extent-pending)": {
+      "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",
+      "at": "2026-11-29T23:39:01-05:00",
+      "attempt_id": "20261129-srun-a-56dc-codex-01",
+      "canonical_target_sha256": "04a24663e22eaeba072514cd786bc2f00cdae4790c432951a8bc89ea070a4c19",
+      "claimed_at": "2026-11-29T23:31:40-05:00",
+      "dedup_key": "2eeda8a08a0f489d47607e3ca547ebe767b91e88208de027e9832948f226fbe6",
+      "event": "CLOSE",
+      "evidence": "BOUNDARY / provenance: +0x56DC is the 50-byte block [0x56DC,0x570E), but a valid BEQ.B at +0x56C6 targets its interior entry. Seven valid BSR.W callers at +0x5096, +0x5160, +0x522E, +0x5288, +0x52DA, +0x533A, and +0x5D66 target the enclosing routine start +0x56BE; the routine also branches from +0x56D0 to RTS +0x570E. There is no independent direct-call or pointer-table entry at +0x56DC. This queue identity is an internal block, not a complete function; do not enroll or infer ownership. Retry trigger: make discovery promote the proven +0x56BE call root with its full CFG and suppress internal conditional-branch blocks such as +0x56DC; recheck with python -m tools.build_function_queue --check and inspect the emitted candidate.",
+      "evidence_digest": "848b46b182382cdc69b886965fb4dfca51bc08da6468706377ab22046af6b69e",
+      "function_id": "SRUN_A.P:[0x56DC,extent-pending)",
+      "hypothesis": "A newly discovered unique CFG can be established as game-specific from its dispatch and local data flow.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session setting not exposed",
+        "model": "Codex lead / current session (model ID not exposed)"
+      },
+      "owner": "codex-lead",
+      "parks": 0,
+      "receipt_sha256": "cd99971c51ce7a619a4f11ba341f4179c54ab0d93744f6e10b52faf7b45b8f34",
+      "result": "BLOCKED",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
+    },
     "SRUN_A.P:[0x5CC8,extent-pending)": {
       "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",
       "at": "2026-11-29T21:43:58-05:00",
@@ -21240,6 +21269,39 @@
       "parks": 0,
       "receipt_sha256": "19a501e3737a066df0c726307a83479da41b80a82cf4317ce49a63909711553f",
       "result": "BLOCKED",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
+    },
+    "SRUN_A.P:[0x717E,extent-pending)": {
+      "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",
+      "at": "2026-11-30T00:07:04-05:00",
+      "attempt_id": "20261130-srun-a-717e-codex-01",
+      "baseline_receipt_sha256": "cd99971c51ce7a619a4f11ba341f4179c54ab0d93744f6e10b52faf7b45b8f34",
+      "canonical_target_sha256": "510e15c5f74980f742485ffbf709089d1c36398eaadc07f30e97cea47f619383",
+      "claimed_at": "2026-11-30T00:00:49-05:00",
+      "correction_of": "prior CLOSE used stale scratch evidence from SRUN_A.P +0x7F68",
+      "dedup_key": "b6603c81c468ddcd8e5dab9165384edf2c6e948f905cab5c974e53547a928388",
+      "event": "CLOSE",
+      "evidence": "Complete 30-byte CFG [0x717E,0x719C), SHA-256 510e15c5f74980f742485ffbf709089d1c36398eaadc07f30e97cea47f619383, ends at RTS +0x719A. It is reached from the local selector block by BSR.W at +0x713A, +0x7146, +0x715A and +0x716E, and tail branches at +0x7152, +0x7166 and +0x717A. The caller selects record indices 1, 2 and 3 and advances D5 by $0100 between displayed rows. This function multiplies D1 by nine, selects a nine-byte record from the overlay-local table at $FF72C2, sets D7=8 and calls the existing +0x7E56 byte-sequence renderer; its loop processes nine bytes and the character helper writes words to VDP port $C00000. The table's encoded contents and gameplay labels remain unidentified. The caller, private table and video-render path support inferred game-specific ownership; helper bodies remain unauthored. Exact bytes and complete aligned instruction signature each occur once across 46 hash-verified executable-bearing files. Pinned vasm and the canonical static whole-disc gate passed at 48 units / 5354 authored bytes; ISO ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2, non-target bytes unchanged. Runtime remains unobserved.",
+      "evidence_correction": true,
+      "evidence_digest": "f0ba64eb3bcc3f794edf70fb4e9fbb77c9db7cd6b47178cc3009fa92876ac3cd",
+      "function_id": "SRUN_A.P:[0x717E,extent-pending)",
+      "hypothesis": "A newly discovered unique CFG can be established as game-specific from its dispatch and local data flow.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session setting not exposed",
+        "model": "Codex lead / current session (model ID not exposed)"
+      },
+      "owner": "codex-lead",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "03aaadde7c0e37884556150158a02f693f6199745b0fa47bce9b03d21bd1f10a",
+      "result": "MATCH",
       "scheduled_ladder": {
         "budget_minutes": 10,
         "effort": "medium",

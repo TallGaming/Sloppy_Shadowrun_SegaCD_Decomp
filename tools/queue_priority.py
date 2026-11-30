@@ -124,6 +124,11 @@ def screened_spans(root: Path, corpus: dict[str, bytes]) -> list[ScreenedSpan]:
                 continue
             file_name, function_start = identity
             evidence = str(event.get("evidence", ""))
+            # A boundary-failure BLOCKED record can describe a byte span that
+            # is actually an internal block of its parent routine. Do not let
+            # such a rejected identity fence the enclosing code gap.
+            if event.get("result") == "BLOCKED" and "not a complete function" in evidence.lower():
+                continue
             ranges = [(int(a, 16), int(b, 16)) for a, b in RANGE_RE.findall(evidence)]
             hashes = [str(event.get("canonical_target_sha256", "")), *HASH_RE.findall(evidence)]
             span = _record_if_verified(
@@ -140,6 +145,9 @@ def screened_spans(root: Path, corpus: dict[str, bytes]) -> list[ScreenedSpan]:
             attempt_match = re.search(r"attempt_id\s+\x60?([A-Za-z0-9_.-]+)", line)
             result_match = RESULT_RE.search(line)
             if not identity_match or not attempt_match or not result_match:
+                continue
+            if (result_match.group(1).upper() == "BLOCKED"
+                    and "not a complete function" in line.lower()):
                 continue
             identity = _function_identity(identity_match.group(1))
             if identity is None:
@@ -231,12 +239,14 @@ def decoded_cfg_extent(data: bytes, start: int, known_entries=()) -> CFGExtent |
 
     def route(target: int, *, explicit_branch: bool) -> None:
         nonlocal incomplete
-        if target < start:
-            incomplete = True
-        elif target == limit and limit < len(data):
+        if target == limit and limit < len(data):
             exits.add("next-entry")
         elif target in entries and target != start:
+            # A tail branch to a separately established entry is an exit even
+            # when that helper lives before the routine in the overlay.
             exits.add("next-entry")
+        elif target < start:
+            incomplete = True
         elif target >= limit:
             if explicit_branch and target >= len(data):
                 exits.add("external-exit")

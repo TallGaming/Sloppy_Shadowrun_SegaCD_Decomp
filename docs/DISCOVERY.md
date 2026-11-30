@@ -51,17 +51,29 @@ harvested by the address-table scan above. For example:
 ## Unclaimed core-code gaps
 
 For `SRUN_A.P`, `SRUN_M.PRG`, `SRUN_S.PRG` and `SRUN_X.P`, subtract enrolled
-ranges, screened ranges, qualified pointer-table bytes and complete queued
-CFG extents. Probe even offsets in the remaining intervals. Require a clean
-terminal CFG, a complete linear instruction signature and a plausible entry
+ranges, verified screened ranges, qualified pointer-table bytes and complete
+queued CFG extents. Probe even offsets in the remaining intervals. Require a
+complete CFG, a complete instruction signature and a plausible entry
 instruction. Current conservative limits are 24–2,048 bytes and at least six
 instructions. Score entry shape, a call/branch and extent length; retain
 stronger and longer disjoint candidates to suppress interior suffixes.
 
-Gap candidates are hypotheses, not established entries. A linear decode can
-be data or an interior instruction. Verify the entry, both branch paths, true
-terminator and surrounding data boundary before authoring. These heuristics
-do not claim to find every small routine, every table encoding or all code.
+The gap scan also checks aligned BSR/JSR encodings within uncovered intervals.
+A call root is considered independent only after Capstone decodes the call at
+that address to the same in-file destination and at least two distinct sites
+target it. These roots can recover helpers whose callers were outside the
+original seeded direct-CFG walk. A complete CFG may exit by tail-branching to
+another independently established entry, including an earlier shared helper.
+Conditional-branch targets remain excluded unless an independent call or table
+root supports them. A BLOCKED record explicitly saying its candidate is not a
+complete function does not screen those bytes from a possible enclosing CFG.
+
+Gap candidates are hypotheses, not established entries. Aligned call-shaped
+bytes can still occur in data, and linear decoding can land on an interior
+instruction. Verify call-site instructions, the entry, both branch paths, the
+true terminator and surrounding data boundary before authoring. These
+heuristics do not claim to find every small routine, every table encoding or
+all code.
 
 ## Ranking and acceptance
 

@@ -200,6 +200,86 @@ def _add_candidate(items_by_key: dict, file_name: str, start: int, kind: str,
     return created
 
 
+def _call_roots_in_gaps(file_name: str, data: bytes,
+                        gaps: list[tuple[int, int]]) -> dict[int, tuple[int, ...]]:
+    """Recover repeated direct-call roots whose callers are in unclaimed gaps.
+
+    The original direct-CFG inventory only follows calls from seeded roots, so
+    call destinations in otherwise-unclaimed caller regions can be missed.
+    Require at least two aligned call encodings to the same in-gap target, and
+    leave full CFG, uniqueness, and ownership review to the normal pipeline.
+    """
+    import capstone
+    from capstone import m68k_const as m68k
+
+    sites_by_target: dict[int, set[int]] = defaultdict(set)
+    runtime_base = _runtime_base(file_name, data)
+    md = queue_priority._decoder(True)
+    gap_membership = lambda target: any(start <= target < end for start, end in gaps)
+    for gap_start, gap_end in gaps:
+        offset = gap_start + (gap_start & 1)
+        while offset + 2 <= gap_end:
+            opcode = int.from_bytes(data[offset:offset + 2], "big")
+            target = None
+            if opcode >> 8 == 0x61:  # BSR.B / BSR.W (68000)
+                displacement = opcode & 0xFF
+                if displacement == 0 and offset + 4 <= gap_end:
+                    displacement = int.from_bytes(data[offset + 2:offset + 4], "big", signed=True)
+                elif displacement == 0xFF:
+                    displacement = None  # BSR.L is not available on 68000.
+                elif displacement & 0x80:
+                    displacement -= 0x100
+                if displacement is not None:
+                    target = offset + 2 + displacement
+            elif opcode == 0x4EBA and offset + 4 <= gap_end:  # JSR d16(PC)
+                displacement = int.from_bytes(data[offset + 2:offset + 4], "big", signed=True)
+                target = offset + 2 + displacement
+            elif opcode in {0x4EB8, 0x4EB9} and runtime_base is not None:
+                width = 2 if opcode == 0x4EB8 else 4
+                if offset + 2 + width <= gap_end:
+                    value = int.from_bytes(data[offset + 2:offset + 2 + width], "big")
+                    if width == 2 and value & 0x8000:
+                        value |= 0xFF0000
+                    target = _runtime_target(file_name, value, data)
+            # The aligned opcode pattern may occur inside an instruction
+            # operand. Validate the candidate instruction and its decoded
+            # destination before treating it as caller evidence.
+            if target is not None:
+                insn = next(md.disasm(data[offset:min(gap_end, offset + 12)], offset, count=1), None)
+                if insn is None or insn.address != offset:
+                    target = None
+                else:
+                    mnemonic = insn.mnemonic.lower().split(".", 1)[0]
+                    decoded_target = None
+                    if mnemonic == "bsr":
+                        decoded_target = queue_priority._branch_target(insn, capstone)
+                    elif mnemonic == "jsr" and insn.operands:
+                        operand = insn.operands[-1]
+                        if operand.type == m68k.M68K_OP_MEM:
+                            if operand.address_mode == m68k.M68K_AM_PCI_DISP:
+                                decoded_target = insn.address + 2 + int(operand.mem.disp)
+                            elif (runtime_base is not None
+                                  and operand.address_mode in {
+                                      m68k.M68K_AM_ABSOLUTE_DATA_LONG,
+                                      m68k.M68K_AM_ABSOLUTE_DATA_SHORT,
+                                  }):
+                                value = int(operand.imm)
+                                if operand.address_mode == m68k.M68K_AM_ABSOLUTE_DATA_SHORT and value & 0x8000:
+                                    value |= 0xFF0000
+                                decoded_target = _runtime_target(file_name, value, data)
+                    if decoded_target != target:
+                        target = None
+            if (target is not None and target % 2 == 0
+                    and 0 <= target < len(data) and gap_membership(target)):
+                sites_by_target[target].add(offset)
+            offset += 2
+    return {
+        target: tuple(sorted(sites))
+        for target, sites in sites_by_target.items()
+        if len(sites) >= 2
+    }
+
+
 def _bounded_indexed_slots(data: bytes, insn, operand, preceding: list, runtime_base):
     """Resolve a masked/scaled index into fixed-width BRA/JMP instruction slots.
 
@@ -391,20 +471,27 @@ def _gap_candidates(file_name: str, data: bytes, gaps: list[tuple[int, int]],
 
     output = []
     scanned = 0
-    prologues = {"link", "movem", "move", "movea", "pea", "lea", "tst", "cmp", "clr", "subq"}
+    prologues = {"link", "movem", "move", "movea", "pea", "lea", "tst", "cmp", "cmpi", "clr", "subq"}
     likely_entries = prologues | {"moveq", "cmpi", "btst", "addq", "jsr", "bsr"}
-    md = queue_priority._decoder(False)
+    # Branch target discovery needs Capstone detail data. With detail disabled,
+    # instruction.group(CS_GRP_JUMP) raises CsError and the guarded check below
+    # silently misses internal conditional targets (including split blocks
+    # that also follow an unconditional branch).
+    md = queue_priority._decoder(True)
+    direct_call_roots = _call_roots_in_gaps(file_name, data, gaps)
+    independent_entries = set(known_entries) | set(direct_call_roots)
     for gap_start, gap_end in gaps:
         if gap_end - gap_start < MIN_GAP_BYTES:
             continue
         start = gap_start + (gap_start & 1)
-        boundaries = set(known_entries)
+        boundaries = set(independent_entries)
         boundaries.add(gap_end - (gap_end & 1))
         for table_start, table_end in table_ranges:
             boundaries.add(table_start)
             boundaries.add(table_end)
         linear_boundaries: set[int] = set()
         entry_boundaries: set[int] = {start}
+        entry_boundaries.update(target for target in direct_call_roots if gap_start <= target < gap_end)
         internal_branch_targets: set[int] = set()
         cursor = start
         previous_terminates = True
@@ -440,11 +527,11 @@ def _gap_candidates(file_name: str, data: bytes, gaps: list[tuple[int, int]],
                     target = queue_priority._branch_target(first, capstone)
                     if target is not None and gap_start <= target < gap_end:
                         internal_branch_targets.add(target)
-            if offset not in linear_boundaries:
+            if offset not in linear_boundaries and offset not in direct_call_roots:
                 continue
             if offset not in entry_boundaries and offset not in known_entries:
                 continue
-            if offset in internal_branch_targets and offset not in known_entries:
+            if offset in internal_branch_targets and offset not in independent_entries:
                 continue
             if any(a <= offset < b for a, b in table_ranges):
                 continue
@@ -458,7 +545,9 @@ def _gap_candidates(file_name: str, data: bytes, gaps: list[tuple[int, int]],
                 continue
             extent, signature = result
             length = extent.end - offset
-            if (extent.basis != "decoded-cfg-terminators"
+            if (extent.basis not in {"decoded-cfg-terminators", "decoded-cfg-next-entry"}
+                    or (extent.basis == "decoded-cfg-next-entry"
+                        and offset not in independent_entries)
                     or length < MIN_GAP_BYTES or length > MAX_GAP_BODY
                     or extent.end > gap_end or len(signature) < MIN_GAP_INSTRUCTIONS):
                 continue
@@ -479,6 +568,7 @@ def _gap_candidates(file_name: str, data: bytes, gaps: list[tuple[int, int]],
                 "first_instruction": first_mnemonic,
                 "gap_start": gap_start,
                 "gap_end": gap_end,
+                "call_sites": direct_call_roots.get(offset, ()),
             })
 
         # Multiple even offsets inside one body can decode to the same return.
@@ -627,10 +717,16 @@ def augment(root: Path, queue_data: dict, corpus: dict[str, bytes] | None = None
             file_name, data, gaps, entries, qualified_ranges.get(file_name, []),
         )
         for candidate in candidates:
+            call_sites = candidate.get("call_sites", ())
+            call_evidence = (
+                f"; repeated direct-call root with {len(call_sites)} aligned call sites "
+                f"{', '.join(f'+0x{site:X}' for site in call_sites[:12])}"
+                if call_sites else ""
+            )
             evidence = (
                 f"unclaimed gap [0x{candidate['gap_start']:X},0x{candidate['gap_end']:X}); "
                 f"clean terminal CFG [0x{candidate['start']:X},0x{candidate['end']:X}), "
-                f"{candidate['length']} bytes; heuristic candidate, boundary and ownership need review"
+                f"{candidate['length']} bytes{call_evidence}; heuristic candidate, boundary and ownership need review"
             )
             _add_candidate(
                 items_by_key, file_name, candidate["start"], "unclaimed_code_gap",
@@ -650,7 +746,7 @@ def augment(root: Path, queue_data: dict, corpus: dict[str, bytes] | None = None
     # the original scan statistics. A fresh build starts without this block
     # and recomputes them from the canonical manifest and inventory.
     previous_discovery = queue_data.get("discovery", {})
-    if previous_discovery.get("algorithm_version") == 4:
+    if previous_discovery.get("algorithm_version") == 6:
         gap_totals = previous_discovery.get("code_gaps", gap_totals)
         gap_candidate_count = previous_discovery.get("new_gap_candidates", gap_candidate_count)
         pointer_candidate_count = previous_discovery.get("new_pointer_candidates", pointer_candidate_count)
@@ -676,12 +772,13 @@ def augment(root: Path, queue_data: dict, corpus: dict[str, bytes] | None = None
     output["limitations"] = sorted(set(output.get("limitations", [])) | {
         "indexed JMP/JSR sites without a proven index bound or table encoding are recorded as unresolved evidence, not guessed targets",
         "unclaimed-code-gap heuristics require a linear instruction boundary after a terminator or independently established entry and exclude conditional-branch targets without independent entry evidence; opaque data may conservatively hide later code",
+        "repeated aligned direct-call encodings in uncovered gaps may establish heuristic entries; verify call instructions and caller context before attribution",
         "unclaimed-code-gap entries remain heuristic candidates requiring boundary, uniqueness, and ownership review",
         "pointer-table targets and CFG uniqueness do not establish game authorship or vendor provenance",
     })
     output["discovery"] = {
         "schema_version": 1,
-        "algorithm_version": 4,
+        "algorithm_version": 6,
         "pointer_tables": pointer_tables,
         "validated_pointer_targets": pointer_valid_count,
         "new_pointer_candidates": pointer_candidate_count,
