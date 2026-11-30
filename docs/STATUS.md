@@ -35,5 +35,5 @@ Clean overnight source checkpoint `b74f2e0` passed 124 unit tests and all 11 doc
 ## Latest canonical gates
 
 - Static gate: VERIFIED as above.
-- Full doctor passed 136 unit tests and all 11 checks with zero warnings or failures at source checkpoint `9e45549`; it also passed the 124-unit static whole-disc gate. The final checkpoint has a verified full-history bundle under `_backups`.
+- Full doctor passed 136 unit tests and all 11 checks with zero warnings or failures at source checkpoint `f9f15df`; it also passed the 125-unit static whole-disc gate. The final checkpoint has a verified full-history bundle under `_backups`.
 - Runtime execution of the newly matched functions remains unobserved.
