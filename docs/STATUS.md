@@ -35,5 +35,5 @@ Clean overnight source checkpoint `b74f2e0` passed 124 unit tests and all 11 doc
 ## Latest canonical gates
 
 - Static gate: VERIFIED as above.
-- Full doctor passed 133 unit tests and all 11 checks with zero warnings or failures at canonical commit `88c7ab2`; it also passed the 123-unit static whole-disc gate. Verified full-history bundle: `shadowrun-srun-a-7ac8-checkpoint-2026-11-30-88c7ab2.bundle`.
+- Full doctor passed 135 unit tests and all 11 checks with zero warnings or failures at canonical commit `2b31676`; it also passed the 123-unit static whole-disc gate. Verified full-history bundle: `shadowrun-ghidra-vendor-comparison-2026-11-30-2b31676.bundle`.
 - Runtime execution of the newly matched functions remains unobserved.
