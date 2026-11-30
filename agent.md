@@ -4,17 +4,17 @@ Start with [the authoritative matching procedure](docs/definitions.md), check th
 
 ## Current matching checkpoint
 
-There are **96 total authored matches**: the historical 734-byte pilot plus 95 post-pilot units. Total authored coverage is 10,288 bytes.
+There are **97 total authored matches**: the historical 734-byte pilot plus 96 post-pilot units. Total authored coverage is 10,348 bytes.
 
-The static whole-disc gate passed for 96 assembled units, preserving 190,418,896 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `72666b769960e762ae210da12c6358117ae72399e90bb05823bd79ba1d5e29e4`. Runtime execution of the new functions remains unobserved.
+The static whole-disc gate passed for 97 assembled units, preserving 190,418,836 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `c48260654a5006887c7830881acb1117c76aa1b1f7c4974178801dd878269728`. Runtime execution of the new functions remains unobserved.
 
-Overnight continuation from the 29-unit checkpoint: 67 additional matched functions, 6472 bytes. Latest accepted units: SRUN_M.PRG +0x41D6 (154 bytes), SRUN_M.PRG +0x3B2C (196 bytes), SRUN_M.PRG +0x44C2 (584 bytes), SRUN_S.PRG +0xA5A (24 bytes), SRUN_S.PRG +0xA96 (38 bytes), SRUN_S.PRG +0xAD6 (98 bytes), SRUN_S.PRG +0x274 (28 bytes), SRUN_S.PRG +0x504 (54 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
+Overnight continuation from the 29-unit checkpoint: 68 additional matched functions, 6532 bytes. Latest accepted units: SRUN_M.PRG +0x3B2C (196 bytes), SRUN_M.PRG +0x44C2 (584 bytes), SRUN_S.PRG +0xA5A (24 bytes), SRUN_S.PRG +0xA96 (38 bytes), SRUN_S.PRG +0xAD6 (98 bytes), SRUN_S.PRG +0x274 (28 bytes), SRUN_S.PRG +0x504 (54 bytes), SRUN_S.PRG +0x4C8 (60 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
 
-The 5,879-entry candidate queue has 867 journal closures (691 DEDUP_SKIPPED, 89 MATCH, 60 BLOCKED, 27 PARTIAL), 0 active claims, and 5,061 selectable entries: 57 Tier 1, 11 Tier 2 and 4,993 Tier 3. These are candidates, not a complete-function denominator.
+The 5,878-entry candidate queue has 868 journal closures (691 DEDUP_SKIPPED, 90 MATCH, 60 BLOCKED, 27 PARTIAL), 0 active claims, and 5,060 selectable entries: 56 Tier 1, 11 Tier 2 and 4,993 Tier 3. These are candidates, not a complete-function denominator.
 
 Tier 3 multi-overlay templates remain preserved unless materially new supplier/provenance evidence emerges. MSCDM.BIN and MSCDS.BIN remain comparison-only. COM_50.P +0x122 stays BLOCKED at zero parks; no template source reconstruction is authorized.
 
-Review SRUN_S.PRG +0x4C8 (60 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, entry/consumer and game-specific data flow.
+Review SRUN_S.PRG +0x19C0 (64 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, entry/consumer and game-specific data flow.
 
 ## Verified functions since the pilot
 
@@ -104,6 +104,7 @@ Review SRUN_S.PRG +0x4C8 (60 bytes, Tier 1) after a shared-queue claim; verify t
 | sub 68000 | SRUN_S.PRG +0x0216 | 34 | [srun_s_vector_install_0216](src/units/srun_s_vector_install_0216.asm) |
 | sub 68000 | SRUN_S.PRG +0x0274 | 28 | [srun_s_shared_counter_ack_0274](src/units/srun_s_shared_counter_ack_0274.asm) |
 | sub 68000 | SRUN_S.PRG +0x0314 | 114 | [srun_s_table_init_0314](src/units/srun_s_table_init_0314.asm) |
+| sub 68000 | SRUN_S.PRG +0x04C8 | 60 | [srun_s_buffer_descriptor_pair_append_04c8](src/units/srun_s_buffer_descriptor_pair_append_04c8.asm) |
 | sub 68000 | SRUN_S.PRG +0x0504 | 54 | [srun_s_buffer_descriptor_append_0504](src/units/srun_s_buffer_descriptor_append_0504.asm) |
 | sub 68000 | SRUN_S.PRG +0x0A5A | 24 | [srun_s_table_result_pair_handler_0a5a](src/units/srun_s_table_result_pair_handler_0a5a.asm) |
 | sub 68000 | SRUN_S.PRG +0x0A96 | 38 | [srun_s_table_status_handler_0a96](src/units/srun_s_table_status_handler_0a96.asm) |

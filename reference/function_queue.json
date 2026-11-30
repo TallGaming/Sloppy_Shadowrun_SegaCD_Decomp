@@ -671,6 +671,13 @@
       "file": "SRUN_S.PRG",
       "start": "0x504",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x504",
+      "evidence": "src/units/srun_s_buffer_descriptor_pair_append_04c8.asm",
+      "file": "SRUN_S.PRG",
+      "start": "0x4c8",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -1217,9 +1224,9 @@
         "uncovered_intervals": 70
       },
       "SRUN_S.PRG": {
-        "candidate_entries_added": 8,
-        "even_offsets_scanned": 7543,
-        "uncovered_bytes": 15088,
+        "candidate_entries_added": 7,
+        "even_offsets_scanned": 7513,
+        "uncovered_bytes": 15028,
         "uncovered_intervals": 10
       },
       "SRUN_X.P": {
@@ -1230,7 +1237,7 @@
       }
     },
     "indexed_dispatch_sites": [],
-    "new_gap_candidates": 134,
+    "new_gap_candidates": 133,
     "new_pointer_candidates": 4805,
     "pointer_tables": [
       {
@@ -56508,17 +56515,6 @@
       "first_instruction": "lea",
       "kind": "unclaimed_code_gap",
       "offset": "0x8066",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x386,0x504); clean terminal CFG [0x4C8,0x504), 60 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_S.PRG",
-      "first_instruction": "lea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x4C8",
       "ownership": "unknown",
       "priority": 60
     },
