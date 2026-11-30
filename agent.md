@@ -16,6 +16,8 @@ Tier 3 multi-overlay templates remain preserved unless materially new supplier/p
 
 Review SRUN_A.P +0x8016 (130 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, entry/consumer and game-specific data flow.
 
+Clean overnight source checkpoint `b74f2e0` passed 124 unit tests and all 11 doctor checks with zero warnings or failures. The [overnight static audit](reference/static-checkpoints/overnight-2026-11-29-b74f2e0/evidence.json) binds 10 new matches / 808 bytes to their committed sources and the [whole-disc receipt](reference/static-checkpoints/overnight-2026-11-29-b74f2e0/gate.json). One mixed-entry formatter candidate (+0x7DC2) is preserved BLOCKED at zero parks. The overnight goal remains active; runtime execution remains unobserved.
+
 ## Verified functions since the pilot
 
 | CPU | File and entry | Bytes | Maintained source |
@@ -101,6 +103,7 @@ The [2026-11-27 ledger](docs/pre-park-2026-11-27.md) records the attempts, the `
 | Record | What it establishes | When to update |
 |---|---|---|
 | [Indirect-handler static audit](reference/static-checkpoints/indirect-handlers-2026-11-29/evidence.json) | Source-revision-bound four-handler hashes, complete uniqueness counts, assembly receipts, clean doctor result and static disc receipt. No runtime claim. | Preserve this checkpoint; create a new dated set for later batches. |
+| [Overnight static audit](reference/static-checkpoints/overnight-2026-11-29-b74f2e0/evidence.json) | Revision-bound ten-match / 808-byte overnight checkpoint, one preserved boundary/provenance blocker, clean doctor and static ISO evidence. The goal remains active. | Preserve this audit; add new sets for later progress checkpoints. |
 | [Historical receipts](reference/receipts/) | Revision-bound component comparisons and natural pilot trace. | After an enrolled source checkpoint passes the full gate, follow [WORKFLOW.md](docs/WORKFLOW.md) to publish a new set. Preserve previous sets. |
 | [Receipt verifier](tools/verify_receipts.py) | Checks committed receipt claims against Git history, manifest and source. | Update only with schema changes, preserving historical receipt validation. |
 | [Queue command](tools/queue.py) | Lists tier-ranked candidates and manages claims and attempt transitions. | Update when claim, recovery, ranking, deduplication, or park-count behavior changes; run queue tests. |

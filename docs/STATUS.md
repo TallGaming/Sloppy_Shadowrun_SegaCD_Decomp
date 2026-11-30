@@ -28,8 +28,10 @@ Use [definitions](definitions.md) and [agent.md](../agent.md) for the procedure 
 
 The clean source checkpoint `048a49a` passed `python -m tools.doctor --full`: 124 tests, 11 checks, zero warnings and zero failures. The [static audit](../reference/static-checkpoints/indirect-handlers-2026-11-29/evidence.json) binds the four handlers, canonical ranges, source hashes, uniqueness counts and [whole-disc receipt](../reference/static-checkpoints/indirect-handlers-2026-11-29/gate.json) to that revision.
 
+Clean overnight source checkpoint `b74f2e0` passed 124 unit tests and all 11 doctor checks with zero warnings or failures. The [overnight static audit](../reference/static-checkpoints/overnight-2026-11-29-b74f2e0/evidence.json) binds 10 new matches / 808 bytes to their committed sources and the [whole-disc receipt](../reference/static-checkpoints/overnight-2026-11-29-b74f2e0/gate.json). One mixed-entry formatter candidate (+0x7DC2) is preserved BLOCKED at zero parks. The overnight goal remains active; runtime execution remains unobserved.
+
 ## Latest canonical gates
 
 - Static gate: VERIFIED as above.
-- Full doctor for this source checkpoint passed 124 unit tests and the static gate; zero failures, with only the pre-commit working-tree warning. The following verified commit/bundle checkpoint resolves that warning.
+- Clean full doctor on source revision `b74f2e0`: 124 tests, 11 checks, zero warnings and zero failures; its verified full-history bundle contains that revision.
 - Runtime execution of the newly matched functions remains unobserved.
