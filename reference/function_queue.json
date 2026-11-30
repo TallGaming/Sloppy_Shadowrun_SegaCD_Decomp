@@ -279,6 +279,13 @@
       "file": "SRUN_A.P",
       "start": "0x8016",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x14e4",
+      "evidence": "src/units/srun_a_slot_insert_13c8.asm",
+      "file": "SRUN_A.P",
+      "start": "0x13c8",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -839,7 +846,7 @@
     },
     "indexed_dispatch_sites": [],
     "new_gap_candidates": 392,
-    "new_pointer_candidates": 4763,
+    "new_pointer_candidates": 4762,
     "pointer_tables": [
       {
         "end_exclusive": "0x550",
@@ -2670,7 +2677,7 @@
       }
     ],
     "schema_version": 1,
-    "validated_pointer_targets": 5049
+    "validated_pointer_targets": 5048
   },
   "limitations": [
     "identical bytes across overlays are reuse evidence only",
@@ -52165,17 +52172,6 @@
       "first_instruction": "move",
       "kind": "unclaimed_code_gap",
       "offset": "0x1372",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "validated 32-bit runtime pointer table SRUN_A.P:[0x1972,0x1B4A) entry 87/118; target CFG [0x13C8,0x14E4)"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move.w",
-      "kind": "indirect_table_target",
-      "offset": "0x13C8",
       "ownership": "unknown",
       "priority": 60
     },

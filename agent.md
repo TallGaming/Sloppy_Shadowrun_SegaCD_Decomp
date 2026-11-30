@@ -4,17 +4,17 @@ Start with [the authoritative matching procedure](docs/definitions.md), check th
 
 ## Current matching checkpoint
 
-There are **40 total authored matches**: the historical 734-byte pilot plus 39 post-pilot units. Total authored coverage is 4,754 bytes.
+There are **41 total authored matches**: the historical 734-byte pilot plus 40 post-pilot units. Total authored coverage is 5,038 bytes.
 
-The static whole-disc gate passed for 40 assembled units, preserving 190,424,430 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `9f487b5b3b0b75eccac99fa3c1cffa9c347789927838b55a67b4d648250a68b2`. Runtime execution of the new functions remains unobserved.
+The static whole-disc gate passed for 41 assembled units, preserving 190,424,146 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `1b74bb51ba56fdcb54d25ddc83abda911737f438acdc9645d968b087b83c9447`. Runtime execution of the new functions remains unobserved.
 
-Overnight continuation from the 29-unit checkpoint: 11 additional matched functions, 938 bytes. Latest accepted units: SRUN_A.P +0x7F98 (70 bytes), SRUN_A.P +0x5FCE (76 bytes), SRUN_A.P +0x618C (80 bytes), SRUN_A.P +0xAA0E (90 bytes), SRUN_A.P +0x7EC8 (94 bytes), SRUN_A.P +0x1562 (100 bytes), SRUN_A.P +0x16D4 (126 bytes), SRUN_A.P +0x8016 (130 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
+Overnight continuation from the 29-unit checkpoint: 12 additional matched functions, 1222 bytes. Latest accepted units: SRUN_A.P +0x5FCE (76 bytes), SRUN_A.P +0x618C (80 bytes), SRUN_A.P +0xAA0E (90 bytes), SRUN_A.P +0x7EC8 (94 bytes), SRUN_A.P +0x1562 (100 bytes), SRUN_A.P +0x16D4 (126 bytes), SRUN_A.P +0x8016 (130 bytes), SRUN_A.P +0x13C8 (284 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
 
-The 6,095-entry candidate queue has 803 journal closures (691 DEDUP_SKIPPED, 33 MATCH, 52 BLOCKED, 27 PARTIAL), 0 active claims, and 5,277 selectable entries: 186 Tier 1, 17 Tier 2 and 5,074 Tier 3. These are candidates, not a complete-function denominator.
+The 6,094-entry candidate queue has 804 journal closures (691 DEDUP_SKIPPED, 34 MATCH, 52 BLOCKED, 27 PARTIAL), 0 active claims, and 5,276 selectable entries: 185 Tier 1, 17 Tier 2 and 5,074 Tier 3. These are candidates, not a complete-function denominator.
 
 Tier 3 multi-overlay templates remain preserved unless materially new supplier/provenance evidence emerges. MSCDM.BIN and MSCDS.BIN remain comparison-only. COM_50.P +0x122 stays BLOCKED at zero parks; no template source reconstruction is authorized.
 
-Review SRUN_A.P +0x13C8 (284 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, entry/consumer and game-specific data flow.
+Review SRUN_A.P +0x54D8 (72 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, entry/consumer and game-specific data flow.
 
 ## Verified functions since the pilot
 
@@ -26,6 +26,7 @@ Review SRUN_A.P +0x13C8 (284 bytes, Tier 1) after a shared-queue claim; verify t
 | main 68000 | SRUN_A.P +0x034A | 198 | [srun_a_scene_initializer_034a](src/units/srun_a_scene_initializer_034a.asm) |
 | main 68000 | SRUN_A.P +0x0420 | 158 | [srun_a_init_0420](src/units/srun_a_init_0420.asm) |
 | main 68000 | SRUN_A.P +0x04BE | 70 | [srun_a_config_04be](src/units/srun_a_config_04be.asm) |
+| main 68000 | SRUN_A.P +0x13C8 | 284 | [srun_a_slot_insert_13c8](src/units/srun_a_slot_insert_13c8.asm) |
 | main 68000 | SRUN_A.P +0x1562 | 100 | [srun_a_slot_mark_1562](src/units/srun_a_slot_mark_1562.asm) |
 | main 68000 | SRUN_A.P +0x16D4 | 126 | [srun_a_pair_block_16d4](src/units/srun_a_pair_block_16d4.asm) |
 | main 68000 | SRUN_A.P +0x18C4 | 76 | [srun_a_script_operand_18c4](src/units/srun_a_script_operand_18c4.asm) |
