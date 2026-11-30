@@ -67,6 +67,7 @@ python -m tools.compare_shining_force_cd --track <user-owned-raw-track-1>
 python -m tools.compare_final_fight_cd --track <user-owned-raw-track-1>
 python -m tools.compare_afterburner3 --track <user-owned-raw-track-1>
 python -m tools.map_shared_sound_interface --track <user-owned-raw-track-1>
+python -m tools.queue_discovery --check
 python -m tools.build_function_queue --check
 python -m unittest discover -s tests -q
 ```

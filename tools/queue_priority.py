@@ -9,6 +9,7 @@ import hashlib
 import json
 import re
 from collections import defaultdict
+from functools import lru_cache
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -41,6 +42,19 @@ class CFGExtent:
     end: int
     basis: str
     complete: bool
+
+
+@lru_cache(maxsize=2)
+def _decoder(detail: bool):
+    """Reuse Capstone instances during candidate-wide CFG and signature scans."""
+    import capstone
+
+    md = capstone.Cs(
+        capstone.CS_ARCH_M68K,
+        capstone.CS_MODE_BIG_ENDIAN | capstone.CS_MODE_M68K_000,
+    )
+    md.detail = detail
+    return md
 
 
 def sha256(data: bytes) -> str:
@@ -202,14 +216,14 @@ def decoded_cfg_extent(data: bytes, start: int, known_entries=()) -> CFGExtent |
 
     if start < 0 or start >= len(data) or start & 1:
         return None
-    entries = {int(value) for value in known_entries}
+    # Discovery passes probe many even offsets. Preserve an already-normalized
+    # set so each probe does not copy thousands of catalog entries.
+    entries = known_entries if isinstance(known_entries, (set, frozenset)) else {
+        int(value) for value in known_entries
+    }
     next_entry = min((value for value in entries if value > start), default=len(data))
     limit = min(next_entry, len(data))
-    md = capstone.Cs(
-        capstone.CS_ARCH_M68K,
-        capstone.CS_MODE_BIG_ENDIAN | capstone.CS_MODE_M68K_000,
-    )
-    md.detail = True
+    md = _decoder(True)
     work = [start]
     decoded: dict[int, int] = {}
     exits: set[str] = set()
@@ -278,7 +292,12 @@ def decoded_cfg_extent(data: bytes, start: int, known_entries=()) -> CFGExtent |
                 break
 
             is_dbcc = mnemonic.startswith("db")
-            is_jump = insn.group(capstone.CS_GRP_JUMP) or is_dbcc
+            try:
+                is_jump = insn.group(capstone.CS_GRP_JUMP) or is_dbcc
+            except capstone.CsError:
+                # A decoded data word is not a control-flow instruction.
+                incomplete = True
+                break
             if is_jump:
                 target = _branch_target(insn, capstone)
                 if target is None:
@@ -336,8 +355,7 @@ def candidate_slices(items, corpus, spans, root: Path | None = None):
 
 def instruction_signature(data: bytes, offset: int = 0):
     """Return a complete mnemonic/size sequence without operands or comments."""
-    import capstone
-    md = capstone.Cs(capstone.CS_ARCH_M68K, capstone.CS_MODE_BIG_ENDIAN | capstone.CS_MODE_M68K_000)
+    md = _decoder(False)
     instructions = list(md.disasm(data, offset))
     if not instructions or sum(insn.size for insn in instructions) != len(data):
         return None
@@ -450,7 +468,14 @@ def _file_order(name):
 def candidate_sort_key(item):
     """Rank Tier 3 globally by byte/template recurrence before module order."""
     tier = item["priority_tier"]
-    kind_order = {"direct_call_target": 0, "post_copy_entry": 1, "entry_root": 2}
+    kind_order = {
+        "direct_call_target": 0,
+        "indirect_table_target": 1,
+        "indexed_dispatch_target": 2,
+        "unclaimed_code_gap": 3,
+        "post_copy_entry": 4,
+        "entry_root": 5,
+    }
     boundary_order = {
         "decoded-cfg-terminators": 0,
         "decoded-cfg-external-exit": 0,

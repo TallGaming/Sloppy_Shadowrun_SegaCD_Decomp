@@ -19,7 +19,10 @@ from .queue_priority import (
     sha256,
 )
 
-ELIGIBLE_KINDS = {"direct_call_target", "post_copy_entry", "entry_root"}
+ELIGIBLE_KINDS = {
+    "direct_call_target", "indirect_table_target", "indexed_dispatch_target",
+    "unclaimed_code_gap", "post_copy_entry", "entry_root",
+}
 FUNCTION_RE = re.compile(r"^(.+?):\[(0x[0-9a-f]+),", re.I)
 RESULT_RE = re.compile(r"[|·]\s*\x60?(MATCH|NO_MATCH|PARTIAL|BLOCKED|DEDUP_SKIPPED)\x60?\s*[|·]", re.I)
 ATTEMPT_RE = re.compile(r"attempt_id\s+\x60?([A-Za-z0-9_.-]+)", re.I)

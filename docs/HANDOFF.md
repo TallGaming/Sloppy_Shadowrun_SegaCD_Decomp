@@ -2,15 +2,19 @@
 
 ## Current checkpoint
 
-As of 2026-11-29, there are **25 total authored matches**: the historical 734-byte SRUN_A.P [0x2A,0x308) pilot plus 24 post-pilot units (5 SRUN_A.P, 5 SRUN_M.PRG, 9 SRUN_S.PRG, 3 SRUN_X.P, and 2 COM_68.P). Post-pilot source totals 2,922 bytes; total authored coverage including the pilot is 3,656 bytes. The 940 queue entries are candidates, not a complete-function denominator.
+As of 2026-11-29, there are **26 total authored matches**: the historical 734-byte pilot plus 25 post-pilot units. Total authored coverage is 3,676 bytes.
 
-The static whole-disc gate passed after syncing this queue/parser checkpoint: 25 assembled units, 190,425,528 non-target bytes preserved, and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6c0b6cadd90e96b2. The clean canonical doctor passed 110 tests and 11 checks with 0 warnings and 0 failures; the verified bundle contains HEAD. Runtime execution was not checked.
+The static whole-disc gate passed for 26 assembled units, preserving 190,425,508 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `dde6eccd3af50ff09ffb0cfce54d2ef4fd2ff39682eee8d3e0aa90d2ed42e9f9`. Runtime execution of the new handler was not observed.
 
-## Queue state after legacy-history reconciliation
+The 6,109-entry candidate queue has 788 journal closures (691 DEDUP_SKIPPED, 19 MATCH, 51 BLOCKED, 27 PARTIAL), 0 active claims, and 5,292 selectable entries: 201 Tier 1, 17 Tier 2 and 5,074 Tier 3. These are candidates, not a complete-function denominator.
 
-The queue has 940 candidates from 46 hash-verified executable-bearing files. The journal records 784 closures (688 DEDUP_SKIPPED, 18 MATCH, 51 BLOCKED, 27 PARTIAL), no active claims, and 156 entries without journal closures. Dated-history filtering leaves 123 currently selectable candidates; all rank Tier 3, with no Tier 1 or Tier 2.
+COM_50.P +0x0122 is closed BLOCKED: [0x122,0x1EE), 204 bytes, initializer signature in 31 COM overlays, parks 0. The dated ledger and journal agree; no source was written. Stop Tier 3 template reviews unless new supplier/provenance evidence emerges.
 
-The history parser reads legacy middle-dot and pipe outcomes, including Markdown-wrapped fields, then verifies exact CFG extents and hashes before accepting BLOCKED/PARTIAL spans as dedup anchors. Since the prior checkpoint, deterministic exact-byte batches closed 160 aliases with zero helper calls and parks. The five latest GPT-6 Luna medium reviews added no matches: COM_11/12 +0x2A remain incomplete shared dispatchers, COM_68 +0xEA/+0x236 are repeated copy/poll templates, and COM_50 +0x122 is a near-identical initializer in 31 COM overlays. The Tier 3 scorer now ranks complete bodies globally by exact-byte recurrence, signature recurrence, extent length, then module/offset; incomplete roots follow complete bodies. Preserve suspected shared code. Next preview: COM_50.P +0x3BCE, 106 bytes, with its aligned signature in 34 files.
+## Discovery checkpoint
+
+Discovery now covers validated absolute runtime pointer tables in all 44 game executables and terminal CFG candidates in unclaimed gaps of the four core executables. The current inventory records 203 plausible pointer tables, 4,777 queued table targets and 392 code-gap entries. Bounded masked/scaled indexed JMP/JSR instruction-slot tables are supported; no qualifying indexed instruction site was found in this corpus. Unknown index bounds remain unresolved. All entries require manual boundary and ownership review.
+
+The recovered SRUN_A.P [0x60A8,0x60BC) handler is independently reverified and enrolled; its existing MATCH record is retained. Model exception for this task: the user authorized the current Codex lead for remaining bounded attempts; see definitions revision 6.
 
 ## Screened COM_10–COM_41 shared overlay skeleton
 
@@ -41,14 +45,13 @@ These 19 exact body hashes summarize the screened shared offsets. They identify 
 
 ## Next three tasks
 
-1. Check the dated ledger and journal for COM_50.P +0x3BCE, verify the complete CFG extent and ownership evidence, and preserve it if shared-code provenance remains unresolved.
-2. Continue in queue order; use exact-anchor batches only for complete byte-identical CFG extents, preserve suspected shared/vendor bodies, and checkpoint every five substantive reviews or on MATCH.
-3. Keep runtime execution evidence and vendor attribution as separate open milestones; do not treat byte-matching as runtime proof or ownership evidence.
+1. Review SRUN_A.P +0x55F6 (46 bytes, Tier 1) after the shared-queue claim; establish table consumer, boundary and game-specific data flow before source reconstruction.
+2. Continue with newly discovered Tier 1/Tier 2 candidates; preserve shared routines and document every attempt. Checkpoint immediately on each MATCH.
+3. Keep runtime execution and vendor attribution separate; finish the requested 3–5-function batch with full doctor/static gates and a verified full-history bundle.
 
 ## Fixed paths and session references
 
 - Canonical checkout: `D:\Shasowrun Sega CD Decomp\WORKFOLDERAND REPRO`
-- Immutable raw dump: `D:\Shasowrun Sega CD Decomp\Shadowrun (1996)(Compile)(NTSC)(JP)[!]`
-- Existing bundles: `D:\Shasowrun Sega CD Decomp\_backups` (preserve every existing file)
-- Shared queue checkout and complete document/ledger index: [agent.md](../agent.md)
-- Current authoritative procedure: [WORKFLOW.md](WORKFLOW.md), [definitions.md](definitions.md)
+- Authoritative queue: `C:\Users\Yellow\Documents\Codex\ShadowrunAgentWorkspace`
+- Immutable dump and append-only backups: parent workspace, `Shadowrun (1996)(Compile)(NTSC)(JP)[!]` and `_backups/`.
+- Procedures and ledger index: [agent.md](../agent.md), [WORKFLOW.md](WORKFLOW.md), [definitions.md](definitions.md).

@@ -1,6 +1,6 @@
 # Function matching definitions
 
-Revision 5, dated 2026-11-29. Revisions 1–4 record decisions through exact-anchor batching and checkpoint cadence. Revision 5 adds decoded CFG extents for candidate ranking and deduplication, as directed in the current task. This is the authoritative specification.
+Revision 6, dated 2026-11-29. Revision 6 records the task-scoped user authorization below; prior model defaults remain in force for other work. Revisions 1–4 record decisions through exact-anchor batching and checkpoint cadence. Revision 5 adds decoded CFG extents for candidate ranking and deduplication, as directed in the current task. This is the authoritative specification.
 
 | Item | Definition or default | Confidence / status / source | Reason |
 |---|---|---|---|
@@ -47,3 +47,5 @@ Revision 5, dated 2026-11-29. Revisions 1–4 record decisions through exact-anc
 
 - 2026-11-29T12:17:00-05:00 · assumed · Revision 4 adopts exact-only batch deduplication from direct PARTIAL/BLOCKED anchors, uniqueness-first ranking, and five-review/match checkpointing. For overlapping Tier 2/Tier 3 wording, any byte or complete mnemonic/size recurrence across two or more files takes Tier 3; Tier 2 retains exact-unique candidates with within-file recurrence or an unavailable/incomplete signature. This is a deterministic interpretation, not a user override.
 - 2026-11-29T15:26:34-05:00 · user · Revision 5: use decoded reachable CFG extents before candidate byte/signature ranking and exact dedupe; do not hash incomplete extents. The corrected SRUN_A.P +0x193E dispatcher is DEDUP_SKIPPED at zero parks/helpers; the CFG-bounded pass then closed 52 direct-anchor aliases.
+
+- 2026-11-29T21:19:59-05:00 · user · For this indirect-table/code-gap task, use the current Codex model for the remaining bounded matching attempts because GPT-6 Luna is unavailable in the session. Record the actual executing identity; retain the 10-minute cap at parks 0–2. The session exposes no exact model ID or effort setting, so record `Codex lead / current session (model ID and effort not exposed)` rather than inventing a Luna identity. New queue claims retain the scheduled ladder and explicit authorization alongside the actual worker.

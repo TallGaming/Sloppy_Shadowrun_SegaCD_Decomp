@@ -4,38 +4,47 @@ Start with [the authoritative matching procedure](docs/definitions.md), check th
 
 ## Current matching checkpoint
 
-There are **25 total authored matches**: the historical 734-byte SRUN_A.P [0x2A,0x308) pilot plus 24 post-pilot units (5 SRUN_A.P, 5 SRUN_M.PRG, 9 SRUN_S.PRG, 3 SRUN_X.P, and 2 COM_68.P). Total authored coverage is 3,656 bytes. The clean canonical doctor passed 110 unit tests and 11 checks with 0 warnings and 0 failures. The static whole-disc gate passed for 25 units and reproduced canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6c0b6cadd90e96b2. Runtime was not checked; the verified bundle contains HEAD.
+There are **26 total authored matches**: the historical 734-byte pilot plus 25 post-pilot units. Total authored coverage is 3,676 bytes.
 
-The 940-entry queue has 784 journal closures (688 DEDUP_SKIPPED, 18 MATCH, 51 BLOCKED, 27 PARTIAL), no active claims, and 156 entries without journal closures. Dated-history filtering leaves 123 selectable candidates, all Tier 3. The 2026-11-29 parser fix recovers legacy blocked spans and supports exact-hash deduplication; deterministic batches have closed 160 aliases since the earlier checkpoint. The five latest GPT-6 Luna medium reviews produced no new matches: COM_11/12 +0x2A are incomplete shared dispatchers; COM_68 +0xEA and +0x236 are shared copy/poll templates; COM_50 +0x122 is a near-identical initializer across 31 COM overlays. The Tier 3 scorer now ranks complete candidates globally by byte recurrence, signature recurrence, extent length, then module/offset; the focused queue tests cover this order. The next preview is COM_50.P +0x3BCE, 106 bytes with an instruction signature recurring in 34 files.
+The static whole-disc gate passed for 26 assembled units, preserving 190,425,508 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `dde6eccd3af50ff09ffb0cfce54d2ef4fd2ff39682eee8d3e0aa90d2ed42e9f9`. Runtime execution of the new handler was not observed.
+
+The 6,109-entry candidate queue has 788 journal closures (691 DEDUP_SKIPPED, 19 MATCH, 51 BLOCKED, 27 PARTIAL), 0 active claims, and 5,292 selectable entries: 201 Tier 1, 17 Tier 2 and 5,074 Tier 3. These are candidates, not a complete-function denominator.
+
+Discovery now covers validated absolute runtime pointer tables in all 44 game executables and terminal CFG candidates in unclaimed gaps of the four core executables. The current inventory records 203 plausible pointer tables, 4,777 queued table targets and 392 code-gap entries. Bounded masked/scaled indexed JMP/JSR instruction-slot tables are supported; no qualifying indexed instruction site was found in this corpus. Unknown index bounds remain unresolved. All entries require manual boundary and ownership review.
+
+COM_50.P +0x0122 is closed BLOCKED: [0x122,0x1EE), 204 bytes, initializer signature in 31 COM overlays, parks 0. The dated ledger and journal agree; no source was written. Stop Tier 3 template reviews unless new supplier/provenance evidence emerges.
+
+Review SRUN_A.P +0x55F6 (46 bytes, Tier 1) after the shared-queue claim; establish table consumer, boundary and game-specific data flow before source reconstruction.
 
 ## Verified functions since the pilot
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_68.P +0x0126 | 172 | [com_68_startup_init_0126](src/units/com_68_startup_init_0126.asm) |
+| main 68000 | COM_68.P +0x3AA6 | 360 | [com_68_record_builder_3aa6](src/units/com_68_record_builder_3aa6.asm) |
 | main 68000 | SRUN_A.P +0x032C | 30 | [srun_a_interrupt_guard_032c](src/units/srun_a_interrupt_guard_032c.asm) |
+| main 68000 | SRUN_A.P +0x034A | 198 | [srun_a_scene_initializer_034a](src/units/srun_a_scene_initializer_034a.asm) |
 | main 68000 | SRUN_A.P +0x0420 | 158 | [srun_a_init_0420](src/units/srun_a_init_0420.asm) |
 | main 68000 | SRUN_A.P +0x04BE | 70 | [srun_a_config_04be](src/units/srun_a_config_04be.asm) |
-| main 68000 | SRUN_A.P +0x034A | 198 | [srun_a_scene_initializer_034a](src/units/srun_a_scene_initializer_034a.asm) |
 | main 68000 | SRUN_A.P +0x18C4 | 76 | [srun_a_script_operand_18c4](src/units/srun_a_script_operand_18c4.asm) |
+| main 68000 | SRUN_A.P +0x60A8 | 20 | [srun_a_pointer_handler_60a8](src/units/srun_a_pointer_handler_60a8.asm) |
+| main 68000 | SRUN_M.PRG +0x0220 | 184 | [srun_m_startup_init_0220](src/units/srun_m_startup_init_0220.asm) |
 | main 68000 | SRUN_M.PRG +0x0310 | 56 | [srun_m_ram_clear_0310](src/units/srun_m_ram_clear_0310.asm) |
 | main 68000 | SRUN_M.PRG +0x0348 | 238 | [srun_m_startup_data_setup_0348](src/units/srun_m_startup_data_setup_0348.asm) |
 | main 68000 | SRUN_M.PRG +0x0436 | 34 | [srun_m_startup_counters_0436](src/units/srun_m_startup_counters_0436.asm) |
-| main 68000 | SRUN_M.PRG +0x0220 | 184 | [srun_m_startup_init_0220](src/units/srun_m_startup_init_0220.asm) |
 | main 68000 | SRUN_M.PRG +0x0458 | 154 | [srun_m_startup_fields_0458](src/units/srun_m_startup_fields_0458.asm) |
-| sub 68000 | SRUN_S.PRG +0x0216 | 34 | [srun_s_vector_install_0216](src/units/srun_s_vector_install_0216.asm) |
-| sub 68000 | SRUN_S.PRG +0x0166 | 38 | [srun_s_sr_init_0166](src/units/srun_s_sr_init_0166.asm) |
-| sub 68000 | SRUN_S.PRG +0x0314 | 114 | [srun_s_table_init_0314](src/units/srun_s_table_init_0314.asm) |
-| sub 68000 | SRUN_S.PRG +0x12D2 | 212 | [srun_s_record_expand_12d2](src/units/srun_s_record_expand_12d2.asm) |
-| sub 68000 | SRUN_S.PRG +0x13A6 | 74 | [srun_s_tile_expand_13a6](src/units/srun_s_tile_expand_13a6.asm) |
 | sub 68000 | SRUN_S.PRG +0x00EE | 54 | [srun_s_flag_handshake_00ee](src/units/srun_s_flag_handshake_00ee.asm) |
 | sub 68000 | SRUN_S.PRG +0x0124 | 66 | [srun_s_command_buffer_dispatch_0124](src/units/srun_s_command_buffer_dispatch_0124.asm) |
-| sub 68000 | SRUN_S.PRG +0x15FE | 128 | [srun_s_startup_data_process_15fe](src/units/srun_s_startup_data_process_15fe.asm) |
+| sub 68000 | SRUN_S.PRG +0x0166 | 38 | [srun_s_sr_init_0166](src/units/srun_s_sr_init_0166.asm) |
+| sub 68000 | SRUN_S.PRG +0x0216 | 34 | [srun_s_vector_install_0216](src/units/srun_s_vector_install_0216.asm) |
+| sub 68000 | SRUN_S.PRG +0x0314 | 114 | [srun_s_table_init_0314](src/units/srun_s_table_init_0314.asm) |
 | sub 68000 | SRUN_S.PRG +0x123C | 150 | [srun_s_startup_token_parser_123c](src/units/srun_s_startup_token_parser_123c.asm) |
+| sub 68000 | SRUN_S.PRG +0x12D2 | 212 | [srun_s_record_expand_12d2](src/units/srun_s_record_expand_12d2.asm) |
+| sub 68000 | SRUN_S.PRG +0x13A6 | 74 | [srun_s_tile_expand_13a6](src/units/srun_s_tile_expand_13a6.asm) |
+| sub 68000 | SRUN_S.PRG +0x15FE | 128 | [srun_s_startup_data_process_15fe](src/units/srun_s_startup_data_process_15fe.asm) |
 | main 68000 | SRUN_X.P +0x01A6 | 30 | [srun_x_startup_gate_01a6](src/units/srun_x_startup_gate_01a6.asm) |
 | main 68000 | SRUN_X.P +0x01D8 | 186 | [srun_x_session_init_01d8](src/units/srun_x_session_init_01d8.asm) |
 | main 68000 | SRUN_X.P +0x0298 | 106 | [srun_x_startup_command_setup_0298](src/units/srun_x_startup_command_setup_0298.asm) |
-| main 68000 | COM_68.P +0x0126 | 172 | [com_68_startup_init_0126](src/units/com_68_startup_init_0126.asm) |
-| main 68000 | COM_68.P +0x3AA6 | 360 | [com_68_record_builder_3aa6](src/units/com_68_record_builder_3aa6.asm) |
 
 `SRUN_S.PRG` is the Sub-CPU 68000 program at Sub Program-RAM base `$010000` (headerless PRG), not `$000000`: a bounded GX trace observed the exact 16 KiB image at `$010000` after the core's 16-bit word swap and entered there at frame 892. The image accesses Sub-CPU gate-array registers `$FF8000-$FF81FF` and Program-RAM routines `$5F10/$5F22/$5F3A`, and has no main-CPU relocation header. The other enrolled modules are main 68000 at `$00FF0000`; they access `$A1200E` and carry the copy header. The same trace reached `$010314` at frame 1091 and `$0112D2` at frame 18895; the `$0113A6` cold-path tile expander was not reached and remains runtime-unobserved. Low-base `$000314`/`$0013A6` hits are bootstrap code, not SRUN_S.
 
@@ -82,6 +91,7 @@ The [2026-11-27 ledger](docs/pre-park-2026-11-27.md) records the attempts, the `
 | [Queue command](tools/queue.py) | Lists tier-ranked candidates and manages claims and attempt transitions. | Update when claim, recovery, ranking, deduplication, or park-count behavior changes; run queue tests. |
 | [Priority scorer](tools/queue_priority.py) | Verifies all 46 inventory-listed executable-bearing files, computes complete CFG extents before hashing, ranks exact bytes and aligned mnemonic/size signatures, and emits no operands or reconstructed code. | Update when corpus verification, CFG boundaries or tier scoring changes. |
 | [Exact dedup batch](tools/queue_dedupe.py) | Reconciles prior batches and closes exact CFG-bounded aliases anchored directly to PARTIAL/BLOCKED spans; zero parks and helper calls. | Update when CFG extent, verified-span or batch event rules change. |
-| [Candidate inventory](reference/function_queue.json) | Reproducible direct-control-flow candidates; 943 identities are not a total-function count. | Regenerate when inventory inputs or enrollment changes. Indirect entries require independent evidence. |
-| [Queue pipeline tests](tests/test_queue_pipeline.py) | Sixteen focused tests for uniqueness tiers, CFG extent boundaries, corpus hashes, exact-only planning, batch persistence/recovery, alias reopening, and global Tier 3 specificity order. | Extend when queue ranking or deduplication behavior changes. |
+| [Discovery scanner](tools/queue_discovery.py) and [tests](tests/test_queue_discovery.py) | Validated runtime pointer runs, bounded indexed JMP/JSR instruction slots and conservative terminal CFG code gaps; no vendor-module discovery. | Update with discovery rules; regenerate and check the queue. |
+| [Candidate inventory](reference/function_queue.json) | Reproducible direct-call, indirect-table and core-code-gap candidates; identities are not a total-function count. | Regenerate when inventory inputs or enrollment changes. All indirect and gap entries require boundary and ownership review. |
+| [Queue pipeline tests](tests/test_queue_pipeline.py) | Focused tests for uniqueness tiers, CFG boundaries, corpus hashes, exact-only batching, worker authorization and integrated gate receipts. | Extend when queue ranking or deduplication behavior changes. |
 | [Queue journal](config/function_queue_attempts.jsonl) and [claim state](config/function_queue_state.json) | Attempt ownership and outcomes in this shared checkout. | Use the queue commands for transitions. Add the interpretation and next hypothesis to the dated ledger. |

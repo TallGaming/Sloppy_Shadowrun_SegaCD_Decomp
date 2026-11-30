@@ -1,29 +1,29 @@
 # Status
 
-For current matching rules and the audit trail, use [definitions](definitions.md) and the [central document index](../agent.md).
+Use [definitions](definitions.md) and the [document index](../agent.md) for current rules and the dated audit trail.
 
 ## VERIFIED
 
-- The supplied four-file Japanese dump is the project's canonical byte reference. ISO length is 190,429,184 bytes; SHA-256 is `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Preserve the ISO9660-declared geometry and all 450 trailing zero sectors.
-- Strict inventory reconciles 1,211 regular ISO files. The executable-bearing comparison corpus has 46 hash-verified files: 44 game candidates and two suspected-vendor modules. The generated queue has 940 candidate entries; it is not a count of all functions.
-- Authored matching count is **25 total**: one historical 734-byte pilot plus 24 post-pilot units (5 `SRUN_A.P`, 5 `SRUN_M.PRG`, 9 `SRUN_S.PRG`, 3 `SRUN_X.P`, and 2 `COM_68.P`). The post-pilot units total 2,922 bytes; total authored coverage is 3,656 bytes.
-- The pilot source and all 24 post-pilot units passed the static integrated gate. It preserved all non-target bytes, file layout, WAV/CUE and trailing zero sectors; rebuilt ISO SHA-256 matches canonical. Latest gate receipt SHA-256: `cbc6d9729cdf4b11943cc484d548556b9be43219a6f1ba4c72b21dffa5f22226`.
-- All 24 post-pilot byte slices and complete aligned mnemonic/size signatures were checked as unique across the 46 executable-bearing files. Two suspected-vendor modules were comparison-only; this does not assign ownership to unclassified code.
-- The legacy-ledger parser reads historical middle-dot and pipe outcomes, including Markdown-wrapped fields, and hash-verifies exact spans before using BLOCKED/PARTIAL entries as dedup anchors. Since the prior checkpoint, deterministic exact-byte batches closed 160 aliases with zero helpers and parks. Current queue totals and the five latest substantive reviews are summarized below.
-- The pinned native toolchain and Japanese BIOS are qualified in the canonical workstation checkout. After this five-review queue/ledger sync, the static gate passed for 25 assembled units: 3,656 authored bytes, 190,425,528 non-target bytes preserved, and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6c0b6cadd90e96b2; source receipt SHA-256 is cbc6d9729cdf4b11943cc484d548556b9be43219a6f1ba4c72b21dffa5f22226. The clean doctor passed 110 tests and 11 checks with 0 warnings and 0 failures; the verified bundle contains HEAD.
-- Historical natural GX evidence captured the pilot and observed Sub-CPU startup paths. It does not show that all 24 post-pilot units execute at runtime.
+- Canonical ISO: 190,429,184 bytes, SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`, including all 450 trailing zero sectors. Four supplied files remain the canonical byte reference; raw-disc provenance is unresolved.
+- Inventory: 1,211 regular ISO files; the comparison corpus contains 46 hash-verified executable-bearing files (44 game candidates, two suspected vendor modules).
+- Authored matching count is **26 total**: one historical pilot plus 25 post-pilot units; total authored coverage is 3,676 bytes.
+- The static whole-disc gate passed for 26 assembled units, preserving 190,425,508 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `dde6eccd3af50ff09ffb0cfce54d2ef4fd2ff39682eee8d3e0aa90d2ed42e9f9`. Runtime execution of the new handler was not observed.
+- Discovery now covers validated absolute runtime pointer tables in all 44 game executables and terminal CFG candidates in unclaimed gaps of the four core executables. The current inventory records 203 plausible pointer tables, 4,777 queued table targets and 392 code-gap entries. Bounded masked/scaled indexed JMP/JSR instruction-slot tables are supported; no qualifying indexed instruction site was found in this corpus. Unknown index bounds remain unresolved. All entries require manual boundary and ownership review.
+- The recovered +0x60A8 table handler has exact bytes and a complete aligned mnemonic/size signature unique across all 46 comparison files. Its table membership, consumer and state-field path support a game-specific handler classification as an inference from binary evidence; external ownership symbols are unavailable.
+- COM_50.P +0x0122 is closed BLOCKED: [0x122,0x1EE), 204 bytes, initializer signature in 31 COM overlays, parks 0. The dated ledger and journal agree; no source was written. Stop Tier 3 template reviews unless new supplier/provenance evidence emerges.
+- The 6,109-entry candidate queue has 788 journal closures (691 DEDUP_SKIPPED, 19 MATCH, 51 BLOCKED, 27 PARTIAL), 0 active claims, and 5,292 selectable entries: 201 Tier 1, 17 Tier 2 and 5,074 Tier 3. These are candidates, not a complete-function denominator.
+- Historical GX evidence captures the pilot and selected Sub-CPU startup paths; it does not prove execution of all enrolled units.
 
 ## OPEN
 
-- No trustworthy total-function denominator is known. Do not report 25/940 as percent complete.
-- Exact ownership and boundaries for suspected Sega/Compile/shared code remain unresolved. `MSCDM.BIN`, `MSCDS.BIN`, and multi-overlay template bodies stay byte-preserved and unauthored.
-- `COM_42.P +0x00AC` and `+0x00C8` are PARTIAL, each at park 1. The second is a distinct 32-byte operand variant with a recurring seven-instruction mnemonic/size template. No source was written. The requested 10-active-minute helper cap could not be independently confirmed; the dated ledger records the timing limitation.
-- `COM_68.P +0x3DB2 [0x3DB2,0x3E1C)` and `+0x39B6 [0x39B6,0x3A58)` are BLOCKED at park 0: their unique bodies are paired generic callback/state scheduler routines, and no authoritative ownership evidence separates them from suspected shared Compile runtime code. Both remain preserved and unauthored.
-- Current journal state: 784 closures (688 DEDUP_SKIPPED, 18 MATCH, 51 BLOCKED, 27 PARTIAL), no active claims, and 156 entries without journal closures. Dated-history filtering leaves 123 selectable entries; all rank Tier 3, with no Tier 1 or Tier 2. The five latest GPT-6 Luna medium reviews added no matches: COM_11/12 +0x2A are incomplete shared dispatchers, COM_68 +0xEA/+0x236 are common copy/poll templates, and COM_50 +0x122 is a near-identical initializer across 31 COM overlays. They remain preserved with no source written. Tier 3 ranking now compares complete candidates globally by byte recurrence, signature recurrence, length, then module/offset. Next preview: COM_50.P +0x3BCE, 106 bytes; its signature occurs in 34 files. See the dated ledger for evidence and retry triggers.
-- Runtime observations remain incomplete; the newest units have not been observed executing.
+- No trustworthy total-function denominator is known. An expanded candidate inventory is not authored coverage.
+- Preserve `MSCDM.BIN`, `MSCDS.BIN` and multi-overlay shared routines; exact supplier attribution remains unresolved.
+- COM_42.P +0xAC/+0xC8 remain PARTIAL at park 1; COM_68.P +0x39B6/+0x3DB2 remain BLOCKED at park 0 for shared-runtime provenance. Their historical retry triggers remain in the dated ledgers.
+- Code-gap entries can start inside data or an existing routine; validate true entry/boundary and ownership before authoring. Pointer runs can contain data addresses; table association alone proves no ownership.
+- Review SRUN_A.P +0x55F6 (46 bytes, Tier 1) after the shared-queue claim; establish table consumer, boundary and game-specific data flow before source reconstruction.
 
 ## Latest canonical gates
 
-- Latest python -m tools.doctor --full: passed 110 unit tests, 11 checks, 0 warnings, and 0 failures; the working tree is clean and the verified backup bundle contains HEAD.
-- `python -m tools.baseline gate --static`: passed for 25 units; pilot map 734 bytes/8 spans/620 code/114 data; ISO `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; 190,425,528 non-target bytes preserved; receipt SHA-256 `cbc6d9729cdf4b11943cc484d548556b9be43219a6f1ba4c72b21dffa5f22226`.
-- The static gate does not check runtime execution. Runtime proof and vendor attribution remain separate open work.
+- Static gate: VERIFIED as above.
+- Full doctor: passed 124 unit tests and the static gate before commit, with 10 checks passing and one working-tree warning; final clean audit follows the checkpoint bundle.
+- Runtime execution of the new units remains unobserved.

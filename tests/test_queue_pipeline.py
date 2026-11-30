@@ -1,10 +1,11 @@
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import tempfile
 import unittest
-from contextlib import redirect_stdout
+from contextlib import nullcontext, redirect_stdout
 from datetime import date
 from io import StringIO
 from pathlib import Path
@@ -14,6 +15,31 @@ from tools import queue, queue_dedupe, queue_priority
 
 
 class QueuePipelineTests(unittest.TestCase):
+    def test_authorized_worker_override_keeps_budget_and_scheduled_ladder(self):
+        args = argparse.Namespace(
+            function_id='GAME.P:[0x10,extent-pending)', owner='lead', attempt_id='override-01',
+            hypothesis='unique game callback', approach='readable assembly', toolchain='pinned vasm',
+            target_sha256='a' * 64, evidence_digest='b' * 64, receipt_sha256='c' * 64,
+            worker_model='Codex current session', worker_effort='not exposed',
+            worker_authorization='2026-11-29 user reply: Use the current Codex model',
+        )
+        state = {'claims': {}, 'closed': {}}
+        with (
+            mock.patch.object(queue, 'locked', return_value=nullcontext()),
+            mock.patch.object(queue, 'load_state', return_value=state),
+            mock.patch.object(queue, 'find', return_value={'file': 'GAME.P', 'offset': '0x10'}),
+            mock.patch.object(queue, 'historical_parks', return_value=0),
+            mock.patch.object(queue, 'events', return_value=[]),
+            mock.patch.object(queue, 'append') as append,
+            mock.patch.object(queue, 'save_state'), redirect_stdout(StringIO()),
+        ):
+            queue.command_claim(args)
+        record = append.call_args.args[0]
+        self.assertEqual('Codex current session', record['ladder']['model'])
+        self.assertEqual(10, record['ladder']['budget_minutes'])
+        self.assertEqual(queue.ladder(0), record['scheduled_ladder'])
+        self.assertEqual(args.worker_authorization, record['worker_authorization'])
+
     def test_priority_tiers_follow_uniqueness_rule(self):
         self.assertEqual(1, queue_priority.uniqueness_tier(1, 1, 1))
         self.assertEqual(2, queue_priority.uniqueness_tier(1, 4, 0))
@@ -100,6 +126,13 @@ class QueuePipelineTests(unittest.TestCase):
         self.assertIsNotNone(extent)
         self.assertTrue(extent.complete)
         self.assertEqual(4, extent.end)
+
+    def test_decoded_cfg_stops_safely_at_data_words(self):
+        body = bytes.fromhex("00266600ff6a2268003c4ed1")
+        extent = queue_priority.decoded_cfg_extent(body, 0)
+        self.assertIsNotNone(extent)
+        self.assertFalse(extent.complete)
+        self.assertEqual("cfg-boundary-incomplete", extent.basis)
 
     def test_corpus_loader_checks_inventory_hashes_and_vendor_files(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -307,6 +340,62 @@ class QueuePipelineTests(unittest.TestCase):
             self.assertNotIn(function_id, state["closed"])
             self.assertEqual("REOPEN", written["event"])
             self.assertIn("REOPENED", (docs / "pre-park-2026-11-29.md").read_text(encoding="utf-8"))
+
+    def test_match_close_records_the_final_integrated_gate_receipt(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            reference = root / "reference"
+            config = root / "config"
+            reference.mkdir()
+            config.mkdir()
+            function_id = "GAME.P:[0x10,extent-pending)"
+            unit_id = "game-unit-0010"
+            canonical_sha = "a" * 64
+            old_receipt_sha = "b" * 64
+            (reference / "manifest.json").write_text(json.dumps({
+                "files": [{"role": "track_1_data", "sha256": canonical_sha}],
+                "assembly_units": [{"id": unit_id, "file": "GAME.P", "start": 0x10}],
+            }), encoding="utf-8")
+            (reference / "function_queue.json").write_text(json.dumps({
+                "accepted_coverage": [{
+                    "file": "GAME.P", "start": "0x10", "status": "enrolled_exclude_from_assignment",
+                }],
+                "queue": [],
+            }), encoding="utf-8")
+            receipt = root / "build" / "gate_receipt.json"
+            receipt.parent.mkdir()
+            receipt.write_text(json.dumps({
+                "status": "STATIC WHOLE-DISC GATE VERIFIED; runtime proof absent",
+                "assembly_units": [unit_id],
+                "iso": {"sha256": canonical_sha},
+            }), encoding="utf-8")
+            claim = {
+                "function_id": function_id,
+                "owner": "tallgaming",
+                "attempt_id": "attempt-0010",
+                "receipt_sha256": old_receipt_sha,
+            }
+            state_path = config / "state.json"
+            state_path.write_text(json.dumps({"schema_version": 1, "claims": {function_id: claim}, "closed": {}}), encoding="utf-8")
+            log_path = config / "attempts.jsonl"
+            log_path.write_text("", encoding="utf-8")
+            args = argparse.Namespace(
+                result="MATCH", function_id=function_id, owner="tallgaming",
+                attempt_id="attempt-0010", evidence="integrated static gate passed",
+                receipt_path=str(receipt),
+            )
+            with (
+                mock.patch.multiple(queue, ROOT=root, QUEUE=reference / "function_queue.json",
+                                    STATE=state_path, LOG=log_path),
+                redirect_stdout(StringIO()),
+            ):
+                queue.command_close(args)
+                saved = queue.load_state()
+                event = saved["closed"][function_id]
+            self.assertEqual(old_receipt_sha, event["baseline_receipt_sha256"])
+            self.assertEqual(hashlib.sha256(receipt.read_bytes()).hexdigest(), event["receipt_sha256"])
+            self.assertEqual(receipt.name, event["receipt_path"])
+            self.assertEqual("MATCH", event["result"])
 
     def test_apply_appends_one_batch_and_updates_state_and_ledger(self):
         with tempfile.TemporaryDirectory() as temp:

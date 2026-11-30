@@ -82,8 +82,8 @@ def load_state() -> dict:
             # Replay must preserve that transition after a restart or release.
             data["closed"].pop(key, None)
             if key not in data["claims"]:
-                fields = ("function_id", "owner", "attempt_id", "claimed_at", "parks", "ladder", "dedup_key", "hypothesis", "approach", "toolchain", "canonical_target_sha256", "evidence_digest", "receipt_sha256")
-                data["claims"][key] = {k: event[k] for k in fields}
+                fields = ("function_id", "owner", "attempt_id", "claimed_at", "parks", "ladder", "dedup_key", "hypothesis", "approach", "toolchain", "canonical_target_sha256", "evidence_digest", "receipt_sha256", "scheduled_ladder", "worker_authorization")
+                data["claims"][key] = {k: event[k] for k in fields if k in event}
         elif event.get("event") in {"RELEASE", "CLOSE", "REOPEN"} and key:
             data["claims"].pop(key, None)
             if event.get("event") == "CLOSE" and event.get("result") in {"MATCH", "BLOCKED", "DEDUP_SKIPPED", "NO_MATCH", "PARTIAL"}:
@@ -117,7 +117,10 @@ def candidate_inventory() -> list[dict]:
     for item in raw["queue"]:
         key=(item["file"],integer(item["offset"]))
         if key in claimed or item.get("ownership") == "unknown_shared_helper": continue
-        if item["kind"] not in {"direct_call_target", "post_copy_entry", "entry_root"}: continue
+        if item["kind"] not in {
+            "direct_call_target", "indirect_table_target", "indexed_dispatch_target",
+            "unclaimed_code_gap", "post_copy_entry", "entry_root",
+        }: continue
         output.append(item)
     roots = [item for item in output if item["kind"] == "entry_root"]
     if not roots:
@@ -307,6 +310,14 @@ def command_claim(args):
             state["closed"].pop(key)
         parks=historical_parks(key)
         assignment=ladder(parks)
+        override = getattr(args, "worker_model", None)
+        authorization = getattr(args, "worker_authorization", None)
+        if bool(override) != bool(authorization):
+            raise ValueError("worker override requires both --worker-model and --worker-authorization")
+        scheduled_assignment = dict(assignment)
+        if override:
+            assignment = {**assignment, "model": override,
+                          "effort": getattr(args, "worker_effort", None) or "session-configured"}
         if not args.evidence_digest:
             raise ValueError("evidence digest is required for a claim")
         evidence=sha256_argument(args.evidence_digest, "evidence digest")
@@ -318,6 +329,8 @@ def command_claim(args):
         prior=[e for e in events() if e.get("dedup_key")==ck and e.get("result") in {"NO_MATCH","PARTIAL","MATCH","DEDUP_SKIPPED"}]
         if prior: raise ValueError("dedup_skipped: identical completed attempt exists")
         record={"function_id":key,"owner":args.owner,"attempt_id":args.attempt_id,"claimed_at":now(),"parks":parks,"ladder":assignment,"dedup_key":ck,"hypothesis":args.hypothesis,"approach":args.approach,"toolchain":args.toolchain,"canonical_target_sha256":target,"evidence_digest":evidence,"receipt_sha256":receipt}
+        if override:
+            record.update(scheduled_ladder=scheduled_assignment, worker_authorization=authorization)
         # Persist the journal first; load_state can replay it after a crash.
         append({"event":"START",**record})
         state["claims"][key]=record
@@ -348,8 +361,30 @@ def command_close(args):
             if not receipt_path.is_file():
                 raise ValueError("MATCH requires an existing receipt path")
             actual_receipt=hashlib.sha256(receipt_path.read_bytes()).hexdigest()
-            if actual_receipt != record["receipt_sha256"]:
-                raise ValueError("MATCH receipt SHA-256 does not match the claimed evidence")
+            try:
+                receipt_data=json.loads(receipt_path.read_text(encoding="utf-8"))
+            except (ValueError, UnicodeError) as exc:
+                raise ValueError("MATCH receipt SHA-256 evidence is not a valid integrated gate receipt") from exc
+            allowed_statuses={
+                "STATIC WHOLE-DISC GATE VERIFIED; runtime proof absent",
+                "WHOLE-DISC GATE VERIFIED",
+            }
+            if receipt_data.get("status") not in allowed_statuses:
+                raise ValueError("MATCH requires a verified integrated whole-disc gate receipt")
+            manifest=json.loads((ROOT/"reference"/"manifest.json").read_text(encoding="utf-8"))
+            unit=next((item for item in manifest.get("assembly_units", [])
+                       if item.get("file")==file_name and int(item.get("start",-1))==offset),None)
+            if unit is None or unit.get("id") not in receipt_data.get("assembly_units", []):
+                raise ValueError("MATCH gate receipt does not cover the enrolled function")
+            reference_iso=next((item for item in manifest.get("files", [])
+                                if item.get("role")=="track_1_data"),None)
+            if not reference_iso or receipt_data.get("iso",{}).get("sha256")!=reference_iso.get("sha256"):
+                raise ValueError("MATCH gate receipt does not reproduce the canonical ISO hash")
+            event["baseline_receipt_sha256"]=record["receipt_sha256"]
+            event["receipt_sha256"]=actual_receipt
+            # Keep machine-specific workstation paths out of the tracked queue
+            # journal while retaining the portable receipt name.
+            event["receipt_path"]=receipt_path.name
         if result in {"MATCH","BLOCKED","DEDUP_SKIPPED","NO_MATCH","PARTIAL"}: state["closed"][args.function_id]=event
         append(event); save_state(state); print(json.dumps(event,indent=2,sort_keys=True))
 def command_dedupe(args):
@@ -371,6 +406,9 @@ def main():
     c.add_argument("--target-sha256",required=True)
     c.add_argument("--evidence-digest",required=True)
     c.add_argument("--receipt-sha256",required=True)
+    c.add_argument("--worker-model", help="actual worker identity for an explicitly authorized override")
+    c.add_argument("--worker-effort", help="actual effort for the authorized worker override")
+    c.add_argument("--worker-authorization", help="dated user authorization; required with --worker-model")
     c.set_defaults(func=command_claim)
     r=sub.add_parser("release"); r.add_argument("function_id"); r.add_argument("--owner",required=True); r.add_argument("--attempt-id",required=True); r.add_argument("--reason",required=True); r.set_defaults(func=command_release)
     z=sub.add_parser("close"); z.add_argument("function_id"); z.add_argument("--owner",required=True); z.add_argument("--attempt-id",required=True); z.add_argument("--result",required=True); z.add_argument("--evidence",required=True); z.add_argument("--receipt-path"); z.set_defaults(func=command_close)

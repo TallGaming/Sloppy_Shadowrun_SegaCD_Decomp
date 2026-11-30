@@ -1,9 +1,10 @@
 """Build a conservative, reproducible 68000 function-entry inventory.
 
-This is a catalogue, not a disassembler or provenance claim.  It records only
-file roots and direct BSR/JSR destinations reached by a bounded CFG walk.  It
-does not infer function ends, decode through an unknown indirect target, or
-turn byte reuse into authorship evidence.
+This is a catalogue, not a provenance claim. File roots and direct BSR/JSR
+destinations are augmented with validated runtime pointer tables, bounded
+indexed instruction slots and conservative core-code-gap candidates. Unknown
+indirect targets remain unresolved; every candidate needs a manual boundary
+and ownership review before matching.
 """
 from __future__ import annotations
 
@@ -200,16 +201,18 @@ def build() -> dict:
             "status": "enrolled_exclude_from_assignment", "evidence": unit["authored_source"],
         })
     entries.sort(key=lambda e: (e["priority"], e["file"], int(e["offset"], 16)))
-    return {
+    result = {
         "schema_version": 1,
         "purpose": "conservative matching queue, not a provenance or complete-function map",
-        "method": "Capstone 68000 bounded CFG from file roots; only direct BSR/JSR destinations become discovered function entries",
-        "limitations": ["indirect calls/jumps, jump tables, data boundaries, and unvisited code are intentionally uncovered", "identical bytes across overlays are reuse evidence only", "ownership labels are not supplier attribution"],
+        "method": "Capstone 68000 bounded CFG from file roots; direct calls are augmented by validated indirect table targets and unclaimed-code-gap candidates",
+        "limitations": ["identical bytes across overlays are reuse evidence only", "ownership labels are not supplier attribution"],
         "coverage": coverage,
         "accepted_coverage": accepted_coverage,
         "queue": entries,
         "parked_regions": parked,
     }
+    from .queue_discovery import augment_to_fixed_point
+    return augment_to_fixed_point(ROOT, result, corpus=blob)
 
 
 def main() -> None:
