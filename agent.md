@@ -4,19 +4,19 @@ Start with [the authoritative matching procedure](docs/definitions.md), check th
 
 ## Current matching checkpoint
 
-There are **27 total authored matches**: the historical 734-byte pilot plus 26 post-pilot units. Total authored coverage is 3,722 bytes.
+There are **28 total authored matches**: the historical 734-byte pilot plus 27 post-pilot units. Total authored coverage is 3,768 bytes.
 
-The static whole-disc gate passed for 27 assembled units, preserving 190,425,462 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `8a1a5050c0583091330199c589c05ca50f11c9bac63287ee0fe7fae649cd3ef1`. Runtime execution of the new handlers was not observed.
+The static whole-disc gate passed for 28 assembled units, preserving 190,425,416 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `730e0c67596acc49fe76bdfb5bdc070148b067cd6c7d1bd88daf63ee5da38e0d`. Runtime execution of the new handlers was not observed.
 
-The 6,108-entry candidate queue has 789 journal closures (691 DEDUP_SKIPPED, 20 MATCH, 51 BLOCKED, 27 PARTIAL), 0 active claims, and 5,291 selectable entries: 200 Tier 1, 17 Tier 2 and 5,074 Tier 3. These are candidates, not a complete-function denominator.
+The 6,107-entry candidate queue has 790 journal closures (691 DEDUP_SKIPPED, 21 MATCH, 51 BLOCKED, 27 PARTIAL), 0 active claims, and 5,290 selectable entries: 199 Tier 1, 17 Tier 2 and 5,074 Tier 3. These are candidates, not a complete-function denominator.
 
-Discovery covers validated runtime pointer tables in all 44 game executables and terminal CFG candidates in unclaimed gaps of the four core executables: 203 plausible tables, 4,776 queued table targets and 392 code-gap entries. Bounded masked/scaled indexed JMP/JSR instruction-slot tables are supported; no qualifying indexed instruction site was found in this corpus. Unknown index bounds remain unresolved. Every candidate requires boundary and ownership review.
+Discovery covers validated runtime pointer tables in all 44 game executables and terminal CFG candidates in unclaimed gaps of the four core executables: 203 plausible tables, 4,775 queued table targets and 392 code-gap entries. Bounded masked/scaled indexed JMP/JSR instruction-slot tables are supported; no qualifying indexed instruction site was found in this corpus. Unknown index bounds remain unresolved. Every candidate requires boundary and ownership review.
 
-Current indirect-handler batch: +0x60A8 (20 bytes), +0x55F6 (46 bytes); 2 accepted units, 66 bytes. Game-specific classification is inferred from the local dispatch/data paths plus full-corpus uniqueness; no external symbols are available. Shared helper bodies remain preserved.
+Current indirect-handler batch: +0x60A8 (20 bytes), +0x55F6 (46 bytes), +0x5DC6 (46 bytes); 3 accepted units, 112 bytes. Game-specific classification is inferred from the local dispatch/data paths plus full-corpus uniqueness; no external symbols are available. Shared helper bodies remain preserved.
 
 COM_50.P +0x0122 is closed BLOCKED: [0x122,0x1EE), 204 bytes, initializer signature in 31 COM overlays, parks 0. Journal and dated ledger agree. Stop Tier 3 template reviews unless new supplier/provenance evidence emerges.
 
-Review SRUN_A.P +0x5DC6 (46 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, table consumer and game-specific data flow.
+Review SRUN_A.P +0x60D4 (48 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, table consumer and game-specific data flow.
 
 ## Verified functions since the pilot
 
@@ -30,6 +30,7 @@ Review SRUN_A.P +0x5DC6 (46 bytes, Tier 1) after a shared-queue claim; verify th
 | main 68000 | SRUN_A.P +0x04BE | 70 | [srun_a_config_04be](src/units/srun_a_config_04be.asm) |
 | main 68000 | SRUN_A.P +0x18C4 | 76 | [srun_a_script_operand_18c4](src/units/srun_a_script_operand_18c4.asm) |
 | main 68000 | SRUN_A.P +0x55F6 | 46 | [srun_a_record_flags_55f6](src/units/srun_a_record_flags_55f6.asm) |
+| main 68000 | SRUN_A.P +0x5DC6 | 46 | [srun_a_record_setup_5dc6](src/units/srun_a_record_setup_5dc6.asm) |
 | main 68000 | SRUN_A.P +0x60A8 | 20 | [srun_a_pointer_handler_60a8](src/units/srun_a_pointer_handler_60a8.asm) |
 | main 68000 | SRUN_M.PRG +0x0220 | 184 | [srun_m_startup_init_0220](src/units/srun_m_startup_init_0220.asm) |
 | main 68000 | SRUN_M.PRG +0x0310 | 56 | [srun_m_ram_clear_0310](src/units/srun_m_ram_clear_0310.asm) |
@@ -60,6 +61,7 @@ The [2026-11-27 ledger](docs/pre-park-2026-11-27.md) records the attempts, the `
 | [AGENTS.md](AGENTS.md) | Agent entry point, hard rules and command list. | Project-wide instructions or public commands change. |
 | [README.md](README.md) | Human entry point and quickstart. | Setup or normal entry points change. |
 | [definitions.md](docs/definitions.md) | Authoritative definitions, budgets, model ladder, audit schema and decision history. | User direction, approved revisions or recorded assumptions change. |
+| [DISCOVERY.md](docs/DISCOVERY.md) | Indirect-pointer, indexed-dispatch and code-gap algorithms, conservative limits, consumer evidence and acceptance rules. | Update when discovery or its limitations change. |
 | [`FLAG_EVIDENCE.md`](docs/FLAG_EVIDENCE.md) | Byte evidence for assembler/compiler flags and encoding choices. | Add bounded experiments, selected flags, emitted-byte effects, and rejected alternatives whenever build flags change. |
 | [`HANDOFF.md`](docs/HANDOFF.md) | Current checkpoint, exact three-task queue, fixed paths, and active constraints. | Update after five substantive reviews, a MATCH, aggregate queue reconciliation, or a material path/blocker change; do not add a summary paragraph per DEDUP_SKIPPED. |
 | [`LAYOUT.md`](docs/LAYOUT.md) | Disc/filesystem geometry and bounded component/runtime layout. | Update when offsets, extents, span maps, padding, load addresses, or component boundaries are established or corrected. |

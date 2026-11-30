@@ -1,0 +1,87 @@
+# Candidate discovery beyond direct calls
+
+`python -m tools.build_function_queue` builds the direct-call inventory and
+then runs `tools.queue_discovery.augment_to_fixed_point`. Use
+`python -m tools.build_function_queue --check` to reproduce the saved result
+from the canonical ISO, inventory, manifest and reviewed ledger boundaries.
+`python -m tools.queue_discovery --check` checks an already enriched queue.
+The current counts and gates are in [STATUS.md](STATUS.md).
+
+## Address tables
+
+Scan both even longword alignments in all four core executables and all
+`COM_*.P` overlays. Main-CPU files require the verified copy header mapping
+them to `$00FF0000`; pointer values must lie in `$00FF0000..$00FFFFFF` and
+resolve inside the actual file. `SRUN_S.PRG` uses the independently established
+Sub Program-RAM base `$00010000`, with pointers below `$00014000`. Odd and
+out-of-image targets are rejected.
+
+A conservative run needs at least four pointers and four distinct targets.
+At least half of its distinct targets, and at least four, must have complete
+decoded CFG extents and complete instruction signatures. Only valid targets
+are promoted. Each entry retains table bounds, slot index and provisional
+target extent. A plausible address run can still contain data pointers; this
+is candidate evidence requiring manual confirmation of its consumer.
+
+Enrolled ranges and canonical hash-verified screened spans are excluded.
+Suspected vendor modules are never discovery inputs; they remain part of the
+46-file comparison corpus used for uniqueness and shared-template detection.
+
+## Indexed JMP/JSR tables
+
+Inspect instruction starts reached from file roots and discovered entries.
+For a direct PC-indexed or address-register-indexed JMP/JSR, recover a table
+only from a contiguous local ANDI mask and index scaling, with an established
+PC base or LEA base. Require fixed-width, complete BRA/JMP instruction slots
+whose destinations stay inside the file and outside the slots. An independent
+entry or branch that bypasses the mask invalidates the bound. Missing bounds,
+unknown writes, offset-table encodings and unsupported layouts remain
+explicitly unresolved; neighboring bytes are never guessed as destinations.
+
+The checked corpus has no qualifying direct indexed JMP/JSR instruction site.
+Its observed indirect consumers instead use indexed MOVEA to fetch an
+absolute pointer and then JMP through an address register. Those targets are
+harvested by the address-table scan above. For example:
+
+| Table in SRUN_A.P | Consumer evidence | Accepted handlers in this task |
+|---|---|---|
+| `[0x4F82,0x4FDE)` | `+0x1F8C/+0x1F9A` scale D0; indexed MOVEA loads A2; JMP (A2). The second path fetches a longword script operand. | `+0x5DC6`, `+0x60A8` |
+| `[0x5008,0x5028)` | `+0x5000` scales D0; `+0x5002` loads A1 from the PC-indexed table; `+0x5006` JMPs through A1. | `+0x55F6` |
+
+## Unclaimed core-code gaps
+
+For `SRUN_A.P`, `SRUN_M.PRG`, `SRUN_S.PRG` and `SRUN_X.P`, subtract enrolled
+ranges, screened ranges, qualified pointer-table bytes and complete queued
+CFG extents. Probe even offsets in the remaining intervals. Require a clean
+terminal CFG, a complete linear instruction signature and a plausible entry
+instruction. Current conservative limits are 24–2,048 bytes and at least six
+instructions. Score entry shape, a call/branch and extent length; retain
+stronger and longer disjoint candidates to suppress interior suffixes.
+
+Gap candidates are hypotheses, not established entries. A linear decode can
+be data or an interior instruction. Verify the entry, both branch paths, true
+terminator and surrounding data boundary before authoring. These heuristics
+do not claim to find every small routine, every table encoding or all code.
+
+## Ranking and acceptance
+
+Run queue dedup reconciliation and preview before selecting work. Exact
+aliases close only against direct canonical PARTIAL/BLOCKED anchors with
+complete CFG extents; no near-match or operand-variant skips. New candidate
+kinds participate in the existing exact-byte and aligned mnemonic/size
+signature ranking across all 46 hash-verified executable-bearing files.
+Tier 1 and Tier 2 sort ahead of Tier 3. Incomplete extents have no candidate
+hash/signature and remain Tier 3.
+
+Uniqueness and CFG validity do not establish ownership. The accepted handlers
+are classified as game-specific by inference from their local table consumer,
+record/script data path, distinct state writes and full-corpus uniqueness.
+External ownership symbols are unavailable; shared helper bodies and all
+unrelated bytes remain preserved. No new handler has runtime execution proof.
+
+Regression coverage is in `tests/test_queue_discovery.py` and
+`tests/test_queue_pipeline.py`: address mappings, invalid targets, enrollment
+exclusion, gap/table separation, bounded JMP/JSR slots, bypassed or missing
+bounds, invalid slot encodings, uniqueness order, authorized worker identity
+and final integrated gate receipts. See [definitions.md](definitions.md) for
+matching acceptance and the task-scoped model exception.

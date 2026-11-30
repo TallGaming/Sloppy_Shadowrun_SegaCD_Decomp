@@ -2,19 +2,19 @@
 
 ## Current checkpoint
 
-As of 2026-11-29, there are **27 total authored matches**: the historical 734-byte pilot plus 26 post-pilot units. Total authored coverage is 3,722 bytes.
+As of 2026-11-29, there are **28 total authored matches**: the historical 734-byte pilot plus 27 post-pilot units. Total authored coverage is 3,768 bytes.
 
-The static whole-disc gate passed for 27 assembled units, preserving 190,425,462 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `8a1a5050c0583091330199c589c05ca50f11c9bac63287ee0fe7fae649cd3ef1`. Runtime execution of the new handlers was not observed.
+The static whole-disc gate passed for 28 assembled units, preserving 190,425,416 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `730e0c67596acc49fe76bdfb5bdc070148b067cd6c7d1bd88daf63ee5da38e0d`. Runtime execution of the new handlers was not observed.
 
-The 6,108-entry candidate queue has 789 journal closures (691 DEDUP_SKIPPED, 20 MATCH, 51 BLOCKED, 27 PARTIAL), 0 active claims, and 5,291 selectable entries: 200 Tier 1, 17 Tier 2 and 5,074 Tier 3. These are candidates, not a complete-function denominator.
+The 6,107-entry candidate queue has 790 journal closures (691 DEDUP_SKIPPED, 21 MATCH, 51 BLOCKED, 27 PARTIAL), 0 active claims, and 5,290 selectable entries: 199 Tier 1, 17 Tier 2 and 5,074 Tier 3. These are candidates, not a complete-function denominator.
 
 COM_50.P +0x0122 is closed BLOCKED: [0x122,0x1EE), 204 bytes, initializer signature in 31 COM overlays, parks 0. Journal and dated ledger agree. Stop Tier 3 template reviews unless new supplier/provenance evidence emerges.
 
 ## Discovery checkpoint
 
-Discovery covers validated runtime pointer tables in all 44 game executables and terminal CFG candidates in unclaimed gaps of the four core executables: 203 plausible tables, 4,776 queued table targets and 392 code-gap entries. Bounded masked/scaled indexed JMP/JSR instruction-slot tables are supported; no qualifying indexed instruction site was found in this corpus. Unknown index bounds remain unresolved. Every candidate requires boundary and ownership review.
+Discovery covers validated runtime pointer tables in all 44 game executables and terminal CFG candidates in unclaimed gaps of the four core executables: 203 plausible tables, 4,775 queued table targets and 392 code-gap entries. Bounded masked/scaled indexed JMP/JSR instruction-slot tables are supported; no qualifying indexed instruction site was found in this corpus. Unknown index bounds remain unresolved. Every candidate requires boundary and ownership review.
 
-Current indirect-handler batch: +0x60A8 (20 bytes), +0x55F6 (46 bytes); 2 accepted units, 66 bytes. Game-specific classification is inferred from the local dispatch/data paths plus full-corpus uniqueness; no external symbols are available. Shared helper bodies remain preserved.
+Current indirect-handler batch: +0x60A8 (20 bytes), +0x55F6 (46 bytes), +0x5DC6 (46 bytes); 3 accepted units, 112 bytes. Game-specific classification is inferred from the local dispatch/data paths plus full-corpus uniqueness; no external symbols are available. Shared helper bodies remain preserved.
 
 User-authorized model exception for this task: current Codex lead, with the 10-minute matching cap and actual identity recorded under definitions revision 6.
 
@@ -47,7 +47,7 @@ These 19 exact body hashes summarize the screened shared offsets. They identify 
 
 ## Next three tasks
 
-1. Review SRUN_A.P +0x5DC6 (46 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, table consumer and game-specific data flow.
+1. Review SRUN_A.P +0x60D4 (48 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, table consumer and game-specific data flow.
 2. Continue new Tier 1/Tier 2 candidates; preserve shared routines and record every attempt. Checkpoint immediately on MATCH.
 3. Keep runtime execution and vendor attribution separate; complete the requested 3–5-function batch with full doctor/static gates and verified full-history bundles.
 
