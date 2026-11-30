@@ -4,17 +4,17 @@ Start with [the authoritative matching procedure](docs/definitions.md), check th
 
 ## Current matching checkpoint
 
-There are **52 total authored matches**: the historical 734-byte pilot plus 51 post-pilot units. Total authored coverage is 5,528 bytes.
+There are **53 total authored matches**: the historical 734-byte pilot plus 52 post-pilot units. Total authored coverage is 5,578 bytes.
 
-The static whole-disc gate passed for 52 assembled units, preserving 190,423,656 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `5473382b8b3bd88da46b184f48bbdd8c62e536ac4744cc133980992c73e59aae`. Runtime execution of the new functions remains unobserved.
+The static whole-disc gate passed for 53 assembled units, preserving 190,423,606 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `63dffa0b27065bdcb9312102ed83d256681c4da7277b46618d34b1c7c148ab5d`. Runtime execution of the new functions remains unobserved.
 
-Overnight continuation from the 29-unit checkpoint: 23 additional matched functions, 1712 bytes. Latest accepted units: SRUN_A.P +0x607E (42 bytes), SRUN_A.P +0x53A8 (48 bytes), SRUN_A.P +0x7F68 (48 bytes), SRUN_A.P +0x717E (30 bytes), SRUN_A.P +0x5C26 (34 bytes), SRUN_A.P +0xA69E (42 bytes), SRUN_A.P +0x1346 (48 bytes), SRUN_A.P +0x5BDA (50 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
+Overnight continuation from the 29-unit checkpoint: 24 additional matched functions, 1762 bytes. Latest accepted units: SRUN_A.P +0x53A8 (48 bytes), SRUN_A.P +0x7F68 (48 bytes), SRUN_A.P +0x717E (30 bytes), SRUN_A.P +0x5C26 (34 bytes), SRUN_A.P +0xA69E (42 bytes), SRUN_A.P +0x1346 (48 bytes), SRUN_A.P +0x5BDA (50 bytes), SRUN_A.P +0x5C7C (50 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
 
-The 5,919-entry candidate queue has 821 journal closures (691 DEDUP_SKIPPED, 45 MATCH, 58 BLOCKED, 27 PARTIAL), 0 active claims, and 5,101 selectable entries: 99 Tier 1, 10 Tier 2 and 4,992 Tier 3. These are candidates, not a complete-function denominator.
+The 5,918-entry candidate queue has 822 journal closures (691 DEDUP_SKIPPED, 46 MATCH, 58 BLOCKED, 27 PARTIAL), 0 active claims, and 5,100 selectable entries: 98 Tier 1, 10 Tier 2 and 4,992 Tier 3. These are candidates, not a complete-function denominator.
 
 Tier 3 multi-overlay templates remain preserved unless materially new supplier/provenance evidence emerges. MSCDM.BIN and MSCDS.BIN remain comparison-only. COM_50.P +0x122 stays BLOCKED at zero parks; no template source reconstruction is authorized.
 
-Review SRUN_A.P +0x5C7C (50 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, entry/consumer and game-specific data flow.
+Review SRUN_A.P +0x664E (50 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, entry/consumer and game-specific data flow.
 
 ## Verified functions since the pilot
 
@@ -37,6 +37,7 @@ Review SRUN_A.P +0x5C7C (50 bytes, Tier 1) after a shared-queue claim; verify th
 | main 68000 | SRUN_A.P +0x55F6 | 46 | [srun_a_record_flags_55f6](src/units/srun_a_record_flags_55f6.asm) |
 | main 68000 | SRUN_A.P +0x5BDA | 50 | [srun_a_input_state_tail_handler_5bda](src/units/srun_a_input_state_tail_handler_5bda.asm) |
 | main 68000 | SRUN_A.P +0x5C26 | 34 | [srun_a_object_resource_queue_5c26](src/units/srun_a_object_resource_queue_5c26.asm) |
+| main 68000 | SRUN_A.P +0x5C7C | 50 | [srun_a_decimal_glyph_field_transfer_5c7c](src/units/srun_a_decimal_glyph_field_transfer_5c7c.asm) |
 | main 68000 | SRUN_A.P +0x5CC8 | 50 | [srun_a_record_fields_5cc8](src/units/srun_a_record_fields_5cc8.asm) |
 | main 68000 | SRUN_A.P +0x5DC6 | 46 | [srun_a_record_setup_5dc6](src/units/srun_a_record_setup_5dc6.asm) |
 | main 68000 | SRUN_A.P +0x5F56 | 56 | [srun_a_table_operand_5f56](src/units/srun_a_table_operand_5f56.asm) |
