@@ -706,6 +706,13 @@
       "file": "SRUN_S.PRG",
       "start": "0x167e",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x70a",
+      "evidence": "src/units/srun_s_display_mode_builder_0618.asm",
+      "file": "SRUN_S.PRG",
+      "start": "0x618",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -1252,10 +1259,10 @@
         "uncovered_intervals": 70
       },
       "SRUN_S.PRG": {
-        "candidate_entries_added": 1,
-        "even_offsets_scanned": 7094,
-        "uncovered_bytes": 14190,
-        "uncovered_intervals": 14
+        "candidate_entries_added": 0,
+        "even_offsets_scanned": 6973,
+        "uncovered_bytes": 13948,
+        "uncovered_intervals": 15
       },
       "SRUN_X.P": {
         "candidate_entries_added": 37,
@@ -1265,7 +1272,7 @@
       }
     },
     "indexed_dispatch_sites": [],
-    "new_gap_candidates": 127,
+    "new_gap_candidates": 126,
     "new_pointer_candidates": 4805,
     "pointer_tables": [
       {
@@ -56543,17 +56550,6 @@
       "first_instruction": "lea",
       "kind": "unclaimed_code_gap",
       "offset": "0x8066",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x53A,0x7CA); clean terminal CFG [0x618,0x70A), 242 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_S.PRG",
-      "first_instruction": "cmpi",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x618",
       "ownership": "unknown",
       "priority": 60
     },
