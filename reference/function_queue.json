@@ -237,6 +237,13 @@
       "file": "SRUN_A.P",
       "start": "0x5fce",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x61dc",
+      "evidence": "src/units/srun_a_paired_words_618c.asm",
+      "file": "SRUN_A.P",
+      "start": "0x618c",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -797,7 +804,7 @@
     },
     "indexed_dispatch_sites": [],
     "new_gap_candidates": 392,
-    "new_pointer_candidates": 4769,
+    "new_pointer_candidates": 4768,
     "pointer_tables": [
       {
         "end_exclusive": "0x550",
@@ -2628,7 +2635,7 @@
       }
     ],
     "schema_version": 1,
-    "validated_pointer_targets": 5055
+    "validated_pointer_targets": 5054
   },
   "limitations": [
     "identical bytes across overlays are reuse evidence only",
@@ -54082,17 +54089,6 @@
       "first_instruction": "lea.l",
       "kind": "indirect_table_target",
       "offset": "0x6156",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "validated 32-bit runtime pointer table SRUN_A.P:[0x4F82,0x4FDE) entry 10/23; target CFG [0x618C,0x61DC)"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "lea.l",
-      "kind": "indirect_table_target",
-      "offset": "0x618C",
       "ownership": "unknown",
       "priority": 60
     },
