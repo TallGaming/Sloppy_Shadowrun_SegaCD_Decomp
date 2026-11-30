@@ -124,6 +124,29 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7"
     },
+    "COM_10.P:[0x2A,extent-pending)": {
+      "approach": "Read-only CFG from the verified post-copy entry, entry/copy mapping, branch/call targets, known COM shared skeleton, and matched ranges; no decompilation or source reconstruction for suspected shared overlay code.",
+      "at": "2026-11-29T19:31:02-05:00",
+      "attempt_id": "20261129-com10-002a-luna-medium-01",
+      "canonical_target_sha256": "ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6c0b6cadd90e96b2",
+      "claimed_at": "2026-11-29T19:28:57-05:00",
+      "dedup_key": "2e5cc11a5dd5308c7f3db1f9b26c984499059c260851949fa4b1d0ba658101a2",
+      "event": "CLOSE",
+      "evidence": "Verified +4 copy header tail-jumps to runtime 0xFF002A. CFG from +0x2A is incomplete; conservative reachable prefix [0x2A,0xDE), no hash/signature. It loops through state code from +0x44 back to +0x44, calls known starts +0x102/+0x122/+0x224 and shared helpers +0x2F7C/+0xDE/+0x15AA/+0x3B7E/+0x3784/+0x3B40 plus 0xFF9004, and dispatches via BRA to +0x2D1A beyond next known entry +0x102. The shared COM_10\u2013COM_41 skeleton has exact bodies at +0x102/+0x122/+0x224; a contiguous range covering the remote dispatcher would cross these entries. No accepted matched span overlaps prefix, but no bounded root function is established. Preserve and do not decompile suspected shared COM code; retry when authoritative block/function boundaries and attributable ownership are available.",
+      "evidence_digest": "b577170fce3609fdffa4bf821f10c3229fd815f8b1230242fad06059bdeaddac",
+      "function_id": "COM_10.P:[0x2A,extent-pending)",
+      "hypothesis": "Establish whether the COM_10 post-copy entry has a separable bounded handler or is a shared overlay startup/dispatcher requiring byte preservation.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "tallgaming",
+      "parks": 0,
+      "receipt_sha256": "cbc6d9729cdf4b11943cc484d548556b9be43219a6f1ba4c72b21dffa5f22226",
+      "result": "BLOCKED",
+      "toolchain": "python queue metadata; capstone 5.0.7 candidate CFG inventory"
+    },
     "COM_10.P:[0x2D12,extent-pending)": {
       "approach": "claim provisional [0x2D12,0x2E54); decode through all branch paths and returns; confirm caller +0xE; hash true extent and compare exact bytes/full aligned instruction-size signature across inventory-verified modules; resolve ownership without decompiling suspected library code",
       "at": "2026-11-28T15:39:56-05:00",
@@ -21890,6 +21913,29 @@
       "result": "MATCH",
       "toolchain": "Capstone 5.0.7; vasm 1.9a; inventory-verified canonical bytes"
     },
+    "SRUN_X.P:[0x2A,extent-pending)": {
+      "approach": "Bounded read-only CFG from the verified post-copy entry, load/runtime mapping, calls and data references, exits, known entry boundaries, and matched-span audit; compare the SRUN_M dispatcher only as a module-specific analogue, without repeating its conclusions.",
+      "at": "2026-11-29T19:28:14-05:00",
+      "attempt_id": "20261129-srun-x-002a-luna-medium-01",
+      "canonical_target_sha256": "ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6c0b6cadd90e96b2",
+      "claimed_at": "2026-11-29T19:25:45-05:00",
+      "dedup_key": "745f85b993d9465e77b4a4eb01eef30dc53c148160115a406e82ef04e4f22c50",
+      "event": "CLOSE",
+      "evidence": "Verified +4 copy header tail-jumps to runtime 0xFF002A (main overlay base 0xFF0000). decoded_cfg_extent(+0x2A) remains incomplete; conservative decoded prefix ends +0x118 with no candidate hash/signature. This is a startup/state dispatcher, not one bounded function: calls matched +0x1A6 at +0x30 and +0x1D8 at +0x3C, and unverified +0x2A36/+0x31B8; dispatch loop starts +0x50. Branches route to +0x92/+0xAC/+0xDC and back to +0x50; selected branches BRA to out-of-line +0x27D4 beyond known entry +0x1A6. +0x27D4 is a polling/table path after stub +0x27CC, so the CFG crosses disjoint blocks and known entry boundaries. Prefix [0x2A,0x118) overlaps no matched span; a single contiguous extent including the remote path would engulf matched entries. Preserve bytes; retry only with an authoritative function/block map or symbols separating dispatcher and handlers.",
+      "evidence_digest": "48f5e7b669bc85c03cb203e866e3f1a5d711a2bd8ad586f8748ec7b766bb2774",
+      "function_id": "SRUN_X.P:[0x2A,extent-pending)",
+      "hypothesis": "Trace the SRUN_X post-copy entry and determine whether a complete standalone game-authored function extent can be separated from its startup/dispatch flow.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "tallgaming",
+      "parks": 0,
+      "receipt_sha256": "cbc6d9729cdf4b11943cc484d548556b9be43219a6f1ba4c72b21dffa5f22226",
+      "result": "BLOCKED",
+      "toolchain": "python queue metadata; capstone 5.0.7 candidate CFG inventory"
+    },
     "SRUN_X.P:[0x2A36,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
       "at": "2026-11-29T18:16:31-05:00",
@@ -22079,6 +22125,75 @@
       "source_result": "BLOCKED",
       "source_start": 24688,
       "toolchain": "Python hashlib; verified inventory bytes"
+    },
+    "SRUN_X.P:[0x3202,extent-pending)": {
+      "approach": "Bounded CFG and three-caller/data-reference review, exact-byte and full aligned-signature distributions, counterparts and matched-range boundaries; only reconstruct source if ownership is supported.",
+      "at": "2026-11-29T19:21:46-05:00",
+      "attempt_id": "20261129-srun-x-3202-luna-medium-01",
+      "canonical_target_sha256": "7c88dc25321f1b4755ba485ab6ec5bb63d0fd43bd94beb43ecacb8d595fdd465",
+      "claimed_at": "2026-11-29T19:20:12-05:00",
+      "dedup_key": "3478f6a4230f11e2e558ff6a864efb34ab24b74251e72e041f0a365c1d6ef917",
+      "event": "CLOSE",
+      "evidence": "Confirmed complete CFG [0x3202,0x321C), 26 bytes, SHA-256 7c88dc25321f1b4755ba485ab6ec5bb63d0fd43bd94beb43ecacb8d595fdd465: BCLR bit 1 at $A12003, poll same bit, CLR.W $200000, RTS. This is a generic Word-RAM/control-register release-and-clear helper. Callers +0x298 and +0x2C8 are inside matched startup command setup [0x0298,0x0302); +0x321C calls it before polling $A1200F. Local use does not prove authorship. Exact bytes and full signature recur in 35 files (32 COM plus SRUN_A +0x4A90, SRUN_M +0x609E, SRUN_X). No overlap with enrolled ranges. Preserve canonical bytes; retry only with attributable provenance or evidence distinguishing game-specific behavior from shared Word-RAM runtime.",
+      "evidence_digest": "7c88dc25321f1b4755ba485ab6ec5bb63d0fd43bd94beb43ecacb8d595fdd465",
+      "function_id": "SRUN_X.P:[0x3202,extent-pending)",
+      "hypothesis": "Determine whether the byte-unique-in-file 26-byte subroutine contains game-specific logic or is a shared overlay bit-operation helper.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "tallgaming",
+      "parks": 0,
+      "receipt_sha256": "cbc6d9729cdf4b11943cc484d548556b9be43219a6f1ba4c72b21dffa5f22226",
+      "result": "BLOCKED",
+      "toolchain": "python queue metadata; capstone 5.0.7 candidate CFG inventory"
+    },
+    "SRUN_X.P:[0x321C,extent-pending)": {
+      "approach": "Bounded read-only CFG, call-site and data-reference review, exact/signature recurrence and neighboring helper analysis; check matched ranges and ownership evidence, without source reconstruction absent game authorship.",
+      "at": "2026-11-29T19:23:26-05:00",
+      "attempt_id": "20261129-srun-x-321c-luna-medium-01",
+      "canonical_target_sha256": "9ac30747686d5426f483caf7c3dddfafb7fb2cc57675863f541e4035f1776036",
+      "claimed_at": "2026-11-29T19:22:23-05:00",
+      "dedup_key": "b746c03bcafbb00f96f51d12def95bc0af8efaa853b7c6a0e66ee3742e8785c8",
+      "event": "CLOSE",
+      "evidence": "Confirmed complete 14-byte CFG [0x321C,0x322A), SHA-256 9ac30747686d5426f483caf7c3dddfafb7fb2cc57675863f541e4035f1776036. It BSRs the blocked shared Word-RAM helper +0x3202, polls bit 0 at $A1200F, then RTS. Callers +0x214/+0x244 are inside matched session init [0x1D8,0x298); each follows BSET #0,$200000 and precedes BSR +0x322A. This demonstrates local synchronization use, not authorship. Exact bytes recur in 35 files (32 COM plus SRUN_A +0x4AAA and SRUN_M +0x60B8); the aligned signature recurs in 43 files. No other data references or game-specific data. No overlap with matched spans. Preserve bytes; retry only with attributable provenance or runtime evidence distinguishing game-authored code from shared Word-RAM support.",
+      "evidence_digest": "9ac30747686d5426f483caf7c3dddfafb7fb2cc57675863f541e4035f1776036",
+      "function_id": "SRUN_X.P:[0x321C,extent-pending)",
+      "hypothesis": "Determine whether the adjacent follow-up routine shares a common hardware/runtime role or contains game-specific behavior.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "tallgaming",
+      "parks": 0,
+      "receipt_sha256": "cbc6d9729cdf4b11943cc484d548556b9be43219a6f1ba4c72b21dffa5f22226",
+      "result": "BLOCKED",
+      "toolchain": "python queue metadata; capstone 5.0.7 candidate CFG inventory"
+    },
+    "SRUN_X.P:[0x322A,extent-pending)": {
+      "approach": "Bounded read-only CFG/caller/data-reference review, exact and signature recurrence, relationship to adjacent SRUN_X helpers and matched units; no reconstruction without ownership evidence.",
+      "at": "2026-11-29T19:25:04-05:00",
+      "attempt_id": "20261129-srun-x-322a-luna-medium-01",
+      "canonical_target_sha256": "a024b117fb9e7eab215b0ea544ea757f6bcb9e800f7610aada06062260aa2f82",
+      "claimed_at": "2026-11-29T19:24:03-05:00",
+      "dedup_key": "144c39d521a1149585751feeb75a552949b21732e549564ea45cbbe1616a6b5e",
+      "event": "CLOSE",
+      "evidence": "Confirmed complete 12-byte CFG [0x322A,0x3236), SHA-256 a024b117fb9e7eab215b0ea544ea757f6bcb9e800f7610aada06062260aa2f82: BTST.B #0,$A1200F; BNE wait; RTS. It only polls the communication/status bit. Callers +0x218/+0x248 are inside matched session init [0x1D8,0x298), following calls to +0x321C; local handshake use does not prove authorship. Exact bytes occur in 43 files / 78 occurrences; aligned BTST.B/BNE.B/RTS signature occurs 371 times across 44 files (40 COM). Peer at SRUN_X +0x2974. No data operands beyond $A1200F and no overlap with matched spans. Adjacent +0x3202/+0x321C are BLOCKED shared Word-RAM helpers. Generic inter-CPU synchronization; preserve and retry only with attribution or differentiated game-specific evidence.",
+      "evidence_digest": "a024b117fb9e7eab215b0ea544ea757f6bcb9e800f7610aada06062260aa2f82",
+      "function_id": "SRUN_X.P:[0x322A,extent-pending)",
+      "hypothesis": "Determine whether this called hardware-status poll has any game-specific role or is repeated shared overlay hardware support.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "owner": "tallgaming",
+      "parks": 0,
+      "receipt_sha256": "cbc6d9729cdf4b11943cc484d548556b9be43219a6f1ba4c72b21dffa5f22226",
+      "result": "BLOCKED",
+      "toolchain": "python queue metadata; capstone 5.0.7 candidate CFG inventory"
     },
     "SRUN_X.P:[0x323E,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
