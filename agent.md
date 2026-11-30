@@ -4,17 +4,17 @@ Start with [the authoritative matching procedure](docs/definitions.md), check th
 
 ## Current matching checkpoint
 
-There are **110 total authored matches**: the historical 734-byte pilot plus 109 post-pilot units. Total authored coverage is 11,758 bytes.
+There are **111 total authored matches**: the historical 734-byte pilot plus 110 post-pilot units. Total authored coverage is 11,828 bytes.
 
-The static whole-disc gate passed for 110 assembled units, preserving 190,417,426 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `01de6181384d6da26ed577ef3312ec453c691d792f9f2c2f6dca48ec5abea242`. Runtime execution of the new functions remains unobserved.
+The static whole-disc gate passed for 111 assembled units, preserving 190,417,356 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `006f6c7d9092b21f8cc036f6f95795ec2c72041720cb7261b2ba07ff3ada74c2`. Runtime execution of the new functions remains unobserved.
 
-Overnight continuation from the 29-unit checkpoint: 81 additional matched functions, 7942 bytes. Latest accepted units: SRUN_X.P +0x1A8A (62 bytes), SRUN_X.P +0x1F1E (130 bytes), SRUN_X.P +0x3866 (28 bytes), SRUN_X.P +0x376C (32 bytes), SRUN_X.P +0x34FA (50 bytes), SRUN_X.P +0x3830 (54 bytes), SRUN_X.P +0x38FE (58 bytes), SRUN_X.P +0x378C (68 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
+Overnight continuation from the 29-unit checkpoint: 82 additional matched functions, 8012 bytes. Latest accepted units: SRUN_X.P +0x1F1E (130 bytes), SRUN_X.P +0x3866 (28 bytes), SRUN_X.P +0x376C (32 bytes), SRUN_X.P +0x34FA (50 bytes), SRUN_X.P +0x3830 (54 bytes), SRUN_X.P +0x38FE (58 bytes), SRUN_X.P +0x378C (68 bytes), SRUN_X.P +0x3BFA (70 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
 
-The 5,870-entry candidate queue has 884 journal closures (691 DEDUP_SKIPPED, 103 MATCH, 63 BLOCKED, 27 PARTIAL), 0 active claims, and 5,052 selectable entries: 44 Tier 1, 11 Tier 2 and 4,997 Tier 3. These are candidates, not a complete-function denominator.
+The 5,869-entry candidate queue has 885 journal closures (691 DEDUP_SKIPPED, 104 MATCH, 63 BLOCKED, 27 PARTIAL), 0 active claims, and 5,051 selectable entries: 43 Tier 1, 11 Tier 2 and 4,997 Tier 3. These are candidates, not a complete-function denominator.
 
 Tier 3 multi-overlay templates remain preserved unless materially new supplier/provenance evidence emerges. MSCDM.BIN and MSCDS.BIN remain comparison-only. COM_50.P +0x122 stays BLOCKED at zero parks; no template source reconstruction is authorized.
 
-Review SRUN_X.P +0x3BFA (70 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, entry/consumer and game-specific data flow.
+Review SRUN_X.P +0x48E (84 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, entry/consumer and game-specific data flow.
 
 ## Verified functions since the pilot
 
@@ -129,6 +129,7 @@ Review SRUN_X.P +0x3BFA (70 bytes, Tier 1) after a shared-queue claim; verify th
 | main 68000 | SRUN_X.P +0x3830 | 54 | [srun_x_state_table_record_load_3830](src/units/srun_x_state_table_record_load_3830.asm) |
 | main 68000 | SRUN_X.P +0x3866 | 28 | [srun_x_selected_record_dispatch_3866](src/units/srun_x_selected_record_dispatch_3866.asm) |
 | main 68000 | SRUN_X.P +0x38FE | 58 | [srun_x_state_random_callback_gate_38fe](src/units/srun_x_state_random_callback_gate_38fe.asm) |
+| main 68000 | SRUN_X.P +0x3BFA | 70 | [srun_x_scene_buffer_record_transfer_3bfa](src/units/srun_x_scene_buffer_record_transfer_3bfa.asm) |
 
 `SRUN_S.PRG` is the Sub-CPU 68000 program at Sub Program-RAM base `$010000` (headerless PRG), not `$000000`: a bounded GX trace observed the exact 16 KiB image at `$010000` after the core's 16-bit word swap and entered there at frame 892. The image accesses Sub-CPU gate-array registers `$FF8000-$FF81FF` and Program-RAM routines `$5F10/$5F22/$5F3A`, and has no main-CPU relocation header. The other enrolled modules are main 68000 at `$00FF0000`; they access `$A1200E` and carry the copy header. The same trace reached `$010314` at frame 1091 and `$0112D2` at frame 18895; the `$0113A6` cold-path tile expander was not reached and remains runtime-unobserved. Low-base `$000314`/`$0013A6` hits are bootstrap code, not SRUN_S.
 
