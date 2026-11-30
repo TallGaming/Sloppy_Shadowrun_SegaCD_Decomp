@@ -923,6 +923,13 @@
       "file": "SRUN_A.P",
       "start": "0x799a",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0xad2a",
+      "evidence": "src/units/srun_a_callback_continuation_advance_ad04.asm",
+      "file": "SRUN_A.P",
+      "start": "0xad04",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -1486,8 +1493,8 @@
       "files": 44,
       "function_entries": 21479,
       "merged_existing_candidates": 852,
-      "new_queue_candidates": 20475,
-      "skipped_accepted_overlap": 152
+      "new_queue_candidates": 20474,
+      "skipped_accepted_overlap": 153
     },
     "indexed_dispatch_sites": [],
     "new_gap_candidates": 58,
@@ -385745,24 +385752,6 @@
       },
       "kind": "ghidra_function",
       "offset": "0xA804",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0xAD04,0xAD2A); incoming XREFs=1; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "movem.l",
-      "ghidra": {
-        "file_end": "0xAD2A",
-        "function_name": "FUN_00ffad04",
-        "incoming_xref_count": 1,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0xAD04",
       "ownership": "unknown",
       "priority": 60
     },
