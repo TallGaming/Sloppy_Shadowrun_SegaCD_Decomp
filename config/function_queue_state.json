@@ -21275,6 +21275,35 @@
       "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
     },
+    "SRUN_A.P:[0x7E28,extent-pending)": {
+      "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",
+      "at": "2026-11-29T23:12:50-05:00",
+      "attempt_id": "20261129-srun-a-7e28-codex-01",
+      "canonical_target_sha256": "588a5513033afe8bce2dbca970e21743d53fb5c819b37b92bd97714bbb1de829",
+      "claimed_at": "2026-11-29T23:10:38-05:00",
+      "dedup_key": "62248498109b88a67efb9c35b42cb383f33161e71e621da7a4516225f91dc0fd",
+      "event": "CLOSE",
+      "evidence": "BOUNDARY / provenance: candidate +0x7E28 is inside the complete 52-byte helper body [0x7E1E,0x7E52). The helper entry +0x7E1E is directly called by BSR.W at +0x7DF0; +0x7E28 follows the helper\u2019s BSR.W at +0x7E24 as ordinary fallthrough and has no independent direct-call or table root. It writes a hardware port as one internal block of the helper. No source, manifest enrollment, helper reconstruction, or ownership claim. Retry trigger: discover an independent entry for +0x7E28 or new complete-boundary evidence separating it from +0x7E1E; otherwise retain the whole helper for provenance review. Recheck with python -m tools.build_function_queue --check and inspect direct callers.",
+      "evidence_digest": "1d7e6660912a56142deaed9855da285c860acd944435c122acb7b6d96bff460c",
+      "function_id": "SRUN_A.P:[0x7E28,extent-pending)",
+      "hypothesis": "A newly discovered unique CFG can be established as game-specific from its dispatch and local data flow.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session setting not exposed",
+        "model": "Codex lead / current session (model ID not exposed)"
+      },
+      "owner": "codex-lead",
+      "parks": 0,
+      "receipt_sha256": "19a501e3737a066df0c726307a83479da41b80a82cf4317ce49a63909711553f",
+      "result": "BLOCKED",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
+    },
     "SRUN_A.P:[0x7EC8,extent-pending)": {
       "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",
       "at": "2026-11-29T22:09:00-05:00",
