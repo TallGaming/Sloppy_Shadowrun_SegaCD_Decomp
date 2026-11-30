@@ -4,17 +4,17 @@ Start with [the authoritative matching procedure](docs/definitions.md), check th
 
 ## Current matching checkpoint
 
-There are **112 total authored matches**: the historical 734-byte pilot plus 111 post-pilot units. Total authored coverage is 11,912 bytes.
+There are **113 total authored matches**: the historical 734-byte pilot plus 112 post-pilot units. Total authored coverage is 11,998 bytes.
 
-The static whole-disc gate passed for 112 assembled units, preserving 190,417,272 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `238da323044a0e63f71f2ebef7d2dd106c0c03720086875165cff83a19f059df`. Runtime execution of the new functions remains unobserved.
+The static whole-disc gate passed for 113 assembled units, preserving 190,417,186 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `ab65631d3e04fdd8936e12cf377b80a7ee0f3d05bef543dad2daa02e08fb7cec`. Runtime execution of the new functions remains unobserved.
 
-Overnight continuation from the 29-unit checkpoint: 83 additional matched functions, 8096 bytes. Latest accepted units: SRUN_X.P +0x3866 (28 bytes), SRUN_X.P +0x376C (32 bytes), SRUN_X.P +0x34FA (50 bytes), SRUN_X.P +0x3830 (54 bytes), SRUN_X.P +0x38FE (58 bytes), SRUN_X.P +0x378C (68 bytes), SRUN_X.P +0x3BFA (70 bytes), SRUN_X.P +0x48E (84 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
+Overnight continuation from the 29-unit checkpoint: 84 additional matched functions, 8182 bytes. Latest accepted units: SRUN_X.P +0x376C (32 bytes), SRUN_X.P +0x34FA (50 bytes), SRUN_X.P +0x3830 (54 bytes), SRUN_X.P +0x38FE (58 bytes), SRUN_X.P +0x378C (68 bytes), SRUN_X.P +0x3BFA (70 bytes), SRUN_X.P +0x48E (84 bytes), SRUN_X.P +0x3494 (86 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
 
-The 5,868-entry candidate queue has 886 journal closures (691 DEDUP_SKIPPED, 105 MATCH, 63 BLOCKED, 27 PARTIAL), 0 active claims, and 5,050 selectable entries: 42 Tier 1, 11 Tier 2 and 4,997 Tier 3. These are candidates, not a complete-function denominator.
+The 5,867-entry candidate queue has 887 journal closures (691 DEDUP_SKIPPED, 106 MATCH, 63 BLOCKED, 27 PARTIAL), 0 active claims, and 5,049 selectable entries: 41 Tier 1, 11 Tier 2 and 4,997 Tier 3. These are candidates, not a complete-function denominator.
 
 Tier 3 multi-overlay templates remain preserved unless materially new supplier/provenance evidence emerges. MSCDM.BIN and MSCDS.BIN remain comparison-only. COM_50.P +0x122 stays BLOCKED at zero parks; no template source reconstruction is authorized.
 
-Review SRUN_X.P +0x3494 (86 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, entry/consumer and game-specific data flow.
+Review SRUN_X.P +0x3A6E (94 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, entry/consumer and game-specific data flow.
 
 ## Verified functions since the pilot
 
@@ -124,6 +124,7 @@ Review SRUN_X.P +0x3494 (86 bytes, Tier 1) after a shared-queue claim; verify th
 | main 68000 | SRUN_X.P +0x048E | 84 | [srun_x_vblank_vdp_state_update_048e](src/units/srun_x_vblank_vdp_state_update_048e.asm) |
 | main 68000 | SRUN_X.P +0x1A8A | 62 | [srun_x_mailbox_script_command_1a8a](src/units/srun_x_mailbox_script_command_1a8a.asm) |
 | main 68000 | SRUN_X.P +0x1F1E | 130 | [srun_x_script_record_handler_1f1e](src/units/srun_x_script_record_handler_1f1e.asm) |
+| main 68000 | SRUN_X.P +0x3494 | 86 | [srun_x_state_stream_task_setup_3494](src/units/srun_x_state_stream_task_setup_3494.asm) |
 | main 68000 | SRUN_X.P +0x34FA | 50 | [srun_x_state_callback_enqueue_34fa](src/units/srun_x_state_callback_enqueue_34fa.asm) |
 | main 68000 | SRUN_X.P +0x376C | 32 | [srun_x_script_transition_dispatch_376c](src/units/srun_x_script_transition_dispatch_376c.asm) |
 | main 68000 | SRUN_X.P +0x378C | 68 | [srun_x_script_queue_record_378c](src/units/srun_x_script_queue_record_378c.asm) |

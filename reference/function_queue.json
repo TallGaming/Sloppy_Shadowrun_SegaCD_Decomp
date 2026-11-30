@@ -783,6 +783,13 @@
       "file": "SRUN_X.P",
       "start": "0x48e",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x34ea",
+      "evidence": "src/units/srun_x_state_stream_task_setup_3494.asm",
+      "file": "SRUN_X.P",
+      "start": "0x3494",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -1335,14 +1342,14 @@
         "uncovered_intervals": 15
       },
       "SRUN_X.P": {
-        "candidate_entries_added": 37,
-        "even_offsets_scanned": 20707,
-        "uncovered_bytes": 41524,
+        "candidate_entries_added": 36,
+        "even_offsets_scanned": 20656,
+        "uncovered_bytes": 41438,
         "uncovered_intervals": 42
       }
     },
     "indexed_dispatch_sites": [],
-    "new_gap_candidates": 126,
+    "new_gap_candidates": 125,
     "new_pointer_candidates": 4802,
     "pointer_tables": [
       {
@@ -57606,7 +57613,7 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x2396,0x27CC); clean terminal CFG [0x2456,0x2480), 42 bytes; repeated direct-call root with 2 aligned call sites +0x34A6, +0x375A; heuristic candidate, boundary and ownership need review"
+        "unclaimed gap [0x2396,0x27CC); clean terminal CFG [0x2456,0x2480), 42 bytes; heuristic candidate, boundary and ownership need review"
       ],
       "file": "SRUN_X.P",
       "first_instruction": "movem",
@@ -57733,17 +57740,6 @@
       "first_instruction": "movem",
       "kind": "unclaimed_code_gap",
       "offset": "0x3078",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x3494,0x34FA); clean terminal CFG [0x3494,0x34EA), 86 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_X.P",
-      "first_instruction": "lea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x3494",
       "ownership": "unknown",
       "priority": 60
     },
