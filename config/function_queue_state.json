@@ -22323,6 +22323,37 @@
       "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
     },
+    "SRUN_A.P:[0xADBE,extent-pending)": {
+      "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",
+      "at": "2026-11-30T02:16:42-05:00",
+      "attempt_id": "20261130-srun-a-adbe-codex-01",
+      "baseline_receipt_sha256": "52db1b32fff0704dc94adf1f3a88614db25b8fa5bca47f04de016bf415aa0b48",
+      "canonical_target_sha256": "19031c22578d4e66762e7cce28f7d3dd13bdf402a62f8713210cc1386c52ae05",
+      "claimed_at": "2026-11-30T02:13:52-05:00",
+      "dedup_key": "1ed528ea20a26d398dd5c12ba234bcc753e5b144dbac7fbbc526f8b7de0bddcf",
+      "event": "CLOSE",
+      "evidence": "Complete 188-byte CFG [0xADBE,0xAE7A), SHA-256 19031c22578d4e66762e7cce28f7d3dd13bdf402a62f8713210cc1386c52ae05. The direct caller at +0xABFE first loads A1=$FFAF40. This entry pops and saves the caller continuation in A0+$38, saves stream start/current pointers in A0+$34/$3C, initializes the buffer pointer at $00237840, and calls preserved helper +0xAE7A. Ordinary bytes from the stream become $A001-based words in the glyph buffer and pass through existing display helpers. Token $26 calls the preserved page-copy helper +0xAE92 and resets the buffer pointer; token $21 restarts from the saved stream start; token $25 jumps through the saved continuation. The local stream pointer, buffer, callback contract and caller establish a game-specific text path without assigning token or text meanings. Helpers remain outside the source. Exact bytes and the complete aligned instruction signature each occur once across 46 hash-verified executable-bearing files. Pinned vasm source reproduces the canonical 188-byte slice; static whole-disc gate passed for 70 assembled units with non-target bytes preserved. Runtime remains unobserved. Exact bytes and complete aligned signature each occur once across 46 hash-verified files. Game-specific ownership is inferred from the reviewed local dispatch/data path; helper bodies remain unauthored. Pinned vasm and canonical static gate passed 70 units, 7060 authored bytes; ISO ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Runtime unobserved.",
+      "evidence_digest": "54e811e73be77b4754d44f663646ae0b834634804fadeaeb2dbf5043258d49e2",
+      "function_id": "SRUN_A.P:[0xADBE,extent-pending)",
+      "hypothesis": "A newly discovered unique CFG can be established as game-specific from its dispatch and local data flow.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session setting not exposed",
+        "model": "Codex lead / current session (model ID not exposed)"
+      },
+      "owner": "codex-lead",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "378ac24954f6ec4c1bcd0818ff30c3251c4f60b2b763d3875e5fd2f0f731a48f",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
+    },
     "SRUN_M.PRG:[0x1CAC,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
       "at": "2026-11-29T15:27:40-05:00",

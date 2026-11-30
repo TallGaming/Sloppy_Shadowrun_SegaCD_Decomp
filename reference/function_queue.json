@@ -482,6 +482,13 @@
       "file": "SRUN_A.P",
       "start": "0x7c6c",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0xae7a",
+      "evidence": "src/units/srun_a_script_text_stream_handler_adbe.asm",
+      "file": "SRUN_A.P",
+      "start": "0xadbe",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -1016,10 +1023,10 @@
     "algorithm_version": 6,
     "code_gaps": {
       "SRUN_A.P": {
-        "candidate_entries_added": 58,
-        "even_offsets_scanned": 17587,
-        "uncovered_bytes": 35418,
-        "uncovered_intervals": 95
+        "candidate_entries_added": 57,
+        "even_offsets_scanned": 17493,
+        "uncovered_bytes": 35230,
+        "uncovered_intervals": 96
       },
       "SRUN_M.PRG": {
         "candidate_entries_added": 45,
@@ -1041,7 +1048,7 @@
       }
     },
     "indexed_dispatch_sites": [],
-    "new_gap_candidates": 150,
+    "new_gap_candidates": 149,
     "new_pointer_candidates": 4817,
     "pointer_tables": [
       {
@@ -53981,7 +53988,7 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x314E,0x35E4); clean terminal CFG [0x3250,0x326A), 26 bytes; repeated direct-call root with 232 aligned call sites +0xA88, +0xB0C, +0xB76, +0xBFE, +0xC3C, +0xC58, +0xC66, +0xC78, +0xCA0, +0xCA8, +0xEFA, +0xF96; heuristic candidate, boundary and ownership need review"
+        "unclaimed gap [0x314E,0x35E4); clean terminal CFG [0x3250,0x326A), 26 bytes; repeated direct-call root with 228 aligned call sites +0xA88, +0xB0C, +0xB76, +0xBFE, +0xC3C, +0xC58, +0xC66, +0xC78, +0xCA0, +0xCA8, +0xEFA, +0xF96; heuristic candidate, boundary and ownership need review"
       ],
       "file": "SRUN_A.P",
       "first_instruction": "tst",
@@ -54300,7 +54307,7 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x42D0,0x4312); clean terminal CFG [0x42DC,0x4312), 54 bytes; repeated direct-call root with 83 aligned call sites +0xAF8, +0xB72, +0xC9C, +0x2B78, +0x2BE0, +0x2C10, +0x3006, +0x5198, +0x51C6, +0x5538, +0x5564, +0x5592; heuristic candidate, boundary and ownership need review"
+        "unclaimed gap [0x42D0,0x4312); clean terminal CFG [0x42DC,0x4312), 54 bytes; repeated direct-call root with 81 aligned call sites +0xAF8, +0xB72, +0xC9C, +0x2B78, +0x2BE0, +0x2C10, +0x3006, +0x5198, +0x51C6, +0x5538, +0x5564, +0x5592; heuristic candidate, boundary and ownership need review"
       ],
       "file": "SRUN_A.P",
       "first_instruction": "cmpi",
@@ -54762,18 +54769,7 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0xACB0,0xBD00); clean terminal CFG [0xADBE,0xAE7A), 188 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "movem",
-      "kind": "unclaimed_code_gap",
-      "offset": "0xADBE",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0xACB0,0xBD00); clean terminal CFG [0xB01E,0xB03C), 30 bytes; repeated direct-call root with 4 aligned call sites +0xB296, +0xB2B8, +0xB2CA, +0xB2D4; heuristic candidate, boundary and ownership need review"
+        "unclaimed gap [0xAE7A,0xBD00); clean terminal CFG [0xB01E,0xB03C), 30 bytes; repeated direct-call root with 4 aligned call sites +0xB296, +0xB2B8, +0xB2CA, +0xB2D4; heuristic candidate, boundary and ownership need review"
       ],
       "file": "SRUN_A.P",
       "first_instruction": "lea",
@@ -54784,7 +54780,7 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0xACB0,0xBD00); clean terminal CFG [0xB03C,0xB066), 42 bytes; repeated direct-call root with 2 aligned call sites +0x7228, +0xB1B6; heuristic candidate, boundary and ownership need review"
+        "unclaimed gap [0xAE7A,0xBD00); clean terminal CFG [0xB03C,0xB066), 42 bytes; repeated direct-call root with 2 aligned call sites +0x7228, +0xB1B6; heuristic candidate, boundary and ownership need review"
       ],
       "file": "SRUN_A.P",
       "first_instruction": "lea",
@@ -54795,7 +54791,7 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0xACB0,0xBD00); clean terminal CFG [0xB0A2,0xB0C6), 36 bytes; repeated direct-call root with 2 aligned call sites +0xB318, +0xB496; heuristic candidate, boundary and ownership need review"
+        "unclaimed gap [0xAE7A,0xBD00); clean terminal CFG [0xB0A2,0xB0C6), 36 bytes; repeated direct-call root with 2 aligned call sites +0xB318, +0xB496; heuristic candidate, boundary and ownership need review"
       ],
       "file": "SRUN_A.P",
       "first_instruction": "movem",
@@ -54806,7 +54802,7 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0xACB0,0xBD00); clean terminal CFG [0xB936,0xB98C), 86 bytes; repeated direct-call root with 2 aligned call sites +0x63D2, +0xB578; heuristic candidate, boundary and ownership need review"
+        "unclaimed gap [0xAE7A,0xBD00); clean terminal CFG [0xB936,0xB98C), 86 bytes; repeated direct-call root with 2 aligned call sites +0x63D2, +0xB578; heuristic candidate, boundary and ownership need review"
       ],
       "file": "SRUN_A.P",
       "first_instruction": "move",
@@ -54817,7 +54813,7 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0xACB0,0xBD00); clean terminal CFG [0xB98C,0xB9C0), 52 bytes; repeated direct-call root with 2 aligned call sites +0xB154, +0xB41E; heuristic candidate, boundary and ownership need review"
+        "unclaimed gap [0xAE7A,0xBD00); clean terminal CFG [0xB98C,0xB9C0), 52 bytes; repeated direct-call root with 2 aligned call sites +0xB154, +0xB41E; heuristic candidate, boundary and ownership need review"
       ],
       "file": "SRUN_A.P",
       "first_instruction": "movea",
