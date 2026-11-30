@@ -22918,6 +22918,37 @@
       "result": "MATCH",
       "toolchain": "vasm-1.9a--Fbin--m68000--no-opt"
     },
+    "SRUN_M.PRG:[0x44C2,extent-pending)": {
+      "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",
+      "at": "2026-11-30T04:11:03-05:00",
+      "attempt_id": "20261130-srun-m-44c2-codex-01",
+      "baseline_receipt_sha256": "27680e0ecdabbd23c869b0e8686285fc28de6badcd4f9fc70d4cf4fd81785497",
+      "canonical_target_sha256": "1e145dbb707521de12423007f11e38a48eea43a4ec245dae0096cd67fb600b59",
+      "claimed_at": "2026-11-30T04:07:33-05:00",
+      "dedup_key": "38750a31758bceecdf7bf88206667acc3c9212f011277b8067bdb4dd18a09ed5",
+      "event": "CLOSE",
+      "evidence": "Complete 584-byte CFG [0x44C2,0x470A), SHA-256 1e145dbb707521de12423007f11e38a48eea43a4ec245dae0096cd67fb600b59. Matched setup routine +0x4470 passes $00FF44C2 in A1 to preserved lookup helper +0x5232 and initializes the returned local record; no direct BSR caller to +0x44C2 was recovered, so runtime invocation remains unobserved. This callback walks local tables at +0x4764/+0x4774, issues fixed transfer requests through preserved +0x561A, applies a local mask stream to output regions, updates global state, and calls separately matched sequence stepper +0x470A at +0x465C/+0x469E to yield/resume its continuations. It also updates local display/control state through preserved helpers +0x58EA/+0x5DCA/+0x5C1C/+0x5E20. The direct matched setup link, local tables, fixed transfer pairs and state progression support inferred game-specific ownership. Tables and generic helper bodies remain preserved; field and resource meanings are unnamed. Runtime behavior is unobserved. Static gate passed: 190,429,184 ISO bytes, 190,419,138 non-target bytes, SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Exact bytes and complete aligned signature each occur once across 46 hash-verified files. Game-specific ownership is inferred from the reviewed local dispatch/data path; helper bodies remain unauthored. Pinned vasm and canonical static gate passed 91 units, 10046 authored bytes; ISO ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Runtime unobserved.",
+      "evidence_digest": "ea5f36ab37a38c026c73ae0b6cfe275a8b407476c049b95b33bc9d78c675d3e8",
+      "function_id": "SRUN_M.PRG:[0x44C2,extent-pending)",
+      "hypothesis": "A newly discovered unique CFG can be established as game-specific from its dispatch and local data flow.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session setting not exposed",
+        "model": "Codex lead / current session (model ID not exposed)"
+      },
+      "owner": "codex-lead",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "300bd2e9781a8471c7f56231cf8d7c3a62ff235fe857a4212dda902afeacd0a1",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
+    },
     "SRUN_M.PRG:[0x458,extent-pending)": {
       "approach": "corrected CFG extent [0x458,0x4F2); exact and 21-instruction sequence unique",
       "at": "2026-11-27T14:48:01-05:00",
