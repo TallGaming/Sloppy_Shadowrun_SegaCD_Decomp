@@ -6,12 +6,12 @@ Use [definitions](definitions.md) and [agent.md](../agent.md) for the procedure 
 
 - Canonical ISO: 190,429,184 bytes, SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`, including all 450 trailing zero sectors. The supplied files remain the canonical byte reference; raw-disc provenance is unresolved.
 - Inventory: 1,211 regular ISO files; comparison corpus: 46 hash-verified executable-bearing files (44 game candidates, two suspected vendor modules).
-- Authored matching count is **32 total**: one historical pilot plus 31 post-pilot units; total authored coverage is 3,988 bytes.
-- Post-pilot coverage: COM_68.P: 2 units / 532 bytes; SRUN_A.P: 12 units / 864 bytes; SRUN_M.PRG: 5 units / 666 bytes; SRUN_S.PRG: 9 units / 870 bytes; SRUN_X.P: 3 units / 322 bytes. The separate SRUN_A pilot contributes 734 bytes.
-- The static whole-disc gate passed for 32 assembled units, preserving 190,425,196 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `dd97d0912d058397baf6e32f76a4e6115500353d4933ef441cd1a6c0ac126956`. Runtime execution of the new functions remains unobserved.
-- Overnight continuation from the 29-unit checkpoint: 3 additional matched functions, 172 bytes. Latest accepted units: SRUN_A.P +0x5CC8 (50 bytes), SRUN_A.P +0x5F56 (56 bytes), SRUN_A.P +0x7F26 (66 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
-- Discovery covers runtime pointer tables in all 44 game executables and conservative terminal CFG candidates in unclaimed gaps of the four core executables: 203 plausible tables, 4,771 queued table targets and 392 code-gap entries. Bounded indexed JMP/JSR instruction slots are supported; no qualifying direct indexed site was found in this corpus. Each candidate requires boundary and ownership review; see [DISCOVERY.md](DISCOVERY.md).
-- The 6,103-entry candidate queue has 794 journal closures (691 DEDUP_SKIPPED, 25 MATCH, 51 BLOCKED, 27 PARTIAL), 0 active claims, and 5,286 selectable entries: 195 Tier 1, 17 Tier 2 and 5,074 Tier 3. These are candidates, not a complete-function denominator.
+- Authored matching count is **33 total**: one historical pilot plus 32 post-pilot units; total authored coverage is 4,058 bytes.
+- Post-pilot coverage: COM_68.P: 2 units / 532 bytes; SRUN_A.P: 13 units / 934 bytes; SRUN_M.PRG: 5 units / 666 bytes; SRUN_S.PRG: 9 units / 870 bytes; SRUN_X.P: 3 units / 322 bytes. The separate SRUN_A pilot contributes 734 bytes.
+- The static whole-disc gate passed for 33 assembled units, preserving 190,425,126 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `4c45fa9e21310c62797fa5150de8b36a68969f154de81922158fa0ea55753d8c`. Runtime execution of the new functions remains unobserved.
+- Overnight continuation from the 29-unit checkpoint: 4 additional matched functions, 242 bytes. Latest accepted units: SRUN_A.P +0x5CC8 (50 bytes), SRUN_A.P +0x5F56 (56 bytes), SRUN_A.P +0x7F26 (66 bytes), SRUN_A.P +0x7F98 (70 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
+- Discovery covers runtime pointer tables in all 44 game executables and conservative terminal CFG candidates in unclaimed gaps of the four core executables: 203 plausible tables, 4,770 queued table targets and 392 code-gap entries. Bounded indexed JMP/JSR instruction slots are supported; no qualifying direct indexed site was found in this corpus. Each candidate requires boundary and ownership review; see [DISCOVERY.md](DISCOVERY.md).
+- The 6,102-entry candidate queue has 795 journal closures (691 DEDUP_SKIPPED, 26 MATCH, 51 BLOCKED, 27 PARTIAL), 0 active claims, and 5,285 selectable entries: 194 Tier 1, 17 Tier 2 and 5,074 Tier 3. These are candidates, not a complete-function denominator.
 - Tier 3 multi-overlay templates remain preserved unless materially new supplier/provenance evidence emerges. MSCDM.BIN and MSCDS.BIN remain comparison-only. COM_50.P +0x122 stays BLOCKED at zero parks; no template source reconstruction is authorized.
 - Historical GX evidence captures the pilot and selected Sub-CPU startup paths; it does not show every enrolled function executing.
 
@@ -21,7 +21,7 @@ Use [definitions](definitions.md) and [agent.md](../agent.md) for the procedure 
 - Preserve `MSCDM.BIN`, `MSCDS.BIN` and multi-overlay shared routines; exact supplier attribution remains unresolved.
 - COM_42.P +0xAC/+0xC8 remain PARTIAL at park 1; COM_68.P +0x39B6/+0x3DB2 remain BLOCKED at park 0 for shared-runtime provenance. Their historical retry triggers remain in the dated ledgers.
 - Code-gap entries can start inside data or an existing routine; validate true entry/boundary and ownership before authoring. Pointer runs can contain data addresses; table association alone proves no ownership.
-- Review SRUN_A.P +0x7F98 (70 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, entry/consumer and game-specific data flow.
+- Review SRUN_A.P +0x5FCE (76 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, entry/consumer and game-specific data flow.
 
 ## Static evidence
 
