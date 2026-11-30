@@ -20937,6 +20937,37 @@
       "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
     },
+    "SRUN_A.P:[0x5C26,extent-pending)": {
+      "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",
+      "at": "2026-11-30T00:18:23-05:00",
+      "attempt_id": "20261130-srun-a-5c26-codex-01",
+      "baseline_receipt_sha256": "03aaadde7c0e37884556150158a02f693f6199745b0fa47bce9b03d21bd1f10a",
+      "canonical_target_sha256": "0a48f73292457467da3e50187a00a13b8635f3cb298e13e97945e58e6ebbb89b",
+      "claimed_at": "2026-11-30T00:15:19-05:00",
+      "dedup_key": "5c656e2612ff427f30c0437f0b2a0008cdc3cc662a7db3cafac8179dc3fbb6d4",
+      "event": "CLOSE",
+      "evidence": "Complete 34-byte CFG [0x5C26,0x5C48), SHA-256 0a48f73292457467da3e50187a00a13b8635f3cb298e13e97945e58e6ebbb89b, ends at RTS +0x5C46. Direct BSR.W callers are +0x5A3A and +0x5C02. The initializer sets A0+$26 to zero before calling; the second caller maps object state through its local byte table at +0x5C0C and stores the selected value in A0+$26. This routine computes a $80-stride source offset from that selector, uses $00235A80 as its resource base, sets the paired destination to $F800 plus the same offset, sets D1=$40, then calls existing +0x3536. That helper queues the D1/D0/A1 size, destination and source descriptor; its body remains unauthored. The local callers and private resource selection support inferred game-specific ownership without labeling the resource contents or object behavior. Exact bytes and complete aligned instruction signature each occur once across 46 hash-verified executable-bearing files. Pinned vasm and the canonical static whole-disc gate passed at 49 units / 5388 authored bytes; ISO ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2, non-target bytes unchanged. Runtime remains unobserved. Exact bytes and complete aligned signature each occur once across 46 hash-verified files. Game-specific ownership is inferred from the reviewed local dispatch/data path; helper bodies remain unauthored. Pinned vasm and canonical static gate passed 49 units, 5388 authored bytes; ISO ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Runtime unobserved.",
+      "evidence_digest": "60f7ced350731c31db2c7d8cb4776be139d41960a378d336bc4eff9735a35c28",
+      "function_id": "SRUN_A.P:[0x5C26,extent-pending)",
+      "hypothesis": "A newly discovered unique CFG can be established as game-specific from its dispatch and local data flow.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session setting not exposed",
+        "model": "Codex lead / current session (model ID not exposed)"
+      },
+      "owner": "codex-lead",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "e2fbbf85d86c94796f77e358caa8b8502b17039a70b3ae16f2e89bed9e4a77e3",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
+    },
     "SRUN_A.P:[0x5CC8,extent-pending)": {
       "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",
       "at": "2026-11-29T21:43:58-05:00",
