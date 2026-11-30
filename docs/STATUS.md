@@ -11,7 +11,7 @@ Use [definitions](definitions.md) and [agent.md](../agent.md) for the procedure 
 - The static whole-disc gate passed for 63 assembled units, preserving 190,422,900 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `d494c925be58f5db71a515b120557c08b7cb235334cb9cea4d588da58562f894`. Runtime execution of the new functions remains unobserved.
 - Overnight continuation from the 29-unit checkpoint: 34 additional matched functions, 2468 bytes. Latest accepted units: SRUN_A.P +0x5C48 (52 bytes), SRUN_A.P +0xA6E0 (54 bytes), SRUN_A.P +0x169C (56 bytes), SRUN_A.P +0x5F00 (70 bytes), SRUN_A.P +0x6680 (74 bytes), SRUN_A.P +0x5672 (76 bytes), SRUN_A.P +0x5EA0 (96 bytes), SRUN_A.P +0x7CA4 (126 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
 - Discovery covers runtime pointer tables in all 44 game executables and conservative terminal CFG candidates in unclaimed gaps of the four core executables: 209 plausible tables, 4,817 queued table targets and 153 code-gap entries. Bounded indexed JMP/JSR instruction slots are supported; no qualifying direct indexed site was found in this corpus. Each candidate requires boundary and ownership review; see [DISCOVERY.md](DISCOVERY.md).
-- The 5,910-entry candidate queue has 833 journal closures (691 DEDUP_SKIPPED, 55 MATCH, 60 BLOCKED, 27 PARTIAL), 1 active claims, and 5,092 selectable entries: 89 Tier 1, 11 Tier 2 and 4,992 Tier 3. These are candidates, not a complete-function denominator.
+- The 5,910-entry candidate queue has 834 journal closures (691 DEDUP_SKIPPED, 56 MATCH, 60 BLOCKED, 27 PARTIAL), 0 active claims, and 5,092 selectable entries: 89 Tier 1, 11 Tier 2 and 4,992 Tier 3. These are candidates, not a complete-function denominator.
 - Tier 3 multi-overlay templates remain preserved unless materially new supplier/provenance evidence emerges. MSCDM.BIN and MSCDS.BIN remain comparison-only. COM_50.P +0x122 stays BLOCKED at zero parks; no template source reconstruction is authorized.
 - Historical GX evidence captures the pilot and selected Sub-CPU startup paths; it does not show every enrolled function executing.
 
@@ -33,5 +33,5 @@ Clean overnight source checkpoint `b74f2e0` passed 124 unit tests and all 11 doc
 ## Latest canonical gates
 
 - Static gate: VERIFIED as above.
-- Full doctor for this source checkpoint passed 124 unit tests and the static gate; zero failures, with only the pre-commit working-tree warning. The following verified commit/bundle checkpoint resolves that warning.
+- Full doctor for the post-match checkpoint passed 124 unit tests and the static gate; zero failures, with the pre-commit working-tree warning. The following verified checkpoint resolves that warning.
 - Runtime execution of the newly matched functions remains unobserved.

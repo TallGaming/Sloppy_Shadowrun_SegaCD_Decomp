@@ -6,7 +6,7 @@ As of 2026-11-30, there are **63 total authored matches**: the historical 734-by
 
 The static whole-disc gate passed for 63 assembled units, preserving 190,422,900 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `d494c925be58f5db71a515b120557c08b7cb235334cb9cea4d588da58562f894`. Runtime execution of the new functions remains unobserved.
 
-The 5,910-entry candidate queue has 833 journal closures (691 DEDUP_SKIPPED, 55 MATCH, 60 BLOCKED, 27 PARTIAL), 1 active claims, and 5,092 selectable entries: 89 Tier 1, 11 Tier 2 and 4,992 Tier 3. These are candidates, not a complete-function denominator.
+The 5,910-entry candidate queue has 834 journal closures (691 DEDUP_SKIPPED, 56 MATCH, 60 BLOCKED, 27 PARTIAL), 0 active claims, and 5,092 selectable entries: 89 Tier 1, 11 Tier 2 and 4,992 Tier 3. These are candidates, not a complete-function denominator.
 
 Overnight continuation from the 29-unit checkpoint: 34 additional matched functions, 2468 bytes. Latest accepted units: SRUN_A.P +0x5C48 (52 bytes), SRUN_A.P +0xA6E0 (54 bytes), SRUN_A.P +0x169C (56 bytes), SRUN_A.P +0x5F00 (70 bytes), SRUN_A.P +0x6680 (74 bytes), SRUN_A.P +0x5672 (76 bytes), SRUN_A.P +0x5EA0 (96 bytes), SRUN_A.P +0x7CA4 (126 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
 

@@ -1,31 +1,5 @@
 {
-  "claims": {
-    "SRUN_A.P:[0x7CA4,extent-pending)": {
-      "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",
-      "attempt_id": "20261130-srun-a-7ca4-codex-01",
-      "canonical_target_sha256": "ab079627f250af19e7516e1cf0b059e43ad0b876c927fb263c3d85534e44c47e",
-      "claimed_at": "2026-11-30T01:32:49-05:00",
-      "dedup_key": "c84d069e1a150ca34886913dc12ab7c9d6b153712ed943c3eabcd1b9d00b88d9",
-      "evidence_digest": "6cd393ded6b2412a4d33c19efe808614187c4e88336549256c23ac220e902ec9",
-      "function_id": "SRUN_A.P:[0x7CA4,extent-pending)",
-      "hypothesis": "A newly discovered unique CFG can be established as game-specific from its dispatch and local data flow.",
-      "ladder": {
-        "budget_minutes": 10,
-        "effort": "session setting not exposed",
-        "model": "Codex lead / current session (model ID not exposed)"
-      },
-      "owner": "codex-lead",
-      "parks": 0,
-      "receipt_sha256": "5cdc0e93f92844f0a52865e4c3322bf6d30d04b2d9e7b5240e76140562bb2cce",
-      "scheduled_ladder": {
-        "budget_minutes": 10,
-        "effort": "medium",
-        "model": "GPT-6 Luna"
-      },
-      "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
-      "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
-    }
-  },
+  "claims": {},
   "closed": {
     "COM_10.P:[0x102,extent-pending)": {
       "approach": "compare exact confirmed 32-byte body and maximal matching runs against qualified Japanese BIOS; inspect +0x30 caller; do not repeat module-wide overlay scan",
@@ -21758,6 +21732,37 @@
       "parks": 0,
       "receipt_sha256": "15bb675ac374e59db14548fda05aa7eec67f0f7b686c0688e5b5feef312ab6ab",
       "result": "BLOCKED",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
+    },
+    "SRUN_A.P:[0x7CA4,extent-pending)": {
+      "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",
+      "at": "2026-11-30T01:41:07-05:00",
+      "attempt_id": "20261130-srun-a-7ca4-codex-01",
+      "baseline_receipt_sha256": "5cdc0e93f92844f0a52865e4c3322bf6d30d04b2d9e7b5240e76140562bb2cce",
+      "canonical_target_sha256": "ab079627f250af19e7516e1cf0b059e43ad0b876c927fb263c3d85534e44c47e",
+      "claimed_at": "2026-11-30T01:32:49-05:00",
+      "dedup_key": "c84d069e1a150ca34886913dc12ab7c9d6b153712ed943c3eabcd1b9d00b88d9",
+      "event": "CLOSE",
+      "evidence": "Complete 126-byte union CFG [0x7CA4,0x7D22), SHA-256 ab079627f250af19e7516e1cf0b059e43ad0b876c927fb263c3d85534e44c47e, reached through two verified entries and ending at RTS +0x7D20. The primary entry +0x7CA4 is called from +0x6C5C, +0x7882 and +0x7B3A. The alternate entry +0x7CAA is called from +0x7BAA after its caller advances A0+$40; it subtracts three from that index and wraps by A0+$42 when needed. Both entries join at +0x7CB8 and share the same row loop, which selects one of two layout parameter pairs from $FFCFE9, indexes the resource base $00237400 by the selected row width, and calls the existing +0x7D22 row helper for up to four entries. Callers at +0x6C5C/+0x7882 initialize the same cursor fields before drawing; +0x7B3A redraws after decrement. This local menu cursor, paired entry behavior and resource path support inferred game-specific ownership without naming the data or state meanings. Exact bytes and the complete aligned instruction signature each occur once across 46 hash-verified executable-bearing files. Pinned vasm source reproduces the canonical 126-byte slice; the static whole-disc gate passed for 63 assembled units with non-target bytes preserved. Runtime remains unobserved.",
+      "evidence_digest": "6cd393ded6b2412a4d33c19efe808614187c4e88336549256c23ac220e902ec9",
+      "function_id": "SRUN_A.P:[0x7CA4,extent-pending)",
+      "hypothesis": "A newly discovered unique CFG can be established as game-specific from its dispatch and local data flow.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session setting not exposed",
+        "model": "Codex lead / current session (model ID not exposed)"
+      },
+      "owner": "codex-lead",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "d494c925be58f5db71a515b120557c08b7cb235334cb9cea4d588da58562f894",
+      "result": "MATCH",
       "scheduled_ladder": {
         "budget_minutes": 10,
         "effort": "medium",
