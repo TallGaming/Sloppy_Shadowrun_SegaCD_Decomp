@@ -24579,6 +24579,35 @@
       "source_start": 5546,
       "toolchain": "Python hashlib; verified inventory bytes"
     },
+    "SRUN_X.P:[0x178,extent-pending)": {
+      "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",
+      "at": "2026-11-30T05:24:05-05:00",
+      "attempt_id": "20261130-srun-x-178-codex-01",
+      "canonical_target_sha256": "6eede2f81c7cc2734d53ba482f0b256144514d046ca1200ef1c3e5b8af511296",
+      "claimed_at": "2026-11-30T05:21:14-05:00",
+      "dedup_key": "976ad8f540053da99b8233b114025f1b5fbc127545089ede84ccdcbda2ba89b8",
+      "event": "CLOSE",
+      "evidence": "The 46-byte pointer-target candidate [0x178,0x1A6) is misbounded: the first five words at +0x178..+0x180 are the sequential data values 0x0155..0x0159, also continued by the surrounding pointer-table targets (+0x134 through +0x180). Capstone renders these word values as BChg instructions, but the actual routine begins at +0x182 with MOVEM.L and runs through RTS at +0x1A4. The table entry therefore points into a numeric table, not an independent function entry. No source enrolled. Retry only if relocation/consumer evidence establishes +0x178 as executable code rather than a table datum.",
+      "evidence_digest": "9c081236e3fe77d229a59c142aa506fb761380e5c1230f8cf5653cfdeb6d5ce9",
+      "function_id": "SRUN_X.P:[0x178,extent-pending)",
+      "hypothesis": "A newly discovered unique CFG can be established as game-specific from its dispatch and local data flow.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session setting not exposed",
+        "model": "Codex lead / current session (model ID not exposed)"
+      },
+      "owner": "codex-lead",
+      "parks": 0,
+      "receipt_sha256": "ce5dbc1c7635e6b5626c5fa948f2d2f17566546bf30b4abe86ca0ddd47db777c",
+      "result": "BLOCKED",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
+    },
     "SRUN_X.P:[0x1A6,extent-pending)": {
       "approach": "bounded direct-call boundary, exact and full mnemonic/size sequence scan, readable 68000 assembly",
       "at": "2026-11-27T15:11:30-05:00",

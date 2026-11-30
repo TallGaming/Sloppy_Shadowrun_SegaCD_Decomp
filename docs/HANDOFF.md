@@ -6,7 +6,7 @@ As of 2026-11-30, there are **102 total authored matches**: the historical 734-b
 
 The static whole-disc gate passed for 102 assembled units, preserving 190,417,908 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `ce5dbc1c7635e6b5626c5fa948f2d2f17566546bf30b4abe86ca0ddd47db777c`. Runtime execution of the new functions remains unobserved.
 
-The 5,871-entry candidate queue has 875 journal closures (691 DEDUP_SKIPPED, 95 MATCH, 62 BLOCKED, 27 PARTIAL), 0 active claims, and 5,053 selectable entries: 49 Tier 1, 11 Tier 2 and 4,993 Tier 3. These are candidates, not a complete-function denominator.
+The 5,870-entry candidate queue has 876 journal closures (691 DEDUP_SKIPPED, 95 MATCH, 63 BLOCKED, 27 PARTIAL), 0 active claims, and 5,052 selectable entries: 48 Tier 1, 11 Tier 2 and 4,993 Tier 3. These are candidates, not a complete-function denominator.
 
 Overnight continuation from the 29-unit checkpoint: 73 additional matched functions, 7460 bytes. Latest accepted units: SRUN_S.PRG +0x274 (28 bytes), SRUN_S.PRG +0x504 (54 bytes), SRUN_S.PRG +0x4C8 (60 bytes), SRUN_S.PRG +0x153C (90 bytes), SRUN_S.PRG +0x7CA (140 bytes), SRUN_S.PRG +0x13F0 (224 bytes), SRUN_S.PRG +0x167E (232 bytes), SRUN_S.PRG +0x618 (242 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
 
@@ -16,7 +16,7 @@ User goal remains active: match as many eligible game-authored functions as poss
 
 ## Discovery checkpoint
 
-Discovery covers runtime pointer tables in all 44 game executables and conservative terminal CFG candidates in unclaimed gaps of the four core executables: 209 plausible tables, 4,805 queued table targets and 126 code-gap entries. Bounded indexed JMP/JSR instruction slots are supported; no qualifying direct indexed site was found in this corpus. Each candidate requires boundary and ownership review; see [DISCOVERY.md](DISCOVERY.md).
+Discovery covers runtime pointer tables in all 44 game executables and conservative terminal CFG candidates in unclaimed gaps of the four core executables: 209 plausible tables, 4,804 queued table targets and 126 code-gap entries. Bounded indexed JMP/JSR instruction slots are supported; no qualifying direct indexed site was found in this corpus. Each candidate requires boundary and ownership review; see [DISCOVERY.md](DISCOVERY.md).
 
 ## Screened COM_10–COM_41 shared overlay skeleton
 
@@ -47,7 +47,7 @@ These 19 exact body hashes summarize the screened shared offsets. They identify 
 
 ## Next three tasks
 
-1. Review SRUN_X.P +0x178 (46 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, entry/consumer and game-specific data flow.
+1. Review SRUN_X.P +0x1A8A (62 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, entry/consumer and game-specific data flow.
 2. Continue eligible Tier 1/Tier 2 functions without pausing after a match or local blocker. Log every substantive attempt and checkpoint immediately on MATCH.
 3. Preserve runtime/vendor uncertainty separately; run the source/static checks, commit coherent verified work and create a fresh verified full-history bundle for each accepted checkpoint.
 

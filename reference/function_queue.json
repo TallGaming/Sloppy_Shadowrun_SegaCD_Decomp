@@ -1273,7 +1273,7 @@
     },
     "indexed_dispatch_sites": [],
     "new_gap_candidates": 126,
-    "new_pointer_candidates": 4805,
+    "new_pointer_candidates": 4804,
     "pointer_tables": [
       {
         "end_exclusive": "0x550",
@@ -3158,7 +3158,7 @@
       }
     ],
     "schema_version": 1,
-    "validated_pointer_targets": 5090
+    "validated_pointer_targets": 5089
   },
   "limitations": [
     "identical bytes across overlays are reuse evidence only",
@@ -56651,17 +56651,6 @@
       "first_instruction": "movep.l",
       "kind": "indirect_table_target",
       "offset": "0x166",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "validated 32-bit runtime pointer table SRUN_X.P:[0x118,0x134) entry 6/7; target CFG [0x178,0x1A6)"
-      ],
-      "file": "SRUN_X.P",
-      "first_instruction": "bchg.b",
-      "kind": "indirect_table_target",
-      "offset": "0x178",
       "ownership": "unknown",
       "priority": 60
     },
