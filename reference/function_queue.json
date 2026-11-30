@@ -965,6 +965,13 @@
       "file": "SRUN_A.P",
       "start": "0x701e",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x7e52",
+      "evidence": "src/units/srun_a_decimal_digit_pair_vdp_writer_7e1e.asm",
+      "file": "SRUN_A.P",
+      "start": "0x7e1e",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -1528,8 +1535,8 @@
       "files": 44,
       "function_entries": 21479,
       "merged_existing_candidates": 852,
-      "new_queue_candidates": 20469,
-      "skipped_accepted_overlap": 158
+      "new_queue_candidates": 20468,
+      "skipped_accepted_overlap": 159
     },
     "indexed_dispatch_sites": [],
     "new_gap_candidates": 9,
@@ -384900,24 +384907,6 @@
       },
       "kind": "ghidra_function",
       "offset": "0x7DE2",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0x7E1E,0x7E52); incoming XREFs=2; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "lsl.w",
-      "ghidra": {
-        "file_end": "0x7E52",
-        "function_name": "FUN_00ff7e1e",
-        "incoming_xref_count": 2,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0x7E1E",
       "ownership": "unknown",
       "priority": 60
     },

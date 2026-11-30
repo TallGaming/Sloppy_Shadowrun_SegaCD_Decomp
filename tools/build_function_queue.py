@@ -217,14 +217,19 @@ def _apply_manifest_additions(result: dict, additions: list[dict]) -> dict:
             "status": "enrolled_exclude_from_assignment",
             "evidence": f"src manifest: {unit['id']}",
         })
-    result["queue"] = [
-        item for item in result.get("queue", [])
-        if not any(
+    retained = []
+    removed_ghidra = 0
+    for item in result.get("queue", []):
+        covered = any(
             item["file"] == file_name
             and start <= int(item["offset"], 16) < end
             for file_name, spans in ranges.items() for start, end in spans
         )
-    ]
+        if covered:
+            removed_ghidra += item.get("kind") == "ghidra_function"
+        else:
+            retained.append(item)
+    result["queue"] = retained
     discovery = result.get("discovery")
     if isinstance(discovery, dict):
         kinds = defaultdict(int)
@@ -235,6 +240,14 @@ def _apply_manifest_additions(result: dict, additions: list[dict]) -> dict:
                 by_file[item["file"]] += 1
         discovery["new_gap_candidates"] = kinds["unclaimed_code_gap"]
         discovery["new_pointer_candidates"] = kinds["indirect_table_target"]
+        ghidra = discovery.get("ghidra_function_discovery")
+        if isinstance(ghidra, dict) and removed_ghidra:
+            ghidra["new_queue_candidates"] = max(
+                0, ghidra.get("new_queue_candidates", 0) - removed_ghidra
+            )
+            ghidra["skipped_accepted_overlap"] = (
+                ghidra.get("skipped_accepted_overlap", 0) + removed_ghidra
+            )
         for file_name, stats in discovery.get("code_gaps", {}).items():
             stats["candidate_entries_added"] = by_file[file_name]
     return result

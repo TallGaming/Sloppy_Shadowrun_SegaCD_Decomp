@@ -18,6 +18,12 @@ class IncrementalQueueCacheTests(unittest.TestCase):
         result = {
             "queue": [{"file": "SRUN_A.P", "offset": "0x10", "kind": "ghidra_function"}],
             "accepted_coverage": [],
+            "discovery": {
+                "ghidra_function_discovery": {
+                    "new_queue_candidates": 1,
+                    "skipped_accepted_overlap": 0,
+                },
+            },
         }
         output.write_bytes(build_function_queue._json_bytes(result))
         cache = {
@@ -59,6 +65,9 @@ class IncrementalQueueCacheTests(unittest.TestCase):
             self.assertEqual("preserve", cache["files"]["SRUN_A.P"]["binary_metadata"]["marker"])
             self.assertEqual(20, cache["files"]["SRUN_A.P"]["mtime_ns"])
             self.assertEqual("0x10", result["accepted_coverage"][0]["start"])
+            ghidra = result["discovery"]["ghidra_function_discovery"]
+            self.assertEqual(0, ghidra["new_queue_candidates"])
+            self.assertEqual(1, ghidra["skipped_accepted_overlap"])
 
     def test_changed_binary_hash_invalidates_reuse(self):
         with tempfile.TemporaryDirectory() as temporary:
