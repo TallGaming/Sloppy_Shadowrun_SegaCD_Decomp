@@ -1,3 +1,3 @@
-State: 97 authored matches, 10,348 authored bytes; overnight +68 functions / +6532 bytes; queue 869/5877 journal-closed, 5059 selectable (55 Tier 1, 11 Tier 2), 0 active claims.
+State: 97 authored matches, 10,348 authored bytes; overnight +68 functions / +6532 bytes; queue 870/5876 journal-closed, 5058 selectable (54 Tier 1, 11 Tier 2), 0 active claims.
 Evidence: Fresh static whole-disc gate preserved 190,418,836 non-target bytes and canonical ISO ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt c48260654a5006887c7830881acb1117c76aa1b1f7c4974178801dd878269728. Per-unit source and attempt evidence is retained. Runtime unobserved.
-Next: Review SRUN_S.PRG +0x186A (88 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, entry/consumer and game-specific data flow. Continue the active overnight goal; preserve shared/vendor code.
+Next: Review SRUN_S.PRG +0x153C (90 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, entry/consumer and game-specific data flow. Continue the active overnight goal; preserve shared/vendor code.

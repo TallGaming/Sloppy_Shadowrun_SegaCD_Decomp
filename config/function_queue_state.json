@@ -24004,6 +24004,35 @@
       "result": "MATCH",
       "toolchain": "vasm-1.9a--Fbin--m68000--no-opt"
     },
+    "SRUN_S.PRG:[0x186A,extent-pending)": {
+      "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",
+      "at": "2026-11-30T04:47:41-05:00",
+      "attempt_id": "20261130-srun-s-186a-codex-01",
+      "canonical_target_sha256": "445cddd56a6aeb082f80caa9ad93de1b664d091ba2ee259bf0dfa0f72c7b925e",
+      "claimed_at": "2026-11-30T04:45:01-05:00",
+      "dedup_key": "867a04a31a83d6fa5460952dcab794507632bc201a9d817df1ed5a8fd2152fab",
+      "event": "CLOSE",
+      "evidence": "The 88-byte CFG candidate [0x186A,0x18C2) decodes cleanly but has no observed direct transfer or validated absolute-pointer-table entry to +0x186A; the SRUN_S pointer scan found one validated table and no target hit. It is a second LZSS-like stream decoder that saves A1/A2 at $141A8/$141AC on its incomplete path, with no established caller or game-specific consumer. Boundary/provenance is insufficient to separate it from a preserved SubCPU decompression helper. No source enrolled. Retry only if an independent caller/table entry and game-data consumer are established.",
+      "evidence_digest": "e7ce942c11b3a40bbb32a80708afde93fb823b5de3cb67c182e9766e549b9ee1",
+      "function_id": "SRUN_S.PRG:[0x186A,extent-pending)",
+      "hypothesis": "A newly discovered unique CFG can be established as game-specific from its dispatch and local data flow.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session setting not exposed",
+        "model": "Codex lead / current session (model ID not exposed)"
+      },
+      "owner": "codex-lead",
+      "parks": 0,
+      "receipt_sha256": "c48260654a5006887c7830881acb1117c76aa1b1f7c4974178801dd878269728",
+      "result": "BLOCKED",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
+    },
     "SRUN_S.PRG:[0x18C,extent-pending)": {
       "approach": "exact and five-instruction sequence scan; boundary [0x18C,0x19E)",
       "at": "2026-11-27T14:51:58-05:00",
