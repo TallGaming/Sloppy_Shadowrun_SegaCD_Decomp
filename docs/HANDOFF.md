@@ -2,13 +2,13 @@
 
 ## Current checkpoint
 
-As of 2026-11-30, there are **124 total authored matches**: the historical 734-byte pilot plus 123 post-pilot assembly units. Total authored coverage is 12,984 bytes.
+As of 2026-11-30, there are **125 total authored matches**: the historical 734-byte pilot plus 124 post-pilot assembly units. Total authored coverage is 13,010 bytes.
 
-The static whole-disc gate passed for 124 assembled units, preserving 190,416,200 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6c0b6cadd90e96b2`. Receipt SHA-256: `11cb0749debc4ad446b1a303596e6c6329e4138fba8f5454b4ed7d59dc231cfb`. Runtime execution of the new functions remains unobserved.
+The static whole-disc gate passed for 125 assembled units, preserving 190,416,174 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6c0b6cadd90e96b2`. Receipt SHA-256: `8348d8c875cb1a574f69470a239337718ce29d2323be47974b40ffcc7a3c12fb`. Runtime execution of the new functions remains unobserved.
 
-The pre-Ghidra 5,861-entry candidate queue had 895 journal closures (691 DEDUP_SKIPPED, 114 MATCH, 63 BLOCKED, 27 PARTIAL). The expanded catalog now has 21,553 entries and 1,578 journal closures (1,369 DEDUP_SKIPPED, 117 MATCH, 65 BLOCKED, 27 PARTIAL), with 0 active claims. Current ranking reports 128 Tier 1, 19 Tier 2 and 21,363 Tier 3 candidates. These are candidates, not a complete-function denominator.
+The pre-Ghidra 5,861-entry candidate queue had 895 journal closures (691 DEDUP_SKIPPED, 114 MATCH, 63 BLOCKED, 27 PARTIAL). The expanded catalog now has 21,552 entries and 1,579 journal closures (1,369 DEDUP_SKIPPED, 118 MATCH, 65 BLOCKED, 27 PARTIAL), with 0 active claims. Current ranking reports 127 Tier 1, 19 Tier 2 and 21,363 Tier 3 candidates. These are candidates, not a complete-function denominator.
 
-Overnight continuation from the 29-unit checkpoint: 95 additional matched functions, 9,168 bytes. Latest accepted units: SRUN_X.P +0x3A6E (94 bytes), SRUN_X.P +0x3F76 (126 bytes), SRUN_X.P +0x39AA (144 bytes), SRUN_X.P +0x3628 (294 bytes), COM_22.P +0xA570 (146 bytes), COM_30.P +0xA562 (36 bytes), COM_31.P +0xA4DE (56 bytes), COM_32.P +0xA512 (40 bytes), SRUN_A.P +0x7DB4 (14 bytes), SRUN_A.P +0x7AC8 (16 bytes) and SRUN_A.P +0x564A (20 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
+Overnight continuation from the 29-unit checkpoint: 96 additional matched functions, 9,194 bytes. Latest accepted units include SRUN_A.P +0x7DB4 (14 bytes), +0x7AC8 (16 bytes), +0x564A (20 bytes) and +0x5CAE (26 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
 
 Tier 3 multi-overlay templates remain preserved unless materially new supplier/provenance evidence emerges. MSCDM.BIN and MSCDS.BIN remain comparison-only. COM_50.P +0x122 stays BLOCKED at zero parks; no template source reconstruction is authorized.
 
@@ -18,7 +18,7 @@ User goal remains active: match as many eligible game-authored functions as poss
 
 Discovery covers runtime pointer tables in all 44 game executables and conservative terminal CFG candidates in unclaimed gaps of the four core executables: 222 pointer tables, 6,065 validated pointer targets, 71 new table-target candidates and 58 code-gap candidates. The gap scanner now uses Ghidra function spans to suppress interior case-block starts unless a separate call, table or other entry root exists; this removed 12 internal-block false positives. Bounded indexed JMP/JSR instruction slots are supported; no qualifying direct indexed site was found in this corpus. Each remaining candidate requires boundary and ownership review; see [DISCOVERY.md](DISCOVERY.md).
 
-Ghidra 12.2 and Temurin JDK 25.0.5.1 are installed outside Git in Ubuntu WSL. The ignored `config/local.paths.json` points to the WSL `analyzeHeadless` wrapper, and all scratch projects and reports are under ignored `build/scratch/ghidra/`. The headless candidate pass covered all 44 game executables, exporting 21,479 functions and 59,684 incoming XREFs; it added 20,487 Ghidra-derived queue candidates. The two suspected vendor modules were excluded from candidate generation. Exact-byte and complete instruction-signature uniqueness still compares all 46 files. The comparison-only vendor pass found 12 MSCDM and 5 MSCDS functions, 0 full-span matches, and 32 complete signature matches, all recurring 14-byte COM shapes. This supports shared-template classification only, not supplier attribution. After three new matches, the catalog has 21,553 entries and ranking reports 128 Tier 1, 19 Tier 2 and 21,363 Tier 3. Local boundary and ownership review remains required.
+Ghidra 12.2 and Temurin JDK 25.0.5.1 are installed outside Git in Ubuntu WSL. The ignored `config/local.paths.json` points to the WSL `analyzeHeadless` wrapper, and all scratch projects and reports are under ignored `build/scratch/ghidra/`. The headless candidate pass covered all 44 game executables, exporting 21,479 functions and 59,684 incoming XREFs; it added 20,487 Ghidra-derived queue candidates. The two suspected vendor modules were excluded from candidate generation. Exact-byte and complete instruction-signature uniqueness still compares all 46 files. The comparison-only vendor pass found 12 MSCDM and 5 MSCDS functions, 0 full-span matches, and 32 complete signature matches, all recurring 14-byte COM shapes. This supports shared-template classification only, not supplier attribution. After four new matches, the catalog has 21,552 entries and ranking reports 127 Tier 1, 19 Tier 2 and 21,363 Tier 3. Local boundary and ownership review remains required.
 
 ## Screened COM_10–COM_41 shared overlay skeleton
 
@@ -49,7 +49,7 @@ These 19 exact body hashes summarize the screened shared offsets. They identify 
 
 ## Next three tasks
 
-1. Inspect the current `python -m tools.queue next` Tier 1, SRUN_A.P +0x5CAE: a 26-byte Ghidra function with two incoming XREFs. Verify its callers, complete boundary and game-specific data flow.
+1. Inspect the current `python -m tools.queue next` Tier 1, SRUN_A.P +0x7A14: a 26-byte Ghidra function with one incoming XREF. Verify its caller, complete boundary and game-specific data flow.
 2. Continue eligible Tier 1/Tier 2 functions without pausing after a match or local blocker. Log every substantive attempt and checkpoint immediately on MATCH.
 3. Preserve runtime/vendor uncertainty separately; run the source/static checks, commit coherent verified work and create a fresh verified full-history bundle for each accepted checkpoint.
 

@@ -867,6 +867,13 @@
       "file": "SRUN_A.P",
       "start": "0x564a",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x5cc8",
+      "evidence": "src/units/srun_a_word_ram_glyph_stride_transfer_5cae.asm",
+      "file": "SRUN_A.P",
+      "start": "0x5cae",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -1430,8 +1437,8 @@
       "files": 44,
       "function_entries": 21479,
       "merged_existing_candidates": 852,
-      "new_queue_candidates": 20484,
-      "skipped_accepted_overlap": 143
+      "new_queue_candidates": 20483,
+      "skipped_accepted_overlap": 144
     },
     "indexed_dispatch_sites": [],
     "new_gap_candidates": 58,
@@ -384418,24 +384425,6 @@
       },
       "kind": "ghidra_function",
       "offset": "0x5C1C",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0x5CAE,0x5CC8); incoming XREFs=2; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "lsl.w",
-      "ghidra": {
-        "file_end": "0x5CC8",
-        "function_name": "FUN_00ff5cae",
-        "incoming_xref_count": 2,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0x5CAE",
       "ownership": "unknown",
       "priority": 60
     },
