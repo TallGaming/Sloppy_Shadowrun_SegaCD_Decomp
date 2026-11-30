@@ -22021,6 +22021,37 @@
       "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
     },
+    "SRUN_A.P:[0x7AC8,extent-pending)": {
+      "approach": "Inspect Ghidra XREFs and matched +0x7A2E caller, verify function boundary and digit-table data flow, compare all 46 files, reconstruct readable 68000 assembly, and enroll only after pinned vasm and static-gate verification.",
+      "at": "2026-11-30T09:03:36-05:00",
+      "attempt_id": "20261130-srun-a-7ac8-codex-01",
+      "baseline_receipt_sha256": "d8e3206da57299e6baf4ee444c596b477c6e680e3b20309a13e4da23c6e45c9f",
+      "canonical_target_sha256": "8628ef2d06aa6b6ef2be5c0f88fa9b7e53cf8dd0cf14ec72e7c3bb968471b870",
+      "claimed_at": "2026-11-30T09:00:22-05:00",
+      "dedup_key": "49afac54c74b1ff50dca1232c68b7f06c52d961b6569f5482f62701bdf70a769",
+      "event": "CLOSE",
+      "evidence": "Complete 16-byte CFG [0x7AC8,0x7AD8), SHA-256 8628ef2d06aa6b6ef2be5c0f88fa9b7e53cf8dd0cf14ec72e7c3bb968471b870. Ghidra exported two direct-call XREFs at +0x7A9A and +0x7ABE, both from the already matched +0x7A2E decimal stager. Capstone decodes LSL.W #2,D1; MOVE.W (A3,D1.W),(A2); MOVE.W $2(A3,D1.W),$30(A2); SUBQ.L #2,A2; RTS. The caller loads the local digit table at +0x7E9C and passes each scaled digit selector to this routine, which copies the selected two-word glyph record into the active output columns. The RTS ends immediately before accepted +0x7AD8. Exact bytes and complete aligned signature each occur once across 46 verified executable files, including comparison-only vendor modules. This supports inferred game-specific authorship via local table/caller data flow; table field semantics and runtime behavior remain unknown. Pinned vasm matches all 16 canonical bytes. Static whole-disc gate verified 123 units including the pilot, preserving 190416220 non-target bytes and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6c0badd90e96b2; runtime proof absent.",
+      "evidence_digest": "bca0536bdc608bf6301a00bfc932320a877dbb06533c1399c873b0f2e3fdba80",
+      "function_id": "SRUN_A.P:[0x7AC8,extent-pending)",
+      "hypothesis": "srun-a-7ac8-local-digit-glyph-renderer-is-game-authored",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "Codex lead / current session (model ID and effort not exposed)"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "908d4b37c8b1ed40dd8d45ffd3ce982a686776a7de34f4390db0f690a59ba620",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Ghidra 12.2; Capstone 5.0.7; pinned vasm",
+      "worker_authorization": "User authorized on 2026-11-29: use current Codex model because GPT-6 Luna is unavailable; keep 10-minute cap at parks 0-2 per definitions revision 6."
+    },
     "SRUN_A.P:[0x7AD8,extent-pending)": {
       "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",
       "at": "2026-11-30T02:50:44-05:00",
