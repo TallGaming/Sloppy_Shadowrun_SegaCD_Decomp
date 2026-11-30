@@ -138,6 +138,18 @@ after import. A Ghidra `switch_or_jump_table` flag records computed flow or a
 validated in-file pointer run; each function still needs local boundary and
 ownership review.
 
+The function-census workflow is specified in [FUNCTION_CENSUS.md](FUNCTION_CENSUS.md).
+New schema-2 Ghidra reports export each exact disjoint function-body range,
+body byte count, and instruction count; schema-1 reports remain importable but
+cannot establish exact-body or total-function counts. Run
+`python -m tools.function_census` to validate catalog entries against the
+canonical ISO, check entries and exported bodies with strict Capstone M68000
+decoding, group only complete exact bodies, and write
+`reference/function_census.json`.
+Ghidra 12.2's `68000:BE:32:default` language maps to its 68040 Sleigh definition,
+so strict M68000 decoding is an independent census gate, not an assumption
+about the Ghidra language ID.
+
 ### Comparison-only suspected-vendor analysis
 
 Run `python -m tools.ghidra_vendor_compare` for a separate, read-only Ghidra

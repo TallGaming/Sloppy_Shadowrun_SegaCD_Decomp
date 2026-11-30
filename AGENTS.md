@@ -69,6 +69,8 @@ python -m tools.compare_afterburner3 --track <user-owned-raw-track-1>
 python -m tools.map_shared_sound_interface --track <user-owned-raw-track-1>
 python -m tools.queue_discovery --check
 python -m tools.build_function_queue --check
+python -m tools.function_census
+python -m tools.function_census --check
 python -m unittest discover -s tests -q
 ```
 

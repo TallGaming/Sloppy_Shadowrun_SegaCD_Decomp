@@ -217,7 +217,7 @@ def _merge_ghidra_functions(root: Path, output: dict, items_by_key: dict,
     import hashlib
     metadata_bytes = metadata_path.read_bytes()
     metadata = json.loads(metadata_bytes)
-    if metadata.get("schema_version") != 1 or metadata.get("processor") != "68000:BE:32:default":
+    if metadata.get("schema_version") not in {1, 2} or metadata.get("processor") != "68000:BE:32:default":
         raise ValueError("Ghidra discovery catalog has an unsupported schema or processor")
     summary["catalog_sha256"] = hashlib.sha256(metadata_bytes).hexdigest()
 

@@ -20,6 +20,8 @@ Discovery covers runtime pointer tables in all 44 game executables and conservat
 
 Ghidra 12.2 and Temurin JDK 25.0.5.1 are installed outside Git in Ubuntu WSL. The ignored `config/local.paths.json` points to the WSL `analyzeHeadless` wrapper, and all scratch projects and reports are under ignored `build/scratch/ghidra/`. The headless candidate pass covered all 44 game executables, exporting 21,479 functions and 59,684 incoming XREFs; it added 20,487 Ghidra-derived queue candidates. The two suspected vendor modules were excluded from candidate generation. Exact-byte and complete instruction-signature uniqueness still compares all 46 files. The comparison-only vendor pass found 12 MSCDM and 5 MSCDS functions, 0 full-span matches, and 32 complete signature matches, all recurring 14-byte COM shapes. This supports shared-template classification only, not supplier attribution. After four new matches, the catalog has 21,552 entries and ranking reports 127 Tier 1, 19 Tier 2 and 21,363 Tier 3. Local boundary and ownership review remains required.
 
+The 2026-11-30 schema-2 census run (`20261130-110315-7cc3f6d2`) exported exact body ranges for all 21,479 entries. Capstone strict M68000 decoding accepted 21,479/21,479 entries and complete bodies, covering 338,277 decoded instructions, with no missing ranges or body/count disagreements. Exact-byte grouping produced 3,320 groups, of which 1,546 recur (18,159 instances beyond each group's first). This is an audited Ghidra-body inventory, not a complete authored-function denominator: entry-root/residual-code and ownership reconciliation remain open. See [FUNCTION_CENSUS.md](FUNCTION_CENSUS.md) and [function_census.json](../reference/function_census.json).
+
 ## Screened COM_10–COM_41 shared overlay skeleton
 
 
@@ -49,8 +51,8 @@ These 19 exact body hashes summarize the screened shared offsets. They identify 
 
 ## Next three tasks
 
-1. Inspect the current `python -m tools.queue next` Tier 1, SRUN_A.P +0x7A14: a 26-byte Ghidra function with one incoming XREF. Verify its caller, complete boundary and game-specific data flow.
-2. Continue eligible Tier 1/Tier 2 functions without pausing after a match or local blocker. Log every substantive attempt and checkpoint immediately on MATCH.
+1. Reconcile function entry roots and residual executable bytes against the census; classify remaining spans as body, data, or unresolved before publishing a denominator.
+2. Continue eligible Tier 1/Tier 2 functions without pausing after a match or local blocker. The census's 21,479 entries and 3,320 exact-body groups are discovery counts, not a reason to resume Tier 3 template work.
 3. Preserve runtime/vendor uncertainty separately; run the source/static checks, commit coherent verified work and create a fresh verified full-history bundle for each accepted checkpoint.
 
 ## Fixed paths and session references

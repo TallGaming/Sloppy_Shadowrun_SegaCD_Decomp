@@ -3,11 +3,14 @@
 
 import ghidra.app.script.GhidraScript;
 import ghidra.program.model.address.Address;
+import ghidra.program.model.address.AddressRange;
+import ghidra.program.model.address.AddressRangeIterator;
 import ghidra.program.model.address.AddressSetView;
 import ghidra.program.model.listing.Function;
 import ghidra.program.model.listing.FunctionIterator;
 import ghidra.program.model.listing.FunctionManager;
 import ghidra.program.model.listing.Instruction;
+import ghidra.program.model.listing.InstructionIterator;
 import ghidra.program.model.listing.Program;
 import ghidra.program.model.mem.Memory;
 import ghidra.program.model.mem.MemoryAccessException;
@@ -125,7 +128,7 @@ public class ExportFunctionMetadata extends GhidraScript {
 
         StringBuilder output = new StringBuilder(64 * 1024);
         output.append("{\n");
-        field(output, "schema_version", "1", true, 1);
+        field(output, "schema_version", "2", true, 1);
         field(output, "file", quote(currentProgram.getName()), true, 1);
         field(output, "processor", quote(PROCESSOR), true, 1);
         field(output, "ghidra_version", quote(getGhidraVersion()), true, 1);
@@ -167,6 +170,14 @@ public class ExportFunctionMetadata extends GhidraScript {
         long fileStart = entry.getOffset() - imageBase;
         long bodyStart = body.getMinAddress().getOffset() - imageBase;
         long fileEnd = body.getMaxAddress().getOffset() - imageBase + 1;
+        long bodyAddressCount = body.getNumAddresses();
+        long bodyInstructionCount = 0;
+        InstructionIterator bodyInstructions = currentProgram.getListing().getInstructions(body, true);
+        while (bodyInstructions.hasNext()) {
+            monitor.checkCancelled();
+            bodyInstructions.next();
+            bodyInstructionCount++;
+        }
 
         List<String> xrefs = new ArrayList<String>();
         List<String> tableEvidence = new ArrayList<String>();
@@ -227,13 +238,50 @@ public class ExportFunctionMetadata extends GhidraScript {
         field(output, "function_name", quote(function.getName()), true, 3);
         field(output, "is_thunk", Boolean.toString(function.isThunk()), true, 3);
         field(output, "body_file_start", Long.toString(bodyStart), true, 3);
+        field(output, "body_address_count", Long.toString(bodyAddressCount), true, 3);
+        field(output, "body_instruction_count", Long.toString(bodyInstructionCount), true, 3);
         field(output, "incoming_xref_count", Integer.toString(incomingCount), true, 3);
         field(output, "reached_via_switch_or_jump_table", Boolean.toString(switchOrJumpTable), true, 3);
-        output.append("      \"switch_or_jump_table_evidence\": [");
+        output.append("      \"body_ranges\": [");
+        appendBodyRanges(output, body, imageBase, fileStart, codeStart, fileLength);
+        output.append("],\n      \"switch_or_jump_table_evidence\": [");
         appendStrings(output, tableEvidence);
         output.append("],\n      \"callers\": [");
         appendRawStrings(output, xrefs);
         output.append("]\n    }");
+    }
+
+    private void appendBodyRanges(StringBuilder output, AddressSetView body,
+            long imageBase, long entryOffset, long codeStart, int fileLength) throws CancelledException {
+        AddressRangeIterator ranges = body.getAddressRanges(true);
+        boolean first = true;
+        boolean entryFound = false;
+        while (ranges.hasNext()) {
+            monitor.checkCancelled();
+            AddressRange range = ranges.next();
+            long start = range.getMinAddress().getOffset() - imageBase;
+            long end = range.getMaxAddress().getOffset() - imageBase + 1;
+            if (start < codeStart || (start & 1) != 0 || (end & 1) != 0 ||
+                    start >= end || end > fileLength) {
+                throw new IllegalStateException("function body range is outside imported image: [" +
+                    start + "," + end + ")");
+            }
+            if (start <= entryOffset && entryOffset < end) {
+                entryFound = true;
+            }
+            if (!first) {
+                output.append(',');
+            }
+            first = false;
+            output.append("{\"file_start\":").append(start)
+                .append(",\"file_end\":").append(end).append('}');
+        }
+        if (first) {
+            throw new IllegalStateException("function has an empty body address set");
+        }
+        if (!entryFound) {
+            throw new IllegalStateException("function entry is outside its body address ranges");
+        }
     }
 
     private void seedPointerTableFunctions(Map<Long, List<Long>> tableOffsetsByTarget,

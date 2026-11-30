@@ -1,0 +1,43 @@
+# Function census plan
+
+**Status: IN PROGRESS.** The current report is a reproducible, strict-decoded inventory snapshot, not a completed authored-code denominator. Check off a step only when the evidence named in that step exists and has been reviewed.
+
+## What the denominator means
+
+Keep three counts separate:
+
+| Count | Definition | Use |
+|---|---|---|
+| Function instances | One validated entry per canonical executable file and file-relative entry offset. Identical code copied into two overlays counts twice. | Coverage of executable modules shipped by the game. |
+| Unique bodies | Function instances with complete, strict-M68000-valid body ranges grouped only when the ordered range lengths and exact bytes match. | Coverage of distinct exact routines. Mnemonic/signature similarity alone never merges bodies. |
+| Game-authored routines | Validated function identities classified as game-authored after known/suspected vendor and shared code are separated. Keep unknown ownership as a separate count. | The project’s authored-code coverage denominator. |
+
+The 44 candidate executables form the primary census scope. `MSCDM.BIN` and `MSCDS.BIN` remain separate comparison-only files; do not silently include them in the authored denominator. If a report later measures all executable code shipped on the disc, label that as a separate 46-file scope.
+
+## Current evidence
+
+At the 2026-11-30 checkpoint, the fresh Ghidra 12.2 schema-2 run reported 21,479 function records and 59,684 incoming XREFs in the 44 game candidate files. Strict Capstone M68000 decoding accepted all 21,479 complete bodies (338,277 instructions) with no missing body ranges or decode/count disagreements. Exact body grouping yields 3,320 byte-identical body groups; 1,546 groups recur, accounting for 18,159 function instances beyond each group's first. The expanded queue has 21,552 candidates, and the manifest has 125 authored matches (124 enrolled units plus the pilot). These are different measures; neither machine count is the authored denominator.
+
+The existing reports use processor ID `68000:BE:32:default`. Ghidra 12.2 maps that language ID to `68040.sla` and describes it as 68040. The project’s Capstone 5.0.7 decoder uses strict M68000 mode. The fresh census accepted all 21,479 entry instructions and every exported body in strict M68000 mode. Keep Ghidra’s broader analysis as discovery evidence; strict M68000 body decoding validates spans but does not prove root completeness or ownership. References: [Ghidra 12.2 processor definition](https://github.com/NationalSecurityAgency/ghidra/blob/Ghidra_12.2_build/Ghidra/Processors/68000/data/languages/68000.ldefs), [Ghidra FunctionManager API](https://ghidra.re/ghidra_docs/api/ghidra/program/model/listing/FunctionManager.html), [Ghidra AddressSet API](https://ghidra.re/ghidra_docs/api/ghidra/program/model/address/AddressSet.html), and [Capstone 5.0.7 mode definitions](https://github.com/capstone-engine/capstone/blob/5.0.7/bindings/python/capstone/__init__.py).
+
+The original Ghidra export stored the function entry and highest body address as a single envelope. It omitted disjoint body ranges. The schema-2 exporter now writes exact body ranges, body-byte count, and Ghidra instruction count. A fresh 44-file headless run completed as `20261130-110315-7cc3f6d2`; per-file raw reports are retained in ignored scratch, while the hash-bound normalized catalog is committed.
+
+## Steps and completion record
+
+1. **Scope and counting rules — COMPLETE.** Use the three definitions above; preserve per-overlay identities and separate vendor/shared/unknown ownership.
+2. **Exact Ghidra body export — COMPLETE.** `tools/ghidra/ExportFunctionMetadata.java` emits schema-2 disjoint body ranges. `tools.ghidra_discover` validates and imports those ranges while continuing to accept older schema-1 reports. The hash-bound 2026-11-30 run contains one report for each of the 44 candidate files.
+3. **Reproducible census report — COMPLETE.** `python -m tools.function_census` reads canonical ISO extents, checks inventory hashes, validates function entries and exact body ranges, groups complete exact bodies, and writes `reference/function_census.json`. `--check` rebuilds and compares the report. The report remains explicitly provisional about ownership and denominator closure.
+4. **Strict M68000 full-body validation — COMPLETE FOR EXPORTED BODIES.** The fresh reports contain 21,479 complete bodies; Capstone M68000 decoding accepted all bodies and 338,277 instructions, with zero missing ranges, invalid bodies, or instruction-count disagreements. This validates the exported spans, not the completeness of Ghidra's roots or its function model. Do not repair a Ghidra boundary automatically from a future decoder disagreement.
+5. **Entry-root and residual-code reconciliation — PARTIAL.** The existing discovery pass covers direct calls, 222 pointer tables, 6,065 validated table targets, and 58 core code-gap candidates. Review computed dispatches, roots and each gap candidate; classify remaining executable bytes as function body, data, or unresolved. Supplement static roots with emulator-observed PCs, while treating runtime traces as positive evidence only.
+6. **Overlay identity, exact deduplication, and ownership — PARTIAL.** Per-file instances and exact body groups are now reported; signature-only matches remain separate. Ownership classification is not complete. Classify each identity as game-authored, confirmed/suspected vendor or shared, or unknown. Preserve suspected vendor modules and shared templates.
+7. **Publish the denominator — NOT COMPLETE.** Publish the validated instance count, exact unique-body count, confirmed game-authored count, and unresolved ownership/code counts. The authored coverage ratio is valid only when its numerator and denominator use the same identity rule. If any executable code or ownership remains unresolved, publish a bounded count and keep the exact denominator open.
+
+## Census evidence and commands
+
+- Current machine inventory: [Ghidra function discovery](../reference/ghidra_function_discovery.json), schema 2.
+- Current generated census: [function census report](../reference/function_census.json), status `RECONCILIATION_REQUIRED` and authored denominator `OPEN`.
+- Candidate roots and limitations: [DISCOVERY.md](DISCOVERY.md).
+- Run `python -m tools.function_census` to regenerate the report; run `python -m tools.function_census --check` to verify it against the current canonical ISO, inventory, manifest, and Ghidra catalog.
+- Run `python -m tools.ghidra_discover` and import that run’s reports before expecting exact body ranges. Ghidra scratch projects and raw reports stay under ignored `build/scratch/ghidra/`.
+
+The final denominator is not “every instruction Ghidra can decode.” A counted function needs an independently supported entry, a reviewed boundary/body, strict M68000-valid instructions, and an ownership classification if it enters the authored denominator.

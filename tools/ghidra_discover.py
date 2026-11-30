@@ -120,6 +120,9 @@ def import_reports(root: Path = ROOT, report_dir: Path | None = None,
     reports: dict[str, dict] = {}
     for report_path in sorted(report_root.glob("*.json")):
         raw = json.loads(report_path.read_text(encoding="utf-8"))
+        report_schema = int(raw.get("schema_version", 1))
+        if report_schema not in {1, 2}:
+            raise ValueError(f"unsupported Ghidra report schema {report_schema} in {report_path}")
         name = raw.get("file")
         if name not in inventory:
             raise ValueError(f"Ghidra report is not for an eligible game executable: {name!r}")
@@ -152,9 +155,45 @@ def import_reports(root: Path = ROOT, report_dir: Path | None = None,
             callers = function.get("callers", [])
             if xref_count < 0 or not isinstance(callers, list):
                 raise ValueError(f"invalid XREF metadata for {name}+0x{start:X}")
+            body_ranges = None
+            body_address_count = None
+            body_instruction_count = None
+            if report_schema >= 2:
+                raw_ranges = function.get("body_ranges")
+                if not isinstance(raw_ranges, list) or not raw_ranges:
+                    raise ValueError(f"missing exact body ranges for {name}+0x{start:X}")
+                body_ranges = []
+                prior_end = -1
+                entry_in_body = False
+                for raw_range in raw_ranges:
+                    if not isinstance(raw_range, dict):
+                        raise ValueError(f"invalid body range for {name}+0x{start:X}")
+                    range_start = _offset(raw_range.get("file_start"), "body range start")
+                    range_end = _offset(raw_range.get("file_end"), "body range end")
+                    if (range_start < expected_skip or range_start & 1 or
+                            range_end & 1 or range_start < prior_end or
+                            range_start >= range_end or range_end > record["length"]):
+                        raise ValueError(
+                            f"invalid exact body range {name}:[0x{range_start:X},0x{range_end:X})"
+                        )
+                    if range_start <= start < range_end:
+                        entry_in_body = True
+                    body_ranges.append({"file_start": range_start, "file_end": range_end})
+                    prior_end = range_end
+                if not entry_in_body:
+                    raise ValueError(f"function entry is outside its body ranges: {name}+0x{start:X}")
+                body_address_count = int(function.get("body_address_count", -1))
+                body_instruction_count = int(function.get("body_instruction_count", -1))
+                if body_address_count != sum(item["file_end"] - item["file_start"] for item in body_ranges):
+                    raise ValueError(f"body address count disagrees with ranges for {name}+0x{start:X}")
+                if body_instruction_count < 0:
+                    raise ValueError(f"invalid body instruction count for {name}+0x{start:X}")
             functions.append({
                 "file_start": start,
                 "file_end": end,
+                "body_ranges": body_ranges,
+                "body_address_count": body_address_count,
+                "body_instruction_count": body_instruction_count,
                 "entry_address": str(function.get("entry_address", "")),
                 "function_name": str(function.get("function_name", "")),
                 "is_thunk": bool(function.get("is_thunk", False)),
@@ -166,6 +205,7 @@ def import_reports(root: Path = ROOT, report_dir: Path | None = None,
         functions.sort(key=lambda item: item["file_start"])
         reports[name] = {
             "file": name,
+            "source_report_schema_version": report_schema,
             "input_sha256": record["sha256"],
             "file_length": record["length"],
             "processor": PROCESSOR,
@@ -182,9 +222,9 @@ def import_reports(root: Path = ROOT, report_dir: Path | None = None,
     previous = {item["file"]: item for item in json.loads(destination.read_text(encoding="utf-8")).get("files", [])} if destination.exists() else {}
     previous.update(reports)
     result = {
-        "schema_version": 1,
+        "schema_version": 2,
         "processor": PROCESSOR,
-        "source": "Ghidra analyzeHeadless reports; raw executable hashes verified against reference/inventory.json",
+        "source": "Ghidra analyzeHeadless reports; raw executable hashes verified against reference/inventory.json; exact body ranges require source report schema 2",
         "files": [previous[name] for name in sorted(previous)],
     }
     destination.parent.mkdir(parents=True, exist_ok=True)
