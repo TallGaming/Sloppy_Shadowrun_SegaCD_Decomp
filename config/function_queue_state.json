@@ -1,5 +1,31 @@
 {
-  "claims": {},
+  "claims": {
+    "SRUN_A.P:[0x7CA4,extent-pending)": {
+      "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",
+      "attempt_id": "20261130-srun-a-7ca4-codex-01",
+      "canonical_target_sha256": "ab079627f250af19e7516e1cf0b059e43ad0b876c927fb263c3d85534e44c47e",
+      "claimed_at": "2026-11-30T01:32:49-05:00",
+      "dedup_key": "c84d069e1a150ca34886913dc12ab7c9d6b153712ed943c3eabcd1b9d00b88d9",
+      "evidence_digest": "6cd393ded6b2412a4d33c19efe808614187c4e88336549256c23ac220e902ec9",
+      "function_id": "SRUN_A.P:[0x7CA4,extent-pending)",
+      "hypothesis": "A newly discovered unique CFG can be established as game-specific from its dispatch and local data flow.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session setting not exposed",
+        "model": "Codex lead / current session (model ID not exposed)"
+      },
+      "owner": "codex-lead",
+      "parks": 0,
+      "receipt_sha256": "5cdc0e93f92844f0a52865e4c3322bf6d30d04b2d9e7b5240e76140562bb2cce",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
+    }
+  },
   "closed": {
     "COM_10.P:[0x102,extent-pending)": {
       "approach": "compare exact confirmed 32-byte body and maximal matching runs against qualified Japanese BIOS; inspect +0x30 caller; do not repeat module-wide overlay scan",
@@ -21481,6 +21507,35 @@
       "receipt_path": "gate_receipt.json",
       "receipt_sha256": "635160a865fec86bf1321ed8b5739fd95e37cfa9b8cca4f7a3b77a82cc82e9a1",
       "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
+    },
+    "SRUN_A.P:[0x647E,extent-pending)": {
+      "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",
+      "at": "2026-11-30T01:31:54-05:00",
+      "attempt_id": "20261130-srun-a-647e-codex-01",
+      "canonical_target_sha256": "8f328405b4cd388ba48449c04ad096dfd2319c7e1a21e09d07c562a7c1eb044c",
+      "claimed_at": "2026-11-30T01:24:09-05:00",
+      "dedup_key": "ba1197cf5140cfdc04397fece9fc9fca8334ab34ddf8290bf36819a06c71c424",
+      "event": "CLOSE",
+      "evidence": "BLOCKED \u2014 boundary/provenance. The provisional 110-byte candidate [0x647E,0x64EC) is not a valid function entry. Bytes [0x647E,0x6486) are two 32-bit transfer records (21 8B 21 91 and 21 AD 21 AE): code at +0x6440 selects +0x647E or +0x6482, then reads the two words at +0x645A and +0x6470. The actual 68000 sequence begins at +0x6486 and reaches RTS +0x64EA (complete decoded block [0x6486,0x64EC)); dispatcher compare at +0x6366 branches to it at +0x636A for case value 2. Thus the guessed start +0x647E lands in table data and the remaining code is a branch target inside a larger dispatch structure, not a separately established function identity. Retry trigger: discovery validates the dispatch root and code/data boundary, then supplies a complete rooted CFG with byte/signature uniqueness; observable recheck: run python -m tools.build_function_queue --check and python -m tools.queue next against the corrected queue. No park; no bytes authored.",
+      "evidence_digest": "166fe3a165499bca4dd0df4f913da4894b837f5c47fbadc30a87e72fa3266e4a",
+      "function_id": "SRUN_A.P:[0x647E,extent-pending)",
+      "hypothesis": "A newly discovered unique CFG can be established as game-specific from its dispatch and local data flow.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session setting not exposed",
+        "model": "Codex lead / current session (model ID not exposed)"
+      },
+      "owner": "codex-lead",
+      "parks": 0,
+      "receipt_sha256": "5cdc0e93f92844f0a52865e4c3322bf6d30d04b2d9e7b5240e76140562bb2cce",
+      "result": "BLOCKED",
       "scheduled_ladder": {
         "budget_minutes": 10,
         "effort": "medium",
