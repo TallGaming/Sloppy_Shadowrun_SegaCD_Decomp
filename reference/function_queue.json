@@ -845,36 +845,36 @@
     }
   ],
   "discovery": {
-    "algorithm_version": 3,
+    "algorithm_version": 4,
     "code_gaps": {
       "SRUN_A.P": {
         "candidate_entries_added": 65,
-        "even_offsets_scanned": 15642,
-        "uncovered_bytes": 31630,
-        "uncovered_intervals": 110
+        "even_offsets_scanned": 18531,
+        "uncovered_bytes": 37276,
+        "uncovered_intervals": 81
       },
       "SRUN_M.PRG": {
         "candidate_entries_added": 59,
-        "even_offsets_scanned": 16635,
-        "uncovered_bytes": 33598,
-        "uncovered_intervals": 95
+        "even_offsets_scanned": 19688,
+        "uncovered_bytes": 39558,
+        "uncovered_intervals": 69
       },
       "SRUN_S.PRG": {
         "candidate_entries_added": 15,
-        "even_offsets_scanned": 6789,
-        "uncovered_bytes": 13660,
-        "uncovered_intervals": 20
+        "even_offsets_scanned": 7584,
+        "uncovered_bytes": 15170,
+        "uncovered_intervals": 9
       },
       "SRUN_X.P": {
         "candidate_entries_added": 41,
-        "even_offsets_scanned": 19205,
-        "uncovered_bytes": 38622,
-        "uncovered_intervals": 55
+        "even_offsets_scanned": 20929,
+        "uncovered_bytes": 41972,
+        "uncovered_intervals": 38
       }
     },
     "indexed_dispatch_sites": [],
     "new_gap_candidates": 180,
-    "new_pointer_candidates": 4760,
+    "new_pointer_candidates": 4751,
     "pointer_tables": [
       {
         "end_exclusive": "0x550",
@@ -2575,7 +2575,7 @@
         "start": "0x1972",
         "table_id": "SRUN_A.P:0x1972-0x1B4A",
         "unique_target_count": 116,
-        "validated_target_count": 86
+        "validated_target_count": 83
       },
       {
         "end_exclusive": "0x3630",
@@ -2647,7 +2647,7 @@
         "start": "0x1CE0",
         "table_id": "SRUN_M.PRG:0x1CE0-0x1EB8",
         "unique_target_count": 113,
-        "validated_target_count": 82
+        "validated_target_count": 77
       },
       {
         "end_exclusive": "0x3448",
@@ -2701,11 +2701,11 @@
         "start": "0x16C2",
         "table_id": "SRUN_X.P:0x16C2-0x17BE",
         "unique_target_count": 63,
-        "validated_target_count": 52
+        "validated_target_count": 51
       }
     ],
     "schema_version": 1,
-    "validated_pointer_targets": 5046
+    "validated_pointer_targets": 5037
   },
   "limitations": [
     "identical bytes across overlays are reuse evidence only",
@@ -2713,7 +2713,7 @@
     "ownership labels are not supplier attribution",
     "pointer-table targets and CFG uniqueness do not establish game authorship or vendor provenance",
     "unclaimed-code-gap entries remain heuristic candidates requiring boundary, uniqueness, and ownership review",
-    "unclaimed-code-gap heuristics require a linear instruction boundary after a terminator or independently established entry, and exclude branch-only targets without independent entry evidence; code after opaque data may be missed"
+    "unclaimed-code-gap heuristics require a linear instruction boundary after a terminator or independently established entry and exclude conditional-branch targets without independent entry evidence; opaque data may conservatively hide later code"
   ],
   "method": "Capstone 68000 direct CFG plus validated absolute runtime pointer tables and terminal-CFG scans at linear instruction boundaries after terminators or independent entries in unclaimed core-executable gaps",
   "parked_regions": [
@@ -52360,28 +52360,6 @@
     },
     {
       "evidence": [
-        "validated 32-bit runtime pointer table SRUN_A.P:[0x1972,0x1B4A) entry 15/118; target CFG [0x1F84,0x1F88)"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "bra.w",
-      "kind": "indirect_table_target",
-      "offset": "0x1F84",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "validated 32-bit runtime pointer table SRUN_A.P:[0x1972,0x1B4A) entry 16/118; target CFG [0x1F88,0x1F8C)"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "bra.w",
-      "kind": "indirect_table_target",
-      "offset": "0x1F88",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "validated 32-bit runtime pointer table SRUN_A.P:[0x1972,0x1B4A) entry 17/118; target CFG [0x1F8C,0x1F9A)"
       ],
       "file": "SRUN_A.P",
@@ -52498,17 +52476,6 @@
       "first_instruction": "lea.l",
       "kind": "indirect_table_target",
       "offset": "0x2154",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "validated 32-bit runtime pointer table SRUN_A.P:[0x1972,0x1B4A) entry 72/118; target CFG [0x2174,0x2182)"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "lea.l",
-      "kind": "indirect_table_target",
-      "offset": "0x2174",
       "ownership": "unknown",
       "priority": 60
     },
@@ -54671,45 +54638,12 @@
     },
     {
       "evidence": [
-        "validated 32-bit runtime pointer table SRUN_M.PRG:[0x1CE0,0x1EB8) entry 11/118; target CFG [0x22B8,0x22D0)"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "move.b",
-      "kind": "indirect_table_target",
-      "offset": "0x22B8",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "validated 32-bit runtime pointer table SRUN_M.PRG:[0x1CE0,0x1EB8) entry 13/118; target CFG [0x22D0,0x22E8)"
       ],
       "file": "SRUN_M.PRG",
       "first_instruction": "subq.l",
       "kind": "indirect_table_target",
       "offset": "0x22D0",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "validated 32-bit runtime pointer table SRUN_M.PRG:[0x1CE0,0x1EB8) entry 15/118; target CFG [0x22F2,0x22F6)"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "bra.w",
-      "kind": "indirect_table_target",
-      "offset": "0x22F2",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "validated 32-bit runtime pointer table SRUN_M.PRG:[0x1CE0,0x1EB8) entry 16/118; target CFG [0x22F6,0x22FA)"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "bra.w",
-      "kind": "indirect_table_target",
-      "offset": "0x22F6",
       "ownership": "unknown",
       "priority": 60
     },
@@ -54831,17 +54765,6 @@
       "first_instruction": "lea.l",
       "kind": "indirect_table_target",
       "offset": "0x24C2",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "validated 32-bit runtime pointer table SRUN_M.PRG:[0x1CE0,0x1EB8) entry 72/118; target CFG [0x24E2,0x24F0)"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "lea.l",
-      "kind": "indirect_table_target",
-      "offset": "0x24E2",
       "ownership": "unknown",
       "priority": 60
     },
@@ -55381,17 +55304,6 @@
       "first_instruction": "move",
       "kind": "unclaimed_code_gap",
       "offset": "0x3384",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "validated 32-bit runtime pointer table SRUN_M.PRG:[0x1CE0,0x1EB8) entry 116/118; target CFG [0x33C2,0x33D4)"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "movea.l",
-      "kind": "indirect_table_target",
-      "offset": "0x33C2",
       "ownership": "unknown",
       "priority": 60
     },
@@ -56847,17 +56759,6 @@
       "first_instruction": "bra.w",
       "kind": "indirect_table_target",
       "offset": "0x1B7E",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "validated 32-bit runtime pointer table SRUN_X.P:[0x16C2,0x17BE) entry 16/63; target CFG [0x1B82,0x1B86)"
-      ],
-      "file": "SRUN_X.P",
-      "first_instruction": "bra.w",
-      "kind": "indirect_table_target",
-      "offset": "0x1B82",
       "ownership": "unknown",
       "priority": 60
     },

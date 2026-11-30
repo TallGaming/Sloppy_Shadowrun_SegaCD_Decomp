@@ -383,9 +383,9 @@ def _gap_candidates(file_name: str, data: bytes, gaps: list[tuple[int, int]],
     Gap scans are heuristic, so require a start to agree with a sequential
     instruction boundary from the verified left edge and to follow a terminal
     instruction unless another discovery pass established it as an entry.
-    Omit branch-only targets without independent entry evidence. This avoids
-    ranking operand words, ordinary fallthrough blocks, and internal branches
-    as standalone functions.
+    Omit conditional-branch targets without independent entry evidence. This
+    avoids ranking operand words, ordinary fallthrough blocks, and internal
+    branches as standalone functions.
     """
     import capstone
 
@@ -415,20 +415,31 @@ def _gap_candidates(file_name: str, data: bytes, gaps: list[tuple[int, int]],
             linear_boundaries.add(cursor)
             if previous_terminates or cursor in known_entries:
                 entry_boundaries.add(cursor)
+            mnemonic = instruction.mnemonic.lower().split(".", 1)[0]
             try:
                 is_direct_branch = instruction.group(capstone.CS_GRP_JUMP)
             except capstone.CsError:
                 is_direct_branch = False
-            if is_direct_branch:
+            if is_direct_branch and mnemonic not in {"bra", "jmp"}:
                 target = queue_priority._branch_target(instruction, capstone)
                 if target is not None and gap_start <= target < gap_end:
                     internal_branch_targets.add(target)
-            mnemonic = instruction.mnemonic.lower().split(".", 1)[0]
             previous_terminates = mnemonic in {"rts", "rte", "rtr", "rtd", "bra", "jmp"}
             cursor += instruction.size
         found = []
         for offset in range(start, gap_end - 1, 2):
             scanned += 1
+            first = next(md.disasm(data[offset:min(gap_end, offset + 12)], offset, count=1), None)
+            if first is not None:
+                try:
+                    is_conditional_branch = first.group(capstone.CS_GRP_JUMP)
+                except capstone.CsError:
+                    is_conditional_branch = False
+                mnemonic = first.mnemonic.lower().split(".", 1)[0]
+                if is_conditional_branch and mnemonic not in {"bra", "jmp"}:
+                    target = queue_priority._branch_target(first, capstone)
+                    if target is not None and gap_start <= target < gap_end:
+                        internal_branch_targets.add(target)
             if offset not in linear_boundaries:
                 continue
             if offset not in entry_boundaries and offset not in known_entries:
@@ -437,7 +448,6 @@ def _gap_candidates(file_name: str, data: bytes, gaps: list[tuple[int, int]],
                 continue
             if any(a <= offset < b for a, b in table_ranges):
                 continue
-            first = next(md.disasm(data[offset:min(gap_end, offset + 12)], offset, count=1), None)
             if first is None or first.mnemonic.lower() == "dc.w":
                 continue
             first_mnemonic = first.mnemonic.lower().split(".", 1)[0]
@@ -493,6 +503,10 @@ def augment(root: Path, queue_data: dict, corpus: dict[str, bytes] | None = None
               if name in CORE_FILES or name.startswith("COM_")}
     output = json.loads(json.dumps(queue_data))
     items = output.setdefault("queue", [])
+    # Heuristic gap candidates are never hard entry fences. Recompute them
+    # from independently rooted entries so an internal block cannot truncate
+    # its parent routine on a later discovery pass.
+    items[:] = [item for item in items if item.get("kind") != "unclaimed_code_gap"]
     spans = queue_priority.screened_spans(root, corpus)
     by_file: dict[str, set[int]] = defaultdict(set)
     items_by_key = {}
@@ -636,7 +650,7 @@ def augment(root: Path, queue_data: dict, corpus: dict[str, bytes] | None = None
     # the original scan statistics. A fresh build starts without this block
     # and recomputes them from the canonical manifest and inventory.
     previous_discovery = queue_data.get("discovery", {})
-    if previous_discovery.get("algorithm_version") == 3:
+    if previous_discovery.get("algorithm_version") == 4:
         gap_totals = previous_discovery.get("code_gaps", gap_totals)
         gap_candidate_count = previous_discovery.get("new_gap_candidates", gap_candidate_count)
         pointer_candidate_count = previous_discovery.get("new_pointer_candidates", pointer_candidate_count)
@@ -661,13 +675,13 @@ def augment(root: Path, queue_data: dict, corpus: dict[str, bytes] | None = None
     )
     output["limitations"] = sorted(set(output.get("limitations", [])) | {
         "indexed JMP/JSR sites without a proven index bound or table encoding are recorded as unresolved evidence, not guessed targets",
-        "unclaimed-code-gap heuristics require a linear instruction boundary after a terminator or independently established entry, and exclude branch-only targets without independent entry evidence; code after opaque data may be missed",
+        "unclaimed-code-gap heuristics require a linear instruction boundary after a terminator or independently established entry and exclude conditional-branch targets without independent entry evidence; opaque data may conservatively hide later code",
         "unclaimed-code-gap entries remain heuristic candidates requiring boundary, uniqueness, and ownership review",
         "pointer-table targets and CFG uniqueness do not establish game authorship or vendor provenance",
     })
     output["discovery"] = {
         "schema_version": 1,
-        "algorithm_version": 3,
+        "algorithm_version": 4,
         "pointer_tables": pointer_tables,
         "validated_pointer_targets": pointer_valid_count,
         "new_pointer_candidates": pointer_candidate_count,
