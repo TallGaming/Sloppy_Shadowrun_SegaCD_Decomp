@@ -24150,6 +24150,37 @@
       "result": "MATCH",
       "toolchain": "vasm-1.9a--Fbin--m68000--no-opt"
     },
+    "SRUN_S.PRG:[0x504,extent-pending)": {
+      "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",
+      "at": "2026-11-30T04:31:11-05:00",
+      "attempt_id": "20261130-srun-s-504-codex-01",
+      "baseline_receipt_sha256": "de52a473f05a194e92747f38ff9d1c576343d3878a40328a945af4168993c27d",
+      "canonical_target_sha256": "c625f3ddc36c27043b18ddd6b6849e991eb8054a8a754b006ffb9af7e4c37899",
+      "claimed_at": "2026-11-30T04:28:41-05:00",
+      "dedup_key": "dcc606401d1bb0336a76300abad5a8a4625a3f5a309d13bbeb0ed08462e0959c",
+      "event": "CLOSE",
+      "evidence": "Complete 54-byte CFG [0x0504,0x053A), SHA-256 c625f3ddc36c27043b18ddd6b6849e991eb8054a8a754b006ffb9af7e4c37899. Direct caller +0x04C2 is part of local wrapper +0x04B8, which sets A1=$0005F800, calls adjacent appender +0x04C8, then calls +0x0504. This routine scans up to four words from mapped region $00014160. A zero word skips that slot; a nonzero word uses the shared index at $0005F822, returns if the index is at least eight, otherwise increments it and appends bits 8-14 of the word at (A1,index). The direct caller, neighboring record appender, mapped input and shared buffer/index support inferred game-specific ownership. Mapped data and neighboring helper remain outside this enrollment; entry semantics and runtime behavior are unobserved. Static gate passed: 190,429,184 ISO bytes, 190,418,896 non-target bytes, SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Exact bytes and complete aligned signature each occur once across 46 hash-verified files. Game-specific ownership is inferred from the reviewed local dispatch/data path; helper bodies remain unauthored. Pinned vasm and canonical static gate passed 96 units, 10288 authored bytes; ISO ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Runtime unobserved.",
+      "evidence_digest": "2bc14331e60dab5e37f6f56f3245d6bbc923d33a1345fc5709f61f1bd29184c8",
+      "function_id": "SRUN_S.PRG:[0x504,extent-pending)",
+      "hypothesis": "A newly discovered unique CFG can be established as game-specific from its dispatch and local data flow.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session setting not exposed",
+        "model": "Codex lead / current session (model ID not exposed)"
+      },
+      "owner": "codex-lead",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "72666b769960e762ae210da12c6358117ae72399e90bb05823bd79ba1d5e29e4",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
+    },
     "SRUN_S.PRG:[0xA5A,extent-pending)": {
       "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",
       "at": "2026-11-30T04:15:17-05:00",
