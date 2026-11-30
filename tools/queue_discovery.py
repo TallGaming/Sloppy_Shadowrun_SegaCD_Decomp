@@ -557,7 +557,8 @@ def _indexed_dispatch_sites(corpus: dict[str, bytes], queue_data: dict) -> list[
 
 
 def _gap_candidates(file_name: str, data: bytes, gaps: list[tuple[int, int]],
-                    known_entries: set[int], table_ranges: list[tuple[int, int]]) -> tuple[list[dict], int]:
+                    known_entries: set[int], table_ranges: list[tuple[int, int]],
+                    ghidra_ranges: list[tuple[int, int]] | None = None) -> tuple[list[dict], int]:
     """Return disjoint terminal CFG candidates at linear boundaries in uncovered gaps.
 
     Gap scans are heuristic, so require a start to agree with a sequential
@@ -569,6 +570,7 @@ def _gap_candidates(file_name: str, data: bytes, gaps: list[tuple[int, int]],
     """
     import capstone
 
+    ghidra_ranges = ghidra_ranges or []
     output = []
     scanned = 0
     prologues = {"link", "movem", "move", "movea", "pea", "lea", "tst", "cmp", "cmpi", "clr", "subq"}
@@ -632,6 +634,14 @@ def _gap_candidates(file_name: str, data: bytes, gaps: list[tuple[int, int]],
             if offset not in entry_boundaries and offset not in known_entries:
                 continue
             if offset in internal_branch_targets and offset not in independent_entries:
+                continue
+            # Ghidra spans provide an additional boundary check: do not treat
+            # an RTS-terminated case block inside a discovered function as a
+            # standalone routine. Keep explicit entries established by calls,
+            # pointer tables, or other discovery passes.
+            if (offset not in independent_entries and
+                    any(function_start < offset < function_end
+                        for function_start, function_end in ghidra_ranges)):
                 continue
             if any(a <= offset < b for a, b in table_ranges):
                 continue
@@ -712,6 +722,14 @@ def augment(root: Path, queue_data: dict, corpus: dict[str, bytes] | None = None
         by_file[span.file].add(span.start)
 
     ghidra_summary = _merge_ghidra_functions(root, output, items_by_key, by_file, corpus)
+    ghidra_ranges_by_file: dict[str, list[tuple[int, int]]] = defaultdict(list)
+    for item in items_by_key.values():
+        ghidra = item.get("ghidra")
+        if not ghidra:
+            continue
+        start = int(item["offset"], 16)
+        end = int(ghidra["file_end"], 16)
+        ghidra_ranges_by_file[item["file"]].append((start, end))
 
     indexed_sites = _indexed_dispatch_sites(corpus, output)
     for site in indexed_sites:
@@ -817,6 +835,7 @@ def augment(root: Path, queue_data: dict, corpus: dict[str, bytes] | None = None
         gaps = _uncovered_intervals(len(data), covered)
         candidates, scanned = _gap_candidates(
             file_name, data, gaps, entries, qualified_ranges.get(file_name, []),
+            ghidra_ranges_by_file.get(file_name, []),
         )
         for candidate in candidates:
             call_sites = candidate.get("call_sites", ())
@@ -848,7 +867,7 @@ def augment(root: Path, queue_data: dict, corpus: dict[str, bytes] | None = None
     # the original scan statistics. A fresh build starts without this block
     # and recomputes them from the canonical manifest and inventory.
     previous_discovery = queue_data.get("discovery", {})
-    if previous_discovery.get("algorithm_version") == 7:
+    if previous_discovery.get("algorithm_version") == 8:
         gap_totals = previous_discovery.get("code_gaps", gap_totals)
         gap_candidate_count = previous_discovery.get("new_gap_candidates", gap_candidate_count)
         pointer_candidate_count = previous_discovery.get("new_pointer_candidates", pointer_candidate_count)
@@ -869,18 +888,20 @@ def augment(root: Path, queue_data: dict, corpus: dict[str, bytes] | None = None
     )
     output["method"] = (
         "Capstone 68000 direct CFG plus validated absolute runtime pointer tables and "
-        "terminal-CFG scans at linear instruction boundaries after terminators or independent entries in unclaimed core-executable gaps"
+        "terminal-CFG scans at linear instruction boundaries after terminators or independent entries in unclaimed core-executable gaps; "
+        "Ghidra-reported function spans suppress interior gap starts unless independently rooted"
     )
     output["limitations"] = sorted(set(output.get("limitations", [])) | {
         "indexed JMP/JSR sites without a proven index bound or table encoding are recorded as unresolved evidence, not guessed targets",
         "unclaimed-code-gap heuristics require a linear instruction boundary after a terminator or independently established entry and exclude conditional-branch targets without independent entry evidence; opaque data may conservatively hide later code",
+        "unclaimed-code-gap starts strictly inside Ghidra-reported function spans are excluded unless an independent call, pointer-table, or other known entry exists",
         "repeated aligned direct-call encodings in uncovered gaps may establish heuristic entries; verify call instructions and caller context before attribution",
         "unclaimed-code-gap entries remain heuristic candidates requiring boundary, uniqueness, and ownership review",
         "pointer-table targets and CFG uniqueness do not establish game authorship or vendor provenance",
     })
     output["discovery"] = {
         "schema_version": 1,
-        "algorithm_version": 7,
+        "algorithm_version": 8,
         "pointer_tables": pointer_tables,
         "validated_pointer_targets": pointer_valid_count,
         "new_pointer_candidates": pointer_candidate_count,

@@ -129,6 +129,19 @@ class CodeGapTests(unittest.TestCase):
         excluded, _ = queue_discovery._gap_candidates('SRUN_S.PRG', data, gaps, set(), [(16, 16 + len(body))])
         self.assertEqual([], excluded)
 
+    def test_gap_scan_ignores_internal_blocks_in_ghidra_function(self):
+        body = bytes.fromhex('41f9000101002039000101044a80670652804e714e714e75')
+        data = b'\xff' * 16 + body + b'\xff' * 16
+        gaps = [(16, 16 + len(body))]
+        internal, _ = queue_discovery._gap_candidates(
+            'SRUN_S.PRG', data, gaps, set(), [], [(0, 16 + len(body))])
+        self.assertEqual([], internal)
+
+        explicit_entry, _ = queue_discovery._gap_candidates(
+            'SRUN_S.PRG', data, gaps, {16}, [], [(16, 16 + len(body))])
+        self.assertEqual([(16, 16 + len(body))],
+                         [(item['start'], item['end']) for item in explicit_entry])
+
 
 if __name__ == "__main__":
     unittest.main()
