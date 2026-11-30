@@ -622,6 +622,13 @@
       "file": "SRUN_M.PRG",
       "start": "0x41d6",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x3bf0",
+      "evidence": "src/units/srun_m_state_grid_renderer_3b2c.asm",
+      "file": "SRUN_M.PRG",
+      "start": "0x3b2c",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -1162,10 +1169,10 @@
         "uncovered_intervals": 96
       },
       "SRUN_M.PRG": {
-        "candidate_entries_added": 40,
-        "even_offsets_scanned": 19413,
-        "uncovered_bytes": 39022,
-        "uncovered_intervals": 70
+        "candidate_entries_added": 39,
+        "even_offsets_scanned": 19315,
+        "uncovered_bytes": 38826,
+        "uncovered_intervals": 71
       },
       "SRUN_S.PRG": {
         "candidate_entries_added": 10,
@@ -1181,7 +1188,7 @@
       }
     },
     "indexed_dispatch_sites": [],
-    "new_gap_candidates": 138,
+    "new_gap_candidates": 137,
     "new_pointer_candidates": 4808,
     "pointer_tables": [
       {
@@ -56156,17 +56163,6 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x371E,0x3CF6); clean terminal CFG [0x3B2C,0x3BF0), 196 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x3B2C",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "validated 32-bit runtime pointer table SRUN_M.PRG:[0x3414,0x3448) entry 2/13; target CFG [0x3D44,0x3D7C)"
       ],
       "file": "SRUN_M.PRG",
@@ -56299,7 +56295,7 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x58DE,0x5A44); clean terminal CFG [0x58EA,0x5920), 54 bytes; repeated direct-call root with 46 aligned call sites +0x193C, +0x19B6, +0x1AE0, +0x2EE6, +0x2F4E, +0x2F7E, +0x3374, +0x3B5E, +0x3BAA, +0x3BCA, +0x3BEA, +0x3E2A; heuristic candidate, boundary and ownership need review"
+        "unclaimed gap [0x58DE,0x5A44); clean terminal CFG [0x58EA,0x5920), 54 bytes; repeated direct-call root with 42 aligned call sites +0x193C, +0x19B6, +0x1AE0, +0x2EE6, +0x2F4E, +0x2F7E, +0x3374, +0x3E2A, +0x4626, +0x48A2, +0x48C0, +0x67A2; heuristic candidate, boundary and ownership need review"
       ],
       "file": "SRUN_M.PRG",
       "first_instruction": "cmpi",
