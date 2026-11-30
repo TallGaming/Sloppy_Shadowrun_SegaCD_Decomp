@@ -4,17 +4,17 @@ Start with [the authoritative matching procedure](docs/definitions.md), check th
 
 ## Current matching checkpoint
 
-There are **106 total authored matches**: the historical 734-byte pilot plus 105 post-pilot units. Total authored coverage is 11,528 bytes.
+There are **107 total authored matches**: the historical 734-byte pilot plus 106 post-pilot units. Total authored coverage is 11,578 bytes.
 
-The static whole-disc gate passed for 106 assembled units, preserving 190,417,656 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `092f010f1da46959dca5bc505598d96f0ec3aae549a284b88f9f71c8b60b918d`. Runtime execution of the new functions remains unobserved.
+The static whole-disc gate passed for 107 assembled units, preserving 190,417,606 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `54bf4fd538a396b556bb1c9a4b40e89b0e4071de795861c558e328e87d69c33d`. Runtime execution of the new functions remains unobserved.
 
-Overnight continuation from the 29-unit checkpoint: 77 additional matched functions, 7712 bytes. Latest accepted units: SRUN_S.PRG +0x7CA (140 bytes), SRUN_S.PRG +0x13F0 (224 bytes), SRUN_S.PRG +0x167E (232 bytes), SRUN_S.PRG +0x618 (242 bytes), SRUN_X.P +0x1A8A (62 bytes), SRUN_X.P +0x1F1E (130 bytes), SRUN_X.P +0x3866 (28 bytes), SRUN_X.P +0x376C (32 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
+Overnight continuation from the 29-unit checkpoint: 78 additional matched functions, 7762 bytes. Latest accepted units: SRUN_S.PRG +0x13F0 (224 bytes), SRUN_S.PRG +0x167E (232 bytes), SRUN_S.PRG +0x618 (242 bytes), SRUN_X.P +0x1A8A (62 bytes), SRUN_X.P +0x1F1E (130 bytes), SRUN_X.P +0x3866 (28 bytes), SRUN_X.P +0x376C (32 bytes), SRUN_X.P +0x34FA (50 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
 
-The 5,874-entry candidate queue has 880 journal closures (691 DEDUP_SKIPPED, 99 MATCH, 63 BLOCKED, 27 PARTIAL), 0 active claims, and 5,056 selectable entries: 48 Tier 1, 11 Tier 2 and 4,997 Tier 3. These are candidates, not a complete-function denominator.
+The 5,873-entry candidate queue has 881 journal closures (691 DEDUP_SKIPPED, 100 MATCH, 63 BLOCKED, 27 PARTIAL), 0 active claims, and 5,055 selectable entries: 47 Tier 1, 11 Tier 2 and 4,997 Tier 3. These are candidates, not a complete-function denominator.
 
 Tier 3 multi-overlay templates remain preserved unless materially new supplier/provenance evidence emerges. MSCDM.BIN and MSCDS.BIN remain comparison-only. COM_50.P +0x122 stays BLOCKED at zero parks; no template source reconstruction is authorized.
 
-Review SRUN_X.P +0x34FA (50 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, entry/consumer and game-specific data flow.
+Review SRUN_X.P +0x3830 (54 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, entry/consumer and game-specific data flow.
 
 ## Verified functions since the pilot
 
@@ -123,6 +123,7 @@ Review SRUN_X.P +0x34FA (50 bytes, Tier 1) after a shared-queue claim; verify th
 | main 68000 | SRUN_X.P +0x0298 | 106 | [srun_x_startup_command_setup_0298](src/units/srun_x_startup_command_setup_0298.asm) |
 | main 68000 | SRUN_X.P +0x1A8A | 62 | [srun_x_mailbox_script_command_1a8a](src/units/srun_x_mailbox_script_command_1a8a.asm) |
 | main 68000 | SRUN_X.P +0x1F1E | 130 | [srun_x_script_record_handler_1f1e](src/units/srun_x_script_record_handler_1f1e.asm) |
+| main 68000 | SRUN_X.P +0x34FA | 50 | [srun_x_state_callback_enqueue_34fa](src/units/srun_x_state_callback_enqueue_34fa.asm) |
 | main 68000 | SRUN_X.P +0x376C | 32 | [srun_x_script_transition_dispatch_376c](src/units/srun_x_script_transition_dispatch_376c.asm) |
 | main 68000 | SRUN_X.P +0x3866 | 28 | [srun_x_selected_record_dispatch_3866](src/units/srun_x_selected_record_dispatch_3866.asm) |
 

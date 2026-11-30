@@ -741,6 +741,13 @@
       "file": "SRUN_X.P",
       "start": "0x376c",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x352c",
+      "evidence": "src/units/srun_x_state_callback_enqueue_34fa.asm",
+      "file": "SRUN_X.P",
+      "start": "0x34fa",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -1293,14 +1300,14 @@
         "uncovered_intervals": 15
       },
       "SRUN_X.P": {
-        "candidate_entries_added": 43,
-        "even_offsets_scanned": 20899,
-        "uncovered_bytes": 41912,
+        "candidate_entries_added": 42,
+        "even_offsets_scanned": 20874,
+        "uncovered_bytes": 41858,
         "uncovered_intervals": 40
       }
     },
     "indexed_dispatch_sites": [],
-    "new_gap_candidates": 132,
+    "new_gap_candidates": 131,
     "new_pointer_candidates": 4802,
     "pointer_tables": [
       {
@@ -57707,7 +57714,7 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x3494,0x376C); clean terminal CFG [0x3494,0x34EA), 86 bytes; heuristic candidate, boundary and ownership need review"
+        "unclaimed gap [0x3494,0x34FA); clean terminal CFG [0x3494,0x34EA), 86 bytes; heuristic candidate, boundary and ownership need review"
       ],
       "file": "SRUN_X.P",
       "first_instruction": "lea",
@@ -57718,18 +57725,7 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x3494,0x376C); clean terminal CFG [0x34FA,0x352C), 50 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_X.P",
-      "first_instruction": "lea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x34FA",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x3494,0x376C); clean terminal CFG [0x3628,0x374E), 294 bytes; heuristic candidate, boundary and ownership need review"
+        "unclaimed gap [0x352C,0x376C); clean terminal CFG [0x3628,0x374E), 294 bytes; heuristic candidate, boundary and ownership need review"
       ],
       "file": "SRUN_X.P",
       "first_instruction": "move",
