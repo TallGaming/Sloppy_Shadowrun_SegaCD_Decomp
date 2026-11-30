@@ -2,23 +2,21 @@
 
 ## Current checkpoint
 
-As of 2026-11-29, there are **29 total authored matches**: the historical 734-byte pilot plus 28 post-pilot units. Total authored coverage is 3,816 bytes.
+As of 2026-11-29, there are **30 total authored matches**: the historical 734-byte pilot plus 29 post-pilot units. Total authored coverage is 3,866 bytes.
 
-The static whole-disc gate passed for 29 assembled units, preserving 190,425,368 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `7623d9e9d4e08e7fba91dd6bec551043f1f531e962b6d62b0fd26eafd2ba77eb`. Runtime execution of the new handlers was not observed.
+The static whole-disc gate passed for 30 assembled units, preserving 190,425,318 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `fd398955e55063f9fbe49d6ce5fb89fe626a5e58b2f1ce82fb957d542e326ed4`. Runtime execution of the new functions remains unobserved.
 
-The 6,106-entry candidate queue has 791 journal closures (691 DEDUP_SKIPPED, 22 MATCH, 51 BLOCKED, 27 PARTIAL), 0 active claims, and 5,289 selectable entries: 198 Tier 1, 17 Tier 2 and 5,074 Tier 3. These are candidates, not a complete-function denominator.
+The 6,105-entry candidate queue has 792 journal closures (691 DEDUP_SKIPPED, 23 MATCH, 51 BLOCKED, 27 PARTIAL), 0 active claims, and 5,288 selectable entries: 197 Tier 1, 17 Tier 2 and 5,074 Tier 3. These are candidates, not a complete-function denominator.
 
-COM_50.P +0x0122 is closed BLOCKED: [0x122,0x1EE), 204 bytes, initializer signature in 31 COM overlays, parks 0. Journal and dated ledger agree. Stop Tier 3 template reviews unless new supplier/provenance evidence emerges.
+Overnight continuation from the 29-unit checkpoint: 1 additional matched functions, 50 bytes. Latest accepted units: SRUN_A.P +0x5CC8 (50 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
 
-The clean source checkpoint `048a49a` passed `python -m tools.doctor --full`: 124 tests, 11 checks, zero warnings and zero failures. The [static audit](../reference/static-checkpoints/indirect-handlers-2026-11-29/evidence.json) binds the four handlers, canonical ranges, source hashes, uniqueness counts and [whole-disc receipt](../reference/static-checkpoints/indirect-handlers-2026-11-29/gate.json) to that revision.
+Tier 3 multi-overlay templates remain preserved unless materially new supplier/provenance evidence emerges. MSCDM.BIN and MSCDS.BIN remain comparison-only. COM_50.P +0x122 stays BLOCKED at zero parks; no template source reconstruction is authorized.
+
+User goal remains active: match as many eligible game-authored functions as possible overnight. The current Codex lead continues under the user-authorized model exception and the 10-minute base cap in definitions revision 6.
 
 ## Discovery checkpoint
 
-Discovery covers validated runtime pointer tables in all 44 game executables and terminal CFG candidates in unclaimed gaps of the four core executables: 203 plausible tables, 4,774 queued table targets and 392 code-gap entries. Bounded masked/scaled indexed JMP/JSR instruction-slot tables are supported; no qualifying indexed instruction site was found in this corpus. Unknown index bounds remain unresolved. Every candidate requires boundary and ownership review.
-
-Current indirect-handler batch: +0x60A8 (20 bytes), +0x55F6 (46 bytes), +0x5DC6 (46 bytes), +0x60D4 (48 bytes); 4 accepted units, 160 bytes. Game-specific classification is inferred from the local dispatch/data paths plus full-corpus uniqueness; no external symbols are available. Shared helper bodies remain preserved.
-
-User-authorized model exception for this task: current Codex lead, with the 10-minute matching cap and actual identity recorded under definitions revision 6.
+Discovery covers runtime pointer tables in all 44 game executables and conservative terminal CFG candidates in unclaimed gaps of the four core executables: 203 plausible tables, 4,773 queued table targets and 392 code-gap entries. Bounded indexed JMP/JSR instruction slots are supported; no qualifying direct indexed site was found in this corpus. Each candidate requires boundary and ownership review; see [DISCOVERY.md](DISCOVERY.md).
 
 ## Screened COM_10–COM_41 shared overlay skeleton
 
@@ -49,9 +47,9 @@ These 19 exact body hashes summarize the screened shared offsets. They identify 
 
 ## Next three tasks
 
-1. Review SRUN_A.P +0x5CC8 (50 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, table consumer and game-specific data flow.
-2. Continue new Tier 1/Tier 2 candidates; preserve shared routines and record every attempt. Checkpoint immediately on MATCH.
-3. Keep runtime execution and vendor attribution separate; repeat the source/static gates and create a new verified full-history bundle on the next accepted match. The requested batch is complete: three new handlers plus one recovered handler.
+1. Review SRUN_A.P +0x5F56 (56 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, entry/consumer and game-specific data flow.
+2. Continue eligible Tier 1/Tier 2 functions without pausing after a match or local blocker. Log every substantive attempt and checkpoint immediately on MATCH.
+3. Preserve runtime/vendor uncertainty separately; run the source/static checks, commit coherent verified work and create a fresh verified full-history bundle for each accepted checkpoint.
 
 ## Fixed paths and session references
 

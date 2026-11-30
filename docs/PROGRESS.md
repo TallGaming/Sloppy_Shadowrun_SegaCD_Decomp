@@ -1,3 +1,3 @@
-State: 29 authored matches, 3,816 authored bytes; queue 791/6106 journal-closed, 5,289 selectable (198 Tier 1, 17 Tier 2), no active claims.
-Evidence: Three new Tier 1 matches (+0x55F6, +0x5DC6, +0x60D4) plus recovered +0x60A8; clean doctor passed 124 tests/11 checks, zero warnings/failures. Static gate preserved 190,425,368 non-target bytes and canonical ISO ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; revision-bound static evidence committed. Runtime unobserved.
-Next: Claim SRUN_A.P +0x5CC8 (50 bytes, Tier 1) for the next matching batch; keep Tier 3 shared templates preserved unless new provenance evidence emerges.
+State: 30 authored matches, 3,866 authored bytes; overnight +1 functions / +50 bytes; queue 792/6105 journal-closed, 5288 selectable (197 Tier 1, 17 Tier 2), 0 active claims.
+Evidence: Fresh static whole-disc gate preserved 190,425,318 non-target bytes and canonical ISO ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt fd398955e55063f9fbe49d6ce5fb89fe626a5e58b2f1ce82fb957d542e326ed4. Per-unit source and attempt evidence is retained. Runtime unobserved.
+Next: Review SRUN_A.P +0x5F56 (56 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, entry/consumer and game-specific data flow. Continue the active overnight goal; preserve shared/vendor code.
