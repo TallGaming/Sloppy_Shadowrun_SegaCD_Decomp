@@ -559,6 +559,13 @@
       "file": "SRUN_M.PRG",
       "start": "0x4d44",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x3eca",
+      "evidence": "src/units/srun_m_table_pointer_record_handler_3e74.asm",
+      "file": "SRUN_M.PRG",
+      "start": "0x3e74",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -1119,7 +1126,7 @@
     },
     "indexed_dispatch_sites": [],
     "new_gap_candidates": 143,
-    "new_pointer_candidates": 4812,
+    "new_pointer_candidates": 4811,
     "pointer_tables": [
       {
         "end_exclusive": "0x550",
@@ -3004,7 +3011,7 @@
       }
     ],
     "schema_version": 1,
-    "validated_pointer_targets": 5098
+    "validated_pointer_targets": 5097
   },
   "limitations": [
     "identical bytes across overlays are reuse evidence only",
@@ -56132,17 +56139,6 @@
       "first_instruction": "move",
       "kind": "unclaimed_code_gap",
       "offset": "0x3E3C",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "validated 32-bit runtime pointer table SRUN_M.PRG:[0x3414,0x3448) entry 3/13; target CFG [0x3E74,0x3ECA)"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "subi.l",
-      "kind": "indirect_table_target",
-      "offset": "0x3E74",
       "ownership": "unknown",
       "priority": 60
     },
