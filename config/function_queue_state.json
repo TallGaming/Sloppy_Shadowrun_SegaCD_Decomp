@@ -24119,6 +24119,37 @@
       "result": "MATCH",
       "toolchain": "vasm-1.9a--Fbin--m68000--no-opt"
     },
+    "SRUN_S.PRG:[0xA5A,extent-pending)": {
+      "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",
+      "at": "2026-11-30T04:15:17-05:00",
+      "attempt_id": "20261130-srun-s-a5a-codex-01",
+      "baseline_receipt_sha256": "300bd2e9781a8471c7f56231cf8d7c3a62ff235fe857a4212dda902afeacd0a1",
+      "canonical_target_sha256": "a71594a5458dc061403ba5af3fa0c7a66c271228b83a16fd101a04d38e2af53f",
+      "claimed_at": "2026-11-30T04:13:27-05:00",
+      "dedup_key": "0e1e38fce88460ea48f565e46a86635d079265b901b10cfa4026d56b06619565",
+      "event": "CLOSE",
+      "evidence": "Complete 24-byte CFG [0x0A5A,0x0A72), SHA-256 a71594a5458dc061403ba5af3fa0c7a66c271228b83a16fd101a04d38e2af53f. This is validated entry 1/10 of the 32-bit runtime pointer table SRUN_S.PRG:[0x0A0E,0x0A36), targeting $00010A5A. The handler passes local data $00011192 in A1 to preserved Sub-CPU helper $00005F16, stores returned D0/D1 at $0008005E/$00080060, and returns. Neighboring entries have distinct inputs, status paths or destinations; this target\u2019s table slot and paired shared-result writes support inferred game-specific ownership. The helper and downstream consumer remain preserved/unobserved, and runtime behavior is unobserved. Static gate passed: 190,429,184 ISO bytes, 190,419,114 non-target bytes, SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Exact bytes and complete aligned signature each occur once across 46 hash-verified files. Game-specific ownership is inferred from the reviewed local dispatch/data path; helper bodies remain unauthored. Pinned vasm and canonical static gate passed 92 units, 10070 authored bytes; ISO ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Runtime unobserved.",
+      "evidence_digest": "a8d60f1aa56ca6c5ded02a244dc556abda6e1b1a5c99e7a1b0c0bf91b663665f",
+      "function_id": "SRUN_S.PRG:[0xA5A,extent-pending)",
+      "hypothesis": "A newly discovered unique CFG can be established as game-specific from its dispatch and local data flow.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session setting not exposed",
+        "model": "Codex lead / current session (model ID not exposed)"
+      },
+      "owner": "codex-lead",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "ac91314d8655c34bb607585c821b0b0181c99bff4cee5fccbcd32b866e4f7a8c",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
+    },
     "SRUN_S.PRG:[0xEE,extent-pending)": {
       "approach": "review decoded CFG, same-overlay caller and all-corpus byte/signature uniqueness; write commented exact 68000 assembly and verify with pinned vasm/static gate",
       "at": "2026-11-29T15:51:00-05:00",
