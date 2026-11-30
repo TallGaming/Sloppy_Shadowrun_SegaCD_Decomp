@@ -1,0 +1,186 @@
+{
+  "authored_bytes": 3816,
+  "authored_units": 29,
+  "comparison_corpus_files": 46,
+  "doctor": {
+    "failures": 0,
+    "passed": 11,
+    "unit_tests": 124,
+    "warnings": 0
+  },
+  "gate_file": "gate.json",
+  "gate_sha256": "7623d9e9d4e08e7fba91dd6bec551043f1f531e962b6d62b0fd26eafd2ba77eb",
+  "kind": "STATIC ONLY; runtime proof absent",
+  "manifest_sha256": "f15cc16cb3e7550d836fc55c68fcd4e02fd8a8c8bb80a6b4c8b6e8b541e5e255",
+  "new_attempts": 3,
+  "new_batch_bytes": 160,
+  "next_candidate": {
+    "file": "SRUN_A.P",
+    "offset": "0x5CC8",
+    "tier": 1
+  },
+  "ownership_basis": "Inference from local table consumers, record/script data paths, distinct state writes and corpus uniqueness; external ownership symbols unavailable. Shared helper bodies preserved.",
+  "queue_entries": 6106,
+  "recovered_matches": 1,
+  "schema_version": 1,
+  "selectable_tiers": {
+    "1": 198,
+    "2": 17,
+    "3": 5074
+  },
+  "units": [
+    {
+      "assembly_receipt": {
+        "canonical_disc_offset": "0x7370A8",
+        "file": "SRUN_A.P",
+        "file_lba": 3682,
+        "file_range": [
+          "0x60A8",
+          "0x60BC"
+        ],
+        "flags": [
+          "-Fbin",
+          "-m68000",
+          "-no-opt"
+        ],
+        "output_length": 20,
+        "output_sha256": "2f0c27c71277654aa0d9a251610b55e455723eab97557a5543c2c37d8f18bb3c",
+        "source": "src/units/srun_a_pointer_handler_60a8.asm",
+        "source_sha256": "39c80498e495a29b52b0d57e54692a00e3ebada8c57ee0adc5d740dc89f43a71",
+        "status": "SOURCE/ASSEMBLY MATCH VERIFIED; runtime behavior pending",
+        "unit": "srun-a-pointer-handler-60a8"
+      },
+      "byte_occurrences": 1,
+      "canonical_sha256": "2f0c27c71277654aa0d9a251610b55e455723eab97557a5543c2c37d8f18bb3c",
+      "extent_basis": "decoded-cfg-terminators",
+      "file": "SRUN_A.P",
+      "file_range": [
+        "0x60a8",
+        "0x60bc"
+      ],
+      "id": "srun-a-pointer-handler-60a8",
+      "length": 20,
+      "priority_tier": 1,
+      "runtime_base": "0x00FF0000",
+      "signature_file_count": 1,
+      "signature_occurrences": 1,
+      "source": "src/units/srun_a_pointer_handler_60a8.asm",
+      "source_sha256": "39c80498e495a29b52b0d57e54692a00e3ebada8c57ee0adc5d740dc89f43a71"
+    },
+    {
+      "assembly_receipt": {
+        "canonical_disc_offset": "0x7365F6",
+        "file": "SRUN_A.P",
+        "file_lba": 3682,
+        "file_range": [
+          "0x55F6",
+          "0x5624"
+        ],
+        "flags": [
+          "-Fbin",
+          "-m68000",
+          "-no-opt"
+        ],
+        "output_length": 46,
+        "output_sha256": "5ba2600833501c0a41411c69d12b225f66b4caeac376652b0b1c3e18dc29f317",
+        "source": "src/units/srun_a_record_flags_55f6.asm",
+        "source_sha256": "e97a7674249ffcd7b4de40b6b28e9212a9b08236b696659cc1a2317834e4da37",
+        "status": "SOURCE/ASSEMBLY MATCH VERIFIED; runtime behavior pending",
+        "unit": "srun-a-record-flags-55f6"
+      },
+      "byte_occurrences": 1,
+      "canonical_sha256": "5ba2600833501c0a41411c69d12b225f66b4caeac376652b0b1c3e18dc29f317",
+      "extent_basis": "decoded-cfg-terminators",
+      "file": "SRUN_A.P",
+      "file_range": [
+        "0x55f6",
+        "0x5624"
+      ],
+      "id": "srun-a-record-flags-55f6",
+      "length": 46,
+      "priority_tier": 1,
+      "runtime_base": "0x00FF0000",
+      "signature_file_count": 1,
+      "signature_occurrences": 1,
+      "source": "src/units/srun_a_record_flags_55f6.asm",
+      "source_sha256": "e97a7674249ffcd7b4de40b6b28e9212a9b08236b696659cc1a2317834e4da37"
+    },
+    {
+      "assembly_receipt": {
+        "canonical_disc_offset": "0x736DC6",
+        "file": "SRUN_A.P",
+        "file_lba": 3682,
+        "file_range": [
+          "0x5DC6",
+          "0x5DF4"
+        ],
+        "flags": [
+          "-Fbin",
+          "-m68000",
+          "-no-opt"
+        ],
+        "output_length": 46,
+        "output_sha256": "8b08d62c82579e8055cd0baa9a3b698445c91a7e6e759cd833790b0fa416b678",
+        "source": "src/units/srun_a_record_setup_5dc6.asm",
+        "source_sha256": "19c12bbcc37b8054b1f57e9f697b606594a59202338c618fcd4e5e762d548190",
+        "status": "SOURCE/ASSEMBLY MATCH VERIFIED; runtime behavior pending",
+        "unit": "srun-a-record-setup-5dc6"
+      },
+      "byte_occurrences": 1,
+      "canonical_sha256": "8b08d62c82579e8055cd0baa9a3b698445c91a7e6e759cd833790b0fa416b678",
+      "extent_basis": "decoded-cfg-terminators",
+      "file": "SRUN_A.P",
+      "file_range": [
+        "0x5dc6",
+        "0x5df4"
+      ],
+      "id": "srun-a-record-setup-5dc6",
+      "length": 46,
+      "priority_tier": 1,
+      "runtime_base": "0x00FF0000",
+      "signature_file_count": 1,
+      "signature_occurrences": 1,
+      "source": "src/units/srun_a_record_setup_5dc6.asm",
+      "source_sha256": "19c12bbcc37b8054b1f57e9f697b606594a59202338c618fcd4e5e762d548190"
+    },
+    {
+      "assembly_receipt": {
+        "canonical_disc_offset": "0x7370D4",
+        "file": "SRUN_A.P",
+        "file_lba": 3682,
+        "file_range": [
+          "0x60D4",
+          "0x6104"
+        ],
+        "flags": [
+          "-Fbin",
+          "-m68000",
+          "-no-opt"
+        ],
+        "output_length": 48,
+        "output_sha256": "3a2fc02d052122cca30b5f13a110ce469c9d181bee2599557cec77803b9d2ccf",
+        "source": "src/units/srun_a_operand_flags_60d4.asm",
+        "source_sha256": "48cda194acd8ae58a020d74056b2a19dca9703e1d43de1d95ae4814dd18f1bd0",
+        "status": "SOURCE/ASSEMBLY MATCH VERIFIED; runtime behavior pending",
+        "unit": "srun-a-operand-flags-60d4"
+      },
+      "byte_occurrences": 1,
+      "canonical_sha256": "3a2fc02d052122cca30b5f13a110ce469c9d181bee2599557cec77803b9d2ccf",
+      "extent_basis": "decoded-cfg-terminators",
+      "file": "SRUN_A.P",
+      "file_range": [
+        "0x60d4",
+        "0x6104"
+      ],
+      "id": "srun-a-operand-flags-60d4",
+      "length": 48,
+      "priority_tier": 1,
+      "runtime_base": "0x00FF0000",
+      "signature_file_count": 1,
+      "signature_occurrences": 1,
+      "source": "src/units/srun_a_operand_flags_60d4.asm",
+      "source_sha256": "48cda194acd8ae58a020d74056b2a19dca9703e1d43de1d95ae4814dd18f1bd0"
+    }
+  ],
+  "verified_source_revision": "048a49ac3562eeb4672d6148b291ccdcb6efa971"
+}

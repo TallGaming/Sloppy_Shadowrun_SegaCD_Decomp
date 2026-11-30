@@ -85,3 +85,5 @@ exclusion, gap/table separation, bounded JMP/JSR slots, bypassed or missing
 bounds, invalid slot encodings, uniqueness order, authorized worker identity
 and final integrated gate receipts. See [definitions.md](definitions.md) for
 matching acceptance and the task-scoped model exception.
+
+The [2026-11-29 static audit](../reference/static-checkpoints/indirect-handlers-2026-11-29/evidence.json) records the completed four-handler checkpoint and clean doctor result against committed source revision `048a49a`. Its companion `gate.json` is static evidence only.

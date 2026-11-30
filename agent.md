@@ -18,6 +18,8 @@ COM_50.P +0x0122 is closed BLOCKED: [0x122,0x1EE), 204 bytes, initializer signat
 
 Review SRUN_A.P +0x5CC8 (50 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, table consumer and game-specific data flow.
 
+Clean source revision `048a49a` passed 124 tests and 11 doctor checks with zero warnings or failures. [Static handler evidence](reference/static-checkpoints/indirect-handlers-2026-11-29/evidence.json) binds the four accepted handlers and [whole-disc receipt](reference/static-checkpoints/indirect-handlers-2026-11-29/gate.json); runtime remains unobserved.
+
 ## Verified functions since the pilot
 
 | CPU | File and entry | Bytes | Maintained source |
@@ -92,6 +94,7 @@ The [2026-11-27 ledger](docs/pre-park-2026-11-27.md) records the attempts, the `
 
 | Record | What it establishes | When to update |
 |---|---|---|
+| [Indirect-handler static audit](reference/static-checkpoints/indirect-handlers-2026-11-29/evidence.json) | Source-revision-bound four-handler hashes, complete uniqueness counts, assembly receipts, clean doctor result and static disc receipt. No runtime claim. | Preserve this checkpoint; create a new dated set for later batches. |
 | [Historical receipts](reference/receipts/) | Revision-bound component comparisons and natural pilot trace. | After an enrolled source checkpoint passes the full gate, follow [WORKFLOW.md](docs/WORKFLOW.md) to publish a new set. Preserve previous sets. |
 | [Receipt verifier](tools/verify_receipts.py) | Checks committed receipt claims against Git history, manifest and source. | Update only with schema changes, preserving historical receipt validation. |
 | [Queue command](tools/queue.py) | Lists tier-ranked candidates and manages claims and attempt transitions. | Update when claim, recovery, ranking, deduplication, or park-count behavior changes; run queue tests. |
