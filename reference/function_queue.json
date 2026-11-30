@@ -713,6 +713,13 @@
       "file": "SRUN_S.PRG",
       "start": "0x618",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x1ac8",
+      "evidence": "src/units/srun_x_mailbox_script_command_1a8a.asm",
+      "file": "SRUN_X.P",
+      "start": "0x1a8a",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -1273,7 +1280,7 @@
     },
     "indexed_dispatch_sites": [],
     "new_gap_candidates": 126,
-    "new_pointer_candidates": 4804,
+    "new_pointer_candidates": 4803,
     "pointer_tables": [
       {
         "end_exclusive": "0x550",
@@ -3158,7 +3165,7 @@
       }
     ],
     "schema_version": 1,
-    "validated_pointer_targets": 5089
+    "validated_pointer_targets": 5088
   },
   "limitations": [
     "identical bytes across overlays are reuse evidence only",
@@ -57179,17 +57186,6 @@
       "first_instruction": "movea.l",
       "kind": "indirect_table_target",
       "offset": "0x1A62",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "validated 32-bit runtime pointer table SRUN_X.P:[0x16C2,0x17BE) entry 8/63; target CFG [0x1A8A,0x1AC8)"
-      ],
-      "file": "SRUN_X.P",
-      "first_instruction": "btst.b",
-      "kind": "indirect_table_target",
-      "offset": "0x1A8A",
       "ownership": "unknown",
       "priority": 60
     },
