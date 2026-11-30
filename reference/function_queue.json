@@ -839,6 +839,13 @@
       "file": "COM_31.P",
       "start": "0xa4de",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0xa53a",
+      "evidence": "src/units/com_32_periodic_action_task_setup_a512.asm",
+      "file": "COM_32.P",
+      "start": "0xa512",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -1399,7 +1406,7 @@
     },
     "indexed_dispatch_sites": [],
     "new_gap_candidates": 122,
-    "new_pointer_candidates": 4800,
+    "new_pointer_candidates": 4799,
     "pointer_tables": [
       {
         "end_exclusive": "0x550",
@@ -3284,7 +3291,7 @@
       }
     ],
     "schema_version": 1,
-    "validated_pointer_targets": 5085
+    "validated_pointer_targets": 5084
   },
   "limitations": [
     "identical bytes across overlays are reuse evidence only",
@@ -19398,17 +19405,6 @@
       "first_instruction": "lea.l",
       "kind": "indirect_table_target",
       "offset": "0xA4F0",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "validated 32-bit runtime pointer table COM_32.P:[0xA4B4,0xA4DC) entry 8/10; target CFG [0xA512,0xA53A)"
-      ],
-      "file": "COM_32.P",
-      "first_instruction": "lea.l",
-      "kind": "indirect_table_target",
-      "offset": "0xA512",
       "ownership": "unknown",
       "priority": 60
     },
