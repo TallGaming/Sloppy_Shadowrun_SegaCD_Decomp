@@ -24027,6 +24027,35 @@
       "result": "BLOCKED",
       "toolchain": "vasm-1.9a--Fbin--m68000--no-opt"
     },
+    "SRUN_S.PRG:[0x19C0,extent-pending)": {
+      "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",
+      "at": "2026-11-30T04:40:55-05:00",
+      "attempt_id": "20261130-srun-s-19c0-codex-01",
+      "canonical_target_sha256": "127d885223728f3ca26e3ba8427344ad5ef42dc3680707b6f866ed4faad6e45f",
+      "claimed_at": "2026-11-30T04:36:52-05:00",
+      "dedup_key": "e9269a960b78211af7134c2ac74d393214e8ec976b51fc3437fe3f9477c0ee22",
+      "event": "CLOSE",
+      "evidence": "The 64-byte terminal CFG candidate [0x19C0,0x1A00) is an internal loop block: SRUN_S.PRG +0x1A48 directly BSRs to +0x199E, whose called decoder CFG contains +0x19C0 and continues through +0x19FE. The block has no independent entry; its LZSS-like copy loop is part of a preserved decompression helper. No source enrolled. Retry only if independent call/pointer-table or other trustworthy entry evidence establishes +0x19C0 as a separate function.",
+      "evidence_digest": "6ff8b4e48ff7d1a775347e519bf3000eeb32a02aa9c29bd28c4af4039ca546b2",
+      "function_id": "SRUN_S.PRG:[0x19C0,extent-pending)",
+      "hypothesis": "A newly discovered unique CFG can be established as game-specific from its dispatch and local data flow.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session setting not exposed",
+        "model": "Codex lead / current session (model ID not exposed)"
+      },
+      "owner": "codex-lead",
+      "parks": 0,
+      "receipt_sha256": "c48260654a5006887c7830881acb1117c76aa1b1f7c4974178801dd878269728",
+      "result": "BLOCKED",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
+    },
     "SRUN_S.PRG:[0x216,extent-pending)": {
       "approach": "exact and five-instruction sequence scan; boundary [0x216,0x238)",
       "at": "2026-11-27T14:52:20-05:00",

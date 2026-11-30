@@ -10,11 +10,11 @@ The static whole-disc gate passed for 97 assembled units, preserving 190,418,836
 
 Overnight continuation from the 29-unit checkpoint: 68 additional matched functions, 6532 bytes. Latest accepted units: SRUN_M.PRG +0x3B2C (196 bytes), SRUN_M.PRG +0x44C2 (584 bytes), SRUN_S.PRG +0xA5A (24 bytes), SRUN_S.PRG +0xA96 (38 bytes), SRUN_S.PRG +0xAD6 (98 bytes), SRUN_S.PRG +0x274 (28 bytes), SRUN_S.PRG +0x504 (54 bytes), SRUN_S.PRG +0x4C8 (60 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
 
-The 5,878-entry candidate queue has 868 journal closures (691 DEDUP_SKIPPED, 90 MATCH, 60 BLOCKED, 27 PARTIAL), 0 active claims, and 5,060 selectable entries: 56 Tier 1, 11 Tier 2 and 4,993 Tier 3. These are candidates, not a complete-function denominator.
+The 5,877-entry candidate queue has 869 journal closures (691 DEDUP_SKIPPED, 90 MATCH, 61 BLOCKED, 27 PARTIAL), 0 active claims, and 5,059 selectable entries: 55 Tier 1, 11 Tier 2 and 4,993 Tier 3. These are candidates, not a complete-function denominator.
 
 Tier 3 multi-overlay templates remain preserved unless materially new supplier/provenance evidence emerges. MSCDM.BIN and MSCDS.BIN remain comparison-only. COM_50.P +0x122 stays BLOCKED at zero parks; no template source reconstruction is authorized.
 
-Review SRUN_S.PRG +0x19C0 (64 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, entry/consumer and game-specific data flow.
+Review SRUN_S.PRG +0x186A (88 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, entry/consumer and game-specific data flow.
 
 ## Verified functions since the pilot
 
