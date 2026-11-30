@@ -321,6 +321,13 @@
       "file": "SRUN_A.P",
       "start": "0x53a8",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x7f98",
+      "evidence": "src/units/srun_a_threshold_table_mark_7f68.asm",
+      "file": "SRUN_A.P",
+      "start": "0x7f68",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -855,10 +862,10 @@
     "algorithm_version": 4,
     "code_gaps": {
       "SRUN_A.P": {
-        "candidate_entries_added": 64,
-        "even_offsets_scanned": 18507,
-        "uncovered_bytes": 37228,
-        "uncovered_intervals": 82
+        "candidate_entries_added": 63,
+        "even_offsets_scanned": 18483,
+        "uncovered_bytes": 37180,
+        "uncovered_intervals": 81
       },
       "SRUN_M.PRG": {
         "candidate_entries_added": 59,
@@ -880,7 +887,7 @@
       }
     },
     "indexed_dispatch_sites": [],
-    "new_gap_candidates": 179,
+    "new_gap_candidates": 178,
     "new_pointer_candidates": 4751,
     "pointer_tables": [
       {
@@ -53804,17 +53811,6 @@
       "first_instruction": "move.w",
       "kind": "indirect_table_target",
       "offset": "0x7DC2",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x7F68,0x7F98); clean terminal CFG [0x7F68,0x7F98), 48 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x7F68",
       "ownership": "unknown",
       "priority": 60
     },
