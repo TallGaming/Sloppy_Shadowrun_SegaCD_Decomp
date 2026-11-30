@@ -2,13 +2,13 @@
 
 ## Current checkpoint
 
-As of 2026-11-30, there are **86 total authored matches**: the historical 734-byte pilot plus 85 post-pilot units. Total authored coverage is 8,926 bytes.
+As of 2026-11-30, there are **87 total authored matches**: the historical 734-byte pilot plus 86 post-pilot units. Total authored coverage is 9,016 bytes.
 
-The static whole-disc gate passed for 86 assembled units, preserving 190,420,258 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `6f8071259d6406a2b7ef00edeffdb9871d1e4cf602347b92e327fdfe106925d0`. Runtime execution of the new functions remains unobserved.
+The static whole-disc gate passed for 87 assembled units, preserving 190,420,168 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `cd47b1f80394590d171c6eace2bc308a2f9f2706bf509b37e5098153400ff3c9`. Runtime execution of the new functions remains unobserved.
 
-The 5,889-entry candidate queue has 857 journal closures (691 DEDUP_SKIPPED, 79 MATCH, 60 BLOCKED, 27 PARTIAL), 0 active claims, and 5,071 selectable entries: 67 Tier 1, 11 Tier 2 and 4,993 Tier 3. These are candidates, not a complete-function denominator.
+The 5,888-entry candidate queue has 858 journal closures (691 DEDUP_SKIPPED, 80 MATCH, 60 BLOCKED, 27 PARTIAL), 0 active claims, and 5,070 selectable entries: 66 Tier 1, 11 Tier 2 and 4,993 Tier 3. These are candidates, not a complete-function denominator.
 
-Overnight continuation from the 29-unit checkpoint: 57 additional matched functions, 5110 bytes. Latest accepted units: SRUN_M.PRG +0x50F4 (62 bytes), SRUN_M.PRG +0x4D44 (66 bytes), SRUN_M.PRG +0x3E74 (86 bytes), SRUN_M.PRG +0x4C90 (86 bytes), SRUN_M.PRG +0x409C (104 bytes), SRUN_M.PRG +0x3EF6 (134 bytes), SRUN_M.PRG +0x2D8 (56 bytes), SRUN_M.PRG +0x4038 (86 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
+Overnight continuation from the 29-unit checkpoint: 58 additional matched functions, 5200 bytes. Latest accepted units: SRUN_M.PRG +0x4D44 (66 bytes), SRUN_M.PRG +0x3E74 (86 bytes), SRUN_M.PRG +0x4C90 (86 bytes), SRUN_M.PRG +0x409C (104 bytes), SRUN_M.PRG +0x3EF6 (134 bytes), SRUN_M.PRG +0x2D8 (56 bytes), SRUN_M.PRG +0x4038 (86 bytes), SRUN_M.PRG +0x470A (90 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
 
 Tier 3 multi-overlay templates remain preserved unless materially new supplier/provenance evidence emerges. MSCDM.BIN and MSCDS.BIN remain comparison-only. COM_50.P +0x122 stays BLOCKED at zero parks; no template source reconstruction is authorized.
 
@@ -16,7 +16,7 @@ User goal remains active: match as many eligible game-authored functions as poss
 
 ## Discovery checkpoint
 
-Discovery covers runtime pointer tables in all 44 game executables and conservative terminal CFG candidates in unclaimed gaps of the four core executables: 209 plausible tables, 4,808 queued table targets and 141 code-gap entries. Bounded indexed JMP/JSR instruction slots are supported; no qualifying direct indexed site was found in this corpus. Each candidate requires boundary and ownership review; see [DISCOVERY.md](DISCOVERY.md).
+Discovery covers runtime pointer tables in all 44 game executables and conservative terminal CFG candidates in unclaimed gaps of the four core executables: 209 plausible tables, 4,808 queued table targets and 140 code-gap entries. Bounded indexed JMP/JSR instruction slots are supported; no qualifying direct indexed site was found in this corpus. Each candidate requires boundary and ownership review; see [DISCOVERY.md](DISCOVERY.md).
 
 ## Screened COM_10–COM_41 shared overlay skeleton
 
@@ -47,7 +47,7 @@ These 19 exact body hashes summarize the screened shared offsets. They identify 
 
 ## Next three tasks
 
-1. Review SRUN_M.PRG +0x470A (90 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, entry/consumer and game-specific data flow.
+1. Review SRUN_M.PRG +0x4DD6 (96 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, entry/consumer and game-specific data flow.
 2. Continue eligible Tier 1/Tier 2 functions without pausing after a match or local blocker. Log every substantive attempt and checkpoint immediately on MATCH.
 3. Preserve runtime/vendor uncertainty separately; run the source/static checks, commit coherent verified work and create a fresh verified full-history bundle for each accepted checkpoint.
 
