@@ -20662,6 +20662,37 @@
       "result": "BLOCKED",
       "toolchain": "capstone-5.0.7"
     },
+    "SRUN_A.P:[0x55F6,extent-pending)": {
+      "approach": "Review table consumer and complete boundary, reconstruct readable commented assembly, compare pinned vasm output, enroll and gate the canonical disc.",
+      "at": "2026-11-29T21:27:13-05:00",
+      "attempt_id": "20261129-srun-a-55f6-codex-01",
+      "baseline_receipt_sha256": "dde6eccd3af50ff09ffb0cfce54d2ef4fd2ff39682eee8d3e0aa90d2ed42e9f9",
+      "canonical_target_sha256": "5ba2600833501c0a41411c69d12b225f66b4caeac376652b0b1c3e18dc29f317",
+      "claimed_at": "2026-11-29T21:25:19-05:00",
+      "dedup_key": "d1ca3ed4fce6961d073a13d25b855d1bc03b7c3203bff4344308211730e7eba2",
+      "event": "CLOSE",
+      "evidence": "Complete [0x55F6,0x5624), 46 bytes; SHA-256 5ba2600833501c0a41411c69d12b225f66b4caeac376652b0b1c3e18dc29f317. Table +0x5008 entry 7/8 is read by PC-indexed MOVEA at +0x5002 after LSL.W #2 at +0x5000 and JMP (A1) at +0x5006. Local record +0x5554 gets fields +0x12=0x80000 and +6=2; flags C414/C415 set. Inferred game-specific local data path; helper +0x314E remains unauthored. Exact bytes/signature unique in all 46 files; pinned vasm and static gate passed 27 units, 3722 authored bytes, 190425462 non-target bytes, canonical ISO ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Runtime unobserved.",
+      "evidence_digest": "4f99c7da8d6ec2be6513be3faded8abcc3e885aff40d269d7826564ccf0e2b05",
+      "function_id": "SRUN_A.P:[0x55F6,extent-pending)",
+      "hypothesis": "The local runtime pointer table selects a game-specific record handler with a complete unique CFG.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session setting not exposed",
+        "model": "Codex lead / current session (model ID not exposed)"
+      },
+      "owner": "codex-lead",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "8a1a5050c0583091330199c589c05ca50f11c9bac63287ee0fe7fae649cd3ef1",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-11-29 user reply: Use the current Codex model; definitions rev6, task-scoped"
+    },
     "SRUN_A.P:[0x60A8,extent-pending)": {
       "approach": "Audit pointer-table references and callers, reconstruct a readable commented assembly candidate, then verify exact bytes and the integrated static gate.",
       "at": "2026-11-29T21:04:15-05:00",

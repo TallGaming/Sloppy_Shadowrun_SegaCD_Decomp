@@ -181,6 +181,13 @@
       "file": "SRUN_A.P",
       "start": "0x60a8",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x5624",
+      "evidence": "src/units/srun_a_record_flags_55f6.asm",
+      "file": "SRUN_A.P",
+      "start": "0x55f6",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -741,7 +748,7 @@
     },
     "indexed_dispatch_sites": [],
     "new_gap_candidates": 392,
-    "new_pointer_candidates": 4777,
+    "new_pointer_candidates": 4776,
     "pointer_tables": [
       {
         "end_exclusive": "0x550",
@@ -2572,7 +2579,7 @@
       }
     ],
     "schema_version": 1,
-    "validated_pointer_targets": 5063
+    "validated_pointer_targets": 5062
   },
   "limitations": [
     "identical bytes across overlays are reuse evidence only",
@@ -53883,17 +53890,6 @@
       "first_instruction": "tst.l",
       "kind": "indirect_table_target",
       "offset": "0x54D8",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "validated 32-bit runtime pointer table SRUN_A.P:[0x5008,0x5028) entry 7/8; target CFG [0x55F6,0x5624)"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "lea.l",
-      "kind": "indirect_table_target",
-      "offset": "0x55F6",
       "ownership": "unknown",
       "priority": 60
     },

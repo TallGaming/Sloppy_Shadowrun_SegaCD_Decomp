@@ -2,19 +2,21 @@
 
 ## Current checkpoint
 
-As of 2026-11-29, there are **26 total authored matches**: the historical 734-byte pilot plus 25 post-pilot units. Total authored coverage is 3,676 bytes.
+As of 2026-11-29, there are **27 total authored matches**: the historical 734-byte pilot plus 26 post-pilot units. Total authored coverage is 3,722 bytes.
 
-The static whole-disc gate passed for 26 assembled units, preserving 190,425,508 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `dde6eccd3af50ff09ffb0cfce54d2ef4fd2ff39682eee8d3e0aa90d2ed42e9f9`. Runtime execution of the new handler was not observed.
+The static whole-disc gate passed for 27 assembled units, preserving 190,425,462 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `8a1a5050c0583091330199c589c05ca50f11c9bac63287ee0fe7fae649cd3ef1`. Runtime execution of the new handlers was not observed.
 
-The 6,109-entry candidate queue has 788 journal closures (691 DEDUP_SKIPPED, 19 MATCH, 51 BLOCKED, 27 PARTIAL), 0 active claims, and 5,292 selectable entries: 201 Tier 1, 17 Tier 2 and 5,074 Tier 3. These are candidates, not a complete-function denominator.
+The 6,108-entry candidate queue has 789 journal closures (691 DEDUP_SKIPPED, 20 MATCH, 51 BLOCKED, 27 PARTIAL), 0 active claims, and 5,291 selectable entries: 200 Tier 1, 17 Tier 2 and 5,074 Tier 3. These are candidates, not a complete-function denominator.
 
-COM_50.P +0x0122 is closed BLOCKED: [0x122,0x1EE), 204 bytes, initializer signature in 31 COM overlays, parks 0. The dated ledger and journal agree; no source was written. Stop Tier 3 template reviews unless new supplier/provenance evidence emerges.
+COM_50.P +0x0122 is closed BLOCKED: [0x122,0x1EE), 204 bytes, initializer signature in 31 COM overlays, parks 0. Journal and dated ledger agree. Stop Tier 3 template reviews unless new supplier/provenance evidence emerges.
 
 ## Discovery checkpoint
 
-Discovery now covers validated absolute runtime pointer tables in all 44 game executables and terminal CFG candidates in unclaimed gaps of the four core executables. The current inventory records 203 plausible pointer tables, 4,777 queued table targets and 392 code-gap entries. Bounded masked/scaled indexed JMP/JSR instruction-slot tables are supported; no qualifying indexed instruction site was found in this corpus. Unknown index bounds remain unresolved. All entries require manual boundary and ownership review.
+Discovery covers validated runtime pointer tables in all 44 game executables and terminal CFG candidates in unclaimed gaps of the four core executables: 203 plausible tables, 4,776 queued table targets and 392 code-gap entries. Bounded masked/scaled indexed JMP/JSR instruction-slot tables are supported; no qualifying indexed instruction site was found in this corpus. Unknown index bounds remain unresolved. Every candidate requires boundary and ownership review.
 
-The recovered SRUN_A.P [0x60A8,0x60BC) handler is independently reverified and enrolled; its existing MATCH record is retained. Model exception for this task: the user authorized the current Codex lead for remaining bounded attempts; see definitions revision 6.
+Current indirect-handler batch: +0x60A8 (20 bytes), +0x55F6 (46 bytes); 2 accepted units, 66 bytes. Game-specific classification is inferred from the local dispatch/data paths plus full-corpus uniqueness; no external symbols are available. Shared helper bodies remain preserved.
+
+User-authorized model exception for this task: current Codex lead, with the 10-minute matching cap and actual identity recorded under definitions revision 6.
 
 ## Screened COM_10–COM_41 shared overlay skeleton
 
@@ -45,9 +47,9 @@ These 19 exact body hashes summarize the screened shared offsets. They identify 
 
 ## Next three tasks
 
-1. Review SRUN_A.P +0x55F6 (46 bytes, Tier 1) after the shared-queue claim; establish table consumer, boundary and game-specific data flow before source reconstruction.
-2. Continue with newly discovered Tier 1/Tier 2 candidates; preserve shared routines and document every attempt. Checkpoint immediately on each MATCH.
-3. Keep runtime execution and vendor attribution separate; finish the requested 3–5-function batch with full doctor/static gates and a verified full-history bundle.
+1. Review SRUN_A.P +0x5DC6 (46 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, table consumer and game-specific data flow.
+2. Continue new Tier 1/Tier 2 candidates; preserve shared routines and record every attempt. Checkpoint immediately on MATCH.
+3. Keep runtime execution and vendor attribution separate; complete the requested 3–5-function batch with full doctor/static gates and verified full-history bundles.
 
 ## Fixed paths and session references
 
