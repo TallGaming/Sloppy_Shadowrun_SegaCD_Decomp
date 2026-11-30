@@ -4,17 +4,17 @@ Start with [the authoritative matching procedure](docs/definitions.md), check th
 
 ## Current matching checkpoint
 
-There are **30 total authored matches**: the historical 734-byte pilot plus 29 post-pilot units. Total authored coverage is 3,866 bytes.
+There are **31 total authored matches**: the historical 734-byte pilot plus 30 post-pilot units. Total authored coverage is 3,922 bytes.
 
-The static whole-disc gate passed for 30 assembled units, preserving 190,425,318 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `fd398955e55063f9fbe49d6ce5fb89fe626a5e58b2f1ce82fb957d542e326ed4`. Runtime execution of the new functions remains unobserved.
+The static whole-disc gate passed for 31 assembled units, preserving 190,425,262 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `658bde7fcfe1b3554cf0f473dab61d5034d3eb38ea5d873c5fc5064d4836d6c1`. Runtime execution of the new functions remains unobserved.
 
-Overnight continuation from the 29-unit checkpoint: 1 additional matched functions, 50 bytes. Latest accepted units: SRUN_A.P +0x5CC8 (50 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
+Overnight continuation from the 29-unit checkpoint: 2 additional matched functions, 106 bytes. Latest accepted units: SRUN_A.P +0x5CC8 (50 bytes), SRUN_A.P +0x5F56 (56 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
 
-The 6,105-entry candidate queue has 792 journal closures (691 DEDUP_SKIPPED, 23 MATCH, 51 BLOCKED, 27 PARTIAL), 0 active claims, and 5,288 selectable entries: 197 Tier 1, 17 Tier 2 and 5,074 Tier 3. These are candidates, not a complete-function denominator.
+The 6,104-entry candidate queue has 793 journal closures (691 DEDUP_SKIPPED, 24 MATCH, 51 BLOCKED, 27 PARTIAL), 0 active claims, and 5,287 selectable entries: 196 Tier 1, 17 Tier 2 and 5,074 Tier 3. These are candidates, not a complete-function denominator.
 
 Tier 3 multi-overlay templates remain preserved unless materially new supplier/provenance evidence emerges. MSCDM.BIN and MSCDS.BIN remain comparison-only. COM_50.P +0x122 stays BLOCKED at zero parks; no template source reconstruction is authorized.
 
-Review SRUN_A.P +0x5F56 (56 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, entry/consumer and game-specific data flow.
+Review SRUN_A.P +0x7F26 (66 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, entry/consumer and game-specific data flow.
 
 ## Verified functions since the pilot
 
@@ -30,6 +30,7 @@ Review SRUN_A.P +0x5F56 (56 bytes, Tier 1) after a shared-queue claim; verify th
 | main 68000 | SRUN_A.P +0x55F6 | 46 | [srun_a_record_flags_55f6](src/units/srun_a_record_flags_55f6.asm) |
 | main 68000 | SRUN_A.P +0x5CC8 | 50 | [srun_a_record_fields_5cc8](src/units/srun_a_record_fields_5cc8.asm) |
 | main 68000 | SRUN_A.P +0x5DC6 | 46 | [srun_a_record_setup_5dc6](src/units/srun_a_record_setup_5dc6.asm) |
+| main 68000 | SRUN_A.P +0x5F56 | 56 | [srun_a_table_operand_5f56](src/units/srun_a_table_operand_5f56.asm) |
 | main 68000 | SRUN_A.P +0x60A8 | 20 | [srun_a_pointer_handler_60a8](src/units/srun_a_pointer_handler_60a8.asm) |
 | main 68000 | SRUN_A.P +0x60D4 | 48 | [srun_a_operand_flags_60d4](src/units/srun_a_operand_flags_60d4.asm) |
 | main 68000 | SRUN_M.PRG +0x0220 | 184 | [srun_m_startup_init_0220](src/units/srun_m_startup_init_0220.asm) |
