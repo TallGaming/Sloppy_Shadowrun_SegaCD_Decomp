@@ -4,17 +4,17 @@ Start with [the authoritative matching procedure](docs/definitions.md), check th
 
 ## Current matching checkpoint
 
-There are **121 total authored matches**: the historical 734-byte pilot plus 120 post-pilot units. Total authored coverage is 12,934 bytes.
+There are **122 total authored matches**: the historical 734-byte pilot plus 121 post-pilot units. Total authored coverage is 12,948 bytes.
 
-The static whole-disc gate passed for 121 assembled units, preserving 190,416,250 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `afe1679ea652960192fedec6fcadf6713b96d9223ac7bb9a4f7bdb2b29cfcf41`. Runtime execution of the new functions remains unobserved.
+The static whole-disc gate passed for 122 assembled units, preserving 190,416,236 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `d8e3206da57299e6baf4ee444c596b477c6e680e3b20309a13e4da23c6e45c9f`. Runtime execution of the new functions remains unobserved.
 
-Overnight continuation from the 29-unit checkpoint: 92 additional matched functions, 9118 bytes. Latest accepted units: SRUN_X.P +0x3A6E (94 bytes), SRUN_X.P +0x3F76 (126 bytes), SRUN_X.P +0x39AA (144 bytes), SRUN_X.P +0x3628 (294 bytes), COM_22.P +0xA570 (146 bytes), COM_30.P +0xA562 (36 bytes), COM_31.P +0xA4DE (56 bytes), COM_32.P +0xA512 (40 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
+Overnight continuation from the 29-unit checkpoint: 93 additional matched functions, 9,132 bytes. Latest accepted units: SRUN_X.P +0x3A6E (94 bytes), SRUN_X.P +0x3F76 (126 bytes), SRUN_X.P +0x39AA (144 bytes), SRUN_X.P +0x3628 (294 bytes), COM_22.P +0xA570 (146 bytes), COM_30.P +0xA562 (36 bytes), COM_31.P +0xA4DE (56 bytes), COM_32.P +0xA512 (40 bytes), and SRUN_A.P +0x7DB4 (14 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
 
-The 5,861-entry candidate queue has 895 journal closures (691 DEDUP_SKIPPED, 114 MATCH, 63 BLOCKED, 27 PARTIAL), 0 active claims, and 5,043 selectable entries: 33 Tier 1, 11 Tier 2 and 4,999 Tier 3. These are candidates, not a complete-function denominator.
+The pre-Ghidra 5,861-entry queue had 895 journal closures. The expanded catalog has 21,567 entries and 896 journal closures (691 DEDUP_SKIPPED, 115 MATCH, 63 BLOCKED, 27 PARTIAL), 0 active claims, with current ranking at 135 Tier 1, 22 Tier 2 and 21,367 Tier 3. These are candidates, not a complete-function denominator.
 
 Tier 3 multi-overlay templates remain preserved unless materially new supplier/provenance evidence emerges. MSCDM.BIN and MSCDS.BIN remain comparison-only. COM_50.P +0x122 stays BLOCKED at zero parks; no template source reconstruction is authorized.
 
-Review COM_32.P +0xA558 (48 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, entry/consumer and game-specific data flow.
+Review Ghidra-ranked SRUN_A.P +0x7AC8 (16 bytes, Tier 1); verify its CFG, digit-table writes and already matched +0x7A2E caller.
 
 ## Verified functions since the pilot
 
@@ -68,6 +68,7 @@ Review COM_32.P +0xA558 (48 bytes, Tier 1) after a shared-queue claim; verify th
 | main 68000 | SRUN_A.P +0x7AD8 | 344 | [srun_a_list_selection_callback_7ad8](src/units/srun_a_list_selection_callback_7ad8.asm) |
 | main 68000 | SRUN_A.P +0x7C6C | 42 | [srun_a_compact_selection_index_resolver_7c6c](src/units/srun_a_compact_selection_index_resolver_7c6c.asm) |
 | main 68000 | SRUN_A.P +0x7CA4 | 126 | [srun_a_selection_row_renderer_7ca4](src/units/srun_a_selection_row_renderer_7ca4.asm) |
+| main 68000 | SRUN_A.P +0x7DB4 | 14 | [srun_a_state_value_counter_adjustment_7db4](src/units/srun_a_state_value_counter_adjustment_7db4.asm) |
 | main 68000 | SRUN_A.P +0x7EC8 | 94 | [srun_a_state_branch_7ec8](src/units/srun_a_state_branch_7ec8.asm) |
 | main 68000 | SRUN_A.P +0x7F26 | 66 | [srun_a_record_mask_7f26](src/units/srun_a_record_mask_7f26.asm) |
 | main 68000 | SRUN_A.P +0x7F68 | 48 | [srun_a_threshold_table_mark_7f68](src/units/srun_a_threshold_table_mark_7f68.asm) |
