@@ -524,6 +524,13 @@
       "file": "SRUN_A.P",
       "start": "0x7ad8",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x3d28",
+      "evidence": "src/units/srun_m_table_record_field_writer_3cf6.asm",
+      "file": "SRUN_M.PRG",
+      "start": "0x3cf6",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -1084,7 +1091,7 @@
     },
     "indexed_dispatch_sites": [],
     "new_gap_candidates": 143,
-    "new_pointer_candidates": 4817,
+    "new_pointer_candidates": 4816,
     "pointer_tables": [
       {
         "end_exclusive": "0x550",
@@ -2969,7 +2976,7 @@
       }
     ],
     "schema_version": 1,
-    "validated_pointer_targets": 5103
+    "validated_pointer_targets": 5102
   },
   "limitations": [
     "identical bytes across overlays are reuse evidence only",
@@ -56086,17 +56093,6 @@
       "first_instruction": "move",
       "kind": "unclaimed_code_gap",
       "offset": "0x3B2C",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "validated 32-bit runtime pointer table SRUN_M.PRG:[0x3414,0x3448) entry 0/13; target CFG [0x3CF6,0x3D28)"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "lea.l",
-      "kind": "indirect_table_target",
-      "offset": "0x3CF6",
       "ownership": "unknown",
       "priority": 60
     },
