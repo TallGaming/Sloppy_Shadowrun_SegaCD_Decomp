@@ -351,6 +351,13 @@
       "status": "enrolled_exclude_from_assignment"
     },
     {
+      "end_exclusive": "0x1346",
+      "evidence": "src/units/srun_a_high_byte_table_index_lookup_132a.asm",
+      "file": "SRUN_A.P",
+      "start": "0x132a",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
       "end_exclusive": "0x1376",
       "evidence": "src/units/srun_a_state_asset_transfer_selector_1346.asm",
       "file": "SRUN_A.P",
@@ -1416,9 +1423,9 @@
     "code_gaps": {
       "SRUN_A.P": {
         "candidate_entries_added": 31,
-        "even_offsets_scanned": 12220,
-        "uncovered_bytes": 24702,
-        "uncovered_intervals": 107
+        "even_offsets_scanned": 12132,
+        "uncovered_bytes": 24526,
+        "uncovered_intervals": 108
       },
       "SRUN_M.PRG": {
         "candidate_entries_added": 9,
@@ -1444,8 +1451,8 @@
       "files": 44,
       "function_entries": 21479,
       "merged_existing_candidates": 852,
-      "new_queue_candidates": 20482,
-      "skipped_accepted_overlap": 145
+      "new_queue_candidates": 20481,
+      "skipped_accepted_overlap": 146
     },
     "indexed_dispatch_sites": [],
     "new_gap_candidates": 58,
@@ -380033,24 +380040,6 @@
       },
       "kind": "ghidra_function",
       "offset": "0x1324",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0x132A,0x1346); incoming XREFs=1; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "lea.l",
-      "ghidra": {
-        "file_end": "0x1346",
-        "function_name": "FUN_00ff132a",
-        "incoming_xref_count": 1,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0x132A",
       "ownership": "unknown",
       "priority": 60
     },

@@ -44635,6 +44635,38 @@
       "source_start": 16406,
       "toolchain": "Python hashlib; verified inventory bytes"
     },
+    "SRUN_A.P:[0x132A,extent-pending)": {
+      "approach": "Verify the schema-2 Ghidra body, trace the BSR at +0x1172 and D1 data flow, confirm the eight-entry $FFCF9A lookup and D0 return use, prove uniqueness across all 46 verified executables, reconstruct readable assembly with pinned vasm, and pass the canonical static gate.",
+      "at": "2026-11-30T13:01:38-05:00",
+      "attempt_id": "20261130-srun-a-132a-codex-01",
+      "baseline_receipt_sha256": "594fe64fcb570ad697f490e1d9bd1bd56858606584a8ca0b132a2b7dcf06c3c1",
+      "canonical_target_sha256": "14742789b9d5ef0e299d35771e4dad51c45ce796300e2684c9a27f4131522eeb",
+      "claimed_at": "2026-11-30T12:49:57-05:00",
+      "correction_of": "2026-11-30T12:56:28-05:00",
+      "dedup_key": "d526ec7322ac290d3076db792a7e4e9e31f2d81641371b44bcf284de7ca37a02",
+      "event": "CLOSE",
+      "evidence": "MATCH: Reconstructed the complete 28-byte Tier 1 Ghidra body [0x132A,0x1346), SHA-256 14742789b9d5ef0e299d35771e4dad51c45ce796300e2684c9a27f4131522eeb. Strict M68000 CFG is ten instructions ending RTS. One incoming direct BSR is at +0x1172; caller passes D1, then uses returned D0 to index $FFC8A0. Routine compares D1 high byte against eight bytes from $FFCF9A, returns zero-based index on match and also zero on no match. Exact bytes and complete aligned signature each occur once across 46 hash-verified executable inputs. Pinned vasm and static whole-disc gate passed 127 assembled ranges including pilot (126 manifest assembly_units), preserving 190416120 non-target bytes and ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; gate receipt SHA-256 c42282d5782b4f54fd67206d87dd01ca90d85dafaaa9a86cd7ccb7f56e2a638e. Authored count 126 to 127 total, coverage 13036 to 13064 bytes. Runtime unobserved.",
+      "evidence_digest": "994b550c48570acee5b1dba8d27ebbd4c9dca2319edaa3f569c23ab33097c423",
+      "function_id": "SRUN_A.P:[0x132A,extent-pending)",
+      "hypothesis": "srun-a-132a-high-byte-table-index-is-game-authored",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed by current session",
+        "model": "Codex lead / current session (model ID and effort not exposed)"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "c42282d5782b4f54fd67206d87dd01ca90d85dafaaa9a86cd7ccb7f56e2a638e",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Ghidra 12.2 schema-2; Capstone 5.0.7 strict M68000; pinned vasm 1.9a",
+      "worker_authorization": "2026-11-29 user authorization: use the current Codex model for remaining bounded indirect-table and code-gap matching attempts because GPT-6 Luna is unavailable; record actual identity; 10-minute cap at parks 0-2."
+    },
     "SRUN_A.P:[0x1346,extent-pending)": {
       "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",
       "at": "2026-11-30T00:29:00-05:00",
@@ -46754,6 +46786,35 @@
       "toolchain": "Ghidra 12.2; Capstone 5.0.7; Python byte scan",
       "worker_authorization": "User authorized on 2026-11-29: use the current Codex model because GPT-6 Luna is unavailable; definitions rev6 retains the 10-minute cap at parks 0-2."
     },
+    "SRUN_A.P:[0x6E70,extent-pending)": {
+      "approach": "Audit the Ghidra catalog and incoming refs, validate the 176-byte strict-M68000 CFG and unique-body evidence across all 46 verified executables, and search direct relative roots and runtime-pointer/jump-table roots; reconstruct only if a supported entry and ownership are established.",
+      "at": "2026-11-30T12:17:30-05:00",
+      "attempt_id": "20261130-srun-a-6e70-codex-01",
+      "canonical_target_sha256": "89dd3dda6bc5fcae411d70892c2ff1e03a2f39ebe01681f8cf31a2ae894c7fd4",
+      "claimed_at": "2026-11-30T12:16:07-05:00",
+      "dedup_key": "bd132565e2a4b79bd65574d3716f636586460420e5df1cde1859f8e7f10cb96c",
+      "event": "CLOSE",
+      "evidence": "Boundary/provenance blocker. The candidate [0x6E70,0x6F20) is a strict-M68000-decodable, 176-byte exact-unique body, but no supported entry root is known: the Ghidra schema-2 catalog has no function entry at this offset and queue discovery labels it a heuristic unclaimed gap; no direct relative branch target, 32-bit 0x00FF6E70 pointer, 16-bit 0x6E70 table word, or queue table-target record was found across the 46 inventory-hash-verified extracted executables. Ownership and runtime reachability therefore remain unknown; no source reconstruction performed. Retry trigger: boundary/provenance / missing address-taken or executed-entry evidence / new cross-reference, relative-table pattern, symbol or observed PC at +0x6E70 / rerun Ghidra reference export, table-root scan, or emulator trace.",
+      "evidence_digest": "848c34a648906d57d4586a400d5f3beb0b9be31df085cc0020299a10a3b080a8",
+      "function_id": "SRUN_A.P:[0x6E70,extent-pending)",
+      "hypothesis": "srun-a-6e70-entry-root-and-game-authorship",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed by current session",
+        "model": "Codex lead / current session (model ID and effort not exposed)"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "594fe64fcb570ad697f490e1d9bd1bd56858606584a8ca0b132a2b7dcf06c3c1",
+      "result": "BLOCKED",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Ghidra 12.2 schema-2 catalog; queue_discovery; Capstone 5.0.7 strict M68000",
+      "worker_authorization": "2026-11-29 user authorization: use the current Codex model for remaining bounded indirect-table and code-gap matching attempts because GPT-6 Luna is unavailable; record actual identity; 10-minute cap at parks 0-2."
+    },
     "SRUN_A.P:[0x70FA,extent-pending)": {
       "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",
       "at": "2026-11-30T02:43:57-05:00",
@@ -46848,6 +46909,37 @@
       },
       "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
+    },
+    "SRUN_A.P:[0x7A14,extent-pending)": {
+      "approach": "Verify the complete CFG boundary and the sole direct caller at +0x6792 in +0x66EC; inspect local data flow and callees; compare exact bytes and complete signature across all 46 verified executables; reconstruct readable assembly only if boundary and game-authorship evidence hold, then run pinned vasm and the canonical static gate.",
+      "at": "2026-11-30T11:42:36-05:00",
+      "attempt_id": "20261130-srun-a-7a14-codex-01",
+      "baseline_receipt_sha256": "908d4b37c8b1ed40dd8d45ffd3ce982a686776a7de34f4390db0f690a59ba620",
+      "canonical_target_sha256": "7ff5fecfb52b99be5c8cd428f0eeda11c69f1d20d1ca0b4fb4f9c40550f9b1df",
+      "claimed_at": "2026-11-30T11:32:03-05:00",
+      "dedup_key": "37a1fef7c9adabab2cdba0ed8161913a5dc8087acabab8eac10930ea582fe348",
+      "event": "CLOSE",
+      "evidence": "MATCH [0x7A14,0x7A2E), 26 bytes, SHA-256 7ff5fecfb52b99be5c8cd428f0eeda11c69f1d20d1ca0b4fb4f9c40550f9b1df; strict M68000 decode is four instructions ending RTS. The only recorded direct caller is BSR.W at +0x6792 in dispatcher +0x66EC. Leaf stores caller D0 at $FFC360, writes $00084400 at $FFC358, sets bit 1 at $FFC352, then returns; field semantics remain unknown. Exact bytes occur once across all 46 inventory-hash-verified executables; the complete signature ranks Tier 1. Code at +0x79E8..+0x7A14 also falls through into the suffix after BSR +0x7DD4; that preceding unclassified region is not included or claimed. Local caller/data-flow evidence supports game-specific ownership as an inference. Readable source pinned-vasm build and canonical static gate passed; gate receipt verifies the new unit and preserves the canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2 with 190416148 non-target bytes. Runtime behavior unobserved.",
+      "evidence_digest": "388b48c13e96f9748d3991eb74dedd911da5ba89565811dda6508c5fca9319d0",
+      "function_id": "SRUN_A.P:[0x7A14,extent-pending)",
+      "hypothesis": "srun-a-7a14-is-standalone-game-specific-helper",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed by current session",
+        "model": "Codex lead / current session (model ID and effort not exposed)"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "594fe64fcb570ad697f490e1d9bd1bd56858606584a8ca0b132a2b7dcf06c3c1",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "capstone-5.0.7-and-vasm-1.9",
+      "worker_authorization": "2026-11-29 user authorization: use current Codex session while GPT-6 Luna is unavailable; record actual identity; 10-minute cap at parks 0-2"
     },
     "SRUN_A.P:[0x7A2E,extent-pending)": {
       "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",

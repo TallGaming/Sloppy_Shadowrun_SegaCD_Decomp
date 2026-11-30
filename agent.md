@@ -6,17 +6,19 @@ For the game-function total and coverage denominator, follow the [function censu
 
 ## Current matching checkpoint
 
-There are **126 total authored matches**: the historical 734-byte pilot plus 125 post-pilot units. Total authored coverage is 13,036 bytes.
+There are **127 total authored matches**: the historical 734-byte pilot plus 126 post-pilot units. Total authored coverage is 13,064 bytes.
 
-The static whole-disc gate passed for 126 assembled ranges including the pilot, preserving 190,416,148 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6c0b6cadd90e96b2`. Receipt SHA-256: `594fe64fcb570ad697f490e1d9bd1bd56858606584a8ca0b132a2b7dcf06c3c1`. Runtime execution of the new functions remains unobserved.
+The static whole-disc gate passed for 127 assembled ranges including the pilot (126 manifest assembly units), preserving 190,416,120 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6c0b6cadd90e96b2`. Receipt SHA-256: `c42282d5782b4f54fd67206d87dd01ca90d85dafaaa9a86cd7ccb7f56e2a638e`. Runtime execution of the new functions remains unobserved.
 
-Overnight continuation from the 29-unit checkpoint: 97 additional matched functions, 9,220 bytes. Latest accepted units include SRUN_A.P +0x7DB4 (14 bytes), +0x7AC8 (16 bytes), +0x564A (20 bytes), +0x5CAE (26 bytes) and +0x7A14 (26 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
+Overnight continuation from the 29-unit checkpoint: 97 additional matched functions, 9,220 bytes. Latest accepted units include SRUN_A.P +0x7DB4 (14 bytes), +0x7AC8 (16 bytes), +0x564A (20 bytes), +0x5CAE (26 bytes), +0x7A14 (26 bytes), and +0x132A (28 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
 
-The pre-Ghidra 5,861-entry queue had 895 journal closures. The refreshed candidate inventory has 21,563 entries and the authoritative queue has 1,580 closures (1,369 DEDUP_SKIPPED, 119 MATCH, 65 BLOCKED, 27 PARTIAL), with 0 active claims. These are candidates, not a complete-function denominator.
+The pre-Ghidra 5,861-entry queue had 895 journal closures. The refreshed candidate inventory has 21,550 entries and the authoritative queue has 1,582 closed identities (1,369 DEDUP_SKIPPED, 120 MATCH, 66 BLOCKED, 27 PARTIAL), with 0 active claims. These are candidates, not a complete-function denominator.
 
 Tier 3 multi-overlay templates remain preserved unless materially new supplier/provenance evidence emerges. MSCDM.BIN and MSCDS.BIN remain comparison-only. COM_50.P +0x122 stays BLOCKED at zero parks; no template source reconstruction is authorized.
 
 SRUN_A.P +0x7A14 is now matched as a 26-byte Tier 1 body; its only incoming direct call is +0x6792 in +0x66EC. The preceding unclassified +0x79E8 path falls through into the suffix and remains outside the enrolled range.
+
+SRUN_A.P +0x132A is a 28-byte Tier 1 lookup routine. It compares D1's high byte with eight bytes at $FFCF9A and returns a zero-based index on a match; no match also returns zero. Its direct caller stores the result at A0+$4C and indexes a state byte at $FFC8A0. Exact bytes and complete signature are unique across the 46-file corpus. See the dated ledger and [matching notes](docs/MATCHING.md). Runtime remains unobserved.
 
 ## Verified functions since the pilot
 
@@ -32,6 +34,7 @@ SRUN_A.P +0x7A14 is now matched as a 26-byte Tier 1 body; its only incoming dire
 | main 68000 | SRUN_A.P +0x034A | 198 | [srun_a_scene_initializer_034a](src/units/srun_a_scene_initializer_034a.asm) |
 | main 68000 | SRUN_A.P +0x0420 | 158 | [srun_a_init_0420](src/units/srun_a_init_0420.asm) |
 | main 68000 | SRUN_A.P +0x04BE | 70 | [srun_a_config_04be](src/units/srun_a_config_04be.asm) |
+| main 68000 | SRUN_A.P +0x132A | 28 | [srun_a_high_byte_table_index_lookup_132a](src/units/srun_a_high_byte_table_index_lookup_132a.asm) |
 | main 68000 | SRUN_A.P +0x1346 | 48 | [srun_a_state_asset_transfer_selector_1346](src/units/srun_a_state_asset_transfer_selector_1346.asm) |
 | main 68000 | SRUN_A.P +0x13C8 | 284 | [srun_a_slot_insert_13c8](src/units/srun_a_slot_insert_13c8.asm) |
 | main 68000 | SRUN_A.P +0x1562 | 100 | [srun_a_slot_mark_1562](src/units/srun_a_slot_mark_1562.asm) |
