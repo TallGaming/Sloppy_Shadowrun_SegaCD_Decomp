@@ -776,6 +776,13 @@
       "file": "SRUN_X.P",
       "start": "0x3bfa",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x4e2",
+      "evidence": "src/units/srun_x_vblank_vdp_state_update_048e.asm",
+      "file": "SRUN_X.P",
+      "start": "0x48e",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -1328,14 +1335,14 @@
         "uncovered_intervals": 15
       },
       "SRUN_X.P": {
-        "candidate_entries_added": 38,
-        "even_offsets_scanned": 20749,
-        "uncovered_bytes": 41608,
+        "candidate_entries_added": 37,
+        "even_offsets_scanned": 20707,
+        "uncovered_bytes": 41524,
         "uncovered_intervals": 42
       }
     },
     "indexed_dispatch_sites": [],
-    "new_gap_candidates": 127,
+    "new_gap_candidates": 126,
     "new_pointer_candidates": 4802,
     "pointer_tables": [
       {
@@ -56719,18 +56726,7 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x48E,0x5E8); clean terminal CFG [0x48E,0x4E2), 84 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_X.P",
-      "first_instruction": "move",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x48E",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x48E,0x5E8); clean terminal CFG [0x4E2,0x526), 68 bytes; heuristic candidate, boundary and ownership need review"
+        "unclaimed gap [0x4E2,0x5E8); clean terminal CFG [0x4E2,0x526), 68 bytes; heuristic candidate, boundary and ownership need review"
       ],
       "file": "SRUN_X.P",
       "first_instruction": "move",
@@ -56741,7 +56737,7 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x48E,0x5E8); clean terminal CFG [0x526,0x57C), 86 bytes; heuristic candidate, boundary and ownership need review"
+        "unclaimed gap [0x4E2,0x5E8); clean terminal CFG [0x526,0x57C), 86 bytes; heuristic candidate, boundary and ownership need review"
       ],
       "file": "SRUN_X.P",
       "first_instruction": "tst",
