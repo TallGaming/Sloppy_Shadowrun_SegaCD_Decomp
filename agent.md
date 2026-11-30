@@ -4,17 +4,17 @@ Start with [the authoritative matching procedure](docs/definitions.md), check th
 
 ## Current matching checkpoint
 
-There are **53 total authored matches**: the historical 734-byte pilot plus 52 post-pilot units. Total authored coverage is 5,578 bytes.
+There are **54 total authored matches**: the historical 734-byte pilot plus 53 post-pilot units. Total authored coverage is 5,628 bytes.
 
-The static whole-disc gate passed for 53 assembled units, preserving 190,423,606 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `63dffa0b27065bdcb9312102ed83d256681c4da7277b46618d34b1c7c148ab5d`. Runtime execution of the new functions remains unobserved.
+The static whole-disc gate passed for 54 assembled units, preserving 190,423,556 non-target bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Receipt SHA-256: `9a72d8142381fc682a5aa809a119b497e4cf773292c993bc774fc43b276b1823`. Runtime execution of the new functions remains unobserved.
 
-Overnight continuation from the 29-unit checkpoint: 24 additional matched functions, 1762 bytes. Latest accepted units: SRUN_A.P +0x53A8 (48 bytes), SRUN_A.P +0x7F68 (48 bytes), SRUN_A.P +0x717E (30 bytes), SRUN_A.P +0x5C26 (34 bytes), SRUN_A.P +0xA69E (42 bytes), SRUN_A.P +0x1346 (48 bytes), SRUN_A.P +0x5BDA (50 bytes), SRUN_A.P +0x5C7C (50 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
+Overnight continuation from the 29-unit checkpoint: 25 additional matched functions, 1812 bytes. Latest accepted units: SRUN_A.P +0x7F68 (48 bytes), SRUN_A.P +0x717E (30 bytes), SRUN_A.P +0x5C26 (34 bytes), SRUN_A.P +0xA69E (42 bytes), SRUN_A.P +0x1346 (48 bytes), SRUN_A.P +0x5BDA (50 bytes), SRUN_A.P +0x5C7C (50 bytes), SRUN_A.P +0xAC7E (50 bytes). Individual entry, boundary and ownership reasoning is recorded in the dated ledgers; ownership classifications remain binary-evidence inferences, with helper/shared bodies preserved.
 
-The 5,918-entry candidate queue has 822 journal closures (691 DEDUP_SKIPPED, 46 MATCH, 58 BLOCKED, 27 PARTIAL), 0 active claims, and 5,100 selectable entries: 98 Tier 1, 10 Tier 2 and 4,992 Tier 3. These are candidates, not a complete-function denominator.
+The 5,917-entry candidate queue has 824 journal closures (691 DEDUP_SKIPPED, 47 MATCH, 59 BLOCKED, 27 PARTIAL), 0 active claims, and 5,099 selectable entries: 97 Tier 1, 10 Tier 2 and 4,992 Tier 3. These are candidates, not a complete-function denominator.
 
 Tier 3 multi-overlay templates remain preserved unless materially new supplier/provenance evidence emerges. MSCDM.BIN and MSCDS.BIN remain comparison-only. COM_50.P +0x122 stays BLOCKED at zero parks; no template source reconstruction is authorized.
 
-Review SRUN_A.P +0x664E (50 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, entry/consumer and game-specific data flow.
+Review SRUN_A.P +0x5710 (52 bytes, Tier 1) after a shared-queue claim; verify the complete CFG, entry/consumer and game-specific data flow.
 
 ## Verified functions since the pilot
 
@@ -55,6 +55,7 @@ Review SRUN_A.P +0x664E (50 bytes, Tier 1) after a shared-queue claim; verify th
 | main 68000 | SRUN_A.P +0x8016 | 130 | [srun_a_record_setup_8016](src/units/srun_a_record_setup_8016.asm) |
 | main 68000 | SRUN_A.P +0xA69E | 42 | [srun_a_selected_group_index_lookup_a69e](src/units/srun_a_selected_group_index_lookup_a69e.asm) |
 | main 68000 | SRUN_A.P +0xAA0E | 90 | [srun_a_state_publish_aa0e](src/units/srun_a_state_publish_aa0e.asm) |
+| main 68000 | SRUN_A.P +0xAC7E | 50 | [srun_a_state_object_setup_ac7e](src/units/srun_a_state_object_setup_ac7e.asm) |
 | main 68000 | SRUN_M.PRG +0x0220 | 184 | [srun_m_startup_init_0220](src/units/srun_m_startup_init_0220.asm) |
 | main 68000 | SRUN_M.PRG +0x0310 | 56 | [srun_m_ram_clear_0310](src/units/srun_m_ram_clear_0310.asm) |
 | main 68000 | SRUN_M.PRG +0x0348 | 238 | [srun_m_startup_data_setup_0348](src/units/srun_m_startup_data_setup_0348.asm) |
