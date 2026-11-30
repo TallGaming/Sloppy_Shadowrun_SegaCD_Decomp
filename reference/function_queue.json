@@ -440,6 +440,13 @@
       "file": "SRUN_A.P",
       "start": "0x7ca4",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x664e",
+      "evidence": "src/units/srun_a_state_value_advance_661c.asm",
+      "file": "SRUN_A.P",
+      "start": "0x661c",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -974,9 +981,9 @@
     "algorithm_version": 6,
     "code_gaps": {
       "SRUN_A.P": {
-        "candidate_entries_added": 61,
-        "even_offsets_scanned": 17888,
-        "uncovered_bytes": 36006,
+        "candidate_entries_added": 60,
+        "even_offsets_scanned": 17863,
+        "uncovered_bytes": 35956,
         "uncovered_intervals": 91
       },
       "SRUN_M.PRG": {
@@ -999,7 +1006,7 @@
       }
     },
     "indexed_dispatch_sites": [],
-    "new_gap_candidates": 153,
+    "new_gap_candidates": 152,
     "new_pointer_candidates": 4817,
     "pointer_tables": [
       {
@@ -54478,7 +54485,7 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x64EC,0x664E); clean terminal CFG [0x64EC,0x651A), 46 bytes; heuristic candidate, boundary and ownership need review"
+        "unclaimed gap [0x64EC,0x661C); clean terminal CFG [0x64EC,0x651A), 46 bytes; heuristic candidate, boundary and ownership need review"
       ],
       "file": "SRUN_A.P",
       "first_instruction": "lea",
@@ -54489,23 +54496,12 @@
     },
     {
       "evidence": [
-        "unclaimed gap [0x64EC,0x664E); clean terminal CFG [0x65D2,0x661C), 74 bytes; heuristic candidate, boundary and ownership need review"
+        "unclaimed gap [0x64EC,0x661C); clean terminal CFG [0x65D2,0x661C), 74 bytes; heuristic candidate, boundary and ownership need review"
       ],
       "file": "SRUN_A.P",
       "first_instruction": "move",
       "kind": "unclaimed_code_gap",
       "offset": "0x65D2",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "unclaimed gap [0x64EC,0x664E); clean terminal CFG [0x661C,0x664E), 50 bytes; heuristic candidate, boundary and ownership need review"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "lea",
-      "kind": "unclaimed_code_gap",
-      "offset": "0x661C",
       "ownership": "unknown",
       "priority": 60
     },
