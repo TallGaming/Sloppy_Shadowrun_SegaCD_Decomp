@@ -1028,6 +1028,13 @@
       "file": "SRUN_A.P",
       "start": "0x5172",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x758c",
+      "evidence": "src/units/srun_a_indexed_vdp_tile_pair_writer_7542.asm",
+      "file": "SRUN_A.P",
+      "start": "0x7542",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -1564,8 +1571,8 @@
       "SRUN_A.P": {
         "candidate_entries_added": 5,
         "even_offsets_scanned": 12132,
-        "uncovered_bytes": 24540,
-        "uncovered_intervals": 109
+        "uncovered_bytes": 24526,
+        "uncovered_intervals": 108
       },
       "SRUN_M.PRG": {
         "candidate_entries_added": 1,
@@ -1591,8 +1598,8 @@
       "files": 44,
       "function_entries": 21479,
       "merged_existing_candidates": 852,
-      "new_queue_candidates": 20459,
-      "skipped_accepted_overlap": 168
+      "new_queue_candidates": 20458,
+      "skipped_accepted_overlap": 169
     },
     "indexed_dispatch_sites": [],
     "new_gap_candidates": 9,
@@ -384598,24 +384605,6 @@
       },
       "kind": "ghidra_function",
       "offset": "0x7400",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0x7542,0x758C); incoming XREFs=1; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move.w",
-      "ghidra": {
-        "file_end": "0x758C",
-        "function_name": "FUN_00ff7542",
-        "incoming_xref_count": 1,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0x7542",
       "ownership": "unknown",
       "priority": 60
     },
