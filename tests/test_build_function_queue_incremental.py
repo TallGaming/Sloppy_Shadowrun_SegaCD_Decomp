@@ -75,6 +75,35 @@ class IncrementalQueueCacheTests(unittest.TestCase):
             self.assertEqual(0, ghidra["new_queue_candidates"])
             self.assertEqual(2, ghidra["skipped_accepted_overlap"])
 
+    def test_additive_coverage_preserves_prior_order_and_appends_new_unit(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            manifest = root / "reference" / "manifest.json"
+            manifest.parent.mkdir(parents=True)
+            manifest.write_text(
+                '{"assembly_units":['
+                '{"id":"unit-b","authored_source":"src/units/b.asm"},'
+                '{"id":"unit-a","authored_source":"src/units/a.asm"}]}',
+                encoding="utf-8",
+            )
+            result = {
+                "queue": [],
+                "accepted_coverage": [
+                    {"file":"SRUN_A.P","start":"0x2a","end_exclusive":"0x30",
+                     "status":"already_matched_not_a_new_queue_target","evidence":"pilot"},
+                    {"file":"SRUN_A.P","start":"0x20","end_exclusive":"0x24",
+                     "status":"enrolled_exclude_from_assignment","evidence":"src/units/b.asm"},
+                ],
+            }
+            build_function_queue._apply_manifest_additions(result, [{
+                "id":"unit-a","authored_source":"src/units/a.asm","file":"SRUN_A.P",
+                "start":16,"end_exclusive":20,
+            }], root)
+            self.assertEqual(
+                ["pilot", "src/units/b.asm", "src/units/a.asm"],
+                [item["evidence"] for item in result["accepted_coverage"]],
+            )
+
     def test_changed_binary_hash_invalidates_reuse(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
@@ -89,6 +118,82 @@ class IncrementalQueueCacheTests(unittest.TestCase):
                 mock.patch.object(build_function_queue, "_binary_fingerprints", return_value=changed),
             ):
                 self.assertIsNone(build_function_queue._read_incremental_cache(output, cache_path, root))
+
+    def test_manifest_addition_refreshes_code_gap_snapshot_for_affected_file(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            extracted = root / "extracted" / "full" / "files"
+            extracted.mkdir(parents=True)
+            (extracted / "SRUN_A.P").write_bytes(b"\x4e\x71" * 32)
+            metadata = root / "reference" / "ghidra_function_discovery.json"
+            metadata.parent.mkdir(parents=True, exist_ok=True)
+            (root / "reference" / "manifest.json").write_text(
+                '{"assembly_units":[]}', encoding="utf-8",
+            )
+            metadata.write_text(
+                '{"files":[{"file":"SRUN_A.P","functions":['
+                '{"file_start":16,"file_end":24}]}]}', encoding="utf-8",
+            )
+            result = {
+                "queue": [
+                    {"file": "SRUN_A.P", "offset": "0x10", "kind": "ghidra_function"},
+                    {"file": "SRUN_A.P", "offset": "0x8", "kind": "unclaimed_code_gap"},
+                ],
+                "accepted_coverage": [],
+                "discovery": {
+                    "pointer_tables": [],
+                    "new_gap_candidates": 1,
+                    "new_pointer_candidates": 0,
+                    "ghidra_function_discovery": {
+                        "new_queue_candidates": 1,
+                        "skipped_accepted_overlap": 0,
+                    },
+                    "code_gaps": {
+                        "SRUN_A.P": {
+                            "uncovered_intervals": 1,
+                            "uncovered_bytes": 32,
+                            "even_offsets_scanned": 8,
+                            "candidate_entries_added": 1,
+                        },
+                    },
+                },
+            }
+            candidate = {
+                "start": 32, "end": 40, "score": 3, "length": 8,
+                "first_instruction": "move", "gap_start": 24, "gap_end": 48,
+                "call_sites": (), "table_root": True, "instruction_count": 3,
+            }
+            unit = {
+                "id": "accepted", "file": "SRUN_A.P", "start": 16,
+                "end_exclusive": 24,
+            }
+            with (
+                mock.patch("tools.queue_priority.screened_spans", return_value=[]),
+                mock.patch("tools.queue_priority.decoded_cfg_extent", return_value=None),
+                mock.patch("tools.queue_discovery._uncovered_intervals",
+                           return_value=[(0, 16), (24, 64)]),
+                mock.patch("tools.queue_discovery._gap_candidates",
+                           return_value=([candidate], 16)) as gap_mock,
+            ):
+                build_function_queue._apply_manifest_additions(result, [unit], root)
+
+            queue = result["queue"]
+            self.assertEqual([("SRUN_A.P", "0x20", "unclaimed_code_gap")], [
+                (item["file"], item["offset"], item["kind"])
+                for item in queue if item.get("kind") == "unclaimed_code_gap"
+            ])
+            self.assertFalse(any(item.get("kind") == "ghidra_function" for item in queue))
+            self.assertNotIn(16, gap_mock.call_args.args[3])
+            stats = result["discovery"]["code_gaps"]["SRUN_A.P"]
+            self.assertEqual({
+                "uncovered_intervals": 2,
+                "uncovered_bytes": 56,
+                "even_offsets_scanned": 16,
+                "candidate_entries_added": 1,
+            }, stats)
+            ghidra = result["discovery"]["ghidra_function_discovery"]
+            self.assertEqual(0, ghidra["new_queue_candidates"])
+            self.assertEqual(1, ghidra["skipped_accepted_overlap"])
 
     def test_manifest_removal_invalidates_reuse(self):
         with tempfile.TemporaryDirectory() as temporary:

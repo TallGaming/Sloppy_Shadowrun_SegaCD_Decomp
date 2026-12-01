@@ -1,3 +1,3 @@
-State: 140 authored matches / 13,610 bytes (139 manifest assembly units plus the historical pilot); SRUN_A.P +0x73CA added 54 bytes. The game-authored denominator remains OPEN.
-Evidence: Static gate passed 140 assembled ranges, preserving 190,415,574 non-target bytes; ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6c0b6cadd90e96b2; receipt 10a96b776df1f26af9f358121a4a0d810e91546092df183ef1080ec423226dca. Discovery v6 queue: 21,486 entries / 9 code gaps; unchanged incremental build: 0.31s.
-Next: Reconcile and preview exact aliases, then inspect the next highest-ranked eligible Tier 1/Tier 2 candidate; preserve shared/vendor code and keep denominator reconciliation open.
+State: 142 authored matches / 13,730 bytes (141 manifest assembly units plus the historical pilot); SRUN_A.P +0x6440 added 62 bytes. The game-authored denominator remains OPEN.
+Evidence: Static gate passed 142 assembled ranges, preserving 190,415,454 non-target bytes; ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt 1f9bc2ce94763a5fe2fe31a479c4adc851c2e4e6264c7e0cab0200e9a4b23c30. Discovery v6 queue: 21,484 entries / 9 code gaps; unchanged incremental build: 0.44s.
+Next: SRUN_A.P +0x7826 (Tier 1, 62 bytes, seven incoming XREFs) is next; verify body/history before claim, preserve shared/vendor code, and keep denominator reconciliation open.

@@ -203,6 +203,122 @@ def _manifest_additions(old_units: list[dict], new_units: list[dict]) -> list[di
     return [unit for unit in new_units if unit["id"] not in old_by_id]
 
 
+def _refresh_incremental_code_gaps(result: dict, changed_files: set[str], root: Path) -> None:
+    """Recompute gap statistics and candidates only for files with new coverage."""
+    discovery = result.get("discovery")
+    code_gaps = discovery.get("code_gaps") if isinstance(discovery, dict) else None
+    if not isinstance(code_gaps, dict):
+        return
+    affected = sorted(changed_files & GAME_NAMES & set(code_gaps))
+    if not affected:
+        return
+
+    from . import queue_discovery, queue_priority
+
+    metadata_path = root / "reference" / "ghidra_function_discovery.json"
+    ghidra_ranges: dict[str, list[tuple[int, int]]] = defaultdict(list)
+    if metadata_path.is_file():
+        metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+        for file_record in metadata.get("files", []):
+            file_name = file_record.get("file")
+            for function in file_record.get("functions", []):
+                body_ranges = function.get("body_ranges") or [{
+                    "file_start": function["file_start"],
+                    "file_end": function["file_end"],
+                }]
+                for body_range in body_ranges:
+                    body_start = body_range["file_start"]
+                    body_end = body_range["file_end"]
+                    ghidra_ranges[file_name].append((
+                        int(body_start, 0) if isinstance(body_start, str) else int(body_start),
+                        int(body_end, 0) if isinstance(body_end, str) else int(body_end),
+                    ))
+
+    for file_name in affected:
+        data_path = root / "extracted" / "full" / "files" / file_name
+        data = data_path.read_bytes()
+        old_items = [
+            item for item in result.get("queue", [])
+            if item["file"] == file_name and item.get("kind") != "unclaimed_code_gap"
+        ]
+        result["queue"] = [
+            item for item in result.get("queue", [])
+            if not (item["file"] == file_name and item.get("kind") == "unclaimed_code_gap")
+        ]
+        screened = queue_priority.screened_spans(root, {file_name: data})
+        pointer_ranges = [
+            (int(table["start"], 16), int(table["end_exclusive"], 16))
+            for table in discovery.get("pointer_tables", [])
+            if table.get("file") == file_name
+        ]
+
+        entries = {int(item["offset"], 16) for item in old_items}
+        # Match queue_discovery.augment: accepted spans cover bytes, while
+        # known entry fences come from queued roots and screened span starts.
+        # Adding accepted starts here changes CFG extents and gap statistics.
+        entries.update(span.start for span in screened)
+        for start, end in pointer_ranges:
+            entries.update((start, end))
+
+        table_roots = {
+            int(item["offset"], 16) for item in old_items
+            if item.get("kind") in {"indirect_table_target", "indexed_dispatch_target"}
+        }
+        covered = list(queue_discovery._accepted_ranges(result, file_name, len(data)))
+        covered.extend((span.start, span.end) for span in screened)
+        covered.extend(pointer_ranges)
+        for item in old_items:
+            start = int(item["offset"], 16)
+            extent = queue_priority.decoded_cfg_extent(data, start, entries)
+            if extent and extent.complete:
+                covered.append((start, extent.end))
+
+        gaps = queue_discovery._uncovered_intervals(len(data), covered)
+        candidates, scanned = queue_discovery._gap_candidates(
+            file_name, data, gaps, entries, pointer_ranges,
+            ghidra_ranges.get(file_name, []), table_roots,
+        )
+        items_by_key = {
+            (item["file"], int(item["offset"], 16)): item
+            for item in result.get("queue", [])
+        }
+        for candidate in candidates:
+            call_sites = candidate.get("call_sites", ())
+            call_evidence = (
+                f"; repeated direct-call root with {len(call_sites)} aligned call sites "
+                f"{', '.join(f'+0x{site:X}' for site in call_sites[:12])}"
+                if call_sites else ""
+            )
+            evidence = (
+                f"unclaimed gap [0x{candidate['gap_start']:X},0x{candidate['gap_end']:X}); "
+                f"clean terminal CFG [0x{candidate['start']:X},0x{candidate['end']:X}), "
+                f"{candidate['length']} bytes, {candidate['instruction_count']} instructions; "
+                f"entry support={'validated table root' if candidate['table_root'] else 'incoming direct-call XREF'}"
+                f"{call_evidence}; heuristic candidate, ownership needs review"
+            )
+            queue_discovery._add_candidate(
+                items_by_key, file_name, candidate["start"], "unclaimed_code_gap",
+                evidence, candidate["first_instruction"],
+            )
+        result["queue"] = sorted(
+            items_by_key.values(),
+            key=lambda item: (item.get("priority", 70), item["file"], int(item["offset"], 16)),
+        )
+        code_gaps[file_name] = {
+            "uncovered_intervals": len(gaps),
+            "uncovered_bytes": sum(end - start for start, end in gaps),
+            "even_offsets_scanned": scanned,
+            "candidate_entries_added": sum(
+                1 for item in result["queue"]
+                if item["file"] == file_name and item.get("kind") == "unclaimed_code_gap"
+            ),
+        }
+
+    discovery["new_gap_candidates"] = sum(
+        1 for item in result.get("queue", []) if item.get("kind") == "unclaimed_code_gap"
+    )
+
+
 def _apply_manifest_additions(result: dict, additions: list[dict], root: Path | None = None) -> dict:
     """Advance accepted coverage without rescanning immutable executable bytes."""
     if not additions:
@@ -216,19 +332,30 @@ def _apply_manifest_additions(result: dict, additions: list[dict], root: Path | 
         accepted.append({
             "file": unit["file"], "start": hex(start), "end_exclusive": hex(end),
             "status": "enrolled_exclude_from_assignment",
-            "evidence": f"src manifest: {unit['id']}",
+            "evidence": unit.get("authored_source", f"src manifest: {unit['id']}"),
         })
+    ghidra_spans: dict[tuple[str, int], int] = {}
+    metadata_path = root / "reference" / "ghidra_function_discovery.json"
+    if metadata_path.is_file():
+        metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+        for file_record in metadata.get("files", []):
+            file_name = file_record.get("file")
+            for function in file_record.get("functions", []):
+                ghidra_spans[(file_name, int(function["file_start"]))] = int(function["file_end"])
     retained = []
-    removed_ghidra = 0
     for item in result.get("queue", []):
-        covered = any(
-            item["file"] == file_name
-            and start <= int(item["offset"], 16) < end
-            for file_name, spans in ranges.items() for start, end in spans
-        )
-        if covered:
-            removed_ghidra += item.get("kind") == "ghidra_function"
+        offset = int(item["offset"], 16)
+        if item.get("kind") == "ghidra_function" and (item["file"], offset) in ghidra_spans:
+            covered = any(
+                item["file"] == file_name and offset < end and start < ghidra_spans[(item["file"], offset)]
+                for file_name, spans in ranges.items() for start, end in spans
+            )
         else:
+            covered = any(
+                item["file"] == file_name and start <= offset < end
+                for file_name, spans in ranges.items() for start, end in spans
+            )
+        if not covered:
             retained.append(item)
     result["queue"] = retained
     discovery = result.get("discovery")
@@ -242,28 +369,46 @@ def _apply_manifest_additions(result: dict, additions: list[dict], root: Path | 
         discovery["new_gap_candidates"] = kinds["unclaimed_code_gap"]
         discovery["new_pointer_candidates"] = kinds["indirect_table_target"]
         ghidra = discovery.get("ghidra_function_discovery")
-        if isinstance(ghidra, dict):
-            ghidra["new_queue_candidates"] = max(
-                0, ghidra.get("new_queue_candidates", 0) - removed_ghidra
+        if isinstance(ghidra, dict) and metadata_path.is_file():
+            # Recompute the candidate counters from the remaining queue and
+            # complete catalog. This mirrors _merge_ghidra_functions without
+            # re-indexing any executable or rescanning other files.
+            catalog_keys = {
+                (record["file"], int(function["file_start"]))
+                for record in metadata.get("files", [])
+                for function in record.get("functions", [])
+            }
+            queue_by_key = {
+                (item["file"], int(item["offset"], 16)): item
+                for item in result.get("queue", [])
+            }
+            ghidra["new_queue_candidates"] = sum(
+                1 for key in catalog_keys
+                if key in queue_by_key and queue_by_key[key].get("kind") == "ghidra_function"
             )
-            metadata_path = root / "reference" / "ghidra_function_discovery.json"
-            if metadata_path.is_file():
-                metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
-                overlap_count = 0
-                for file_record in metadata.get("files", []):
-                    file_name = file_record.get("file")
-                    if file_name not in ranges:
-                        continue
-                    for function in file_record.get("functions", []):
-                        start, end = int(function["file_start"]), int(function["file_end"])
-                        if any(start < high and low < end
-                               for low, high in ranges[file_name]):
-                            overlap_count += 1
-                ghidra["skipped_accepted_overlap"] = (
-                    ghidra.get("skipped_accepted_overlap", 0) + overlap_count
-                )
-        for file_name, stats in discovery.get("code_gaps", {}).items():
-            stats["candidate_entries_added"] = by_file[file_name]
+            ghidra["merged_existing_candidates"] = sum(
+                1 for key in catalog_keys
+                if key in queue_by_key
+                and queue_by_key[key].get("kind") != "ghidra_function"
+                and queue_by_key[key].get("ghidra")
+            )
+            accepted_by_file: dict[str, list[tuple[int, int]]] = defaultdict(list)
+            for item in result.get("accepted_coverage", []):
+                if item.get("status", "").startswith(("enrolled", "already_matched")):
+                    start, end = item.get("start"), item.get("end_exclusive", item.get("end"))
+                    if start is not None and end is not None:
+                        accepted_by_file[item["file"]].append((
+                            int(start, 16) if isinstance(start, str) else int(start),
+                            int(end, 16) if isinstance(end, str) else int(end),
+                        ))
+            ghidra["skipped_accepted_overlap"] = sum(
+                1 for record in metadata.get("files", [])
+                for function in record.get("functions", [])
+                if any(int(function["file_start"]) < high
+                       and low < int(function["file_end"])
+                       for low, high in accepted_by_file.get(record["file"], []))
+            )
+        _refresh_incremental_code_gaps(result, set(ranges), root)
     return result
 
 
