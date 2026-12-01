@@ -1,0 +1,15 @@
+{
+  "attempt_id": "20261201-srun-a-7400-codex-01",
+  "authored_bytes": 14662,
+  "authored_matches": 154,
+  "effective_queue_parity": true,
+  "elapsed_wall_seconds": 207.0,
+  "exact_attempt_events_replayed": true,
+  "function_id": "SRUN_A.P:[0x7400,extent-pending)",
+  "gate_receipt_sha256": "195362f2b9a25aa044fff5eb8b205915b7f312d817b1f43daa024b4251731cf0",
+  "proof": "Complete 96-byte Tier 1 body [0x7400,0x7460), SHA-256 5b5ba089d8da52c1a74a1a3e3f64a89a9237a141ef62a27b2a204139257ea2de; 25 strict M68000 instructions ending RTS +0x745E, both DBRA targets internal. Raw BSR.W encoding and Ghidra agree on incoming calls +0x73A0/+0x73AA in callback +0x7342. Setup +0x7322 passes callback +0x7342 to preserved +0x314E. Callback reads two bytes at +0x38/+0x39 from each of four 0x40-byte records beginning 0xFFC200, and supplies local word-offset table +0x7460. The routine doubles D0 to index A3, loads resource base from offset 0xB8 in the structure pointed to by 0xFFCE86, adds the selected word offset, then makes two six-word VDP writes, adding 0x2091 to each source word. It masks/clears SR interrupt bits around each row, calls preserved +0x4016 and advances D5 by 0x80 after each row. Game-specific ownership is inferred from the reviewed local callback/state/table/resource path; Ghidra does not include the two call sites in an enclosing function body, and broader root, field/resource/display/helper meanings and runtime remain unknown. Adjacent offset table and helper bodies preserved. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduces all 96 bytes. Exact bytes and complete aligned instruction signature each occur once across 46 inventory-hash-verified executable files.",
+  "runtime": "unobserved",
+  "source_sha256": "49041697ce6ada3e36285e0e94531a521442408d0c6226cc4f89d5491069028a",
+  "summary": "SRUN_A.P +0x7400 is a matched 96-byte Tier 1 indexed two-row VDP writer. Calls +0x73A0/+0x73AA are in local callback +0x7342, registered at +0x7322 through preserved +0x314E; the callback supplies table +0x7460 and two bytes from each of four local records. Ownership is inferred; broader root, field/resource/display/helper meanings and runtime remain unknown.",
+  "unit_id": "srun-a-indexed-two-row-vdp-writer-7400"
+}

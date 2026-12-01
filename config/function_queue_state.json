@@ -47191,6 +47191,37 @@
       "toolchain": "Ghidra schema-2 discovery; strict M68000 decode; 46-file uniqueness catalog; pinned vasm; canonical baseline static gate",
       "worker_authorization": "2026-11-29 user reply: use the current Codex model; continue overnight; record actual identity; retain the 10-minute cap at parks 0-2 because GPT-6 Luna is unavailable"
     },
+    "SRUN_A.P:[0x7400,extent-pending)": {
+      "approach": "Verify full 96-byte CFG and two incoming XREFs; inspect caller roots and local state/table flow; retain inferred ownership and unknown field/helper semantics; reproduce readable assembly with pinned vasm and verify exact bytes plus canonical static gate.",
+      "at": "2026-12-01T00:36:27-05:00",
+      "attempt_id": "20261201-srun-a-7400-codex-01",
+      "baseline_receipt_sha256": "910d3ce87b401b4e3c80f7b7ff4f56e013b63c492fe177d2349d4599c7bb6483",
+      "canonical_target_sha256": "5b5ba089d8da52c1a74a1a3e3f64a89a9237a141ef62a27b2a204139257ea2de",
+      "claimed_at": "2026-12-01T00:33:00-05:00",
+      "dedup_key": "3a0ba407d5796de9acd42904923744ba3569b238022cc332756d371036164632",
+      "event": "CLOSE",
+      "evidence": "Complete 96-byte Tier 1 body [0x7400,0x7460), SHA-256 5b5ba089d8da52c1a74a1a3e3f64a89a9237a141ef62a27b2a204139257ea2de; 25 strict M68000 instructions ending RTS +0x745E, both DBRA targets internal. Raw BSR.W encoding and Ghidra agree on incoming calls +0x73A0/+0x73AA in callback +0x7342. Setup +0x7322 passes callback +0x7342 to preserved +0x314E. Callback reads two bytes at +0x38/+0x39 from each of four 0x40-byte records beginning 0xFFC200, and supplies local word-offset table +0x7460. The routine doubles D0 to index A3, loads resource base from offset 0xB8 in the structure pointed to by 0xFFCE86, adds the selected word offset, then makes two six-word VDP writes, adding 0x2091 to each source word. It masks/clears SR interrupt bits around each row, calls preserved +0x4016 and advances D5 by 0x80 after each row. Game-specific ownership is inferred from the reviewed local callback/state/table/resource path; Ghidra does not include the two call sites in an enclosing function body, and broader root, field/resource/display/helper meanings and runtime remain unknown. Adjacent offset table and helper bodies preserved. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduces all 96 bytes. Exact bytes and complete aligned instruction signature each occur once across 46 inventory-hash-verified executable files. Static gate passed 153 manifest assembly units plus the historical pilot = 154 authored matches/ranges, 14,662 authored bytes, preserving 190,414,522 non-target bytes and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 195362f2b9a25aa044fff5eb8b205915b7f312d817b1f43daa024b4251731cf0. Source src/units/srun_a_indexed_two_row_vdp_writer_7400.asm.",
+      "evidence_digest": "51500c453dd30e1f657faed7a67f973429cee8b75b0f32b7cbb9b19f6d1e9ced",
+      "function_id": "SRUN_A.P:[0x7400,extent-pending)",
+      "hypothesis": "srun-a-7400-local-state-table-path",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "Codex lead / current session (model ID and effort not exposed)"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "195362f2b9a25aa044fff5eb8b205915b7f312d817b1f43daa024b4251731cf0",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Ghidra 12.2 schema-2; Capstone 5.0.7 strict M68000; pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-11-29 user-authorized current Codex override because GPT-6 Luna is unavailable; 2026-12-01 user requested continued 24-hour matching; 10 active minute base cap"
+    },
     "SRUN_A.P:[0x7542,extent-pending)": {
       "approach": "Verify the complete 18-instruction body and table boundary; trace callback setup +0x748C/+0x74D8, loop inputs at +0x750C, table +0x758C and both VDP writes; preserve +0x4016; verify full-corpus uniqueness and exact vasm output; pass the canonical static gate.",
       "at": "2026-11-30T22:38:39-05:00",
