@@ -1049,6 +1049,13 @@
       "file": "SRUN_A.P",
       "start": "0x7944",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0xa3a6",
+      "evidence": "src/units/srun_a_script_service_wrapper_a350.asm",
+      "file": "SRUN_A.P",
+      "start": "0xa350",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -1612,8 +1619,8 @@
       "files": 44,
       "function_entries": 21479,
       "merged_existing_candidates": 852,
-      "new_queue_candidates": 20456,
-      "skipped_accepted_overlap": 171
+      "new_queue_candidates": 20455,
+      "skipped_accepted_overlap": 172
     },
     "indexed_dispatch_sites": [],
     "new_gap_candidates": 9,
@@ -385237,24 +385244,6 @@
       },
       "kind": "ghidra_function",
       "offset": "0x9C84",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0xA350,0xA3A6); incoming XREFs=1; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "move.b",
-      "ghidra": {
-        "file_end": "0xA3A6",
-        "function_name": "FUN_00ffa350",
-        "incoming_xref_count": 1,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0xA350",
       "ownership": "unknown",
       "priority": 60
     },
