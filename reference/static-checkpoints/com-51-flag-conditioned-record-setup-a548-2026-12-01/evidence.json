@@ -1,0 +1,15 @@
+{
+  "attempt_id": "20261201-com-51-a548-codex-01",
+  "authored_bytes": 16336,
+  "authored_matches": 177,
+  "effective_queue_parity": true,
+  "elapsed_wall_seconds": 179.0,
+  "exact_attempt_events_replayed": true,
+  "function_id": "COM_51.P:[0xA548,extent-pending)",
+  "gate_receipt_sha256": "8ccc63b3962959f0b0b75fdf7ca03fec2cd500a688dfd9ef3e1811f2153f550d",
+  "proof": "Complete 48-byte Tier 1 body [0xA548,0xA578), runtime [0xFFA548,0xFFA578), SHA-256 ba16b4f4750e907768cc52da1a835580ba2ac95f1f3fce020bcc4cf4809c2426; 11 strict M68000 instructions. One contiguous Ghidra body ends RTS after a conditional preserved helper call; no raw direct BSR caller found. Canonical pointer +0xA4CC equals 0x00FFA548, entry 5 of seven in [0xA4B8,0xA4D4). Verified consumer LEA at +0x8A6E selects this table, loads indexed A3 at +0x8A74 and JSRs (A3) at +0x8A78; the loop advances A2 by 0x39. The routine registers preserved callback +0xA578 through +0x3BE8, uses returned A1 as A0, calls +0x43AC, writes record word +0x22=0x0100 and longword +0x34=0xFFA588, calls +0x4E6A, tests bit 6 at record byte +0x07 and calls preserved +0xB0A0 only when set. Callback +0xA578 zeroes D0.w, loads record byte +0x59 into its low byte, points A2 at local table +0xB1FE and tail-branches to preserved +0x64BE. Reviewed prefix +0xB0A0 reads record byte +0x62 bit 6 and +0x63, publishes bytes at 0xFFB09E/F and sets A2=0xFFD000 with D6.w=31 for a record-pool path. This local dispatch/record/payload/flag flow supports inferred game-specific ownership; field/payload/table/helper/event meanings and runtime remain unknown. All helpers, callback, tables and payload bytes are preserved. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 48 bytes. Exact bytes occur 1 time(s) in 1 file(s); complete aligned signature occurs 1 time(s) in 1 file(s) across 46 hash-verified executable files.",
+  "runtime": "unobserved",
+  "source_sha256": "0e0385830d5b6de7118638fdb8bffa4d771df1391b90bee295a64d7c223ab115",
+  "summary": "COM_51.P +0xA548 is a matched 48-byte Tier 1 flag-conditioned record setup, table entry 5 consumed at +0x8A78. It registers preserved callback +0xA578, installs local payload +0xA588, initializes a record word and conditionally calls +0xB0A0 when record byte +0x07 has bit 6 set. Ownership is inferred; field/payload/table/helper/event meanings and runtime remain unknown.",
+  "unit_id": "com-51-flag-conditioned-record-setup-a548"
+}
