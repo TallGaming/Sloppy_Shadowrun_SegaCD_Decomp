@@ -8,13 +8,13 @@ For the game-function total and coverage denominator, follow the [function censu
 
 ## Current matching checkpoint
 
-There are **161 total authored matches**: the historical 734-byte pilot plus 160 post-pilot units. Total authored coverage is 15,416 bytes.
+There are **162 total authored matches**: the historical 734-byte pilot plus 161 post-pilot units. Total authored coverage is 15,500 bytes.
 
-The static whole-disc gate passed for 161 assembled ranges including the pilot (160 manifest assembly units), preserving 190,413,768 non-target bytes and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Receipt SHA-256: 3511126c3643f39d8869e0470d1541dfa759ae1dcbf2098447049601fa9b2824. Runtime execution remains unobserved.
+The static whole-disc gate passed for 162 assembled ranges including the pilot (161 manifest assembly units), preserving 190,413,684 non-target bytes and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Receipt SHA-256: dd349bc24e3924d086878f1698899f11b4e0fcf183362320c0e113a1acafb294. Runtime execution remains unobserved.
 
 Latest accepted Tier 1 additions include SRUN_A.P +0x7DB4 (14 bytes), +0x7AC8 (16 bytes), +0x564A (20 bytes), +0x5CAE (26 bytes), +0x7A14 (26 bytes), +0x132A (28 bytes), +0x7D98 (28 bytes), +0x0E68 (36 bytes), +0x0E8C (36 bytes), +0x6D52 (36 bytes), +0x799A (36 bytes), +0x701E (52 bytes), +0x7E1E (52 bytes), +0x73CA (54 bytes), +0x7E62 (58 bytes), +0x6440 (62 bytes), +0x7826 (62 bytes), +0x70B8 (66 bytes), +0x7D22 (66 bytes), +0x0EB0 (68 bytes), +0x5172 (68 bytes), +0x7542 (74 bytes), +0x7052 (82 bytes), +0x7944 (86 bytes), +0xA350 (86 bytes), +0x765A (88 bytes), and +0x6D76 (90 bytes). Exact spans, caller evidence, uniqueness checks, caveats, and gate receipts are recorded in the dated ledger and matching notes; ownership remains an evidence-based inference, and shared helper bodies remain preserved.
 
-The candidate inventory has 21,465 entries. The authoritative shared queue and canonical effective state agree at 1,618 closed identities (1,369 DEDUP_SKIPPED, 154 MATCH, 68 BLOCKED, 27 PARTIAL), with 0 active claims. Six earliest assembly units predate queue claims; 154 queue MATCH closures plus those six units account for 160 post-pilot units. These counts do not establish a game-authored denominator.
+The candidate inventory has 21,464 entries. The authoritative shared queue and canonical effective state agree at 1,620 closed identities (1,369 DEDUP_SKIPPED, 155 MATCH, 69 BLOCKED, 27 PARTIAL), with 0 active claims. Six earliest assembly units predate queue claims; 155 queue MATCH closures plus those six units account for 161 post-pilot units. These counts do not establish a game-authored denominator.
 
 Tier 3 multi-overlay templates remain preserved unless materially new supplier/provenance evidence emerges. MSCDM.BIN and MSCDS.BIN remain comparison-only. COM_50.P +0x122 stays BLOCKED at zero parks; no template source reconstruction is authorized.
 
@@ -79,6 +79,8 @@ SRUN_M.PRG +0x4F0A is a matched 62-byte Tier 1 timed table-word writer. Its sole
 SRUN_M.PRG +0x4A5C is a matched 102-byte Tier 1 four-entry callback setup. Sole BSR +0x48D2 lies in callback +0x47FE, registered by +0x47C0. It registers preserved callback +0x4AC2 and calls preserved +0x5C1C four times with low-byte indices 0-3/value 2 and the local data pointer at 0xFFCE8E. Ownership is inferred; wider root, field/helper/data meanings and runtime remain unknown. See [matching notes](docs/MATCHING.md).
 
 SRUN_M.PRG +0x495E is a matched 254-byte Tier 1 local command interpreter. Its sole external BSR is callback entry +0x47FE, registered by +0x47C0; the other five Ghidra XREFs are internal backedges. It interprets high-word commands from preserved table +0x4BB0, maintaining loop/delay fields and calling preserved transfer/data helpers. Ownership is inferred; wider root, field/helper/data meanings and runtime remain unknown. See [matching notes](docs/MATCHING.md).
+
+SRUN_S.PRG +0x14D0 is a matched 84-byte Tier 1 alternate bitmap-row expander at Sub-CPU runtime 0x114D0. Two BSRs in maintained +0x13F0 split an out-of-range record word into byte indices. It expands sixteen input bytes from 0x5C000 + index*16 into sixteen output longwords using alternating phases and byte 0x141A2. Ownership is inferred; higher-level caller, field/visual meanings and runtime use remain unknown. See [matching notes](docs/MATCHING.md).
 
 ## Verified functions since the pilot
 
@@ -204,6 +206,7 @@ SRUN_M.PRG +0x495E is a matched 254-byte Tier 1 local command interpreter. Its s
 | main 68000 | SRUN_M.PRG +0x4D44 | 66 | [srun_m_table_record_value_initializer_4d44](src/units/srun_m_table_record_value_initializer_4d44.asm) |
 | main 68000 | SRUN_M.PRG +0x4DD6 | 96 | [srun_m_selection_record_state_handler_4dd6](src/units/srun_m_selection_record_state_handler_4dd6.asm) |
 | main 68000 | SRUN_M.PRG +0x50F4 | 62 | [srun_m_table_record_status_initializer_50f4](src/units/srun_m_table_record_status_initializer_50f4.asm) |
+| sub 68000 | SRUN_S.PRG +0x14D0 | 84 | [srun_s_alternate_bitmap_row_expand_14d0](src/units/srun_s_alternate_bitmap_row_expand_14d0.asm) |
 | sub 68000 | SRUN_S.PRG +0x00EE | 54 | [srun_s_flag_handshake_00ee](src/units/srun_s_flag_handshake_00ee.asm) |
 | sub 68000 | SRUN_S.PRG +0x0124 | 66 | [srun_s_command_buffer_dispatch_0124](src/units/srun_s_command_buffer_dispatch_0124.asm) |
 | sub 68000 | SRUN_S.PRG +0x0166 | 38 | [srun_s_sr_init_0166](src/units/srun_s_sr_init_0166.asm) |

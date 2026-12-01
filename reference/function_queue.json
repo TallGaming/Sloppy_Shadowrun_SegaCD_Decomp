@@ -1126,6 +1126,13 @@
       "file": "SRUN_M.PRG",
       "start": "0x495e",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x1524",
+      "evidence": "src/units/srun_s_alternate_bitmap_row_expand_14d0.asm",
+      "file": "SRUN_S.PRG",
+      "start": "0x14d0",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -1689,8 +1696,8 @@
       "files": 44,
       "function_entries": 21479,
       "merged_existing_candidates": 852,
-      "new_queue_candidates": 20445,
-      "skipped_accepted_overlap": 182
+      "new_queue_candidates": 20444,
+      "skipped_accepted_overlap": 183
     },
     "indexed_dispatch_sites": [],
     "new_gap_candidates": 9,
@@ -390672,24 +390679,6 @@
       },
       "kind": "ghidra_function",
       "offset": "0xAD4",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0x14D0,0x1524); incoming XREFs=2; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "SRUN_S.PRG",
-      "first_instruction": "andi.l",
-      "ghidra": {
-        "file_end": "0x1524",
-        "function_name": "FUN_000114d0",
-        "incoming_xref_count": 2,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0x14D0",
       "ownership": "unknown",
       "priority": 60
     },

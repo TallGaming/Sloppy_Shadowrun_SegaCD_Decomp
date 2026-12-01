@@ -1,0 +1,15 @@
+{
+  "attempt_id": "20261201-srun-s-14d0-codex-01",
+  "authored_bytes": 15500,
+  "authored_matches": 162,
+  "effective_queue_parity": true,
+  "elapsed_wall_seconds": 362.0,
+  "exact_attempt_events_replayed": true,
+  "function_id": "SRUN_S.PRG:[0x14D0,extent-pending)",
+  "gate_receipt_sha256": "dd349bc24e3924d086878f1698899f11b4e0fcf183362320c0e113a1acafb294",
+  "proof": "Complete 84-byte Tier 1 body [0x14D0,0x1524), runtime [0x114D0,0x11524) at verified Sub-CPU Program-RAM base 0x10000, SHA-256 5993841534c302b773f0848373eed3ee0cddf7065b9b5c7d7bb5c3e809fb2f51; 27 strict M68000 instructions ending RTS +0x1522, with all conditional/DBRA targets internal. Raw BSR.W search and Ghidra agree on calls +0x14BE/+0x14C6; both are in the already maintained alternate-record expansion unit [0x13F0,0x14D0), whose out-of-range path splits a word into high and low byte indices. This helper masks D0 to its low byte, selects sixteen source bytes at 0x5C000 + index*16 and produces sixteen longwords at A3, advancing A3 by 0x40. For each source bit it shifts the accumulator by four; clear bits OR D5 then reset D5 from the toggled phase, set bits OR the full byte at 0x141A2 and set D5=1. Per-bit and per-row phase bytes toggle bit 3. The existing caller also expands records from 0x54000 using 0x141A2, supporting inferred game-specific ownership through the local record/table/output path. Higher-level caller, field/data/visual meanings and runtime use remain unknown. All input tables and adjacent routines are preserved. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 84 bytes; exact bytes and complete aligned instruction signature each occur once across 46 hash-verified executable files.",
+  "runtime": "unobserved",
+  "source_sha256": "ffda68ff82076013d375e1f13669cb95f476614b7801c340ca21c278e235af95",
+  "summary": "SRUN_S.PRG +0x14D0 is a matched 84-byte Tier 1 alternate bitmap-row expander at Sub-CPU runtime 0x114D0. Two BSRs in maintained +0x13F0 split an out-of-range record word into byte indices. It expands sixteen input bytes from 0x5C000 + index*16 into sixteen output longwords using alternating phases and byte 0x141A2. Ownership is inferred; higher-level caller, field/visual meanings and runtime use remain unknown.",
+  "unit_id": "srun-s-alternate-bitmap-row-expand-14d0"
+}
