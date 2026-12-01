@@ -1,0 +1,15 @@
+{
+  "attempt_id": "20261201-com-61-a4f2-codex-01",
+  "authored_bytes": 16454,
+  "authored_matches": 179,
+  "effective_queue_parity": true,
+  "elapsed_wall_seconds": 321.0,
+  "exact_attempt_events_replayed": true,
+  "function_id": "COM_61.P:[0xA4F2,extent-pending)",
+  "gate_receipt_sha256": "03c47e39346b4dbb264da3a6d0b161a04bb52f91f986f029e3317b8e42fba6eb",
+  "proof": "Complete 70-byte Tier 1 body [0xA4F2,0xA538), runtime [0xFFA4F2,0xFFA538), SHA-256 46168bfe4ca299754842fd65d8f82fd3b46cc98e370ec22217401caffa1f29b8; 14 strict M68000 instructions. One contiguous Ghidra body ends RTS, with no raw direct BSR caller found. Canonical pointer +0xA4D8 equals 0x00FFA4F2, entry 9 of twelve in [0xA4B4,0xA4E4), whose LEA/indexed A3 load/JSR consumer at +0x8A6E/+0x8A74/+0x8A78 was verified during the same-module +0xA5BC review. The setup registers preserved callback +0x8AD2 through +0x3BE8, uses returned A1 as A0, calls +0x4348, writes record words +0x06=0xA3C0 and +0x22=0x0100 and pointer +0x34=0xFF9EFC, increments word 0x21AC10, calls +0x91F6, sets record byte +0x40=2, copies word 0xFFBFE4 to record +0x42 and calls +0x4EAC/+0x3EFA. Reviewed producer +0x81E4 multiplies D0.w by 0x14 and indexes A3 through pointer 0xFFCEA6. When 0xFFCFD8 is clear, its +0x8222 path reads a byte into 0xFFC01E, two following bytes into words 0x21AB9E/A0, and at +0x823A copies the following word to 0xFFBFE4. The alternative prefix path bypasses this direct parameter write; later helper effects are not assumed. Ghidra records producer calls +0x83AA/+0x8680 and table pointer evidence +0xA49E. This selected-record parameter/dispatch/tag flow supports inferred game-specific ownership; the parameter lifecycle and field/payload/helper/event meanings and runtime remain unknown. No ownership is asserted for the shared callback, pointed data or preserved helpers; every byte outside this wrapper remains preserved. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 70 bytes. Exact bytes occur 1 time(s) in 1 file(s); complete aligned signature occurs 1 time(s) in 1 file(s) across 46 hash-verified executable files.",
+  "runtime": "unobserved",
+  "source_sha256": "0dc153ce628f8d7683d10ffe57ef71366fa9655603dd7f4dce9d114c7ad92cdc",
+  "summary": "COM_61.P +0xA4F2 is a matched 70-byte Tier 1 tagged record-parameter setup, table entry 9 consumed at +0x8A78. It initializes a record, increments word 0x21AC10, sets tag 2 at +0x40 and copies word 0xFFBFE4 to +0x42. Local +0x81E4 supplies that word from an indexed twenty-byte record. Ownership is inferred; parameter lifecycle, field/payload/helper/event meanings and runtime remain unknown.",
+  "unit_id": "com-61-tagged-record-parameter-setup-a4f2"
+}
