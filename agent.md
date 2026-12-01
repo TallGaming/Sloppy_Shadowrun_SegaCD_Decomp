@@ -8,13 +8,13 @@ For the game-function total and coverage denominator, follow the [function censu
 
 ## Current matching checkpoint
 
-There are **168 total authored matches**: the historical 734-byte pilot plus 167 post-pilot units. Total authored coverage is 15,808 bytes.
+There are **169 total authored matches**: the historical 734-byte pilot plus 168 post-pilot units. Total authored coverage is 15,862 bytes.
 
-The static whole-disc gate passed for 168 assembled ranges including the pilot (167 manifest assembly units), preserving 190,413,376 non-target bytes and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Receipt SHA-256: cfaf5664664f14d74e40d7b47d098fdac9421eb9c57aa938952074670989ab43. Runtime execution remains unobserved.
+The static whole-disc gate passed for 169 assembled ranges including the pilot (168 manifest assembly units), preserving 190,413,322 non-target bytes and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Receipt SHA-256: c89e580b2ba88d42a21a1238f12b9da9a7022211ba97398cf23a7efe72b7cb40. Runtime execution remains unobserved.
 
 Latest accepted Tier 1 additions include SRUN_A.P +0x7DB4 (14 bytes), +0x7AC8 (16 bytes), +0x564A (20 bytes), +0x5CAE (26 bytes), +0x7A14 (26 bytes), +0x132A (28 bytes), +0x7D98 (28 bytes), +0x0E68 (36 bytes), +0x0E8C (36 bytes), +0x6D52 (36 bytes), +0x799A (36 bytes), +0x701E (52 bytes), +0x7E1E (52 bytes), +0x73CA (54 bytes), +0x7E62 (58 bytes), +0x6440 (62 bytes), +0x7826 (62 bytes), +0x70B8 (66 bytes), +0x7D22 (66 bytes), +0x0EB0 (68 bytes), +0x5172 (68 bytes), +0x7542 (74 bytes), +0x7052 (82 bytes), +0x7944 (86 bytes), +0xA350 (86 bytes), +0x765A (88 bytes), and +0x6D76 (90 bytes). Exact spans, caller evidence, uniqueness checks, caveats, and gate receipts are recorded in the dated ledger and matching notes; ownership remains an evidence-based inference, and shared helper bodies remain preserved.
 
-The candidate inventory has 21,458 entries. The authoritative shared queue and canonical effective state agree at 1,626 closed identities (1,369 DEDUP_SKIPPED, 161 MATCH, 69 BLOCKED, 27 PARTIAL), with 0 active claims. Six earliest assembly units predate queue claims; 161 queue MATCH closures plus those six units account for 167 post-pilot units. These counts do not establish a game-authored denominator.
+The candidate inventory has 21,457 entries. The authoritative shared queue and canonical effective state agree at 1,627 closed identities (1,369 DEDUP_SKIPPED, 162 MATCH, 69 BLOCKED, 27 PARTIAL), with 0 active claims. Six earliest assembly units predate queue claims; 162 queue MATCH closures plus those six units account for 168 post-pilot units. These counts do not establish a game-authored denominator.
 
 Tier 3 multi-overlay templates remain preserved unless materially new supplier/provenance evidence emerges. MSCDM.BIN and MSCDS.BIN remain comparison-only. COM_50.P +0x122 stays BLOCKED at zero parks; no template source reconstruction is authorized.
 
@@ -94,10 +94,13 @@ SRUN_X.P +0x427E is a matched 52-byte Tier 1 record mailbox-pointer setup. One o
 
 SRUN_X.P +0x1E50 is a matched 170-byte Tier 1 script-transfer service, entry 53 at +0x1796 in the table consumed at +0x16A0. It stages local transfer fields, reads three header words at 0x204400, invokes preserved transfer/dispatch helpers and saves 0xFFCF68 to 0xFFCF78 for adjacent matched +0x1EFA. Ownership is inferred; field/header/address-domain/helper/event meanings and runtime remain unknown. See [matching notes](docs/MATCHING.md).
 
+COM_22.P +0xA53A is a matched 54-byte Tier 1 first-eligible-record marker. Table entry 16 registers callback +0xA510, which uses its carry result. It scans 32 local records, sets byte +0x7C to FF on the first eligible record and clears carry, or sets carry when none qualify. Ownership is inferred; record/field/helper/event meanings and runtime remain unknown. See [matching notes](docs/MATCHING.md).
+
 ## Verified functions since the pilot
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_22.P +0xA53A | 54 | [com_22_record_pool_first_mark_a53a](src/units/com_22_record_pool_first_mark_a53a.asm) |
 | main 68000 | SRUN_X.P +0x1E50 | 170 | [srun_x_script_transfer_service_1e50](src/units/srun_x_script_transfer_service_1e50.asm) |
 | main 68000 | SRUN_X.P +0x427E | 52 | [srun_x_record_mailbox_pointer_setup_427e](src/units/srun_x_record_mailbox_pointer_setup_427e.asm) |
 | main 68000 | SRUN_X.P +0x1EFA | 36 | [srun_x_script_backstep_service_1efa](src/units/srun_x_script_backstep_service_1efa.asm) |
