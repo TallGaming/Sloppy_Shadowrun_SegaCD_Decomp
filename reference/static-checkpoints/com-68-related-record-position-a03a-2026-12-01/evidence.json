@@ -1,0 +1,15 @@
+{
+  "attempt_id": "20261201-com-68-a03a-codex-01",
+  "authored_bytes": 16786,
+  "authored_matches": 187,
+  "effective_queue_parity": true,
+  "elapsed_wall_seconds": 102.0,
+  "exact_attempt_events_replayed": true,
+  "function_id": "COM_68.P:[0xA03A,extent-pending)",
+  "gate_receipt_sha256": "863c723665830a02c2bdef5b814eaeeed9ad35d9dcd418902a1633218fb27637",
+  "proof": "Complete 34-byte Tier 1 body [0xA03A,0xA05C), runtime [0xFFA03A,0xFFA05C), SHA-256 9653f689abe89081237280e14b9d0acf5bbcfad173575ae479851f2fd34487b3; 9 strict M68000 instructions. Contiguous nine-instruction Ghidra body ends RTS +0xA05A before callback entry +0xA05C. Two decoded BSR callers at +0x9FDE/+0xA0BE agree with raw encodings. Verified dispatcher +0x9FA0 loads local selector word 0x21AAE4, scales by four and indexes table +0x9FAE at +0x9FA8, then JMP (A1) +0x9FAC. First two pointers +0x9FAE/+0x9FB2 select constructors +0x9FC6/+0xA0A6; each registers a distinct callback through preserved +0x3E1C, links A0 at new-record +0x30 and writes byte 0xFF to parent +0x2C before calling here. This routine returns source pointer 0x21ABDE in A2, writes source word +0x0A plus eight to destination +0x0A, and writes (word 0x21ABA0<<4)+0x60 to destination +0x0E, with word arithmetic. Constructors then use returned A2 to derive further related-record fields. Local producer +0x5E56 copies captured context pointer 0x21ABDA to 0x21ABDE; +0x45AA also stores the selected record there. State 0x21ABA0 is populated by matched stream-command +0x21CA and the reviewed local record loader. This rooted command/state/related-record flow supports inferred game-specific ownership; precise fields, helper/supplier meanings and runtime remain unknown. Both constructors, callbacks, helpers, tables and data remain preserved. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 34 bytes. Exact bytes occur 1 time(s) in 1 file(s); complete aligned signature occurs 1 time(s) in 1 file(s) across 46 hash-verified executable files.",
+  "runtime": "unobserved",
+  "source_sha256": "e6d5196e89b6fb862bb83abf94b69f7d13e0ab45302c232ab586188ab6228de6",
+  "summary": "COM_68.P +0xA03A is a matched 34-byte Tier 1 related-record position setup. Two locally dispatched constructors link records and use selected source state plus 0x21ABA0 to initialize two word fields. Ownership is inferred; field/helper/supplier meanings and runtime remain unknown.",
+  "unit_id": "com-68-related-record-position-a03a"
+}

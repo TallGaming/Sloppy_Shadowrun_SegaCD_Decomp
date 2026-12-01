@@ -39209,6 +39209,37 @@
       "source_start": 20020,
       "toolchain": "Python hashlib; verified inventory bytes"
     },
+    "COM_68.P:[0xA03A,extent-pending)": {
+      "approach": "Verify the complete CFG, incoming XREFs and caller roots; inspect local state/table/resource flow before inferring ownership; reproduce readable assembly with pinned vasm, verify exact bytes and corpus uniqueness, enroll and pass the canonical static gate.",
+      "at": "2026-12-01T18:24:44-05:00",
+      "attempt_id": "20261201-com-68-a03a-codex-01",
+      "baseline_receipt_sha256": "89e3403291ad2b1b8691440bc53d09338b862d4dfb40d1138812d0baf5b36f4d",
+      "canonical_target_sha256": "9653f689abe89081237280e14b9d0acf5bbcfad173575ae479851f2fd34487b3",
+      "claimed_at": "2026-12-01T18:23:02-05:00",
+      "dedup_key": "489fd3e72d5be315c1924cd204b3c33719d8c64956d19a4b0afc3efe6f373c62",
+      "event": "CLOSE",
+      "evidence": "Complete 34-byte Tier 1 body [0xA03A,0xA05C), runtime [0xFFA03A,0xFFA05C), SHA-256 9653f689abe89081237280e14b9d0acf5bbcfad173575ae479851f2fd34487b3; 9 strict M68000 instructions. Contiguous nine-instruction Ghidra body ends RTS +0xA05A before callback entry +0xA05C. Two decoded BSR callers at +0x9FDE/+0xA0BE agree with raw encodings. Verified dispatcher +0x9FA0 loads local selector word 0x21AAE4, scales by four and indexes table +0x9FAE at +0x9FA8, then JMP (A1) +0x9FAC. First two pointers +0x9FAE/+0x9FB2 select constructors +0x9FC6/+0xA0A6; each registers a distinct callback through preserved +0x3E1C, links A0 at new-record +0x30 and writes byte 0xFF to parent +0x2C before calling here. This routine returns source pointer 0x21ABDE in A2, writes source word +0x0A plus eight to destination +0x0A, and writes (word 0x21ABA0<<4)+0x60 to destination +0x0E, with word arithmetic. Constructors then use returned A2 to derive further related-record fields. Local producer +0x5E56 copies captured context pointer 0x21ABDA to 0x21ABDE; +0x45AA also stores the selected record there. State 0x21ABA0 is populated by matched stream-command +0x21CA and the reviewed local record loader. This rooted command/state/related-record flow supports inferred game-specific ownership; precise fields, helper/supplier meanings and runtime remain unknown. Both constructors, callbacks, helpers, tables and data remain preserved. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 34 bytes. Exact bytes occur 1 time(s) in 1 file(s); complete aligned signature occurs 1 time(s) in 1 file(s) across 46 hash-verified executable files. Static gate passed 186 manifest assembly units plus the historical pilot = 187 authored matches/ranges, 16,786 authored bytes, preserving 190,412,398 non-target bytes and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 863c723665830a02c2bdef5b814eaeeed9ad35d9dcd418902a1633218fb27637. Source src/units/com_68_related_record_position_a03a.asm.",
+      "evidence_digest": "2fd6b7af3cd157580da966bf0682219cf9bf15600031f0caf0c8530800e48ffb",
+      "function_id": "COM_68.P:[0xA03A,extent-pending)",
+      "hypothesis": "COM_68.P-a03a-local-state-flow-v1",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "low (user-specified)",
+        "model": "gpt-6.1-sol (user-specified session identity)"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "863c723665830a02c2bdef5b814eaeeed9ad35d9dcd418902a1633218fb27637",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Ghidra 12.2 schema-2; Capstone 5.0.7 strict M68000; pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-12-01 user explicitly authorizes current session as gpt-6.1-sol low for autonomous loop to 191 matches; identity supplied by user, not independently exposed; retain scheduled attempt cap"
+    },
     "COM_68.P:[0xD60,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
       "at": "2026-11-30T10:18:35-05:00",
