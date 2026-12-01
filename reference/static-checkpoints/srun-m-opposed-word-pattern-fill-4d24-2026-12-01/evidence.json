@@ -1,0 +1,15 @@
+{
+  "attempt_id": "20261201-srun-m-4d24-codex-01",
+  "authored_bytes": 14998,
+  "authored_matches": 158,
+  "effective_queue_parity": true,
+  "elapsed_wall_seconds": 109.0,
+  "exact_attempt_events_replayed": true,
+  "function_id": "SRUN_M.PRG:[0x4D24,extent-pending)",
+  "gate_receipt_sha256": "d088c350ad5b54b96ee458270117a82dfcd8ddebe875be1badee5afef6d89e11",
+  "proof": "Complete 32-byte Tier 1 body [0x4D24,0x4D44), SHA-256 770f33c9dc2d1cd85f609cbca9bdfe52da45e8ab9cbafc999d698f301c5fb4ff; eleven strict M68000 instructions ending RTS +0x4D42, DBRA target +0x4D36 internal. Raw BSR.W encoding and Ghidra agree on callers +0x4CBA/+0x4CE6. Setup entry +0x4C90 passes callback +0x4CE6 through preserved +0x5232, initializes word +0x26 of its returned record to 0x0140, preserves A0 while invoking this helper on that record, and sets overlay-local display state. Callback +0x4CE6 calls this helper, subtracts four from A0+0x26, and on a negative result resets local mode/buffer fields then exits through preserved +0x52F2. Ghidra also records pointer 0x00FF4C90 at +0x3438, but its wider root is not independently established here. The helper reads value=A0+0x26 and its 16-bit negation, then fills 112 four-word records at 0xFFC49E through exclusive end 0xFFC81E with (value,0,-value,0). This local callback/record/display-state path supports inferred game-specific ownership; wider root, field/buffer/display/helper meanings and runtime remain unknown. Helper bodies preserved. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 32 bytes; exact bytes and complete aligned instruction signature each occur once across 46 hash-verified executable files.",
+  "runtime": "unobserved",
+  "source_sha256": "3e743e5437eaaf100bce31109995d9c05c54c0288043bb1700fced73df4740e5",
+  "summary": "SRUN_M.PRG +0x4D24 is a matched 32-byte Tier 1 opposed-word pattern fill. Setup +0x4C90 and its registered callback +0x4CE6 supply A0+0x26, initially 0x140 and decreased by four per callback. It fills 112 four-word records at 0xFFC49E with (value,0,-value,0). Ownership is inferred; wider entry/root, field/display/helper meanings and runtime remain unknown.",
+  "unit_id": "srun-m-opposed-word-pattern-fill-4d24"
+}
