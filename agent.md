@@ -8,13 +8,13 @@ For the game-function total and coverage denominator, follow the [function censu
 
 ## Current matching checkpoint
 
-There are **155 total authored matches**: the historical 734-byte pilot plus 154 post-pilot units. Total authored coverage is 14,798 bytes.
+There are **156 total authored matches**: the historical 734-byte pilot plus 155 post-pilot units. Total authored coverage is 14,948 bytes.
 
-The static whole-disc gate passed for 155 assembled ranges including the pilot (154 manifest assembly units), preserving 190,414,386 non-target bytes and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Receipt SHA-256: d3ccb575a6bd2c8dcc1a7b1948d857fb90ff9469bb984a9034a4f68b6e7d83c8. Runtime execution remains unobserved.
+The static whole-disc gate passed for 156 assembled ranges including the pilot (155 manifest assembly units), preserving 190,414,236 non-target bytes and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Receipt SHA-256: 4c88c4da0702d6a25727dc90941296bc9ce76c5e10925b454dbf7f3115eea650. Runtime execution remains unobserved.
 
 Latest accepted Tier 1 additions include SRUN_A.P +0x7DB4 (14 bytes), +0x7AC8 (16 bytes), +0x564A (20 bytes), +0x5CAE (26 bytes), +0x7A14 (26 bytes), +0x132A (28 bytes), +0x7D98 (28 bytes), +0x0E68 (36 bytes), +0x0E8C (36 bytes), +0x6D52 (36 bytes), +0x799A (36 bytes), +0x701E (52 bytes), +0x7E1E (52 bytes), +0x73CA (54 bytes), +0x7E62 (58 bytes), +0x6440 (62 bytes), +0x7826 (62 bytes), +0x70B8 (66 bytes), +0x7D22 (66 bytes), +0x0EB0 (68 bytes), +0x5172 (68 bytes), +0x7542 (74 bytes), +0x7052 (82 bytes), +0x7944 (86 bytes), +0xA350 (86 bytes), +0x765A (88 bytes), and +0x6D76 (90 bytes). Exact spans, caller evidence, uniqueness checks, caveats, and gate receipts are recorded in the dated ledger and matching notes; ownership remains an evidence-based inference, and shared helper bodies remain preserved.
 
-The candidate inventory has 21,471 entries. The authoritative shared queue and canonical effective state agree at 1,611 closed identities (1,369 DEDUP_SKIPPED, 148 MATCH, 67 BLOCKED, 27 PARTIAL), with 0 active claims. Six earliest assembly units predate queue claims; 148 queue MATCH closures plus those six units account for 154 post-pilot units. These counts do not establish a game-authored denominator.
+The candidate inventory has 21,470 entries. The authoritative shared queue and canonical effective state agree at 1,612 closed identities (1,369 DEDUP_SKIPPED, 149 MATCH, 67 BLOCKED, 27 PARTIAL), with 0 active claims. Six earliest assembly units predate queue claims; 149 queue MATCH closures plus those six units account for 155 post-pilot units. These counts do not establish a game-authored denominator.
 
 Tier 3 multi-overlay templates remain preserved unless materially new supplier/provenance evidence emerges. MSCDM.BIN and MSCDS.BIN remain comparison-only. COM_50.P +0x122 stays BLOCKED at zero parks; no template source reconstruction is authorized.
 
@@ -68,10 +68,13 @@ SRUN_A.P +0x7400 is a matched 96-byte Tier 1 indexed two-row VDP writer. Calls +
 
 SRUN_A.P +0x6DD0 is a matched 136-byte Tier 1 selected-record triplet display routine. Sole BSR +0x6B3C is in callback +0x6B30, registered by setup +0x6B10 through preserved +0x314E. It selects a record, copies three bytes to 0x21AB10-12 and calls local display helpers. Ownership is inferred; broader caller root, field/helper/resource meanings and runtime remain unknown. See [matching notes](docs/MATCHING.md).
 
+SRUN_A.P +0x5B44 is a matched 150-byte Tier 1 input-state sampler. Sole BSR +0x5A54 in +0x5966 tests its carry result. It checks bits 6/2/3/0/1 at 0xFFC3F9, bounds changes to the packed word at A0+0x28 and tail-branches to matched +0x5BDA. Ownership is inferred; broader caller root, input/state meanings and runtime remain unknown. See [matching notes](docs/MATCHING.md).
+
 ## Verified functions since the pilot
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | SRUN_A.P +0x5B44 | 150 | [srun_a_input_state_sampler_5b44](src/units/srun_a_input_state_sampler_5b44.asm) |
 | main 68000 | SRUN_A.P +0x6DD0 | 136 | [srun_a_selected_record_triplet_display_6dd0](src/units/srun_a_selected_record_triplet_display_6dd0.asm) |
 | main 68000 | SRUN_A.P +0x7400 | 96 | [srun_a_indexed_two_row_vdp_writer_7400](src/units/srun_a_indexed_two_row_vdp_writer_7400.asm) |
 | main 68000 | COM_22.P +0xA570 | 146 | [com_22_record_pool_attribute_update_a570](src/units/com_22_record_pool_attribute_update_a570.asm) |

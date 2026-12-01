@@ -46049,6 +46049,37 @@
       "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
     },
+    "SRUN_A.P:[0x5B44,extent-pending)": {
+      "approach": "Verify the complete CFG, incoming XREFs and caller roots; inspect local state/table/resource flow before inferring ownership; reproduce readable assembly with pinned vasm, verify exact bytes and corpus uniqueness, enroll and pass the canonical static gate.",
+      "at": "2026-12-01T00:47:51-05:00",
+      "attempt_id": "20261201-srun-a-5b44-codex-01",
+      "baseline_receipt_sha256": "d3ccb575a6bd2c8dcc1a7b1948d857fb90ff9469bb984a9034a4f68b6e7d83c8",
+      "canonical_target_sha256": "670b6edfce610f557720a95cca9519b3aa706776560810c3686083a1df6c2d9b",
+      "claimed_at": "2026-12-01T00:46:03-05:00",
+      "dedup_key": "033df235efadbbf44116ab3f2e0aa904629907505a184cdc360f5b7515151169",
+      "event": "CLOSE",
+      "evidence": "Complete 150-byte Tier 1 body [0x5B44,0x5BDA), SHA-256 670b6edfce610f557720a95cca9519b3aa706776560810c3686083a1df6c2d9b; 43 strict M68000 instructions. Ghidra and the decoded +0x5A54 BSR identify a call from entry +0x5966; BCS +0x5A58 tests the return carry before consuming A0+0x26. The routine tests bits 6,2,3,0,1 from byte 0xFFC3F9 in that priority. Bit 6 returns C set; no selected bit or rejected movement returns C clear. Remaining paths alter the high or low byte of word A0+0x28 by 0x100 or 1 under explicit bounds and exceptions 0x0104/0x0003, then BRA.W at +0x5B8C/+0x5BA4/+0x5BB6/+0x5BD0 to separately matched +0x5BDA. The existing tail updater stores the state, derives A0+0x26 from local table +0x5C0C and calls matched selector +0x5C26 before clearing C. Complete CFG is bounded at the known next entry +0x5BDA; helper bodies and table preserved. This local input/state/table/resource flow supports inferred game-specific ownership; broader caller root, input/field/resource meanings and runtime remain unknown. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 150 bytes. Exact bytes and complete aligned instruction signature each occur once across 46 hash-verified executable files. Static gate passed 155 manifest assembly units plus the historical pilot = 156 authored matches/ranges, 14,948 authored bytes, preserving 190,414,236 non-target bytes and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 4c88c4da0702d6a25727dc90941296bc9ce76c5e10925b454dbf7f3115eea650. Source src/units/srun_a_input_state_sampler_5b44.asm.",
+      "evidence_digest": "1b0b8712e3ee7aa4fd96c4f71de5fee24055078550e570ac449ba2fb61981767",
+      "function_id": "SRUN_A.P:[0x5B44,extent-pending)",
+      "hypothesis": "SRUN_A.P-5b44-local-state-flow-v1",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "Codex lead / current session (model ID and effort not exposed)"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "4c88c4da0702d6a25727dc90941296bc9ce76c5e10925b454dbf7f3115eea650",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Ghidra 12.2 schema-2; Capstone 5.0.7 strict M68000; pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-11-29 authorized current Codex override because GPT-6 Luna is unavailable; 2026-12-01 user requested continued 24-hour matching; retain scheduled attempt cap"
+    },
     "SRUN_A.P:[0x5BDA,extent-pending)": {
       "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",
       "at": "2026-11-30T00:34:43-05:00",
