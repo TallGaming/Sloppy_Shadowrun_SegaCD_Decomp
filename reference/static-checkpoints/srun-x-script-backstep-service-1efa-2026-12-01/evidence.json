@@ -1,0 +1,15 @@
+{
+  "attempt_id": "20261201-srun-x-1efa-codex-01",
+  "authored_bytes": 15586,
+  "authored_matches": 166,
+  "effective_queue_parity": true,
+  "elapsed_wall_seconds": 268.0,
+  "exact_attempt_events_replayed": true,
+  "function_id": "SRUN_X.P:[0x1EFA,extent-pending)",
+  "gate_receipt_sha256": "70cd083db7955ff4724ae707d715a63f77c6d0174485d14270e93464d31ee1de",
+  "proof": "Complete 36-byte Tier 1 wrapper [0x1EFA,0x1F1E), runtime [0xFF1EFA,0xFF1F1E), SHA-256 96bd77dd267a136e113e7f519c68290e5fb86a8093eb14743c9f7a7fd099860d; seven strict M68000 instructions ending BRA.W +0x2A4E, an independently cataloged preserved function entry. The canonical pointer at +0x179A equals 0x00FF1EFA, entry 54 in the 63-entry table [0x16C2,0x17BE). Verified consumer +0x16A0 loads the cursor from 0xFFC40C, reads command D1 and argument D0, stores the advanced cursor, scales D1 by four, loads A0 through the PC-indexed table at +0x16B2 and JSRs (A0) at +0x16B6; it tests 0xFFC415 before continuing. Maintained +0x1A8A/+0x1F1E share this cursor/status protocol. The wrapper subtracts two from 0xFFC40C, writes FF to 0xFFC415, loads A2 from 0xFFCF78 and BSR.W calls preserved +0x2F2E with low D0 byte 1, then sets low D0 word 0x8400 and tail-branches to preserved +0x2A4E. This local script/state/service path supports inferred game-specific ownership; pointer/helper/flag/event meanings and runtime remain unknown. Helpers, dispatch table and adjacent maintained +0x1F1E body preserved. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 36 bytes; exact bytes and complete aligned signature each occur once across 46 hash-verified executable files.",
+  "runtime": "unobserved",
+  "source_sha256": "628d8b400fa130ce575b8f5e3c1668fa2aa28026f60af6698514be31d3709327",
+  "summary": "SRUN_X.P +0x1EFA is a matched 36-byte Tier 1 script-backstep service wrapper, command-table entry 54 at +0x179A. Consumer +0x16A0 reads commands through 0xFFC40C and calls through the table at +0x16B6. It backs the cursor up by two, sets 0xFFC415, passes pointer 0xFFCF78 and a low-byte argument to preserved +0x2F2E, then tail-branches to +0x2A4E. Ownership is inferred; pointer/helper/flag/event meanings and runtime remain unknown.",
+  "unit_id": "srun-x-script-backstep-service-1efa"
+}

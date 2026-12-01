@@ -51743,6 +51743,37 @@
       "result": "MATCH",
       "toolchain": "vasm-1.9a--Fbin--m68000--no-opt"
     },
+    "SRUN_X.P:[0x1EFA,extent-pending)": {
+      "approach": "Verify the complete CFG, incoming XREFs and caller roots; inspect local state/table/resource flow before inferring ownership; reproduce readable assembly with pinned vasm, verify exact bytes and corpus uniqueness, enroll and pass the canonical static gate.",
+      "at": "2026-12-01T01:56:13-05:00",
+      "attempt_id": "20261201-srun-x-1efa-codex-01",
+      "baseline_receipt_sha256": "242d4c55c350347828f4cc7595ebf1e77ef75972cf87d5dff3338332d89812e0",
+      "canonical_target_sha256": "96bd77dd267a136e113e7f519c68290e5fb86a8093eb14743c9f7a7fd099860d",
+      "claimed_at": "2026-12-01T01:51:45-05:00",
+      "dedup_key": "e3029299ae461b11148999fdf8eb0e57ca42f0f08c489990b41cac9c6817051b",
+      "event": "CLOSE",
+      "evidence": "Complete 36-byte Tier 1 wrapper [0x1EFA,0x1F1E), runtime [0xFF1EFA,0xFF1F1E), SHA-256 96bd77dd267a136e113e7f519c68290e5fb86a8093eb14743c9f7a7fd099860d; seven strict M68000 instructions ending BRA.W +0x2A4E, an independently cataloged preserved function entry. The canonical pointer at +0x179A equals 0x00FF1EFA, entry 54 in the 63-entry table [0x16C2,0x17BE). Verified consumer +0x16A0 loads the cursor from 0xFFC40C, reads command D1 and argument D0, stores the advanced cursor, scales D1 by four, loads A0 through the PC-indexed table at +0x16B2 and JSRs (A0) at +0x16B6; it tests 0xFFC415 before continuing. Maintained +0x1A8A/+0x1F1E share this cursor/status protocol. The wrapper subtracts two from 0xFFC40C, writes FF to 0xFFC415, loads A2 from 0xFFCF78 and BSR.W calls preserved +0x2F2E with low D0 byte 1, then sets low D0 word 0x8400 and tail-branches to preserved +0x2A4E. This local script/state/service path supports inferred game-specific ownership; pointer/helper/flag/event meanings and runtime remain unknown. Helpers, dispatch table and adjacent maintained +0x1F1E body preserved. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 36 bytes; exact bytes and complete aligned signature each occur once across 46 hash-verified executable files. Static gate passed 165 manifest assembly units plus the historical pilot = 166 authored matches/ranges, 15,586 authored bytes, preserving 190,413,598 non-target bytes and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 70cd083db7955ff4724ae707d715a63f77c6d0174485d14270e93464d31ee1de. Source src/units/srun_x_script_backstep_service_1efa.asm.",
+      "evidence_digest": "021a8909946a4c3982125a9d85473bfd12e4762516f6085e5403e4dbde991082",
+      "function_id": "SRUN_X.P:[0x1EFA,extent-pending)",
+      "hypothesis": "SRUN_X.P-1efa-local-state-flow-v1",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "Codex lead / current session (model ID and effort not exposed)"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "70cd083db7955ff4724ae707d715a63f77c6d0174485d14270e93464d31ee1de",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Ghidra 12.2 schema-2; Capstone 5.0.7 strict M68000; pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-11-29 authorized current Codex override because GPT-6 Luna is unavailable; 2026-12-01 user requested continued 24-hour matching; retain scheduled attempt cap"
+    },
     "SRUN_X.P:[0x1F1E,extent-pending)": {
       "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",
       "at": "2026-11-30T05:32:52-05:00",

@@ -1154,6 +1154,13 @@
       "file": "SRUN_X.P",
       "start": "0x375a",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x1f1e",
+      "evidence": "src/units/srun_x_script_backstep_service_1efa.asm",
+      "file": "SRUN_X.P",
+      "start": "0x1efa",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -1717,8 +1724,8 @@
       "files": 44,
       "function_entries": 21479,
       "merged_existing_candidates": 852,
-      "new_queue_candidates": 20441,
-      "skipped_accepted_overlap": 186
+      "new_queue_candidates": 20440,
+      "skipped_accepted_overlap": 187
     },
     "indexed_dispatch_sites": [],
     "new_gap_candidates": 9,
@@ -3724,7 +3731,7 @@
       }
     ],
     "schema_version": 1,
-    "validated_pointer_targets": 6065
+    "validated_pointer_targets": 6064
   },
   "limitations": [
     "Discovery v6 code-gap candidates require explicit incoming direct-call XREFs or validated pointer/jump-table roots and must not overlap any Ghidra function body",
@@ -393023,27 +393030,6 @@
       },
       "kind": "ghidra_function",
       "offset": "0x1E50",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0x1EFA,0x1F1E); incoming XREFs=0; switch/jump-table reach=yes; heuristic discovery only, verify CFG boundary and ownership",
-        "validated 32-bit runtime pointer table SRUN_X.P:[0x16C2,0x17BE) entry 54/63; target CFG [0x1EFA,0x1F1E)"
-      ],
-      "file": "SRUN_X.P",
-      "first_instruction": "subq.l",
-      "ghidra": {
-        "file_end": "0x1F1E",
-        "function_name": "FUN_00ff1efa",
-        "incoming_xref_count": 0,
-        "reached_via_switch_or_jump_table": true,
-        "switch_or_jump_table_evidence": [
-          "pointer_table_file_offset=0x179A"
-        ]
-      },
-      "kind": "ghidra_function",
-      "offset": "0x1EFA",
       "ownership": "unknown",
       "priority": 60
     },
