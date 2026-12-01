@@ -47191,6 +47191,37 @@
       "toolchain": "Capstone 5.0.7 strict M68000; pinned vasm; 46-file inventory SHA-verified",
       "worker_authorization": "User authorization in 2026-11-29 thread reply: use current Codex model; continuing user goal to match functions"
     },
+    "SRUN_A.P:[0x765A,extent-pending)": {
+      "approach": "Verify the 88-byte CFG and adjacent +0x76B2 helper boundary; trace the sole +0x7648 caller through callback registration at +0x761C/+0x763C; inspect the six-byte source-list and per-entry calls; confirm exact-byte and aligned-signature uniqueness, reconstruct readable assembly, reproduce with pinned vasm, and pass the canonical static gate.",
+      "at": "2026-11-30T23:59:16-05:00",
+      "attempt_id": "20261130-srun-a-765a-codex-01",
+      "baseline_receipt_sha256": "a58c74df12d9dfa7ffa33742793fdd56235568439817d79f5eff06ba4ff13d39",
+      "canonical_target_sha256": "a44169e20bf90f870fb95843ac1408d67298a3a27c79b2b985269be500461c6f",
+      "claimed_at": "2026-11-30T23:56:33-05:00",
+      "dedup_key": "f5a8a1030038cc98f4ce35ad358f1686fff428835ace6e8a1365255108f00389",
+      "event": "CLOSE",
+      "evidence": "Complete 88-byte Tier 1 body [0x765A,0x76B2), SHA-256 a44169e20bf90f870fb95843ac1408d67298a3a27c79b2b985269be500461c6f; 24 strict M68000 instructions ending RTS +0x76B0, followed by distinct Ghidra helper entry +0x76B2. Ghidra and raw BSR.W encoding confirm one incoming call at +0x7648 from callback +0x763C. Setup +0x761C passes callback +0x763C to preserved +0x314E; callback +0x763C calls preserved +0x42DC/+0x3250 around this body and clears 0xFFC414 before continuing at +0x320E. The routine derives source base 0xFFC21C + ((word 0xFFC042 << 6) masked to 16 bits), scans six bytes, skips values 0 and 0x11, then passes other entries with slot index 5-D6 through local +0x76B2 and preserved +0xB912/+0x7E56. D5 starts at 0xC186 and advances by 0x100 per processed entry. The local callback/state/render path supports inferred game-specific ownership; field/helper/display meanings and runtime remain unknown/unobserved. Exact bytes and complete aligned instruction signature each occur once across 46 hash-verified files. Pinned vasm reproduced all 88 bytes. Static gate passed 152 manifest units / 153 assembled ranges including pilot, 14,476 authored bytes, preserving 190,414,708 non-target bytes and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 3d66ba18200242f92b565a136145a829ccb16bcc3c49509ff5f4d9fc7ec73abf. Source src/units/srun_a_selection_list_slot_transfer_765a.asm.",
+      "evidence_digest": "8c40b910bfc4b08e2a17d4ec1c35769f2dd2e3383bab1933d5a2bee3f76ecc28",
+      "function_id": "SRUN_A.P:[0x765A,extent-pending)",
+      "hypothesis": "The unique +0x765A renderer belongs to game-specific selection-state handling because its sole call comes from a locally registered overlay callback that traverses a six-byte state list and feeds local rendering helpers; verify the full boundary and data flow without assigning field or display semantics.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session-configured; exact effort not exposed",
+        "model": "GPT-6 Codex current session (exact model ID not exposed)"
+      },
+      "owner": "Codex lead",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "3d66ba18200242f92b565a136145a829ccb16bcc3c49509ff5f4d9fc7ec73abf",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Ghidra 12.2 schema-2; Capstone 5.0.7 strict M68000; pinned vasm 1.9a; 46-file inventory SHA-verified",
+      "worker_authorization": "2026-11-29 user authorization: use current Codex model for bounded matching attempts because GPT-6 Luna is unavailable; continue overnight goal; 10-minute attempt cap."
+    },
     "SRUN_A.P:[0x7826,extent-pending)": {
       "approach": "Verify the entire Ghidra CFG and seven caller contexts, exact bytes and aligned instruction signature across all 46 verified executable inputs, then reconstruct readable assembly and pass pinned vasm plus the canonical static gate.",
       "at": "2026-11-30T20:29:01-05:00",
