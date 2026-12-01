@@ -1,0 +1,15 @@
+{
+  "attempt_id": "20261201-srun-x-374e-codex-01",
+  "authored_bytes": 15532,
+  "authored_matches": 164,
+  "effective_queue_parity": true,
+  "elapsed_wall_seconds": 267.0,
+  "exact_attempt_events_replayed": true,
+  "function_id": "SRUN_X.P:[0x374E,extent-pending)",
+  "gate_receipt_sha256": "2392f7461985c535e0d261ea414dbd56deee9399bf6a9b5c698db805e94246fd",
+  "proof": "Complete workflow-defined 12-byte CFG handler [0x374E,0x375A), runtime [0xFF374E,0xFF375A), SHA-256 78538c225f0043f398e319b667e5740ae49175a4bacd945dc074ed67c25f181f; three strict M68000 instructions ending JMP.L +0x34EE. Ghidra has no direct-call XREFs but records four pointer slots +0x3DA6/+0x3DD2/+0x3DFE/+0x3E2A; canonical bytes confirm all contain 0x00FF374E. Maintained setup +0x3494 initializes record cursor +0x3C to stream +0x3D6E, and the preserved +0x34EE dispatcher loads A1 from that cursor, fetches a callback through (A1)+, stores it at A0+0x02 and JMPs through A2. Maintained +0x3628/+0x376C handlers use this same stream protocol and tail dispatcher. This handler reads the longword argument at (A1), stores it at A0+0x3C and resumes the dispatcher. Ghidra additionally associates the shared earlier range [0x34EE,0x34FA) with this entry; project CFG rules stop at the JMP, and that shared dispatcher remains unenrolled and preserved. Stream data and neighboring handlers preserved. The local stream/record path supports inferred game-specific ownership; stream-event/data meanings and runtime remain unknown. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 12 handler bytes; exact bytes and complete three-instruction aligned signature each occur once across 46 hash-verified executable files.",
+  "runtime": "unobserved",
+  "source_sha256": "7586ee8d22625d4c0c618975b06115cc35b138e77ec80e7207eea086a6604951",
+  "summary": "SRUN_X.P +0x374E is a matched 12-byte Tier 1 script-cursor replacement handler. Four stream pointers refer to it; maintained +0x3494 initializes the stream and maintained +0x3628/+0x376C use the same cursor/dispatcher. It stores the longword at A1 into A0+0x3C and tail-jumps to preserved +0x34EE. Ownership is inferred; stream-event meanings and runtime remain unknown. Ghidra also associates the common dispatcher range, which is preserved outside this JMP-bounded unit.",
+  "unit_id": "srun-x-script-cursor-replace-374e"
+}

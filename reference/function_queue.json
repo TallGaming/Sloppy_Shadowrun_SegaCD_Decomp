@@ -1140,6 +1140,13 @@
       "file": "SRUN_S.PRG",
       "start": "0x8a6",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x375a",
+      "evidence": "src/units/srun_x_script_cursor_replace_374e.asm",
+      "file": "SRUN_X.P",
+      "start": "0x374e",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -1703,8 +1710,8 @@
       "files": 44,
       "function_entries": 21479,
       "merged_existing_candidates": 852,
-      "new_queue_candidates": 20443,
-      "skipped_accepted_overlap": 184
+      "new_queue_candidates": 20442,
+      "skipped_accepted_overlap": 185
     },
     "indexed_dispatch_sites": [],
     "new_gap_candidates": 9,
@@ -393654,29 +393661,6 @@
       },
       "kind": "ghidra_function",
       "offset": "0x3236",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0x374E,0x375A); incoming XREFs=0; switch/jump-table reach=yes; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "SRUN_X.P",
-      "first_instruction": "movea.l",
-      "ghidra": {
-        "file_end": "0x375A",
-        "function_name": "FUN_00ff374e",
-        "incoming_xref_count": 0,
-        "reached_via_switch_or_jump_table": true,
-        "switch_or_jump_table_evidence": [
-          "pointer_table_file_offset=0x3DA6",
-          "pointer_table_file_offset=0x3DD2",
-          "pointer_table_file_offset=0x3DFE",
-          "pointer_table_file_offset=0x3E2A"
-        ]
-      },
-      "kind": "ghidra_function",
-      "offset": "0x374E",
       "ownership": "unknown",
       "priority": 60
     },

@@ -8,13 +8,13 @@ For the game-function total and coverage denominator, follow the [function censu
 
 ## Current matching checkpoint
 
-There are **163 total authored matches**: the historical 734-byte pilot plus 162 post-pilot units. Total authored coverage is 15,520 bytes.
+There are **164 total authored matches**: the historical 734-byte pilot plus 163 post-pilot units. Total authored coverage is 15,532 bytes.
 
-The static whole-disc gate passed for 163 assembled ranges including the pilot (162 manifest assembly units), preserving 190,413,664 non-target bytes and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Receipt SHA-256: 25e4e23ff64e471856defa074358e0102703b1a6bd8ecbd2065fb33a273d5151. Runtime execution remains unobserved.
+The static whole-disc gate passed for 164 assembled ranges including the pilot (163 manifest assembly units), preserving 190,413,652 non-target bytes and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Receipt SHA-256: 2392f7461985c535e0d261ea414dbd56deee9399bf6a9b5c698db805e94246fd. Runtime execution remains unobserved.
 
 Latest accepted Tier 1 additions include SRUN_A.P +0x7DB4 (14 bytes), +0x7AC8 (16 bytes), +0x564A (20 bytes), +0x5CAE (26 bytes), +0x7A14 (26 bytes), +0x132A (28 bytes), +0x7D98 (28 bytes), +0x0E68 (36 bytes), +0x0E8C (36 bytes), +0x6D52 (36 bytes), +0x799A (36 bytes), +0x701E (52 bytes), +0x7E1E (52 bytes), +0x73CA (54 bytes), +0x7E62 (58 bytes), +0x6440 (62 bytes), +0x7826 (62 bytes), +0x70B8 (66 bytes), +0x7D22 (66 bytes), +0x0EB0 (68 bytes), +0x5172 (68 bytes), +0x7542 (74 bytes), +0x7052 (82 bytes), +0x7944 (86 bytes), +0xA350 (86 bytes), +0x765A (88 bytes), and +0x6D76 (90 bytes). Exact spans, caller evidence, uniqueness checks, caveats, and gate receipts are recorded in the dated ledger and matching notes; ownership remains an evidence-based inference, and shared helper bodies remain preserved.
 
-The candidate inventory has 21,463 entries. The authoritative shared queue and canonical effective state agree at 1,620 closed identities (1,369 DEDUP_SKIPPED, 156 MATCH, 68 BLOCKED, 27 PARTIAL), with 0 active claims. Six earliest assembly units predate queue claims; 156 queue MATCH closures plus those six units account for 162 post-pilot units. These counts do not establish a game-authored denominator.
+The candidate inventory has 21,462 entries. The authoritative shared queue and canonical effective state agree at 1,621 closed identities (1,369 DEDUP_SKIPPED, 157 MATCH, 68 BLOCKED, 27 PARTIAL), with 0 active claims. Six earliest assembly units predate queue claims; 157 queue MATCH closures plus those six units account for 163 post-pilot units. These counts do not establish a game-authored denominator.
 
 Tier 3 multi-overlay templates remain preserved unless materially new supplier/provenance evidence emerges. MSCDM.BIN and MSCDS.BIN remain comparison-only. COM_50.P +0x122 stays BLOCKED at zero parks; no template source reconstruction is authorized.
 
@@ -84,10 +84,13 @@ SRUN_S.PRG +0x14D0 is a matched 84-byte Tier 1 alternate bitmap-row expander at 
 
 SRUN_S.PRG +0x08A6 is a matched 20-byte Tier 1 matrix-word scale helper at Sub-CPU runtime 0x108A6. Verified calls +0x07F2/+0x0802 are inside maintained +0x07CA, called by maintained mode builder +0x0618. It signed-multiplies D2.w by word 0x10574, shifts the product right by eight and restores D0. Ownership is inferred; coefficient/coordinate/field meanings and runtime remain unknown. See [matching notes](docs/MATCHING.md).
 
+SRUN_X.P +0x374E is a matched 12-byte Tier 1 script-cursor replacement handler. Four stream pointers refer to it; maintained +0x3494 initializes the stream and maintained +0x3628/+0x376C use the same cursor/dispatcher. It stores the longword at A1 into A0+0x3C and tail-jumps to preserved +0x34EE. Ownership is inferred; stream-event meanings and runtime remain unknown. Ghidra also associates the common dispatcher range, which is preserved outside this JMP-bounded unit. See [matching notes](docs/MATCHING.md).
+
 ## Verified functions since the pilot
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | SRUN_X.P +0x374E | 12 | [srun_x_script_cursor_replace_374e](src/units/srun_x_script_cursor_replace_374e.asm) |
 | main 68000 | SRUN_M.PRG +0x495E | 254 | [srun_m_local_command_interpreter_495e](src/units/srun_m_local_command_interpreter_495e.asm) |
 | main 68000 | SRUN_M.PRG +0x4A5C | 102 | [srun_m_four_entry_callback_setup_4a5c](src/units/srun_m_four_entry_callback_setup_4a5c.asm) |
 | main 68000 | SRUN_M.PRG +0x4F0A | 62 | [srun_m_timed_table_word_writer_4f0a](src/units/srun_m_timed_table_word_writer_4f0a.asm) |

@@ -52567,6 +52567,37 @@
       "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
     },
+    "SRUN_X.P:[0x374E,extent-pending)": {
+      "approach": "Verify the complete CFG, incoming XREFs and caller roots; inspect local state/table/resource flow before inferring ownership; reproduce readable assembly with pinned vasm, verify exact bytes and corpus uniqueness, enroll and pass the canonical static gate.",
+      "at": "2026-12-01T01:44:41-05:00",
+      "attempt_id": "20261201-srun-x-374e-codex-01",
+      "baseline_receipt_sha256": "25e4e23ff64e471856defa074358e0102703b1a6bd8ecbd2065fb33a273d5151",
+      "canonical_target_sha256": "78538c225f0043f398e319b667e5740ae49175a4bacd945dc074ed67c25f181f",
+      "claimed_at": "2026-12-01T01:40:14-05:00",
+      "dedup_key": "0ec8bcc3ffbb8e6446dc6c6cd94dd581b0f5be47bd38175effad36523dc701b2",
+      "event": "CLOSE",
+      "evidence": "Complete workflow-defined 12-byte CFG handler [0x374E,0x375A), runtime [0xFF374E,0xFF375A), SHA-256 78538c225f0043f398e319b667e5740ae49175a4bacd945dc074ed67c25f181f; three strict M68000 instructions ending JMP.L +0x34EE. Ghidra has no direct-call XREFs but records four pointer slots +0x3DA6/+0x3DD2/+0x3DFE/+0x3E2A; canonical bytes confirm all contain 0x00FF374E. Maintained setup +0x3494 initializes record cursor +0x3C to stream +0x3D6E, and the preserved +0x34EE dispatcher loads A1 from that cursor, fetches a callback through (A1)+, stores it at A0+0x02 and JMPs through A2. Maintained +0x3628/+0x376C handlers use this same stream protocol and tail dispatcher. This handler reads the longword argument at (A1), stores it at A0+0x3C and resumes the dispatcher. Ghidra additionally associates the shared earlier range [0x34EE,0x34FA) with this entry; project CFG rules stop at the JMP, and that shared dispatcher remains unenrolled and preserved. Stream data and neighboring handlers preserved. The local stream/record path supports inferred game-specific ownership; stream-event/data meanings and runtime remain unknown. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 12 handler bytes; exact bytes and complete three-instruction aligned signature each occur once across 46 hash-verified executable files. Static gate passed 163 manifest assembly units plus the historical pilot = 164 authored matches/ranges, 15,532 authored bytes, preserving 190,413,652 non-target bytes and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 2392f7461985c535e0d261ea414dbd56deee9399bf6a9b5c698db805e94246fd. Source src/units/srun_x_script_cursor_replace_374e.asm.",
+      "evidence_digest": "9be172264c1e8f907979c9ddad47825d804f5617dad9bc40f98836687bf52dff",
+      "function_id": "SRUN_X.P:[0x374E,extent-pending)",
+      "hypothesis": "SRUN_X.P-374e-local-state-flow-v1",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "Codex lead / current session (model ID and effort not exposed)"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "2392f7461985c535e0d261ea414dbd56deee9399bf6a9b5c698db805e94246fd",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Ghidra 12.2 schema-2; Capstone 5.0.7 strict M68000; pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-11-29 authorized current Codex override because GPT-6 Luna is unavailable; 2026-12-01 user requested continued 24-hour matching; retain scheduled attempt cap"
+    },
     "SRUN_X.P:[0x376C,extent-pending)": {
       "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",
       "at": "2026-11-30T05:46:20-05:00",
