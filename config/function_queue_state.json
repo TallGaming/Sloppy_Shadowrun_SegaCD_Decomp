@@ -46972,6 +46972,37 @@
       "toolchain": "Ghidra schema-2 discovery; strict M68000 decode; 46-file uniqueness catalog; pinned vasm; canonical baseline static gate",
       "worker_authorization": "2026-11-29 user reply: use the current Codex model; continue overnight; record actual identity; retain the 10-minute cap at parks 0-2 because GPT-6 Luna is unavailable"
     },
+    "SRUN_A.P:[0x7052,extent-pending)": {
+      "approach": "Verify the complete 82-byte CFG and RTS boundary; trace the sole caller at +0x6EDC inside +0x66EC through the +0x70A4 table and carry-dependent state updates; confirm exact-byte and complete aligned signature uniqueness across 46 verified executables; reconstruct readable assembly and pass pinned vasm plus the canonical static gate.",
+      "at": "2026-11-30T22:57:43-05:00",
+      "attempt_id": "20261130-srun-a-7052-codex-01",
+      "baseline_receipt_sha256": "c1f129679088f667fa57474ee99413ffad61b0f3fa0696945ea77de4247ebbb0",
+      "canonical_target_sha256": "cd9fced696a32d85ac1bab618e40ddb0cd3003609763f0e0ff7850c4517e2adb",
+      "claimed_at": "2026-11-30T22:53:09-05:00",
+      "dedup_key": "ff3c07a97754d11d328624eacc22e61e182d144507543f4dfeb47513c148085a",
+      "event": "CLOSE",
+      "evidence": "Complete 82-byte body SHA-256 cd9fced696a32d85ac1bab618e40ddb0cd3003609763f0e0ff7850c4517e2adb; 22 strict M68000 instructions, with all branch paths ending at RTS +0x70A2. Ghidra schema-2 confirms FUN_00ff7052 spans [0x7052,0x70A4) and has one incoming BSR at +0x6EDC inside +0x66EC. The first DBRA loop checks three bytes from 0xFF6C03, mapping each against 0xFF70A4 and comparing it with the mapped current value from 0xFFCFF4. On a match, it replaces that slot with 0xFFCFF5. Otherwise a second three-byte loop finds the first zero slot and stores that value; if no slot is free, it sets C. Caller +0x6EDC branches on C to write status 4 at 0xFFC020; with C clear it calls +0x7DB4 and +0x7DC2 using 0x21AB28, then clears 0xFFC020. +0x66EC is reached through local indexed-dispatch root +0x4FC2. Local data/control flow supports inferred game-specific ownership; field meanings and runtime remain unknown. Exact bytes and full aligned signature each occur once across 46 verified executables; pinned vasm reproduced all 82 bytes. Static gate passed 149 ranges including pilot (148 manifest units), 14,216 authored bytes, preserving 190,414,968 non-target bytes and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6c0b6cadd90e96b2. Runtime unobserved. Source src/units/srun_a_three_byte_selector_state_handler_7052.asm.",
+      "evidence_digest": "470c83dc110613e9c1dc7da0e5cd92a2ace31f765d8c9d74f4eeb2e5b64a6428",
+      "function_id": "SRUN_A.P:[0x7052,extent-pending)",
+      "hypothesis": "The unique function at +0x7052 belongs to game-specific selection handling because matched +0x701E and caller +0x66EC route state through the local map/table at +0x70A4, then use this routine's carry result to choose update versus repeat behavior; verify the complete CFG and local ownership while preserving unknown field meanings.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session-configured; exact effort not exposed",
+        "model": "GPT-6 Codex current session (exact model ID not exposed)"
+      },
+      "owner": "Codex lead",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "c7a1a3e08a664bf9b509d284eaed9c94f8283e598fbbdb10bae408f44ebed2a5",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Capstone 5.0.7 strict M68000; pinned vasm; 46-file inventory SHA-verified",
+      "worker_authorization": "User authorization in 2026-11-29 thread reply: use current Codex model; continuing user goal to match functions"
+    },
     "SRUN_A.P:[0x70B8,extent-pending)": {
       "approach": "Validate the complete 17-instruction Ghidra CFG and sole caller at +0x6AFE, review the local +0x719C/+0x728E/+0x70FA call path and ownership, prove byte/signature uniqueness across 46 verified executables, then reconstruct readable assembly and run the canonical static gate.",
       "at": "2026-11-30T21:07:54-05:00",
