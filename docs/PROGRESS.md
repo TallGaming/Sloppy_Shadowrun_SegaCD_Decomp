@@ -1,3 +1,3 @@
-State: 146 authored matches / 13,992 bytes (145 manifest assembly units plus the historical pilot); SRUN_A.P +0x0EB0 added 68 bytes. The game-authored denominator remains OPEN.
-Evidence: Static gate passed 146 assembled ranges, preserving 190,415,192 non-target bytes; ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6c0b6cadd90e96b2; receipt c96970ae130e65eb4dc2220d7da0a2dfe6cf8938b5b56a43b813506d0ba6792da. Discovery v6 queue: 21,480 entries / 9 code gaps; incremental manifest refresh: 1.36s.
-Next: SRUN_A.P +0x5172 (Tier 1, 68 bytes, one incoming XREF); verify boundary, history and game-specific provenance before claim. Preserve vendor/shared code and keep denominator reconciliation open.
+State: 147 authored matches / 14,060 bytes (146 manifest units plus the historical pilot); SRUN_A.P +0x5172 is the latest Tier 1 match.
+Evidence: static gate passed 147 ranges; 190,415,124 non-target bytes preserved; ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6c0b6cadd90e96b2; receipt a85bfc29043af0a640d045cc665cd616a32a6379c78061c647f919ee6e082723.
+Next: review SRUN_A.P +0x7542 (Tier 1, 74 bytes) after queue reconciliation and dated-history/provenance checks; denominator remains unknown.
