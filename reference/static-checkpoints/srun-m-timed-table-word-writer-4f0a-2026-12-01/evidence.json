@@ -1,0 +1,15 @@
+{
+  "attempt_id": "20261201-srun-m-4f0a-codex-01",
+  "authored_bytes": 15060,
+  "authored_matches": 159,
+  "effective_queue_parity": true,
+  "elapsed_wall_seconds": 163.0,
+  "exact_attempt_events_replayed": true,
+  "function_id": "SRUN_M.PRG:[0x4F0A,extent-pending)",
+  "gate_receipt_sha256": "5156e70914ab7f540dac46b05ebf2b8c9ad7b46d6cc8bb9c1906a06d7f808f62",
+  "proof": "Complete 62-byte Tier 1 body [0x4F0A,0x4F48), SHA-256 45d14ae319d0d515aede02ff9dc7b554939fe9be1f67aea350e5546c546cbb24; seventeen strict M68000 instructions, RTS at +0x4F10/+0x4F46 and all conditional targets internal. Raw BSR.W search and Ghidra agree on sole caller +0x4E36, which is the callback pointer registered by setup +0x4DD6 through preserved +0x5232. Setup computes A0+0x0A as twice (15-word(0xFFCF4C)), initializes word +0x22 to 0x0100 and byte +0x2A to four. The callback later reaches the two input paths that call matched +0x4EF8 and update that selector/offset. This routine decrements byte +0x22, returns unless zero, then reloads from +0x2A and increments the byte-held table offset +0x23 by two. It wraps to zero when preserved table +0x4F48 yields 0xFFFE, stores the new offset byte, and writes the selected table word to 0xFFC8D0 indexed by word +0x0A. Table words beginning 0x0EEE/0x0ECC and the marker at +0x4F5C were inspected but remain unauthored. This local callback/selector/record/table path supports inferred game-specific ownership; wider entry/root, field/helper/buffer/value meanings and runtime remain unknown, and no frame duration is inferred from call counts. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 62 bytes; exact bytes and complete aligned instruction signature each occur once across 46 hash-verified executable files.",
+  "runtime": "unobserved",
+  "source_sha256": "4c40d5b058b4c45ae2afebc15d30af1a0ec31b94254e2a9d4eff4a0241a25000",
+  "summary": "SRUN_M.PRG +0x4F0A is a matched 62-byte Tier 1 timed table-word writer. Its sole call is callback entry +0x4E36, registered at +0x4DD6 through preserved +0x5232. It counts down a record byte, advances through preserved table +0x4F48 with FFFE wrap, and writes into 0xFFC8D0 using the same derived offset as matched +0x4EF8. Ownership is inferred; wider entry/root, field/helper/buffer/value meanings and runtime remain unknown.",
+  "unit_id": "srun-m-timed-table-word-writer-4f0a"
+}
