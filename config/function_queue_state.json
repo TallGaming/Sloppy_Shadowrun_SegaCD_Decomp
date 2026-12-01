@@ -49548,6 +49548,37 @@
       "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
     },
+    "SRUN_M.PRG:[0x495E,extent-pending)": {
+      "approach": "Verify the complete CFG, incoming XREFs and caller roots; inspect local state/table/resource flow before inferring ownership; reproduce readable assembly with pinned vasm, verify exact bytes and corpus uniqueness, enroll and pass the canonical static gate.",
+      "at": "2026-12-01T01:16:08-05:00",
+      "attempt_id": "20261201-srun-m-495e-codex-01",
+      "baseline_receipt_sha256": "29caad58f4092610c5b04cbb38facdd01669e8e61bc445ac47c3e565d2d61063",
+      "canonical_target_sha256": "6e3f4f2f4500652c565256584c48cad39e0016eb155e6f6e9a43e49126cce842",
+      "claimed_at": "2026-12-01T01:13:19-05:00",
+      "dedup_key": "2e52d6d170fdc00186a8d83dc00749d2adff4e4b0cedb8d50bb81420d9a5e08e",
+      "event": "CLOSE",
+      "evidence": "Complete 254-byte Tier 1 body [0x495E,0x4A5C), SHA-256 6e3f4f2f4500652c565256584c48cad39e0016eb155e6f6e9a43e49126cce842; 69 strict M68000 instructions and a single contiguous Ghidra body. Six incoming XREF records comprise one external BSR.W at +0x47FE and five internal backedges; the caller is callback +0x47FE registered by setup +0x47C0 through preserved +0x5232. The routine counts down word A0+0x20, fetches a longword from local table +0x4BB0 indexed by word A0+0x2A, and tests the upper word for tags 0-5. Tag 0 resets the cursor; 1 sets loop word +0x1E; 2 decrements that loop word and selects a continuation index; 3 loads a pointer/long-offset pair from +0x4C60, calls preserved +0x561A with D0=0x6C20/D1=0x0770, then optionally calls +0x5DCA using 0xFFCE8E plus the descriptor offset; 4 sets the call-count delay; 5 optionally calls +0x5DCA with a sign-extended word offset and continues. Other tags advance the cursor and pass the original longword in A1 to +0x561A with the same word arguments. Byte 0xFFCEB0 gates the +0x5DCA calls. All conditional/backedge targets stay in the body; all tables and helper bodies are preserved. This local callback/command/descriptor/state flow supports inferred game-specific ownership; wider root, field/helper/data/resource meanings and runtime remain unknown, and callback counts do not establish frame timing. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 254 bytes; exact bytes and complete aligned instruction signature each occur once across 46 hash-verified executable files. Static gate passed 160 manifest assembly units plus the historical pilot = 161 authored matches/ranges, 15,416 authored bytes, preserving 190,413,768 non-target bytes and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 3511126c3643f39d8869e0470d1541dfa759ae1dcbf2098447049601fa9b2824. Source src/units/srun_m_local_command_interpreter_495e.asm.",
+      "evidence_digest": "01a55d6f3b1ea018bbe0930c9ab5c1bcc018ef9a81d26c98aad114347f7e6e15",
+      "function_id": "SRUN_M.PRG:[0x495E,extent-pending)",
+      "hypothesis": "SRUN_M.PRG-495e-local-state-flow-v1",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "Codex lead / current session (model ID and effort not exposed)"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "3511126c3643f39d8869e0470d1541dfa759ae1dcbf2098447049601fa9b2824",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Ghidra 12.2 schema-2; Capstone 5.0.7 strict M68000; pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-11-29 authorized current Codex override because GPT-6 Luna is unavailable; 2026-12-01 user requested continued 24-hour matching; retain scheduled attempt cap"
+    },
     "SRUN_M.PRG:[0x4A5C,extent-pending)": {
       "approach": "Verify the complete CFG, incoming XREFs and caller roots; inspect local state/table/resource flow before inferring ownership; reproduce readable assembly with pinned vasm, verify exact bytes and corpus uniqueness, enroll and pass the canonical static gate.",
       "at": "2026-12-01T01:10:53-05:00",

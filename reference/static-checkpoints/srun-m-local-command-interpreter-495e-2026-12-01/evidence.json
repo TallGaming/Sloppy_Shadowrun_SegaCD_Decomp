@@ -1,0 +1,15 @@
+{
+  "attempt_id": "20261201-srun-m-495e-codex-01",
+  "authored_bytes": 15416,
+  "authored_matches": 161,
+  "effective_queue_parity": true,
+  "elapsed_wall_seconds": 169.0,
+  "exact_attempt_events_replayed": true,
+  "function_id": "SRUN_M.PRG:[0x495E,extent-pending)",
+  "gate_receipt_sha256": "3511126c3643f39d8869e0470d1541dfa759ae1dcbf2098447049601fa9b2824",
+  "proof": "Complete 254-byte Tier 1 body [0x495E,0x4A5C), SHA-256 6e3f4f2f4500652c565256584c48cad39e0016eb155e6f6e9a43e49126cce842; 69 strict M68000 instructions and a single contiguous Ghidra body. Six incoming XREF records comprise one external BSR.W at +0x47FE and five internal backedges; the caller is callback +0x47FE registered by setup +0x47C0 through preserved +0x5232. The routine counts down word A0+0x20, fetches a longword from local table +0x4BB0 indexed by word A0+0x2A, and tests the upper word for tags 0-5. Tag 0 resets the cursor; 1 sets loop word +0x1E; 2 decrements that loop word and selects a continuation index; 3 loads a pointer/long-offset pair from +0x4C60, calls preserved +0x561A with D0=0x6C20/D1=0x0770, then optionally calls +0x5DCA using 0xFFCE8E plus the descriptor offset; 4 sets the call-count delay; 5 optionally calls +0x5DCA with a sign-extended word offset and continues. Other tags advance the cursor and pass the original longword in A1 to +0x561A with the same word arguments. Byte 0xFFCEB0 gates the +0x5DCA calls. All conditional/backedge targets stay in the body; all tables and helper bodies are preserved. This local callback/command/descriptor/state flow supports inferred game-specific ownership; wider root, field/helper/data/resource meanings and runtime remain unknown, and callback counts do not establish frame timing. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 254 bytes; exact bytes and complete aligned instruction signature each occur once across 46 hash-verified executable files.",
+  "runtime": "unobserved",
+  "source_sha256": "5c138127ec4270e28835a77af862314ecdd5fb66d1334798265104aced8e3e59",
+  "summary": "SRUN_M.PRG +0x495E is a matched 254-byte Tier 1 local command interpreter. Its sole external BSR is callback entry +0x47FE, registered by +0x47C0; the other five Ghidra XREFs are internal backedges. It interprets high-word commands from preserved table +0x4BB0, maintaining loop/delay fields and calling preserved transfer/data helpers. Ownership is inferred; wider root, field/helper/data meanings and runtime remain unknown.",
+  "unit_id": "srun-m-local-command-interpreter-495e"
+}
