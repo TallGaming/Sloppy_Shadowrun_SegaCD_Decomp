@@ -8,13 +8,13 @@ For the game-function total and coverage denominator, follow the [function censu
 
 ## Current matching checkpoint
 
-There are **180 total authored matches**: the historical 734-byte pilot plus 179 post-pilot units. Total authored coverage is 16,536 bytes.
+There are **181 total authored matches**: the historical 734-byte pilot plus 180 post-pilot units. Total authored coverage is 16,600 bytes.
 
-The static whole-disc gate passed for 180 assembled ranges including the pilot (179 manifest assembly units), preserving 190,412,648 non-target bytes and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Receipt SHA-256: 924dd448b4905d7895e662a8d7f4a6317e5c1fa4ca487349d0bbd9959d8936b9. Runtime execution remains unobserved.
+The static whole-disc gate passed for 181 assembled ranges including the pilot (180 manifest assembly units), preserving 190,412,584 non-target bytes and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Receipt SHA-256: ded06905cb94c8dd0e7ef06ee054c47b8fcca0b3ace2bb73c01734cc07e6d5f6. Runtime execution remains unobserved.
 
 Latest accepted Tier 1 additions include SRUN_A.P +0x7DB4 (14 bytes), +0x7AC8 (16 bytes), +0x564A (20 bytes), +0x5CAE (26 bytes), +0x7A14 (26 bytes), +0x132A (28 bytes), +0x7D98 (28 bytes), +0x0E68 (36 bytes), +0x0E8C (36 bytes), +0x6D52 (36 bytes), +0x799A (36 bytes), +0x701E (52 bytes), +0x7E1E (52 bytes), +0x73CA (54 bytes), +0x7E62 (58 bytes), +0x6440 (62 bytes), +0x7826 (62 bytes), +0x70B8 (66 bytes), +0x7D22 (66 bytes), +0x0EB0 (68 bytes), +0x5172 (68 bytes), +0x7542 (74 bytes), +0x7052 (82 bytes), +0x7944 (86 bytes), +0xA350 (86 bytes), +0x765A (88 bytes), and +0x6D76 (90 bytes). Exact spans, caller evidence, uniqueness checks, caveats, and gate receipts are recorded in the dated ledger and matching notes; ownership remains an evidence-based inference, and shared helper bodies remain preserved.
 
-The candidate inventory has 21,475 entries. The authoritative shared queue and canonical effective state agree at 1,643 closed identities (1,369 DEDUP_SKIPPED, 173 MATCH, 74 BLOCKED, 27 PARTIAL), with 0 active claims. Six earliest assembly units predate queue claims; 173 queue MATCH closures plus those six units account for 179 post-pilot units. These counts do not establish a game-authored denominator.
+The candidate inventory has 21,474 entries. The authoritative shared queue and canonical effective state agree at 1,645 closed identities (1,369 DEDUP_SKIPPED, 174 MATCH, 75 BLOCKED, 27 PARTIAL), with 0 active claims. Six earliest assembly units predate queue claims; 174 queue MATCH closures plus those six units account for 180 post-pilot units. These counts do not establish a game-authored denominator.
 
 Tier 3 multi-overlay templates remain preserved unless materially new supplier/provenance evidence emerges. MSCDM.BIN and MSCDS.BIN remain comparison-only. COM_50.P +0x122 stays BLOCKED at zero parks; no template source reconstruction is authorized.
 
@@ -118,10 +118,13 @@ COM_61.P +0xA4F2 is a matched 70-byte Tier 1 tagged record-parameter setup, tabl
 
 COM_65.P +0xA4E4 is a matched 82-byte Tier 1 record-parameter byte setup, table entry 4 consumed at +0x8A78. It copies bytes 0xFFBFE4/E5 separately into record +0x42/+0x43, initializes record fields and sets word 0x21AC10 to 1. Local +0x81E4 supplies the input word from an indexed twenty-byte record. Ownership is inferred; parameter lifecycle, field/payload/helper/event meanings and runtime remain unknown. See [matching notes](docs/MATCHING.md).
 
+COM_67.P +0xA50A is a matched 64-byte Tier 1 record-parameter word setup, table entry 8 consumed at +0x8A78. It initializes a record, copies 0xFFBFE4 to record +0x42 and increments word 0x21AC10. Local +0x81E4 supplies that parameter from an indexed twenty-byte record. Ownership is inferred; parameter lifecycle, field/payload/helper/event meanings and runtime remain unknown. See [matching notes](docs/MATCHING.md).
+
 ## Verified functions since the pilot
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_67.P +0xA50A | 64 | [com_67_record_parameter_word_setup_a50a](src/units/com_67_record_parameter_word_setup_a50a.asm) |
 | main 68000 | COM_65.P +0xA4E4 | 82 | [com_65_record_parameter_byte_setup_a4e4](src/units/com_65_record_parameter_byte_setup_a4e4.asm) |
 | main 68000 | COM_61.P +0xA4F2 | 70 | [com_61_tagged_record_parameter_setup_a4f2](src/units/com_61_tagged_record_parameter_setup_a4f2.asm) |
 | main 68000 | COM_61.P +0xA5BC | 48 | [com_61_callback_continuation_record_setup_a5bc](src/units/com_61_callback_continuation_record_setup_a5bc.asm) |

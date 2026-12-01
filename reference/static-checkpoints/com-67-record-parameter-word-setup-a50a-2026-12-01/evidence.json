@@ -1,0 +1,15 @@
+{
+  "attempt_id": "20261201-com-67-a50a-codex-01",
+  "authored_bytes": 16600,
+  "authored_matches": 181,
+  "effective_queue_parity": true,
+  "elapsed_wall_seconds": 180.0,
+  "exact_attempt_events_replayed": true,
+  "function_id": "COM_67.P:[0xA50A,extent-pending)",
+  "gate_receipt_sha256": "ded06905cb94c8dd0e7ef06ee054c47b8fcca0b3ace2bb73c01734cc07e6d5f6",
+  "proof": "Complete 64-byte Tier 1 body [0xA50A,0xA54A), runtime [0xFFA50A,0xFFA54A), SHA-256 b51908d9a4fc248b2d7a5afca6973f47485b799cb204ad46de51615973a807af; 13 strict M68000 instructions. One contiguous Ghidra body ends RTS, with no raw direct BSR caller found. Canonical pointer +0xA4D8 equals 0x00FFA50A, entry 8 of nine in [0xA4B8,0xA4DC). Verified consumer LEA/indexed A3 load/JSR at +0x8A6E/+0x8A74/+0x8A78 selects the table target before advancing A2 by 0x39. The setup registers preserved callback +0x8AD2 through +0x3BE8, uses returned A1 as A0, calls +0x4348, writes record words +0x06=0xA3C0 and +0x22=0x0100 and pointer +0x34=0xFF9EFC, copies word 0xFFBFE4 to record +0x42, calls +0x4EAC, increments word 0x21AC10 and calls +0x91F6/+0x3EFA. The local +0x81E4 input-record prefix was byte-verified against the reviewed COM_61 prefix without merging the file identities: D0.w indexes 20-byte records through 0xFFCEA6, and the +0x8222/+0x823A path copies record bytes into 0xFFC01E and words 0x21AB9E/A0, then the following record word into 0xFFBFE4 when 0xFFCFD8 is clear. This local dispatch/input-word/record/counter flow supports inferred game-specific ownership; full parameter lifecycle and field/payload/helper/event meanings and runtime remain unknown. No ownership is asserted for the shared callback, helpers or pointed data; all their bytes remain preserved. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 64 bytes. Exact bytes occur 1 time(s) in 1 file(s); complete aligned signature occurs 1 time(s) in 1 file(s) across 46 hash-verified executable files.",
+  "runtime": "unobserved",
+  "source_sha256": "2e2049492f2d55f09a833b034695290953bce1eb9ef5412d061a751cdbb19736",
+  "summary": "COM_67.P +0xA50A is a matched 64-byte Tier 1 record-parameter word setup, table entry 8 consumed at +0x8A78. It initializes a record, copies 0xFFBFE4 to record +0x42 and increments word 0x21AC10. Local +0x81E4 supplies that parameter from an indexed twenty-byte record. Ownership is inferred; parameter lifecycle, field/payload/helper/event meanings and runtime remain unknown.",
+  "unit_id": "com-67-record-parameter-word-setup-a50a"
+}
