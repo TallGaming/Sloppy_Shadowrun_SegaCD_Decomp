@@ -1,8 +1,9 @@
 """Atomically sync the canonical source, inventory, and docs to the shared checkout.
 
-Only ``src/``, ``docs/``, and three named generated/reference files are in
-scope. Queue state, append-only attempts, local paths, Git metadata, builds,
-and extracts are deliberately outside the sync set.
+Only ``src/``, ``docs/``, the root documentation index, and three named
+generated/reference files are in scope. Queue state, append-only attempts,
+local paths, Git metadata, builds, and extracts are deliberately outside the
+sync set.
 """
 from __future__ import annotations
 
@@ -17,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DESTINATION = Path.home() / "Documents" / "Codex" / "ShadowrunAgentWorkspace"
 MANAGED_DIRECTORIES = ("src", "docs")
 MANAGED_FILES = (
+    "agent.md",
     "reference/manifest.json",
     "reference/function_queue.json",
     "reference/function_census.json",

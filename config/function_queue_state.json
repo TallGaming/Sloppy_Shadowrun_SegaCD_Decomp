@@ -46846,6 +46846,37 @@
       "toolchain": "Ghidra 12.2 schema-2 catalog; queue_discovery; Capstone 5.0.7 strict M68000",
       "worker_authorization": "2026-11-29 user authorization: use the current Codex model for remaining bounded indirect-table and code-gap matching attempts because GPT-6 Luna is unavailable; record actual identity; 10-minute cap at parks 0-2."
     },
+    "SRUN_A.P:[0x70B8,extent-pending)": {
+      "approach": "Validate the complete 17-instruction Ghidra CFG and sole caller at +0x6AFE, review the local +0x719C/+0x728E/+0x70FA call path and ownership, prove byte/signature uniqueness across 46 verified executables, then reconstruct readable assembly and run the canonical static gate.",
+      "at": "2026-11-30T21:07:54-05:00",
+      "attempt_id": "20261130-srun-a-70b8-codex-01",
+      "baseline_receipt_sha256": "7fd0ba8e95993a3cc62f96edf4c0e72dd5b6012a906383095d2f6372e568d4f0",
+      "canonical_target_sha256": "2e5a40b5a6ec17c60e9d8475a68a08c32ebeade6fb79b13e4c932d1f8f12a76f",
+      "claimed_at": "2026-11-30T20:59:22-05:00",
+      "dedup_key": "d1af51b30bfd166d4c509f6e3073cb220ff50ea6d977a8f7a9ce3bcb2c420a24",
+      "event": "CLOSE",
+      "evidence": "Exact Tier 1 body [0x70B8,0x70FA), SHA-256 2e5a40b5a6ec17c60e9d8475a68a08c32ebeade6fb79b13e4c932d1f8f12a76f; 17 strict M68000 instructions ending RTS. Registered overlay callback +0x6AF2 reaches the routine at +0x6AFE after selecting ; it clears /, calls matched +0x719C, makes three -spaced passes from D5= using  and adjacent +0x728E, then calls matched +0x70FA. Exact bytes and complete aligned signature each occur once across 46 verified executable inputs. Pinned vasm and static whole-disc gate passed; gate receipt SHA-256 2ceb1837d81c98d9069134e671438baf65773b621b43e72e3f3d1199b7c0c24c, canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2, 144 assembled ranges incl pilot, 143 manifest units, 190415326 non-target bytes. Runtime and field semantics remain unknown; ownership is inferred from the local callback/render path.",
+      "evidence_digest": "4bc40f3b40b5703383b3e6faa3b4a9fa9a9cf62dcd25988b8cfe20d637ce5794",
+      "function_id": "SRUN_A.P:[0x70B8,extent-pending)",
+      "hypothesis": "The unique 66-byte local display routine is game-authored: it clears overlay selection state, calls the matched panel renderer, loops over a local state byte, and invokes adjacent overlay handlers.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session-configured",
+        "model": "GPT-6 Codex current session; exact model ID not exposed"
+      },
+      "owner": "Codex lead",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "2ceb1837d81c98d9069134e671438baf65773b621b43e72e3f3d1199b7c0c24c",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Capstone 5.0.7 strict M68000; pinned vasm 1.9c; canonical static baseline gate",
+      "worker_authorization": "User reply 2026-11-30: use current Codex model because GPT-6 Luna is unavailable"
+    },
     "SRUN_A.P:[0x70FA,extent-pending)": {
       "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",
       "at": "2026-11-30T02:43:57-05:00",

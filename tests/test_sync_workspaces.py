@@ -18,6 +18,7 @@ class SyncWorkspaceTests(unittest.TestCase):
         (destination / "config").mkdir()
         (source / "src" / "units" / "unit.asm").write_text("rts\n", encoding="utf-8")
         (source / "docs" / "nested" / "guide.md").write_text("guide\n", encoding="utf-8")
+        (source / "agent.md").write_text("project index\n", encoding="utf-8")
         for name in ("manifest.json", "function_queue.json", "function_census.json"):
             (source / "reference" / name).write_text(name, encoding="utf-8")
         (destination / "config" / "function_queue_attempts.jsonl").write_text("append-only\n", encoding="utf-8")
@@ -29,16 +30,17 @@ class SyncWorkspaceTests(unittest.TestCase):
             source, destination = self._fixtures(Path(temporary))
             first = sync_workspaces(source, destination, require_git=True)
             self.assertTrue(first["verified"])
-            self.assertEqual(5, first["copied"])
+            self.assertEqual(6, first["copied"])
+            self.assertEqual("project index\n", (destination / "agent.md").read_text(encoding="utf-8"))
             self.assertEqual("append-only\n", (destination / "config" / "function_queue_attempts.jsonl").read_text())
             self.assertEqual("git-metadata\n", (destination / ".git" / "HEAD").read_text())
 
             second = sync_workspaces(source, destination, require_git=True)
             self.assertEqual(0, second["copied"])
-            self.assertEqual(5, second["unchanged"])
+            self.assertEqual(6, second["unchanged"])
             checked = sync_workspaces(source, destination, check=True, require_git=True)
             self.assertTrue(checked["verified"])
-            self.assertEqual(5, checked["unchanged"])
+            self.assertEqual(6, checked["unchanged"])
 
     def test_prune_is_limited_to_managed_source_and_docs(self):
         with tempfile.TemporaryDirectory() as temporary:
