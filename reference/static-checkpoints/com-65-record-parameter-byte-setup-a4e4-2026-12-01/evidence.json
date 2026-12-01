@@ -1,0 +1,15 @@
+{
+  "attempt_id": "20261201-com-65-a4e4-codex-01",
+  "authored_bytes": 16536,
+  "authored_matches": 180,
+  "effective_queue_parity": true,
+  "elapsed_wall_seconds": 203.0,
+  "exact_attempt_events_replayed": true,
+  "function_id": "COM_65.P:[0xA4E4,extent-pending)",
+  "gate_receipt_sha256": "924dd448b4905d7895e662a8d7f4a6317e5c1fa4ca487349d0bbd9959d8936b9",
+  "proof": "Complete 82-byte Tier 1 body [0xA4E4,0xA536), runtime [0xFFA4E4,0xFFA536), SHA-256 b724ac6f373fd59cf88ae2f9bad9fabb9b10fd53dbb614a1b5e6a99ef025007a; 16 strict M68000 instructions. One contiguous Ghidra body ends RTS, with no raw direct BSR caller found. Canonical pointer +0xA4C8 equals 0x00FFA4E4, entry 4 of eight in [0xA4B8,0xA4D8). Verified consumer LEA +0x8A6E selects this table, indexed A3 load +0x8A74 selects the target and JSR (A3) +0x8A78 calls it before advancing A2 by 0x39. The setup registers preserved callback +0x8AD2 through +0x3BE8, uses returned A1 as A0, calls +0x4348, separately copies bytes 0xFFBFE4 and 0xFFBFE5 to record +0x42/+0x43, writes words +0x06=0xA3C0 and +0x22=0x0100 and pointer +0x34=0xFF9EFC, calls +0x4EAC/+0x4FCA/+0x4FF4, writes word 1 to 0x21AC10 and calls +0x91F6/+0x3EFA. Local +0x81E4 indexes twenty-byte records through 0xFFCEA6; its +0x8222/+0x823A path, enabled when 0xFFCFD8 is clear, reads a byte into 0xFFC01E, two following bytes into words 0x21AB9E/A0 and the following word into 0xFFBFE4. This producer prefix was independently byte-checked against the previously reviewed COM_61 prefix without merging the file identities. Ghidra gives local producer table evidence +0xA49E. This local dispatch/input-word/record/counter flow supports inferred game-specific ownership; parameter lifecycle and field/payload/helper/event meanings and runtime remain unknown. Preserve both byte accesses rather than replacing them with a word operation. No ownership is asserted for callback/helper bodies or pointed data; every byte outside this wrapper remains preserved. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 82 bytes. Exact bytes occur 1 time(s) in 1 file(s); complete aligned signature occurs 1 time(s) in 1 file(s) across 46 hash-verified executable files.",
+  "runtime": "unobserved",
+  "source_sha256": "e222943dd5d576ade2193cea5372d50ffdf5ea9b83548f621bb40170bce9ffa4",
+  "summary": "COM_65.P +0xA4E4 is a matched 82-byte Tier 1 record-parameter byte setup, table entry 4 consumed at +0x8A78. It copies bytes 0xFFBFE4/E5 separately into record +0x42/+0x43, initializes record fields and sets word 0x21AC10 to 1. Local +0x81E4 supplies the input word from an indexed twenty-byte record. Ownership is inferred; parameter lifecycle, field/payload/helper/event meanings and runtime remain unknown.",
+  "unit_id": "com-65-record-parameter-byte-setup-a4e4"
+}
