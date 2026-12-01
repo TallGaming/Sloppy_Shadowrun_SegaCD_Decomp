@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -9,6 +10,37 @@ from tools import build_function_queue
 
 
 class IncrementalQueueCacheTests(unittest.TestCase):
+    def test_manifest_enrollment_checks_disjoint_bodies_instead_of_envelopes(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            reference = root / "reference"
+            reference.mkdir()
+            (reference / "ghidra_function_discovery.json").write_text(json.dumps({
+                "files": [{"file": "COM_33.P", "functions": [
+                    {"file_start": 0x10, "file_end": 0x60, "body_ranges": [
+                        {"file_start": "0x10", "file_end": "0x20"},
+                        {"file_start": "0x40", "file_end": "0x60"},
+                    ]},
+                    {"file_start": 0x28, "file_end": 0x30},
+                ]}],
+            }), encoding="utf-8")
+            for start, end, retained in ((0x28, 0x30, "0x10"), (0x48, 0x50, "0x28")):
+                with self.subTest(start=start, end=end):
+                    result = {
+                        "queue": [{"file": "COM_33.P", "offset": offset,
+                                   "kind": "ghidra_function"} for offset in ("0x10", "0x28")],
+                        "accepted_coverage": [],
+                        "discovery": {"ghidra_function_discovery": {}},
+                    }
+                    build_function_queue._apply_manifest_additions(result, [{
+                        "id": "accepted", "file": "COM_33.P",
+                        "start": start, "end_exclusive": end,
+                    }], root)
+                    self.assertEqual([retained], [item["offset"] for item in result["queue"]])
+                    counters = result["discovery"]["ghidra_function_discovery"]
+                    self.assertEqual(1, counters["new_queue_candidates"])
+                    self.assertEqual(1, counters["skipped_accepted_overlap"])
+
     def _snapshot(self, root: Path, current_files: dict, old_manifest=()):
         output = root / "function_queue.json"
         cache_path = root / "cache.json"

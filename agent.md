@@ -8,13 +8,13 @@ For the game-function total and coverage denominator, follow the [function censu
 
 ## Current matching checkpoint
 
-There are **171 total authored matches**: the historical 734-byte pilot plus 170 post-pilot units. Total authored coverage is 15,966 bytes.
+There are **172 total authored matches**: the historical 734-byte pilot plus 171 post-pilot units. Total authored coverage is 16,014 bytes.
 
-The static whole-disc gate passed for 171 assembled ranges including the pilot (170 manifest assembly units), preserving 190,413,218 non-target bytes and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Receipt SHA-256: 23906596da201a79b6639af09c0dc77fbde7e361dc349258eeed4040bf2792c5. Runtime execution remains unobserved.
+The static whole-disc gate passed for 172 assembled ranges including the pilot (171 manifest assembly units), preserving 190,413,170 non-target bytes and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Receipt SHA-256: 31c4ceeb38fb7d47aa1fc388e124b01fce07edcfcdaefa31822cf1743c5b7ef1. Runtime execution remains unobserved.
 
 Latest accepted Tier 1 additions include SRUN_A.P +0x7DB4 (14 bytes), +0x7AC8 (16 bytes), +0x564A (20 bytes), +0x5CAE (26 bytes), +0x7A14 (26 bytes), +0x132A (28 bytes), +0x7D98 (28 bytes), +0x0E68 (36 bytes), +0x0E8C (36 bytes), +0x6D52 (36 bytes), +0x799A (36 bytes), +0x701E (52 bytes), +0x7E1E (52 bytes), +0x73CA (54 bytes), +0x7E62 (58 bytes), +0x6440 (62 bytes), +0x7826 (62 bytes), +0x70B8 (66 bytes), +0x7D22 (66 bytes), +0x0EB0 (68 bytes), +0x5172 (68 bytes), +0x7542 (74 bytes), +0x7052 (82 bytes), +0x7944 (86 bytes), +0xA350 (86 bytes), +0x765A (88 bytes), and +0x6D76 (90 bytes). Exact spans, caller evidence, uniqueness checks, caveats, and gate receipts are recorded in the dated ledger and matching notes; ownership remains an evidence-based inference, and shared helper bodies remain preserved.
 
-The candidate inventory has 21,455 entries. The authoritative shared queue and canonical effective state agree at 1,629 closed identities (1,369 DEDUP_SKIPPED, 164 MATCH, 69 BLOCKED, 27 PARTIAL), with 0 active claims. Six earliest assembly units predate queue claims; 164 queue MATCH closures plus those six units account for 170 post-pilot units. These counts do not establish a game-authored denominator.
+The candidate inventory has 21,483 entries. The authoritative shared queue and canonical effective state agree at 1,630 closed identities (1,369 DEDUP_SKIPPED, 165 MATCH, 69 BLOCKED, 27 PARTIAL), with 0 active claims. Six earliest assembly units predate queue claims; 165 queue MATCH closures plus those six units account for 171 post-pilot units. These counts do not establish a game-authored denominator.
 
 Tier 3 multi-overlay templates remain preserved unless materially new supplier/provenance evidence emerges. MSCDM.BIN and MSCDS.BIN remain comparison-only. COM_50.P +0x122 stays BLOCKED at zero parks; no template source reconstruction is authorized.
 
@@ -28,7 +28,7 @@ SRUN_A.P +0x0E68 is a 36-byte Tier 1 indexed eight-byte record copy. It reads a 
 
 SRUN_A.P +0x0E8C is a 36-byte Tier 1 descriptor-transfer setup ending in a tail branch to preserved helper +0x3536. Its two callers include matched +0x13C8; the local record inputs support game-specific ownership as an inference. Descriptor and helper semantics remain unknown. See [matching notes](docs/MATCHING.md).
 
-SRUN_A.P +0x6D52 is a 36-byte Tier 1 helper-derived state flag setter. The sole call is in a code block outside Ghidra’s exported body ranges, so its root and runtime reachability remain open; local game-state flow supports ownership as an inference. See [matching notes](docs/MATCHING.md).
+SRUN_A.P +0x6D52 is a 36-byte Tier 1 helper-derived state flag setter. The sole call is in a code block outside Ghidraâ€™s exported body ranges, so its root and runtime reachability remain open; local game-state flow supports ownership as an inference. See [matching notes](docs/MATCHING.md).
 
 SRUN_A.P +0x799A is a 36-byte Tier 1 selection-record value loader. Its normal path reads the indexed row word at +$12 into $21AB00 and clears carry; selector value 2 tail-branches to preserved +0x79BE for a carry result the caller consumes. The direct caller, matched +0x7A2E stager, +0x7CA4 row renderer, and +0x719C panel reader support inferred game-specific ownership. Selector and record meanings remain unnamed; see [matching notes](docs/MATCHING.md).
 
@@ -100,10 +100,13 @@ COM_31.P +0xA56C is a matched 56-byte Tier 1 record/table selection helper. Its 
 
 COM_32.P +0xA558 is a matched 48-byte Tier 1 local sequence-task setup, entry 9 of the table consumed at +0x8A78. It registers preserved callback +0xA588, initializes record fields and installs preserved payload +0xA58E. Ownership is inferred; payload/field/helper/event meanings and runtime remain unknown. See [matching notes](docs/MATCHING.md).
 
+COM_33.P +0xA4E2 is a matched 48-byte Tier 1 flagged-record setup, table entry 6 consumed at +0x8A78. It registers preserved callback +0xA512, initializes two record fields with local payload +0xA534 and sets 0xFFCEB2. Its callback tests that flag before changing record state/continuation. Ownership is inferred; full flag lifecycle, payload/field/helper/event meanings and runtime remain unknown. See [matching notes](docs/MATCHING.md).
+
 ## Verified functions since the pilot
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_33.P +0xA4E2 | 48 | [com_33_flagged_record_setup_a4e2](src/units/com_33_flagged_record_setup_a4e2.asm) |
 | main 68000 | COM_32.P +0xA558 | 48 | [com_32_local_sequence_task_setup_a558](src/units/com_32_local_sequence_task_setup_a558.asm) |
 | main 68000 | COM_31.P +0xA56C | 56 | [com_31_record_table_selection_a56c](src/units/com_31_record_table_selection_a56c.asm) |
 | main 68000 | COM_22.P +0xA53A | 54 | [com_22_record_pool_first_mark_a53a](src/units/com_22_record_pool_first_mark_a53a.asm) |
@@ -279,7 +282,7 @@ COM_32.P +0xA558 is a matched 48-byte Tier 1 local sequence-task setup, entry 9 
 
 The [2026-11-27 ledger](docs/pre-park-2026-11-27.md) records the attempts, the `$010000` mapping correction and the bounded trace. The [function inventory](reference/function_queue.json) lists additional discovered entries; ownership and coverage are reviewed separately.
 
-## Project documents — all tracked Markdown files
+## Project documents â€” all tracked Markdown files
 
 | File | What it holds | Read when | Update when |
 |---|---|---|---|
@@ -291,12 +294,12 @@ The [2026-11-27 ledger](docs/pre-park-2026-11-27.md) records the attempts, the `
 | [docs/PROGRESS.md](docs/PROGRESS.md) | The current three-line State/Evidence/Next checkpoint. | When resuming or checking the most recent verified result. | After every match, five substantive reviews, or material correction; replace the three lines instead of accumulating stale checkpoint summaries. |
 | [docs/STATUS.md](docs/STATUS.md) | Current VERIFIED versus OPEN/PLANNED counts, gates, ownership/vendor boundaries, and runtime status. | Before reporting a count, gate, provenance result, or project completion status. | On every match or gate/provenance change; remove superseded current claims and keep historical results in dated records. |
 | [docs/WORKFLOW.md](docs/WORKFLOW.md) | Hard gates and the end-to-end source, build, reinsertion, receipt, backup, and runtime process. | Before authoring/building, running gates, committing, bundling, or making a runtime claim; always read section 0. | A verified workflow stage, command, or acceptance rule changes; keep byte proof separate from runtime proof. |
-| [docs/DISCOVERY.md](docs/DISCOVERY.md) | Pointer-table scans, indexed JMP/JSR limits, code-gap heuristics, ranking, and discovery limitations. | Before changing discovery, reviewing indirect/gap candidates, or interpreting candidate counts. | Algorithm, thresholds, corpus results, or limitations change; update counts only from a passing discovery check. |
+| [docs/DISCOVERY.md](docs/DISCOVERY.md) | Pointer-table scans, indexed JMP/JSR limits, code-gap heuristics, body-range enrollment exclusion, ranking and discovery limitations. | Before changing discovery/enrollment, reviewing indirect/gap candidates or interpreting candidate counts. | Algorithm, thresholds, corpus results or limitations change; update counts only from a passing discovery check. |
 | [docs/FUNCTION_CENSUS.md](docs/FUNCTION_CENSUS.md) | Function-instance/body/authored-denominator definitions, staged plan, checked steps, exit criteria, and current machine evidence. | Whenever discussing total-function denominator, coverage percentage, Ghidra reports, or census tools. | Complete a checkbox only after its stated evidence passes; refresh counts after catalog/manifest changes and keep the authored denominator OPEN until exit criteria pass. |
 | [docs/FLAG_EVIDENCE.md](docs/FLAG_EVIDENCE.md) | Verified assembler/compiler flags, fixtures, emitted-byte effects, and rejected options. | Before changing build flags or diagnosing a byte mismatch affected by encoding. | A bounded flag experiment changes the selected flags or their verified behavior. |
 | [docs/LAYOUT.md](docs/LAYOUT.md) | Disc geometry, file offsets, load bases, component ranges, and runtime mapping evidence. | Before translating file offsets to addresses or changing extraction/reinsertion spans. | A new verified offset, extent, load map, or component boundary is established or corrected. |
 | [docs/LINKER.md](docs/LINKER.md) | Linker selection/status, relocation constraints, and reinsertion layout. | Before introducing or changing a linker or link layout. | A linker, relocation behavior, or reinsertion constraint becomes verified; retain the current no-linker status until changed. |
-| [docs/MATCHING.md](docs/MATCHING.md) | Comparison order, exact-match rules, and per-function boundary, ownership, uniqueness, source, and gate evidence. | Before changing matching behavior or reviewing a prior function’s evidence. | Append a durable entry for each accepted match or material comparison result; correct only with explicit dated evidence. |
+| [docs/MATCHING.md](docs/MATCHING.md) | Comparison order, exact-match rules, and per-function boundary, ownership, uniqueness, source, and gate evidence. | Before changing matching behavior or reviewing a prior functionâ€™s evidence. | Append a durable entry for each accepted match or material comparison result; correct only with explicit dated evidence. |
 | [docs/PERMUTER.md](docs/PERMUTER.md) | Permuter installation/configuration status and limits if permutation work is considered. | Before proposing or using a compiler/permuter search. | Only when a justified, pinned and bounded permuter experiment is introduced or its verified result changes. |
 | [docs/PLAN.md](docs/PLAN.md) | Milestone scope, accepted decisions, and staged acceptance gates. | When prioritizing project-wide work or proposing a scope/gate change. | Scope or an accepted decision changes, or a milestone gate becomes verified; distinguish static and runtime gates. |
 | [docs/PRAGMAS.md](docs/PRAGMAS.md) | Assembly/compiler exceptions and exact encoding rationale. | Before using an exceptional directive, pragma, or forced encoding. | A new exception is verified; record exact range, necessity, readable alternatives, and byte proof. |
@@ -312,7 +315,7 @@ The [2026-11-27 ledger](docs/pre-park-2026-11-27.md) records the attempts, the `
 
 ## Dated attempt logs
 
-Read all existing ledgers before selecting a function or retrying a parked identity so prior hypotheses and parks are reconstructed. Append each substantive START and outcome to the current date’s ledger. If correcting a record, append a correction that cites the original; preserve the original text. Add a dated-ledger row above whenever a new daily file is created.
+Read all existing ledgers before selecting a function or retrying a parked identity so prior hypotheses and parks are reconstructed. Append each substantive START and outcome to the current dateâ€™s ledger. If correcting a record, append a correction that cites the original; preserve the original text. Add a dated-ledger row above whenever a new daily file is created.
 
 ## Shared matching records, procedures, and generated evidence
 

@@ -1,0 +1,15 @@
+{
+  "attempt_id": "20261201-com-33-a4e2-codex-01",
+  "authored_bytes": 16014,
+  "authored_matches": 172,
+  "effective_queue_parity": true,
+  "elapsed_wall_seconds": 204.0,
+  "exact_attempt_events_replayed": true,
+  "function_id": "COM_33.P:[0xA4E2,extent-pending)",
+  "gate_receipt_sha256": "31c4ceeb38fb7d47aa1fc388e124b01fce07edcfcdaefa31822cf1743c5b7ef1",
+  "proof": "Complete 48-byte Tier 1 body [0xA4E2,0xA512), runtime [0xFFA4E2,0xFFA512), SHA-256 7322ed6ba2fa507ba3f4b635b58a7de7f2f7540ccc4e085b3516379cb56e423d; ten strict M68000 instructions in one contiguous Ghidra body ending RTS, with no raw direct BSR caller found. Canonical pointer +0xA4CC equals 0x00FFA4E2, entry 6 of eight in [0xA4B4,0xA4D4). Verified consumer +0x8A5C reads byte +0x01(A2) into cleared D1.w, checks FF, scales by four, loads the table-selected A3 at +0x8A74 and JSRs (A3) at +0x8A78 before advancing A2 by 0x39. The setup registers preserved callback +0xA512 through +0x3BE8, uses returned A1 as A0, calls preserved +0x43AC, writes record word +0x22=0x0100 and local payload pointer 0xFFA534 at longword +0x34, calls +0x4E6A, sets byte 0xFFCEB2 to FF and calls +0x3EFA. Preserved callback +0xA512 tests 0xFFCEB2, returns while nonzero and on zero calls +0x4E54/+0x91F6, sets record byte +0x47=2 and longword +0x02=0xFF8AD2. Overlay code +0xCC clears the word at 0xFFCEB2; the full flag lifecycle and runtime path remain unverified. Local dispatch/callback/flag/payload flow supports inferred game-specific ownership; payload/field/helper/event meanings remain unknown. All helper/callback/table/payload bytes preserved. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 48 bytes; exact bytes and complete aligned signature each occur once across 46 hash-verified executable files.",
+  "runtime": "unobserved",
+  "source_sha256": "37ad97408acf44c046f8b2c5817aa2874dcc1ed4ed49b4a17eacbb1529b127a8",
+  "summary": "COM_33.P +0xA4E2 is a matched 48-byte Tier 1 flagged-record setup, table entry 6 consumed at +0x8A78. It registers preserved callback +0xA512, initializes two record fields with local payload +0xA534 and sets 0xFFCEB2. Its callback tests that flag before changing record state/continuation. Ownership is inferred; full flag lifecycle, payload/field/helper/event meanings and runtime remain unknown.",
+  "unit_id": "com-33-flagged-record-setup-a4e2"
+}

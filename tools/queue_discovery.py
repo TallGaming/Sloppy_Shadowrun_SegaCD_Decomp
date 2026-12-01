@@ -24,6 +24,7 @@ MIN_POINTER_TARGETS = 4
 MIN_GAP_BYTES = 24
 MIN_GAP_INSTRUCTIONS = 6
 MAX_GAP_BODY = 2048
+ALGORITHM_VERSION = 11
 
 
 def _runtime_base(file_name: str, data: bytes) -> int | None:
@@ -220,6 +221,18 @@ def _add_candidate(items_by_key: dict, file_name: str, start: int, kind: str,
     return created
 
 
+def _ghidra_body_ranges(function: dict) -> list[tuple[int, int]]:
+    """Parse actual body blocks, falling back to the span for schema-1 entries."""
+    ranges = function.get("body_ranges") or [{
+        "file_start": function["file_start"], "file_end": function["file_end"],
+    }]
+
+    def address(value):
+        return int(value, 0) if isinstance(value, str) else int(value)
+
+    return [(address(block["file_start"]), address(block["file_end"])) for block in ranges]
+
+
 def _merge_ghidra_functions(root: Path, output: dict, items_by_key: dict,
                             by_file: dict[str, set[int]], corpus: dict[str, bytes],
                             ghidra_ranges_by_file: dict[str, list[tuple[int, int]]] | None = None) -> dict:
@@ -268,21 +281,16 @@ def _merge_ghidra_functions(root: Path, output: dict, items_by_key: dict,
             summary["function_entries"] += 1
             if start < expected_start or start & 1 or not start < end <= len(data):
                 raise ValueError(f"invalid Ghidra function span {file_name}:[0x{start:X},0x{end:X})")
-            body_ranges = function.get("body_ranges") or [{"file_start": start, "file_end": end}]
-            for body_range in body_ranges:
-                body_start_value = body_range["file_start"]
-                body_end_value = body_range["file_end"]
-                body_start = (int(body_start_value, 0) if isinstance(body_start_value, str)
-                              else int(body_start_value))
-                body_end = (int(body_end_value, 0) if isinstance(body_end_value, str)
-                            else int(body_end_value))
+            body_ranges = _ghidra_body_ranges(function)
+            for body_start, body_end in body_ranges:
                 if (body_start < expected_start or body_start & 1 or
                         not body_start < body_end <= len(data)):
                     raise ValueError(
                         f"invalid Ghidra body range {file_name}:[0x{body_start:X},0x{body_end:X})"
                     )
                 ghidra_ranges_by_file.setdefault(file_name, []).append((body_start, body_end))
-            if any(start < high and low < end for low, high in accepted):
+            if any(body_start < high and low < body_end
+                   for body_start, body_end in body_ranges for low, high in accepted):
                 summary["skipped_accepted_overlap"] += 1
                 continue
             first_instruction = _first_instruction(data, start)
@@ -908,7 +916,7 @@ def augment(root: Path, queue_data: dict, corpus: dict[str, bytes] | None = None
     # the original scan statistics. A fresh build starts without this block
     # and recomputes them from the canonical manifest and inventory.
     previous_discovery = queue_data.get("discovery", {})
-    if previous_discovery.get("algorithm_version") == 10:
+    if previous_discovery.get("algorithm_version") == ALGORITHM_VERSION:
         gap_totals = previous_discovery.get("code_gaps", gap_totals)
         gap_candidate_count = previous_discovery.get("new_gap_candidates", gap_candidate_count)
         pointer_candidate_count = previous_discovery.get("new_pointer_candidates", pointer_candidate_count)
@@ -941,7 +949,7 @@ def augment(root: Path, queue_data: dict, corpus: dict[str, bytes] | None = None
     })
     output["discovery"] = {
         "schema_version": 1,
-        "algorithm_version": 10,
+        "algorithm_version": ALGORITHM_VERSION,
         "pointer_tables": pointer_tables,
         "validated_pointer_targets": pointer_valid_count,
         "new_pointer_candidates": pointer_candidate_count,

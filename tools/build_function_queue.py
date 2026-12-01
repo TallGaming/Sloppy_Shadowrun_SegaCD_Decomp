@@ -322,6 +322,7 @@ def _refresh_incremental_code_gaps(result: dict, changed_files: set[str], root: 
 
 def _apply_manifest_additions(result: dict, additions: list[dict], root: Path | None = None) -> dict:
     """Advance accepted coverage without rescanning immutable executable bytes."""
+    from .queue_discovery import _ghidra_body_ranges
     if not additions:
         return result
     root = root or REPO_ROOT
@@ -335,21 +336,22 @@ def _apply_manifest_additions(result: dict, additions: list[dict], root: Path | 
             "status": "enrolled_exclude_from_assignment",
             "evidence": unit.get("authored_source", f"src manifest: {unit['id']}"),
         })
-    ghidra_spans: dict[tuple[str, int], int] = {}
+    ghidra_spans: dict[tuple[str, int], list[tuple[int, int]]] = {}
     metadata_path = root / "reference" / "ghidra_function_discovery.json"
     if metadata_path.is_file():
         metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
         for file_record in metadata.get("files", []):
             file_name = file_record.get("file")
             for function in file_record.get("functions", []):
-                ghidra_spans[(file_name, int(function["file_start"]))] = int(function["file_end"])
+                ghidra_spans[(file_name, int(function["file_start"]))] = _ghidra_body_ranges(function)
     retained = []
     for item in result.get("queue", []):
         offset = int(item["offset"], 16)
         if item.get("kind") == "ghidra_function" and (item["file"], offset) in ghidra_spans:
             covered = any(
-                item["file"] == file_name and offset < end and start < ghidra_spans[(item["file"], offset)]
+                item["file"] == file_name and body_start < end and start < body_end
                 for file_name, spans in ranges.items() for start, end in spans
+                for body_start, body_end in ghidra_spans[(item["file"], offset)]
             )
         else:
             covered = any(
@@ -403,11 +405,10 @@ def _apply_manifest_additions(result: dict, additions: list[dict], root: Path | 
                             int(end, 16) if isinstance(end, str) else int(end),
                         ))
             ghidra["skipped_accepted_overlap"] = sum(
-                1 for record in metadata.get("files", [])
-                for function in record.get("functions", [])
-                if any(int(function["file_start"]) < high
-                       and low < int(function["file_end"])
-                       for low, high in accepted_by_file.get(record["file"], []))
+                1 for (file_name, _), body_ranges in ghidra_spans.items()
+                if any(body_start < high and low < body_end
+                       for body_start, body_end in body_ranges
+                       for low, high in accepted_by_file.get(file_name, []))
             )
         _refresh_incremental_code_gaps(result, set(ranges), root)
     return result

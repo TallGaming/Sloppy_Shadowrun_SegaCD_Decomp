@@ -85,7 +85,7 @@ disjoint body range suppresses an overlapping code-gap candidate, even when
 the candidate has an independent call or table root. This prevents
 switch-case blocks such as SRUN_A.P +0x6A0C, +0x6B76, and the body block at
 +0x6F2A from being ranked as separate routines. The scanner records the
-current algorithm as v6 (queue discovery algorithm version 10).
+current gap filters as v6 (queue discovery algorithm version 11).
 
 
 Gap candidates are hypotheses, not established entries. Aligned call-shaped
@@ -158,6 +158,11 @@ cannot establish exact-body or total-function counts. Run
 canonical ISO, check entries and exported bodies with strict Capstone M68000
 decoding, group only complete exact bodies, and write
 `reference/function_census.json`.
+Enrollment exclusion also intersects those actual body ranges. An accepted
+unit lying only in a gap between body blocks does not remove the unrelated
+function entry. Full discovery and incremental enrollment use the same range
+parser, with the enclosing span retained only as a schema-1 fallback. Algorithm
+version 11 invalidates prior discovery snapshots after this correction.
 Ghidra 12.2's `68000:BE:32:default` language maps to its 68040 Sleigh definition,
 so strict M68000 decoding is an independent census gate, not an assumption
 about the Ghidra language ID.

@@ -1,0 +1,781 @@
+{
+  "algorithm_version": 11,
+  "authored_bytes": 16014,
+  "authored_matches": 172,
+  "excluded_entries": [
+    {
+      "actual_body_overlaps": [
+        {
+          "accepted": [
+            6340,
+            6416
+          ],
+          "body": [
+            6414,
+            6416
+          ]
+        }
+      ],
+      "file": "SRUN_A.P",
+      "offset": "0x2E86"
+    }
+  ],
+  "new_inventory_entries": 21483,
+  "new_inventory_sha256": "8c444f847654dc604505467e5f927542ec5038625b6914f4eb7585ca51c6460f",
+  "old_inventory_entries": 21448,
+  "old_inventory_sha256": "4053b081f2f8e0c114ffcdc4a9265d998302228cd9f3d77ab93beb4fdcffa747",
+  "queue_journal_changed_by_fix": false,
+  "regression": "Old code failed full-discovery gap/outside-envelope cases and incremental gap case; all 33 focused tests passed after correction.",
+  "restored_entries": [
+    {
+      "body_ranges": [
+        {
+          "file_end": 22492,
+          "file_start": 22436
+        },
+        {
+          "file_end": 43544,
+          "file_start": 43434
+        },
+        {
+          "file_end": 44200,
+          "file_start": 44148
+        },
+        {
+          "file_end": 44514,
+          "file_start": 44488
+        }
+      ],
+      "file": "COM_22.P",
+      "offset": "0x57A4"
+    },
+    {
+      "body_ranges": [
+        {
+          "file_end": 22818,
+          "file_start": 22768
+        },
+        {
+          "file_end": 43880,
+          "file_start": 43544
+        },
+        {
+          "file_end": 44244,
+          "file_start": 44200
+        }
+      ],
+      "file": "COM_22.P",
+      "offset": "0x58F0"
+    },
+    {
+      "body_ranges": [
+        {
+          "file_end": 22868,
+          "file_start": 22818
+        },
+        {
+          "file_end": 43982,
+          "file_start": 43934
+        },
+        {
+          "file_end": 44328,
+          "file_start": 44294
+        }
+      ],
+      "file": "COM_22.P",
+      "offset": "0x5922"
+    },
+    {
+      "body_ranges": [
+        {
+          "file_end": 23024,
+          "file_start": 22974
+        },
+        {
+          "file_end": 43934,
+          "file_start": 43880
+        },
+        {
+          "file_end": 44294,
+          "file_start": 44244
+        },
+        {
+          "file_end": 44644,
+          "file_start": 44614
+        }
+      ],
+      "file": "COM_22.P",
+      "offset": "0x59BE"
+    },
+    {
+      "body_ranges": [
+        {
+          "file_end": 23074,
+          "file_start": 23024
+        },
+        {
+          "file_end": 44046,
+          "file_start": 44000
+        },
+        {
+          "file_end": 44366,
+          "file_start": 44328
+        },
+        {
+          "file_end": 44760,
+          "file_start": 44692
+        }
+      ],
+      "file": "COM_22.P",
+      "offset": "0x59F0"
+    },
+    {
+      "body_ranges": [
+        {
+          "file_end": 23310,
+          "file_start": 23260
+        },
+        {
+          "file_end": 44148,
+          "file_start": 44046
+        },
+        {
+          "file_end": 44488,
+          "file_start": 44366
+        },
+        {
+          "file_end": 44890,
+          "file_start": 44780
+        }
+      ],
+      "file": "COM_22.P",
+      "offset": "0x5ADC"
+    },
+    {
+      "body_ranges": [
+        {
+          "file_end": 22492,
+          "file_start": 22436
+        },
+        {
+          "file_end": 43292,
+          "file_start": 43182
+        },
+        {
+          "file_end": 43948,
+          "file_start": 43896
+        },
+        {
+          "file_end": 44262,
+          "file_start": 44236
+        }
+      ],
+      "file": "COM_30.P",
+      "offset": "0x57A4"
+    },
+    {
+      "body_ranges": [
+        {
+          "file_end": 22818,
+          "file_start": 22768
+        },
+        {
+          "file_end": 43628,
+          "file_start": 43292
+        },
+        {
+          "file_end": 43992,
+          "file_start": 43948
+        }
+      ],
+      "file": "COM_30.P",
+      "offset": "0x58F0"
+    },
+    {
+      "body_ranges": [
+        {
+          "file_end": 22868,
+          "file_start": 22818
+        },
+        {
+          "file_end": 43730,
+          "file_start": 43682
+        },
+        {
+          "file_end": 44076,
+          "file_start": 44042
+        }
+      ],
+      "file": "COM_30.P",
+      "offset": "0x5922"
+    },
+    {
+      "body_ranges": [
+        {
+          "file_end": 23024,
+          "file_start": 22974
+        },
+        {
+          "file_end": 43682,
+          "file_start": 43628
+        },
+        {
+          "file_end": 44042,
+          "file_start": 43992
+        },
+        {
+          "file_end": 44392,
+          "file_start": 44362
+        }
+      ],
+      "file": "COM_30.P",
+      "offset": "0x59BE"
+    },
+    {
+      "body_ranges": [
+        {
+          "file_end": 23074,
+          "file_start": 23024
+        },
+        {
+          "file_end": 43794,
+          "file_start": 43748
+        },
+        {
+          "file_end": 44114,
+          "file_start": 44076
+        },
+        {
+          "file_end": 44508,
+          "file_start": 44440
+        }
+      ],
+      "file": "COM_30.P",
+      "offset": "0x59F0"
+    },
+    {
+      "body_ranges": [
+        {
+          "file_end": 23310,
+          "file_start": 23260
+        },
+        {
+          "file_end": 43896,
+          "file_start": 43794
+        },
+        {
+          "file_end": 44236,
+          "file_start": 44114
+        },
+        {
+          "file_end": 44638,
+          "file_start": 44528
+        }
+      ],
+      "file": "COM_30.P",
+      "offset": "0x5ADC"
+    },
+    {
+      "body_ranges": [
+        {
+          "file_end": 22492,
+          "file_start": 22436
+        },
+        {
+          "file_end": 43232,
+          "file_start": 43122
+        },
+        {
+          "file_end": 43888,
+          "file_start": 43836
+        },
+        {
+          "file_end": 44202,
+          "file_start": 44176
+        }
+      ],
+      "file": "COM_31.P",
+      "offset": "0x57A4"
+    },
+    {
+      "body_ranges": [
+        {
+          "file_end": 22818,
+          "file_start": 22768
+        },
+        {
+          "file_end": 43568,
+          "file_start": 43232
+        },
+        {
+          "file_end": 43932,
+          "file_start": 43888
+        }
+      ],
+      "file": "COM_31.P",
+      "offset": "0x58F0"
+    },
+    {
+      "body_ranges": [
+        {
+          "file_end": 22868,
+          "file_start": 22818
+        },
+        {
+          "file_end": 43670,
+          "file_start": 43622
+        },
+        {
+          "file_end": 44016,
+          "file_start": 43982
+        }
+      ],
+      "file": "COM_31.P",
+      "offset": "0x5922"
+    },
+    {
+      "body_ranges": [
+        {
+          "file_end": 23024,
+          "file_start": 22974
+        },
+        {
+          "file_end": 43622,
+          "file_start": 43568
+        },
+        {
+          "file_end": 43982,
+          "file_start": 43932
+        },
+        {
+          "file_end": 44332,
+          "file_start": 44302
+        }
+      ],
+      "file": "COM_31.P",
+      "offset": "0x59BE"
+    },
+    {
+      "body_ranges": [
+        {
+          "file_end": 23074,
+          "file_start": 23024
+        },
+        {
+          "file_end": 43734,
+          "file_start": 43688
+        },
+        {
+          "file_end": 44054,
+          "file_start": 44016
+        },
+        {
+          "file_end": 44448,
+          "file_start": 44380
+        }
+      ],
+      "file": "COM_31.P",
+      "offset": "0x59F0"
+    },
+    {
+      "body_ranges": [
+        {
+          "file_end": 23310,
+          "file_start": 23260
+        },
+        {
+          "file_end": 43836,
+          "file_start": 43734
+        },
+        {
+          "file_end": 44176,
+          "file_start": 44054
+        },
+        {
+          "file_end": 44578,
+          "file_start": 44468
+        }
+      ],
+      "file": "COM_31.P",
+      "offset": "0x5ADC"
+    },
+    {
+      "body_ranges": [
+        {
+          "file_end": 22492,
+          "file_start": 22436
+        },
+        {
+          "file_end": 43166,
+          "file_start": 43056
+        },
+        {
+          "file_end": 43822,
+          "file_start": 43770
+        },
+        {
+          "file_end": 44136,
+          "file_start": 44110
+        }
+      ],
+      "file": "COM_32.P",
+      "offset": "0x57A4"
+    },
+    {
+      "body_ranges": [
+        {
+          "file_end": 22818,
+          "file_start": 22768
+        },
+        {
+          "file_end": 43502,
+          "file_start": 43166
+        },
+        {
+          "file_end": 43866,
+          "file_start": 43822
+        }
+      ],
+      "file": "COM_32.P",
+      "offset": "0x58F0"
+    },
+    {
+      "body_ranges": [
+        {
+          "file_end": 22868,
+          "file_start": 22818
+        },
+        {
+          "file_end": 43604,
+          "file_start": 43556
+        },
+        {
+          "file_end": 43950,
+          "file_start": 43916
+        }
+      ],
+      "file": "COM_32.P",
+      "offset": "0x5922"
+    },
+    {
+      "body_ranges": [
+        {
+          "file_end": 23024,
+          "file_start": 22974
+        },
+        {
+          "file_end": 43556,
+          "file_start": 43502
+        },
+        {
+          "file_end": 43916,
+          "file_start": 43866
+        },
+        {
+          "file_end": 44266,
+          "file_start": 44236
+        }
+      ],
+      "file": "COM_32.P",
+      "offset": "0x59BE"
+    },
+    {
+      "body_ranges": [
+        {
+          "file_end": 23074,
+          "file_start": 23024
+        },
+        {
+          "file_end": 43668,
+          "file_start": 43622
+        },
+        {
+          "file_end": 43988,
+          "file_start": 43950
+        },
+        {
+          "file_end": 44382,
+          "file_start": 44314
+        }
+      ],
+      "file": "COM_32.P",
+      "offset": "0x59F0"
+    },
+    {
+      "body_ranges": [
+        {
+          "file_end": 23310,
+          "file_start": 23260
+        },
+        {
+          "file_end": 43770,
+          "file_start": 43668
+        },
+        {
+          "file_end": 44110,
+          "file_start": 43988
+        },
+        {
+          "file_end": 44512,
+          "file_start": 44402
+        }
+      ],
+      "file": "COM_32.P",
+      "offset": "0x5ADC"
+    },
+    {
+      "body_ranges": [
+        {
+          "file_end": 22492,
+          "file_start": 22436
+        },
+        {
+          "file_end": 43326,
+          "file_start": 43216
+        },
+        {
+          "file_end": 43982,
+          "file_start": 43930
+        },
+        {
+          "file_end": 44296,
+          "file_start": 44270
+        }
+      ],
+      "file": "COM_33.P",
+      "offset": "0x57A4"
+    },
+    {
+      "body_ranges": [
+        {
+          "file_end": 22818,
+          "file_start": 22768
+        },
+        {
+          "file_end": 43662,
+          "file_start": 43326
+        },
+        {
+          "file_end": 44026,
+          "file_start": 43982
+        }
+      ],
+      "file": "COM_33.P",
+      "offset": "0x58F0"
+    },
+    {
+      "body_ranges": [
+        {
+          "file_end": 22868,
+          "file_start": 22818
+        },
+        {
+          "file_end": 43764,
+          "file_start": 43716
+        },
+        {
+          "file_end": 44110,
+          "file_start": 44076
+        }
+      ],
+      "file": "COM_33.P",
+      "offset": "0x5922"
+    },
+    {
+      "body_ranges": [
+        {
+          "file_end": 23024,
+          "file_start": 22974
+        },
+        {
+          "file_end": 43716,
+          "file_start": 43662
+        },
+        {
+          "file_end": 44076,
+          "file_start": 44026
+        },
+        {
+          "file_end": 44426,
+          "file_start": 44396
+        }
+      ],
+      "file": "COM_33.P",
+      "offset": "0x59BE"
+    },
+    {
+      "body_ranges": [
+        {
+          "file_end": 23074,
+          "file_start": 23024
+        },
+        {
+          "file_end": 43828,
+          "file_start": 43782
+        },
+        {
+          "file_end": 44148,
+          "file_start": 44110
+        },
+        {
+          "file_end": 44542,
+          "file_start": 44474
+        }
+      ],
+      "file": "COM_33.P",
+      "offset": "0x59F0"
+    },
+    {
+      "body_ranges": [
+        {
+          "file_end": 23310,
+          "file_start": 23260
+        },
+        {
+          "file_end": 43930,
+          "file_start": 43828
+        },
+        {
+          "file_end": 44270,
+          "file_start": 44148
+        },
+        {
+          "file_end": 44672,
+          "file_start": 44562
+        }
+      ],
+      "file": "COM_33.P",
+      "offset": "0x5ADC"
+    },
+    {
+      "body_ranges": [
+        {
+          "file_end": 11126,
+          "file_start": 11116
+        },
+        {
+          "file_end": 33604,
+          "file_start": 33602
+        }
+      ],
+      "file": "COM_68.P",
+      "offset": "0x2B6C"
+    },
+    {
+      "body_ranges": [
+        {
+          "file_end": 11136,
+          "file_start": 11126
+        },
+        {
+          "file_end": 33606,
+          "file_start": 33604
+        }
+      ],
+      "file": "COM_68.P",
+      "offset": "0x2B76"
+    },
+    {
+      "body_ranges": [
+        {
+          "file_end": 26530,
+          "file_start": 26348
+        },
+        {
+          "file_end": 26844,
+          "file_start": 26730
+        },
+        {
+          "file_end": 27014,
+          "file_start": 26956
+        },
+        {
+          "file_end": 27254,
+          "file_start": 27108
+        },
+        {
+          "file_end": 27378,
+          "file_start": 27346
+        },
+        {
+          "file_end": 27440,
+          "file_start": 27408
+        },
+        {
+          "file_end": 27650,
+          "file_start": 27470
+        },
+        {
+          "file_end": 27702,
+          "file_start": 27656
+        },
+        {
+          "file_end": 28448,
+          "file_start": 28248
+        },
+        {
+          "file_end": 28702,
+          "file_start": 28458
+        }
+      ],
+      "file": "SRUN_A.P",
+      "offset": "0x66EC"
+    },
+    {
+      "body_ranges": [
+        {
+          "file_end": 29506,
+          "file_start": 29418
+        },
+        {
+          "file_end": 29912,
+          "file_start": 29836
+        },
+        {
+          "file_end": 30268,
+          "file_start": 30120
+        },
+        {
+          "file_end": 30758,
+          "file_start": 30424
+        }
+      ],
+      "file": "SRUN_A.P",
+      "offset": "0x72EA"
+    },
+    {
+      "body_ranges": [
+        {
+          "file_end": 12838,
+          "file_start": 12828
+        },
+        {
+          "file_end": 20874,
+          "file_start": 20872
+        }
+      ],
+      "file": "SRUN_M.PRG",
+      "offset": "0x321C"
+    },
+    {
+      "body_ranges": [
+        {
+          "file_end": 12936,
+          "file_start": 12838
+        },
+        {
+          "file_end": 22350,
+          "file_start": 22128
+        }
+      ],
+      "file": "SRUN_M.PRG",
+      "offset": "0x3226"
+    }
+  ],
+  "reviewed_files": {
+    "tests/test_build_function_queue_incremental.py": "aabc0281cefd5ba0dfacc4a716f544d8389070b21745cfcc81d407119d091391",
+    "tests/test_ghidra_discover.py": "19a6bc9f67cfaf5894737334e2dd007039b1fe8dc715de94e3e891ebcd1fd0ba",
+    "tools/build_function_queue.py": "f104d98d94bc9b420e72e45efdb5fc26aa7ee15902fd0b1be6ffe2ba4aec91b3",
+    "tools/queue_discovery.py": "baf9b58617eef6693e5ae237d908401ab4e1223dc2112ff7d92dbcca0eff5bc1"
+  }
+}

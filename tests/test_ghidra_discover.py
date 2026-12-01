@@ -198,7 +198,7 @@ class GhidraDiscoveryTests(unittest.TestCase):
             self.assertEqual(3, item["ghidra"]["incoming_xref_count"])
             self.assertEqual(1, result["merged_existing_candidates"])
 
-    def test_body_ranges_survive_a_skipped_function_envelope_overlap(self):
+    def test_accepted_coverage_uses_body_ranges_and_preserves_gap_mask(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             reference = root / "reference"
@@ -227,17 +227,21 @@ class GhidraDiscoveryTests(unittest.TestCase):
                 "processor": "68000:BE:32:default",
                 "files": [file_record],
             }), encoding="utf-8")
-            output = {"accepted_coverage": [{
-                "file": "SRUN_A.P", "start": "0x60", "end_exclusive": "0x62",
-                "status": "enrolled_exclude_from_assignment",
-            }]}
-            ranges_by_file = {}
-            with mock.patch.object(queue_discovery, "_first_instruction", return_value="move"):
-                summary = queue_discovery._merge_ghidra_functions(
-                    root, output, {}, {"SRUN_A.P": set()}, {"SRUN_A.P": data}, ranges_by_file)
-            self.assertEqual(1, summary["skipped_accepted_overlap"])
-            self.assertEqual([(0x2A, 0x2E), (0x40, 0x60), (0x62, 0x90)],
-                             ranges_by_file["SRUN_A.P"])
+            for start, end, skipped in ((0x60, 0x62, False), (0x2A, 0x2E, True)):
+                with self.subTest(start=start, end=end):
+                    output = {"accepted_coverage": [{
+                        "file": "SRUN_A.P", "start": hex(start), "end_exclusive": hex(end),
+                        "status": "enrolled_exclude_from_assignment",
+                    }]}
+                    items, ranges_by_file = {}, {}
+                    with mock.patch.object(queue_discovery, "_first_instruction", return_value="move"):
+                        summary = queue_discovery._merge_ghidra_functions(
+                            root, output, items, {"SRUN_A.P": set()},
+                            {"SRUN_A.P": data}, ranges_by_file)
+                    self.assertEqual(int(skipped), summary["skipped_accepted_overlap"])
+                    self.assertEqual(not skipped, ("SRUN_A.P", 0x40) in items)
+                    self.assertEqual([(0x2A, 0x2E), (0x40, 0x60), (0x62, 0x90)],
+                                     ranges_by_file["SRUN_A.P"])
 
     def test_catalog_load_metadata_is_revalidated_before_queue_merge(self):
         with tempfile.TemporaryDirectory() as temp:
