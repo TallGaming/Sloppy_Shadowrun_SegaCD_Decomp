@@ -8,13 +8,13 @@ For the game-function total and coverage denominator, follow the [function censu
 
 ## Current matching checkpoint
 
-There are **182 total authored matches**: the historical 734-byte pilot plus 181 post-pilot units. Total authored coverage is 16,644 bytes.
+There are **183 total authored matches**: the historical 734-byte pilot plus 182 post-pilot units. Total authored coverage is 16,666 bytes.
 
-The static whole-disc gate passed for 182 assembled ranges including the pilot (181 manifest assembly units), preserving 190,412,540 non-target bytes and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Receipt SHA-256: 73a1752867ae5eeaceb3ce2fc2d3268f38bca87738ccd44cd549927801c2cad2. Runtime execution remains unobserved.
+The static whole-disc gate passed for 183 assembled ranges including the pilot (182 manifest assembly units), preserving 190,412,518 non-target bytes and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Receipt SHA-256: 5572cd80205c26ccbb53ae2d59b6d9ed08dc75976de9e88fdb3f7f9a45553547. Runtime execution remains unobserved.
 
 Latest accepted Tier 1 additions include SRUN_A.P +0x7DB4 (14 bytes), +0x7AC8 (16 bytes), +0x564A (20 bytes), +0x5CAE (26 bytes), +0x7A14 (26 bytes), +0x132A (28 bytes), +0x7D98 (28 bytes), +0x0E68 (36 bytes), +0x0E8C (36 bytes), +0x6D52 (36 bytes), +0x799A (36 bytes), +0x701E (52 bytes), +0x7E1E (52 bytes), +0x73CA (54 bytes), +0x7E62 (58 bytes), +0x6440 (62 bytes), +0x7826 (62 bytes), +0x70B8 (66 bytes), +0x7D22 (66 bytes), +0x0EB0 (68 bytes), +0x5172 (68 bytes), +0x7542 (74 bytes), +0x7052 (82 bytes), +0x7944 (86 bytes), +0xA350 (86 bytes), +0x765A (88 bytes), and +0x6D76 (90 bytes). Exact spans, caller evidence, uniqueness checks, caveats, and gate receipts are recorded in the dated ledger and matching notes; ownership remains an evidence-based inference, and shared helper bodies remain preserved.
 
-The candidate inventory has 21,473 entries. The authoritative shared queue and canonical effective state agree at 1,646 closed identities (1,369 DEDUP_SKIPPED, 175 MATCH, 75 BLOCKED, 27 PARTIAL), with 0 active claims. Six earliest assembly units predate queue claims; 175 queue MATCH closures plus those six units account for 181 post-pilot units. These counts do not establish a game-authored denominator.
+The candidate inventory has 21,472 entries. The authoritative shared queue and canonical effective state agree at 1,647 closed identities (1,369 DEDUP_SKIPPED, 176 MATCH, 75 BLOCKED, 27 PARTIAL), with 0 active claims. Six earliest assembly units predate queue claims; 176 queue MATCH closures plus those six units account for 182 post-pilot units. These counts do not establish a game-authored denominator.
 
 Tier 3 multi-overlay templates remain preserved unless materially new supplier/provenance evidence emerges. MSCDM.BIN and MSCDS.BIN remain comparison-only. COM_50.P +0x122 stays BLOCKED at zero parks; no template source reconstruction is authorized.
 
@@ -122,10 +122,13 @@ COM_67.P +0xA50A is a matched 64-byte Tier 1 record-parameter word setup, table 
 
 COM_68.P +0x21CA is a matched 44-byte Tier 1 stream-state command entry. Its verified dispatcher selects table slot 106; it transfers stream words into local state and continues at preserved +0x21F6. Ownership is inferred; field/helper/supplier meanings and runtime remain unknown. See [matching notes](docs/MATCHING.md).
 
+COM_68.P +0x5166 is a matched 22-byte Tier 1 record-cell conditional clear. Rooted command +0x2B62 selects records by +0x47 and calls it through +0x830A; it clears the cell high byte only when the masked record identifier matches. Ownership is inferred; field/helper/supplier meanings and runtime remain unknown. See [matching notes](docs/MATCHING.md).
+
 ## Verified functions since the pilot
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_68.P +0x5166 | 22 | [com_68_record_cell_clear_5166](src/units/com_68_record_cell_clear_5166.asm) |
 | main 68000 | COM_68.P +0x21CA | 44 | [com_68_stream_state_setup_21ca](src/units/com_68_stream_state_setup_21ca.asm) |
 | main 68000 | COM_67.P +0xA50A | 64 | [com_67_record_parameter_word_setup_a50a](src/units/com_67_record_parameter_word_setup_a50a.asm) |
 | main 68000 | COM_65.P +0xA4E4 | 82 | [com_65_record_parameter_byte_setup_a4e4](src/units/com_65_record_parameter_byte_setup_a4e4.asm) |

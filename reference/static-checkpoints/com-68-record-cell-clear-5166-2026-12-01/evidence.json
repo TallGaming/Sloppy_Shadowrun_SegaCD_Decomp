@@ -1,0 +1,15 @@
+{
+  "attempt_id": "20261201-com-68-5166-codex-01",
+  "authored_bytes": 16666,
+  "authored_matches": 183,
+  "effective_queue_parity": true,
+  "elapsed_wall_seconds": 98.0,
+  "exact_attempt_events_replayed": true,
+  "function_id": "COM_68.P:[0x5166,extent-pending)",
+  "gate_receipt_sha256": "5572cd80205c26ccbb53ae2d59b6d9ed08dc75976de9e88fdb3f7f9a45553547",
+  "proof": "Complete 22-byte Tier 1 body [0x5166,0x517C), runtime [0xFF5166,0xFF517C), SHA-256 b6b6cc2a1774d6d3bf56d442114fa0c85e62904860ef1f615c2ca356f2d3764a; 7 strict M68000 instructions. Contiguous Ghidra body of seven instructions terminates in RTS +0x517A before next entry +0x517C; eleven decoded BSR references agree with raw aligned encodings. Preserved helper +0x51B4 computes A1 from record bytes +0x41/+0x42, stride word 0x21ABA2 and base 0xFFCFB6. The routine compares record byte +1 masked to six bits against byte (A1), clearing only the high byte of word (A1) on equality. Verified command-table pointer +0x17C2 targets +0x2B62, which stores D0.b to 0xFFCFC2 and tail-branches to +0x830A. That body scans 32 active 0x80-byte records at 0xFFD000, matches record +0x47 to the command byte and invokes this routine then +0x3EDC. Independent table-rooted caller +0x4634, pointer +0x44DA, clears the prior cell, changes record bytes +0x41/+0x42 from 0x21ABEE/EF, updates associated state via +0x51D8 and calls complementary +0x517C, whose word operation writes the six-bit identifier into the high byte while preserving the low byte. This rooted command/record/cell lifecycle supports inferred game-specific ownership; precise field, helper, supplier meanings and runtime remain unknown. No helper, table or surrounding routine is reconstructed. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 22 bytes. Exact bytes occur 1 time(s) in 1 file(s); complete aligned signature occurs 1 time(s) in 1 file(s) across 46 hash-verified executable files.",
+  "runtime": "unobserved",
+  "source_sha256": "13f07644d498d22db2075bcd4bf9a600bf10689ad3b1b16980236576f4e30705",
+  "summary": "COM_68.P +0x5166 is a matched 22-byte Tier 1 record-cell conditional clear. Rooted command +0x2B62 selects records by +0x47 and calls it through +0x830A; it clears the cell high byte only when the masked record identifier matches. Ownership is inferred; field/helper/supplier meanings and runtime remain unknown.",
+  "unit_id": "com-68-record-cell-clear-5166"
+}
