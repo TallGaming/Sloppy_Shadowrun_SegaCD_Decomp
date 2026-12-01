@@ -47129,6 +47129,37 @@
       "toolchain": "Ghidra schema-2 discovery; strict M68000 decode; 46-file uniqueness catalog; pinned vasm; canonical baseline static gate",
       "worker_authorization": "2026-11-29 user reply: use the current Codex model; continue overnight; record actual identity; retain the 10-minute cap at parks 0-2 because GPT-6 Luna is unavailable"
     },
+    "SRUN_A.P:[0x7542,extent-pending)": {
+      "approach": "Verify the complete 18-instruction body and table boundary; trace callback setup +0x748C/+0x74D8, loop inputs at +0x750C, table +0x758C and both VDP writes; preserve +0x4016; verify full-corpus uniqueness and exact vasm output; pass the canonical static gate.",
+      "at": "2026-11-30T22:38:39-05:00",
+      "attempt_id": "20261130-srun-a-7542-codex-01",
+      "baseline_receipt_sha256": "a85bfc29043af0a640d045cc665cd616a32a6379c78061c647f919ee6e082723",
+      "canonical_target_sha256": "9cb81eeb82fca11e658a076c06290f23987b41d81271ac66fe35bb98bb94a3e0",
+      "claimed_at": "2026-11-30T22:36:07-05:00",
+      "dedup_key": "c0b1019ace21e1082ee8b3d5442a0401ceba86fcac89a202126bfee6810b3c2b",
+      "event": "CLOSE",
+      "evidence": "Verified complete 74-byte Tier 1 CFG [0x7542,0x758C), SHA-256 9cb81eeb82fca11e658a076c06290f23987b41d81271ac66fe35bb98bb94a3e0; 18 strict M68000 instructions ending RTS at +0x758A. Sole incoming call is +0x750C in callback loop +0x74D8; local setup +0x748C registers +0x74D8 through preserved +0x314E. The loop supplies index at record +0x28 and destination state at +0x2A. This routine scales the index by four, reads two words from adjacent table +0x758C, adds 0x2091 to each, and writes through VDP port 0xC00000 at D5 and D5+0x80, calling preserved +0x4016 around each transfer while applying the observed SR mask operations. The callback/table/VDP path supports inferred game-specific ownership; table, field and runtime meanings remain unknown. Exact bytes and complete aligned signature each occur once among 46 verified executable inputs. Pinned vasm reproduced all 74 bytes. Canonical static gate passed 148 assembled ranges including pilot, 147 manifest units, 14,134 authored bytes, preserving 190,415,050 non-target bytes; ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6c0b6cadd90e96b2. Runtime unobserved.",
+      "evidence_digest": "469054bf728ba02da0f12337c4c967e7a2f3e4be3c338478b9132efb86408e4f",
+      "function_id": "SRUN_A.P:[0x7542,extent-pending)",
+      "hypothesis": "The unique VDP tile-pair writer at +0x7542 is game-authored because local callback registration at +0x748C installs +0x74D8, whose loop calls this writer using the overlay's indexed table at +0x758C; verify the local data/control path and retain unknown meanings.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session-configured; exact effort not exposed",
+        "model": "GPT-6 Codex current session (exact model ID not exposed)"
+      },
+      "owner": "Codex lead",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "c1f129679088f667fa57474ee99413ffad61b0f3fa0696945ea77de4247ebbb0",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Capstone 5.0.7 strict M68000; pinned vasm; 46-file inventory SHA-verified",
+      "worker_authorization": "User authorization in 2026-11-29 thread reply: use current Codex model; continuing user goal to match functions"
+    },
     "SRUN_A.P:[0x7826,extent-pending)": {
       "approach": "Verify the entire Ghidra CFG and seven caller contexts, exact bytes and aligned instruction signature across all 46 verified executable inputs, then reconstruct readable assembly and pass pinned vasm plus the canonical static gate.",
       "at": "2026-11-30T20:29:01-05:00",
