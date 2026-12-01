@@ -1133,6 +1133,13 @@
       "file": "SRUN_S.PRG",
       "start": "0x14d0",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x8ba",
+      "evidence": "src/units/srun_s_matrix_word_scale_08a6.asm",
+      "file": "SRUN_S.PRG",
+      "start": "0x8a6",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -1696,8 +1703,8 @@
       "files": 44,
       "function_entries": 21479,
       "merged_existing_candidates": 852,
-      "new_queue_candidates": 20444,
-      "skipped_accepted_overlap": 183
+      "new_queue_candidates": 20443,
+      "skipped_accepted_overlap": 184
     },
     "indexed_dispatch_sites": [],
     "new_gap_candidates": 9,
@@ -390574,24 +390581,6 @@
       },
       "kind": "ghidra_function",
       "offset": "0x80BE",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0x8A6,0x8BA); incoming XREFs=0; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "SRUN_S.PRG",
-      "first_instruction": "movem.l",
-      "ghidra": {
-        "file_end": "0x8BA",
-        "function_name": "FUN_000108a6",
-        "incoming_xref_count": 0,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0x8A6",
       "ownership": "unknown",
       "priority": 60
     },
