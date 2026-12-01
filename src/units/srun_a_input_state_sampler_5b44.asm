@@ -12,8 +12,9 @@
 ; +0x5A58 follows the carry result to a consumer of A0+$26; the matched
 ; tail updater derives that field from the overlay-local +0x5C0C table
 ; and calls matched resource selector +0x5C26. This local input/state/table
-; path supports inferred game-specific ownership. The caller's broader
-; root, field/input semantics and runtime behavior remain unknown.
+; path supports inferred game-specific ownership. Later review confirmed
+; +0x5966 in dispatch-table slot +0x4F86, consumed at +0x1F8C. Higher-level
+; reachability, field/input semantics and runtime behavior remain unknown.
 ;
 ; The four external BRA.W transfers end this unit at the separately matched
 ; +0x5BDA entry. Explicit branch widths retain the canonical instruction

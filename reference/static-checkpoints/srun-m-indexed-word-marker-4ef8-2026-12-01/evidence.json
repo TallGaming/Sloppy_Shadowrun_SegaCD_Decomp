@@ -1,0 +1,15 @@
+{
+  "attempt_id": "20261201-srun-m-4ef8-codex-01",
+  "authored_bytes": 14966,
+  "authored_matches": 157,
+  "effective_queue_parity": true,
+  "elapsed_wall_seconds": 117.0,
+  "exact_attempt_events_replayed": true,
+  "function_id": "SRUN_M.PRG:[0x4EF8,extent-pending)",
+  "gate_receipt_sha256": "a55d9d3ececf6e118c41fcf64bd19190bd024fc958f0a542254327ff36931bb3",
+  "proof": "Complete 18-byte Tier 1 body [0x4EF8,0x4F0A), SHA-256 30bda8e71d290df9bae1bff25d525765604938593e93dc8c447a4c69bf57d2aa; four strict M68000 instructions ending RTS +0x4F08 followed by separate Ghidra entry +0x4F0A. Raw BSR.W encoding and Ghidra agree on callers +0x4E7A/+0x4EB2. Those paths test input bits 0/1 from 0xFFC3FA, invoke preserved +0x6330, call this helper and then change selector 0xFFCF4C using a bounded step or XOR 2 depending on byte A0+0x2C. Their shared +0x4EE6 suffix computes twice (15-selector), storing the next word offset at A0+0x0A. This helper loads A1=0xFFC8D0 and writes word 0x0EEE at 0(A1,D0.w) using word A0+0x0A. The input/selector/record flow supports inferred game-specific ownership; caller enclosing roots, buffer/value meanings and runtime remain unknown. Adjacent helpers and unrelated bytes preserved. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 18 bytes; exact bytes and complete aligned instruction signature each occur once across 46 hash-verified executable files.",
+  "runtime": "unobserved",
+  "source_sha256": "7cbebd59083f769c031f338a42e92bdda7dbd0889542d9668b8c752596f1637a",
+  "summary": "SRUN_M.PRG +0x4EF8 is a matched 18-byte Tier 1 indexed word marker. BSR callers +0x4E7A/+0x4EB2 are local input paths that update 0xFFCF4C and derive A0+0x0A as twice (15-selector). It writes 0x0EEE at 0xFFC8D0 indexed by that record word. Ownership is inferred; caller root, buffer/value meanings and runtime remain unknown.",
+  "unit_id": "srun-m-indexed-word-marker-4ef8"
+}
