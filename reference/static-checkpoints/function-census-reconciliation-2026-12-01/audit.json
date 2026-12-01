@@ -1,0 +1,1079 @@
+{
+  "body_group_counts": {
+    "cross_file_groups": 1543,
+    "exact_body_groups": 3320,
+    "recurrent_groups": 1546,
+    "repeated_within_one_file_groups": 3,
+    "single_instance_groups": 1774
+  },
+  "counts": {
+    "body_instances_intersecting_another": 0,
+    "bytes_outside_exported_bodies": 741388,
+    "catalog_entries": 21479,
+    "computed_call_sites": 473,
+    "computed_jump_sites": 1020,
+    "disjoint_body_instances": 687,
+    "entries_inside_another_body": 0,
+    "exported_body_union_bytes": 1355508,
+    "file_bytes": 2096896,
+    "outside_or_odd_direct_call_sites": 79,
+    "shared_body_union_bytes": 0
+  },
+  "denominator_status": "OPEN",
+  "exact_game_authored_function_total": null,
+  "inputs": {
+    "reference/function_census.json": "9773233aa1306e0f522adac2c4dcc60db0383a812b965187e04b1e3906c599b4",
+    "reference/ghidra_function_discovery.json": "cf7275b3567355eae48515b6d560dc1920b045f451ab7a18034df59bddb1e169",
+    "reference/inventory.json": "720dd688f9d5846527bd2c9d2cb06028ee283ab692c65792e48c061d10cfc9ca",
+    "reference/manifest.json": "f5592a0bc9ec9262551d2d13258d5e3afc2949af95adb1ec2ed2b65fbd9eeec6",
+    "reference/static-checkpoints/function-census-reconciliation-2026-12-01/audit.py": "963749f1c53bcb31406bee5851210666d6d2c4895f052840945f2f0bcb3a155b",
+    "tools/build_function_queue.py": "f104d98d94bc9b420e72e45efdb5fc26aa7ee15902fd0b1be6ffe2ba4aec91b3",
+    "tools/function_census.py": "8e1ccf2d772f8495c48694d604ad7d639b49b615959bcafec0e4f0d53524985c"
+  },
+  "limits": [
+    "44 game-candidate files; two suspected vendor modules excluded and preserved",
+    "decoded bodies and calls are static evidence, not runtime reachability or ownership proof",
+    "literal pointer values do not establish a valid dispatch consumer by themselves",
+    "neither-evidence entries may have unmodeled callers; no absence is inferred",
+    "missing direct-call targets are review candidates, not automatically additional functions",
+    "body sharing/repetition does not establish supplier or authorship",
+    "outside-body bytes include data and unresolved regions, not just undiscovered code",
+    "maintained units and Ghidra body definitions differ; the historical pilot is one legacy unit",
+    "catalog/group counts are not established game-function upper bounds or an exact game-only denominator"
+  ],
+  "missing_direct_call_targets": [],
+  "per_file": [
+    {
+      "body_instances_intersecting_another": 0,
+      "bytes_outside_exported_bodies": 15586,
+      "catalog_entries": 518,
+      "entries_inside_another_body": 0,
+      "exported_body_union_bytes": 32798,
+      "file": "COM_10.P",
+      "file_bytes": 48384,
+      "missing_direct_call_targets": 0,
+      "root_evidence": {
+        "both_call_and_literal_pointer": 8,
+        "decoded_call_only": 237,
+        "literal_pointer_only": 165,
+        "neither_decoded_call_nor_literal_pointer": 108
+      },
+      "shared_body_union_bytes": 0
+    },
+    {
+      "body_instances_intersecting_another": 0,
+      "bytes_outside_exported_bodies": 15278,
+      "catalog_entries": 524,
+      "entries_inside_another_body": 0,
+      "exported_body_union_bytes": 33106,
+      "file": "COM_11.P",
+      "file_bytes": 48384,
+      "missing_direct_call_targets": 0,
+      "root_evidence": {
+        "both_call_and_literal_pointer": 8,
+        "decoded_call_only": 238,
+        "literal_pointer_only": 165,
+        "neither_decoded_call_nor_literal_pointer": 113
+      },
+      "shared_body_union_bytes": 0
+    },
+    {
+      "body_instances_intersecting_another": 0,
+      "bytes_outside_exported_bodies": 15586,
+      "catalog_entries": 518,
+      "entries_inside_another_body": 0,
+      "exported_body_union_bytes": 32798,
+      "file": "COM_12.P",
+      "file_bytes": 48384,
+      "missing_direct_call_targets": 0,
+      "root_evidence": {
+        "both_call_and_literal_pointer": 8,
+        "decoded_call_only": 237,
+        "literal_pointer_only": 165,
+        "neither_decoded_call_nor_literal_pointer": 108
+      },
+      "shared_body_union_bytes": 0
+    },
+    {
+      "body_instances_intersecting_another": 0,
+      "bytes_outside_exported_bodies": 15586,
+      "catalog_entries": 518,
+      "entries_inside_another_body": 0,
+      "exported_body_union_bytes": 32798,
+      "file": "COM_13.P",
+      "file_bytes": 48384,
+      "missing_direct_call_targets": 0,
+      "root_evidence": {
+        "both_call_and_literal_pointer": 8,
+        "decoded_call_only": 237,
+        "literal_pointer_only": 165,
+        "neither_decoded_call_nor_literal_pointer": 108
+      },
+      "shared_body_union_bytes": 0
+    },
+    {
+      "body_instances_intersecting_another": 0,
+      "bytes_outside_exported_bodies": 15140,
+      "catalog_entries": 526,
+      "entries_inside_another_body": 0,
+      "exported_body_union_bytes": 33244,
+      "file": "COM_14.P",
+      "file_bytes": 48384,
+      "missing_direct_call_targets": 0,
+      "root_evidence": {
+        "both_call_and_literal_pointer": 8,
+        "decoded_call_only": 238,
+        "literal_pointer_only": 165,
+        "neither_decoded_call_nor_literal_pointer": 115
+      },
+      "shared_body_union_bytes": 0
+    },
+    {
+      "body_instances_intersecting_another": 0,
+      "bytes_outside_exported_bodies": 14946,
+      "catalog_entries": 531,
+      "entries_inside_another_body": 0,
+      "exported_body_union_bytes": 33438,
+      "file": "COM_20.P",
+      "file_bytes": 48384,
+      "missing_direct_call_targets": 0,
+      "root_evidence": {
+        "both_call_and_literal_pointer": 8,
+        "decoded_call_only": 241,
+        "literal_pointer_only": 170,
+        "neither_decoded_call_nor_literal_pointer": 112
+      },
+      "shared_body_union_bytes": 0
+    },
+    {
+      "body_instances_intersecting_another": 0,
+      "bytes_outside_exported_bodies": 15404,
+      "catalog_entries": 520,
+      "entries_inside_another_body": 0,
+      "exported_body_union_bytes": 32980,
+      "file": "COM_21.P",
+      "file_bytes": 48384,
+      "missing_direct_call_targets": 0,
+      "root_evidence": {
+        "both_call_and_literal_pointer": 8,
+        "decoded_call_only": 237,
+        "literal_pointer_only": 165,
+        "neither_decoded_call_nor_literal_pointer": 110
+      },
+      "shared_body_union_bytes": 0
+    },
+    {
+      "body_instances_intersecting_another": 0,
+      "bytes_outside_exported_bodies": 15122,
+      "catalog_entries": 531,
+      "entries_inside_another_body": 0,
+      "exported_body_union_bytes": 33262,
+      "file": "COM_22.P",
+      "file_bytes": 48384,
+      "missing_direct_call_targets": 0,
+      "root_evidence": {
+        "both_call_and_literal_pointer": 8,
+        "decoded_call_only": 240,
+        "literal_pointer_only": 176,
+        "neither_decoded_call_nor_literal_pointer": 107
+      },
+      "shared_body_union_bytes": 0
+    },
+    {
+      "body_instances_intersecting_another": 0,
+      "bytes_outside_exported_bodies": 17200,
+      "catalog_entries": 496,
+      "entries_inside_another_body": 0,
+      "exported_body_union_bytes": 31184,
+      "file": "COM_23.P",
+      "file_bytes": 48384,
+      "missing_direct_call_targets": 0,
+      "root_evidence": {
+        "both_call_and_literal_pointer": 1,
+        "decoded_call_only": 234,
+        "literal_pointer_only": 179,
+        "neither_decoded_call_nor_literal_pointer": 82
+      },
+      "shared_body_union_bytes": 0
+    },
+    {
+      "body_instances_intersecting_another": 0,
+      "bytes_outside_exported_bodies": 17200,
+      "catalog_entries": 496,
+      "entries_inside_another_body": 0,
+      "exported_body_union_bytes": 31184,
+      "file": "COM_24.P",
+      "file_bytes": 48384,
+      "missing_direct_call_targets": 0,
+      "root_evidence": {
+        "both_call_and_literal_pointer": 1,
+        "decoded_call_only": 234,
+        "literal_pointer_only": 179,
+        "neither_decoded_call_nor_literal_pointer": 82
+      },
+      "shared_body_union_bytes": 0
+    },
+    {
+      "body_instances_intersecting_another": 0,
+      "bytes_outside_exported_bodies": 14590,
+      "catalog_entries": 533,
+      "entries_inside_another_body": 0,
+      "exported_body_union_bytes": 33794,
+      "file": "COM_30.P",
+      "file_bytes": 48384,
+      "missing_direct_call_targets": 0,
+      "root_evidence": {
+        "both_call_and_literal_pointer": 8,
+        "decoded_call_only": 242,
+        "literal_pointer_only": 175,
+        "neither_decoded_call_nor_literal_pointer": 108
+      },
+      "shared_body_union_bytes": 0
+    },
+    {
+      "body_instances_intersecting_another": 0,
+      "bytes_outside_exported_bodies": 15346,
+      "catalog_entries": 523,
+      "entries_inside_another_body": 0,
+      "exported_body_union_bytes": 33038,
+      "file": "COM_31.P",
+      "file_bytes": 48384,
+      "missing_direct_call_targets": 0,
+      "root_evidence": {
+        "both_call_and_literal_pointer": 8,
+        "decoded_call_only": 239,
+        "literal_pointer_only": 169,
+        "neither_decoded_call_nor_literal_pointer": 107
+      },
+      "shared_body_union_bytes": 0
+    },
+    {
+      "body_instances_intersecting_another": 0,
+      "bytes_outside_exported_bodies": 14792,
+      "catalog_entries": 534,
+      "entries_inside_another_body": 0,
+      "exported_body_union_bytes": 33592,
+      "file": "COM_32.P",
+      "file_bytes": 48384,
+      "missing_direct_call_targets": 0,
+      "root_evidence": {
+        "both_call_and_literal_pointer": 8,
+        "decoded_call_only": 241,
+        "literal_pointer_only": 171,
+        "neither_decoded_call_nor_literal_pointer": 114
+      },
+      "shared_body_union_bytes": 0
+    },
+    {
+      "body_instances_intersecting_another": 0,
+      "bytes_outside_exported_bodies": 15384,
+      "catalog_entries": 522,
+      "entries_inside_another_body": 0,
+      "exported_body_union_bytes": 33000,
+      "file": "COM_33.P",
+      "file_bytes": 48384,
+      "missing_direct_call_targets": 0,
+      "root_evidence": {
+        "both_call_and_literal_pointer": 8,
+        "decoded_call_only": 239,
+        "literal_pointer_only": 169,
+        "neither_decoded_call_nor_literal_pointer": 106
+      },
+      "shared_body_union_bytes": 0
+    },
+    {
+      "body_instances_intersecting_another": 0,
+      "bytes_outside_exported_bodies": 14636,
+      "catalog_entries": 531,
+      "entries_inside_another_body": 0,
+      "exported_body_union_bytes": 33748,
+      "file": "COM_34.P",
+      "file_bytes": 48384,
+      "missing_direct_call_targets": 0,
+      "root_evidence": {
+        "both_call_and_literal_pointer": 8,
+        "decoded_call_only": 242,
+        "literal_pointer_only": 172,
+        "neither_decoded_call_nor_literal_pointer": 109
+      },
+      "shared_body_union_bytes": 0
+    },
+    {
+      "body_instances_intersecting_another": 0,
+      "bytes_outside_exported_bodies": 15328,
+      "catalog_entries": 529,
+      "entries_inside_another_body": 0,
+      "exported_body_union_bytes": 33056,
+      "file": "COM_35.P",
+      "file_bytes": 48384,
+      "missing_direct_call_targets": 0,
+      "root_evidence": {
+        "both_call_and_literal_pointer": 8,
+        "decoded_call_only": 240,
+        "literal_pointer_only": 175,
+        "neither_decoded_call_nor_literal_pointer": 106
+      },
+      "shared_body_union_bytes": 0
+    },
+    {
+      "body_instances_intersecting_another": 0,
+      "bytes_outside_exported_bodies": 15324,
+      "catalog_entries": 524,
+      "entries_inside_another_body": 0,
+      "exported_body_union_bytes": 33060,
+      "file": "COM_40.P",
+      "file_bytes": 48384,
+      "missing_direct_call_targets": 0,
+      "root_evidence": {
+        "both_call_and_literal_pointer": 8,
+        "decoded_call_only": 240,
+        "literal_pointer_only": 170,
+        "neither_decoded_call_nor_literal_pointer": 106
+      },
+      "shared_body_union_bytes": 0
+    },
+    {
+      "body_instances_intersecting_another": 0,
+      "bytes_outside_exported_bodies": 15360,
+      "catalog_entries": 522,
+      "entries_inside_another_body": 0,
+      "exported_body_union_bytes": 33024,
+      "file": "COM_41.P",
+      "file_bytes": 48384,
+      "missing_direct_call_targets": 0,
+      "root_evidence": {
+        "both_call_and_literal_pointer": 8,
+        "decoded_call_only": 239,
+        "literal_pointer_only": 169,
+        "neither_decoded_call_nor_literal_pointer": 106
+      },
+      "shared_body_union_bytes": 0
+    },
+    {
+      "body_instances_intersecting_another": 0,
+      "bytes_outside_exported_bodies": 18228,
+      "catalog_entries": 473,
+      "entries_inside_another_body": 0,
+      "exported_body_union_bytes": 30156,
+      "file": "COM_42.P",
+      "file_bytes": 48384,
+      "missing_direct_call_targets": 0,
+      "root_evidence": {
+        "both_call_and_literal_pointer": 1,
+        "decoded_call_only": 234,
+        "literal_pointer_only": 165,
+        "neither_decoded_call_nor_literal_pointer": 73
+      },
+      "shared_body_union_bytes": 0
+    },
+    {
+      "body_instances_intersecting_another": 0,
+      "bytes_outside_exported_bodies": 18228,
+      "catalog_entries": 473,
+      "entries_inside_another_body": 0,
+      "exported_body_union_bytes": 30156,
+      "file": "COM_43.P",
+      "file_bytes": 48384,
+      "missing_direct_call_targets": 0,
+      "root_evidence": {
+        "both_call_and_literal_pointer": 1,
+        "decoded_call_only": 234,
+        "literal_pointer_only": 165,
+        "neither_decoded_call_nor_literal_pointer": 73
+      },
+      "shared_body_union_bytes": 0
+    },
+    {
+      "body_instances_intersecting_another": 0,
+      "bytes_outside_exported_bodies": 18228,
+      "catalog_entries": 473,
+      "entries_inside_another_body": 0,
+      "exported_body_union_bytes": 30156,
+      "file": "COM_44.P",
+      "file_bytes": 48384,
+      "missing_direct_call_targets": 0,
+      "root_evidence": {
+        "both_call_and_literal_pointer": 1,
+        "decoded_call_only": 234,
+        "literal_pointer_only": 165,
+        "neither_decoded_call_nor_literal_pointer": 73
+      },
+      "shared_body_union_bytes": 0
+    },
+    {
+      "body_instances_intersecting_another": 0,
+      "bytes_outside_exported_bodies": 15330,
+      "catalog_entries": 522,
+      "entries_inside_another_body": 0,
+      "exported_body_union_bytes": 33054,
+      "file": "COM_50.P",
+      "file_bytes": 48384,
+      "missing_direct_call_targets": 0,
+      "root_evidence": {
+        "both_call_and_literal_pointer": 8,
+        "decoded_call_only": 239,
+        "literal_pointer_only": 166,
+        "neither_decoded_call_nor_literal_pointer": 109
+      },
+      "shared_body_union_bytes": 0
+    },
+    {
+      "body_instances_intersecting_another": 0,
+      "bytes_outside_exported_bodies": 15344,
+      "catalog_entries": 523,
+      "entries_inside_another_body": 0,
+      "exported_body_union_bytes": 33040,
+      "file": "COM_51.P",
+      "file_bytes": 48384,
+      "missing_direct_call_targets": 0,
+      "root_evidence": {
+        "both_call_and_literal_pointer": 8,
+        "decoded_call_only": 239,
+        "literal_pointer_only": 170,
+        "neither_decoded_call_nor_literal_pointer": 106
+      },
+      "shared_body_union_bytes": 0
+    },
+    {
+      "body_instances_intersecting_another": 0,
+      "bytes_outside_exported_bodies": 15586,
+      "catalog_entries": 518,
+      "entries_inside_another_body": 0,
+      "exported_body_union_bytes": 32798,
+      "file": "COM_52.P",
+      "file_bytes": 48384,
+      "missing_direct_call_targets": 0,
+      "root_evidence": {
+        "both_call_and_literal_pointer": 8,
+        "decoded_call_only": 237,
+        "literal_pointer_only": 165,
+        "neither_decoded_call_nor_literal_pointer": 108
+      },
+      "shared_body_union_bytes": 0
+    },
+    {
+      "body_instances_intersecting_another": 0,
+      "bytes_outside_exported_bodies": 19348,
+      "catalog_entries": 461,
+      "entries_inside_another_body": 0,
+      "exported_body_union_bytes": 29036,
+      "file": "COM_53.P",
+      "file_bytes": 48384,
+      "missing_direct_call_targets": 0,
+      "root_evidence": {
+        "decoded_call_only": 227,
+        "literal_pointer_only": 160,
+        "neither_decoded_call_nor_literal_pointer": 74
+      },
+      "shared_body_union_bytes": 0
+    },
+    {
+      "body_instances_intersecting_another": 0,
+      "bytes_outside_exported_bodies": 19348,
+      "catalog_entries": 461,
+      "entries_inside_another_body": 0,
+      "exported_body_union_bytes": 29036,
+      "file": "COM_54.P",
+      "file_bytes": 48384,
+      "missing_direct_call_targets": 0,
+      "root_evidence": {
+        "decoded_call_only": 227,
+        "literal_pointer_only": 160,
+        "neither_decoded_call_nor_literal_pointer": 74
+      },
+      "shared_body_union_bytes": 0
+    },
+    {
+      "body_instances_intersecting_another": 0,
+      "bytes_outside_exported_bodies": 15586,
+      "catalog_entries": 518,
+      "entries_inside_another_body": 0,
+      "exported_body_union_bytes": 32798,
+      "file": "COM_60.P",
+      "file_bytes": 48384,
+      "missing_direct_call_targets": 0,
+      "root_evidence": {
+        "both_call_and_literal_pointer": 8,
+        "decoded_call_only": 237,
+        "literal_pointer_only": 165,
+        "neither_decoded_call_nor_literal_pointer": 108
+      },
+      "shared_body_union_bytes": 0
+    },
+    {
+      "body_instances_intersecting_another": 0,
+      "bytes_outside_exported_bodies": 14710,
+      "catalog_entries": 528,
+      "entries_inside_another_body": 0,
+      "exported_body_union_bytes": 33674,
+      "file": "COM_61.P",
+      "file_bytes": 48384,
+      "missing_direct_call_targets": 0,
+      "root_evidence": {
+        "both_call_and_literal_pointer": 8,
+        "decoded_call_only": 241,
+        "literal_pointer_only": 172,
+        "neither_decoded_call_nor_literal_pointer": 107
+      },
+      "shared_body_union_bytes": 0
+    },
+    {
+      "body_instances_intersecting_another": 0,
+      "bytes_outside_exported_bodies": 15098,
+      "catalog_entries": 521,
+      "entries_inside_another_body": 0,
+      "exported_body_union_bytes": 33286,
+      "file": "COM_62.P",
+      "file_bytes": 48384,
+      "missing_direct_call_targets": 0,
+      "root_evidence": {
+        "both_call_and_literal_pointer": 8,
+        "decoded_call_only": 238,
+        "literal_pointer_only": 165,
+        "neither_decoded_call_nor_literal_pointer": 110
+      },
+      "shared_body_union_bytes": 0
+    },
+    {
+      "body_instances_intersecting_another": 0,
+      "bytes_outside_exported_bodies": 15098,
+      "catalog_entries": 521,
+      "entries_inside_another_body": 0,
+      "exported_body_union_bytes": 33286,
+      "file": "COM_63.P",
+      "file_bytes": 48384,
+      "missing_direct_call_targets": 0,
+      "root_evidence": {
+        "both_call_and_literal_pointer": 8,
+        "decoded_call_only": 238,
+        "literal_pointer_only": 165,
+        "neither_decoded_call_nor_literal_pointer": 110
+      },
+      "shared_body_union_bytes": 0
+    },
+    {
+      "body_instances_intersecting_another": 0,
+      "bytes_outside_exported_bodies": 15586,
+      "catalog_entries": 518,
+      "entries_inside_another_body": 0,
+      "exported_body_union_bytes": 32798,
+      "file": "COM_64.P",
+      "file_bytes": 48384,
+      "missing_direct_call_targets": 0,
+      "root_evidence": {
+        "both_call_and_literal_pointer": 8,
+        "decoded_call_only": 237,
+        "literal_pointer_only": 165,
+        "neither_decoded_call_nor_literal_pointer": 108
+      },
+      "shared_body_union_bytes": 0
+    },
+    {
+      "body_instances_intersecting_another": 0,
+      "bytes_outside_exported_bodies": 15338,
+      "catalog_entries": 522,
+      "entries_inside_another_body": 0,
+      "exported_body_union_bytes": 33046,
+      "file": "COM_65.P",
+      "file_bytes": 48384,
+      "missing_direct_call_targets": 0,
+      "root_evidence": {
+        "both_call_and_literal_pointer": 8,
+        "decoded_call_only": 239,
+        "literal_pointer_only": 169,
+        "neither_decoded_call_nor_literal_pointer": 106
+      },
+      "shared_body_union_bytes": 0
+    },
+    {
+      "body_instances_intersecting_another": 0,
+      "bytes_outside_exported_bodies": 15378,
+      "catalog_entries": 522,
+      "entries_inside_another_body": 0,
+      "exported_body_union_bytes": 33006,
+      "file": "COM_66.P",
+      "file_bytes": 48384,
+      "missing_direct_call_targets": 0,
+      "root_evidence": {
+        "both_call_and_literal_pointer": 8,
+        "decoded_call_only": 239,
+        "literal_pointer_only": 169,
+        "neither_decoded_call_nor_literal_pointer": 106
+      },
+      "shared_body_union_bytes": 0
+    },
+    {
+      "body_instances_intersecting_another": 0,
+      "bytes_outside_exported_bodies": 15368,
+      "catalog_entries": 522,
+      "entries_inside_another_body": 0,
+      "exported_body_union_bytes": 33016,
+      "file": "COM_67.P",
+      "file_bytes": 48384,
+      "missing_direct_call_targets": 0,
+      "root_evidence": {
+        "both_call_and_literal_pointer": 8,
+        "decoded_call_only": 239,
+        "literal_pointer_only": 169,
+        "neither_decoded_call_nor_literal_pointer": 106
+      },
+      "shared_body_union_bytes": 0
+    },
+    {
+      "body_instances_intersecting_another": 0,
+      "bytes_outside_exported_bodies": 12958,
+      "catalog_entries": 534,
+      "entries_inside_another_body": 0,
+      "exported_body_union_bytes": 35426,
+      "file": "COM_68.P",
+      "file_bytes": 48384,
+      "missing_direct_call_targets": 0,
+      "root_evidence": {
+        "both_call_and_literal_pointer": 5,
+        "decoded_call_only": 241,
+        "literal_pointer_only": 173,
+        "neither_decoded_call_nor_literal_pointer": 115
+      },
+      "shared_body_union_bytes": 0
+    },
+    {
+      "body_instances_intersecting_another": 0,
+      "bytes_outside_exported_bodies": 15298,
+      "catalog_entries": 525,
+      "entries_inside_another_body": 0,
+      "exported_body_union_bytes": 33086,
+      "file": "COM_70.P",
+      "file_bytes": 48384,
+      "missing_direct_call_targets": 0,
+      "root_evidence": {
+        "both_call_and_literal_pointer": 8,
+        "decoded_call_only": 240,
+        "literal_pointer_only": 171,
+        "neither_decoded_call_nor_literal_pointer": 106
+      },
+      "shared_body_union_bytes": 0
+    },
+    {
+      "body_instances_intersecting_another": 0,
+      "bytes_outside_exported_bodies": 15556,
+      "catalog_entries": 519,
+      "entries_inside_another_body": 0,
+      "exported_body_union_bytes": 32828,
+      "file": "COM_71.P",
+      "file_bytes": 48384,
+      "missing_direct_call_targets": 0,
+      "root_evidence": {
+        "both_call_and_literal_pointer": 8,
+        "decoded_call_only": 237,
+        "literal_pointer_only": 166,
+        "neither_decoded_call_nor_literal_pointer": 108
+      },
+      "shared_body_union_bytes": 0
+    },
+    {
+      "body_instances_intersecting_another": 0,
+      "bytes_outside_exported_bodies": 15188,
+      "catalog_entries": 526,
+      "entries_inside_another_body": 0,
+      "exported_body_union_bytes": 33196,
+      "file": "COM_72.P",
+      "file_bytes": 48384,
+      "missing_direct_call_targets": 0,
+      "root_evidence": {
+        "both_call_and_literal_pointer": 8,
+        "decoded_call_only": 240,
+        "literal_pointer_only": 170,
+        "neither_decoded_call_nor_literal_pointer": 108
+      },
+      "shared_body_union_bytes": 0
+    },
+    {
+      "body_instances_intersecting_another": 0,
+      "bytes_outside_exported_bodies": 15376,
+      "catalog_entries": 522,
+      "entries_inside_another_body": 0,
+      "exported_body_union_bytes": 33008,
+      "file": "COM_73.P",
+      "file_bytes": 48384,
+      "missing_direct_call_targets": 0,
+      "root_evidence": {
+        "both_call_and_literal_pointer": 8,
+        "decoded_call_only": 239,
+        "literal_pointer_only": 169,
+        "neither_decoded_call_nor_literal_pointer": 106
+      },
+      "shared_body_union_bytes": 0
+    },
+    {
+      "body_instances_intersecting_another": 0,
+      "bytes_outside_exported_bodies": 19348,
+      "catalog_entries": 461,
+      "entries_inside_another_body": 0,
+      "exported_body_union_bytes": 29036,
+      "file": "COM_74.P",
+      "file_bytes": 48384,
+      "missing_direct_call_targets": 0,
+      "root_evidence": {
+        "decoded_call_only": 227,
+        "literal_pointer_only": 160,
+        "neither_decoded_call_nor_literal_pointer": 74
+      },
+      "shared_body_union_bytes": 0
+    },
+    {
+      "body_instances_intersecting_another": 0,
+      "bytes_outside_exported_bodies": 23360,
+      "catalog_entries": 405,
+      "entries_inside_another_body": 0,
+      "exported_body_union_bytes": 25024,
+      "file": "SRUN_A.P",
+      "file_bytes": 48384,
+      "missing_direct_call_targets": 0,
+      "root_evidence": {
+        "both_call_and_literal_pointer": 3,
+        "decoded_call_only": 136,
+        "literal_pointer_only": 189,
+        "neither_decoded_call_nor_literal_pointer": 77
+      },
+      "shared_body_union_bytes": 0
+    },
+    {
+      "body_instances_intersecting_another": 0,
+      "bytes_outside_exported_bodies": 31014,
+      "catalog_entries": 296,
+      "entries_inside_another_body": 0,
+      "exported_body_union_bytes": 17370,
+      "file": "SRUN_M.PRG",
+      "file_bytes": 48384,
+      "missing_direct_call_targets": 0,
+      "root_evidence": {
+        "both_call_and_literal_pointer": 1,
+        "decoded_call_only": 88,
+        "literal_pointer_only": 169,
+        "neither_decoded_call_nor_literal_pointer": 38
+      },
+      "shared_body_union_bytes": 0
+    },
+    {
+      "body_instances_intersecting_another": 0,
+      "bytes_outside_exported_bodies": 14774,
+      "catalog_entries": 27,
+      "entries_inside_another_body": 0,
+      "exported_body_union_bytes": 1610,
+      "file": "SRUN_S.PRG",
+      "file_bytes": 16384,
+      "missing_direct_call_targets": 0,
+      "root_evidence": {
+        "decoded_call_only": 15,
+        "literal_pointer_only": 7,
+        "neither_decoded_call_nor_literal_pointer": 5
+      },
+      "shared_body_union_bytes": 0
+    },
+    {
+      "body_instances_intersecting_another": 0,
+      "bytes_outside_exported_bodies": 38906,
+      "catalog_entries": 192,
+      "entries_inside_another_body": 0,
+      "exported_body_union_bytes": 9478,
+      "file": "SRUN_X.P",
+      "file_bytes": 48384,
+      "missing_direct_call_targets": 0,
+      "root_evidence": {
+        "decoded_call_only": 58,
+        "literal_pointer_only": 107,
+        "neither_decoded_call_nor_literal_pointer": 27
+      },
+      "shared_body_union_bytes": 0
+    }
+  ],
+  "root_evidence": {
+    "both_call_and_literal_pointer": 262,
+    "decoded_call_only": 9795,
+    "literal_pointer_only": 7200,
+    "neither_decoded_call_nor_literal_pointer": 4222
+  },
+  "schema_version": 1,
+  "source_accounting": {
+    "accepted_authored_units_including_pilot": 176,
+    "catalog_plus_maintained_entry_identities": 21502,
+    "historical_pilot_counted_as_one_separate_unit": true,
+    "post_pilot_alignment_counts": {
+      "catalog_body_differs": 8,
+      "exact_catalog_body": 144,
+      "no_catalog_entry": 23
+    },
+    "post_pilot_units": 175
+  },
+  "source_units_with_catalog_difference": [
+    {
+      "catalog_body_ranges": [
+        [
+          842,
+          990
+        ]
+      ],
+      "file": "SRUN_A.P",
+      "start": "0x34A",
+      "status": "catalog_body_differs",
+      "unit": "srun-a-scene-initializer-034a"
+    },
+    {
+      "catalog_body_ranges": [
+        [
+          6340,
+          6382
+        ]
+      ],
+      "file": "SRUN_A.P",
+      "start": "0x18C4",
+      "status": "catalog_body_differs",
+      "unit": "srun-a-script-operand-18c4"
+    },
+    {
+      "catalog_body_ranges": null,
+      "file": "SRUN_A.P",
+      "start": "0x55F6",
+      "status": "no_catalog_entry",
+      "unit": "srun-a-record-flags-55f6"
+    },
+    {
+      "catalog_body_ranges": [
+        [
+          32456,
+          32506
+        ],
+        [
+          32536,
+          32550
+        ]
+      ],
+      "file": "SRUN_A.P",
+      "start": "0x7EC8",
+      "status": "catalog_body_differs",
+      "unit": "srun-a-state-branch-7ec8"
+    },
+    {
+      "catalog_body_ranges": [
+        [
+          21720,
+          21792
+        ],
+        [
+          22006,
+          22052
+        ]
+      ],
+      "file": "SRUN_A.P",
+      "start": "0x54D8",
+      "status": "catalog_body_differs",
+      "unit": "srun-a-table-handler-54d8"
+    },
+    {
+      "catalog_body_ranges": null,
+      "file": "SRUN_A.P",
+      "start": "0x5F00",
+      "status": "no_catalog_entry",
+      "unit": "srun-a-continuation-transfer-handler-5f00"
+    },
+    {
+      "catalog_body_ranges": [
+        [
+          31908,
+          31914
+        ]
+      ],
+      "file": "SRUN_A.P",
+      "start": "0x7CA4",
+      "status": "catalog_body_differs",
+      "unit": "srun-a-selection-row-renderer-7ca4"
+    },
+    {
+      "catalog_body_ranges": null,
+      "file": "SRUN_A.P",
+      "start": "0x661C",
+      "status": "no_catalog_entry",
+      "unit": "srun-a-state-value-advance-661c"
+    },
+    {
+      "catalog_body_ranges": null,
+      "file": "SRUN_A.P",
+      "start": "0x65D2",
+      "status": "no_catalog_entry",
+      "unit": "srun-a-selection-value-check-65d2"
+    },
+    {
+      "catalog_body_ranges": null,
+      "file": "SRUN_A.P",
+      "start": "0x7C6C",
+      "status": "no_catalog_entry",
+      "unit": "srun-a-compact-selection-index-resolver-7c6c"
+    },
+    {
+      "catalog_body_ranges": null,
+      "file": "SRUN_M.PRG",
+      "start": "0x2D8",
+      "status": "no_catalog_entry",
+      "unit": "srun-m-overlay-state-service-initializer-2d8"
+    },
+    {
+      "catalog_body_ranges": null,
+      "file": "SRUN_M.PRG",
+      "start": "0x4DD6",
+      "status": "no_catalog_entry",
+      "unit": "srun-m-selection-record-state-handler-4dd6"
+    },
+    {
+      "catalog_body_ranges": null,
+      "file": "SRUN_M.PRG",
+      "start": "0x41D6",
+      "status": "no_catalog_entry",
+      "unit": "srun-m-resource-sequence-callback-41d6"
+    },
+    {
+      "catalog_body_ranges": null,
+      "file": "SRUN_M.PRG",
+      "start": "0x44C2",
+      "status": "no_catalog_entry",
+      "unit": "srun-m-sequence-callback-44c2"
+    },
+    {
+      "catalog_body_ranges": [
+        [
+          4818,
+          5002
+        ]
+      ],
+      "file": "SRUN_S.PRG",
+      "start": "0x12D2",
+      "status": "catalog_body_differs",
+      "unit": "srun-s-record-expand-12d2"
+    },
+    {
+      "catalog_body_ranges": [
+        [
+          2774,
+          2862
+        ]
+      ],
+      "file": "SRUN_S.PRG",
+      "start": "0xAD6",
+      "status": "catalog_body_differs",
+      "unit": "srun-s-table-status-sequence-0ad6"
+    },
+    {
+      "catalog_body_ranges": null,
+      "file": "SRUN_S.PRG",
+      "start": "0x274",
+      "status": "no_catalog_entry",
+      "unit": "srun-s-shared-counter-ack-0274"
+    },
+    {
+      "catalog_body_ranges": null,
+      "file": "SRUN_S.PRG",
+      "start": "0x504",
+      "status": "no_catalog_entry",
+      "unit": "srun-s-buffer-descriptor-append-0504"
+    },
+    {
+      "catalog_body_ranges": null,
+      "file": "SRUN_S.PRG",
+      "start": "0x4C8",
+      "status": "no_catalog_entry",
+      "unit": "srun-s-buffer-descriptor-pair-append-04c8"
+    },
+    {
+      "catalog_body_ranges": null,
+      "file": "SRUN_S.PRG",
+      "start": "0x153C",
+      "status": "no_catalog_entry",
+      "unit": "srun-s-status-record-handler-153c"
+    },
+    {
+      "catalog_body_ranges": null,
+      "file": "SRUN_S.PRG",
+      "start": "0x7CA",
+      "status": "no_catalog_entry",
+      "unit": "srun-s-matrix-record-builder-07ca"
+    },
+    {
+      "catalog_body_ranges": null,
+      "file": "SRUN_S.PRG",
+      "start": "0x13F0",
+      "status": "no_catalog_entry",
+      "unit": "srun-s-alternate-record-expand-13f0"
+    },
+    {
+      "catalog_body_ranges": null,
+      "file": "SRUN_S.PRG",
+      "start": "0x167E",
+      "status": "no_catalog_entry",
+      "unit": "srun-s-record-payload-expand-167e"
+    },
+    {
+      "catalog_body_ranges": null,
+      "file": "SRUN_S.PRG",
+      "start": "0x618",
+      "status": "no_catalog_entry",
+      "unit": "srun-s-display-mode-builder-0618"
+    },
+    {
+      "catalog_body_ranges": null,
+      "file": "SRUN_X.P",
+      "start": "0x38FE",
+      "status": "no_catalog_entry",
+      "unit": "srun-x-state-random-callback-gate-38fe"
+    },
+    {
+      "catalog_body_ranges": null,
+      "file": "SRUN_X.P",
+      "start": "0x48E",
+      "status": "no_catalog_entry",
+      "unit": "srun-x-vblank-vdp-state-update-048e"
+    },
+    {
+      "catalog_body_ranges": null,
+      "file": "SRUN_X.P",
+      "start": "0x3494",
+      "status": "no_catalog_entry",
+      "unit": "srun-x-state-stream-task-setup-3494"
+    },
+    {
+      "catalog_body_ranges": null,
+      "file": "SRUN_X.P",
+      "start": "0x3A6E",
+      "status": "no_catalog_entry",
+      "unit": "srun-x-scene-record-transfer-modes-3a6e"
+    },
+    {
+      "catalog_body_ranges": null,
+      "file": "SRUN_X.P",
+      "start": "0x39AA",
+      "status": "no_catalog_entry",
+      "unit": "srun-x-scene-snapshot-dispatch-39aa"
+    },
+    {
+      "catalog_body_ranges": null,
+      "file": "SRUN_X.P",
+      "start": "0x3628",
+      "status": "no_catalog_entry",
+      "unit": "srun-x-state-stream-transfer-handler-3628"
+    },
+    {
+      "catalog_body_ranges": [
+        [
+          13550,
+          13562
+        ],
+        [
+          14158,
+          14170
+        ]
+      ],
+      "file": "SRUN_X.P",
+      "start": "0x374E",
+      "status": "catalog_body_differs",
+      "unit": "srun-x-script-cursor-replace-374e"
+    }
+  ]
+}

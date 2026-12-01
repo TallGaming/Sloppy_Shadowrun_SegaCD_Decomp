@@ -4,6 +4,8 @@ Use [definitions](definitions.md) and [agent.md](../agent.md) for the procedure 
 
 ## VERIFIED
 
+- The 2026-12-01 census reconciliation audit independently reproduced 3,320 exact-body groups: 1,774 single-instance groups, 1,543 groups recurring across files and three repeating within one file only. It found 4,222 catalog entries with neither a decoded incoming call in exported bodies nor a verified literal runtime pointer, plus 741,388 bytes outside exported bodies. These are review counts; they establish no game-only denominator. See FUNCTION_CENSUS.md and its immutable audit.
+
 - Canonical ISO: 190,429,184 bytes, SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`, including all 450 trailing zero sectors. The supplied files remain the canonical byte reference; raw-disc provenance is unresolved.
 - Inventory: 1,211 regular ISO files; comparison corpus: 46 hash-verified executable-bearing files (44 game candidates, two suspected vendor modules).
 - Authored matching count is **176 total**: one historical pilot plus 175 post-pilot units; total authored coverage is 16,288 bytes.

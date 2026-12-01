@@ -24,6 +24,36 @@ The original Ghidra export stored the function entry and highest body address as
 
 The 2026-12-01 caller-coverage audit found two real BSRs at SRUN_S.PRG +0x07F2/+0x0802 to +0x08A6 despite its zero exported Ghidra incoming-XREF count. Both are in the maintained +0x07CA source unit, itself called by maintained +0x0618. Check source/manifest coverage alongside Ghidra ranges before classifying an entry as unrooted; this evidence reinforces the open root-reconciliation status and does not change the exported-entry count.
 
+### 2026-12-01 denominator reconciliation snapshot
+
+The [read-only audit](../reference/static-checkpoints/function-census-reconciliation-2026-12-01/audit.json) binds the canonical inventory, Ghidra catalog, census, source manifest and analysis recipe by SHA-256. It does not infer ownership or promote new function entries. Its [recipe](../reference/static-checkpoints/function-census-reconciliation-2026-12-01/audit.py) independently reproduces all 3,320 exact-body groups and checks byte coverage using both interval union and a byte mask.
+
+| Audit fact | Verified count | Limitation |
+|---|---:|---|
+| Exact body groups occurring once | 1,774 | A unique body can still be generic support code. |
+| Body groups recurring across files | 1,543 | Reuse does not establish supplier or authorship. |
+| Body groups repeating within one file only | 3 | Entry identities remain separate. |
+| Ghidra entries with a decoded incoming BSR/JSR in exported bodies | 10,057 | Static calls do not establish runtime reachability or ownership. |
+| Entries with a verified literal runtime pointer | 7,462 | The pointer's consumer still needs review; 262 entries also have decoded calls. |
+| Entries with neither of those forms of evidence | 4,222 | Unmodeled callers, branches or computed entry paths may exist. |
+| Disjoint Ghidra bodies | 687 | Their enclosing address spans must not substitute for exact body ranges. |
+| Union of exported body bytes | 1,355,508 | The catalog's actual body ranges do not overlap each other. This does not prove their function assignments. |
+| Bytes outside exported bodies | 741,388 | These include data and unresolved regions, not just undiscovered code. |
+
+The 44 candidate files total 2,096,896 bytes. Decoding their exported bodies found 473 computed call sites and 1,020 computed JMP sites. All in-file, aligned direct-call targets in those exported bodies are already cataloged; this does not account for calls outside the exported bodies.
+
+At source checkpoint `cc3b09d`, the 175 post-pilot source units align with Ghidra as follows: 144 have identical complete body ranges, eight have different body definitions, and 23 have no catalog entry at their maintained start. The historical pilot remains one separately counted legacy source unit, giving 176 authored matches. The audit records the 31 differing/missing source entries for review. These differences do not invalidate the accepted byte matches; they show why the source-unit numerator and Ghidra body model need reconciliation before a coverage ratio is valid.
+
+The union of catalog and post-pilot maintained entry identities is 21,502 at this snapshot. It is a provisional entry inventory, not a game-function total or an established upper bound. Remaining work is to reconcile those source/model differences, review unsupported/computed entry paths, classify residual bytes, and assign game/shared/vendor/unknown ownership with evidence. The exact game-authored denominator remains **UNKNOWN**.
+
+Reproduce on the audit checkpoint's input revision:
+
+```powershell
+python reference/static-checkpoints/function-census-reconciliation-2026-12-01/audit.py --check
+```
+
+The artifact is immutable. A changed manifest or catalog requires a new dated audit rather than replacing this snapshot.
+
 ## Steps and completion record
 
 1. [x] **Scope and counting rules — COMPLETE.** Use the three definitions above; preserve per-overlay identities and separate vendor/shared/unknown ownership.

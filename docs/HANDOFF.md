@@ -16,4 +16,4 @@ Tier 3 multi-overlay templates and suspected vendor modules `MSCDM.BIN`/`MSCDS.B
 
 1. Review the next authoritative Tier 1/Tier 2 candidate for prior history, complete CFG and local ownership, then claim once.
 2. Continue eligible matching; preserve shared/vendor routines and skip Tier 3 templates absent new provenance evidence.
-3. Continue denominator reconciliation in FUNCTION_CENSUS.md; Ghidra entries are candidates, not a game-function total.
+3. Review the dated census audit's source-entry and root-evidence worklists; classify ownership and residual bytes before publishing a game-function denominator. See FUNCTION_CENSUS.md.
