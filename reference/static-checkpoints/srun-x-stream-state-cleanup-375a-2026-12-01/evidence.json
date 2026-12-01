@@ -1,0 +1,15 @@
+{
+  "attempt_id": "20261201-srun-x-375a-codex-01",
+  "authored_bytes": 15550,
+  "authored_matches": 165,
+  "effective_queue_parity": true,
+  "elapsed_wall_seconds": 148.0,
+  "exact_attempt_events_replayed": true,
+  "function_id": "SRUN_X.P:[0x375A,extent-pending)",
+  "gate_receipt_sha256": "242d4c55c350347828f4cc7595ebf1e77ef75972cf87d5dff3338332d89812e0",
+  "proof": "Complete 18-byte Tier 1 body [0x375A,0x376C), runtime [0xFF375A,0xFF376C), SHA-256 fd373d0b4716340626ee4d282ff8e40d36e401c6f4f1074cdb21727c2b57c4d5; four strict M68000 instructions ending RTS +0x376A, single contiguous Ghidra body. Ghidra reports no direct call XREFs, but pointer slots +0x3DCE/+0x3DFA/+0x3E26 each contain canonical value 0x00FF375A. Maintained setup +0x3494 initializes record cursor A0+0x3C to +0x3D6E; preserved +0x34EE loads that cursor, fetches callbacks through (A1)+ and JMPs through A2. Maintained adjacent +0x374E/+0x376C and +0x3628 use the same local stream protocol. This handler BSR.W calls preserved +0x2456, clears bytes 0xFFCEB0/0xFFC414 and returns. The local stream/state path supports inferred game-specific ownership; helper/flag/event meanings and runtime remain unknown. All helpers, stream data and neighboring code preserved. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 18 bytes; exact bytes and complete four-instruction aligned signature each occur once across 46 hash-verified executable files.",
+  "runtime": "unobserved",
+  "source_sha256": "ea5afa7c176b55aa3374cac7ab1db16d1d7494a75414172859cc625b1444ff21",
+  "summary": "SRUN_X.P +0x375A is a matched 18-byte Tier 1 stream-state cleanup handler. Three canonical stream pointers target it; maintained +0x3494 initializes the stream consumed by preserved +0x34EE. It calls preserved +0x2456, clears 0xFFCEB0/0xFFC414 and returns. Ownership is inferred; helper/flag/event meanings and runtime remain unknown.",
+  "unit_id": "srun-x-stream-state-cleanup-375a"
+}
