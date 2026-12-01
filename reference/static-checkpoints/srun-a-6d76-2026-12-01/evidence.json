@@ -1,0 +1,34 @@
+{
+  "aligned_signature_occurrences": 1,
+  "attempt_id": "20261201-srun-a-6d76-codex-01",
+  "authored_bytes": 14566,
+  "authored_matches_including_pilot": 153,
+  "byte_occurrences": 1,
+  "canonical_file": "SRUN_A.P",
+  "caveats": [
+    "caller root unknown",
+    "field/helper/resource meanings unknown",
+    "pre-resume active duration cannot be reconstructed"
+  ],
+  "checks": [
+    "baseline gate --static PASS",
+    "build_function_queue --check PASS",
+    "queue_discovery --check PASS",
+    "function_census --check PASS",
+    "doctor --full: 149 tests, 10 passes, one uncommitted warning, zero failures",
+    "effective queue state equality and exact attempt event replay PASS"
+  ],
+  "executable_corpus_files": 46,
+  "gate_receipt_sha256": "910d3ce87b401b4e3c80f7b7ff4f56e013b63c492fe177d2349d4599c7bb6483",
+  "manifest_assembly_units": 152,
+  "ownership": "game-specific inferred from caller/local list flow; independent caller root unknown",
+  "range": [
+    28022,
+    28112
+  ],
+  "runtime": "unobserved",
+  "source": "src/units/srun_a_selection_list_populator_6d76.asm",
+  "source_sha256": "f84ec848f213addc18905604c659da3351345a0aa3eba156c4709c0beafb0c96",
+  "strict_m68000_instruction_count": 25,
+  "target_sha256": "c5df332fbedc71d622743e755d80ce54bccf9cc1558a99ad5fbb8b0289ded00b"
+}

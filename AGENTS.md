@@ -62,6 +62,8 @@ Live summaries must remove superseded counts, receipts, gate claims and next act
 | [docs/pre-park-2026-11-29.md](docs/pre-park-2026-11-29.md) | 2026-11-29 attempts, escalation transitions and dedup batches. | Before retry/park reconstruction involving that date. | Append authorized corrections only; preserve the historical sequence. |
 | [docs/pre-park-2026-11-30.md](docs/pre-park-2026-11-30.md) | Current-day attempt starts, outcomes, evidence and retry hypotheses. | Before every current-day selection or retry; also read prior ledgers. | Append START/CLOSE/corrections; never overwrite the audit trail. |
 
+| [docs/pre-park-2026-12-01.md](docs/pre-park-2026-12-01.md) | 2026-12-01 recovery, attempts and evidence. | Before current-day selection/retry; also read prior ledgers. | Append corrections/outcomes; never overwrite audit history. |
+
 ## Implemented commands
 
 Run at the repository root:

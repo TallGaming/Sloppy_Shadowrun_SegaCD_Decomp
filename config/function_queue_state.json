@@ -46912,6 +46912,37 @@
       "toolchain": "Ghidra 12.2 schema-2; Capstone 5.0.7 strict M68000; pinned vasm 1.9a; queue discovery tables/code gaps",
       "worker_authorization": "2026-11-29 user authorization: use the current Codex model for remaining bounded matching attempts because GPT-6 Luna is unavailable; record the actual identity; retain 10-minute cap at parks 0-2."
     },
+    "SRUN_A.P:[0x6D76,extent-pending)": {
+      "approach": "Verify the 90-byte CFG boundary and sole incoming BSR at +0x6C4A; inspect the caller state initialization and local renderer/callback chain without assigning field semantics; verify all 46 corpus hashes and Tier 1 byte/signature uniqueness; reconstruct readable assembly, build exact bytes, enroll, and pass the static whole-disc gate.",
+      "at": "2026-12-01T00:28:40-05:00",
+      "attempt_id": "20261201-srun-a-6d76-codex-01",
+      "baseline_receipt_sha256": "3d66ba18200242f92b565a136145a829ccb16bcc3c49509ff5f4d9fc7ec73abf",
+      "canonical_target_sha256": "c5df332fbedc71d622743e755d80ce54bccf9cc1558a99ad5fbb8b0289ded00b",
+      "claimed_at": "2026-12-01T00:16:56-05:00",
+      "dedup_key": "27270dae075daeb76702115bf9ae27c1691afd8517e6f7a3b13579a28b3e0472",
+      "event": "CLOSE",
+      "evidence": "Complete 90-byte Tier 1 body [0x6D76,0x6DD0), SHA-256 c5df332fbedc71d622743e755d80ce54bccf9cc1558a99ad5fbb8b0289ded00b; 25 strict M68000 instructions, RTS +0x6DCE, all conditional/DBRA targets internal. Sole BSR caller +0x6C4A initializes A0 list fields and invokes matched +0x7CA4/+0x7AD8, but its enclosing function/root remains unknown. The routine scans twenty four-byte records at 0xFFC090 + word(0xFFC042)*0x50, skips zero first bytes, calls preserved +0xB8EC and matched +0x7A2E for active records with first byte masked to 0x7F and row-resource pointer 0x237400 advancing by 0x48 per retained entry, writes original indices and FF terminator at 0xFFCDEA, and count at A0+0x42. Local game-specific ownership is inferred; caller root, field/helper/resource meanings and runtime remain unknown. Exact bytes and complete aligned signature each occur once across 46 hash-verified executable files. Recovery retained this START/owner and did not reclaim. The current pinned-v1.9a listing already ended at FF6DD0; the reported failed assertion did not reproduce. Explicit long LEA operand widths and an additional 90-byte relative assertion now retain exact output and the original absolute end assertion. Pinned vasm reproduced all 90 bytes. Static gate passed 152 manifest units / 153 assembled ranges including pilot, 14,566 authored bytes, preserving 190,414,618 non-target bytes and ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 910d3ce87b401b4e3c80f7b7ff4f56e013b63c492fe177d2349d4599c7bb6483. Source src/units/srun_a_selection_list_populator_6d76.asm. START toolchain label vasm-m68k 2.7c was inaccurate: executable SHA-verified pinned vasm 1.9a/backend 2.5a was actually used. Correction to the earlier CLOSE: direct receipt inspection confirms 152 manifest assembly units plus one historical pilot, 153 authored matches/ranges total. No new attempt and no park increment.",
+      "evidence_digest": "b44a729d07b55f7b2274ada9ec021a6a80d8176add5e4e8e04cfc7ed74d408a6",
+      "function_id": "SRUN_A.P:[0x6D76,extent-pending)",
+      "hypothesis": "srun-a-6d76-local-selection-list-builder",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "Codex lead / current session (model ID and effort not exposed)"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "910d3ce87b401b4e3c80f7b7ff4f56e013b63c492fe177d2349d4599c7bb6483",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm-m68k 2.7c; Capstone 5.0.7; baseline static gate",
+      "worker_authorization": "2026-11-29 user-authorized current Codex override because GPT-6 Luna is unavailable; actual session identity recorded"
+    },
     "SRUN_A.P:[0x6E70,extent-pending)": {
       "approach": "Audit the Ghidra catalog and incoming refs, validate the 176-byte strict-M68000 CFG and unique-body evidence across all 46 verified executables, and search direct relative roots and runtime-pointer/jump-table roots; reconstruct only if a supported entry and ownership are established.",
       "at": "2026-11-30T12:17:30-05:00",
