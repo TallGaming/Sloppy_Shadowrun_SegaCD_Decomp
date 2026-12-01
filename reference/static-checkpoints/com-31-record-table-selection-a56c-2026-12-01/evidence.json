@@ -1,0 +1,15 @@
+{
+  "attempt_id": "20261201-com-31-a56c-codex-01",
+  "authored_bytes": 15918,
+  "authored_matches": 170,
+  "effective_queue_parity": true,
+  "elapsed_wall_seconds": 125.0,
+  "exact_attempt_events_replayed": true,
+  "function_id": "COM_31.P:[0xA56C,extent-pending)",
+  "gate_receipt_sha256": "13278a8e1616ec05fb77ac09f6e422bc0ed53fac448f7c7b51e47bc6db2b755f",
+  "proof": "Complete 56-byte Tier 1 body [0xA56C,0xA5A4), runtime [0xFFA56C,0xFFA5A4), SHA-256 fd624f9040d6bdc2c711998c6df4c8ad3e48757c0eaa50d46d6744c78e44c018; 13 strict M68000 instructions in one contiguous Ghidra body ending RTS. Sole raw BSR.W +0xA524 lies in +0xA516, the continuation installed at record +0x02 by maintained +0xA4DE. The canonical pointer at +0xA4D0 is 0x00FFA4DE, slot 7 of [0xA4B4,0xA4D4), loaded through A3 at +0x8A74 and JSR (A3) at +0x8A78. The helper sets byte +0x41 to 6; CLR.B/MOVE.B replace only low D1 byte from record +0x32, preserving its upper bytes; MULU.W multiplies D1.w by 6; ADD.B adds record +0x33 to low D0, copied to record +0x31/+0x09. It saves record longword +0x34 to 0x21AC12, installs 0xFFA5A4 at record +0x34, writes 0x0100 at +0x22 and calls preserved +0x3EFA. Caller +0xA53C restores the saved pointer on its carry-set path and later restores record +0x02 from +0x38. The maintained continuation and local record/pointer flow support inferred game-specific ownership; field/table/helper/event meanings and runtime remain unknown. Preserved local payload at +0xA5A4 and all helpers are outside the unit. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 56 bytes; exact bytes and complete aligned signature each occur once across 46 hash-verified executable files.",
+  "runtime": "unobserved",
+  "source_sha256": "1391e02dd3b586f043628d62f351519e55bec5a9dfac1409fe2505302c54c83f",
+  "summary": "COM_31.P +0xA56C is a matched 56-byte Tier 1 record/table selection helper. Its sole caller is the continuation installed by maintained +0xA4DE. It derives two record bytes through word multiply/byte addition, saves the old local pointer at 0x21AC12, installs preserved pointer +0xA5A4 and calls preserved +0x3EFA. Ownership is inferred; field/table/helper/event meanings and runtime remain unknown.",
+  "unit_id": "com-31-record-table-selection-a56c"
+}

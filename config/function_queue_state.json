@@ -12772,6 +12772,37 @@
       "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
     },
+    "COM_31.P:[0xA56C,extent-pending)": {
+      "approach": "Verify the complete CFG, incoming XREFs and caller roots; inspect local state/table/resource flow before inferring ownership; reproduce readable assembly with pinned vasm, verify exact bytes and corpus uniqueness, enroll and pass the canonical static gate.",
+      "at": "2026-12-01T11:17:57-05:00",
+      "attempt_id": "20261201-com-31-a56c-codex-01",
+      "baseline_receipt_sha256": "c89e580b2ba88d42a21a1238f12b9da9a7022211ba97398cf23a7efe72b7cb40",
+      "canonical_target_sha256": "fd624f9040d6bdc2c711998c6df4c8ad3e48757c0eaa50d46d6744c78e44c018",
+      "claimed_at": "2026-12-01T11:15:52-05:00",
+      "dedup_key": "3f32633251e784aaa96cf01fc92e5f2b4bb359400c0b0b6e436b6bbd9e00709b",
+      "event": "CLOSE",
+      "evidence": "Complete 56-byte Tier 1 body [0xA56C,0xA5A4), runtime [0xFFA56C,0xFFA5A4), SHA-256 fd624f9040d6bdc2c711998c6df4c8ad3e48757c0eaa50d46d6744c78e44c018; 13 strict M68000 instructions in one contiguous Ghidra body ending RTS. Sole raw BSR.W +0xA524 lies in +0xA516, the continuation installed at record +0x02 by maintained +0xA4DE. The canonical pointer at +0xA4D0 is 0x00FFA4DE, slot 7 of [0xA4B4,0xA4D4), loaded through A3 at +0x8A74 and JSR (A3) at +0x8A78. The helper sets byte +0x41 to 6; CLR.B/MOVE.B replace only low D1 byte from record +0x32, preserving its upper bytes; MULU.W multiplies D1.w by 6; ADD.B adds record +0x33 to low D0, copied to record +0x31/+0x09. It saves record longword +0x34 to 0x21AC12, installs 0xFFA5A4 at record +0x34, writes 0x0100 at +0x22 and calls preserved +0x3EFA. Caller +0xA53C restores the saved pointer on its carry-set path and later restores record +0x02 from +0x38. The maintained continuation and local record/pointer flow support inferred game-specific ownership; field/table/helper/event meanings and runtime remain unknown. Preserved local payload at +0xA5A4 and all helpers are outside the unit. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 56 bytes; exact bytes and complete aligned signature each occur once across 46 hash-verified executable files. Static gate passed 169 manifest assembly units plus the historical pilot = 170 authored matches/ranges, 15,918 authored bytes, preserving 190,413,266 non-target bytes and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 13278a8e1616ec05fb77ac09f6e422bc0ed53fac448f7c7b51e47bc6db2b755f. Source src/units/com_31_record_table_selection_a56c.asm.",
+      "evidence_digest": "22241cf42a48e8b599cd07053630d683f85f212d785bd2e364e41813bfedc516",
+      "function_id": "COM_31.P:[0xA56C,extent-pending)",
+      "hypothesis": "COM_31.P-a56c-local-state-flow-v1",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "Codex lead / current session (model ID and effort not exposed)"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "13278a8e1616ec05fb77ac09f6e422bc0ed53fac448f7c7b51e47bc6db2b755f",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Ghidra 12.2 schema-2; Capstone 5.0.7 strict M68000; pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-11-29 authorized current Codex override because GPT-6 Luna is unavailable; 2026-12-01 user requested continued 24-hour matching; retain scheduled attempt cap"
+    },
     "COM_31.P:[0xD82,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
       "at": "2026-11-30T10:18:35-05:00",
