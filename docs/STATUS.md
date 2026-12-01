@@ -43,5 +43,5 @@ Clean overnight source checkpoint `b74f2e0` passed 124 unit tests and all 11 doc
 ## Latest canonical gates
 
 - Static gate: VERIFIED as above.
-- The current explicit static gate verifies 143 assembled ranges including the pilot (142 manifest units), preserving 190,415,392 non-target bytes and the canonical ISO SHA-256 above. Run `python -m tools.doctor --full` after commit to record the final test count and clean-tree status. Runtime execution of the newly matched functions remains unobserved.
+- `python -m tools.doctor --full` passed 149 tests and 11 checks with 0 warnings and 0 failures on source/tools commit `c7180c2`; its static gate and the final explicit static gate verified 143 assembled ranges including the pilot (142 manifest units), preserving 190,415,392 non-target bytes and canonical ISO SHA-256 above. The final explicit gate receipt is `7fd0ba8e95993a3cc62f96edf4c0e72dd5b6012a906383095d2f6372e568d4f0`. Runtime execution of the newly matched functions remains unobserved.
 - Runtime execution of the newly matched functions remains unobserved.
