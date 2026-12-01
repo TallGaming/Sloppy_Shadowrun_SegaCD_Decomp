@@ -1,0 +1,15 @@
+{
+  "attempt_id": "20261201-srun-a-6dd0-codex-01",
+  "authored_bytes": 14798,
+  "authored_matches": 155,
+  "effective_queue_parity": true,
+  "elapsed_wall_seconds": 122.0,
+  "exact_attempt_events_replayed": true,
+  "function_id": "SRUN_A.P:[0x6DD0,extent-pending)",
+  "gate_receipt_sha256": "d3ccb575a6bd2c8dcc1a7b1948d857fb90ff9469bb984a9034a4f68b6e7d83c8",
+  "proof": "Complete 136-byte Tier 1 body [0x6DD0,0x6E58), SHA-256 bc63dcd351bce11657d19c8806dcd0c8bdcbc87ece77d29f35355160c63a9dcd; 30 strict M68000 instructions ending RTS +0x6E56, all conditional/DBRA targets internal. Sole raw and Ghidra BSR.W caller +0x6B3C is in callback +0x6B30, which setup +0x6B10 registers through preserved +0x314E. The routine computes 0xFFC090 + word(0xFFC042)*0x50 and saves it at 0xFFCFEA, uses word(0xFF6C06)*4 to select a record, passes its first byte masked to seven bits through preserved +0xB8EC, reloads the index/base and copies bytes 1-3 to 0x21AB10/11/12. It calls matched +0x719C/+0x70FA, then processes all three staged bytes with preserved +0x728E for FF or +0x726C otherwise, D5 starting C52E and advancing by 100 hex. The registered callback and local record/staging/render path support inferred game-specific ownership. Ghidra does not assign an enclosing body to the caller; broader root, field/helper/resource/display meanings and runtime remain unknown. Helpers, adjacent matched +0x6D76 and all unrelated bytes preserved. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 136 bytes; exact bytes and complete aligned signature each occur once across 46 hash-verified executable files.",
+  "runtime": "unobserved",
+  "source_sha256": "cc3dacce542ace8f0cd04fff3a4ec75d1fa805a03c39833fc20c9fd44f0d16a4",
+  "summary": "SRUN_A.P +0x6DD0 is a matched 136-byte Tier 1 selected-record triplet display routine. Sole BSR +0x6B3C is in callback +0x6B30, registered by setup +0x6B10 through preserved +0x314E. It selects a record, copies three bytes to 0x21AB10-12 and calls local display helpers. Ownership is inferred; broader caller root, field/helper/resource meanings and runtime remain unknown.",
+  "unit_id": "srun-a-selected-record-triplet-display-6dd0"
+}
