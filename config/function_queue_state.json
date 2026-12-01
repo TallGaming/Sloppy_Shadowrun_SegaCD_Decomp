@@ -24551,6 +24551,35 @@
       "source_start": 20020,
       "toolchain": "Python hashlib; verified inventory bytes"
     },
+    "COM_51.P:[0xA4F2,extent-pending)": {
+      "approach": "Verify the complete CFG, incoming XREFs and caller roots; inspect local state/table/resource flow before inferring ownership; reproduce readable assembly with pinned vasm, verify exact bytes and corpus uniqueness, enroll and pass the canonical static gate.",
+      "at": "2026-12-01T12:33:03-05:00",
+      "attempt_id": "20261201-com-51-a4f2-codex-01",
+      "canonical_target_sha256": "8a32ab0eaedb400b15cc7af72134eb1ccdb5145d582896f0799be6fae52f8599",
+      "claimed_at": "2026-12-01T12:31:06-05:00",
+      "dedup_key": "55f453f58c7ccf0ad26a81ecf33aa80dd3f08be1fed7f120797324d68208b2aa",
+      "event": "CLOSE",
+      "evidence": "PROVENANCE / Complete Tier 1 COM_51.P body [0xA4F2,0xA526), runtime [0xFFA4F2,0xFFA526), 52 bytes / twelve strict M68000 instructions, SHA-256 8a32ab0eaedb400b15cc7af72134eb1ccdb5145d582896f0799be6fae52f8599; one contiguous Ghidra body ending RTS, no raw direct BSR caller. Canonical pointer +0xA4C8 equals 0x00FFA4F2, entry 4 in [0xA4B8,0xA4D4), whose indexed A3 load/JSR consumer at +0x8A74/+0x8A78 was verified during +0xA548 review. The wrapper registers callback 0xFF8AD2 through +0x3BE8, uses A1 as A0, calls +0x43AC, writes record words +0x06=0xA380 and +0x22=0x0100 and pointer +0x34=0xFF9EFC, copies A0 to A1, then calls +0x4E6A/+0x91F6/+0x3EFA. Callback address +0x8AD2 has no separate Ghidra entry in this catalog; no callback source was reconstructed. A 16-byte prefix at pointed address +0x9EFC, 000a010a000a020afe004cdf00012140, occurs 32 times across 32 hash-verified corpus files; its full data/code boundary and meaning remain unverified. The setup remains a generic record/runtime interface with no distinguishing game-specific producer or attributable supplier/source boundary. All 46 corpus inputs hash-verified; whole wrapper bytes/signature each occur once, which does not establish ownership. Unlike the separately maintained +0xA548 local callback/flag path, this identity has no newly established private state protocol. No source authored or manifest enrollment, zero parks. Retry trigger: PROVENANCE / attributable source/library boundaries or reviewed game-specific producer/state evidence distinguishing this default setup from generic runtime support / new provenance or positive producer evidence / recheck table entry 4, callback +0x8AD2 and pointer +0x9EFC after evidence changes. Field/payload/helper/event meanings and runtime remain unknown; preserve every byte.",
+      "evidence_digest": "cb9aa33a4714a01446d4f83912179c9f558d72bf4f39fe8f56bf075e2c055c71",
+      "function_id": "COM_51.P:[0xA4F2,extent-pending)",
+      "hypothesis": "COM_51.P-a4f2-local-state-flow-v1",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "Codex lead / current session (model ID and effort not exposed)"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "8ccc63b3962959f0b0b75fdf7ca03fec2cd500a688dfd9ef3e1811f2153f550d",
+      "result": "BLOCKED",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Ghidra 12.2 schema-2; Capstone 5.0.7 strict M68000; pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-11-29 authorized current Codex override because GPT-6 Luna is unavailable; 2026-12-01 user requested continued 24-hour matching; retain scheduled attempt cap"
+    },
     "COM_51.P:[0xA548,extent-pending)": {
       "approach": "Verify the complete CFG, incoming XREFs and caller roots; inspect local state/table/resource flow before inferring ownership; reproduce readable assembly with pinned vasm, verify exact bytes and corpus uniqueness, enroll and pass the canonical static gate.",
       "at": "2026-12-01T12:28:32-05:00",
@@ -29986,6 +30015,37 @@
       "source_result": "BLOCKED",
       "source_start": 20020,
       "toolchain": "Python hashlib; verified inventory bytes"
+    },
+    "COM_61.P:[0xA5BC,extent-pending)": {
+      "approach": "Verify the complete CFG, incoming XREFs and caller roots; inspect local state/table/resource flow before inferring ownership; reproduce readable assembly with pinned vasm, verify exact bytes and corpus uniqueness, enroll and pass the canonical static gate.",
+      "at": "2026-12-01T12:37:38-05:00",
+      "attempt_id": "20261201-com-61-a5bc-codex-01",
+      "baseline_receipt_sha256": "8ccc63b3962959f0b0b75fdf7ca03fec2cd500a688dfd9ef3e1811f2153f550d",
+      "canonical_target_sha256": "0c7786227128e5588b6e8f45f68e8f43d08c55ef22e81a389ffd060c14f0ff1b",
+      "claimed_at": "2026-12-01T12:34:10-05:00",
+      "dedup_key": "6712cf39da1b17298cd4900244434e2776a72fffc5cc6c888e7214f62a026bd7",
+      "event": "CLOSE",
+      "evidence": "Complete 48-byte Tier 1 body [0xA5BC,0xA5EC), runtime [0xFFA5BC,0xFFA5EC), SHA-256 0c7786227128e5588b6e8f45f68e8f43d08c55ef22e81a389ffd060c14f0ff1b; 10 strict M68000 instructions. One contiguous Ghidra body ends RTS, with no raw direct BSR caller found. Canonical pointer +0xA4CC equals 0x00FFA5BC, entry 6 of twelve in [0xA4B4,0xA4E4). Verified consumer LEA +0x8A6E selects this table, indexed MOVEA +0x8A74 loads A3 and JSR (A3) +0x8A78 calls the selected target; the loop advances A2 by 0x39. The setup registers preserved callback +0xA5EC through +0x3BE8, uses returned A1 as A0, calls +0x43AC, writes record word +0x22=0x0100 and longword +0x34=0xFFA61E, calls +0x4E6A, installs preserved +0xB294 at record +0x1A and calls +0x3EFA. Callback +0xA5EC tests byte 0xFFCEB0, returns immediately on set, calls preserved +0x3CEA on clear and tests again; the post-call set path zeroes D0.w, loads record byte +0x4E, calls +0xB64C, increments 0xFFCEB1 and installs +0xB3E8 at record +0x02. The reviewed +0xB294 prefix clears/reads record +0x7C and branches through a local state path. Preserved +0xB64C scales D0.w by four, loads an indexed pointer through 0xFFCE9E into record +0x1E, clears word +0x2A and copies byte +0x59 to +0x2D. This local dispatch/record/payload/flag/state flow supports inferred game-specific ownership; full flag lifecycle and field/payload/helper/event meanings and runtime remain unknown. Every helper, callback, continuation, input table and payload byte outside the unit remains preserved. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 48 bytes. Exact bytes occur 1 time(s) in 1 file(s); complete aligned signature occurs 1 time(s) in 1 file(s) across 46 hash-verified executable files. Static gate passed 177 manifest assembly units plus the historical pilot = 178 authored matches/ranges, 16,384 authored bytes, preserving 190,412,800 non-target bytes and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 e8e3bcf5b395dfdf43abbc697562c832c4b98b1a7d5f8e817900d29d1b8cd241. Source src/units/com_61_callback_continuation_record_setup_a5bc.asm.",
+      "evidence_digest": "794ab01a4db45ee652016af869a338380c183812f1e2334e54a435a3c3dece6b",
+      "function_id": "COM_61.P:[0xA5BC,extent-pending)",
+      "hypothesis": "COM_61.P-a5bc-local-state-flow-v1",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "Codex lead / current session (model ID and effort not exposed)"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "e8e3bcf5b395dfdf43abbc697562c832c4b98b1a7d5f8e817900d29d1b8cd241",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Ghidra 12.2 schema-2; Capstone 5.0.7 strict M68000; pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-11-29 authorized current Codex override because GPT-6 Luna is unavailable; 2026-12-01 user requested continued 24-hour matching; retain scheduled attempt cap"
     },
     "COM_61.P:[0xD82,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",

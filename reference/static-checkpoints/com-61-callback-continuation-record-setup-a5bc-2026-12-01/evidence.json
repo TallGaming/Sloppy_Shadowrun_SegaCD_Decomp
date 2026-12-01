@@ -1,0 +1,15 @@
+{
+  "attempt_id": "20261201-com-61-a5bc-codex-01",
+  "authored_bytes": 16384,
+  "authored_matches": 178,
+  "effective_queue_parity": true,
+  "elapsed_wall_seconds": 208.0,
+  "exact_attempt_events_replayed": true,
+  "function_id": "COM_61.P:[0xA5BC,extent-pending)",
+  "gate_receipt_sha256": "e8e3bcf5b395dfdf43abbc697562c832c4b98b1a7d5f8e817900d29d1b8cd241",
+  "proof": "Complete 48-byte Tier 1 body [0xA5BC,0xA5EC), runtime [0xFFA5BC,0xFFA5EC), SHA-256 0c7786227128e5588b6e8f45f68e8f43d08c55ef22e81a389ffd060c14f0ff1b; 10 strict M68000 instructions. One contiguous Ghidra body ends RTS, with no raw direct BSR caller found. Canonical pointer +0xA4CC equals 0x00FFA5BC, entry 6 of twelve in [0xA4B4,0xA4E4). Verified consumer LEA +0x8A6E selects this table, indexed MOVEA +0x8A74 loads A3 and JSR (A3) +0x8A78 calls the selected target; the loop advances A2 by 0x39. The setup registers preserved callback +0xA5EC through +0x3BE8, uses returned A1 as A0, calls +0x43AC, writes record word +0x22=0x0100 and longword +0x34=0xFFA61E, calls +0x4E6A, installs preserved +0xB294 at record +0x1A and calls +0x3EFA. Callback +0xA5EC tests byte 0xFFCEB0, returns immediately on set, calls preserved +0x3CEA on clear and tests again; the post-call set path zeroes D0.w, loads record byte +0x4E, calls +0xB64C, increments 0xFFCEB1 and installs +0xB3E8 at record +0x02. The reviewed +0xB294 prefix clears/reads record +0x7C and branches through a local state path. Preserved +0xB64C scales D0.w by four, loads an indexed pointer through 0xFFCE9E into record +0x1E, clears word +0x2A and copies byte +0x59 to +0x2D. This local dispatch/record/payload/flag/state flow supports inferred game-specific ownership; full flag lifecycle and field/payload/helper/event meanings and runtime remain unknown. Every helper, callback, continuation, input table and payload byte outside the unit remains preserved. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 48 bytes. Exact bytes occur 1 time(s) in 1 file(s); complete aligned signature occurs 1 time(s) in 1 file(s) across 46 hash-verified executable files.",
+  "runtime": "unobserved",
+  "source_sha256": "962551416f72d2ac76b60e5a6583c99794da50ea1b219b0863a69936a2ec6324",
+  "summary": "COM_61.P +0xA5BC is a matched 48-byte Tier 1 callback/continuation record setup, table entry 6 consumed at +0x8A78. It registers preserved callback +0xA5EC, initializes a record word and local payload +0xA61E, and stores preserved +0xB294 at record +0x1A. Its local callback uses flag 0xFFCEB0 and advances a local record-state path. Ownership is inferred; flag lifecycle and field/payload/helper/event meanings and runtime remain unknown.",
+  "unit_id": "com-61-callback-continuation-record-setup-a5bc"
+}
