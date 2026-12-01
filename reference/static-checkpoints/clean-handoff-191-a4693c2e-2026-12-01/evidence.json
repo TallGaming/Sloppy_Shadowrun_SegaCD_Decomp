@@ -1,0 +1,207 @@
+{
+  "checkpoint": "191 authored matches = one 734-byte historical pilot + 190 enrolled assembly_units (16,226 bytes), totaling 16,960 authored bytes. The fresh static gate verifies all 191 ranges and preserves 190,412,224 non-target ISO bytes; canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Current gate_receipt.json SHA-256 `f315ac8c31a4cba0bbe6d50e4b33dbd23d0fe4a5a8eafbfd547c0f5f78de4fc9`.",
+  "queue": {
+    "closed": 1656,
+    "closed_outcomes": {
+      "DEDUP_SKIPPED": 1369,
+      "MATCH": 184,
+      "BLOCKED": 76,
+      "PARTIAL": 27
+    },
+    "active": 0,
+    "inventory": 21464,
+    "ranked": 21421,
+    "ranked_tiers": {
+      "1": 61,
+      "2": 18,
+      "3": 21342
+    },
+    "open": 19956,
+    "open_tiers": {
+      "1": 47,
+      "2": 18,
+      "3": 19891
+    },
+    "excluded": {
+      "journal_closed": 1455,
+      "ledger_BLOCKED": 10
+    },
+    "next": {
+      "evidence": [
+        "Ghidra function span [0x9E92,0x9ECA); incoming XREFs=1; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
+      ],
+      "file": "COM_68.P",
+      "first_instruction": "bsr.w",
+      "ghidra": {
+        "file_end": "0x9ECA",
+        "function_name": "FUN_00ff9e92",
+        "incoming_xref_count": 1,
+        "reached_via_switch_or_jump_table": false,
+        "switch_or_jump_table_evidence": []
+      },
+      "kind": "ghidra_function",
+      "offset": "0x9E92",
+      "ownership": "unknown",
+      "priority": 1,
+      "priority_tier": 1,
+      "candidate_sha256": "5349b64402ad5aedcc466075bbf20d8af72f67542ad9a37422e8d2c876ed3f62",
+      "candidate_length": 56,
+      "byte_occurrences": 1,
+      "byte_file_count": 1,
+      "signature_occurrences": 1,
+      "signature_file_count": 1,
+      "signature_com_file_count": 1,
+      "signature_complete": true,
+      "extent_basis": "ghidra-span-confirmed:decoded-cfg-terminators"
+    },
+    "journals_sha256": "1874f175ba13604ffba8fd4e027bb7f2ea3877703562fa4adfa5a68761b29ef8"
+  },
+  "latest_units": [
+    {
+      "id": "com-68-stream-state-setup-21ca",
+      "file": "COM_68.P",
+      "file_lba": 4522,
+      "start": 8650,
+      "end_exclusive": 8694,
+      "length": 44,
+      "sha256": "34cbecd5cdf773681537d912895acd631cd14f1070b871059f925d4bc7b67c59",
+      "authored_source": "src/units/com_68_stream_state_setup_21ca.asm",
+      "attempt_id": "20261201-com-68-21ca-codex-01",
+      "source_sha256": "27bf0b9d3c811065349da08956496e7570df777b93cad942a2e80aa989628b24"
+    },
+    {
+      "id": "com-68-record-cell-clear-5166",
+      "file": "COM_68.P",
+      "file_lba": 4522,
+      "start": 20838,
+      "end_exclusive": 20860,
+      "length": 22,
+      "sha256": "b6b6cc2a1774d6d3bf56d442114fa0c85e62904860ef1f615c2ca356f2d3764a",
+      "authored_source": "src/units/com_68_record_cell_clear_5166.asm",
+      "attempt_id": "20261201-com-68-5166-codex-01",
+      "source_sha256": "13f07644d498d22db2075bcd4bf9a600bf10689ad3b1b16980236576f4e30705"
+    },
+    {
+      "id": "com-68-record-cell-assign-517c",
+      "file": "COM_68.P",
+      "file_lba": 4522,
+      "start": 20860,
+      "end_exclusive": 20886,
+      "length": 26,
+      "sha256": "cfd890baca5f38a171ea5b1af5add248a89c5beafdc530b13dcb46a55762b438",
+      "authored_source": "src/units/com_68_record_cell_assign_517c.asm",
+      "attempt_id": "20261201-com-68-517c-codex-01",
+      "source_sha256": "c1326c4ccf4ebabffbedd716d166ced9ad0c5364ce6ad14731fc5b136667cf06"
+    },
+    {
+      "id": "com-68-record-cell-assign-if-empty-5196",
+      "file": "COM_68.P",
+      "file_lba": 4522,
+      "start": 20886,
+      "end_exclusive": 20916,
+      "length": 30,
+      "sha256": "a6f255657d6445d46fee1fc8850bde29fd88721c1ccbfa9398023195b0a93834",
+      "authored_source": "src/units/com_68_record_cell_assign_if_empty_5196.asm",
+      "attempt_id": "20261201-com-68-5196-codex-01",
+      "source_sha256": "6bb75fc8dad7dae686c057e760313e730ae920eb2adc6032309d4bf9855746c5"
+    },
+    {
+      "id": "com-68-record-context-capture-5a8a",
+      "file": "COM_68.P",
+      "file_lba": 4522,
+      "start": 23178,
+      "end_exclusive": 23208,
+      "length": 30,
+      "sha256": "dc2e29a3548d63676c1f1998334d54d8e3ae5029edfcb575cf95d76e221566f1",
+      "authored_source": "src/units/com_68_record_context_capture_5a8a.asm",
+      "attempt_id": "20261201-com-68-5a8a-codex-01",
+      "source_sha256": "95a8f7cd2626caba9a3742d0d9a6840ee32bf4d108806d0a941a0ea99b2e64c8"
+    },
+    {
+      "id": "com-68-related-record-position-a03a",
+      "file": "COM_68.P",
+      "file_lba": 4522,
+      "start": 41018,
+      "end_exclusive": 41052,
+      "length": 34,
+      "sha256": "9653f689abe89081237280e14b9d0acf5bbcfad173575ae479851f2fd34487b3",
+      "authored_source": "src/units/com_68_related_record_position_a03a.asm",
+      "attempt_id": "20261201-com-68-a03a-codex-01",
+      "source_sha256": "e6d5196e89b6fb862bb83abf94b69f7d13e0ab45302c232ab586188ab6228de6"
+    },
+    {
+      "id": "com-68-record-cell-address-8eac",
+      "file": "COM_68.P",
+      "file_lba": 4522,
+      "start": 36524,
+      "end_exclusive": 36560,
+      "length": 36,
+      "sha256": "58c0ada69d8987c4c15d0f49ca64d25e3fdb1bbdf3ef01ce83bd3844de55bef6",
+      "authored_source": "src/units/com_68_record_cell_address_8eac.asm",
+      "attempt_id": "20261201-com-68-8eac-codex-01",
+      "source_sha256": "3768898b17572ee650c162a01d9cf57832a46974534f6b6a9d0316f504982e21"
+    },
+    {
+      "id": "com-68-record-value-dispatch-711e",
+      "file": "COM_68.P",
+      "file_lba": 4522,
+      "start": 28958,
+      "end_exclusive": 28998,
+      "length": 40,
+      "sha256": "c5ad108a50ed6760d5914c11b148b987c8ee9e8ca02dcbc6018f2c40a560f4a4",
+      "authored_source": "src/units/com_68_record_value_dispatch_711e.asm",
+      "attempt_id": "20261201-com-68-711e-codex-01",
+      "source_sha256": "1131d7330e99933d33c93d522cd0800be3a253a2ef59c5296d790299035fccb1"
+    },
+    {
+      "id": "com-68-record-value-pair-sum-acce",
+      "file": "COM_68.P",
+      "file_lba": 4522,
+      "start": 44238,
+      "end_exclusive": 44282,
+      "length": 44,
+      "sha256": "0bf28362bab40f5558b21a329b2702e238af8daf22aede69dfcfd1c3588dc2cc",
+      "authored_source": "src/units/com_68_record_value_pair_sum_acce.asm",
+      "attempt_id": "20261201-com-68-acce-codex-01",
+      "source_sha256": "a8875b3ada762747525de24bf894f9cd6c01929c0d5b32ad3d29c18511daca5c"
+    },
+    {
+      "id": "com-68-first-category-value-a6da",
+      "file": "COM_68.P",
+      "file_lba": 4522,
+      "start": 42714,
+      "end_exclusive": 42768,
+      "length": 54,
+      "sha256": "4dd1a2c26d969e27fa299e0cd35894ee8f3ae1eb1ba1f3a2c93d7b3180b82fc4",
+      "authored_source": "src/units/com_68_first_category_value_a6da.asm",
+      "attempt_id": "20261201-com-68-a6da-codex-01",
+      "source_sha256": "bfc2b1a79e7f5f26f1d0879eba68182458626afe201298bab563e8509918b669"
+    }
+  ],
+  "blocked_attempt": "20261201-com-68-18f6-codex-01",
+  "append_only_journal_hashes": {
+    "D:\\Shasowrun Sega CD Decomp\\WORKFOLDERAND REPRO\\config\\function_queue_attempts.jsonl": "4d12ed3f756ec2fa8b6e2b5099a4a599445923f0974333fd853d1db88a7e5772",
+    "C:\\Users\\Yellow\\Documents\\Codex\\ShadowrunAgentWorkspace\\config\\function_queue_attempts.jsonl": "1874f175ba13604ffba8fd4e027bb7f2ea3877703562fa4adfa5a68761b29ef8"
+  },
+  "manifest_sha256": "a58289c9450734330a39d6a486a66d128bf13ae44dd655929ec245b95db27433",
+  "runtime": "unobserved",
+  "checks": {
+    "doctor_full": {
+      "passed": true,
+      "tests": 150,
+      "checks_passed": 10,
+      "precommit_warnings": 1,
+      "failed": 0
+    },
+    "explicit_static_gate": true,
+    "candidate_inventory": true,
+    "discovery": true,
+    "census": true,
+    "eleven_attempt_event_parity": true,
+    "append_only_journals_unchanged": true,
+    "sources_and_manifest_unchanged": true,
+    "zero_active_claims": true
+  },
+  "gate_receipt_sha256": "f315ac8c31a4cba0bbe6d50e4b33dbd23d0fe4a5a8eafbfd547c0f5f78de4fc9",
+  "verified_at": "2026-12-01T18:45:00-05:00"
+}

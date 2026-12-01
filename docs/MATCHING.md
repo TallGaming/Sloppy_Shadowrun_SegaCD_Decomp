@@ -8,13 +8,36 @@ For current function matching, follow [definitions.md](definitions.md) and use t
 
 For enrollment decisions, compare complete instruction sequences from reviewed function boundaries and record exact-byte and mnemonic/size evidence separately. The queue-ranking discovery scan is broader: it checks every even byte offset across all 46 inventory-verified executable-bearing files and records only Capstone mnemonics and instruction sizes, without operands or reconstructed assembly. That scan can count data as a false template occurrence, so it is a conservative priority screen, not proof of code ownership. Boundary review remains required. Candidate bodies are now trimmed by a reachable 68000 CFG before hashing: conditional branches follow both edges, BSR/JSR resume at fallthrough, and RTS/RTE/JMP or the next known entry ends traversal. Incomplete CFG bodies are not hashed or deduplicated and rank below complete bodies. This static boundary evidence still does not establish authorship.
 
+## Current handoff checkpoint â€” 2026-12-01
+
+191 authored matches = one 734-byte historical pilot + 190 enrolled assembly_units (16,226 bytes), totaling 16,960 authored bytes. The fresh static gate verifies all 191 ranges and preserves 190,412,224 non-target ISO bytes; canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Current gate_receipt.json SHA-256 `f315ac8c31a4cba0bbe6d50e4b33dbd23d0fe4a5a8eafbfd547c0f5f78de4fc9`.
+
+Latest ten units, all covered by that current receipt:
+
+| File | Start | End exclusive | Bytes | Maintained source |
+|---|---:|---:|---:|---|
+| COM_68.P | 0x21CA | 0x21F6 | 44 | [com_68_stream_state_setup_21ca.asm](../src/units/com_68_stream_state_setup_21ca.asm) |
+| COM_68.P | 0x5166 | 0x517C | 22 | [com_68_record_cell_clear_5166.asm](../src/units/com_68_record_cell_clear_5166.asm) |
+| COM_68.P | 0x517C | 0x5196 | 26 | [com_68_record_cell_assign_517c.asm](../src/units/com_68_record_cell_assign_517c.asm) |
+| COM_68.P | 0x5196 | 0x51B4 | 30 | [com_68_record_cell_assign_if_empty_5196.asm](../src/units/com_68_record_cell_assign_if_empty_5196.asm) |
+| COM_68.P | 0x5A8A | 0x5AA8 | 30 | [com_68_record_context_capture_5a8a.asm](../src/units/com_68_record_context_capture_5a8a.asm) |
+| COM_68.P | 0xA03A | 0xA05C | 34 | [com_68_related_record_position_a03a.asm](../src/units/com_68_related_record_position_a03a.asm) |
+| COM_68.P | 0x8EAC | 0x8ED0 | 36 | [com_68_record_cell_address_8eac.asm](../src/units/com_68_record_cell_address_8eac.asm) |
+| COM_68.P | 0x711E | 0x7146 | 40 | [com_68_record_value_dispatch_711e.asm](../src/units/com_68_record_value_dispatch_711e.asm) |
+| COM_68.P | 0xACCE | 0xACFA | 44 | [com_68_record_value_pair_sum_acce.asm](../src/units/com_68_record_value_pair_sum_acce.asm) |
+| COM_68.P | 0xA6DA | 0xA710 | 54 | [com_68_first_category_value_a6da.asm](../src/units/com_68_first_category_value_a6da.asm) |
+
+Game-specific ownership remains inferred. Field/helper/supplier meanings and runtime execution of later units remain unknown; historical pilot traces do not bind this current receipt. The game-authored denominator remains UNKNOWN. Preserve MSCDM.BIN, MSCDS.BIN and Tier 3 shared/templates. SRUN_A.P +0x6D76 specifically retains unknown caller root, field/helper/resource meanings and runtime.
+
+The dated sections below retain historical acceptance counts and receipt hashes; those are not current gate claims. Queue expansion is paused.
+
 ## 2026-11-29 uniqueness sweep
 
 All 21 post-pilot authored ranges were rechecked against the 46 hash-verified executable-bearing files, including the two suspected-vendor modules in comparison-only mode. Each complete exact byte slice occurred once, and each complete aligned mnemonic/size sequence occurred once in the conservative even-offset index. This supports the uniqueness criterion used for those 16 enrollments; it does not establish that every unclassified range is game-authored or identify a vendor boundary. Suspected vendor and shared-template bytes remain preserved and are not reconstructed.
 
 The maintained source at `src/pilot/srun_a_controller.asm` produces exactly 734 bytes: 620 wholly decoded instruction bytes and 114 labeled data bytes. `python -m tools.baseline build-pilot` checks the pinned assembler and layout first, then separately compares the output with the canonical ISO slice and reports the first differing file offset and bytes on failure.
 
-`python -m tools.baseline gate --static` fresh-builds that source and every enrolled `assembly_units` range, replaces only those disc bytes, copies the three companion files unchanged, and verifies the complete inventory/layout plus every non-target ISO byte. With pilot plus twenty-one units the authored coverage is 3,018 bytes, 190,426,166 non-target ISO bytes remain verified, and the resulting ISO SHA-256 is still the canonical `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2` (current static gate receipt `d973872619c7cc6c175a65d3cf5beaecffaa78a373424ba5725f8ab12bf7d06d`). This is static proof; the separate bounded Sub-CPU trace below covers the SRUN_S entry and two hot routines, not every later unit.
+`python -m tools.baseline gate --static` fresh-builds that source and every enrolled `assembly_units` range, replaces only those disc bytes, copies the three companion files unchanged, and verifies the complete inventory/layout plus every non-target ISO byte. With pilot plus twenty-one units the authored coverage is 3,018 bytes, 190,426,166 non-target ISO bytes remain verified, and the resulting ISO SHA-256 is still the canonical `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2` (historical static gate receipt `d973872619c7cc6c175a65d3cf5beaecffaa78a373424ba5725f8ab12bf7d06d`). This is static proof; the separate bounded Sub-CPU trace below covers the SRUN_S entry and two hot routines, not every later unit.
 
 `SRUN_M.PRG +0x0310` [0x310,0x348) was accepted because both its 56 exact bytes and its complete 16-instruction mnemonic/size sequence occur only there among the 44 game-candidate files. It zeroes `$00FFBD00` (0x300 words), `$00FFC300` (0x680 words), and `$00200000` (0x20 longwords), then returns; the matched startup initializer calls it at `+0x23C`. Exact bytes alone are not sufficient for enrollment: several SRUN_A.P table handlers are exact-unique but their instruction sequences recur in the COM overlays and are parked.
 

@@ -8,7 +8,7 @@ This repository tracks a native-Windows, source-first reconstruction of the Japa
 
 VERIFIED: reference filenames, sizes, hashes, MODE1/2048 geometry, WAV parameters, CUE layout, filesystem-declared sector count, 450 zero-sector tail, deterministic 1,211-file inventory, exact ignored extraction, pinned tools, the authored 734-byte pilot assembly match, and static rebuilt-disc identity are machine-checkable.
 
-The full natural gate reproduced the canonical ISO and observed execution of the 734-byte pilot. Execution coverage of the five later functions remains open. Start each session with the [tracked agent instructions](AGENTS.md) and the [documentation index](agent.md).
+The current static checkpoint verifies 191 authored ranges (one 734-byte pilot plus 190 enrolled assembly units), totaling 16,960 bytes. Historical natural-gate evidence observed pilot execution; later-function runtime coverage and qualification against the current static receipt remain open. Queue expansion is paused; see docs/HANDOFF.md for the exact next unclaimed candidate. Start each session with the [tracked agent instructions](AGENTS.md) and the [documentation index](agent.md).
 
 ## Local setup
 
