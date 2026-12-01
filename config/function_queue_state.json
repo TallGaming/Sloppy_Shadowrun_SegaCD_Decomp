@@ -39331,6 +39331,37 @@
       "toolchain": "Ghidra 12.2 schema-2; Capstone 5.0.7 strict M68000; pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt",
       "worker_authorization": "2026-12-01 user explicitly authorizes current session as gpt-6.1-sol low for autonomous loop to 191 matches; identity supplied by user, not independently exposed; retain scheduled attempt cap"
     },
+    "COM_68.P:[0xACCE,extent-pending)": {
+      "approach": "Verify the complete CFG, incoming XREFs and caller roots; inspect local state/table/resource flow before inferring ownership; reproduce readable assembly with pinned vasm, verify exact bytes and corpus uniqueness, enroll and pass the canonical static gate.",
+      "at": "2026-12-01T18:35:00-05:00",
+      "attempt_id": "20261201-com-68-acce-codex-01",
+      "baseline_receipt_sha256": "caf7085b0e236e5029f3ff099c9e7ca728b7b385fbf094da378eba63cf67e76a",
+      "canonical_target_sha256": "0bf28362bab40f5558b21a329b2702e238af8daf22aede69dfcfd1c3588dc2cc",
+      "claimed_at": "2026-12-01T18:33:21-05:00",
+      "dedup_key": "a5fd25dd6280cb4c08144085a65bdcff04e9e1ae7fcf261252bbf2ad770263f4",
+      "event": "CLOSE",
+      "evidence": "Complete 44-byte Tier 1 body [0xACCE,0xACFA), runtime [0xFFACCE,0xFFACFA), SHA-256 0bf28362bab40f5558b21a329b2702e238af8daf22aede69dfcfd1c3588dc2cc; 11 strict M68000 instructions. One contiguous eleven-instruction Ghidra body ends RTS +0xACF8 before next entry +0xACFA. Independent BSR +0x4BF4 and conditional BEQ.W +0x5C52 are decoded, with the jump distinguished from a call. Direct caller is in +0x4A92, selected by verified table pointer +0x44CE and indexed dispatcher +0x44B0/+0x44B8/+0x44BC; it loads captured record pointer 0x21ABDA into A1 immediately before BSR +0x4BF4. Alternate dispatcher +0x5C26 tail-branches here for local mode word 0x21ABEC=4. The routine forms a signed word index from word 0x21AAE4+0x67, zero-extends the selected record byte into D0.w and record byte +0x73 into D1.w, publishes them to 0x21ABFC/FE, and publishes their word sum to 0x21ABFA. The same selector word controls related-record constructors at +0x9FA0; record +0x73 is explicitly copied to scratch and back by the reviewed editable-state transaction +0x6FD2/+0x70C8. Decoded consumers load total 0x21ABFA in local paths +0x5802/+0x5854 and compare/subtract component 0x21ABFC at +0x59B2/+0x59BC. These integral mode/record/value dependencies support inferred game-specific ownership; exact value, helper/supplier meanings and runtime remain unknown. All callers, sibling calculations, tables and data remain preserved. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 44 bytes. Exact bytes occur 1 time(s) in 1 file(s); complete aligned signature occurs 1 time(s) in 1 file(s) across 46 hash-verified executable files. Static gate passed 189 manifest assembly units plus the historical pilot = 190 authored matches/ranges, 16,906 authored bytes, preserving 190,412,278 non-target bytes and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 7a8a6c6f1d02cd66b79f750ffbf17c702abcf8d820cbfb8eeaaee1b8851571b1. Source src/units/com_68_record_value_pair_sum_acce.asm.",
+      "evidence_digest": "6059aa9b7ad6c482eb533c87f9ea47f359a4a7bd21ca97a6536e74ca02bf5ad7",
+      "function_id": "COM_68.P:[0xACCE,extent-pending)",
+      "hypothesis": "COM_68.P-acce-local-state-flow-v1",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "low (user-specified)",
+        "model": "gpt-6.1-sol (user-specified session identity)"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "7a8a6c6f1d02cd66b79f750ffbf17c702abcf8d820cbfb8eeaaee1b8851571b1",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Ghidra 12.2 schema-2; Capstone 5.0.7 strict M68000; pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-12-01 user explicitly authorizes current session as gpt-6.1-sol low for autonomous loop to 191 matches; identity supplied by user, not independently exposed; retain scheduled attempt cap"
+    },
     "COM_68.P:[0xD60,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
       "at": "2026-11-30T10:18:35-05:00",

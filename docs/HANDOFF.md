@@ -2,13 +2,13 @@
 
 ## Current checkpoint
 
-As of 2026-12-01, there are **189 total authored matches**: the historical 734-byte pilot plus 188 post-pilot units. Authored coverage is 16,862 bytes.
+As of 2026-12-01, there are **190 total authored matches**: the historical 734-byte pilot plus 189 post-pilot units. Authored coverage is 16,906 bytes.
 
-The static whole-disc gate passed for 189 assembled ranges including the pilot (188 manifest assembly units), preserving 190,412,322 non-target bytes and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Receipt SHA-256: caf7085b0e236e5029f3ff099c9e7ca728b7b385fbf094da378eba63cf67e76a. Runtime execution remains unobserved.
+The static whole-disc gate passed for 190 assembled ranges including the pilot (189 manifest assembly units), preserving 190,412,278 non-target bytes and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Receipt SHA-256: 7a8a6c6f1d02cd66b79f750ffbf17c702abcf8d820cbfb8eeaaee1b8851571b1. Runtime execution remains unobserved.
 
-The candidate inventory has 21,466 entries. The authoritative shared queue and canonical effective state agree at 1,654 closed identities (1,369 DEDUP_SKIPPED, 182 MATCH, 76 BLOCKED, 27 PARTIAL), with 0 active claims. Six earliest assembly units predate queue claims; 182 queue MATCH closures plus those six units account for 188 post-pilot units. These counts do not establish a game-authored denominator. The census remains 21,479 strict-valid Ghidra entries; denominator UNKNOWN.
+The candidate inventory has 21,465 entries. The authoritative shared queue and canonical effective state agree at 1,655 closed identities (1,369 DEDUP_SKIPPED, 183 MATCH, 76 BLOCKED, 27 PARTIAL), with 0 active claims. Six earliest assembly units predate queue claims; 183 queue MATCH closures plus those six units account for 189 post-pilot units. These counts do not establish a game-authored denominator. The census remains 21,479 strict-valid Ghidra entries; denominator UNKNOWN.
 
-Latest match: COM_68.P +0x711E is a matched 40-byte Tier 1 record-value presentation dispatcher. The local editable-state transaction copies record +0x6F..+0x75 to scratch and can write it back; this entry selects additional groups using byte +0x40. Ownership is inferred; field/helper/supplier meanings and runtime remain unknown.
+Latest match: COM_68.P +0xACCE is a matched 44-byte Tier 1 record-value pair/sum routine. It publishes an indexed record byte and byte +0x73 separately, then their word sum, for local mode-dispatched state paths. Ownership is inferred; value/helper/supplier meanings and runtime remain unknown.
 
 Tier 3 multi-overlay templates and suspected vendor modules `MSCDM.BIN`/`MSCDS.BIN` remain preserved. `COM_50.P +0x122` remains BLOCKED with no new supplier evidence. Runtime receipt publication remains open because the previous runtime receipt does not bind the latest static receipt. The total authored-function denominator remains unknown.
 

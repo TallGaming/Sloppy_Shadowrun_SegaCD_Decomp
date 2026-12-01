@@ -1322,6 +1322,13 @@
       "file": "COM_68.P",
       "start": "0x711e",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0xacfa",
+      "evidence": "src/units/com_68_record_value_pair_sum_acce.asm",
+      "file": "COM_68.P",
+      "start": "0xacce",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -1885,8 +1892,8 @@
       "files": 44,
       "function_entries": 21479,
       "merged_existing_candidates": 854,
-      "new_queue_candidates": 20447,
-      "skipped_accepted_overlap": 178
+      "new_queue_candidates": 20446,
+      "skipped_accepted_overlap": 179
     },
     "indexed_dispatch_sites": [],
     "new_gap_candidates": 9,
@@ -333044,24 +333051,6 @@
       },
       "kind": "ghidra_function",
       "offset": "0xAC64",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0xACCE,0xACFA); incoming XREFs=2; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "COM_68.P",
-      "first_instruction": "move.w",
-      "ghidra": {
-        "file_end": "0xACFA",
-        "function_name": "FUN_00ffacce",
-        "incoming_xref_count": 2,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0xACCE",
       "ownership": "unknown",
       "priority": 60
     },

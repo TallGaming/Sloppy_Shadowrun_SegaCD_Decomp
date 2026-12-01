@@ -1,0 +1,15 @@
+{
+  "attempt_id": "20261201-com-68-acce-codex-01",
+  "authored_bytes": 16906,
+  "authored_matches": 190,
+  "effective_queue_parity": true,
+  "elapsed_wall_seconds": 99.0,
+  "exact_attempt_events_replayed": true,
+  "function_id": "COM_68.P:[0xACCE,extent-pending)",
+  "gate_receipt_sha256": "7a8a6c6f1d02cd66b79f750ffbf17c702abcf8d820cbfb8eeaaee1b8851571b1",
+  "proof": "Complete 44-byte Tier 1 body [0xACCE,0xACFA), runtime [0xFFACCE,0xFFACFA), SHA-256 0bf28362bab40f5558b21a329b2702e238af8daf22aede69dfcfd1c3588dc2cc; 11 strict M68000 instructions. One contiguous eleven-instruction Ghidra body ends RTS +0xACF8 before next entry +0xACFA. Independent BSR +0x4BF4 and conditional BEQ.W +0x5C52 are decoded, with the jump distinguished from a call. Direct caller is in +0x4A92, selected by verified table pointer +0x44CE and indexed dispatcher +0x44B0/+0x44B8/+0x44BC; it loads captured record pointer 0x21ABDA into A1 immediately before BSR +0x4BF4. Alternate dispatcher +0x5C26 tail-branches here for local mode word 0x21ABEC=4. The routine forms a signed word index from word 0x21AAE4+0x67, zero-extends the selected record byte into D0.w and record byte +0x73 into D1.w, publishes them to 0x21ABFC/FE, and publishes their word sum to 0x21ABFA. The same selector word controls related-record constructors at +0x9FA0; record +0x73 is explicitly copied to scratch and back by the reviewed editable-state transaction +0x6FD2/+0x70C8. Decoded consumers load total 0x21ABFA in local paths +0x5802/+0x5854 and compare/subtract component 0x21ABFC at +0x59B2/+0x59BC. These integral mode/record/value dependencies support inferred game-specific ownership; exact value, helper/supplier meanings and runtime remain unknown. All callers, sibling calculations, tables and data remain preserved. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 44 bytes. Exact bytes occur 1 time(s) in 1 file(s); complete aligned signature occurs 1 time(s) in 1 file(s) across 46 hash-verified executable files.",
+  "runtime": "unobserved",
+  "source_sha256": "a8875b3ada762747525de24bf894f9cd6c01929c0d5b32ad3d29c18511daca5c",
+  "summary": "COM_68.P +0xACCE is a matched 44-byte Tier 1 record-value pair/sum routine. It publishes an indexed record byte and byte +0x73 separately, then their word sum, for local mode-dispatched state paths. Ownership is inferred; value/helper/supplier meanings and runtime remain unknown.",
+  "unit_id": "com-68-record-value-pair-sum-acce"
+}
