@@ -1266,6 +1266,13 @@
       "file": "COM_67.P",
       "start": "0xa50a",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x21f6",
+      "evidence": "src/units/com_68_stream_state_setup_21ca.asm",
+      "file": "COM_68.P",
+      "start": "0x21ca",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -1829,8 +1836,8 @@
       "files": 44,
       "function_entries": 21479,
       "merged_existing_candidates": 854,
-      "new_queue_candidates": 20455,
-      "skipped_accepted_overlap": 170
+      "new_queue_candidates": 20454,
+      "skipped_accepted_overlap": 171
     },
     "indexed_dispatch_sites": [],
     "new_gap_candidates": 9,
@@ -3836,7 +3843,7 @@
       }
     ],
     "schema_version": 1,
-    "validated_pointer_targets": 6050
+    "validated_pointer_targets": 6049
   },
   "limitations": [
     "Discovery v6 code-gap candidates require explicit incoming direct-call XREFs or validated pointer/jump-table roots and must not overlap any Ghidra function body",
@@ -326587,33 +326594,12 @@
     },
     {
       "evidence": [
-        "Ghidra function span [0x21AC,0x21F6); incoming XREFs=0; switch/jump-table reach=yes; heuristic discovery only, verify CFG boundary and ownership",
         "validated 32-bit runtime pointer table COM_68.P:[0x161E,0x17EE) entry 37/116; target CFG [0x21AC,0x21CA)"
       ],
       "file": "COM_68.P",
       "first_instruction": "move.l",
-      "ghidra": {
-        "file_end": "0x21F6",
-        "function_name": "FUN_00ff21ac",
-        "incoming_xref_count": 0,
-        "reached_via_switch_or_jump_table": true,
-        "switch_or_jump_table_evidence": [
-          "pointer_table_file_offset=0x16B2"
-        ]
-      },
-      "kind": "ghidra_function",
-      "offset": "0x21AC",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "validated 32-bit runtime pointer table COM_68.P:[0x161E,0x17EE) entry 106/116; target CFG [0x21CA,0x21F6)"
-      ],
-      "file": "COM_68.P",
-      "first_instruction": "movea.l",
       "kind": "indirect_table_target",
-      "offset": "0x21CA",
+      "offset": "0x21AC",
       "ownership": "unknown",
       "priority": 60
     },

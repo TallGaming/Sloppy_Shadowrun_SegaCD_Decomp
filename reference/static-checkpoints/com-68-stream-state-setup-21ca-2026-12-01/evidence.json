@@ -1,0 +1,15 @@
+{
+  "attempt_id": "20261201-com-68-21ca-codex-01",
+  "authored_bytes": 16644,
+  "authored_matches": 182,
+  "effective_queue_parity": true,
+  "elapsed_wall_seconds": 131.0,
+  "exact_attempt_events_replayed": true,
+  "function_id": "COM_68.P:[0x21CA,extent-pending)",
+  "gate_receipt_sha256": "73a1752867ae5eeaceb3ce2fc2d3268f38bca87738ccd44cd549927801c2cad2",
+  "proof": "Complete 44-byte Tier 1 body [0x21CA,0x21F6), runtime [0xFF21CA,0xFF21F6), SHA-256 34cbecd5cdf773681537d912895acd631cd14f1070b871059f925d4bc7b67c59; 10 strict M68000 instructions. Independent entry: canonical pointer at +0x17C6 equals 0xFF21CA, slot 106 of 116 in [0x161E,0x17EE). Dispatcher +0x15FC loads the stream pointer, reads command words into D1/D0, stores the advanced pointer, scales D1 by four and loads/calls the selected target at +0x160E/+0x1612. Ghidra includes this suffix in the body starting +0x21AC, but the independent pointer root supports the smaller entry; both paths end at independently called next entry +0x21F6, preserved outside this unit. D0.w zero advances A0 by six without updating the stored stream pointer and branches to +0x21F6. Nonzero stores D0.w to 0x21ABA2, then three stream words to 0x21ABA4/0x21AB9E/0x21ABA0 and stores A0 to 0xFFC40C before falling through. The rooted record-loader path +0x2C3E..+0x2C74 supplies these same state words from bytes 0xFFC012..0xFFC015 and calls +0x21F6; independent local entry +0x8382 also populates them and tail-branches there. This command/record/state flow supports inferred game-specific ownership, not supplier proof; field/helper/supplier meanings and runtime remain unknown. The surrounding entry, continuation, table, helpers and data remain preserved. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 44 bytes. Exact bytes occur 1 time(s) in 1 file(s); complete aligned signature occurs 1 time(s) in 1 file(s) across 46 hash-verified executable files.",
+  "runtime": "unobserved",
+  "source_sha256": "27bf0b9d3c811065349da08956496e7570df777b93cad942a2e80aa989628b24",
+  "summary": "COM_68.P +0x21CA is a matched 44-byte Tier 1 stream-state command entry. Its verified dispatcher selects table slot 106; it transfers stream words into local state and continues at preserved +0x21F6. Ownership is inferred; field/helper/supplier meanings and runtime remain unknown.",
+  "unit_id": "com-68-stream-state-setup-21ca"
+}
