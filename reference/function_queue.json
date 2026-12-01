@@ -1203,6 +1203,13 @@
       "file": "COM_33.P",
       "start": "0xa4e2",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0xa536",
+      "evidence": "src/units/com_34_stream_record_publish_setup_a4f2.asm",
+      "file": "COM_34.P",
+      "start": "0xa4f2",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -1766,8 +1773,8 @@
       "files": 44,
       "function_entries": 21479,
       "merged_existing_candidates": 854,
-      "new_queue_candidates": 20464,
-      "skipped_accepted_overlap": 161
+      "new_queue_candidates": 20463,
+      "skipped_accepted_overlap": 162
     },
     "indexed_dispatch_sites": [],
     "new_gap_candidates": 9,
@@ -3773,7 +3780,7 @@
       }
     ],
     "schema_version": 1,
-    "validated_pointer_targets": 6061
+    "validated_pointer_targets": 6060
   },
   "limitations": [
     "Discovery v6 code-gap candidates require explicit incoming direct-call XREFs or validated pointer/jump-table roots and must not overlap any Ghidra function body",
@@ -146257,27 +146264,6 @@
       },
       "kind": "ghidra_function",
       "offset": "0xA362",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0xA4F2,0xA536); incoming XREFs=0; switch/jump-table reach=yes; heuristic discovery only, verify CFG boundary and ownership",
-        "validated 32-bit runtime pointer table COM_34.P:[0xA4BA,0xA4E2) entry 8/10; target CFG [0xA4F2,0xA536)"
-      ],
-      "file": "COM_34.P",
-      "first_instruction": "lea.l",
-      "ghidra": {
-        "file_end": "0xA536",
-        "function_name": "FUN_00ffa4f2",
-        "incoming_xref_count": 0,
-        "reached_via_switch_or_jump_table": true,
-        "switch_or_jump_table_evidence": [
-          "pointer_table_file_offset=0xA4DA"
-        ]
-      },
-      "kind": "ghidra_function",
-      "offset": "0xA4F2",
       "ownership": "unknown",
       "priority": 60
     },

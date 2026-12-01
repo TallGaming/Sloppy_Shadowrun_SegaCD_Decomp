@@ -8,13 +8,13 @@ For the game-function total and coverage denominator, follow the [function censu
 
 ## Current matching checkpoint
 
-There are **172 total authored matches**: the historical 734-byte pilot plus 171 post-pilot units. Total authored coverage is 16,014 bytes.
+There are **173 total authored matches**: the historical 734-byte pilot plus 172 post-pilot units. Total authored coverage is 16,082 bytes.
 
-The static whole-disc gate passed for 172 assembled ranges including the pilot (171 manifest assembly units), preserving 190,413,170 non-target bytes and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Receipt SHA-256: 31c4ceeb38fb7d47aa1fc388e124b01fce07edcfcdaefa31822cf1743c5b7ef1. Runtime execution remains unobserved.
+The static whole-disc gate passed for 173 assembled ranges including the pilot (172 manifest assembly units), preserving 190,413,102 non-target bytes and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Receipt SHA-256: a865ed4a383e3bcfa163185d21817647163a1cd3cbaa0ec9bafc6749d9594e90. Runtime execution remains unobserved.
 
 Latest accepted Tier 1 additions include SRUN_A.P +0x7DB4 (14 bytes), +0x7AC8 (16 bytes), +0x564A (20 bytes), +0x5CAE (26 bytes), +0x7A14 (26 bytes), +0x132A (28 bytes), +0x7D98 (28 bytes), +0x0E68 (36 bytes), +0x0E8C (36 bytes), +0x6D52 (36 bytes), +0x799A (36 bytes), +0x701E (52 bytes), +0x7E1E (52 bytes), +0x73CA (54 bytes), +0x7E62 (58 bytes), +0x6440 (62 bytes), +0x7826 (62 bytes), +0x70B8 (66 bytes), +0x7D22 (66 bytes), +0x0EB0 (68 bytes), +0x5172 (68 bytes), +0x7542 (74 bytes), +0x7052 (82 bytes), +0x7944 (86 bytes), +0xA350 (86 bytes), +0x765A (88 bytes), and +0x6D76 (90 bytes). Exact spans, caller evidence, uniqueness checks, caveats, and gate receipts are recorded in the dated ledger and matching notes; ownership remains an evidence-based inference, and shared helper bodies remain preserved.
 
-The candidate inventory has 21,483 entries. The authoritative shared queue and canonical effective state agree at 1,630 closed identities (1,369 DEDUP_SKIPPED, 165 MATCH, 69 BLOCKED, 27 PARTIAL), with 0 active claims. Six earliest assembly units predate queue claims; 165 queue MATCH closures plus those six units account for 171 post-pilot units. These counts do not establish a game-authored denominator.
+The candidate inventory has 21,482 entries. The authoritative shared queue and canonical effective state agree at 1,631 closed identities (1,369 DEDUP_SKIPPED, 166 MATCH, 69 BLOCKED, 27 PARTIAL), with 0 active claims. Six earliest assembly units predate queue claims; 166 queue MATCH closures plus those six units account for 172 post-pilot units. These counts do not establish a game-authored denominator.
 
 Tier 3 multi-overlay templates remain preserved unless materially new supplier/provenance evidence emerges. MSCDM.BIN and MSCDS.BIN remain comparison-only. COM_50.P +0x122 stays BLOCKED at zero parks; no template source reconstruction is authorized.
 
@@ -102,10 +102,13 @@ COM_32.P +0xA558 is a matched 48-byte Tier 1 local sequence-task setup, entry 9 
 
 COM_33.P +0xA4E2 is a matched 48-byte Tier 1 flagged-record setup, table entry 6 consumed at +0x8A78. It registers preserved callback +0xA512, initializes two record fields with local payload +0xA534 and sets 0xFFCEB2. Its callback tests that flag before changing record state/continuation. Ownership is inferred; full flag lifecycle, payload/field/helper/event meanings and runtime remain unknown. See [matching notes](docs/MATCHING.md).
 
+COM_34.P +0xA4F2 is a matched 68-byte Tier 1 stream-record publish setup, table entry 8 consumed at +0x8A78. It registers preserved callback +0xB5F8, initializes local payload/continuation pointers, calls the stream selector, increments 0xFFCEB1 and publishes record byte +0x01 at 0xFFCFE0. Ownership is inferred; field/payload/helper/event meanings and runtime remain unknown. See [matching notes](docs/MATCHING.md).
+
 ## Verified functions since the pilot
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_34.P +0xA4F2 | 68 | [com_34_stream_record_publish_setup_a4f2](src/units/com_34_stream_record_publish_setup_a4f2.asm) |
 | main 68000 | COM_33.P +0xA4E2 | 48 | [com_33_flagged_record_setup_a4e2](src/units/com_33_flagged_record_setup_a4e2.asm) |
 | main 68000 | COM_32.P +0xA558 | 48 | [com_32_local_sequence_task_setup_a558](src/units/com_32_local_sequence_task_setup_a558.asm) |
 | main 68000 | COM_31.P +0xA56C | 56 | [com_31_record_table_selection_a56c](src/units/com_31_record_table_selection_a56c.asm) |

@@ -1,0 +1,15 @@
+{
+  "attempt_id": "20261201-com-34-a4f2-codex-01",
+  "authored_bytes": 16082,
+  "authored_matches": 173,
+  "effective_queue_parity": true,
+  "elapsed_wall_seconds": 164.0,
+  "exact_attempt_events_replayed": true,
+  "function_id": "COM_34.P:[0xA4F2,extent-pending)",
+  "gate_receipt_sha256": "a865ed4a383e3bcfa163185d21817647163a1cd3cbaa0ec9bafc6749d9594e90",
+  "proof": "Complete 68-byte Tier 1 body [0xA4F2,0xA536), runtime [0xFFA4F2,0xFFA536), SHA-256 d7f499f7088d92db19965c3405182bcb791a6075642687810c53a475501e3b73; 14 strict M68000 instructions in one contiguous Ghidra body ending RTS; no raw direct BSR caller found. Canonical pointer +0xA4DA equals 0x00FFA4F2, entry 8 of ten in [0xA4BA,0xA4E2). Verified consumer +0x8A5C reads byte +0x01(A2) into cleared D1.w, checks FF, scales by four, loads the table-selected A3 at +0x8A74 and JSRs (A3) at +0x8A78 before advancing A2 by 0x39. This setup registers preserved callback +0xB5F8 through +0x3BE8, uses returned A1 as A0, calls +0x43AC, writes record word +0x22=0x0100 and pointer +0x34=0xFF9EFC, calls +0x4E6A, installs continuation +0x1A=0xFFB326, clears D0.w and loads low byte from record +0x4E, then calls +0xB5DC, increments byte 0xFFCEB1 and publishes record byte +0x01 at 0xFFCFE0. Preserved +0xB5DC scales D0.w by four, reads indexed longword through 0xFFCE9E into record +0x1E, clears word +0x2A and copies byte +0x59 to +0x2D. Callback +0xB5F8 reads the indexed word stream through +0x1E/+0x2A; reviewed exits +0xB6C2/+0xB6CE decrement 0xFFCEB1 and +0xB6C8 reads the +0x1A continuation. This local dispatch/record/stream/counter/publication path supports inferred game-specific ownership; field/payload/helper/event meanings and runtime remain unknown. Every helper, callback, continuation, table and payload byte is preserved. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 68 bytes; exact bytes and complete aligned signature each occur once across 46 hash-verified executable files.",
+  "runtime": "unobserved",
+  "source_sha256": "f9e8d131512b9a08bbc03e31c707db7864d9b27a868b1a42aa73ef706ee78165",
+  "summary": "COM_34.P +0xA4F2 is a matched 68-byte Tier 1 stream-record publish setup, table entry 8 consumed at +0x8A78. It registers preserved callback +0xB5F8, initializes local payload/continuation pointers, calls the stream selector, increments 0xFFCEB1 and publishes record byte +0x01 at 0xFFCFE0. Ownership is inferred; field/payload/helper/event meanings and runtime remain unknown.",
+  "unit_id": "com-34-stream-record-publish-setup-a4f2"
+}
