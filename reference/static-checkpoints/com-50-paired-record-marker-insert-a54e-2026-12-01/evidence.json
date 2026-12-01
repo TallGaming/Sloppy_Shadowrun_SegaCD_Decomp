@@ -1,0 +1,15 @@
+{
+  "attempt_id": "20261201-com-50-a54e-codex-01",
+  "authored_bytes": 16288,
+  "authored_matches": 176,
+  "effective_queue_parity": true,
+  "elapsed_wall_seconds": 179.0,
+  "exact_attempt_events_replayed": true,
+  "function_id": "COM_50.P:[0xA54E,extent-pending)",
+  "gate_receipt_sha256": "7881c95e3ad61d1f7b739d545d7fdb2759916a89636d9dace6fa56f70f04c5c8",
+  "proof": "Complete 50-byte Tier 1 body [0xA54E,0xA580), runtime [0xFFA54E,0xFFA580), SHA-256 04961eb10d371795e454eeaaff0b29c2c640629dc28f1d37134a4e4b6942b86c; 16 strict M68000 instructions. One contiguous Ghidra body has two internal BEQ/DBRA paths and three RTS exits, with no raw direct BSR caller found. Canonical pointer +0xA4FA equals 0x00FFA54E, entry 17 of eighteen in [0xA4B6,0xA4FE). Verified consumer +0x1BF8 scales D0.w by four, loads table-selected A2 and JMPs (A2) at +0x1C04. The +0x1C06 path uses the same table, consumes a longword through 0xFFC40C, advances the cursor and JMPs (A2) at +0x1C20. The handler starts A1 at 0xFFC0E4 and D6.w at 18, tests first bytes of four-byte entries and writes longword 0x110000FF at the first free entry. It advances A1 and searches again using unchanged D6, writing 0x130000FF on a second free entry. The first search checks at most nineteen entries; preserving the unchanged counter means the second search can inspect one entry beyond the first search range. Actual list capacity and consumer semantics are not established; no bounds behavior was simplified. Script-table activation and these specialized paired local RAM writes support inferred game-specific ownership; marker/record/consumer meanings and runtime remain unknown. Input table, neighboring bytes and the unrelated COM_50 rendering/template blockers remain preserved. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 50 bytes. Exact bytes occur 1 time(s) in 1 file(s); complete aligned signature occurs 1 time(s) in 1 file(s) across 46 hash-verified executable files.",
+  "runtime": "unobserved",
+  "source_sha256": "1d9b3acec157e3eeece83580b68c212ef5aee0bc15fa025caee1fb417b11e810",
+  "summary": "COM_50.P +0xA54E is a matched 50-byte Tier 1 paired record-marker insertion, table entry 17 consumed at +0x1BF8/+0x1C06. It searches four-byte records at 0xFFC0E4, writes 0x110000FF and then 0x130000FF into zero-first-byte slots, and reuses D6 unchanged between searches. Ownership is inferred; list capacity, marker/record/consumer meanings and runtime remain unknown.",
+  "unit_id": "com-50-paired-record-marker-insert-a54e"
+}
