@@ -1329,6 +1329,13 @@
       "file": "COM_68.P",
       "start": "0xacce",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0xa710",
+      "evidence": "src/units/com_68_first_category_value_a6da.asm",
+      "file": "COM_68.P",
+      "start": "0xa6da",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -1892,8 +1899,8 @@
       "files": 44,
       "function_entries": 21479,
       "merged_existing_candidates": 854,
-      "new_queue_candidates": 20446,
-      "skipped_accepted_overlap": 179
+      "new_queue_candidates": 20445,
+      "skipped_accepted_overlap": 180
     },
     "indexed_dispatch_sites": [],
     "new_gap_candidates": 9,
@@ -332709,24 +332716,6 @@
       },
       "kind": "ghidra_function",
       "offset": "0xA6BC",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0xA6DA,0xA710); incoming XREFs=1; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "COM_68.P",
-      "first_instruction": "lea.l",
-      "ghidra": {
-        "file_end": "0xA710",
-        "function_name": "FUN_00ffa6da",
-        "incoming_xref_count": 1,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0xA6DA",
       "ownership": "unknown",
       "priority": 60
     },

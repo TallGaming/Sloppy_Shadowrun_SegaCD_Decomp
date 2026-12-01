@@ -1,0 +1,15 @@
+{
+  "attempt_id": "20261201-com-68-a6da-codex-01",
+  "authored_bytes": 16960,
+  "authored_matches": 191,
+  "effective_queue_parity": true,
+  "elapsed_wall_seconds": 117.0,
+  "exact_attempt_events_replayed": true,
+  "function_id": "COM_68.P:[0xA6DA,extent-pending)",
+  "gate_receipt_sha256": "f315ac8c31a4cba0bbe6d50e4b33dbd23d0fe4a5a8eafbfd547c0f5f78de4fc9",
+  "proof": "Complete 54-byte Tier 1 body [0xA6DA,0xA710), runtime [0xFFA6DA,0xFFA710), SHA-256 4dd1a2c26d969e27fa299e0cd35894ee8f3ae1eb1ba1f3a2c93d7b3180b82fc4; 17 strict M68000 instructions. Seventeen strict instructions form one contiguous Ghidra body [0xA6DA,0xA710) with RTS exits +0xA6FE/+0xA70E and next entry +0xA710. Sole decoded BSR +0xA972 agrees with raw aligned encoding and lies in the +0xA862 branch of local mode dispatcher +0x5BF4, reached for modes 1 or 2 of word 0x21ABEC. Upstream +0x5B62 calls that dispatcher at +0x5B7E; callers +0x4800/+0x4934/+0x4A92 have verified indexed-table roots at +0x44C6/+0x44CA/+0x44CE. The routine loads ID-list base 0x21AD8E into A2, count six into D6 for seven DBRA iterations and pointer 0x21AB92 into A3. It chooses the first unsigned ID at least 0x0B and below 0x0F, multiplies that ID by 24 and returns byte +0x16 of the indexed table record in D1.w; no match clears D1.w. Partial-register and iterator effects remain exact. Producer +0xA7FE is reached from +0x5AA8 for modes 1/2 after matched context capture +0x5A8A: it processes selected-record byte +0x5A via +0xAE4E then copies four bytes from 0x21AB08, two from 0x21AB10 and one from 0x21AB12 into the seven-byte list at +0xA80A/+0xA814/+0xA81E. Caller +0xA976 stores the returned word to 0xFFCF8A, subtracts it from word 0xFFCF88 at +0xA982 and clamps negative results to zero. This rooted record/ID/table/value flow supports inferred game-specific ownership; category/field/helper/supplier meanings and runtime remain unknown. No producer, caller, shared helper, lookup data or table is reconstructed. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 54 bytes. Exact bytes occur 1 time(s) in 1 file(s); complete aligned signature occurs 1 time(s) in 1 file(s) across 46 hash-verified executable files.",
+  "runtime": "unobserved",
+  "source_sha256": "bfc2b1a79e7f5f26f1d0879eba68182458626afe201298bab563e8509918b669",
+  "summary": "COM_68.P +0xA6DA is a matched 54-byte Tier 1 seven-ID lookup. It returns the +0x16 byte of the first 24-byte table record whose ID is 11..14, for a local mode-specific calculation. Ownership is inferred; category/field/helper/supplier meanings and runtime remain unknown.",
+  "unit_id": "com-68-first-category-value-a6da"
+}
