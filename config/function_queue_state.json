@@ -47932,6 +47932,37 @@
       "toolchain": "Ghidra 12.2 schema-2; Capstone 5.0.7 strict M68000; pinned vasm 1.9a",
       "worker_authorization": "2026-11-29 user authorization: use the current Codex model for remaining bounded matching attempts because GPT-6 Luna is unavailable; record the actual identity; retain 10-minute cap at parks 0-2."
     },
+    "SRUN_A.P:[0xEB0,extent-pending)": {
+      "approach": "Verify the 16-instruction Ghidra CFG and sole direct caller +0x0E58 in matched +0x0E3A; trace the local table +0x17DE, preserved allocator +0x314E and matched +0x0E8C boundary; prove byte/signature uniqueness across 46 verified inputs; reconstruct readable assembly and pass pinned vasm plus the static gate.",
+      "at": "2026-11-30T21:47:58-05:00",
+      "attempt_id": "20261130-srun-a-0eb0-codex-01",
+      "baseline_receipt_sha256": "ac4013d4e6311f4a16a5a82d60e53993b3ee767604ea343b813506d0ba6792da",
+      "canonical_target_sha256": "374091d29f7f52b0915c81351b58f25bb14f84a0016262d397d424e1ff86efa0",
+      "claimed_at": "2026-11-30T21:44:02-05:00",
+      "dedup_key": "769f4182015126cbdee8e843b8244182edad8cb9e655c3a5230fdbf4e2315057",
+      "event": "CLOSE",
+      "evidence": "Exact Tier 1 body [0xEB0,0xEF4), 68 bytes, SHA-256 374091d29f7f52b0915c81351b58f25bb14f84a0016262d397d424e1ff86efa0; 16 strict M68000 instructions ending RTS. Matched +0x0E3A calls it at +0x0E58 for each non-FF buffer byte, passing D0 as byte and D1 as slot index. The routine registers callback +0x0EF4 through preserved allocator +0x314E, stores type 0x0400 and the slot/byte at record offsets +0x48/+0x4A, copies the slot's two-word entry from local table +0x17DE into offsets +0x0A/+0x0E and +0x1E/+0x20, and calls matched +0x0E8C. Exact bytes and aligned signature each occur once across 46 verified executable inputs. Pinned vasm and static whole-disc gate passed; receipt SHA-256 c96970ae130e65eb4dc2220d7da0a2dfe6cf8938b5b56a43c5a4a964485b255f, canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6c0b6cadd90e96b2, 146 assembled ranges including pilot, 145 manifest units, 190415192 non-target bytes. Ownership is inferred from the matched game-local caller/table/transfer path; record/table meanings and runtime remain unknown.",
+      "evidence_digest": "cee2a18e285cd09c759b20e5005ee3a803e306f6182f30fcd636ad7c99589928",
+      "function_id": "SRUN_A.P:[0xEB0,extent-pending)",
+      "hypothesis": "The unique record-setup routine is game-authored: its matched caller supplies a selector, this routine allocates and fills a callback record from a local table, and it calls the matched descriptor-transfer setup.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session-configured",
+        "model": "GPT-6 Codex current session; exact model ID not exposed"
+      },
+      "owner": "Codex lead",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "c96970ae130e65eb4dc2220d7da0a2dfe6cf8938b5b56a43c5a4a964485b255f",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Capstone 5.0.7 strict M68000; pinned vasm 1.9c; canonical static baseline gate",
+      "worker_authorization": "User reply 2026-11-30: use current Codex model because GPT-6 Luna is unavailable"
+    },
     "SRUN_M.PRG:[0x1484,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
       "at": "2026-11-30T10:18:35-05:00",
