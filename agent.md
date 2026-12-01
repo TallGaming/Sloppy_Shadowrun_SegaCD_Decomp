@@ -8,13 +8,13 @@ For the game-function total and coverage denominator, follow the [function censu
 
 ## Current matching checkpoint
 
-There are **187 total authored matches**: the historical 734-byte pilot plus 186 post-pilot units. Total authored coverage is 16,786 bytes.
+There are **188 total authored matches**: the historical 734-byte pilot plus 187 post-pilot units. Total authored coverage is 16,822 bytes.
 
-The static whole-disc gate passed for 187 assembled ranges including the pilot (186 manifest assembly units), preserving 190,412,398 non-target bytes and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Receipt SHA-256: 863c723665830a02c2bdef5b814eaeeed9ad35d9dcd418902a1633218fb27637. Runtime execution remains unobserved.
+The static whole-disc gate passed for 188 assembled ranges including the pilot (187 manifest assembly units), preserving 190,412,362 non-target bytes and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Receipt SHA-256: 6e53f1e56eb5f44fd7f4c5d50aba9702b8b4837cac8cffec76d73c71848b9f48. Runtime execution remains unobserved.
 
 Latest accepted Tier 1 additions include SRUN_A.P +0x7DB4 (14 bytes), +0x7AC8 (16 bytes), +0x564A (20 bytes), +0x5CAE (26 bytes), +0x7A14 (26 bytes), +0x132A (28 bytes), +0x7D98 (28 bytes), +0x0E68 (36 bytes), +0x0E8C (36 bytes), +0x6D52 (36 bytes), +0x799A (36 bytes), +0x701E (52 bytes), +0x7E1E (52 bytes), +0x73CA (54 bytes), +0x7E62 (58 bytes), +0x6440 (62 bytes), +0x7826 (62 bytes), +0x70B8 (66 bytes), +0x7D22 (66 bytes), +0x0EB0 (68 bytes), +0x5172 (68 bytes), +0x7542 (74 bytes), +0x7052 (82 bytes), +0x7944 (86 bytes), +0xA350 (86 bytes), +0x765A (88 bytes), and +0x6D76 (90 bytes). Exact spans, caller evidence, uniqueness checks, caveats, and gate receipts are recorded in the dated ledger and matching notes; ownership remains an evidence-based inference, and shared helper bodies remain preserved.
 
-The candidate inventory has 21,468 entries. The authoritative shared queue and canonical effective state agree at 1,651 closed identities (1,369 DEDUP_SKIPPED, 180 MATCH, 75 BLOCKED, 27 PARTIAL), with 0 active claims. Six earliest assembly units predate queue claims; 180 queue MATCH closures plus those six units account for 186 post-pilot units. These counts do not establish a game-authored denominator.
+The candidate inventory has 21,467 entries. The authoritative shared queue and canonical effective state agree at 1,652 closed identities (1,369 DEDUP_SKIPPED, 181 MATCH, 75 BLOCKED, 27 PARTIAL), with 0 active claims. Six earliest assembly units predate queue claims; 181 queue MATCH closures plus those six units account for 187 post-pilot units. These counts do not establish a game-authored denominator.
 
 Tier 3 multi-overlay templates remain preserved unless materially new supplier/provenance evidence emerges. MSCDM.BIN and MSCDS.BIN remain comparison-only. COM_50.P +0x122 stays BLOCKED at zero parks; no template source reconstruction is authorized.
 
@@ -132,10 +132,13 @@ COM_68.P +0x5A8A is a matched 30-byte Tier 1 record-context capture. Three table
 
 COM_68.P +0xA03A is a matched 34-byte Tier 1 related-record position setup. Two locally dispatched constructors link records and use selected source state plus 0x21ABA0 to initialize two word fields. Ownership is inferred; field/helper/supplier meanings and runtime remain unknown. See [matching notes](docs/MATCHING.md).
 
+COM_68.P +0x8EAC is a matched 36-byte Tier 1 cell-address routine for the local record-association buffer. Its callers validate bounds and interpret the cell high byte against the 0x80-byte record pool; matched clear/assign entries use the same state protocol. Ownership is inferred; field/helper/supplier meanings and runtime remain unknown. See [matching notes](docs/MATCHING.md).
+
 ## Verified functions since the pilot
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_68.P +0x8EAC | 36 | [com_68_record_cell_address_8eac](src/units/com_68_record_cell_address_8eac.asm) |
 | main 68000 | COM_68.P +0xA03A | 34 | [com_68_related_record_position_a03a](src/units/com_68_related_record_position_a03a.asm) |
 | main 68000 | COM_68.P +0x5A8A | 30 | [com_68_record_context_capture_5a8a](src/units/com_68_record_context_capture_5a8a.asm) |
 | main 68000 | COM_68.P +0x5196 | 30 | [com_68_record_cell_assign_if_empty_5196](src/units/com_68_record_cell_assign_if_empty_5196.asm) |

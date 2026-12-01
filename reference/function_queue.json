@@ -1308,6 +1308,13 @@
       "file": "COM_68.P",
       "start": "0xa03a",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x8ed0",
+      "evidence": "src/units/com_68_record_cell_address_8eac.asm",
+      "file": "COM_68.P",
+      "start": "0x8eac",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -1871,8 +1878,8 @@
       "files": 44,
       "function_entries": 21479,
       "merged_existing_candidates": 854,
-      "new_queue_candidates": 20449,
-      "skipped_accepted_overlap": 176
+      "new_queue_candidates": 20448,
+      "skipped_accepted_overlap": 177
     },
     "indexed_dispatch_sites": [],
     "new_gap_candidates": 9,
@@ -331864,24 +331871,6 @@
       },
       "kind": "ghidra_function",
       "offset": "0x8DF6",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0x8EAC,0x8ED0); incoming XREFs=3; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "COM_68.P",
-      "first_instruction": "andi.l",
-      "ghidra": {
-        "file_end": "0x8ED0",
-        "function_name": "FUN_00ff8eac",
-        "incoming_xref_count": 3,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0x8EAC",
       "ownership": "unknown",
       "priority": 60
     },

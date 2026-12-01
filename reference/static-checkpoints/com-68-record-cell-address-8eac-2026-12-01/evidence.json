@@ -1,0 +1,15 @@
+{
+  "attempt_id": "20261201-com-68-8eac-codex-01",
+  "authored_bytes": 16822,
+  "authored_matches": 188,
+  "effective_queue_parity": true,
+  "elapsed_wall_seconds": 97.0,
+  "exact_attempt_events_replayed": true,
+  "function_id": "COM_68.P:[0x8EAC,extent-pending)",
+  "gate_receipt_sha256": "6e53f1e56eb5f44fd7f4c5d50aba9702b8b4837cac8cffec76d73c71848b9f48",
+  "proof": "Complete 36-byte Tier 1 body [0x8EAC,0x8ED0), runtime [0xFF8EAC,0xFF8ED0), SHA-256 58c0ada69d8987c4c15d0f49ca64d25e3fdb1bbdf3ef01ce83bd3844de55bef6; 10 strict M68000 instructions. One contiguous ten-instruction Ghidra body ends RTS +0x8ECE before next entry +0x8ED0. Three decoded BSRs at +0x8D34/+0x8E1E/+0xBBD8 agree with aligned encodings. D0 and D1 are long-masked to their low bytes; word 0x21ABA2 is doubled with word wrap into D2, multiplied unsigned by D1.w, and combined with doubled D0.l. A1 returns base pointer 0xFFCFB6 plus that long offset. Reviewed callers +0x8D04/+0x8DF6/+0xBBAC validate against local bound words 0x21ABA2/A4 then inspect the cell high byte for zero, 0x20 and 0x80 thresholds. +0x8DF6 maps a nonzero small index through unsigned multiply by 0x80 and base 0xFFD000 to a record and inspects +0x47/+0x76. Its caller +0x85D8 selects four-byte direction records at +0x870C from bits of 0xFFC3F8 and adds their offsets to record +0x41/+0x42 before invoking it. +0x8D04 is also rooted through +0x8C0E, which derives an adjacent coordinate from record +0x41 and local direction state. The buffer/stride are the same protocol used by matched +0x5166/+0x517C/+0x5196; matched stream-command +0x21CA and the local record loader supply the bound words. This integral local record/state flow supports inferred game-specific ownership; precise field/helper/supplier meanings and runtime remain unknown. Callers, sibling helper +0x51B4, tables and data remain preserved. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 36 bytes. Exact bytes occur 1 time(s) in 1 file(s); complete aligned signature occurs 1 time(s) in 1 file(s) across 46 hash-verified executable files.",
+  "runtime": "unobserved",
+  "source_sha256": "3768898b17572ee650c162a01d9cf57832a46974534f6b6a9d0316f504982e21",
+  "summary": "COM_68.P +0x8EAC is a matched 36-byte Tier 1 cell-address routine for the local record-association buffer. Its callers validate bounds and interpret the cell high byte against the 0x80-byte record pool; matched clear/assign entries use the same state protocol. Ownership is inferred; field/helper/supplier meanings and runtime remain unknown.",
+  "unit_id": "com-68-record-cell-address-8eac"
+}
