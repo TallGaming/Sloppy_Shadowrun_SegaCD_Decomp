@@ -8,13 +8,13 @@ For the game-function total and coverage denominator, follow the [function censu
 
 ## Current matching checkpoint
 
-There are **159 total authored matches**: the historical 734-byte pilot plus 158 post-pilot units. Total authored coverage is 15,060 bytes.
+There are **160 total authored matches**: the historical 734-byte pilot plus 159 post-pilot units. Total authored coverage is 15,162 bytes.
 
-The static whole-disc gate passed for 159 assembled ranges including the pilot (158 manifest assembly units), preserving 190,414,124 non-target bytes and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Receipt SHA-256: 5156e70914ab7f540dac46b05ebf2b8c9ad7b46d6cc8bb9c1906a06d7f808f62. Runtime execution remains unobserved.
+The static whole-disc gate passed for 160 assembled ranges including the pilot (159 manifest assembly units), preserving 190,414,022 non-target bytes and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Receipt SHA-256: 29caad58f4092610c5b04cbb38facdd01669e8e61bc445ac47c3e565d2d61063. Runtime execution remains unobserved.
 
 Latest accepted Tier 1 additions include SRUN_A.P +0x7DB4 (14 bytes), +0x7AC8 (16 bytes), +0x564A (20 bytes), +0x5CAE (26 bytes), +0x7A14 (26 bytes), +0x132A (28 bytes), +0x7D98 (28 bytes), +0x0E68 (36 bytes), +0x0E8C (36 bytes), +0x6D52 (36 bytes), +0x799A (36 bytes), +0x701E (52 bytes), +0x7E1E (52 bytes), +0x73CA (54 bytes), +0x7E62 (58 bytes), +0x6440 (62 bytes), +0x7826 (62 bytes), +0x70B8 (66 bytes), +0x7D22 (66 bytes), +0x0EB0 (68 bytes), +0x5172 (68 bytes), +0x7542 (74 bytes), +0x7052 (82 bytes), +0x7944 (86 bytes), +0xA350 (86 bytes), +0x765A (88 bytes), and +0x6D76 (90 bytes). Exact spans, caller evidence, uniqueness checks, caveats, and gate receipts are recorded in the dated ledger and matching notes; ownership remains an evidence-based inference, and shared helper bodies remain preserved.
 
-The candidate inventory has 21,467 entries. The authoritative shared queue and canonical effective state agree at 1,616 closed identities (1,369 DEDUP_SKIPPED, 152 MATCH, 68 BLOCKED, 27 PARTIAL), with 0 active claims. Six earliest assembly units predate queue claims; 152 queue MATCH closures plus those six units account for 158 post-pilot units. These counts do not establish a game-authored denominator.
+The candidate inventory has 21,466 entries. The authoritative shared queue and canonical effective state agree at 1,617 closed identities (1,369 DEDUP_SKIPPED, 153 MATCH, 68 BLOCKED, 27 PARTIAL), with 0 active claims. Six earliest assembly units predate queue claims; 153 queue MATCH closures plus those six units account for 159 post-pilot units. These counts do not establish a game-authored denominator.
 
 Tier 3 multi-overlay templates remain preserved unless materially new supplier/provenance evidence emerges. MSCDM.BIN and MSCDS.BIN remain comparison-only. COM_50.P +0x122 stays BLOCKED at zero parks; no template source reconstruction is authorized.
 
@@ -76,10 +76,13 @@ SRUN_M.PRG +0x4D24 is a matched 32-byte Tier 1 opposed-word pattern fill. Setup 
 
 SRUN_M.PRG +0x4F0A is a matched 62-byte Tier 1 timed table-word writer. Its sole call is callback entry +0x4E36, registered at +0x4DD6 through preserved +0x5232. It counts down a record byte, advances through preserved table +0x4F48 with FFFE wrap, and writes into 0xFFC8D0 using the same derived offset as matched +0x4EF8. Ownership is inferred; wider entry/root, field/helper/buffer/value meanings and runtime remain unknown. See [matching notes](docs/MATCHING.md).
 
+SRUN_M.PRG +0x4A5C is a matched 102-byte Tier 1 four-entry callback setup. Sole BSR +0x48D2 lies in callback +0x47FE, registered by +0x47C0. It registers preserved callback +0x4AC2 and calls preserved +0x5C1C four times with low-byte indices 0-3/value 2 and the local data pointer at 0xFFCE8E. Ownership is inferred; wider root, field/helper/data meanings and runtime remain unknown. See [matching notes](docs/MATCHING.md).
+
 ## Verified functions since the pilot
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | SRUN_M.PRG +0x4A5C | 102 | [srun_m_four_entry_callback_setup_4a5c](src/units/srun_m_four_entry_callback_setup_4a5c.asm) |
 | main 68000 | SRUN_M.PRG +0x4F0A | 62 | [srun_m_timed_table_word_writer_4f0a](src/units/srun_m_timed_table_word_writer_4f0a.asm) |
 | main 68000 | SRUN_M.PRG +0x4D24 | 32 | [srun_m_opposed_word_pattern_fill_4d24](src/units/srun_m_opposed_word_pattern_fill_4d24.asm) |
 | main 68000 | SRUN_M.PRG +0x4EF8 | 18 | [srun_m_indexed_word_marker_4ef8](src/units/srun_m_indexed_word_marker_4ef8.asm) |
@@ -271,7 +274,7 @@ The [2026-11-27 ledger](docs/pre-park-2026-11-27.md) records the attempts, the `
 | [docs/pre-park-2026-11-27.md](docs/pre-park-2026-11-27.md) | 2026-11-27 attempts, recovery, outcomes, and Sub-CPU mapping correction. | Before reviewing a function/park from this date or relying on its mapping evidence. | Append a correction only when new evidence changes the historical interpretation; never delete attempts. |
 | [docs/pre-park-2026-11-28.md](docs/pre-park-2026-11-28.md) | 2026-11-28 attempts, model-ladder decisions, and retry evidence. | Before retrying a function or calculating parks involving this date. | Append authorized corrections or missing attempt events; preserve original records. |
 | [docs/pre-park-2026-11-29.md](docs/pre-park-2026-11-29.md) | 2026-11-29 attempts, escalation transitions, dedup batches, and outcomes. | Before retrying a function or reconstructing its park/dedup history. | Append authorized corrections or omitted events; do not rewrite the historical sequence. |
-| [docs/pre-park-2026-11-30.md](docs/pre-park-2026-11-30.md) | Current-day attempts, candidate evidence, outcomes, checkpoints, and retry hypotheses. | Before every selection or retry; read the entire current-day ledger plus prior dates. | Append START/CLOSE/correction evidence after each attempt; never overwrite prior lines. |
+| [docs/pre-park-2026-11-30.md](docs/pre-park-2026-11-30.md) | 2026-11-30 attempts, candidate evidence, outcomes, checkpoints, and retry hypotheses. | Before retry/park reconstruction involving that date; also read prior ledgers. | Append START/CLOSE/correction evidence after each attempt; never overwrite prior lines. |
 | [docs/pre-park-2026-12-01.md](docs/pre-park-2026-12-01.md) | 2026-12-01 attempts, candidate evidence, outcomes, and retry hypotheses. | Before every selection or retry; read the entire current-day ledger plus prior dates. | Append START/CLOSE/correction evidence after each attempt; never overwrite prior lines. |
 
 ## Dated attempt logs

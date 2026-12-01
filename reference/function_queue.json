@@ -1112,6 +1112,13 @@
       "file": "SRUN_M.PRG",
       "start": "0x4f0a",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x4ac2",
+      "evidence": "src/units/srun_m_four_entry_callback_setup_4a5c.asm",
+      "file": "SRUN_M.PRG",
+      "start": "0x4a5c",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -1675,8 +1682,8 @@
       "files": 44,
       "function_entries": 21479,
       "merged_existing_candidates": 852,
-      "new_queue_candidates": 20447,
-      "skipped_accepted_overlap": 180
+      "new_queue_candidates": 20446,
+      "skipped_accepted_overlap": 181
     },
     "indexed_dispatch_sites": [],
     "new_gap_candidates": 9,
@@ -389450,24 +389457,6 @@
       },
       "kind": "ghidra_function",
       "offset": "0x495E",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0x4A5C,0x4AC2); incoming XREFs=1; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "lea.l",
-      "ghidra": {
-        "file_end": "0x4AC2",
-        "function_name": "FUN_00ff4a5c",
-        "incoming_xref_count": 1,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0x4A5C",
       "ownership": "unknown",
       "priority": 60
     },

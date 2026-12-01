@@ -1,0 +1,15 @@
+{
+  "attempt_id": "20261201-srun-m-4a5c-codex-01",
+  "authored_bytes": 15162,
+  "authored_matches": 160,
+  "effective_queue_parity": true,
+  "elapsed_wall_seconds": 168.0,
+  "exact_attempt_events_replayed": true,
+  "function_id": "SRUN_M.PRG:[0x4A5C,extent-pending)",
+  "gate_receipt_sha256": "29caad58f4092610c5b04cbb38facdd01669e8e61bc445ac47c3e565d2d61063",
+  "proof": "Complete 102-byte Tier 1 body [0x4A5C,0x4AC2), SHA-256 fb41f8990dfcc21c91ee4dcf9a706203c680b7c1376821f0b99a541cb3af99a7; 24 strict M68000 instructions, RTS at +0x4A68/+0x4AC0, branch +0x4A66 internal, adjacent callback entry +0x4AC2 excluded. Raw BSR.W search and Ghidra agree on sole call +0x48D2. It lies in callback +0x47FE, which setup +0x47C0 registers through preserved +0x5232. The caller traverses local command table +0x4AD4 and descriptor table +0x4C50; its +0x48CA path preserves A2 while calling this setup. This routine registers existing callback +0x4AC2 through +0x5232, returns on C set, otherwise sets byte 0xFFCEB0 to one and preserves A0 around four unrolled +0x5C1C calls, each reloading A2 from 0xFFCE8E with low D0 bytes 0/1/2/3 and low D1 byte 2. Callback +0x4AC2 calls preserved +0x5E20, returns on C set or clears 0xFFCEB0 and tail-branches to preserved +0x52F2. This local callback/command/descriptor/state flow supports inferred game-specific ownership; wider root, field/helper/data meanings and runtime remain unknown. Helpers, callbacks and local tables preserved. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 102 bytes; exact bytes and complete aligned instruction signature each occur once across 46 hash-verified executable files.",
+  "runtime": "unobserved",
+  "source_sha256": "26390510e73d10fba6fda9519e93e80699dd64da29b81dd107e2c3d04230a761",
+  "summary": "SRUN_M.PRG +0x4A5C is a matched 102-byte Tier 1 four-entry callback setup. Sole BSR +0x48D2 lies in callback +0x47FE, registered by +0x47C0. It registers preserved callback +0x4AC2 and calls preserved +0x5C1C four times with low-byte indices 0-3/value 2 and the local data pointer at 0xFFCE8E. Ownership is inferred; wider root, field/helper/data meanings and runtime remain unknown.",
+  "unit_id": "srun-m-four-entry-callback-setup-4a5c"
+}
