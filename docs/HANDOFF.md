@@ -2,13 +2,13 @@
 
 ## Current checkpoint
 
-As of 2026-12-01, there are **166 total authored matches**: the historical 734-byte pilot plus 165 post-pilot units. Authored coverage is 15,586 bytes.
+As of 2026-12-01, there are **167 total authored matches**: the historical 734-byte pilot plus 166 post-pilot units. Authored coverage is 15,638 bytes.
 
-The static whole-disc gate passed for 166 assembled ranges including the pilot (165 manifest assembly units), preserving 190,413,598 non-target bytes and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Receipt SHA-256: 70cd083db7955ff4724ae707d715a63f77c6d0174485d14270e93464d31ee1de. Runtime execution remains unobserved.
+The static whole-disc gate passed for 167 assembled ranges including the pilot (166 manifest assembly units), preserving 190,413,546 non-target bytes and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Receipt SHA-256: 349a9daaf8ac3fa6d8d1dce88b814c799e4b28980fa8c6222729b5c871a19681. Runtime execution remains unobserved.
 
-The candidate inventory has 21,460 entries. The authoritative shared queue and canonical effective state agree at 1,623 closed identities (1,369 DEDUP_SKIPPED, 159 MATCH, 68 BLOCKED, 27 PARTIAL), with 0 active claims. Six earliest assembly units predate queue claims; 159 queue MATCH closures plus those six units account for 165 post-pilot units. These counts do not establish a game-authored denominator. The census remains 21,479 strict-valid Ghidra entries; denominator UNKNOWN.
+The candidate inventory has 21,459 entries. The authoritative shared queue and canonical effective state agree at 1,625 closed identities (1,369 DEDUP_SKIPPED, 160 MATCH, 69 BLOCKED, 27 PARTIAL), with 0 active claims. Six earliest assembly units predate queue claims; 160 queue MATCH closures plus those six units account for 166 post-pilot units. These counts do not establish a game-authored denominator. The census remains 21,479 strict-valid Ghidra entries; denominator UNKNOWN.
 
-Latest match: SRUN_X.P +0x1EFA is a matched 36-byte Tier 1 script-backstep service wrapper, command-table entry 54 at +0x179A. Consumer +0x16A0 reads commands through 0xFFC40C and calls through the table at +0x16B6. It backs the cursor up by two, sets 0xFFC415, passes pointer 0xFFCF78 and a low-byte argument to preserved +0x2F2E, then tail-branches to +0x2A4E. Ownership is inferred; pointer/helper/flag/event meanings and runtime remain unknown.
+Latest match: SRUN_X.P +0x427E is a matched 52-byte Tier 1 record mailbox-pointer setup. One of its two calls is in maintained +0x3F76, which supplies a 0x200200-based input pointer. It publishes (record pointer - 0x200200 + 0xC0200), signals mailbox bit 2, sets the record cursor to 0x210000 and tail-branches to preserved +0x3236. Ownership is inferred; address-domain/banking, mailbox/field/helper meanings and runtime remain unknown.
 
 Tier 3 multi-overlay templates and suspected vendor modules `MSCDM.BIN`/`MSCDS.BIN` remain preserved. `COM_50.P +0x122` remains BLOCKED with no new supplier evidence. Runtime receipt publication remains open because the previous runtime receipt does not bind the latest static receipt. The total authored-function denominator remains unknown.
 

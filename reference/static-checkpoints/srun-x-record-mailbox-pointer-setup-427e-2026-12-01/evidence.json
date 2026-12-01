@@ -1,0 +1,15 @@
+{
+  "attempt_id": "20261201-srun-x-427e-codex-01",
+  "authored_bytes": 15638,
+  "authored_matches": 167,
+  "effective_queue_parity": true,
+  "elapsed_wall_seconds": 268.0,
+  "exact_attempt_events_replayed": true,
+  "function_id": "SRUN_X.P:[0x427E,extent-pending)",
+  "gate_receipt_sha256": "349a9daaf8ac3fa6d8d1dce88b814c799e4b28980fa8c6222729b5c871a19681",
+  "proof": "Complete 52-byte Tier 1 body [0x427E,0x42B2), runtime [0xFF427E,0xFF42B2), SHA-256 2c7ceb08e39a12b9b6fa980280055634db7b911bdb338cd3b4787bf36131c205; nine strict M68000 instructions, internal polling backedge +0x4286, ending BRA.W to separately cataloged preserved entry +0x3236. Three Ghidra XREF records comprise calls +0x3FC2/+0x4194 and the polling backedge; raw BSR.W encodings confirm the two calls. Maintained queue setup [0x3F76,0x3FF4) is rooted by calls +0x1C4A/+0x1C58 in the local script-command path, creates callback record +0x3FF4, forms an input pointer as 0x200200 plus the low word of its input and stores it at record +0x30, then calls this helper with A0 set to that record. This helper waits for bit 0 at 0xA1200F to clear, computes longword(record+0x30)-0x200200+0xC0200, writes it to 0x200016, sets bit 2 at 0x200000, writes 0x210000 to record +0x3C and tail-branches to +0x3236. The local script/queue/record/mailbox path supports inferred game-specific ownership; translation address-domain/banking, mailbox/field/helper meanings and runtime remain unknown. The other caller, neighboring code and helper bodies remain preserved. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 52 bytes; exact bytes and complete aligned signature each occur once across 46 hash-verified executable files.",
+  "runtime": "unobserved",
+  "source_sha256": "cde5164115478882988da8d575d31e6f7ad46e375e461dfdd2709a0684aa3b42",
+  "summary": "SRUN_X.P +0x427E is a matched 52-byte Tier 1 record mailbox-pointer setup. One of its two calls is in maintained +0x3F76, which supplies a 0x200200-based input pointer. It publishes (record pointer - 0x200200 + 0xC0200), signals mailbox bit 2, sets the record cursor to 0x210000 and tail-branches to preserved +0x3236. Ownership is inferred; address-domain/banking, mailbox/field/helper meanings and runtime remain unknown.",
+  "unit_id": "srun-x-record-mailbox-pointer-setup-427e"
+}
