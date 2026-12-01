@@ -1217,6 +1217,13 @@
       "file": "COM_34.P",
       "start": "0xa544",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0xa548",
+      "evidence": "src/units/com_41_flagged_record_task_setup_a500.asm",
+      "file": "COM_41.P",
+      "start": "0xa500",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -1780,8 +1787,8 @@
       "files": 44,
       "function_entries": 21479,
       "merged_existing_candidates": 854,
-      "new_queue_candidates": 20462,
-      "skipped_accepted_overlap": 163
+      "new_queue_candidates": 20461,
+      "skipped_accepted_overlap": 164
     },
     "indexed_dispatch_sites": [],
     "new_gap_candidates": 9,
@@ -3787,7 +3794,7 @@
       }
     ],
     "schema_version": 1,
-    "validated_pointer_targets": 6059
+    "validated_pointer_targets": 6058
   },
   "limitations": [
     "Discovery v6 code-gap candidates require explicit incoming direct-call XREFs or validated pointer/jump-table roots and must not overlap any Ghidra function body",
@@ -175365,27 +175372,6 @@
       },
       "kind": "ghidra_function",
       "offset": "0xA4DE",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0xA500,0xA548); incoming XREFs=0; switch/jump-table reach=yes; heuristic discovery only, verify CFG boundary and ownership",
-        "validated 32-bit runtime pointer table COM_41.P:[0xA4B4,0xA4D4) entry 7/8; target CFG [0xA500,0xA548)"
-      ],
-      "file": "COM_41.P",
-      "first_instruction": "lea.l",
-      "ghidra": {
-        "file_end": "0xA548",
-        "function_name": "FUN_00ffa500",
-        "incoming_xref_count": 0,
-        "reached_via_switch_or_jump_table": true,
-        "switch_or_jump_table_evidence": [
-          "pointer_table_file_offset=0xA4D0"
-        ]
-      },
-      "kind": "ghidra_function",
-      "offset": "0xA500",
       "ownership": "unknown",
       "priority": 60
     },

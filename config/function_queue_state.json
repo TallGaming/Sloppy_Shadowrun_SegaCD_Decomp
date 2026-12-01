@@ -19495,6 +19495,37 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_41.P:[0xA500,extent-pending)": {
+      "approach": "Verify the complete CFG, incoming XREFs and caller roots; inspect local state/table/resource flow before inferring ownership; reproduce readable assembly with pinned vasm, verify exact bytes and corpus uniqueness, enroll and pass the canonical static gate.",
+      "at": "2026-12-01T11:51:24-05:00",
+      "attempt_id": "20261201-com-41-a500-codex-01",
+      "baseline_receipt_sha256": "89bd764eda18354e442e270800a7aaba2a6af4f959d8615c4a9e493cb262c46c",
+      "canonical_target_sha256": "f19a5c74a0c5b8d038e7e12ebb5d4586df275d887a1c65ee62333966c04cf642",
+      "claimed_at": "2026-12-01T11:48:58-05:00",
+      "dedup_key": "ef28c7a1b1ee5cc348b7ac9c0e4f50a19c9e4e8868c284e9a5c3f0e557796002",
+      "event": "CLOSE",
+      "evidence": "Complete 72-byte Tier 1 body [0xA500,0xA548), runtime [0xFFA500,0xFFA548), SHA-256 f19a5c74a0c5b8d038e7e12ebb5d4586df275d887a1c65ee62333966c04cf642; 14 strict M68000 instructions. One contiguous Ghidra body ends RTS, with no raw direct BSR caller found. Canonical pointer +0xA4D0 equals 0x00FFA500, entry 7 of eight in [0xA4B4,0xA4D4). Verified +0x8A5C consumer reads byte +0x01(A2) into cleared D1.w, checks FF, scales by four, loads the table-selected A3 at +0x8A74 and JSRs (A3) at +0x8A78 before advancing A2 by 0x39. This setup registers preserved callback +0xA548 through +0x3BE8, uses returned A1 as A0, calls +0x4348, writes record words +0x06=0xA3C0 and +0x22=0x0100, installs local payload pointer +0x34=0xFFA562, writes 10 at bytes +0x78/+0x79, increments word 0x21AC10, calls +0x3EFA/+0x91F6 and sets byte 0xFFCEB1 to 1. The preserved callback tests this flag, returns while nonzero and on zero writes record byte +0x40=3 and continuation longword +0x02=0xFF8AD2. The local dispatch/record/payload/flag flow supports inferred game-specific ownership; record/field/payload/helper/event meanings, full flag lifecycle and runtime remain unknown. Every helper, callback, payload and input-table byte is preserved. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 72 bytes. Exact bytes occur 1 time(s) in 1 file(s); complete aligned signature occurs 1 time(s) in 1 file(s) across 46 hash-verified executable files. Static gate passed 174 manifest assembly units plus the historical pilot = 175 authored matches/ranges, 16,238 authored bytes, preserving 190,412,946 non-target bytes and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 68498e546cee150ffc341d49617e9a159aa8117c6d08114771e4684f5df56520. Source src/units/com_41_flagged_record_task_setup_a500.asm.",
+      "evidence_digest": "4f553e65e9353f8c71e08a72e9ab0e919b4a47d6fa5884a9898a7f8c9fe32d57",
+      "function_id": "COM_41.P:[0xA500,extent-pending)",
+      "hypothesis": "COM_41.P-a500-local-state-flow-v1",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "Codex lead / current session (model ID and effort not exposed)"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "68498e546cee150ffc341d49617e9a159aa8117c6d08114771e4684f5df56520",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Ghidra 12.2 schema-2; Capstone 5.0.7 strict M68000; pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-11-29 authorized current Codex override because GPT-6 Luna is unavailable; 2026-12-01 user requested continued 24-hour matching; retain scheduled attempt cap"
+    },
     "COM_41.P:[0xD82,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
       "at": "2026-11-30T10:18:35-05:00",
