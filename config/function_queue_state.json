@@ -16215,6 +16215,37 @@
       "source_start": 23108,
       "toolchain": "Python hashlib; verified inventory bytes"
     },
+    "COM_34.P:[0xA544,extent-pending)": {
+      "approach": "Verify the complete CFG, incoming XREFs and caller roots; inspect local state/table/resource flow before inferring ownership; reproduce readable assembly with pinned vasm, verify exact bytes and corpus uniqueness, enroll and pass the canonical static gate.",
+      "at": "2026-12-01T11:46:13-05:00",
+      "attempt_id": "20261201-com-34-a544-codex-01",
+      "baseline_receipt_sha256": "a865ed4a383e3bcfa163185d21817647163a1cd3cbaa0ec9bafc6749d9594e90",
+      "canonical_target_sha256": "eff2b5ba21fd01e6f612c0f4fc11d73579444b0f3bba9a9f136e3e63dee3c1fd",
+      "claimed_at": "2026-12-01T11:43:21-05:00",
+      "dedup_key": "93e36540ebada5b124168d3a2fdcd920bfca58b8b250ce3f0d731963cf9fb424",
+      "event": "CLOSE",
+      "evidence": "Complete 84-byte Tier 1 body [0xA544,0xA598), runtime [0xFFA544,0xFFA598), SHA-256 eff2b5ba21fd01e6f612c0f4fc11d73579444b0f3bba9a9f136e3e63dee3c1fd; 15 strict M68000 instructions in one contiguous Ghidra body ending RTS; no raw direct BSR caller found. Canonical pointer +0xA4A6 equals 0x00FFA544, entry 16 of eighteen in [0xA466,0xA4AE). Verified consumer +0x1BF8 scales D0.w by four, loads A2 through the local table and JMPs (A2) at +0x1C04. The second path +0x1C06 uses the same table, reads one longword through 0xFFC40C into D0, advances the cursor and JMPs (A2) at +0x1C20. This handler registers preserved callback +0xA598 through +0x3BE8, sets 0xFFC415/414 to FF, calls preserved +0x64A8 with low D0 word 1, moves returned D0 to A2 and publishes it at 0x21ABD4/0x21ABDA. It copies A2+0x02 to A1+0x30, installs preserved continuation 0xFFA68E at A2+0x02, clears byte A2+0x7C, copies 0xFFCFE0 to A2+0x7F and writes word 1 to 0x21ABEC. Maintained +0xA4F2 publishes record byte +0x01 to 0xFFCFE0; preserved callback +0xA598 reads 0x21ABDA and uses the selected record +0x7C field. This local dispatch/record/continuation/publication flow supports inferred game-specific ownership; record/field/helper/event meanings and runtime remain unknown. No broader A1 preservation contract or helper meaning is assumed from the byte match. All helper/callback/continuation/table bytes preserved. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 84 bytes; exact bytes and complete aligned signature each occur once across 46 hash-verified executable files. Static gate passed 173 manifest assembly units plus the historical pilot = 174 authored matches/ranges, 16,166 authored bytes, preserving 190,413,018 non-target bytes and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 89bd764eda18354e442e270800a7aaba2a6af4f959d8615c4a9e493cb262c46c. Source src/units/com_34_record_continuation_handoff_a544.asm.",
+      "evidence_digest": "a6a6a60875d7918acd9bc8fba5d2fd07ab7b6fb794ccd7b050005f19a4bdd0f6",
+      "function_id": "COM_34.P:[0xA544,extent-pending)",
+      "hypothesis": "COM_34.P-a544-local-state-flow-v1",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "Codex lead / current session (model ID and effort not exposed)"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "89bd764eda18354e442e270800a7aaba2a6af4f959d8615c4a9e493cb262c46c",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Ghidra 12.2 schema-2; Capstone 5.0.7 strict M68000; pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-11-29 authorized current Codex override because GPT-6 Luna is unavailable; 2026-12-01 user requested continued 24-hour matching; retain scheduled attempt cap"
+    },
     "COM_34.P:[0xD82,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
       "at": "2026-11-30T10:18:35-05:00",
