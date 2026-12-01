@@ -1,0 +1,15 @@
+{
+  "attempt_id": "20261201-com-68-517c-codex-01",
+  "authored_bytes": 16692,
+  "authored_matches": 184,
+  "effective_queue_parity": true,
+  "elapsed_wall_seconds": 90.0,
+  "exact_attempt_events_replayed": true,
+  "function_id": "COM_68.P:[0x517C,extent-pending)",
+  "gate_receipt_sha256": "2df508c810064954a2e69297689fd352a001b96be020d8aa5c3a969e9a0a9f7a",
+  "proof": "Complete 26-byte Tier 1 body [0x517C,0x5196), runtime [0xFF517C,0xFF5196), SHA-256 cfd890baca5f38a171ea5b1af5add248a89c5beafdc530b13dcb46a55762b438; 9 strict M68000 instructions. Nine strict instructions in one contiguous Ghidra body end RTS +0x5194 before next entry +0x5196. Eight cataloged incoming BSRs include +0x4656; two further raw encodings are not used as root proof. Preserved helper +0x51B4 computes A1 from record bytes +0x41/+0x42, stride word 0x21ABA2 and base 0xFFCFB6. This entry reads the cell word, forms (record word +0 AND 0x3F)<<8, combines it with the retained cell low byte and writes the word. Decoded caller +0x4634, with pointer +0x44DA, calls matched +0x5166, copies bytes 0x21ABEE/EF to record +0x41/+0x42, calls +0x51D8 and this entry at +0x4656. The complementary clear is independently rooted through command-table +0x2B62 and the 32-record selector +0x830A. This local command/record/cell lifecycle supports inferred game-specific ownership; precise fields, helper/supplier meanings and runtime remain unknown. The helper, caller, tables and data remain preserved. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 26 bytes. Exact bytes occur 1 time(s) in 1 file(s); complete aligned signature occurs 1 time(s) in 1 file(s) across 46 hash-verified executable files.",
+  "runtime": "unobserved",
+  "source_sha256": "c1326c4ccf4ebabffbedd716d166ced9ad0c5364ce6ad14731fc5b136667cf06",
+  "summary": "COM_68.P +0x517C is a matched 26-byte Tier 1 record-cell assignment. Caller +0x4634 clears the old association through matched +0x5166, changes record coordinates and assigns the six-bit identifier through this entry. Ownership is inferred; field/helper/supplier meanings and runtime remain unknown.",
+  "unit_id": "com-68-record-cell-assign-517c"
+}

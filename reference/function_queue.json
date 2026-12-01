@@ -1280,6 +1280,13 @@
       "file": "COM_68.P",
       "start": "0x5166",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x5196",
+      "evidence": "src/units/com_68_record_cell_assign_517c.asm",
+      "file": "COM_68.P",
+      "start": "0x517c",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -1843,8 +1850,8 @@
       "files": 44,
       "function_entries": 21479,
       "merged_existing_candidates": 854,
-      "new_queue_candidates": 20453,
-      "skipped_accepted_overlap": 172
+      "new_queue_candidates": 20452,
+      "skipped_accepted_overlap": 173
     },
     "indexed_dispatch_sites": [],
     "new_gap_candidates": 9,
@@ -328596,24 +328603,6 @@
       },
       "kind": "ghidra_function",
       "offset": "0x5152",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0x517C,0x5196); incoming XREFs=8; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "COM_68.P",
-      "first_instruction": "bsr.w",
-      "ghidra": {
-        "file_end": "0x5196",
-        "function_name": "FUN_00ff517c",
-        "incoming_xref_count": 8,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0x517C",
       "ownership": "unknown",
       "priority": 60
     },

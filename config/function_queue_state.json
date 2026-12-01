@@ -38858,6 +38858,37 @@
       "toolchain": "Ghidra 12.2 schema-2; Capstone 5.0.7 strict M68000; pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt",
       "worker_authorization": "2026-12-01 user explicitly authorizes current session as gpt-6.1-sol low for autonomous loop to 191 matches; identity supplied by user, not independently exposed; retain scheduled attempt cap"
     },
+    "COM_68.P:[0x517C,extent-pending)": {
+      "approach": "Verify the complete CFG, incoming XREFs and caller roots; inspect local state/table/resource flow before inferring ownership; reproduce readable assembly with pinned vasm, verify exact bytes and corpus uniqueness, enroll and pass the canonical static gate.",
+      "at": "2026-12-01T18:11:53-05:00",
+      "attempt_id": "20261201-com-68-517c-codex-01",
+      "baseline_receipt_sha256": "5572cd80205c26ccbb53ae2d59b6d9ed08dc75976de9e88fdb3f7f9a45553547",
+      "canonical_target_sha256": "cfd890baca5f38a171ea5b1af5add248a89c5beafdc530b13dcb46a55762b438",
+      "claimed_at": "2026-12-01T18:10:23-05:00",
+      "dedup_key": "962285448b49c486613e6ddcf625b26cd02a7b9bc179b8539c77d56e2fd46f60",
+      "event": "CLOSE",
+      "evidence": "Complete 26-byte Tier 1 body [0x517C,0x5196), runtime [0xFF517C,0xFF5196), SHA-256 cfd890baca5f38a171ea5b1af5add248a89c5beafdc530b13dcb46a55762b438; 9 strict M68000 instructions. Nine strict instructions in one contiguous Ghidra body end RTS +0x5194 before next entry +0x5196. Eight cataloged incoming BSRs include +0x4656; two further raw encodings are not used as root proof. Preserved helper +0x51B4 computes A1 from record bytes +0x41/+0x42, stride word 0x21ABA2 and base 0xFFCFB6. This entry reads the cell word, forms (record word +0 AND 0x3F)<<8, combines it with the retained cell low byte and writes the word. Decoded caller +0x4634, with pointer +0x44DA, calls matched +0x5166, copies bytes 0x21ABEE/EF to record +0x41/+0x42, calls +0x51D8 and this entry at +0x4656. The complementary clear is independently rooted through command-table +0x2B62 and the 32-record selector +0x830A. This local command/record/cell lifecycle supports inferred game-specific ownership; precise fields, helper/supplier meanings and runtime remain unknown. The helper, caller, tables and data remain preserved. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 26 bytes. Exact bytes occur 1 time(s) in 1 file(s); complete aligned signature occurs 1 time(s) in 1 file(s) across 46 hash-verified executable files. Static gate passed 183 manifest assembly units plus the historical pilot = 184 authored matches/ranges, 16,692 authored bytes, preserving 190,412,492 non-target bytes and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 2df508c810064954a2e69297689fd352a001b96be020d8aa5c3a969e9a0a9f7a. Source src/units/com_68_record_cell_assign_517c.asm.",
+      "evidence_digest": "9af89fa71973be861b29aa0c522785db8070001c134049ac20b1d88460777698",
+      "function_id": "COM_68.P:[0x517C,extent-pending)",
+      "hypothesis": "COM_68.P-517c-local-state-flow-v1",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "low (user-specified)",
+        "model": "gpt-6.1-sol (user-specified session identity)"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "2df508c810064954a2e69297689fd352a001b96be020d8aa5c3a969e9a0a9f7a",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Ghidra 12.2 schema-2; Capstone 5.0.7 strict M68000; pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-12-01 user explicitly authorizes current session as gpt-6.1-sol low for autonomous loop to 191 matches; identity supplied by user, not independently exposed; retain scheduled attempt cap"
+    },
     "COM_68.P:[0x8F98,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
       "at": "2026-11-30T10:18:35-05:00",
