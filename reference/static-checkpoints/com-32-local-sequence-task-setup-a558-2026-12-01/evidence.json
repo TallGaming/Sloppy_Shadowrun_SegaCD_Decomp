@@ -1,0 +1,15 @@
+{
+  "attempt_id": "20261201-com-32-a558-codex-01",
+  "authored_bytes": 15966,
+  "authored_matches": 171,
+  "effective_queue_parity": true,
+  "elapsed_wall_seconds": 118.0,
+  "exact_attempt_events_replayed": true,
+  "function_id": "COM_32.P:[0xA558,extent-pending)",
+  "gate_receipt_sha256": "23906596da201a79b6639af09c0dc77fbde7e361dc349258eeed4040bf2792c5",
+  "proof": "Complete 48-byte Tier 1 body [0xA558,0xA588), runtime [0xFFA558,0xFFA588), SHA-256 e18d7283a3f37f5800cdb4d0b1caf9f60e16618ec7095f185d5416be9e913477; 11 strict M68000 instructions in one contiguous Ghidra body ending RTS. Canonical pointer +0xA4D8 equals 0x00FFA558, entry 9 of ten in [0xA4B4,0xA4DC). Verified local consumer +0x8A5C preserves A2, zeroes D1.w, reads byte +0x01(A2), checks FF, scales by four, loads A3 through the table at +0x8A74 and JSRs (A3) at +0x8A78 before advancing A2 by 0x39. Entry 8 points to maintained +0xA512. The helper registers preserved callback +0xA588 through +0x3BE8, moves returned A1 to A0, calls preserved +0x43AC/+0x4EAC/+0x4E6A, clears record byte +0x09, writes word 0x0100 at +0x22, installs local payload pointer 0xFFA58E at +0x34 and calls preserved +0x3E10. The six-byte callback at +0xA588 calls preserved +0x3E3C and returns; neither callback nor payload is enrolled. The local dispatch/record/payload path supports inferred game-specific ownership; payload/field/helper/event meanings and runtime remain unknown. All helpers, callback, input table and payload bytes preserved. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 48 bytes; exact bytes and complete aligned signature each occur once across 46 hash-verified executable files.",
+  "runtime": "unobserved",
+  "source_sha256": "9f9d3230d5620a15293fb2019c6b3df44961e7774206b317d8f4672ab2a14354",
+  "summary": "COM_32.P +0xA558 is a matched 48-byte Tier 1 local sequence-task setup, entry 9 of the table consumed at +0x8A78. It registers preserved callback +0xA588, initializes record fields and installs preserved payload +0xA58E. Ownership is inferred; payload/field/helper/event meanings and runtime remain unknown.",
+  "unit_id": "com-32-local-sequence-task-setup-a558"
+}
