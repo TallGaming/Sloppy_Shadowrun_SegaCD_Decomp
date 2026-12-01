@@ -8,13 +8,13 @@ For the game-function total and coverage denominator, follow the [function censu
 
 ## Current matching checkpoint
 
-There are **144 total authored matches**: the historical 734-byte pilot plus 143 post-pilot units. Total authored coverage is 13,858 bytes.
+There are **145 total authored matches**: the historical 734-byte pilot plus 144 post-pilot units. Total authored coverage is 13,924 bytes.
 
-The static whole-disc gate passed for 144 assembled ranges including the pilot (143 manifest assembly units), preserving 190,415,326 non-target bytes and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6c0b6cadd90e96b2. Receipt SHA-256: 2ceb1837d81c98d9069134e671438baf65773b621b43e72e3f3d1199b7c0c24c. Runtime execution of the new functions remains unobserved.
+The static whole-disc gate passed for 145 assembled ranges including the pilot (144 manifest assembly units), preserving 190,415,260 non-target bytes and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6c0b6cadd90e96b2. Receipt SHA-256: ac4013d4e6311f4a16a5a82d60e53993b3ee767604ea343b813506d0ba6792da. Runtime execution of the new functions remains unobserved.
 
-Latest accepted Tier 1 additions include SRUN_A.P +0x7DB4 (14 bytes), +0x7AC8 (16 bytes), +0x564A (20 bytes), +0x5CAE (26 bytes), +0x7A14 (26 bytes), +0x132A (28 bytes), +0x7D98 (28 bytes), +0x0E68 (36 bytes), +0x0E8C (36 bytes), +0x6D52 (36 bytes), +0x799A (36 bytes), +0x701E (52 bytes), +0x7E1E (52 bytes), +0x73CA (54 bytes), +0x7E62 (58 bytes), +0x6440 (62 bytes), +0x7826 (62 bytes), and +0x70B8 (66 bytes). Exact spans, caller evidence, uniqueness checks, caveats, and gate receipts are recorded in the dated ledger and matching notes; ownership remains an evidence-based inference, and shared helper bodies remain preserved.
+Latest accepted Tier 1 additions include SRUN_A.P +0x7DB4 (14 bytes), +0x7AC8 (16 bytes), +0x564A (20 bytes), +0x5CAE (26 bytes), +0x7A14 (26 bytes), +0x132A (28 bytes), +0x7D98 (28 bytes), +0x0E68 (36 bytes), +0x0E8C (36 bytes), +0x6D52 (36 bytes), +0x799A (36 bytes), +0x701E (52 bytes), +0x7E1E (52 bytes), +0x73CA (54 bytes), +0x7E62 (58 bytes), +0x6440 (62 bytes), +0x7826 (62 bytes), +0x70B8 (66 bytes), and +0x7D22 (66 bytes). Exact spans, caller evidence, uniqueness checks, caveats, and gate receipts are recorded in the dated ledger and matching notes; ownership remains an evidence-based inference, and shared helper bodies remain preserved.
 
-The pre-Ghidra 5,861-entry queue had 895 journal closures (691 DEDUP_SKIPPED, 114 MATCH, 63 BLOCKED, 27 PARTIAL). The refreshed candidate inventory has 21,482 entries and the authoritative queue has 1,599 closed identities (1,369 DEDUP_SKIPPED, 137 MATCH, 66 BLOCKED, 27 PARTIAL), with 0 active claims. These are candidates, not a complete-function denominator. The next ranked target is SRUN_A.P +0x7D22 (Tier 1, 66 bytes, one incoming XREF); verify boundary, history and game-specific provenance before claiming.
+The pre-Ghidra 5,861-entry queue had 895 journal closures (691 DEDUP_SKIPPED, 114 MATCH, 63 BLOCKED, 27 PARTIAL). The refreshed candidate inventory has 21,481 entries and the authoritative queue has 1,600 closed identities (1,369 DEDUP_SKIPPED, 138 MATCH, 66 BLOCKED, 27 PARTIAL), with 0 active claims. These are candidates, not a complete-function denominator. The next ranked target is SRUN_A.P +0x0EB0 (Tier 1, 68 bytes, one incoming XREF); verify boundary, history and game-specific provenance before claiming.
 
 Tier 3 multi-overlay templates remain preserved unless materially new supplier/provenance evidence emerges. MSCDM.BIN and MSCDS.BIN remain comparison-only. COM_50.P +0x122 stays BLOCKED at zero parks; no template source reconstruction is authorized.
 
@@ -49,6 +49,8 @@ SRUN_A.P +0x7E1E is a matched 52-byte Tier 1 decimal digit-pair VDP writer. It s
 SRUN_A.P +0x7826 is a matched 62-byte Tier 1 local handler-state setup with seven incoming overlay-local branches. It registers callback entry +0x7864 through preserved allocator +0x314E, fills four record fields, sets $FFC415/$FFC414, and calls preserved setup +0x2D04. Ownership is inferred from the local callback/record path; field meanings and runtime remain unknown. See [matching notes](docs/MATCHING.md).
 
 SRUN_A.P +0x70B8 is a matched 66-byte Tier 1 selection-panel state setup. The registered callback at +0x6AF2 selects state $8D1A and calls it at +0x6AFE. It clears $21AB10/$21AB12, calls matched +0x719C, iterates three $100-spaced D5 positions using $21AB0C and adjacent +0x728E, then calls matched +0x70FA. Exact bytes and complete instruction signature each occur once across the 46 verified executable files. Ownership is inferred from the local callback/render path; state-field meanings and runtime remain unknown. See docs/MATCHING.md.
+
+SRUN_A.P +0x7D22 is a matched 66-byte Tier 1 selection-row VDP pattern writer. The matched +0x7CA4 row renderer calls it at +0x7D0A after setting FFCF88 to 0x17 or 0x11, pointing A2 into the local resource at 0x237400, and setting D5 to 0xC510. The routine performs two DBRA word-transfer passes from (A2)+ to VDP port 0x00C00000, calling preserved +0x4016 before each and advancing D5 by 0x80 after each. Exact bytes and complete signature occur once across 46 verified executables. Ownership is inferred from the matched local selection-row/resource path; resource and VDP semantics and runtime remain unknown. See docs/MATCHING.md.
 
 ## Verified functions since the pilot
 
@@ -95,6 +97,7 @@ SRUN_A.P +0x70B8 is a matched 66-byte Tier 1 selection-panel state setup. The re
 | main 68000 | SRUN_A.P +0x6440 | 62 | [srun_a_signed_tile_pair_vdp_writer_6440](src/units/srun_a_signed_tile_pair_vdp_writer_6440.asm) |
 | main 68000 | SRUN_A.P +0x7826 | 62 | [srun_a_local_handler_state_setup_7826](src/units/srun_a_local_handler_state_setup_7826.asm) |
 | main 68000 | SRUN_A.P +0x70B8 | 66 | [srun_a_selection_panel_state_setup_70b8](src/units/srun_a_selection_panel_state_setup_70b8.asm) |
+| main 68000 | SRUN_A.P +0x7D22 | 66 | [srun_a_selection_row_vdp_pattern_writer_7d22](src/units/srun_a_selection_row_vdp_pattern_writer_7d22.asm) |
 | main 68000 | SRUN_A.P +0x65D2 | 74 | [srun_a_selection_value_check_65d2](src/units/srun_a_selection_value_check_65d2.asm) |
 | main 68000 | SRUN_A.P +0x661C | 50 | [srun_a_state_value_advance_661c](src/units/srun_a_state_value_advance_661c.asm) |
 | main 68000 | SRUN_A.P +0x6680 | 74 | [srun_a_compact_state_list_builder_6680](src/units/srun_a_compact_state_list_builder_6680.asm) |

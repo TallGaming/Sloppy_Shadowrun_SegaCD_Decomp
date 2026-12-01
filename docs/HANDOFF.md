@@ -2,17 +2,19 @@
 
 ## Current checkpoint
 
-As of 2026-11-30, there are **144 total authored matches**: the historical 734-byte pilot plus 143 post-pilot assembly units. Total authored coverage is 13,858 bytes.
+As of 2026-11-30, there are **145 total authored matches**: the historical 734-byte pilot plus 144 post-pilot assembly units. Total authored coverage is 13,924 bytes.
 
-The static whole-disc gate passed for 144 assembled ranges including the pilot (143 manifest assembly units), preserving 190,415,326 non-target bytes and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6c0b6cadd90e96b2. Receipt SHA-256: 2ceb1837d81c98d9069134e671438baf65773b621b43e72e3f3d1199b7c0c24c. Runtime execution of the new functions remains unobserved.
+The static whole-disc gate passed for 145 assembled ranges including the pilot (144 manifest assembly units), preserving 190,415,260 non-target bytes and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6c0b6cadd90e96b2. Receipt SHA-256: ac4013d4e6311f4a16a5a82d60e53993b3ee767604ea343b813506d0ba6792da. Runtime execution of the new functions remains unobserved.
 
-The pre-Ghidra 5,861-entry candidate queue had 895 journal closures (691 DEDUP_SKIPPED, 114 MATCH, 63 BLOCKED, 27 PARTIAL). The refreshed candidate inventory has 21,482 entries and the authoritative queue has 1,599 closed identities (1,369 DEDUP_SKIPPED, 137 MATCH, 66 BLOCKED, 27 PARTIAL), with 0 active claims. These are candidates, not a complete-function denominator.
+The pre-Ghidra 5,861-entry candidate queue had 895 journal closures (691 DEDUP_SKIPPED, 114 MATCH, 63 BLOCKED, 27 PARTIAL). The refreshed candidate inventory has 21,481 entries and the authoritative queue has 1,600 closed identities (1,369 DEDUP_SKIPPED, 138 MATCH, 66 BLOCKED, 27 PARTIAL), with 0 active claims. These are candidates, not a complete-function denominator.
 
-Recent Tier 1 additions include SRUN_A.P +0x7DB4 (14 bytes), +0x7AC8 (16 bytes), +0x564A (20 bytes), +0x5CAE (26 bytes), +0x7A14 (26 bytes), +0x132A (28 bytes), +0x7D98 (28 bytes), +0x0E68 (36 bytes), +0x0E8C (36 bytes), +0x6D52 (36 bytes), +0x799A (36 bytes), +0xAD04 (38 bytes), +0x79BE (42 bytes), +0x6826 (44 bytes), +0x0E3A (46 bytes), +0xAE92 (46 bytes), +0x701E (52 bytes), +0x7E1E (52 bytes), +0x73CA (54 bytes), +0x7E62 (58 bytes), +0x6440 (62 bytes), and +0x7826 (62 bytes), +0x70B8 (66 bytes).
+Recent Tier 1 additions include SRUN_A.P +0x7DB4 (14 bytes), +0x7AC8 (16 bytes), +0x564A (20 bytes), +0x5CAE (26 bytes), +0x7A14 (26 bytes), +0x132A (28 bytes), +0x7D98 (28 bytes), +0x0E68 (36 bytes), +0x0E8C (36 bytes), +0x6D52 (36 bytes), +0x799A (36 bytes), +0xAD04 (38 bytes), +0x79BE (42 bytes), +0x6826 (44 bytes), +0x0E3A (46 bytes), +0xAE92 (46 bytes), +0x701E (52 bytes), +0x7E1E (52 bytes), +0x73CA (54 bytes), +0x7E62 (58 bytes), +0x6440 (62 bytes), and +0x7826 (62 bytes), +0x70B8 (66 bytes), +0x7D22 (66 bytes).
 
 SRUN_A.P +0x7826 `[0x7826,0x7864)` is now a matched 62-byte Tier 1 local handler-state setup. Seven overlay-local branches supply A2/D2/D3/D4. It registers callback entry +0x7864 through preserved allocator +0x314E, fills record fields +$34/+$3C/+$1E/+$20, sets $FFC415/$FFC414 and calls preserved setup +0x2D04. Ownership is inferred from the local callback/record path; field meanings and runtime remain unknown. See [MATCHING.md](MATCHING.md).
 
 SRUN_A.P +0x70B8 [0x70B8,0x70FA) is a matched 66-byte Tier 1 selection-panel state setup. Registered callback +0x6AF2 selects $8D1A and calls it at +0x6AFE. It clears $21AB10/$21AB12, calls matched +0x719C, loops across three $100-spaced D5 positions using $21AB0C and adjacent +0x728E, then calls matched +0x70FA. Ownership is inferred from the local callback/render path; state meanings and runtime remain unknown. See MATCHING.md.
+
+SRUN_A.P +0x7D22 is a matched 66-byte Tier 1 selection-row VDP pattern writer. The matched +0x7CA4 row renderer calls it at +0x7D0A after setting FFCF88 to 0x17 or 0x11, pointing A2 into the local resource at 0x237400, and setting D5 to 0xC510. The routine performs two DBRA word-transfer passes from (A2)+ to VDP port 0x00C00000, calling preserved +0x4016 before each and advancing D5 by 0x80 after each. Exact bytes and complete signature occur once across 46 verified executables. Ownership is inferred from the matched local selection-row/resource path; resource and VDP semantics and runtime remain unknown. See docs/MATCHING.md.
 
 Tier 3 multi-overlay templates remain preserved unless materially new supplier/provenance evidence emerges. MSCDM.BIN and MSCDS.BIN remain comparison-only. COM_50.P +0x122 stays BLOCKED at zero parks; no template source reconstruction is authorized.
 
@@ -84,7 +86,7 @@ These 19 exact body hashes summarize the screened shared offsets. They identify 
 ## Next three tasks
 
 1. Post-match reconciliation found 91 exact anchors, 0 reopenings, and 0 planned exact dedupes.
-2. Next ranked target: SRUN_A.P +0x7D22, Tier 1, 66 bytes, one incoming XREF; verify boundary, attempt history and game-specific provenance before claim.
+2. Next ranked target: SRUN_A.P +0x0EB0, Tier 1, 68 bytes, one incoming XREF; verify boundary, attempt history and game-specific provenance before claim.
 3. Continue eligible Tier 1/Tier 2 work while reconciling function roots and residual code/data coverage; preserve vendor modules and shared templates.
 
 ## Fixed paths and session references

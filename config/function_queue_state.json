@@ -47249,6 +47249,37 @@
       "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
     },
+    "SRUN_A.P:[0x7D22,extent-pending)": {
+      "approach": "Verify the 15-instruction Ghidra CFG and caller at +0x7D0A, trace the +0x7CAA selection-row setup and matched +0x7CA4 boundary, prove exact-byte and aligned-signature uniqueness across 46 verified executables, reconstruct readable assembly, and pass pinned vasm plus the canonical static gate.",
+      "at": "2026-11-30T21:32:47-05:00",
+      "attempt_id": "20261130-srun-a-7d22-codex-01",
+      "baseline_receipt_sha256": "2ceb1837d81c98d9069134e671438baf65773b621b43e72e3f3d1199b7c0c24c",
+      "canonical_target_sha256": "eb7a7d983c781cb50b84c3ec7df03e04cd5f16240731b9d9b856d04764b3296d",
+      "claimed_at": "2026-11-30T21:29:59-05:00",
+      "dedup_key": "e43e85ab27fa624973137c8b7578105240ee33c2278fd708f7138a3acde7367a",
+      "event": "CLOSE",
+      "evidence": "Exact Tier 1 body [0x7D22,0x7D64), 66 bytes, SHA-256 eb7a7d983c781cb50b84c3ec7df03e04cd5f16240731b9d9b856d04764b3296d; 15 strict M68000 instructions ending RTS. The matched +0x7CA4 selection-row renderer calls this function at +0x7D0A after setting FFCF88 to 0x17 or 0x11, A2 into local resource 0x237400, and D5 to 0xC510. This body reloads the word count for each of two DBRA word-transfer loops to VDP port 0x00C00000, calls preserved helper +0x4016 before each pass, and advances D5 by 0x80 after each pass. Exact bytes and complete aligned signature each occur once across 46 verified executable inputs. Pinned vasm and static whole-disc gate passed; receipt SHA-256 ac4013d4e6311f4a16a5a82d60e53993b3ee767604ea343b813506d0ba6792da, canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6c0b6cadd90e96b2, 145 assembled ranges including pilot, 144 manifest units, 190415260 non-target bytes. Ownership is inferred from the matched local selection-row/resource path; resource layout and runtime remain unknown.",
+      "evidence_digest": "278eedbfe0873f485adbfe94176aadfb79f5a1145dc41526705e0da7a72bac70",
+      "function_id": "SRUN_A.P:[0x7D22,extent-pending)",
+      "hypothesis": "The unique local VDP pattern writer is game-authored; its single direct XREF from the adjacent selection-row loop supplies parameters and data for a two-pass write.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session-configured",
+        "model": "GPT-6 Codex current session; exact model ID not exposed"
+      },
+      "owner": "Codex lead",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "ac4013d4e6311f4a16a5a82d60e53993b3ee767604ea343b813506d0ba6792da",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Capstone 5.0.7 strict M68000; pinned vasm 1.9c; canonical static baseline gate",
+      "worker_authorization": "User reply 2026-11-30: use current Codex model because GPT-6 Luna is unavailable"
+    },
     "SRUN_A.P:[0x7D96,extent-pending)": {
       "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",
       "at": "2026-11-29T22:50:30-05:00",
