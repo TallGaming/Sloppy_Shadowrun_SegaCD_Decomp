@@ -1,3 +1,3 @@
-State: 188 authored matches / 16,822 bytes (187 post-pilot units plus pilot); COM_68.P +0x8EAC is the latest match.
-Evidence: static gate passed 188 ranges; 190,412,362 non-target bytes preserved; ISO ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt 6e53f1e56eb5f44fd7f4c5d50aba9702b8b4837cac8cffec76d73c71848b9f48; exact attempt event replay/effective queue parity verified.
+State: 189 authored matches / 16,862 bytes (188 post-pilot units plus pilot); COM_68.P +0x711E is the latest match.
+Evidence: static gate passed 189 ranges; 190,412,322 non-target bytes preserved; ISO ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt caf7085b0e236e5029f3ff099c9e7ca728b7b385fbf094da378eba63cf67e76a; exact attempt event replay/effective queue parity verified.
 Next: continue eligible Tier 1/Tier 2 and census entry/ownership reconciliation; preserve shared/vendor code; ownership inferred and field/helper meanings/runtime unknown; game-authored denominator UNKNOWN.

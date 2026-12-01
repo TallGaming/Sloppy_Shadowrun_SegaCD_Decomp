@@ -38286,6 +38286,35 @@
       "source_start": 5546,
       "toolchain": "Python hashlib; verified inventory bytes"
     },
+    "COM_68.P:[0x18F6,extent-pending)": {
+      "approach": "Verify the complete CFG, incoming XREFs and caller roots; inspect local state/table/resource flow before inferring ownership; reproduce readable assembly with pinned vasm, verify exact bytes and corpus uniqueness, enroll and pass the canonical static gate.",
+      "at": "2026-12-01T18:29:39-05:00",
+      "attempt_id": "20261201-com-68-18f6-codex-01",
+      "canonical_target_sha256": "9aba73a858630df5a18d58534a700b8a8679e27215a6818a2906fb7979c93d2c",
+      "claimed_at": "2026-12-01T18:29:15-05:00",
+      "dedup_key": "195623db7c85d1cd38b3b128c4cce7ef87ddd364e33e7dc44a2da0b3f6fddbb4",
+      "event": "CLOSE",
+      "evidence": "PROVENANCE / complete 40-byte Tier 1 body [0x18F6,0x191E), eight instructions, canonical SHA-256 9aba73a858630df5a18d58534a700b8a8679e27215a6818a2906fb7979c93d2c. Table +0x17DE is slot 112 of interpreter table [0x161E,0x17EE), consumed by indexed target load +0x160E and JSR +0x1612. The entry rewinds stream pointer 0xFFC40C by two, registers callback +0x191E through preserved +0x3E1C, returns on carry, otherwise sets bytes 0xFFC415=0xFF and 0xFFCEBE=1. The interpreter tests 0xFFC415 at +0x1614 to end its current dispatch loop. Callback +0x191E tests byte 0xFFC3F8, returns while nonzero, otherwise clears 0xFFCEBE and tail-branches to +0x3EDC. This establishes a generic stream/input-wait handshake, not a distinguishing game-specific producer or attributable supplier boundary. Preserve all bytes; no source or enrollment. Retry trigger: provenance / attributable source boundary or rooted game-specific producer/protocol using this wait handshake / materially new supplier evidence or discriminating broader state/data flow / recheck callback, flag producers and cross-module interface when that evidence arrives.",
+      "evidence_digest": "f0aaa35739683b9bb783fe1f9510c0fd02f981f869cd0c1b797edb1509ddc6ce",
+      "function_id": "COM_68.P:[0x18F6,extent-pending)",
+      "hypothesis": "COM_68.P-18f6-local-state-flow-v1",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "low (user-specified)",
+        "model": "gpt-6.1-sol (user-specified session identity)"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_sha256": "6e53f1e56eb5f44fd7f4c5d50aba9702b8b4837cac8cffec76d73c71848b9f48",
+      "result": "BLOCKED",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Ghidra 12.2 schema-2; Capstone 5.0.7 strict M68000; pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-12-01 user explicitly authorizes current session as gpt-6.1-sol low for autonomous loop to 191 matches; identity supplied by user, not independently exposed; retain scheduled attempt cap"
+    },
     "COM_68.P:[0x1DAC,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
       "at": "2026-11-30T10:18:35-05:00",
@@ -38942,6 +38971,37 @@
       "parks": 0,
       "receipt_path": "gate_receipt.json",
       "receipt_sha256": "89e3403291ad2b1b8691440bc53d09338b862d4dfb40d1138812d0baf5b36f4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Ghidra 12.2 schema-2; Capstone 5.0.7 strict M68000; pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-12-01 user explicitly authorizes current session as gpt-6.1-sol low for autonomous loop to 191 matches; identity supplied by user, not independently exposed; retain scheduled attempt cap"
+    },
+    "COM_68.P:[0x711E,extent-pending)": {
+      "approach": "Verify the complete CFG, incoming XREFs and caller roots; inspect local state/table/resource flow before inferring ownership; reproduce readable assembly with pinned vasm, verify exact bytes and corpus uniqueness, enroll and pass the canonical static gate.",
+      "at": "2026-12-01T18:31:55-05:00",
+      "attempt_id": "20261201-com-68-711e-codex-01",
+      "baseline_receipt_sha256": "6e53f1e56eb5f44fd7f4c5d50aba9702b8b4837cac8cffec76d73c71848b9f48",
+      "canonical_target_sha256": "c5ad108a50ed6760d5914c11b148b987c8ee9e8ca02dcbc6018f2c40a560f4a4",
+      "claimed_at": "2026-12-01T18:30:08-05:00",
+      "dedup_key": "4d4a0ad8efe1fd387478de310945569df0e6ecd7140ea0bacbbbce037a832215",
+      "event": "CLOSE",
+      "evidence": "Complete 40-byte Tier 1 body [0x711E,0x7146), runtime [0xFF711E,0xFF7146), SHA-256 c5ad108a50ed6760d5914c11b148b987c8ee9e8ca02dcbc6018f2c40a560f4a4; 11 strict M68000 instructions. Eleven strict instructions occupy the contiguous Ghidra body, ending RTS +0x7144 before helper +0x7146. Actual incoming BSR +0x704C and tail BRA references +0x725E/+0x729A were decoded in context; the latter are jumps despite Ghidra labeling them calls. This entry loads selected pointer 0x21ABD4 into A1, calls preserved +0x7146, then tests unsigned record byte +0x40: below two returns, two calls +0x717C, three calls +0x718C, and four or above returns. The +0x6FD2 transaction copies record bytes +0x6F..+0x75 into 0xFFCF88..0xFFCF8E, uses record +0x40 to choose a two-byte local descriptor at +0x7116, invokes this entry and dispatches input bits from 0xFFC3F9. Paths +0x722C/+0x7262 transfer counts between selected scratch bytes and tail-branch here to refresh presentation; +0x70C8 copies all seven scratch bytes back to the selected record. Helpers +0x7146/+0x717C/+0x718C consume those scratch bytes with distinct output positions and preserve their original code. This record-specific editable-state/presentation protocol supports inferred game-specific ownership, unlike a generic hardware helper alone; full enclosing caller root and precise field/helper/supplier meanings and runtime remain unknown. No enclosing transaction, helper or data is reconstructed. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 40 bytes. Exact bytes occur 1 time(s) in 1 file(s); complete aligned signature occurs 1 time(s) in 1 file(s) across 46 hash-verified executable files. Static gate passed 188 manifest assembly units plus the historical pilot = 189 authored matches/ranges, 16,862 authored bytes, preserving 190,412,322 non-target bytes and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 caf7085b0e236e5029f3ff099c9e7ca728b7b385fbf094da378eba63cf67e76a. Source src/units/com_68_record_value_dispatch_711e.asm.",
+      "evidence_digest": "9de6ba241bc0b54b96a0dfec7493171a17d7b30a123829933528109e749a8e25",
+      "function_id": "COM_68.P:[0x711E,extent-pending)",
+      "hypothesis": "COM_68.P-711e-local-state-flow-v1",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "low (user-specified)",
+        "model": "gpt-6.1-sol (user-specified session identity)"
+      },
+      "owner": "lead",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "caf7085b0e236e5029f3ff099c9e7ca728b7b385fbf094da378eba63cf67e76a",
       "result": "MATCH",
       "scheduled_ladder": {
         "budget_minutes": 10,

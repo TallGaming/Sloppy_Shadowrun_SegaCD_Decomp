@@ -1,0 +1,15 @@
+{
+  "attempt_id": "20261201-com-68-711e-codex-01",
+  "authored_bytes": 16862,
+  "authored_matches": 189,
+  "effective_queue_parity": true,
+  "elapsed_wall_seconds": 107.0,
+  "exact_attempt_events_replayed": true,
+  "function_id": "COM_68.P:[0x711E,extent-pending)",
+  "gate_receipt_sha256": "caf7085b0e236e5029f3ff099c9e7ca728b7b385fbf094da378eba63cf67e76a",
+  "proof": "Complete 40-byte Tier 1 body [0x711E,0x7146), runtime [0xFF711E,0xFF7146), SHA-256 c5ad108a50ed6760d5914c11b148b987c8ee9e8ca02dcbc6018f2c40a560f4a4; 11 strict M68000 instructions. Eleven strict instructions occupy the contiguous Ghidra body, ending RTS +0x7144 before helper +0x7146. Actual incoming BSR +0x704C and tail BRA references +0x725E/+0x729A were decoded in context; the latter are jumps despite Ghidra labeling them calls. This entry loads selected pointer 0x21ABD4 into A1, calls preserved +0x7146, then tests unsigned record byte +0x40: below two returns, two calls +0x717C, three calls +0x718C, and four or above returns. The +0x6FD2 transaction copies record bytes +0x6F..+0x75 into 0xFFCF88..0xFFCF8E, uses record +0x40 to choose a two-byte local descriptor at +0x7116, invokes this entry and dispatches input bits from 0xFFC3F9. Paths +0x722C/+0x7262 transfer counts between selected scratch bytes and tail-branch here to refresh presentation; +0x70C8 copies all seven scratch bytes back to the selected record. Helpers +0x7146/+0x717C/+0x718C consume those scratch bytes with distinct output positions and preserve their original code. This record-specific editable-state/presentation protocol supports inferred game-specific ownership, unlike a generic hardware helper alone; full enclosing caller root and precise field/helper/supplier meanings and runtime remain unknown. No enclosing transaction, helper or data is reconstructed. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 40 bytes. Exact bytes occur 1 time(s) in 1 file(s); complete aligned signature occurs 1 time(s) in 1 file(s) across 46 hash-verified executable files.",
+  "runtime": "unobserved",
+  "source_sha256": "1131d7330e99933d33c93d522cd0800be3a253a2ef59c5296d790299035fccb1",
+  "summary": "COM_68.P +0x711E is a matched 40-byte Tier 1 record-value presentation dispatcher. The local editable-state transaction copies record +0x6F..+0x75 to scratch and can write it back; this entry selects additional groups using byte +0x40. Ownership is inferred; field/helper/supplier meanings and runtime remain unknown.",
+  "unit_id": "com-68-record-value-dispatch-711e"
+}
