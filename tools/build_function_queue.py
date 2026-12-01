@@ -117,6 +117,7 @@ def _manifest_snapshot(root: Path) -> list[dict]:
         {
             "id": unit["id"], "file": unit["file"], "start": int(unit["start"]),
             "end_exclusive": int(unit["end_exclusive"]), "sha256": unit["sha256"],
+            "authored_source": unit.get("authored_source"),
         }
         for unit in manifest.get("assembly_units", [])
     ]

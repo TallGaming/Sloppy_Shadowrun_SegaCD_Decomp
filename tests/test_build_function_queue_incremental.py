@@ -42,6 +42,23 @@ class IncrementalQueueCacheTests(unittest.TestCase):
         cache_path.write_text(__import__("json").dumps(cache), encoding="utf-8")
         return output, cache_path, result
 
+    def test_manifest_snapshot_retains_source_path_for_incremental_parity(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            manifest = root / "reference" / "manifest.json"
+            manifest.parent.mkdir(parents=True)
+            manifest.write_text(
+                '{"assembly_units":[{"id":"accepted","file":"SRUN_A.P",'
+                '"start":16,"end_exclusive":24,"sha256":"abc",'
+                '"authored_source":"src/units/accepted.asm"}]}',
+                encoding="utf-8",
+            )
+
+            self.assertEqual(
+                "src/units/accepted.asm",
+                build_function_queue._manifest_snapshot(root)[0]["authored_source"],
+            )
+
     def test_additive_manifest_reuses_hash_stable_file_metadata(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
@@ -165,7 +182,7 @@ class IncrementalQueueCacheTests(unittest.TestCase):
             }
             unit = {
                 "id": "accepted", "file": "SRUN_A.P", "start": 16,
-                "end_exclusive": 24,
+                "end_exclusive": 24, "authored_source": "src/units/accepted.asm",
             }
             with (
                 mock.patch("tools.queue_priority.screened_spans", return_value=[]),
@@ -176,6 +193,11 @@ class IncrementalQueueCacheTests(unittest.TestCase):
                            return_value=([candidate], 16)) as gap_mock,
             ):
                 build_function_queue._apply_manifest_additions(result, [unit], root)
+
+            self.assertEqual(
+                "src/units/accepted.asm",
+                result["accepted_coverage"][0]["evidence"],
+            )
 
             queue = result["queue"]
             self.assertEqual([("SRUN_A.P", "0x20", "unclaimed_code_gap")], [

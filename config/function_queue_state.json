@@ -46941,6 +46941,37 @@
       "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
     },
+    "SRUN_A.P:[0x7826,extent-pending)": {
+      "approach": "Verify the entire Ghidra CFG and seven caller contexts, exact bytes and aligned instruction signature across all 46 verified executable inputs, then reconstruct readable assembly and pass pinned vasm plus the canonical static gate.",
+      "at": "2026-11-30T20:29:31-05:00",
+      "attempt_id": "20261130-srun-a-7826-codex-01",
+      "baseline_receipt_sha256": "1f9bc2ce94763a5fe2fe31a479c4adc851c2e4e6264c7e0cab0200e9a4b23c30",
+      "canonical_target_sha256": "29a02822ca354815880d4b0e2183a27cc164c48635c737123425a7433ff54ad1",
+      "claimed_at": "2026-11-30T20:21:44-05:00",
+      "dedup_key": "cfee9494016e9c975484ee579ce378ae7e6a42e39fb7d5122c222992c3f8cdf4",
+      "event": "CLOSE",
+      "evidence": "Verified complete 62-byte Ghidra body [0x7826,0x7864), SHA-256 29a02822ca354815880d4b0e2183a27cc164c48635c737123425a7433ff54ad1, 15 strict M68000 instructions ending RTS. Seven incoming local tail branches at +0x639C, +0x6886, +0x6962, +0x6A52, +0x6E6C, +0x75BE and +0x76EE supply A2/D2/D3/D4. Body registers adjacent handler entry +0x7864 with preserved allocator +0x314E, then on success writes caller values to record offsets +$34/+$3C/+$1E/+$20, sets $FFC415/$FFC414, preserves A0 around preserved setup +0x2D04. This local allocator/callback/field path supports game-authored classification as an inference; field semantics and runtime remain unknown. Exact bytes and complete aligned instruction signature each occur once across 46 verified executable inputs. Pinned vasm exact match; static whole-disc gate passed, preserving 190,415,392 non-target bytes and canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 7fd0ba8e95993a3cc62f96edf4c0e72dd5b6012a906383095d2f6372e568d4f0. Source src/units/srun_a_local_handler_state_setup_7826.asm.",
+      "evidence_digest": "887bcb4eec22847b341d53577e9a0abd980938909b9eeb646e3abde9649980ec",
+      "function_id": "SRUN_A.P:[0x7826,extent-pending)",
+      "hypothesis": "The unique 62-byte Ghidra body is a game-authored overlay routine; seven incoming tail branches and the local record-write path support gameplay-specific ownership.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session-configured",
+        "model": "GPT-6 Codex current session; exact model ID not exposed"
+      },
+      "owner": "Codex lead",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "7fd0ba8e95993a3cc62f96edf4c0e72dd5b6012a906383095d2f6372e568d4f0",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Capstone 5.0.7 strict M68000; pinned vasm 1.9c; canonical static baseline gate",
+      "worker_authorization": "User reply 2026-11-30: use current Codex model because GPT-6 Luna is unavailable"
+    },
     "SRUN_A.P:[0x799A,extent-pending)": {
       "approach": "Review the complete Tier 1 Ghidra CFG, caller path, direct references, and local state flow; reconstruct only if game-specific behavior is established, then compare pinned vasm bytes and the canonical static gate.",
       "at": "2026-11-30T15:02:33-05:00",
