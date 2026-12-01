@@ -1,0 +1,15 @@
+{
+  "attempt_id": "20261201-com-68-5a8a-codex-01",
+  "authored_bytes": 16752,
+  "authored_matches": 186,
+  "effective_queue_parity": true,
+  "elapsed_wall_seconds": 92.0,
+  "exact_attempt_events_replayed": true,
+  "function_id": "COM_68.P:[0x5A8A,extent-pending)",
+  "gate_receipt_sha256": "89e3403291ad2b1b8691440bc53d09338b862d4dfb40d1138812d0baf5b36f4d",
+  "proof": "Complete 30-byte Tier 1 body [0x5A8A,0x5AA8), runtime [0xFF5A8A,0xFF5AA8), SHA-256 dc2e29a3548d63676c1f1998334d54d8e3ae5029edfcb575cf95d76e221566f1; 6 strict M68000 instructions. Six strict instructions occupy the contiguous Ghidra body, ending RTS +0x5AA6 before helper +0x5AA8. Three decoded BSR callers at +0x4816/+0x4934/+0x4A98 agree with raw encodings. The routine copies pointer 0x21ABD4 to A1 and 0x21ABDA, copies word 0x21ABD8 to D0 and 0x21ABE2, calls preserved +0x5AA8 and returns. Caller roots +0x4800/+0x4934/+0x4A92 are pointers at +0x44C6/+0x44CA/+0x44CE. Verified consumer +0x44B0 loads word 0x21ABEC, scales it by four and selects table +0x44BE with indexed MOVEA +0x44B8 then JMP (A2) +0x44BC. The shared selected record pointer is assigned at +0x4370 and its selector at +0x437A. Reviewed callers reload captured pointer 0x21ABDA, invoke +0x5AE0 and use word 0x21ABE4 to branch before setting record +0x7C to 4/5/7 and later polling it. Helper +0x5AA8 tests local mode 0x21ABEC and branches to preserved mode-specific bodies. This rooted record/state lifecycle supports inferred game-specific ownership; precise field/helper/supplier meanings and runtime remain unknown. No helper, caller, table or data is reconstructed. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 30 bytes. Exact bytes occur 1 time(s) in 1 file(s); complete aligned signature occurs 1 time(s) in 1 file(s) across 46 hash-verified executable files.",
+  "runtime": "unobserved",
+  "source_sha256": "95a8f7cd2626caba9a3742d0d9a6840ee32bf4d108806d0a941a0ea99b2e64c8",
+  "summary": "COM_68.P +0x5A8A is a matched 30-byte Tier 1 record-context capture. Three table-dispatched state paths snapshot selected record/selector words before using a preserved state dispatcher and record +0x7C transitions. Ownership is inferred; field/helper/supplier meanings and runtime remain unknown.",
+  "unit_id": "com-68-record-context-capture-5a8a"
+}
