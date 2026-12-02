@@ -673,3 +673,9 @@ Current 217-range static receipt SHA-256 `2766d3570e519bf10d041f085ac49387c0f484
 | COM_68.P | 0x77FC | 0x787E | 130 | [com-68-counted-list-input-77fc](../src/units/com_68_counted_list_input_77fc.asm) |
 | COM_68.P | 0x8D74 | 0x8DF6 | 130 | [com-68-grid-coordinate-run-8d74](../src/units/com_68_grid_coordinate_run_8d74.asm) |
 | COM_68.P | 0x8958 | 0x89EC | 148 | [com-68-stream-record-state-8958](../src/units/com_68_stream_record_state_8958.asm) |
+
+## Autonomous checkpoint 222 — 2026-12-01
+
+222 authored matches: one 734-byte pilot and 221 assembly units, totaling 20,446 bytes. This autonomous run adds 5 matches / 966 bytes. Static gate preserves 190,408,738 non-target ISO bytes and verifies SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt `6b7bd36844661d1067c6552416830b8cfaf50f927fc90eda20be5ff1c668b369`. Ownership inferred; runtime unobserved; game-authored denominator unknown. Preserve suspected vendor and shared code.
+
+Per-attempt CFG, ownership and exact-source evidence remains append-only in pre-park-2026-12-01.md. Current integrated receipt: ../reference/static-checkpoints/autonomous-222-20261201/gate_receipt.json.

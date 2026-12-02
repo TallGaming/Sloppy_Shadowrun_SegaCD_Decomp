@@ -8,19 +8,21 @@ For the game-function total and coverage denominator, follow the [function censu
 
 ## Current matching checkpoint
 
-217 authored matches: one 734-byte pilot and 216 assembly units, totaling 19,480 bytes. Eleven current-session COM_68.P units add 1,352 bytes. Static gate preserves 190,409,704 non-target ISO bytes and verifies SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt `2766d3570e519bf10d041f085ac49387c0f4842108e361bdc3d4fc38d30149d7`. Ownership inferred; runtime unobserved; game-authored denominator unknown. Preserve suspected vendor and shared code.
+222 authored matches: one 734-byte pilot and 221 assembly units, totaling 20,446 bytes. This autonomous run adds 5 matches / 966 bytes. Static gate preserves 190,408,738 non-target ISO bytes and verifies SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt `6b7bd36844661d1067c6552416830b8cfaf50f927fc90eda20be5ff1c668b369`. Ownership inferred; runtime unobserved; game-authored denominator unknown. Preserve suspected vendor and shared code.
 
-Matching is paused at user request; see the dated ledger for individual proofs.
+Authoritative queue: 1,691 closed identities (1,369 DEDUP_SKIPPED, 215 MATCH, 80 BLOCKED, 27 PARTIAL), 0 active claims. After filters 19,921 open: Tier 1 = 12, Tier 2 = 18, Tier 3 = 19,891. Generated inventory has 21,433 entries; historical closures are not a disjoint partition.
 
-
-Authoritative queue: 1,685 closed identities (1,369 DEDUP_SKIPPED, 210 MATCH, 79 BLOCKED, 27 PARTIAL), zero active claims. After queue-next filters 19,927 are open: Tier 1 = 18, Tier 2 = 18, Tier 3 = 19,891. Generated inventory has 21,438 entries; historical closures are not a disjoint partition.
-
-Next ready candidate: `COM_68.P +0x94CE`, Tier 1, 172 bytes `[0x94CE,0x957A)`, SHA-256 `cf77322349048c26567d7d4a56f9212e0a9a63e0a5a4f9d636f1d011aa2eba6b`; unclaimed, one incoming XREF. Verify history, CFG and game-specific ownership before authoring. `COM_68.P +0xB5EE` was closed BLOCKED solely because the user stopped work; on authorized resume, reconsider its 162-byte candidate with a changed evidence digest and full ownership review.
+Next ready candidate: `COM_68.P +0x6950`, Tier 1, 224 bytes; verify dated history, CFG and game-specific ownership before authoring.
 
 ## Verified functions since the pilot
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_68.P +0x6870 | 224 | [com-68-record-vertical-step-6870](src/units/com_68_record_vertical_step_6870.asm) |
+| main 68000 | COM_68.P +0x9B3C | 198 | [com-68-record-view-bounds-9b3c](src/units/com_68_record_view_bounds_9b3c.asm) |
+| main 68000 | COM_68.P +0x26FA | 190 | [com-68-stream-panel-record-init-26fa](src/units/com_68_stream_panel_record_init_26fa.asm) |
+| main 68000 | COM_68.P +0x8DF6 | 182 | [com-68-grid-cell-record-selection-8df6](src/units/com_68_grid_cell_record_selection_8df6.asm) |
+| main 68000 | COM_68.P +0x94CE | 172 | [com-68-record-callback-paths-94ce](src/units/com_68_record_callback_paths_94ce.asm) |
 | main 68000 | COM_68.P +0x8958 | 148 | [stream record state](src/units/com_68_stream_record_state_8958.asm) |
 | main 68000 | COM_68.P +0x8F1E | 120 | [record stream select](src/units/com_68_record_stream_select_8f1e.asm) |
 | main 68000 | COM_68.P +0x83E2 | 124 | [grid stream initializer](src/units/com_68_grid_stream_init_83e2.asm) |

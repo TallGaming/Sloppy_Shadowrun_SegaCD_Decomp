@@ -38612,6 +38612,66 @@
       "source_start": 23108,
       "toolchain": "Python hashlib; verified inventory bytes"
     },
+    "COM_68.P:[0x2604,extent-pending)": {
+      "approach": "Verify exact CFG and game-specific ownership before readable assembly",
+      "at": "2026-12-01T23:03:27-05:00",
+      "attempt_id": "20261201-com_68-2604-autonomous-01",
+      "canonical_target_sha256": "029f0c4b5d8c53ae82f4fee9ba1d235368c9f9b00538b680e7398da11b1eac20",
+      "claimed_at": "2026-12-01T23:02:43-05:00",
+      "dedup_key": "813ede0bf21d1d923f26437772efa822b2015466c3c0805dfe3f9485f034ba78",
+      "event": "CLOSE",
+      "evidence": "Provenance/shared-template: complete 196-byte CFG [2604,26C8) ends tail BRA 31E8; validated command table 161E slot 65 proves entry only. Reviewed sequence stages low argument +42000, 84400/13FF transfer fields, reads header 204400, saves indexed descriptor FFCF66 to FFCF76 and dispatches payload; maintained SRUN_X.P +1E50 documents the same multi-overlay transfer/header/service protocol with operand variants. Unique body/signature does not establish game ownership or remove suspected shared-template status. No source authored; preserve routine/helpers. Retry: provenance / attributable source boundary or distinguishing game-specific resource producer / new supplier or rooted producer evidence / compare 2604 and historical 1E50 protocol metadata.",
+      "evidence_digest": "029f0c4b5d8c53ae82f4fee9ba1d235368c9f9b00538b680e7398da11b1eac20",
+      "function_id": "COM_68.P:[0x2604,extent-pending)",
+      "hypothesis": "readable-cfg-assembly",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex current session; exact serving ID not exposed"
+      },
+      "owner": "codex-lead",
+      "parks": 0,
+      "receipt_sha256": "24ead9449e2c154141af35059eb958d36158e45867fa73842ca059a096b49c8e",
+      "result": "BLOCKED",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm-m68000-no-opt",
+      "worker_authorization": "2026-12-01 user continuous Tier-1/Tier-2 current model and five-match checkpoints"
+    },
+    "COM_68.P:[0x26FA,extent-pending)": {
+      "approach": "Verify exact CFG and game-specific ownership before readable assembly",
+      "at": "2026-12-01T23:02:08-05:00",
+      "attempt_id": "20261201-com_68-26fa-autonomous-01",
+      "baseline_receipt_sha256": "80959ce4d43ae424478fe68542f004a5e87e74dffd003928743eaaff25373fd1",
+      "canonical_target_sha256": "5afa4e38a4c56e1bb766a53e92a74ddd3267a0453eda4ca959b0c6e25a989fae",
+      "claimed_at": "2026-12-01T23:00:54-05:00",
+      "dedup_key": "335c336e69c30ba978c6aa364fbd38e5bf01365bc66208fc160f08791777d129",
+      "event": "CLOSE",
+      "evidence": "Complete CFG [26FA,27B8), 190 bytes; allocation failure and option paths terminate RTS. Validated table 161E slot 80, maintained FFC40C command stream, geometry/options record fields and mode-dependent local payloads 2F56/2F76/2F96 establish inferred overlay-specific game protocol. Helpers/data preserved; supplier unknown. Source src/units/com_68_stream_panel_record_init_26fa.asm.",
+      "evidence_digest": "5afa4e38a4c56e1bb766a53e92a74ddd3267a0453eda4ca959b0c6e25a989fae",
+      "function_id": "COM_68.P:[0x26FA,extent-pending)",
+      "hypothesis": "readable-cfg-assembly",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex current session; exact serving ID not exposed"
+      },
+      "owner": "codex-lead",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "24ead9449e2c154141af35059eb958d36158e45867fa73842ca059a096b49c8e",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm-m68000-no-opt",
+      "worker_authorization": "2026-12-01 user continuous Tier-1/Tier-2 current model and five-match checkpoints"
+    },
     "COM_68.P:[0x2D74,extent-pending)": {
       "approach": "Review exact CFG, decoded callers and game-specific record/state flow; author commented 68000 assembly only after eligibility review; pinned vasm exact component comparison and canonical static ISO gate.",
       "at": "2026-12-01T19:33:09-05:00",
@@ -39193,6 +39253,37 @@
       "toolchain": "Ghidra 12.2 schema-2; Capstone 5.0.7 strict M68000; pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt",
       "worker_authorization": "2026-12-01 user explicitly authorizes current session as gpt-6.1-sol low for autonomous loop to 191 matches; identity supplied by user, not independently exposed; retain scheduled attempt cap"
     },
+    "COM_68.P:[0x6870,extent-pending)": {
+      "approach": "Verify exact CFG and game-specific ownership before readable assembly",
+      "at": "2026-12-01T23:06:11-05:00",
+      "attempt_id": "20261201-com_68-6870-autonomous-01",
+      "baseline_receipt_sha256": "1688438768a4092a010a8d8968c19e53339d2ff8f298e4af57ee50fec464c9bd",
+      "canonical_target_sha256": "90c38035c0fefd314e03557539abb0affcb9d06168ac80777a57d7b9aeffc55b",
+      "claimed_at": "2026-12-01T23:05:28-05:00",
+      "dedup_key": "7a829d59e6181edcfc1b4b7412190af5620cc0be5a287149e58e4672001f771b",
+      "event": "CLOSE",
+      "evidence": "Complete CFG [6870,6950), 224 bytes, bounded loop and terminal callback JMP. Callers 6858/6868 choose axis order using record targets 28/29, current cells 41/42 and overlay mode 21AC3C. Vertical step uses grid/view origin 21ABA1 and publishes scroll delta 21ABD0/2. This game-specific movement/view lifecycle supports inferred ownership; helpers preserved. Source src/units/com_68_record_vertical_step_6870.asm. Fifth verified match: full batch checkpoint due.",
+      "evidence_digest": "90c38035c0fefd314e03557539abb0affcb9d06168ac80777a57d7b9aeffc55b",
+      "function_id": "COM_68.P:[0x6870,extent-pending)",
+      "hypothesis": "readable-cfg-assembly",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex current session; exact serving ID not exposed"
+      },
+      "owner": "codex-lead",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "6b7bd36844661d1067c6552416830b8cfaf50f927fc90eda20be5ff1c668b369",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm-m68000-no-opt",
+      "worker_authorization": "2026-12-01 user continuous Tier-1/Tier-2 current model and five-match checkpoints"
+    },
     "COM_68.P:[0x711E,extent-pending)": {
       "approach": "Verify the complete CFG, incoming XREFs and caller roots; inspect local state/table/resource flow before inferring ownership; reproduce readable assembly with pinned vasm, verify exact bytes and corpus uniqueness, enroll and pass the canonical static gate.",
       "at": "2026-12-01T18:31:55-05:00",
@@ -39502,6 +39593,37 @@
       },
       "toolchain": "vasm-1.9a-m68000-no-opt",
       "worker_authorization": "2026-12-01 current continuous matching task"
+    },
+    "COM_68.P:[0x8DF6,extent-pending)": {
+      "approach": "Verify exact CFG and game-specific ownership before readable assembly",
+      "at": "2026-12-01T23:00:24-05:00",
+      "attempt_id": "20261201-com_68-8df6-autonomous-01",
+      "baseline_receipt_sha256": "2363666cd3bb40f9beff9deb02ab9188e93cc4902619b12369f4ae421fa83eaf",
+      "canonical_target_sha256": "d59ac5f9c858888d65471bd9ab7a6bb32a7b05e6e0c689589270e2645e129bed",
+      "claimed_at": "2026-12-01T22:57:20-05:00",
+      "dedup_key": "dc6314fc09366a00d84b4c58fc4d58734ff248bf8bb8c1ea4fb46d77250167e4",
+      "event": "CLOSE",
+      "evidence": "Complete CFG [8DF6,8EAC), 182 bytes; all conditional paths reach RTS and final branch returns internally. Caller 864E follows coordinate fields 41/42 and direction 43, lookup 8EAC selects packed cell, selector FFBFE2 and notification FFCF64 feed maintained 8F1E. Inferred game-specific grid/record lifecycle, supplier unknown; helpers preserved. Source src/units/com_68_grid_cell_record_selection_8df6.asm.",
+      "evidence_digest": "d59ac5f9c858888d65471bd9ab7a6bb32a7b05e6e0c689589270e2645e129bed",
+      "function_id": "COM_68.P:[0x8DF6,extent-pending)",
+      "hypothesis": "readable-cfg-assembly",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex current session; exact serving ID not exposed"
+      },
+      "owner": "codex-lead",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "80959ce4d43ae424478fe68542f004a5e87e74dffd003928743eaaff25373fd1",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm-m68000-no-opt",
+      "worker_authorization": "2026-12-01 user continuous Tier-1/Tier-2 current model and five-match checkpoints"
     },
     "COM_68.P:[0x8EAC,extent-pending)": {
       "approach": "Verify the complete CFG, incoming XREFs and caller roots; inspect local state/table/resource flow before inferring ownership; reproduce readable assembly with pinned vasm, verify exact bytes and corpus uniqueness, enroll and pass the canonical static gate.",
@@ -39915,6 +40037,68 @@
       },
       "toolchain": "Ghidra 12.2 schema-2; Capstone 5.0.7 M68000; vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt",
       "worker_authorization": "2026-12-01 user authorizes current session model for 15 new Tier-1/Tier-2 matches; checkpoint every 5 matches or 10 blocked/dedup closures; retain attempt caps"
+    },
+    "COM_68.P:[0x94CE,extent-pending)": {
+      "approach": "Verify exact CFG and game-specific record lifecycle before readable assembly",
+      "at": "2026-12-01T22:59:00-05:00",
+      "attempt_id": "20261201-com68-94ce-autonomous-01",
+      "baseline_receipt_sha256": "2766d3570e519bf10d041f085ac49387c0f4842108e361bdc3d4fc38d30149d7",
+      "canonical_target_sha256": "cf77322349048c26567d7d4a56f9212e0a9a63e0a5a4f9d636f1d011aa2eba6b",
+      "claimed_at": "2026-12-01T22:54:35-05:00",
+      "dedup_key": "0f02b1392fb9144245dab37674beb4cd7f1b8bcd8d8ff71cdcaef5eaea8a9505",
+      "event": "CLOSE",
+      "evidence": "Complete CFG [94CE,957A), 172 bytes, exact source src/units/com_68_record_callback_paths_94ce.asm. Caller 9402 in record dispatcher 926A, state fields 40/5B, callback scratch 21AC12 and selected-record setup 957A support inferred game ownership. Both paths terminate RTS/JMP; helpers preserved. Minimal accepted-coverage row added for closure; full regeneration deferred to batch checkpoint.",
+      "evidence_digest": "cf77322349048c26567d7d4a56f9212e0a9a63e0a5a4f9d636f1d011aa2eba6b",
+      "function_id": "COM_68.P:[0x94CE,extent-pending)",
+      "hypothesis": "readable-cfg-assembly",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex current session; exact serving ID not exposed"
+      },
+      "owner": "codex-lead",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "2363666cd3bb40f9beff9deb02ab9188e93cc4902619b12369f4ae421fa83eaf",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm-m68000-no-opt",
+      "worker_authorization": "2026-12-01 user: continuous Tier-1/Tier-2 matching using current session model, no arbitrary match cap"
+    },
+    "COM_68.P:[0x9B3C,extent-pending)": {
+      "approach": "Verify exact CFG and game-specific ownership before readable assembly",
+      "at": "2026-12-01T23:05:06-05:00",
+      "attempt_id": "20261201-com_68-9b3c-autonomous-01",
+      "baseline_receipt_sha256": "24ead9449e2c154141af35059eb958d36158e45867fa73842ca059a096b49c8e",
+      "canonical_target_sha256": "eeb8c1011f8cf0ce8a5a9eb378423df97172a1ed88cfd164e2ecec3753f1ebd7",
+      "claimed_at": "2026-12-01T23:03:57-05:00",
+      "dedup_key": "44528cf26fc26c6b5b1ffb1ec52aa10128d6341aca335b876dea99fb2346c475",
+      "event": "CLOSE",
+      "evidence": "Complete CFG [9B3C,9C02), 198 bytes, branches internal except terminal BRA 31E8. Caller 98E2 follows record allocation and copying grid coordinates 41/42, callback/view setup; callers 9AE0/B686 also reference entry. Origin 21AB9E/A0 and record positions derive flags FFCFD0 and edge extents 21AC24..2B, tying to game-specific grid/view lifecycle; ownership inferred, helpers preserved. Source src/units/com_68_record_view_bounds_9b3c.asm.",
+      "evidence_digest": "eeb8c1011f8cf0ce8a5a9eb378423df97172a1ed88cfd164e2ecec3753f1ebd7",
+      "function_id": "COM_68.P:[0x9B3C,extent-pending)",
+      "hypothesis": "readable-cfg-assembly",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex current session; exact serving ID not exposed"
+      },
+      "owner": "codex-lead",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "1688438768a4092a010a8d8968c19e53339d2ff8f298e4af57ee50fec464c9bd",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm-m68000-no-opt",
+      "worker_authorization": "2026-12-01 user continuous Tier-1/Tier-2 current model and five-match checkpoints"
     },
     "COM_68.P:[0x9E92,extent-pending)": {
       "approach": "Review exact CFG, decoded callers and game-specific record/state flow; author commented 68000 assembly only after eligibility review; pinned vasm exact component comparison and canonical static ISO gate.",
