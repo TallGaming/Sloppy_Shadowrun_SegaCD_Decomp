@@ -68,3 +68,7 @@ Authoritative queue: 1,721 closed identities (1,369 DEDUP_SKIPPED, 231 MATCH, 94
 Tier 1/2 ready candidates exhausted. Tier 3 and prior provenance blockers remain preserved; no all-game completion claim.
 
 Per-unit explicit static gates passed. Full doctor passed 150 tests and static gate; discovery and census checks passed (dated ledger). Runtime remains unobserved.
+
+## Code mapping — 2026-12-02
+
+Assembly matching and claims paused. Stage a generated and verified by full doctor/static ISO gate and code-map --check. {'branch_in': 0, 'function': 21479, 'indirect_target': 0, 'interrupt': 0, 'overlay_entry': 0, 'resume_point': 236, 'table_target': 0} entries; {'RESOLVED': 0, 'UNRESOLVED': 1493} indirect sites. Full per-image unknown-byte counts and retry reasons: [code-map brief](CODE_MAP_BRIEF.md), [map](../reference/code_map.json), [ledger](code-map-2026-12-02.md). Recompiler recipe remains partial.
