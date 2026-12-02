@@ -43,6 +43,23 @@ class MappingPrimitives(unittest.TestCase):
         self.assertEqual(span, (32, 40))
         self.assertIsNone(reason)
 
+    def test_table_base_may_precede_mask_and_mask_hides_older_index_origin(self):
+        raw = bytes.fromhex('47f900ff0020424002400001e548267300004ed3')
+        image = bytearray(96)
+        image[32:40] = bytes.fromhex('00ff004000ff0042')
+        insns = list(self.md.disasm(raw, 0xff0000))
+        targets, span, reason = cm.resolve_indirect(insns, len(insns) - 1, bytes(image), 0xff0000)
+        self.assertEqual(targets, [0xff0040, 0xff0042])
+        self.assertEqual(span, (32, 40))
+        self.assertIsNone(reason)
+
+    def test_address_register_alias_and_control_displacement(self):
+        raw = bytes.fromhex('43f900ff004026494eeb0002')
+        insns = list(self.md.disasm(raw, 0xff0000))
+        targets, _, reason = cm.resolve_indirect(insns, len(insns) - 1, bytes(96), 0xff0000)
+        self.assertEqual(targets, [0xff0042])
+        self.assertIsNone(reason)
+
     def test_bad_slot_or_missing_bound_is_not_guessed(self):
         for prefix, second in [('02400001', 0x1234), ('', 0xff0042)]:
             with self.subTest(prefix=prefix):

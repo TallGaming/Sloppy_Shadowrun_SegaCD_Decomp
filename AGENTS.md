@@ -8,7 +8,7 @@ Work from the tracked repository root. The canonical workstation checkout is `D:
 
 Assembly matching and matching queue claims are suspended. Follow [CODE_MAP_BRIEF.md](docs/CODE_MAP_BRIEF.md) for read-only executable/code-data mapping toward a native N64 static-recompilation port. Vendor modules must be mapped, never authored. Preserve all assembly/pilot sources and manifest ranges. Record mapping work in [today’s ledger](docs/code-map-2026-12-02.md).
 
-## Goal
+## Preserved assembly goal (paused)
 
 Reconstruct game-authored Shadowrun Sega CD code with human-readable, well-commented source and exact component and whole-ISO matching. Preserve all bytes outside verified enrolled ranges. The four-file Japanese dump is the canonical byte reference, including its 450 trailing zero sectors. The first pass on suspected Sega, Compile, and shared-library/template code is to identify and mark boundaries and preserve canonical bytes; do not decompile or author those routines.
 
@@ -21,7 +21,7 @@ Reconstruct game-authored Shadowrun Sega CD code with human-readable, well-comme
 - Keep authored source readable and commented unless a clearer form prevents exact matching; document any necessary encoding choice.
 - Keep the BIOS, extracts, builds, local paths, and scratch files out of Git. Never label a planned gate as verified.
 
-## Mandatory queue loop
+## Mandatory queue loop (suspended during code mapping)
 
 1. Confirm the checkout and read the session documents and all dated pre-park logs before selecting a function.
 2. Run `python -m tools.queue dedupe --reconcile` to reopen prior batch closures without a direct valid anchor. Preview `python -m tools.queue dedupe`; apply `python -m tools.queue dedupe --apply` only when candidate and anchor bodies are complete decoded CFG extents and exact SHA-256 slices match canonical spans closed PARTIAL or BLOCKED. Batch journal events and one dated-ledger section; zero parks/helpers. Never anchor on MATCH, NO_MATCH or DEDUP_SKIPPED; do not skip near-matches or operand variants.
@@ -50,6 +50,7 @@ Live summaries must remove superseded counts, receipts, gate claims and next act
 | [docs/WORKFLOW.md](docs/WORKFLOW.md) | Hard gates and source/build/reintegration/receipt/backup/runtime procedures. | Before authoring, builds, gates, commits, bundles or runtime claims; always read section 0. | Update changed acceptance rules and verified procedures; remove obsolete commands. |
 | [docs/DISCOVERY.md](docs/DISCOVERY.md) | Pointer tables, indexed dispatch, code-gap filters, body-range enrollment exclusion, ranking and limitations. | Before indirect/gap discovery, enrollment or interpreting candidate counts. | Update algorithm, thresholds and counts only after discovery checks pass; remove superseded methods. |
 | [docs/FUNCTION_CENSUS.md](docs/FUNCTION_CENSUS.md) | Function/body/authored denominator definitions, staged plan and current census. | For game-function totals, coverage percentages, Ghidra counts or census work. | Check steps only after evidence passes; refresh after catalog/manifest changes; keep denominator open until exit criteria pass. |
+| [Vendor evidence](reference/code_map_vendor_evidence.json) / [trace evidence](reference/code_map_trace_evidence.json) | Hash-bound vendor residency and positive pinned-GX capture evidence; execution bases remain unresolved. | When reviewing vendor addresses or runtime reachability. | Revalidate inputs; never infer execution from residency or absence from traces. |
 | [tools/code_map.py](tools/code_map.py) / [GX importer](tools/code_map_runtime.py) / [reference/code_map.json](reference/code_map.json) / [PC lists](reference/code_map_pc_lists.json) | Deterministic strict-M68000 map, hash bindings, unresolved reasons and explicit per-image PCs. | During code mapping/recompiler work. | Regenerate and run --check; preserve source/manifest ranges. |
 | [docs/code-map-2026-12-02.md](docs/code-map-2026-12-02.md) | Code-map measurements, stage checkpoints, evidence and unresolved retry triggers. | During code mapping. | Append results; never rewrite historical evidence. |
 | [docs/CODE_MAP_BRIEF.md](docs/CODE_MAP_BRIEF.md) | 2026-12-02 function counts (instances, exact/normalized distinct, done/left by ownership class), per-file roles, overlay families, and the code-map gaps for N64 static recompilation. | Before code-mapping, recompiler-recipe work, or quoting function totals/ownership. | Replace counts only from a reproducible run; move closed gaps to dated evidence; keep inferences labeled. |

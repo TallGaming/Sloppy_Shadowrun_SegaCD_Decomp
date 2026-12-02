@@ -84,7 +84,20 @@ Further notes on the COM overlays:
 - `COM_12`, `COM_13`, `COM_60`, `COM_62`, `COM_63` and `COM_64` have no unique bodies. Their code also appears elsewhere, and only data differs.
 - Per-file details are reproducible from the census audit's `per_file` block and the commands in section 6.
 
-## 4. Code-map gaps (the work to do)
+## 4. Final gap dispositions and retry triggers
+
+Stages a–f have been run. The numbered baseline below explains the original work; current dispositions are:
+
+- Literal pointers: 236 instruction-boundary resume entries promoted (resume role remains inference); 619 MOVE targets unresolved. LEA targets classify as 18 code, two data, one pointer table and 2,559 unresolved. Retry with a decoded control consumer or typed resource producer.
+- Indirect dispatch: all 1,495 known sites remain UNRESOLVED, including two beyond the original 1,493-site census. Each has a bounded backward slice and retry trigger; supply dominating selector bounds and table/record provenance. Nine direct targets also require independent CFG evidence.
+- Original unrooted entries: 770 now have static evidence (two also observed in traces); 3,452 remain explicitly UNSUPPORTED. Retry with an attributed caller, table consumer, resume store or positive execution trace.
+- Residual classification: 733,948 bytes remain unknown across 46 images, including 6,794 vendor bytes. The generated table below gives every file. Unknown is an explicit unresolved classification, never assumed padding. Retry with typed resource consumers or independently rooted CFGs.
+- Vendor and boot: 17 vendor entries use file offsets only. CPU and execution bases remain unresolved. MSCDM residency in Sub RAM at offset 0x5D000 proves staging only. IP/SP/BIOS runtime aliases and 38 low Sub bootstrap PCs require loader/vector and executed-PC attribution.
+- Runtime union: 11 qualified existing captures provide 35 observed catalog instruction keys of 72,543 (0.048247%). This is positive evidence only; unobserved code is not excluded. No emulator was launched during this pass.
+
+All remaining gaps carry reasons and retry triggers in the map. PC exports are partial inputs; guarded recipe generation and N64 memory fit remain unqualified.
+
+### Original baseline worklist (retained for comparison)
 
 1. **Literal code pointers.**
    - There are 855 distinct `MOVE.L #$FFxxxx,<memory>` immediates that point inside their own image.
@@ -112,11 +125,11 @@ Produce, per CPU and per program image (load base, file, SHA-256):
 - **Regions:** `start`, `end`, `kind` (`code | data | pointer_table | padding | unknown`) and evidence.
 - **Indirect sites:** site, form, resolved targets, status.
 
-Summary counts should include distinct (CPU, PC, instruction-bytes) keys. segacdrecomp's per-title recipe accepts explicit `pc_list` roots per image. A complete map lets the port use about 73k guarded entries instead of about 1.05M every-even-address entries. That difference decides whether the output fits the N64's 8 MB RDRAM.
+Summary counts include distinct (CPU, PC, instruction-bytes) keys. segacdrecomp's per-title recipe accepts explicit `pc_list` roots per image. Current exports contain 73,213 distinct instruction keys; completeness, guards, overlay state and generated memory use still require qualification before assessing the N64's 8 MB RDRAM.
 
 ## 6. Reproduction
 
-- Census and per-file root evidence: `python reference/static-checkpoints/function-census-reconciliation-2026-12-01/audit.py --check`, plus `python -m tools.function_census --check`.
+- Census and per-file root evidence: `python -m tools.function_census --check`. The historical reconciliation audit's `audit.py --check` applies at its immutable input revision; the current mapper validates its catalog/inventory bindings while preserving its historical manifest binding.
 - The other counts in this brief came from scratch scripts that decode every schema-2 Ghidra body range with Capstone strict M68000 at base `$FF0000` (`$010000` for `SRUN_S.PRG`). These include exact and normalized body groups, distinct instruction keys, pointer immediates, indirect sites and coroutine entries. The requested mapping baseline is now reproduced by tested `tools/code_map.py` (`python -m tools.code_map --check`). Normalized shapes and compiler-origin fingerprints remain the separate migration audit’s measurements; this mapper does not independently prove compiler origin.
 
 ## Generated code-map checkpoint

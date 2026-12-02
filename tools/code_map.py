@@ -109,8 +109,9 @@ def resolve_indirect(insns, at, blob, base):
     """
     site = insns[at]
     op = site.operands[0]
-    if op.type != M68K_OP_MEM or op.mem.index_reg or op.mem.disp:
+    if op.type != M68K_OP_MEM or op.mem.index_reg:
         return [], None, 'UNRESOLVED: indexed/displaced control operand needs a dedicated slice'
+    control_displacement = op.mem.disp
     register = op.mem.base_reg or op.reg  # Capstone stores plain (An) in the union's reg field.
     table = None
     index = None
@@ -132,12 +133,17 @@ def resolve_indirect(insns, at, blob, base):
         if dst.type == M68K_OP_REG and dst.reg == register:
             if index is not None and mnemonic == 'lea' and src.address_mode == M68K_AM_ABSOLUTE_DATA_LONG:
                 table = src.imm - base + displacement
+                if scale == 4 and bound is not None:
+                    break
                 continue
             if mnemonic == 'lea' and src.address_mode == M68K_AM_ABSOLUTE_DATA_LONG:
-                value = src.imm
+                value = src.imm + control_displacement
                 if base <= value < base + len(blob) and not value & 1:
                     return [value], None, None
                 return [], None, 'UNRESOLVED: constant target is outside this image'
+            if mnemonic == 'movea' and src.type == M68K_OP_REG and index is None:
+                register = src.reg
+                continue
             if mnemonic == 'movea' and src.type == M68K_OP_MEM and src.mem.index_reg:
                 if '.w)' not in previous.op_str.split(', a')[0] and '.w),' not in previous.op_str:
                     return [], None, 'UNRESOLVED: long index needs full-width bound proof'
@@ -149,19 +155,20 @@ def resolve_indirect(insns, at, blob, base):
                     return [], None, 'UNRESOLVED: PC-relative indexed table needs verified PC-base semantics'
                 continue
             return [], None, 'UNRESOLVED: last register definition is dynamic or unsupported'
-        if index is not None and dst.type == M68K_OP_REG and dst.reg == index:
+        if index is not None and bound is None and dst.type == M68K_OP_REG and dst.reg == index:
             if mnemonic == 'lsl' and src.type == M68K_OP_IMM and src.imm == 2:
                 scale = 4
             elif mnemonic == 'andi' and src.type == M68K_OP_IMM:
                 bound = src.imm + 1
-                break
+                if table is not None and scale == 4:
+                    break
             else:
                 return [], None, 'UNRESOLVED: index has an intervening/unsupported definition'
     if table is None or scale != 4 or bound is None:
         return [], None, 'UNRESOLVED: no dominating literal table base, four-byte scale and local index bound'
     if not 0 < bound <= 256 or table < 0 or table + bound * 4 > len(blob):
         return [], None, 'UNRESOLVED: bound exceeds the in-image pointer table'
-    values = [int.from_bytes(blob[o:o + 4], 'big') for o in range(table, table + bound * 4, 4)]
+    values = [int.from_bytes(blob[o:o + 4], 'big') + control_displacement for o in range(table, table + bound * 4, 4)]
     if any(v & 1 or not base <= v < base + len(blob) for v in values):
         return [], None, 'UNRESOLVED: bound includes non-pointer/out-of-image slots; selector domain needs proof'
     return sorted(set(values)), (table, table + bound * 4), None
