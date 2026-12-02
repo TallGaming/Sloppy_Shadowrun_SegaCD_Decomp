@@ -1,3 +1,3 @@
-State: 235 matches = 1 pilot + 234 assembly units; 23,974 bytes; 1,718 closed / 0 active.
-Evidence: static ISO ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt 7ad934863c0326a7b7dc14b821bd426a064214d6bab2d366de943df7c61f47dd.
-Next: Next ready candidate: `COM_35.P +0xB0C0`, Tier 2, 80 bytes; verify dated history, CFG and game-specific ownership before authoring.
+State: 238 matches = 1 pilot + 237 assembly units; 24,244 bytes; 1,721 closed / 0 active.
+Evidence: static ISO ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt 3116ee4131ebf7924ef8a7440ce62dfb52e67cf160fd3aa90a862049ad2689a7.
+Next: Tier 1/2 ready candidates exhausted. Tier 3 and prior provenance blockers remain preserved; no all-game completion claim.

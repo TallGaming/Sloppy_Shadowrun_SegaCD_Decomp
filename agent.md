@@ -8,16 +8,19 @@ For the game-function total and coverage denominator, follow the [function censu
 
 ## Current matching checkpoint
 
-235 authored matches: one 734-byte pilot and 234 assembly units, totaling 23,974 bytes. This autonomous run adds 18 matches / 4,494 bytes. Static gate preserves 190,405,210 non-target ISO bytes and verifies SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt `7ad934863c0326a7b7dc14b821bd426a064214d6bab2d366de943df7c61f47dd`. Ownership inferred; runtime unobserved; game-authored denominator unknown. Preserve suspected vendor and shared code.
+238 authored matches: one 734-byte pilot and 237 assembly units, totaling 24,244 bytes. This autonomous run adds 21 matches / 4,764 bytes. Static gate preserves 190,404,940 non-target ISO bytes and verifies SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt `3116ee4131ebf7924ef8a7440ce62dfb52e67cf160fd3aa90a862049ad2689a7`. Ownership inferred; runtime unobserved; game-authored denominator unknown. Preserve suspected vendor and shared code.
 
-Authoritative queue: 1,718 closed identities (1,369 DEDUP_SKIPPED, 228 MATCH, 94 BLOCKED, 27 PARTIAL), 0 active claims. After filters 19,894 open: Tier 1 = 0, Tier 2 = 3, Tier 3 = 19,891. Generated inventory has 21,420 entries; historical closures are not a disjoint partition.
+Authoritative queue: 1,721 closed identities (1,369 DEDUP_SKIPPED, 231 MATCH, 94 BLOCKED, 27 PARTIAL), 0 active claims. After filters 19,891 open: Tier 1 = 0, Tier 2 = 0, Tier 3 = 19,891. Generated inventory has 21,417 entries; historical closures are not a disjoint partition.
 
-Next ready candidate: `COM_35.P +0xB0C0`, Tier 2, 80 bytes; verify dated history, CFG and game-specific ownership before authoring.
+Tier 1/2 ready candidates exhausted. Tier 3 and prior provenance blockers remain preserved; no all-game completion claim.
 
 ## Verified functions since the pilot
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_68.P +0xB5EE | 162 | [com-68-related-record-view-setup-b5ee](src/units/com_68_related_record_view_setup_b5ee.asm) |
+| main 68000 | COM_68.P +0x8A10 | 54 | [com-68-grid-record-descriptor-dispatch-8a10](src/units/com_68_grid_record_descriptor_dispatch_8a10.asm) |
+| main 68000 | COM_68.P +0x467A | 54 | [com-68-record-descriptor-dispatch-467a](src/units/com_68_record_descriptor_dispatch_467a.asm) |
 | main 68000 | SRUN_M.PRG +0x4470 | 82 | [srun-m-resource-sequence-record-setup-4470](src/units/srun_m_resource_sequence_record_setup_4470.asm) |
 | main 68000 | SRUN_M.PRG +0x4184 | 82 | [srun-m-mask-sequence-record-setup-4184](src/units/srun_m_mask_sequence_record_setup_4184.asm) |
 | main 68000 | SRUN_A.P +0x7D7E | 26 | [srun-a-compact-selection-marker-setup-7d7e](src/units/srun_a_compact_selection_marker_setup_7d7e.asm) |

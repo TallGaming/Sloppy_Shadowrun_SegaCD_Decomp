@@ -1644,6 +1644,27 @@
       "file": "SRUN_M.PRG",
       "start": "0x4470",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x46b0",
+      "evidence": "src/units/com_68_record_descriptor_dispatch_467a.asm",
+      "file": "COM_68.P",
+      "start": "0x467a",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x8a46",
+      "evidence": "src/units/com_68_grid_record_descriptor_dispatch_8a10.asm",
+      "file": "COM_68.P",
+      "start": "0x8a10",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0xb690",
+      "evidence": "src/units/com_68_related_record_view_setup_b5ee.asm",
+      "file": "COM_68.P",
+      "start": "0xb5ee",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -2207,8 +2228,8 @@
       "files": 44,
       "function_entries": 21479,
       "merged_existing_candidates": 854,
-      "new_queue_candidates": 20401,
-      "skipped_accepted_overlap": 224
+      "new_queue_candidates": 20398,
+      "skipped_accepted_overlap": 227
     },
     "indexed_dispatch_sites": [],
     "new_gap_candidates": 9,
@@ -328409,24 +328430,6 @@
     },
     {
       "evidence": [
-        "Ghidra function span [0x467A,0x46B0); incoming XREFs=2; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "COM_68.P",
-      "first_instruction": "movea.l",
-      "ghidra": {
-        "file_end": "0x46B0",
-        "function_name": "FUN_00ff467a",
-        "incoming_xref_count": 2,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0x467A",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "Ghidra function span [0x4702,0x474A); incoming XREFs=2; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
       ],
       "file": "COM_68.P",
@@ -331612,24 +331615,6 @@
     },
     {
       "evidence": [
-        "Ghidra function span [0x8A10,0x8A46); incoming XREFs=1; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "COM_68.P",
-      "first_instruction": "movea.l",
-      "ghidra": {
-        "file_end": "0x8A46",
-        "function_name": "FUN_00ff8a10",
-        "incoming_xref_count": 1,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0x8A10",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "Ghidra function span [0x8AF4,0x8B10); incoming XREFs=2; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
       ],
       "file": "COM_68.P",
@@ -332871,24 +332856,6 @@
       },
       "kind": "ghidra_function",
       "offset": "0xB2CE",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0xB5EE,0xB690); incoming XREFs=1; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "COM_68.P",
-      "first_instruction": "clr.w",
-      "ghidra": {
-        "file_end": "0xB690",
-        "function_name": "FUN_00ffb5ee",
-        "incoming_xref_count": 1,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0xB5EE",
       "ownership": "unknown",
       "priority": 60
     },

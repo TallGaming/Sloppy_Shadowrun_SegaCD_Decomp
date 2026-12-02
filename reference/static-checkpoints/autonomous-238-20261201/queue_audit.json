@@ -1,0 +1,42 @@
+{
+  "count": 238,
+  "total": 24244,
+  "closed": {
+    "DEDUP_SKIPPED": 1369,
+    "MATCH": 231,
+    "BLOCKED": 94,
+    "PARTIAL": 27
+  },
+  "active": 0,
+  "open_tiers": {
+    "3": 19891
+  },
+  "next": {
+    "evidence": [
+      "Ghidra function span [0x8ED2,0x9052); incoming XREFs=1; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
+    ],
+    "file": "SRUN_A.P",
+    "first_instruction": "movem.l",
+    "ghidra": {
+      "file_end": "0x9052",
+      "function_name": "FUN_00ff8ed2",
+      "incoming_xref_count": 1,
+      "reached_via_switch_or_jump_table": false,
+      "switch_or_jump_table_evidence": []
+    },
+    "kind": "ghidra_function",
+    "offset": "0x8ED2",
+    "ownership": "unknown",
+    "priority": 3,
+    "priority_tier": 3,
+    "candidate_sha256": "07d72b874d0ef5ffcb4c5a1bdf9fc6716bbe3e6483590719a7e284d1495664ac",
+    "candidate_length": 384,
+    "byte_occurrences": 1,
+    "byte_file_count": 1,
+    "signature_occurrences": 2,
+    "signature_file_count": 2,
+    "signature_com_file_count": 0,
+    "signature_complete": true,
+    "extent_basis": "ghidra-span-confirmed:decoded-cfg-next-entry"
+  }
+}
