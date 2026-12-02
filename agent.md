@@ -8,16 +8,19 @@ For the game-function total and coverage denominator, follow the [function censu
 
 ## Current matching checkpoint
 
-232 authored matches: one 734-byte pilot and 231 assembly units, totaling 23,784 bytes. This autonomous run adds 15 matches / 4,304 bytes. Static gate preserves 190,405,400 non-target ISO bytes and verifies SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt `8ab98114cf329131aa11696a894f895263401acb266feb25853731a8b61d4866`. Ownership inferred; runtime unobserved; game-authored denominator unknown. Preserve suspected vendor and shared code.
+235 authored matches: one 734-byte pilot and 234 assembly units, totaling 23,974 bytes. This autonomous run adds 18 matches / 4,494 bytes. Static gate preserves 190,405,210 non-target ISO bytes and verifies SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt `7ad934863c0326a7b7dc14b821bd426a064214d6bab2d366de943df7c61f47dd`. Ownership inferred; runtime unobserved; game-authored denominator unknown. Preserve suspected vendor and shared code.
 
-Authoritative queue: 1,705 closed identities (1,369 DEDUP_SKIPPED, 225 MATCH, 84 BLOCKED, 27 PARTIAL), 0 active claims. After filters 19,907 open: Tier 1 = 0, Tier 2 = 16, Tier 3 = 19,891. Generated inventory has 21,423 entries; historical closures are not a disjoint partition.
+Authoritative queue: 1,718 closed identities (1,369 DEDUP_SKIPPED, 228 MATCH, 94 BLOCKED, 27 PARTIAL), 0 active claims. After filters 19,894 open: Tier 1 = 0, Tier 2 = 3, Tier 3 = 19,891. Generated inventory has 21,420 entries; historical closures are not a disjoint partition.
 
-Next ready candidate: `SRUN_A.P +0x7D7E`, Tier 2, 26 bytes; verify dated history, CFG and game-specific ownership before authoring.
+Next ready candidate: `COM_35.P +0xB0C0`, Tier 2, 80 bytes; verify dated history, CFG and game-specific ownership before authoring.
 
 ## Verified functions since the pilot
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | SRUN_M.PRG +0x4470 | 82 | [srun-m-resource-sequence-record-setup-4470](src/units/srun_m_resource_sequence_record_setup_4470.asm) |
+| main 68000 | SRUN_M.PRG +0x4184 | 82 | [srun-m-mask-sequence-record-setup-4184](src/units/srun_m_mask_sequence_record_setup_4184.asm) |
+| main 68000 | SRUN_A.P +0x7D7E | 26 | [srun-a-compact-selection-marker-setup-7d7e](src/units/srun_a_compact_selection_marker_setup_7d7e.asm) |
 | main 68000 | SRUN_A.P +0x7D64 | 26 | [srun-a-selection-marker-setup-7d64](src/units/srun_a_selection_marker_setup_7d64.asm) |
 | main 68000 | SRUN_A.P +0xAE7A | 24 | [srun-a-selection-row-buffer-reset-ae7a](src/units/srun_a_selection_row_buffer_reset_ae7a.asm) |
 | main 68000 | COM_68.P +0x95E2 | 642 | [com-68-record-directional-input-95e2](src/units/com_68_record_directional_input_95e2.asm) |

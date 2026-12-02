@@ -8666,6 +8666,35 @@
       "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
     },
+    "COM_22.P:[0xB280,extent-pending)": {
+      "approach": "Verify exact CFG and game-specific ownership before readable assembly",
+      "at": "2026-12-01T23:44:48-05:00",
+      "attempt_id": "20261201-com_22-b280-autonomous-01",
+      "canonical_target_sha256": "566881a92fac4082af56a4a42127b2edf57be223589070e4e57ad94a046ccfc3",
+      "claimed_at": "2026-12-01T23:43:52-05:00",
+      "dedup_key": "676ea1c6b4190586803e3c6bbe9317e1abc1045a4108c21a2e67a17b4b48a626",
+      "event": "CLOSE",
+      "evidence": "Boundary/provenance / COM_22 provisional envelope [B280,B2D0), 80 bytes, cannot accept as a complete authored CFG. Record-field selector 62 masked to F indexes inline pointer table B2B2 after JMP A4; five observed pointers target B2D6/B2FA/B306/B318/B330 outside envelope. Bytes B2C6 onward mix additional entry code and reject path B2CA (ORI #1,SR; RTS). Reachable selector domain and independent case/alternate-entry boundaries are not established. Caller B256 scans record pool FFD000 but cannot prove dispatch target closure or ownership by itself. Signature is unavailable, not uniqueness proof. Preserve all, no source authored. Retry: boundary/provenance / proven selector domain and case-entry CFG map plus game-specific record producer / new table-domain/root evidence / inspect producer of record 62 and indexed targets before re-ranking. Tenth BLOCKED closure since checkpoint: full batch checkpoint due.",
+      "evidence_digest": "566881a92fac4082af56a4a42127b2edf57be223589070e4e57ad94a046ccfc3",
+      "function_id": "COM_22.P:[0xB280,extent-pending)",
+      "hypothesis": "readable-cfg-assembly",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex current session; exact serving ID not exposed"
+      },
+      "owner": "codex-lead",
+      "parks": 0,
+      "receipt_sha256": "7ad934863c0326a7b7dc14b821bd426a064214d6bab2d366de943df7c61f47dd",
+      "result": "BLOCKED",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm-m68000-no-opt",
+      "worker_authorization": "2026-12-01 user continuous Tier-1/Tier-2 current model and five-match checkpoints"
+    },
     "COM_22.P:[0xD82,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
       "at": "2026-11-30T10:18:35-05:00",
@@ -48253,6 +48282,35 @@
       "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "2026-11-29 user reply: Use the current Codex model; definitions rev6, task-scoped"
     },
+    "SRUN_A.P:[0x5624,extent-pending)": {
+      "approach": "Verify exact CFG and game-specific ownership before readable assembly",
+      "at": "2026-12-01T23:28:49-05:00",
+      "attempt_id": "20261201-srun_a-5624-autonomous-01",
+      "canonical_target_sha256": "df76f62075a9a27920bdfc5c1549f284e7c0c20173cb9a260c3df95f77face60",
+      "claimed_at": "2026-12-01T23:28:29-05:00",
+      "dedup_key": "083d8b9f29f231f6f8cca76e9471da5599b7e7a4f762e05ab0428331932d2ac1",
+      "event": "CLOSE",
+      "evidence": "Provenance / Tier 2 complete SRUN_A CFG [5624,564A), 38 bytes, five instructions and terminal RTS. Eight raw BSR callers include record/callback paths 5048/5116/51F4/5268/52BA/5310/5554/5D4A. Body copies FFCDB4 into generic mailbox FFC36E, stages destination 84400 and length 3FFF, sets FFC352 bit 3. Maintained 4FDE only clears CDB4 context; reviewed sources do not identify a discriminating resource producer or supplier boundary for this generic transfer descriptor protocol. Signature repeats within SRUN_A; preserve candidate and callers/helpers, no source authored. Retry: provenance / rooted game-specific source/destination resource layout or attributable source / new producer or supplier evidence / trace CDB4 producer and 84400 descriptor consumer metadata.",
+      "evidence_digest": "df76f62075a9a27920bdfc5c1549f284e7c0c20173cb9a260c3df95f77face60",
+      "function_id": "SRUN_A.P:[0x5624,extent-pending)",
+      "hypothesis": "readable-cfg-assembly",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex current session; exact serving ID not exposed"
+      },
+      "owner": "codex-lead",
+      "parks": 0,
+      "receipt_sha256": "801c778aa67f2d31ff5d4b1293a3abcb6e78f059619e17bd34dfdf232be058b2",
+      "result": "BLOCKED",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm-m68000-no-opt",
+      "worker_authorization": "2026-12-01 user continuous Tier-1/Tier-2 current model and five-match checkpoints"
+    },
     "SRUN_A.P:[0x564A,extent-pending)": {
       "approach": "Inspect all eight Ghidra XREF callers and exact CFG; infer local ownership only from the game-overlay call/data flow; reconstruct readable assembly and verify pinned-vasm bytes plus the static whole-disc gate.",
       "at": "2026-11-30T10:04:31-05:00",
@@ -48405,6 +48463,64 @@
       },
       "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
+    },
+    "SRUN_A.P:[0x5744,extent-pending)": {
+      "approach": "Verify exact CFG and game-specific ownership before readable assembly",
+      "at": "2026-12-01T23:29:43-05:00",
+      "attempt_id": "20261201-srun_a-5744-autonomous-01",
+      "canonical_target_sha256": "6829dc89de176b6ac1a24105837c1cf52d255d793ec719c6efb4d239fa370a68",
+      "claimed_at": "2026-12-01T23:29:10-05:00",
+      "dedup_key": "31680d0718bdba906c54b3c3c7a08800f99467bfbf947e2263197f25f003bae8",
+      "event": "CLOSE",
+      "evidence": "Provenance / Tier 2 complete SRUN_A CFG [5744,576C), 40 bytes, allocation failure/success RTS; table 4F82 slot 2. Registers callback 576C, stores operand in record 34, configures word 22=100, publishes FFC415 and clears FFCEB0. Callback begins generic transfer staging then reads descriptor index/fields through 34 and shared FFCE8E, waiting on FFCEB0. Maintained 5F56/5DC6 share descriptor/flag interfaces but do not identify the concrete payload producer or supplier boundary of this wrapper. Preserve wrapper/callback/helpers; no source authored. Retry: provenance / distinguishing game-specific descriptor producer or attributable source / new rooted payload-layout or supplier evidence / recheck 34 operand and FFCE8E descriptor source.",
+      "evidence_digest": "6829dc89de176b6ac1a24105837c1cf52d255d793ec719c6efb4d239fa370a68",
+      "function_id": "SRUN_A.P:[0x5744,extent-pending)",
+      "hypothesis": "readable-cfg-assembly",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex current session; exact serving ID not exposed"
+      },
+      "owner": "codex-lead",
+      "parks": 0,
+      "receipt_sha256": "801c778aa67f2d31ff5d4b1293a3abcb6e78f059619e17bd34dfdf232be058b2",
+      "result": "BLOCKED",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm-m68000-no-opt",
+      "worker_authorization": "2026-12-01 user continuous Tier-1/Tier-2 current model and five-match checkpoints"
+    },
+    "SRUN_A.P:[0x5856,extent-pending)": {
+      "approach": "Verify exact CFG and game-specific ownership before readable assembly",
+      "at": "2026-12-01T23:30:15-05:00",
+      "attempt_id": "20261201-srun_a-5856-autonomous-01",
+      "canonical_target_sha256": "17d5fb1d6bbd0c77e33e2e7c87a24adb60a276bee2c9c5b5f4e17aa004380872",
+      "claimed_at": "2026-12-01T23:30:02-05:00",
+      "dedup_key": "5eb397d4d7404efaf63a5bbefd39f56ad72b1670bb9ecaef60170c01da5bf929",
+      "event": "CLOSE",
+      "evidence": "Provenance / Tier 2 complete SRUN_A CFG [5856,587E), 40 bytes, allocation failure/success RTS; table 4F82 slot 14. Wrapper differs from separately blocked 5744 in callback address, so not exact-deduplicated. Registers 587E, stores descriptor operand 34 and generic word/flags 22/FFC415/FFCEB0. Reviewed callback stages same mailbox transfer then indexes shared FFCE8E descriptors; subsequent record stream stride is eight bytes rather than four. No distinguishing game-specific payload producer or attributable supplier boundary established. Preserve all, no source authored. Retry: provenance / concrete descriptor resource producer or supplier source / new discriminating operand-layout evidence / recheck 34 and FFCE8E payload roots.",
+      "evidence_digest": "17d5fb1d6bbd0c77e33e2e7c87a24adb60a276bee2c9c5b5f4e17aa004380872",
+      "function_id": "SRUN_A.P:[0x5856,extent-pending)",
+      "hypothesis": "readable-cfg-assembly",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex current session; exact serving ID not exposed"
+      },
+      "owner": "codex-lead",
+      "parks": 0,
+      "receipt_sha256": "801c778aa67f2d31ff5d4b1293a3abcb6e78f059619e17bd34dfdf232be058b2",
+      "result": "BLOCKED",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm-m68000-no-opt",
+      "worker_authorization": "2026-12-01 user continuous Tier-1/Tier-2 current model and five-match checkpoints"
     },
     "SRUN_A.P:[0x5966,extent-pending)": {
       "approach": "Verify the complete CFG, incoming XREFs and caller roots; inspect local state/table/resource flow before inferring ownership; reproduce readable assembly with pinned vasm, verify exact bytes and corpus uniqueness, enroll and pass the canonical static gate.",
@@ -48924,6 +49040,35 @@
       },
       "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
+    },
+    "SRUN_A.P:[0x62CC,extent-pending)": {
+      "approach": "Verify exact CFG and game-specific ownership before readable assembly",
+      "at": "2026-12-01T23:30:48-05:00",
+      "attempt_id": "20261201-srun_a-62cc-autonomous-01",
+      "canonical_target_sha256": "b2a857371911984422cdf52aed13398ceb9aa4fc18c26d785f76034853e3cf4e",
+      "claimed_at": "2026-12-01T23:30:33-05:00",
+      "dedup_key": "acdb495d26f85a5f74ee0cdbefa1c9005a84fe1d42d5b44a5da5eeda6e647d89",
+      "event": "CLOSE",
+      "evidence": "Provenance / Tier 2 complete SRUN_A CFG [62CC,630E), 66 bytes, allocation failure/success RTS; table 4F82 slot 11. Initializes callback 630E with velocity 80000, record byte 6=2 and timing words 26=1C/28=8, sends mode 4 and blocks stream input. Callback [630E,635E) publishes record position A to FFC49C, counts/waits and sends generic service modes 12/15 before clearing input and tailing 320E. Reviewed timing/scroll interface has no discriminating game resource or attributable supplier boundary. Preserve initializer/callback/helpers, no source authored. Retry: provenance / rooted game-specific scroll/resource producer or supplier source / new resource-layout or source evidence / recheck FFC49C consumer and mode protocol.",
+      "evidence_digest": "b2a857371911984422cdf52aed13398ceb9aa4fc18c26d785f76034853e3cf4e",
+      "function_id": "SRUN_A.P:[0x62CC,extent-pending)",
+      "hypothesis": "readable-cfg-assembly",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex current session; exact serving ID not exposed"
+      },
+      "owner": "codex-lead",
+      "parks": 0,
+      "receipt_sha256": "801c778aa67f2d31ff5d4b1293a3abcb6e78f059619e17bd34dfdf232be058b2",
+      "result": "BLOCKED",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm-m68000-no-opt",
+      "worker_authorization": "2026-12-01 user continuous Tier-1/Tier-2 current model and five-match checkpoints"
     },
     "SRUN_A.P:[0x6440,extent-pending)": {
       "approach": "Verify Ghidra body and direct caller; trace signed D0 selection, local table data and VDP writes; prove exact-byte and complete-signature uniqueness across 46 verified executables; reconstruct readable assembly and pass pinned vasm plus canonical static gate.",
@@ -50153,6 +50298,37 @@
       "parks": 0,
       "receipt_path": "gate_receipt.json",
       "receipt_sha256": "8ab98114cf329131aa11696a894f895263401acb266feb25853731a8b61d4866",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm-m68000-no-opt",
+      "worker_authorization": "2026-12-01 user continuous Tier-1/Tier-2 current model and five-match checkpoints"
+    },
+    "SRUN_A.P:[0x7D7E,extent-pending)": {
+      "approach": "Verify exact CFG and game-specific ownership before readable assembly",
+      "at": "2026-12-01T23:28:10-05:00",
+      "attempt_id": "20261201-srun_a-7d7e-autonomous-01",
+      "baseline_receipt_sha256": "8ab98114cf329131aa11696a894f895263401acb266feb25853731a8b61d4866",
+      "canonical_target_sha256": "02009397e4e62087bb35d5165b23367629dba940c4ade7f31251fbf30201c38b",
+      "claimed_at": "2026-12-01T23:27:14-05:00",
+      "dedup_key": "37ac8559be98402fec8e85eac46fe7ed2daaab29a24db948343a0d25178683f2",
+      "event": "CLOSE",
+      "evidence": "Tier 2 complete CFG [7D7E,7D98), 26 bytes, terminal tail BRA A7F2. Caller 652A directly precedes maintained compact state-list builder 6680; tail combines record cursor 40 and marker 44 with command 9100. Marker globals FFCDA4/A6 and specific local state-list consumer support inferred game-specific UI ownership; signature recurs only within SRUN_A. Helpers preserved. Source src/units/srun_a_compact_selection_marker_setup_7d7e.asm.",
+      "evidence_digest": "02009397e4e62087bb35d5165b23367629dba940c4ade7f31251fbf30201c38b",
+      "function_id": "SRUN_A.P:[0x7D7E,extent-pending)",
+      "hypothesis": "readable-cfg-assembly",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex current session; exact serving ID not exposed"
+      },
+      "owner": "codex-lead",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "801c778aa67f2d31ff5d4b1293a3abcb6e78f059619e17bd34dfdf232be058b2",
       "result": "MATCH",
       "scheduled_ladder": {
         "budget_minutes": 10,
@@ -51580,6 +51756,35 @@
       "result": "MATCH",
       "toolchain": "vasm 1.9a m68000; Python Capstone 5.0.7; no optimization"
     },
+    "SRUN_M.PRG:[0x36AC,extent-pending)": {
+      "approach": "Verify exact CFG and game-specific ownership before readable assembly",
+      "at": "2026-12-01T23:31:56-05:00",
+      "attempt_id": "20261201-srun_m-36ac-autonomous-01",
+      "canonical_target_sha256": "78767b1080998c06e0c7ea8fa561f9a6fe9742238944351168b3b8361859b325",
+      "claimed_at": "2026-12-01T23:31:09-05:00",
+      "dedup_key": "b616fb868b0b4fc77f1897c7d2371e1c2fc5829e0f3de2ddadf2a780f4135a03",
+      "event": "CLOSE",
+      "evidence": "Provenance / Tier 2 complete SRUN_M CFG [36AC,36E4), 56 bytes, 14 instructions, nested bounded DBRA loops and terminal RTS. Aligned callers 3492/35B8 each restore A0 and RTS after call. Initializes 0xA00 words at 230000 to 4, then writes a seven-row ten-column sequence stepping values by four, row stride 100 bytes. Reviewed validated table 3414 does not root either caller directly; no discriminating game-specific consumer of 230000 or attributable supplier boundary established. Preserve candidate/callers; no source authored. Retry: provenance / rooted game-specific caller and buffer-layout consumer or supplier source / new command/resource-root evidence / resolve callers 3492/35B8 and 230000 consumer. Exact CFG is known; uniqueness alone is insufficient.",
+      "evidence_digest": "78767b1080998c06e0c7ea8fa561f9a6fe9742238944351168b3b8361859b325",
+      "function_id": "SRUN_M.PRG:[0x36AC,extent-pending)",
+      "hypothesis": "readable-cfg-assembly",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex current session; exact serving ID not exposed"
+      },
+      "owner": "codex-lead",
+      "parks": 0,
+      "receipt_sha256": "801c778aa67f2d31ff5d4b1293a3abcb6e78f059619e17bd34dfdf232be058b2",
+      "result": "BLOCKED",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm-m68000-no-opt",
+      "worker_authorization": "2026-12-01 user continuous Tier-1/Tier-2 current model and five-match checkpoints"
+    },
     "SRUN_M.PRG:[0x36E4,extent-pending)": {
       "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",
       "at": "2026-11-30T02:59:42-05:00",
@@ -51672,6 +51877,64 @@
       },
       "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
+    },
+    "SRUN_M.PRG:[0x3D44,extent-pending)": {
+      "approach": "Verify exact CFG and game-specific ownership before readable assembly",
+      "at": "2026-12-01T23:32:40-05:00",
+      "attempt_id": "20261201-srun_m-3d44-autonomous-01",
+      "canonical_target_sha256": "dcfe65471d9c6aa5ed2d8f0f2adb01acdc6fe10da1ae511972cc84eb30b77d5c",
+      "claimed_at": "2026-12-01T23:32:16-05:00",
+      "dedup_key": "0d9295be5968490c70403e3221046943086e2272cbd126bd3eb9aa370d693bdd",
+      "event": "CLOSE",
+      "evidence": "Provenance / Tier 2 complete SRUN_M CFG [3D44,3D7C), 56 bytes, allocation failure/success RTS; validated table 3414 slot 2. Registers callback 3D7C, configures record 3A=200/38=40 and flags FFC414/15, calls preserved buffer initializer 3E3C with A0 saved. Reviewed 3E3C fills 230000 and emits five rows of ten values; callback begins generic transfer/graphics-descriptor publication through FFC38C/390. This establishes resource layout mechanics but no discriminating game-specific payload or attributable supplier boundary. Preserve initializer/callback/helpers, no source authored. Retry: provenance / rooted game resource consumer or supplier source / new payload/source evidence / recheck 230000 and callback descriptor consumers. No exact dedup: operand/body differs from 36AC and neighboring wrappers.",
+      "evidence_digest": "dcfe65471d9c6aa5ed2d8f0f2adb01acdc6fe10da1ae511972cc84eb30b77d5c",
+      "function_id": "SRUN_M.PRG:[0x3D44,extent-pending)",
+      "hypothesis": "readable-cfg-assembly",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex current session; exact serving ID not exposed"
+      },
+      "owner": "codex-lead",
+      "parks": 0,
+      "receipt_sha256": "801c778aa67f2d31ff5d4b1293a3abcb6e78f059619e17bd34dfdf232be058b2",
+      "result": "BLOCKED",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm-m68000-no-opt",
+      "worker_authorization": "2026-12-01 user continuous Tier-1/Tier-2 current model and five-match checkpoints"
+    },
+    "SRUN_M.PRG:[0x3E3C,extent-pending)": {
+      "approach": "Verify exact CFG and game-specific ownership before readable assembly",
+      "at": "2026-12-01T23:33:10-05:00",
+      "attempt_id": "20261201-srun_m-3e3c-autonomous-01",
+      "canonical_target_sha256": "db23f0f2fee2a6ca8917016ba2ac3d00dc1316d8f346f9582b8ad3560bafbd03",
+      "claimed_at": "2026-12-01T23:33:00-05:00",
+      "dedup_key": "272d59bbbf2b49d6e4294a0f0b711c5a81dea686af700464f1e5b0c23d766962",
+      "event": "CLOSE",
+      "evidence": "Provenance / Tier 2 complete SRUN_M CFG [3E3C,3E74), 56 bytes, bounded nested DBRA loops and RTS. Caller 3D72 belongs to separately provenance-blocked table handler 3D44. Initializes 0xA00 words at 230000 to 4 then emits five rows of ten values, row stride 0x100 (256) bytes. Differs from blocked 36AC in row count; no exact-dedup claim. Caller/root and layout mechanics still lack a reviewed distinguishing game payload/consumer or supplier boundary. Preserve routine, no source authored. Retry: provenance / game-specific resource consumer or supplier source / independent payload-root or attribution evidence / recheck 230000 and callback 3D7C consumers. Correction to prior 36AC prose: its row stride is also hexadecimal 100, or 256 bytes.",
+      "evidence_digest": "db23f0f2fee2a6ca8917016ba2ac3d00dc1316d8f346f9582b8ad3560bafbd03",
+      "function_id": "SRUN_M.PRG:[0x3E3C,extent-pending)",
+      "hypothesis": "readable-cfg-assembly",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex current session; exact serving ID not exposed"
+      },
+      "owner": "codex-lead",
+      "parks": 0,
+      "receipt_sha256": "801c778aa67f2d31ff5d4b1293a3abcb6e78f059619e17bd34dfdf232be058b2",
+      "result": "BLOCKED",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm-m68000-no-opt",
+      "worker_authorization": "2026-12-01 user continuous Tier-1/Tier-2 current model and five-match checkpoints"
     },
     "SRUN_M.PRG:[0x3E74,extent-pending)": {
       "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",
@@ -51797,6 +52060,37 @@
       "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
     },
+    "SRUN_M.PRG:[0x4184,extent-pending)": {
+      "approach": "Verify exact CFG and game-specific ownership before readable assembly",
+      "at": "2026-12-01T23:34:20-05:00",
+      "attempt_id": "20261201-srun_m-4184-autonomous-01",
+      "baseline_receipt_sha256": "801c778aa67f2d31ff5d4b1293a3abcb6e78f059619e17bd34dfdf232be058b2",
+      "canonical_target_sha256": "fba26483fdc7fb2509909ba2b02fec34cc046e8b19dd600c45b2fce945076253",
+      "claimed_at": "2026-12-01T23:33:30-05:00",
+      "dedup_key": "7c7bd016e9d634d48c87bffc45f5e147d266aba6db6cef10355bd8df8ef874e0",
+      "event": "CLOSE",
+      "evidence": "Tier 2 complete SRUN_M CFG [4184,41D6), 82 bytes, allocation failure/success RTS; table 3414 slot 6. Registers maintained 41D6 mask-sequence callback, initializes geometry/style and FFCE8E+C0 descriptor. Concrete local-mask 4270/output 204560 flow in maintained callback supports inferred game-specific resource ownership. Helpers/data preserved. Historical 20261130-srun-m-41d6-codex-01 prose called 4184 matched, but manifest audit found no prior enrollment of this range; this is its first enrollment, with callback counted separately. Source src/units/srun_m_mask_sequence_record_setup_4184.asm.",
+      "evidence_digest": "fba26483fdc7fb2509909ba2b02fec34cc046e8b19dd600c45b2fce945076253",
+      "function_id": "SRUN_M.PRG:[0x4184,extent-pending)",
+      "hypothesis": "readable-cfg-assembly",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex current session; exact serving ID not exposed"
+      },
+      "owner": "codex-lead",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "eb1daa13e6a4c0f873252bfea4ae38ebeb5a3bd4fae0082f6ec7e57c0551417a",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm-m68000-no-opt",
+      "worker_authorization": "2026-12-01 user continuous Tier-1/Tier-2 current model and five-match checkpoints"
+    },
     "SRUN_M.PRG:[0x41D6,extent-pending)": {
       "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",
       "at": "2026-11-30T03:59:33-05:00",
@@ -51850,6 +52144,37 @@
       "receipt_sha256": "959f2693434f4074d0c857b11ea03b207381e64a357c7ae41aec806a0ab96fb5",
       "result": "MATCH",
       "toolchain": "vasm-1.9a--Fbin--m68000--no-opt"
+    },
+    "SRUN_M.PRG:[0x4470,extent-pending)": {
+      "approach": "Verify exact CFG and game-specific ownership before readable assembly",
+      "at": "2026-12-01T23:35:55-05:00",
+      "attempt_id": "20261201-srun_m-4470-autonomous-01",
+      "baseline_receipt_sha256": "eb1daa13e6a4c0f873252bfea4ae38ebeb5a3bd4fae0082f6ec7e57c0551417a",
+      "canonical_target_sha256": "d2227ccefcb9fbf7963976182b4a20c431ff5bbbaf4dcdb3c84d22b6f26e2280",
+      "claimed_at": "2026-12-01T23:34:46-05:00",
+      "dedup_key": "f9695a2c9820100f2438f2a92d24bb441a1fee5493d671a2d80bd8f5a22a0f1f",
+      "event": "CLOSE",
+      "evidence": "Tier 2 complete SRUN_M CFG [4470,44C2), 82 bytes, allocation failure/success RTS; validated table 3414 slot 7. Registers maintained 44C2 multi-stage sequence callback, initializes record geometry/style and descriptor FFCE8E+120. Maintained callback local tables 4764/4774, callback records 4784 and maintained stepper 470A establish specific game resource/record flow. Helpers/data preserved; inferred game ownership, supplier/runtime unknown. Historical callback prose called this setup matched, but no previous manifest enrollment exists; this is first enrollment of the setup range. Source src/units/srun_m_resource_sequence_record_setup_4470.asm.",
+      "evidence_digest": "d2227ccefcb9fbf7963976182b4a20c431ff5bbbaf4dcdb3c84d22b6f26e2280",
+      "function_id": "SRUN_M.PRG:[0x4470,extent-pending)",
+      "hypothesis": "readable-cfg-assembly",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex current session; exact serving ID not exposed"
+      },
+      "owner": "codex-lead",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "7ad934863c0326a7b7dc14b821bd426a064214d6bab2d366de943df7c61f47dd",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm-m68000-no-opt",
+      "worker_authorization": "2026-12-01 user continuous Tier-1/Tier-2 current model and five-match checkpoints"
     },
     "SRUN_M.PRG:[0x44C2,extent-pending)": {
       "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",
@@ -53803,6 +54128,35 @@
       "toolchain": "Ghidra 12.2 schema-2; Capstone 5.0.7 strict M68000; pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt",
       "worker_authorization": "2026-11-29 user-authorized current Codex override; continued 2026-12-01 matching request; retain 10-minute base attempt cap; changed caller-source evidence for this retry"
     },
+    "SRUN_S.PRG:[0xA36,extent-pending)": {
+      "approach": "Verify exact CFG and game-specific ownership before readable assembly",
+      "at": "2026-12-01T23:42:38-05:00",
+      "attempt_id": "20261201-srun_s-0a36-autonomous-01",
+      "canonical_target_sha256": "a4978fae3a8983ce0a3fae50acdb83701e1c2a644dfc2f06c1d6b07df7c95354",
+      "claimed_at": "2026-12-01T23:37:04-05:00",
+      "dedup_key": "91734ed1bac10583ac602b363fd0d06458187e086724e1a09f4da0863960fb33",
+      "event": "CLOSE",
+      "evidence": "Provenance / Tier 2 complete Sub-CPU SRUN_S CFG [0A36,0A5A), 36 bytes, runtime base 0x10000, carry paths RTS; validated table A0E slot 0. Passes local zero-initialized descriptor 10B52 and data 11192 to preserved helper 5F16.w, translates carry into result word 8005E. Neighboring maintained status wrappers use same service/descriptor/result interface, but reviewed local buffers/root do not establish distinguishing game resource producer or supplier boundary for this generic service wrapper. Preserve candidate/helper/data; no source authored. Retry: provenance / attributable source or rooted game-specific descriptor producer / new supplier or discriminating command-payload evidence / recheck 10B52 producer and 8005E consumer. Initial scratch disassembly used FF0000 display base; corrected to Sub-CPU 10000 before conclusions, no source generated.",
+      "evidence_digest": "a4978fae3a8983ce0a3fae50acdb83701e1c2a644dfc2f06c1d6b07df7c95354",
+      "function_id": "SRUN_S.PRG:[0xA36,extent-pending)",
+      "hypothesis": "readable-cfg-assembly",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex current session; exact serving ID not exposed"
+      },
+      "owner": "codex-lead",
+      "parks": 0,
+      "receipt_sha256": "7ad934863c0326a7b7dc14b821bd426a064214d6bab2d366de943df7c61f47dd",
+      "result": "BLOCKED",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm-m68000-no-opt",
+      "worker_authorization": "2026-12-01 user continuous Tier-1/Tier-2 current model and five-match checkpoints"
+    },
     "SRUN_S.PRG:[0xA5A,extent-pending)": {
       "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",
       "at": "2026-11-30T04:15:17-05:00",
@@ -53833,6 +54187,35 @@
       },
       "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
+    },
+    "SRUN_S.PRG:[0xA72,extent-pending)": {
+      "approach": "Verify exact CFG and game-specific ownership before readable assembly",
+      "at": "2026-12-01T23:43:21-05:00",
+      "attempt_id": "20261201-srun_s-0a72-autonomous-01",
+      "canonical_target_sha256": "5a936728e7574e722493bfacca03f64f11b5e05dd8d0c962459ddd4c70bbf0ec",
+      "claimed_at": "2026-12-01T23:43:09-05:00",
+      "dedup_key": "f48fd51a8b4519e350f8bf26dc576acad31403aa9bb26739f9e90f22db26cae1",
+      "event": "CLOSE",
+      "evidence": "Provenance / Tier 2 complete Sub-CPU SRUN_S CFG [0A72,0A96), 36 bytes, runtime base 0x10000; validated table A0E slots 2/3/5. Passes descriptor 10B38 and data buffer 8A400 to preserved helper 5F16.w, returns carry-derived result 8005E via two RTS paths. Differs from blocked A36 in descriptor/data operands; not exact-deduplicated. Same generic service/result protocol lacks attributable supplier boundary or distinguishing game-specific descriptor producer/consumer evidence. Preserve wrapper/helper/buffers, no source authored. Retry: provenance / rooted game-specific descriptor producer or supplier source / new source or discriminating command-payload evidence / recheck 10B38, 8A400 and 8005E flow.",
+      "evidence_digest": "5a936728e7574e722493bfacca03f64f11b5e05dd8d0c962459ddd4c70bbf0ec",
+      "function_id": "SRUN_S.PRG:[0xA72,extent-pending)",
+      "hypothesis": "readable-cfg-assembly",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex current session; exact serving ID not exposed"
+      },
+      "owner": "codex-lead",
+      "parks": 0,
+      "receipt_sha256": "7ad934863c0326a7b7dc14b821bd426a064214d6bab2d366de943df7c61f47dd",
+      "result": "BLOCKED",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm-m68000-no-opt",
+      "worker_authorization": "2026-12-01 user continuous Tier-1/Tier-2 current model and five-match checkpoints"
     },
     "SRUN_S.PRG:[0xA96,extent-pending)": {
       "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",

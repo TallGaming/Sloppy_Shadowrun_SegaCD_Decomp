@@ -4,17 +4,14 @@ Use [definitions](definitions.md), [matching history](MATCHING.md) and [source i
 
 ## VERIFIED
 
-Authored matching count is **232 total**; total authored coverage is 23,784 bytes.
+Authored matching count is **235 total**; total authored coverage is 23,974 bytes.
 
-232 authored matches: one 734-byte pilot and 231 assembly units, totaling 23,784 bytes. This autonomous run adds 15 matches / 4,304 bytes. Static gate preserves 190,405,400 non-target ISO bytes and verifies SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt `8ab98114cf329131aa11696a894f895263401acb266feb25853731a8b61d4866`. Ownership inferred; runtime unobserved; game-authored denominator unknown. Preserve suspected vendor and shared code.
+235 authored matches: one 734-byte pilot and 234 assembly units, totaling 23,974 bytes. This autonomous run adds 18 matches / 4,494 bytes. Static gate preserves 190,405,210 non-target ISO bytes and verifies SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt `7ad934863c0326a7b7dc14b821bd426a064214d6bab2d366de943df7c61f47dd`. Ownership inferred; runtime unobserved; game-authored denominator unknown. Preserve suspected vendor and shared code.
 
 ## Latest fifteen enrolled units
 
 | File | Start | End exclusive | Bytes | Maintained source |
 |---|---:|---:|---:|---|
-| COM_68.P | 0x94CE | 0x957A | 172 | [com-68-record-callback-paths-94ce](../src/units/com_68_record_callback_paths_94ce.asm) |
-| COM_68.P | 0x8DF6 | 0x8EAC | 182 | [com-68-grid-cell-record-selection-8df6](../src/units/com_68_grid_cell_record_selection_8df6.asm) |
-| COM_68.P | 0x26FA | 0x27B8 | 190 | [com-68-stream-panel-record-init-26fa](../src/units/com_68_stream_panel_record_init_26fa.asm) |
 | COM_68.P | 0x9B3C | 0x9C02 | 198 | [com-68-record-view-bounds-9b3c](../src/units/com_68_record_view_bounds_9b3c.asm) |
 | COM_68.P | 0x6870 | 0x6950 | 224 | [com-68-record-vertical-step-6870](../src/units/com_68_record_vertical_step_6870.asm) |
 | COM_68.P | 0x6950 | 0x6A30 | 224 | [com-68-record-horizontal-step-6950](../src/units/com_68_record_horizontal_step_6950.asm) |
@@ -27,6 +24,9 @@ Authored matching count is **232 total**; total authored coverage is 23,784 byte
 | COM_68.P | 0x95E2 | 0x9864 | 642 | [com-68-record-directional-input-95e2](../src/units/com_68_record_directional_input_95e2.asm) |
 | SRUN_A.P | 0xAE7A | 0xAE92 | 24 | [srun-a-selection-row-buffer-reset-ae7a](../src/units/srun_a_selection_row_buffer_reset_ae7a.asm) |
 | SRUN_A.P | 0x7D64 | 0x7D7E | 26 | [srun-a-selection-marker-setup-7d64](../src/units/srun_a_selection_marker_setup_7d64.asm) |
+| SRUN_A.P | 0x7D7E | 0x7D98 | 26 | [srun-a-compact-selection-marker-setup-7d7e](../src/units/srun_a_compact_selection_marker_setup_7d7e.asm) |
+| SRUN_M.PRG | 0x4184 | 0x41D6 | 82 | [srun-m-mask-sequence-record-setup-4184](../src/units/srun_m_mask_sequence_record_setup_4184.asm) |
+| SRUN_M.PRG | 0x4470 | 0x44C2 | 82 | [srun-m-resource-sequence-record-setup-4470](../src/units/srun_m_resource_sequence_record_setup_4470.asm) |
 
 ## OPEN
 
@@ -63,8 +63,8 @@ Game-specific ownership remains inferred. Field/helper/supplier meanings and run
 
 ## Queue and gates
 
-Authoritative queue: 1,705 closed identities (1,369 DEDUP_SKIPPED, 225 MATCH, 84 BLOCKED, 27 PARTIAL), 0 active claims. After filters 19,907 open: Tier 1 = 0, Tier 2 = 16, Tier 3 = 19,891. Generated inventory has 21,423 entries; historical closures are not a disjoint partition.
+Authoritative queue: 1,718 closed identities (1,369 DEDUP_SKIPPED, 228 MATCH, 94 BLOCKED, 27 PARTIAL), 0 active claims. After filters 19,894 open: Tier 1 = 0, Tier 2 = 3, Tier 3 = 19,891. Generated inventory has 21,420 entries; historical closures are not a disjoint partition.
 
-Next ready candidate: `SRUN_A.P +0x7D7E`, Tier 2, 26 bytes; verify dated history, CFG and game-specific ownership before authoring.
+Next ready candidate: `COM_35.P +0xB0C0`, Tier 2, 80 bytes; verify dated history, CFG and game-specific ownership before authoring.
 
 Per-unit explicit static gates passed. Full doctor passed 150 tests and static gate; discovery and census checks passed (dated ledger). Runtime remains unobserved.
