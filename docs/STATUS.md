@@ -4,15 +4,15 @@ Use [definitions](definitions.md), [matching history](MATCHING.md) and [source i
 
 ## VERIFIED
 
-Authored matching count is **201 total**; total authored coverage is 17,660 bytes.
+Authored matching count is **206 total**; total authored coverage is 18,128 bytes.
 
-201 authored matches = one 734-byte historical pilot + 200 enrolled assembly_units (16,926 bytes), totaling 17,660 authored bytes. The fresh static gate verifies all 201 ranges and preserves 190,411,524 non-target ISO bytes; canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Current gate_receipt.json SHA-256 `9e48c9d637b9dcc443e06d70c8f750c0a84d0a4f0c4a0fee24d2c45dfb068146`.
+206 authored matches = one 734-byte historical pilot + 205 enrolled assembly_units (17,394 bytes), totaling 18,128 authored bytes. The fresh static gate verifies all 206 ranges and preserves 190,411,056 non-target ISO bytes; canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Current gate_receipt.json SHA-256 `951863b3846d4062e09a5a4dbff1294170c97b4e856768f27fee47a1ce4041ae`.
 
-The authoritative shared queue and canonical effective state agree: 1,668 closed identities (1,369 DEDUP_SKIPPED, 194 MATCH, 78 BLOCKED, 27 PARTIAL), zero active claims. Open candidates after queue-next filters: 19,944 total, Tier 1 = 35, Tier 2 = 18, Tier 3 = 19,891. Candidate inventory has 21,454 entries; historical closed identities do not form a disjoint partition of it. Six earliest assembly units predate queue claims.
+The authoritative shared queue and canonical effective state agree: 1,673 closed identities (1,369 DEDUP_SKIPPED, 199 MATCH, 78 BLOCKED, 27 PARTIAL), zero active claims. Open candidates after queue-next filters: 19,939 total, Tier 1 = 30, Tier 2 = 18, Tier 3 = 19,891. Candidate inventory has 21,449 entries; historical closed identities do not form a disjoint partition of it. Six earliest assembly units predate queue claims.
 
-Post-pilot coverage: COM_22.P: 2 units / 200 bytes; COM_30.P: 1 units / 36 bytes; COM_31.P: 2 units / 112 bytes; COM_32.P: 2 units / 88 bytes; COM_33.P: 1 units / 48 bytes; COM_34.P: 2 units / 152 bytes; COM_41.P: 1 units / 72 bytes; COM_50.P: 1 units / 50 bytes; COM_51.P: 1 units / 48 bytes; COM_61.P: 2 units / 118 bytes; COM_65.P: 1 units / 82 bytes; COM_67.P: 1 units / 64 bytes; COM_68.P: 22 units / 1,592 bytes; SRUN_A.P: 90 units / 6,966 bytes; SRUN_M.PRG: 26 units / 3,104 bytes; SRUN_S.PRG: 22 units / 2,204 bytes; SRUN_X.P: 23 units / 1,990 bytes. The separate pilot contributes 734 bytes.
+Post-pilot coverage: COM_22.P: 2 units / 200 bytes; COM_30.P: 1 units / 36 bytes; COM_31.P: 2 units / 112 bytes; COM_32.P: 2 units / 88 bytes; COM_33.P: 1 units / 48 bytes; COM_34.P: 2 units / 152 bytes; COM_41.P: 1 units / 72 bytes; COM_50.P: 1 units / 50 bytes; COM_51.P: 1 units / 48 bytes; COM_61.P: 2 units / 118 bytes; COM_65.P: 1 units / 82 bytes; COM_67.P: 1 units / 64 bytes; COM_68.P: 27 units / 2,060 bytes; SRUN_A.P: 90 units / 6,966 bytes; SRUN_M.PRG: 26 units / 3,104 bytes; SRUN_S.PRG: 22 units / 2,204 bytes; SRUN_X.P: 23 units / 1,990 bytes. The separate pilot contributes 734 bytes.
 
-Current 15-match task: 10 new verified matches / 700 bytes from baseline 191; 2 additional BLOCKED closures at zero parks. Continue autonomously to 206 total or a hard external blocker. Heavy checkpoints run every five matches or ten blocked/dedup closures.
+Current 15-match task: 15 new verified matches / 1168 bytes from baseline 191; 2 additional BLOCKED closures at zero parks. Requested target 206 is complete.
 
 ## Current task enrolled units
 
@@ -28,11 +28,18 @@ Current 15-match task: 10 new verified matches / 700 bytes from baseline 191; 2 
 | COM_68.P | 0x8ED0 | 0x8F1E | 78 | [com_68_packed_record_list_dispatch_8ed0.asm](../src/units/com_68_packed_record_list_dispatch_8ed0.asm) |
 | COM_68.P | 0x9434 | 0x9482 | 78 | [com_68_record_state_four_continuation_9434.asm](../src/units/com_68_record_state_four_continuation_9434.asm) |
 | COM_68.P | 0x46B0 | 0x4702 | 82 | [com_68_record_snapshot_restore_46b0.asm](../src/units/com_68_record_snapshot_restore_46b0.asm) |
+| COM_68.P | 0xA4D4 | 0xA52A | 86 | [com_68_saved_cell_record_setup_a4d4.asm](../src/units/com_68_saved_cell_record_setup_a4d4.asm) |
+| COM_68.P | 0x7652 | 0x76AA | 88 | [com_68_selected_record_triplet_index_7652.asm](../src/units/com_68_selected_record_triplet_index_7652.asm) |
+| COM_68.P | 0x8382 | 0x83DE | 92 | [com_68_packed_grid_state_load_8382.asm](../src/units/com_68_packed_grid_state_load_8382.asm) |
+| COM_68.P | 0xA7FE | 0xA862 | 100 | [com_68_mode_pair_record_values_a7fe.asm](../src/units/com_68_mode_pair_record_values_a7fe.asm) |
+| COM_68.P | 0xABFE | 0xAC64 | 102 | [com_68_mode_four_decoded_values_abfe.asm](../src/units/com_68_mode_four_decoded_values_abfe.asm) |
 
 ## OPEN
 
 - COM_68.P:[0x2D74,extent-pending) remains BLOCKED: PROVENANCE / COM_68.P complete Tier 1 body [0x2D74,0x2DB0), 60 bytes, SHA-256 b58b621b0bc64cbf914f68065764d76d728706c98298c5bec4225bde72fbb609. Eleven strict instructions; back-edge polls A1200F bit zero, terminal RTS at 2DAE. Three decoded calls 2B9A/2BAA/2BBA in table-rooted 2B80 (pointer 17CE) pass words FFC00A/C/E and fixed destinations A0000/9B000/B0000. Candidate publishes D0 and A1 through FFC354/358, sets FFC352 bit zero and FFC422, then invokes preserved helpers 0236/31D0/00EA. This generic transfer/mailbox handshake lacks a reviewed distinguishing resource producer or attributable supplier boundary. Preserve candidate and helpers; no source authored or manifest enrollment; zero parks. Retry trigger: PROVENANCE / game-specific mailbox/resource producer or supplier attribution / independent protocol/source evidence distinguishes authorship / recheck FFC00A/C/E producers and FFC352..35B consumer only after changed evidence.
 - COM_68.P:[0x1B36,extent-pending) remains BLOCKED: PROVENANCE / COM_68.P complete Tier 1 body [0x1B36,0x1B88), 82 bytes, SHA-256 f849a406637cd156d5a2bc70afccf542549b4c1de6dc7954c210060337d97c08. Fourteen strict instructions, A1200F polling back-edge, terminal RTS 1B86. Canonical command pointer at 1782 roots it in 161E..17EE dispatcher table. Candidate clears input FFC414, publishes D0.w at FFC354, clears FFC356, sets FFC358 to fixed destination 90000, sets FFC352 bit zero and FFC422, calls preserved 0236/31D0/00EA/15BC and sets FFC415 to FF. Related 2D74 is separately blocked; bodies differ, so this is a substantive provenance review rather than exact dedup. Command-table root and unique bytes do not distinguish this generic hardware/mailbox transfer handshake from supplier support. No game-specific source resource/producer or attributable supplier boundary established. Preserve all bytes, no source authored/enrollment, zero parks. Retry trigger: PROVENANCE / distinguishing resource/mailbox producer or attributable source boundary / independent game-specific protocol or supplier evidence / recheck FFC354..35B and 90000 consumer after changed evidence.
+
+
 
 
 
@@ -66,7 +73,7 @@ Game-specific ownership remains inferred. Field/helper/supplier meanings and run
 
 ## Next candidate — unclaimed
 
-COM_68.P +0xA4D4, Tier 1, 86 bytes, SHA-256 299a3317ab9739d5775a622c949059d3ea39c9a491ce106e1c013f82a004ac53; unclaimed. Entry/CFG and ownership require review before source reconstruction.
+COM_68.P +0x4256, Tier 1, 108 bytes, SHA-256 af9cc6fe008f5316ec064065b26e1ecbdc727ea26820285a74b39f5f10ebdf68; unclaimed. Entry/CFG and ownership require review before source reconstruction.
 
 ## Latest canonical gates
 

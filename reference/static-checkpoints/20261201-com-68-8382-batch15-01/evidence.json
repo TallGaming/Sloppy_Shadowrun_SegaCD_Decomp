@@ -1,0 +1,39 @@
+{
+  "unit_id": "com-68-packed-grid-state-load-8382",
+  "function_id": "COM_68.P:[0x8382,extent-pending)",
+  "attempt_id": "20261201-com-68-8382-batch15-01",
+  "summary": "COM_68 packed grid-state loader",
+  "proof": "Complete 92-byte Tier 1 body [0x8382,0x83DE), runtime [0xFF8382,0xFF83DE), SHA-256 9970e9b279dcd79f5ac8e71af52f0f18606253e8c6492bf9e33b5dedb8a18b6b; 21 strict M68000 instructions. Twenty-one strict instructions in [8382,83DE), terminating BRA.W 83DA to independently called preserved entry 21F6. Canonical pointer A46A equals FF8382, slot 9 of thirteen-entry table A446..A47A. Reviewed 1C54 consumer reads a longword through stream FFC40C before dispatching via A2. Candidate takes high D0 word as 21xxxx table offset, splits low word into zero-extended high/low bytes stored at 21ABA2/A4, indexes four-byte row by FFC04A*4, writes first two row bytes as words at 21AB9E/A0 and bytes FFC014/15, copies row word +2 to FFBFE4, then tail-branches 21F6. Maintained stream handler 21CA writes the same width/state/coordinate words and reaches 21F6; maintained 238E snapshots the coordinate low bytes to FFC014/15, and maintained A4D4 consumes FFBFE4/5 for record cell coordinates. Maintained cell helpers use stride 21ABA2 with record coordinate bytes. This rooted stream/table/grid-state/record-cell protocol supports inferred game ownership. Partial-register widths and signed index retained. All loader, dispatcher, table and data bytes preserved; precise field/helper/supplier meanings and runtime unknown. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 92 bytes. Exact bytes occur 1 time(s) in 1 file(s); complete aligned signature occurs 1 time(s) in 1 file(s) across 46 hash-verified executable files.",
+  "event": {
+    "approach": "Review exact CFG, decoded callers and game-specific record/state flow; author commented 68000 assembly only after eligibility review; pinned vasm exact component comparison and canonical static ISO gate.",
+    "at": "2026-12-01T19:54:53-05:00",
+    "attempt_id": "20261201-com-68-8382-batch15-01",
+    "baseline_receipt_sha256": "cdc163998746a97818fb83f490694c6f88b29ae2d3f796cba0d8b0a807a27946",
+    "canonical_target_sha256": "9970e9b279dcd79f5ac8e71af52f0f18606253e8c6492bf9e33b5dedb8a18b6b",
+    "claimed_at": "2026-12-01T19:54:03-05:00",
+    "dedup_key": "0e70397627c46f2fef7e80e0397c899781e030b40c11f6de76828a05dc42579b",
+    "event": "CLOSE",
+    "evidence": "Complete 92-byte Tier 1 body [0x8382,0x83DE), runtime [0xFF8382,0xFF83DE), SHA-256 9970e9b279dcd79f5ac8e71af52f0f18606253e8c6492bf9e33b5dedb8a18b6b; 21 strict M68000 instructions. Twenty-one strict instructions in [8382,83DE), terminating BRA.W 83DA to independently called preserved entry 21F6. Canonical pointer A46A equals FF8382, slot 9 of thirteen-entry table A446..A47A. Reviewed 1C54 consumer reads a longword through stream FFC40C before dispatching via A2. Candidate takes high D0 word as 21xxxx table offset, splits low word into zero-extended high/low bytes stored at 21ABA2/A4, indexes four-byte row by FFC04A*4, writes first two row bytes as words at 21AB9E/A0 and bytes FFC014/15, copies row word +2 to FFBFE4, then tail-branches 21F6. Maintained stream handler 21CA writes the same width/state/coordinate words and reaches 21F6; maintained 238E snapshots the coordinate low bytes to FFC014/15, and maintained A4D4 consumes FFBFE4/5 for record cell coordinates. Maintained cell helpers use stride 21ABA2 with record coordinate bytes. This rooted stream/table/grid-state/record-cell protocol supports inferred game ownership. Partial-register widths and signed index retained. All loader, dispatcher, table and data bytes preserved; precise field/helper/supplier meanings and runtime unknown. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 92 bytes. Exact bytes occur 1 time(s) in 1 file(s); complete aligned signature occurs 1 time(s) in 1 file(s) across 46 hash-verified executable files. Static gate verified 204 ranges / 17926 authored bytes; ISO ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt 5735dca387274f6fedabcf5e62480f5c7a2ddb7a0fe16c9afae58351c593b480. Runtime unobserved.",
+    "evidence_digest": "a35a06a2584549110f94a180c2d78dbaaa2493a85288fe631f4f9f83b75094b6",
+    "function_id": "COM_68.P:[0x8382,extent-pending)",
+    "hypothesis": "COM_68.P-8382-rooted-local-state-v1",
+    "ladder": {
+      "budget_minutes": 10,
+      "effort": "not exposed by session metadata",
+      "model": "GPT-6 / current Codex session (exact serving model ID not exposed)"
+    },
+    "owner": "lead",
+    "parks": 0,
+    "receipt_path": "gate_receipt.json",
+    "receipt_sha256": "5735dca387274f6fedabcf5e62480f5c7a2ddb7a0fe16c9afae58351c593b480",
+    "result": "MATCH",
+    "scheduled_ladder": {
+      "budget_minutes": 10,
+      "effort": "medium",
+      "model": "GPT-6 Luna"
+    },
+    "toolchain": "Ghidra 12.2 schema-2; Capstone 5.0.7 M68000; vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt",
+    "worker_authorization": "2026-12-01 user authorizes current session model for 15 new Tier-1/Tier-2 matches; checkpoint every 5 matches or 10 blocked/dedup closures; retain attempt caps"
+  },
+  "source_sha256": "57fe3e843b21d33b644d3f7cb9a13e288adba99badcb238cf947344a7505738e"
+}

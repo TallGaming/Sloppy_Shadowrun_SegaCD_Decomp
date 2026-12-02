@@ -1,0 +1,39 @@
+{
+  "unit_id": "com-68-selected-record-triplet-index-7652",
+  "function_id": "COM_68.P:[0x7652,extent-pending)",
+  "attempt_id": "20261201-com-68-7652-batch15-01",
+  "summary": "COM_68 selected-record triplet index",
+  "proof": "Complete 88-byte Tier 1 body [0x7652,0x76AA), runtime [0xFF7652,0xFF76AA), SHA-256 89ae0b3caa62c4002a0f9992e44a57fe2ca1d07541a399af5fe2524c3364a7f2; 23 strict M68000 instructions. Twenty-three strict instructions, internal three-element DBRA scan and sole RTS 76A8 establish [7652,76AA), excluding adjacent lookup bytes. Raw BSR 6E50 is verified after 6E4C in local callback flow; branch 6DF8 selects 6E4C for FFCED8=1. Upstream setup 6AB0 registers callback 6AD6 through 3E1C and stores owning record at 30. Candidate byte-subtracts four from FFCF87, zero-extends low byte and multiplies by four; reads external PC-indexed row at 76AA, publishes first byte as word FF6AA8, copies three bytes to 23E800 with FF sentinel, and scans these three for selected record 21ABD4 byte 77. Publishes first matching index or 3 at FFCED8. Caller subsequently sets record 2D=1 and invokes local list/value consumers 7784/79CA/76FA. Producer AE4E stores 21AB06 to FFCF87 at AEAA while processing selected-record fields, and is reached through 7A6A and A7FE (the latter reviewed for maintained A6DA). Root details outside reviewed callback path and precise categories remain uncertain. This local record/lookup/value protocol supports inferred game ownership; no bounds or semantic fixes introduced. All producer/caller/lookup/helper bytes preserved; supplier/field meanings and runtime unknown. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 88 bytes. Exact bytes occur 1 time(s) in 1 file(s); complete aligned signature occurs 1 time(s) in 1 file(s) across 46 hash-verified executable files.",
+  "event": {
+    "approach": "Review exact CFG, decoded callers and game-specific record/state flow; author commented 68000 assembly only after eligibility review; pinned vasm exact component comparison and canonical static ISO gate.",
+    "at": "2026-12-01T19:53:39-05:00",
+    "attempt_id": "20261201-com-68-7652-batch15-01",
+    "baseline_receipt_sha256": "7aaa627a297cfff54b6ca3e973abc0f3dcd0e1dd68b36366ea426d1413e185b7",
+    "canonical_target_sha256": "89ae0b3caa62c4002a0f9992e44a57fe2ca1d07541a399af5fe2524c3364a7f2",
+    "claimed_at": "2026-12-01T19:52:18-05:00",
+    "dedup_key": "12bcb9d6310999736e4adb09c50f90e0d3b468dc9e3635cc1b00171fa067d19a",
+    "event": "CLOSE",
+    "evidence": "Complete 88-byte Tier 1 body [0x7652,0x76AA), runtime [0xFF7652,0xFF76AA), SHA-256 89ae0b3caa62c4002a0f9992e44a57fe2ca1d07541a399af5fe2524c3364a7f2; 23 strict M68000 instructions. Twenty-three strict instructions, internal three-element DBRA scan and sole RTS 76A8 establish [7652,76AA), excluding adjacent lookup bytes. Raw BSR 6E50 is verified after 6E4C in local callback flow; branch 6DF8 selects 6E4C for FFCED8=1. Upstream setup 6AB0 registers callback 6AD6 through 3E1C and stores owning record at 30. Candidate byte-subtracts four from FFCF87, zero-extends low byte and multiplies by four; reads external PC-indexed row at 76AA, publishes first byte as word FF6AA8, copies three bytes to 23E800 with FF sentinel, and scans these three for selected record 21ABD4 byte 77. Publishes first matching index or 3 at FFCED8. Caller subsequently sets record 2D=1 and invokes local list/value consumers 7784/79CA/76FA. Producer AE4E stores 21AB06 to FFCF87 at AEAA while processing selected-record fields, and is reached through 7A6A and A7FE (the latter reviewed for maintained A6DA). Root details outside reviewed callback path and precise categories remain uncertain. This local record/lookup/value protocol supports inferred game ownership; no bounds or semantic fixes introduced. All producer/caller/lookup/helper bytes preserved; supplier/field meanings and runtime unknown. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 88 bytes. Exact bytes occur 1 time(s) in 1 file(s); complete aligned signature occurs 1 time(s) in 1 file(s) across 46 hash-verified executable files. Static gate verified 203 ranges / 17834 authored bytes; ISO ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt cdc163998746a97818fb83f490694c6f88b29ae2d3f796cba0d8b0a807a27946. Runtime unobserved.",
+    "evidence_digest": "416688bebb911653c7d3f1f5f9b657a7a0368929221beac092f65b9db66ed25f",
+    "function_id": "COM_68.P:[0x7652,extent-pending)",
+    "hypothesis": "COM_68.P-7652-rooted-local-state-v1",
+    "ladder": {
+      "budget_minutes": 10,
+      "effort": "not exposed by session metadata",
+      "model": "GPT-6 / current Codex session (exact serving model ID not exposed)"
+    },
+    "owner": "lead",
+    "parks": 0,
+    "receipt_path": "gate_receipt.json",
+    "receipt_sha256": "cdc163998746a97818fb83f490694c6f88b29ae2d3f796cba0d8b0a807a27946",
+    "result": "MATCH",
+    "scheduled_ladder": {
+      "budget_minutes": 10,
+      "effort": "medium",
+      "model": "GPT-6 Luna"
+    },
+    "toolchain": "Ghidra 12.2 schema-2; Capstone 5.0.7 M68000; vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt",
+    "worker_authorization": "2026-12-01 user authorizes current session model for 15 new Tier-1/Tier-2 matches; checkpoint every 5 matches or 10 blocked/dedup closures; retain attempt caps"
+  },
+  "source_sha256": "78d05b6cbd4b27408ed2626a309305ba326c9bc925276bcfd05ead9c19cfa47b"
+}

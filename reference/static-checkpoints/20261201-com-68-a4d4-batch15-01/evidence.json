@@ -1,0 +1,39 @@
+{
+  "unit_id": "com-68-saved-cell-record-setup-a4d4",
+  "function_id": "COM_68.P:[0xA4D4,extent-pending)",
+  "attempt_id": "20261201-com-68-a4d4-batch15-01",
+  "summary": "COM_68 record setup at saved cell coordinates",
+  "proof": "Complete 86-byte Tier 1 body [0xA4D4,0xA52A), runtime [0xFFA4D4,0xFFA52A), SHA-256 299a3317ab9739d5775a622c949059d3ea39c9a491ce106e1c013f82a004ac53; 17 strict M68000 instructions. Seventeen strict instructions, contiguous [A4D4,A52A), sole RTS A528. Canonical A4A0/A4A8 pointers equal FFA4D4, entries 2/4 of A498 table. Maintained packed-record dispatcher 8ED0 consumes this table by record byte 01, calls A3 and advances entries by 39. Candidate registers callback 8A90 via 3E1C, restores snapshot through maintained 46B0, overrides record cell bytes 41/42 from FFBFE4/5, sets words 06=A3C0 and 22=0100 and payload 34=FF9EEE, invokes preserved 51D8/52D8/5302, calls maintained empty-cell assignment 5196, sets local count 21AC10=1, publishes record ID through 9250 and calls 412E. Verified callback 926A writes FFBFE4/5 from its record bytes 41/42 at 92B2/92BA when record byte 40 is zero. That callback is installed by maintained 9210. This rooted saved-coordinate/snapshot/record/cell/publication lifecycle supports inferred game ownership. All helpers/callbacks/payloads preserved; field/payload/helper/supplier meanings and runtime unknown. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 86 bytes. Exact bytes occur 1 time(s) in 1 file(s); complete aligned signature occurs 1 time(s) in 1 file(s) across 46 hash-verified executable files.",
+  "event": {
+    "approach": "Review exact CFG, decoded callers and game-specific record/state flow; author commented 68000 assembly only after eligibility review; pinned vasm exact component comparison and canonical static ISO gate.",
+    "at": "2026-12-01T19:51:53-05:00",
+    "attempt_id": "20261201-com-68-a4d4-batch15-01",
+    "baseline_receipt_sha256": "9e48c9d637b9dcc443e06d70c8f750c0a84d0a4f0c4a0fee24d2c45dfb068146",
+    "canonical_target_sha256": "299a3317ab9739d5775a622c949059d3ea39c9a491ce106e1c013f82a004ac53",
+    "claimed_at": "2026-12-01T19:51:06-05:00",
+    "dedup_key": "b5af60cb854dc2215b92c2b65ed7408ccd6c287b3308eb4067c0919fd3db9d77",
+    "event": "CLOSE",
+    "evidence": "Complete 86-byte Tier 1 body [0xA4D4,0xA52A), runtime [0xFFA4D4,0xFFA52A), SHA-256 299a3317ab9739d5775a622c949059d3ea39c9a491ce106e1c013f82a004ac53; 17 strict M68000 instructions. Seventeen strict instructions, contiguous [A4D4,A52A), sole RTS A528. Canonical A4A0/A4A8 pointers equal FFA4D4, entries 2/4 of A498 table. Maintained packed-record dispatcher 8ED0 consumes this table by record byte 01, calls A3 and advances entries by 39. Candidate registers callback 8A90 via 3E1C, restores snapshot through maintained 46B0, overrides record cell bytes 41/42 from FFBFE4/5, sets words 06=A3C0 and 22=0100 and payload 34=FF9EEE, invokes preserved 51D8/52D8/5302, calls maintained empty-cell assignment 5196, sets local count 21AC10=1, publishes record ID through 9250 and calls 412E. Verified callback 926A writes FFBFE4/5 from its record bytes 41/42 at 92B2/92BA when record byte 40 is zero. That callback is installed by maintained 9210. This rooted saved-coordinate/snapshot/record/cell/publication lifecycle supports inferred game ownership. All helpers/callbacks/payloads preserved; field/payload/helper/supplier meanings and runtime unknown. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 86 bytes. Exact bytes occur 1 time(s) in 1 file(s); complete aligned signature occurs 1 time(s) in 1 file(s) across 46 hash-verified executable files. Static gate verified 202 ranges / 17746 authored bytes; ISO ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt 7aaa627a297cfff54b6ca3e973abc0f3dcd0e1dd68b36366ea426d1413e185b7. Runtime unobserved.",
+    "evidence_digest": "e71165f825371110147770a606b1fe2d6f66d704bb951b01e1ddc57dd6b7f1de",
+    "function_id": "COM_68.P:[0xA4D4,extent-pending)",
+    "hypothesis": "COM_68.P-a4d4-rooted-local-state-v1",
+    "ladder": {
+      "budget_minutes": 10,
+      "effort": "not exposed by session metadata",
+      "model": "GPT-6 / current Codex session (exact serving model ID not exposed)"
+    },
+    "owner": "lead",
+    "parks": 0,
+    "receipt_path": "gate_receipt.json",
+    "receipt_sha256": "7aaa627a297cfff54b6ca3e973abc0f3dcd0e1dd68b36366ea426d1413e185b7",
+    "result": "MATCH",
+    "scheduled_ladder": {
+      "budget_minutes": 10,
+      "effort": "medium",
+      "model": "GPT-6 Luna"
+    },
+    "toolchain": "Ghidra 12.2 schema-2; Capstone 5.0.7 M68000; vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt",
+    "worker_authorization": "2026-12-01 user authorizes current session model for 15 new Tier-1/Tier-2 matches; checkpoint every 5 matches or 10 blocked/dedup closures; retain attempt caps"
+  },
+  "source_sha256": "b846f1e538a9571b36c514617f923f984f1409606c9c8bf73044734ac0aead9d"
+}

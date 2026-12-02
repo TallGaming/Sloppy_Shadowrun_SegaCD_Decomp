@@ -1,0 +1,39 @@
+{
+  "unit_id": "com-68-mode-four-decoded-values-abfe",
+  "function_id": "COM_68.P:[0xABFE,extent-pending)",
+  "attempt_id": "20261201-com-68-abfe-batch15-01",
+  "summary": "COM_68 mode-four decoded value projection",
+  "proof": "Complete 102-byte Tier 1 body [0xABFE,0xAC64), runtime [0xFFABFE,0xFFAC64), SHA-256 3ef72fbd96cf8329b58792732db54c6cd05c01ccc9a7fd33fd8947138c27a6f6; 14 strict M68000 instructions. Fourteen strict instructions in [ABFE,AC64), sole RTS AC62; next maintained mode-four value entry AC64 excluded. Reviewed dispatcher 5AA8 loads captured record 21ABDA and branches here at 5ADA for mode 21ABEC=4; maintained 5A8A calls that dispatcher. BB82 tail branch BBA0 also reaches ABFE. Candidate passes local selector word 21AAE4 to preserved AFDE, which sets D1=1C, A3 from 21AB96 and destination A4=21AB50 before tail transfer to preserved B010. It copies decoded bytes 21AB52/53/54/55/56/57 to 21AAEB/ED/E7/E9/EF/F1 respectively, clears word 21AAF4 then copies 21AB59 to low byte 21AAF5, zero-extends decoded 21AB55 to word FFCE00. Other destination-word bytes remain untouched. Rooted mode entry 4A92 (pointer 44CE) tests selector 21AAE4 in its record-state lifecycle; maintained ACCE uses that selector to read selected-record byte 67+selector. Maintained AC64 consumes decoded 21AB54/59 when deriving selected-record value 21ABF0. This rooted mode/record/decoded-value projection supports inferred game ownership; all shared decoder/table/record bytes remain preserved. Precise fields/helper/supplier meanings and runtime unknown. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 102 bytes. Exact bytes occur 1 time(s) in 1 file(s); complete aligned signature occurs 1 time(s) in 1 file(s) across 46 hash-verified executable files.",
+  "event": {
+    "approach": "Review exact CFG, decoded callers and game-specific record/state flow; author commented 68000 assembly only after eligibility review; pinned vasm exact component comparison and canonical static ISO gate.",
+    "at": "2026-12-01T19:57:52-05:00",
+    "attempt_id": "20261201-com-68-abfe-batch15-01",
+    "baseline_receipt_sha256": "7be5102889be4585adb2d007516472f5d9fef0ccfc35016b6684d6ec80132c27",
+    "canonical_target_sha256": "3ef72fbd96cf8329b58792732db54c6cd05c01ccc9a7fd33fd8947138c27a6f6",
+    "claimed_at": "2026-12-01T19:56:34-05:00",
+    "dedup_key": "4115f462583102562571b523d6fe5cdb5cfc3d4250cc3fb4cc635c2e3757e7ab",
+    "event": "CLOSE",
+    "evidence": "Complete 102-byte Tier 1 body [0xABFE,0xAC64), runtime [0xFFABFE,0xFFAC64), SHA-256 3ef72fbd96cf8329b58792732db54c6cd05c01ccc9a7fd33fd8947138c27a6f6; 14 strict M68000 instructions. Fourteen strict instructions in [ABFE,AC64), sole RTS AC62; next maintained mode-four value entry AC64 excluded. Reviewed dispatcher 5AA8 loads captured record 21ABDA and branches here at 5ADA for mode 21ABEC=4; maintained 5A8A calls that dispatcher. BB82 tail branch BBA0 also reaches ABFE. Candidate passes local selector word 21AAE4 to preserved AFDE, which sets D1=1C, A3 from 21AB96 and destination A4=21AB50 before tail transfer to preserved B010. It copies decoded bytes 21AB52/53/54/55/56/57 to 21AAEB/ED/E7/E9/EF/F1 respectively, clears word 21AAF4 then copies 21AB59 to low byte 21AAF5, zero-extends decoded 21AB55 to word FFCE00. Other destination-word bytes remain untouched. Rooted mode entry 4A92 (pointer 44CE) tests selector 21AAE4 in its record-state lifecycle; maintained ACCE uses that selector to read selected-record byte 67+selector. Maintained AC64 consumes decoded 21AB54/59 when deriving selected-record value 21ABF0. This rooted mode/record/decoded-value projection supports inferred game ownership; all shared decoder/table/record bytes remain preserved. Precise fields/helper/supplier meanings and runtime unknown. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 102 bytes. Exact bytes occur 1 time(s) in 1 file(s); complete aligned signature occurs 1 time(s) in 1 file(s) across 46 hash-verified executable files. Static gate verified 206 ranges / 18128 authored bytes; ISO ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt 951863b3846d4062e09a5a4dbff1294170c97b4e856768f27fee47a1ce4041ae. Runtime unobserved.",
+    "evidence_digest": "113b7704554c4a2d6ee239244022a56a46c0c4d90b394b7e47243f5413a03c8e",
+    "function_id": "COM_68.P:[0xABFE,extent-pending)",
+    "hypothesis": "COM_68.P-abfe-rooted-local-state-v1",
+    "ladder": {
+      "budget_minutes": 10,
+      "effort": "not exposed by session metadata",
+      "model": "GPT-6 / current Codex session (exact serving model ID not exposed)"
+    },
+    "owner": "lead",
+    "parks": 0,
+    "receipt_path": "gate_receipt.json",
+    "receipt_sha256": "951863b3846d4062e09a5a4dbff1294170c97b4e856768f27fee47a1ce4041ae",
+    "result": "MATCH",
+    "scheduled_ladder": {
+      "budget_minutes": 10,
+      "effort": "medium",
+      "model": "GPT-6 Luna"
+    },
+    "toolchain": "Ghidra 12.2 schema-2; Capstone 5.0.7 M68000; vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt",
+    "worker_authorization": "2026-12-01 user authorizes current session model for 15 new Tier-1/Tier-2 matches; checkpoint every 5 matches or 10 blocked/dedup closures; retain attempt caps"
+  },
+  "source_sha256": "19a7d880f24fc3bc9b233d83fdd7456a335c5d7f95d224a7e599e1bb6789abe6"
+}

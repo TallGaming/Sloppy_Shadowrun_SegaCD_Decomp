@@ -1,0 +1,39 @@
+{
+  "unit_id": "com-68-mode-pair-record-values-a7fe",
+  "function_id": "COM_68.P:[0xA7FE,extent-pending)",
+  "attempt_id": "20261201-com-68-a7fe-batch15-01",
+  "summary": "COM_68 mode-pair selected-record values and seven-ID list",
+  "proof": "Complete 100-byte Tier 1 body [0xA7FE,0xA862), runtime [0xFFA7FE,0xFFA862), SHA-256 b3f7d1e9a579c9c91f045fb7faa040f443dce4c3de9358dbc359452e665f5f4b; 19 strict M68000 instructions. Nineteen strict instructions, internal override branch and sole RTS A860 establish [A7FE,A862). Independent mode dispatcher 5AA8 loads captured record 21ABDA and branches here for modes 1/2 at 5AB6/5AC2; maintained context capture 5A8A calls that dispatcher. Additional BB82 mode branch BBA4 also targets this entry. Candidate invokes preserved B032, reads record byte 5A, calls preserved AE4E; then copies 21AB08 longword, 21AB10 word and 21AB12 byte into seven-byte list 21AD8E..94, publishes zero-extended 21AB0D at 21ABE6 unless 21AC18 forces one, and uses zero-extended 21AB04 as byte index into preserved A674 table to publish FFCE00. Preserved AE4E uses selected-record byte 40 to choose source table, processes byte 5A-selected entry through B010 into 21AB00, and reads further bytes into 21AB10/11/12. Maintained A6DA scans the seven-byte list and returns table value for IDs 11..14; its rooted mode caller consumes the result. This local mode/record/decoded-value/list/lookup lifecycle supports inferred game ownership. No helper or lookup bytes reconstructed; precise field/category/helper/supplier meanings and runtime remain unknown. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 100 bytes. Exact bytes occur 1 time(s) in 1 file(s); complete aligned signature occurs 1 time(s) in 1 file(s) across 46 hash-verified executable files.",
+  "event": {
+    "approach": "Review exact CFG, decoded callers and game-specific record/state flow; author commented 68000 assembly only after eligibility review; pinned vasm exact component comparison and canonical static ISO gate.",
+    "at": "2026-12-01T19:56:10-05:00",
+    "attempt_id": "20261201-com-68-a7fe-batch15-01",
+    "baseline_receipt_sha256": "5735dca387274f6fedabcf5e62480f5c7a2ddb7a0fe16c9afae58351c593b480",
+    "canonical_target_sha256": "b3f7d1e9a579c9c91f045fb7faa040f443dce4c3de9358dbc359452e665f5f4b",
+    "claimed_at": "2026-12-01T19:55:16-05:00",
+    "dedup_key": "61e828cb7c17eeecc7c610059883836d386f16e01218fa4420e0b3ec9ed45af8",
+    "event": "CLOSE",
+    "evidence": "Complete 100-byte Tier 1 body [0xA7FE,0xA862), runtime [0xFFA7FE,0xFFA862), SHA-256 b3f7d1e9a579c9c91f045fb7faa040f443dce4c3de9358dbc359452e665f5f4b; 19 strict M68000 instructions. Nineteen strict instructions, internal override branch and sole RTS A860 establish [A7FE,A862). Independent mode dispatcher 5AA8 loads captured record 21ABDA and branches here for modes 1/2 at 5AB6/5AC2; maintained context capture 5A8A calls that dispatcher. Additional BB82 mode branch BBA4 also targets this entry. Candidate invokes preserved B032, reads record byte 5A, calls preserved AE4E; then copies 21AB08 longword, 21AB10 word and 21AB12 byte into seven-byte list 21AD8E..94, publishes zero-extended 21AB0D at 21ABE6 unless 21AC18 forces one, and uses zero-extended 21AB04 as byte index into preserved A674 table to publish FFCE00. Preserved AE4E uses selected-record byte 40 to choose source table, processes byte 5A-selected entry through B010 into 21AB00, and reads further bytes into 21AB10/11/12. Maintained A6DA scans the seven-byte list and returns table value for IDs 11..14; its rooted mode caller consumes the result. This local mode/record/decoded-value/list/lookup lifecycle supports inferred game ownership. No helper or lookup bytes reconstructed; precise field/category/helper/supplier meanings and runtime remain unknown. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 100 bytes. Exact bytes occur 1 time(s) in 1 file(s); complete aligned signature occurs 1 time(s) in 1 file(s) across 46 hash-verified executable files. Static gate verified 205 ranges / 18026 authored bytes; ISO ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt 7be5102889be4585adb2d007516472f5d9fef0ccfc35016b6684d6ec80132c27. Runtime unobserved.",
+    "evidence_digest": "fa35a0c1f5a36cf45887abb13670885ee3a9f79f7e7412c44636acfe85082927",
+    "function_id": "COM_68.P:[0xA7FE,extent-pending)",
+    "hypothesis": "COM_68.P-a7fe-rooted-local-state-v1",
+    "ladder": {
+      "budget_minutes": 10,
+      "effort": "not exposed by session metadata",
+      "model": "GPT-6 / current Codex session (exact serving model ID not exposed)"
+    },
+    "owner": "lead",
+    "parks": 0,
+    "receipt_path": "gate_receipt.json",
+    "receipt_sha256": "7be5102889be4585adb2d007516472f5d9fef0ccfc35016b6684d6ec80132c27",
+    "result": "MATCH",
+    "scheduled_ladder": {
+      "budget_minutes": 10,
+      "effort": "medium",
+      "model": "GPT-6 Luna"
+    },
+    "toolchain": "Ghidra 12.2 schema-2; Capstone 5.0.7 M68000; vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt",
+    "worker_authorization": "2026-12-01 user authorizes current session model for 15 new Tier-1/Tier-2 matches; checkpoint every 5 matches or 10 blocked/dedup closures; retain attempt caps"
+  },
+  "source_sha256": "1c86554142e98d5863fd7ce47db2ff74f94bb73d4fe25798fd13c98800849db8"
+}
