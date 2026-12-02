@@ -725814,6 +725814,24 @@
         "complete entry/code/data/load map",
         "N64 memory-fit qualification"
       ]
+    },
+    {
+      "cpu": "UNRESOLVED",
+      "file": "MSCDM.BIN",
+      "instruction_pc_list": [],
+      "load_base": null,
+      "pc_list": [],
+      "sha256": "08dff5b1e7f10b830f41daa2da61b36f92d748f2e102fb30e1efc5d9693af88f",
+      "unresolved_reason": "CPU/load base unresolved; no runtime PC list emitted"
+    },
+    {
+      "cpu": "UNRESOLVED",
+      "file": "MSCDS.BIN",
+      "instruction_pc_list": [],
+      "load_base": null,
+      "pc_list": [],
+      "sha256": "6c931d3c03e5df4c6c95413127e645891785af6f3d32e78b9c77f29e4f7c1275",
+      "unresolved_reason": "CPU/load base unresolved; no runtime PC list emitted"
     }
   ],
   "limitation": "Use pc_list as explicit discovery roots; instruction_pc_list is proven instruction starts. Do not use every even address. Unknown regions/targets still prevent a complete recipe.",

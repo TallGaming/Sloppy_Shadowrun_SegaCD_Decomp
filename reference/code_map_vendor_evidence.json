@@ -1,0 +1,140 @@
+{
+  "core_sha256": "8e8570b8ccb6c61e8932b32b43fe76c1b40d7f402772d8dfd933dfbd2fe49eee",
+  "hook_source_sha256": "23d9a4586a60f861bb515ea65bd155cb05550f3b631f4d3dfb00b5b3b60e4e11",
+  "load_base_status": "UNRESOLVED: residency in Sub PRG-RAM may be staging; executed-PC/loader destination evidence is required",
+  "memory_layout_evidence": "gx_subcpu_trace_runner.py copies entire 0x80000 Sub PRG-RAM via copy_sub_prg_ram; byte pairs swapped to guest order",
+  "observations": [
+    {
+      "capture": "build/runtime/subcpu-trace/run-kdr9_621/subram-0.bin",
+      "capture_sha256": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541",
+      "file": "MSCDM.BIN",
+      "limit": "Exact bytes in Sub PRG-RAM are residency/staging evidence only. No execution base or CPU inferred; absence is not non-execution evidence.",
+      "module_sha256": "08dff5b1e7f10b830f41daa2da61b36f92d748f2e102fb30e1efc5d9693af88f",
+      "resident_file_offset": null
+    },
+    {
+      "capture": "build/runtime/subcpu-trace/run-kdr9_621/subram-1.bin",
+      "capture_sha256": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541",
+      "file": "MSCDM.BIN",
+      "limit": "Exact bytes in Sub PRG-RAM are residency/staging evidence only. No execution base or CPU inferred; absence is not non-execution evidence.",
+      "module_sha256": "08dff5b1e7f10b830f41daa2da61b36f92d748f2e102fb30e1efc5d9693af88f",
+      "resident_file_offset": null
+    },
+    {
+      "capture": "build/runtime/subcpu-trace/run-kdr9_621/subram-1091.bin",
+      "capture_sha256": "7c8cf5776bdc7b761fa1025d61515eb0c6ff21d3c7b833d387dc42282825ac16",
+      "file": "MSCDM.BIN",
+      "limit": "Exact bytes in Sub PRG-RAM are residency/staging evidence only. No execution base or CPU inferred; absence is not non-execution evidence.",
+      "module_sha256": "08dff5b1e7f10b830f41daa2da61b36f92d748f2e102fb30e1efc5d9693af88f",
+      "resident_file_offset": 380928
+    },
+    {
+      "capture": "build/runtime/subcpu-trace/run-kdr9_621/subram-18797.bin",
+      "capture_sha256": "a07b2497beb3db6735df17cca2732d2c1709e59aaae01ec830d97cb3a6cb0e59",
+      "file": "MSCDM.BIN",
+      "limit": "Exact bytes in Sub PRG-RAM are residency/staging evidence only. No execution base or CPU inferred; absence is not non-execution evidence.",
+      "module_sha256": "08dff5b1e7f10b830f41daa2da61b36f92d748f2e102fb30e1efc5d9693af88f",
+      "resident_file_offset": 380928
+    },
+    {
+      "capture": "build/runtime/subcpu-trace/run-kdr9_621/subram-18895.bin",
+      "capture_sha256": "58371d9a9a78faf2b7896ccd3b330380a154ed103471fa22044207b57c427490",
+      "file": "MSCDM.BIN",
+      "limit": "Exact bytes in Sub PRG-RAM are residency/staging evidence only. No execution base or CPU inferred; absence is not non-execution evidence.",
+      "module_sha256": "08dff5b1e7f10b830f41daa2da61b36f92d748f2e102fb30e1efc5d9693af88f",
+      "resident_file_offset": 380928
+    },
+    {
+      "capture": "build/runtime/subcpu-trace/run-kdr9_621/subram-67.bin",
+      "capture_sha256": "82029d9023660a0021970f6141e4a6d6749d36fec8ba85653d6c5cecab35caf2",
+      "file": "MSCDM.BIN",
+      "limit": "Exact bytes in Sub PRG-RAM are residency/staging evidence only. No execution base or CPU inferred; absence is not non-execution evidence.",
+      "module_sha256": "08dff5b1e7f10b830f41daa2da61b36f92d748f2e102fb30e1efc5d9693af88f",
+      "resident_file_offset": null
+    },
+    {
+      "capture": "build/runtime/subcpu-trace/run-kdr9_621/subram-892.bin",
+      "capture_sha256": "f52492004abb0d85d7b84d82a3fc1e671285490819bcca5559e4e5fa0af8a25a",
+      "file": "MSCDM.BIN",
+      "limit": "Exact bytes in Sub PRG-RAM are residency/staging evidence only. No execution base or CPU inferred; absence is not non-execution evidence.",
+      "module_sha256": "08dff5b1e7f10b830f41daa2da61b36f92d748f2e102fb30e1efc5d9693af88f",
+      "resident_file_offset": null
+    },
+    {
+      "capture": "build/runtime/subcpu-trace/run-kdr9_621/subram-module.bin",
+      "capture_sha256": "f52492004abb0d85d7b84d82a3fc1e671285490819bcca5559e4e5fa0af8a25a",
+      "file": "MSCDM.BIN",
+      "limit": "Exact bytes in Sub PRG-RAM are residency/staging evidence only. No execution base or CPU inferred; absence is not non-execution evidence.",
+      "module_sha256": "08dff5b1e7f10b830f41daa2da61b36f92d748f2e102fb30e1efc5d9693af88f",
+      "resident_file_offset": null
+    },
+    {
+      "capture": "build/runtime/subcpu-trace/run-kdr9_621/subram-0.bin",
+      "capture_sha256": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541",
+      "file": "MSCDS.BIN",
+      "limit": "Exact bytes in Sub PRG-RAM are residency/staging evidence only. No execution base or CPU inferred; absence is not non-execution evidence.",
+      "module_sha256": "6c931d3c03e5df4c6c95413127e645891785af6f3d32e78b9c77f29e4f7c1275",
+      "resident_file_offset": null
+    },
+    {
+      "capture": "build/runtime/subcpu-trace/run-kdr9_621/subram-1.bin",
+      "capture_sha256": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541",
+      "file": "MSCDS.BIN",
+      "limit": "Exact bytes in Sub PRG-RAM are residency/staging evidence only. No execution base or CPU inferred; absence is not non-execution evidence.",
+      "module_sha256": "6c931d3c03e5df4c6c95413127e645891785af6f3d32e78b9c77f29e4f7c1275",
+      "resident_file_offset": null
+    },
+    {
+      "capture": "build/runtime/subcpu-trace/run-kdr9_621/subram-1091.bin",
+      "capture_sha256": "7c8cf5776bdc7b761fa1025d61515eb0c6ff21d3c7b833d387dc42282825ac16",
+      "file": "MSCDS.BIN",
+      "limit": "Exact bytes in Sub PRG-RAM are residency/staging evidence only. No execution base or CPU inferred; absence is not non-execution evidence.",
+      "module_sha256": "6c931d3c03e5df4c6c95413127e645891785af6f3d32e78b9c77f29e4f7c1275",
+      "resident_file_offset": null
+    },
+    {
+      "capture": "build/runtime/subcpu-trace/run-kdr9_621/subram-18797.bin",
+      "capture_sha256": "a07b2497beb3db6735df17cca2732d2c1709e59aaae01ec830d97cb3a6cb0e59",
+      "file": "MSCDS.BIN",
+      "limit": "Exact bytes in Sub PRG-RAM are residency/staging evidence only. No execution base or CPU inferred; absence is not non-execution evidence.",
+      "module_sha256": "6c931d3c03e5df4c6c95413127e645891785af6f3d32e78b9c77f29e4f7c1275",
+      "resident_file_offset": null
+    },
+    {
+      "capture": "build/runtime/subcpu-trace/run-kdr9_621/subram-18895.bin",
+      "capture_sha256": "58371d9a9a78faf2b7896ccd3b330380a154ed103471fa22044207b57c427490",
+      "file": "MSCDS.BIN",
+      "limit": "Exact bytes in Sub PRG-RAM are residency/staging evidence only. No execution base or CPU inferred; absence is not non-execution evidence.",
+      "module_sha256": "6c931d3c03e5df4c6c95413127e645891785af6f3d32e78b9c77f29e4f7c1275",
+      "resident_file_offset": null
+    },
+    {
+      "capture": "build/runtime/subcpu-trace/run-kdr9_621/subram-67.bin",
+      "capture_sha256": "82029d9023660a0021970f6141e4a6d6749d36fec8ba85653d6c5cecab35caf2",
+      "file": "MSCDS.BIN",
+      "limit": "Exact bytes in Sub PRG-RAM are residency/staging evidence only. No execution base or CPU inferred; absence is not non-execution evidence.",
+      "module_sha256": "6c931d3c03e5df4c6c95413127e645891785af6f3d32e78b9c77f29e4f7c1275",
+      "resident_file_offset": null
+    },
+    {
+      "capture": "build/runtime/subcpu-trace/run-kdr9_621/subram-892.bin",
+      "capture_sha256": "f52492004abb0d85d7b84d82a3fc1e671285490819bcca5559e4e5fa0af8a25a",
+      "file": "MSCDS.BIN",
+      "limit": "Exact bytes in Sub PRG-RAM are residency/staging evidence only. No execution base or CPU inferred; absence is not non-execution evidence.",
+      "module_sha256": "6c931d3c03e5df4c6c95413127e645891785af6f3d32e78b9c77f29e4f7c1275",
+      "resident_file_offset": null
+    },
+    {
+      "capture": "build/runtime/subcpu-trace/run-kdr9_621/subram-module.bin",
+      "capture_sha256": "f52492004abb0d85d7b84d82a3fc1e671285490819bcca5559e4e5fa0af8a25a",
+      "file": "MSCDS.BIN",
+      "limit": "Exact bytes in Sub PRG-RAM are residency/staging evidence only. No execution base or CPU inferred; absence is not non-execution evidence.",
+      "module_sha256": "6c931d3c03e5df4c6c95413127e645891785af6f3d32e78b9c77f29e4f7c1275",
+      "resident_file_offset": null
+    }
+  ],
+  "receipt_sha256": "a69c7640db255d413d3f61f1a64f730360a38bd05d9c43062742f926ca88a9ee",
+  "schema_version": 1,
+  "source_revision": "2499cd3e3d1d8b7d0130d8b2825adb4cc608b2c0",
+  "trace_sha256": "e4a87a5fa4279bfcfe80890ed8670b6faa4e6e04022a47e28063a247d6768754"
+}

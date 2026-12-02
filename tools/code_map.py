@@ -518,15 +518,24 @@ def vendor_cfg(blob, roots):
     md = _strict_decoder()
     pending = list(roots)
     seen = {}
+    occupied = {}
     open_edges = []
     while pending:
         offset = pending.pop()
         while offset not in seen and 0 <= offset < len(blob) and not offset & 1:
+            if offset in occupied:
+                open_edges.append(dict(file_offset=offset, reason='UNRESOLVED: entry is inside another neutral-coordinate instruction'))
+                break
             insn = next(md.disasm(blob[offset:offset + 12], offset, count=1), None)
             if not insn or insn.mnemonic == 'dc.w' or offset + insn.size > len(blob):
                 open_edges.append(dict(file_offset=offset, reason='UNRESOLVED: strict decoder cannot continue this catalog-rooted path'))
                 break
+            if any(n in occupied for n in range(offset, offset + insn.size)):
+                open_edges.append(dict(file_offset=offset, reason='UNRESOLVED: overlapping neutral-coordinate decodes need boundary review'))
+                break
             seen[offset] = insn
+            for n in range(offset, offset + insn.size):
+                occupied[n] = offset
             mnemonic = insn.mnemonic.split('.')[0]
             target = direct_target(insn, None)
             if mnemonic in ('jmp', 'jsr', 'bsr') or mnemonic.startswith(('b', 'db')):
@@ -534,7 +543,10 @@ def vendor_cfg(blob, roots):
                     if target is not None and 0 <= target < len(blob) and not target & 1:
                         pending.append(target)
                     elif mnemonic in ('jmp', 'jsr'):
+                        absolute = insn.operands[0].address_mode in (16, 17)
                         open_edges.append(dict(file_offset=offset, form=insn.mnemonic + ' ' + insn.op_str,
+                            edge_kind='external_absolute' if absolute else 'indirect',
+                            site=None, targets=[], evidence=['strict neutral-coordinate CFG; runtime PC cannot be assigned'],
                             status='UNRESOLVED', reason='Runtime CPU/base or indirect register producer not established',
                             retry_trigger='Bind loader/runtime base, then resolve this transfer with actual address semantics'))
             if mnemonic in ('rts', 'rte', 'rtr', 'jmp', 'bra', 'stop'):
@@ -563,6 +575,18 @@ def map_vendor(root, bindings):
             unresolved_reason='Runtime CPU/load base and exact disjoint body ranges are not established',
             retry_trigger='Bind a loader copy destination or a byte-exact runtime snapshot with known CPU/address base') for f in record['functions']]
         decoded, open_edges = vendor_cfg(blob, [f['entry_file_offset'] for f in record['functions']])
+        known_entries = {e['file_offset'] for e in entries}
+        for offset, insn in sorted(decoded.items()):
+            if insn.mnemonic.split('.')[0] != 'bsr':
+                continue
+            target = direct_target(insn, None)
+            if target in decoded and target not in known_entries:
+                entries.append(dict(pc=None, file_offset=target, kind='function', kinds=['function'], in_ghidra=False,
+                    root_status='UNRESOLVED', evidence=[f'strict decoded relative BSR at file+0x{offset:X}'],
+                    unresolved_reason='Static call target supported in file coordinates; runtime CPU/load base unresolved',
+                    retry_trigger='Bind loader copy or executed PC to this image before exporting runtime addresses'))
+                known_entries.add(target)
+        entries.sort(key=lambda e: e['file_offset'])
         kinds = ['unknown'] * len(blob)
         reasons = ['UNRESOLVED: no catalog-rooted structural CFG reaches these bytes; require loader/resource evidence'] * len(blob)
         for offset, insn in decoded.items():
@@ -571,7 +595,7 @@ def map_vendor(root, bindings):
         reason = 'UNRESOLVED: runtime CPU/load base requires executed-PC or loader-destination evidence; neutral coordinates are not a runtime base'
         images.append(dict(file=name, cpu='UNRESOLVED', load_base=None, sha256=sha(blob), length=len(blob),
             entries=entries, regions=partitions(kinds, reasons),
-            indirect_sites=[e for e in open_edges if 'form' in e], pointer_targets=[], instruction_starts=[],
+            indirect_sites=[e for e in open_edges if e.get('edge_kind') == 'indirect'], pointer_targets=[], instruction_starts=[],
             neutral_instruction_file_offsets=sorted(decoded), unresolved_cfg_edges=open_edges,
             residual_unknown_bytes=kinds.count('unknown'),
             authoring_policy='NEVER_AUTHOR; read-only mapping required', mapping_evidence=[reason],
@@ -581,6 +605,10 @@ def map_vendor(root, bindings):
     if evidence_path.exists():
         bindings['reference/code_map_vendor_evidence.json'] = sha(evidence_path.read_bytes())
         load_evidence = read_json(evidence_path)
+        vendor_hashes = {im['file']: im['sha256'] for im in images}
+        for observation in load_evidence['observations']:
+            if observation['module_sha256'] != vendor_hashes[observation['file']]:
+                raise ValueError('vendor residency evidence belongs to another module')
     return dict(status='UNRESOLVED_RUNTIME_BASES', images=images, residency_evidence=load_evidence,
         retry_trigger='Trace MSCDM/MSCDS loader copy source/destination and bind complete captured bytes to the inventory hash')
 
@@ -593,10 +621,17 @@ def map_traces(root, images, bindings):
             distinct_observed_instruction_keys=0, known_instruction_key_denominator=72543)
     frozen = read_json(root / path)
     bindings[path] = sha((root / path).read_bytes())
+    manifest = read_json(root / 'reference/manifest.json')
+    if frozen['canonical_iso_sha256'] != next(f['sha256'] for f in manifest['files'] if f['role'] == 'track_1_data'):
+        raise ValueError('trace snapshot belongs to another canonical ISO')
     lock_path = root / 'config/genesis_plus_gx.lock.json'
     if frozen['pinned_lock_sha256'] != sha(lock_path.read_bytes()):
         raise ValueError('trace snapshot does not match the pinned GX lock')
     bindings['config/genesis_plus_gx.lock.json'] = sha(lock_path.read_bytes())
+    helper = root / 'tools/code_map_runtime.py'
+    if frozen['importer_sha256'] != sha(helper.read_bytes()):
+        raise ValueError('trace snapshot importer changed; revalidate local captures')
+    bindings['tools/code_map_runtime.py'] = sha(helper.read_bytes())
     by_file = {im['file']: im for im in images}
     observed = set()
     for capture in frozen['captures']:
@@ -689,7 +724,14 @@ def main():
     parser.add_argument('--stage', choices=STAGES, default=None)
     parser.add_argument('--check', action='store_true')
     parser.add_argument('--summary', action='store_true')
+    parser.add_argument('--import-traces', action='store_true', help='validate local pinned GX captures and freeze portable positive evidence')
     args = parser.parse_args()
+    if args.import_traces:
+        from .code_map_runtime import collect
+        evidence = collect(ROOT)
+        if not evidence['captures']:
+            raise SystemExit('no qualified normal-input pinned GX captures available')
+        (ROOT / 'reference/code_map_trace_evidence.json').write_bytes(encoded(evidence))
     path = ROOT / 'reference/code_map.json'
     stage = args.stage or (read_json(path)['stage'] if args.check and path.exists() else 'f')
     report = build(stage=stage)

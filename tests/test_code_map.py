@@ -1,6 +1,9 @@
 """Code-map correctness and failure-boundary tests; no executable inputs mutated."""
 import copy
 import unittest
+import json
+from pathlib import Path
+import tempfile
 from unittest import mock
 
 from tools import code_map as cm
@@ -58,6 +61,15 @@ class MappingPrimitives(unittest.TestCase):
         instructions, reasons = cm.vendor_cfg(bytes.fromhex('ffff'), [0])
         self.assertFalse(instructions)
         self.assertIn('UNRESOLVED', reasons[0]['reason'])
+
+    def test_trace_from_another_disc_is_rejected(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            (root / 'reference').mkdir()
+            (root / 'reference/code_map_trace_evidence.json').write_text(json.dumps({'canonical_iso_sha256': '0' * 64}))
+            (root / 'reference/manifest.json').write_text(json.dumps({'files': [{'role': 'track_1_data', 'sha256': '1' * 64}]}))
+            with self.assertRaisesRegex(ValueError, 'another canonical ISO'):
+                cm.map_traces(root, [], {})
 
 
 class CanonicalBaseline(unittest.TestCase):
