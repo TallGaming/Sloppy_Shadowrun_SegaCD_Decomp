@@ -8,7 +8,7 @@ For the game-function total and coverage denominator, follow the [function censu
 
 ## Current matching checkpoint
 
-211 authored matches: one 734-byte pilot and 210 assembly units, totaling 18,698 bytes. Five new COM_68.P units add 570 bytes. Static gate preserves 190,410,486 non-target ISO bytes and verifies SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt `65ba48815a1163102944fb0ed8654cd8dc153273f387bfe5228b98c2643adb41`. Ownership inferred; runtime unobserved; game-authored denominator unknown. Preserve suspected vendor and shared code.
+216 authored matches: one 734-byte pilot and 215 assembly units, totaling 19,332 bytes. Ten current-session COM_68.P units add 1,204 bytes. Static gate preserves 190,409,852 non-target ISO bytes and verifies SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt `7588caa4c9132b46ad89154c89b8abb0a66bfebc5415c0c577a67d5058ef810a`. Ownership inferred; runtime unobserved; game-authored denominator unknown. Preserve suspected vendor and shared code.
 
 Matching is active under the current continuous Tier 1/2 task; see the dated ledger for individual proofs.
 
@@ -16,6 +16,11 @@ Matching is active under the current continuous Tier 1/2 task; see the dated led
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_68.P +0x8F1E | 120 | [record stream select](src/units/com_68_record_stream_select_8f1e.asm) |
+| main 68000 | COM_68.P +0x83E2 | 124 | [grid stream initializer](src/units/com_68_grid_stream_init_83e2.asm) |
+| main 68000 | COM_68.P +0x76FA | 130 | [selected list input](src/units/com_68_selected_list_input_76fa.asm) |
+| main 68000 | COM_68.P +0x77FC | 130 | [counted list input](src/units/com_68_counted_list_input_77fc.asm) |
+| main 68000 | COM_68.P +0x8D74 | 130 | [grid coordinate run](src/units/com_68_grid_coordinate_run_8d74.asm) |
 | main 68000 | COM_68.P +0x4256 | 108 | [stream record initializer](src/units/com_68_stream_record_init_4256.asm) |
 | main 68000 | COM_68.P +0x23DC | 114 | [stream transition](src/units/com_68_stream_transition_23dc.asm) |
 | main 68000 | COM_68.P +0x2E14 | 114 | [grid record initializer](src/units/com_68_grid_record_init_2e14.asm) |

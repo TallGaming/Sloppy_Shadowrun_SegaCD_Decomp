@@ -679,3 +679,5 @@ Complete 102-byte Tier 1 body [0xABFE,0xAC64), runtime [0xFFABFE,0xFFAC64), SHA-
 ## 2026-12-01 continuous batch
 
 Five COM_68.P functions at +0x4256, +0x23DC, +0x2E14, +0x9FC6 and +0xA144 passed exact assembly and whole-disc static verification. Their boundaries, inferred ownership, source, hashes and receipt evidence are recorded in [the dated ledger](pre-park-2026-12-01.md). Runtime remains unobserved.
+
+Five further COM_68.P functions at +0x8F1E, +0x83E2, +0x76FA, +0x77FC and +0x8D74 passed exact assembly and whole-disc static verification. Boundaries, inferred ownership, hashes and receipt evidence are in [the dated ledger](pre-park-2026-12-01.md); runtime unobserved.
