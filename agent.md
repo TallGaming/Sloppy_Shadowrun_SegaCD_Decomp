@@ -8,13 +8,13 @@ For the game-function total and coverage denominator, follow the [function censu
 
 ## Current matching checkpoint
 
-196 authored matches = one 734-byte historical pilot + 195 enrolled assembly_units (16,534 bytes), totaling 17,268 authored bytes. The fresh static gate verifies all 196 ranges and preserves 190,411,916 non-target ISO bytes; canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Current gate_receipt.json SHA-256 `821ec5e8983d62e1aa3dfe328a71925052234d6014258434ac2b875740c5c5ba`.
+201 authored matches = one 734-byte historical pilot + 200 enrolled assembly_units (16,926 bytes), totaling 17,660 authored bytes. The fresh static gate verifies all 201 ranges and preserves 190,411,524 non-target ISO bytes; canonical ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Current gate_receipt.json SHA-256 `9e48c9d637b9dcc443e06d70c8f750c0a84d0a4f0c4a0fee24d2c45dfb068146`.
 
-The authoritative shared queue and canonical effective state agree: 1,662 closed identities (1,369 DEDUP_SKIPPED, 189 MATCH, 77 BLOCKED, 27 PARTIAL), zero active claims. Open candidates after queue-next filters: 19,950 total, Tier 1 = 41, Tier 2 = 18, Tier 3 = 19,891. Candidate inventory has 21,459 entries; historical closed identities do not form a disjoint partition of it. Six earliest assembly units predate queue claims.
+The authoritative shared queue and canonical effective state agree: 1,668 closed identities (1,369 DEDUP_SKIPPED, 194 MATCH, 78 BLOCKED, 27 PARTIAL), zero active claims. Open candidates after queue-next filters: 19,944 total, Tier 1 = 35, Tier 2 = 18, Tier 3 = 19,891. Candidate inventory has 21,454 entries; historical closed identities do not form a disjoint partition of it. Six earliest assembly units predate queue claims.
 
-Current 15-match task: 5 new verified matches / 308 bytes from baseline 191; 1 additional BLOCKED closures at zero parks. Continue autonomously to 206 total or a hard external blocker. Heavy checkpoints run every five matches or ten blocked/dedup closures.
+Current 15-match task: 10 new verified matches / 700 bytes from baseline 191; 2 additional BLOCKED closures at zero parks. Continue autonomously to 206 total or a hard external blocker. Heavy checkpoints run every five matches or ten blocked/dedup closures.
 
-COM_68.P +0xAC64, Tier 1, 76 bytes, SHA-256 77ede037e9f730b0a880680f9cbe40b773d665038bdb43bb295a0d0e3af143e8; unclaimed. Entry/CFG and ownership require review before source reconstruction.
+COM_68.P +0xA4D4, Tier 1, 86 bytes, SHA-256 299a3317ab9739d5775a622c949059d3ea39c9a491ce106e1c013f82a004ac53; unclaimed. Entry/CFG and ownership require review before source reconstruction.
 
 Game-specific ownership remains inferred. Field/helper/supplier meanings and runtime execution of later units remain unknown; historical pilot traces do not bind the current receipt. Game-authored denominator UNKNOWN. Preserve MSCDM.BIN, MSCDS.BIN and multi-overlay shared/template routines.
 
@@ -22,6 +22,11 @@ Game-specific ownership remains inferred. Field/helper/supplier meanings and run
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_68.P +0x46B0 | 82 | [com_68_record_snapshot_restore_46b0](src/units/com_68_record_snapshot_restore_46b0.asm) |
+| main 68000 | COM_68.P +0x9434 | 78 | [com_68_record_state_four_continuation_9434](src/units/com_68_record_state_four_continuation_9434.asm) |
+| main 68000 | COM_68.P +0x8ED0 | 78 | [com_68_packed_record_list_dispatch_8ed0](src/units/com_68_packed_record_list_dispatch_8ed0.asm) |
+| main 68000 | COM_68.P +0x238E | 78 | [com_68_record_snapshot_stream_resume_238e](src/units/com_68_record_snapshot_stream_resume_238e.asm) |
+| main 68000 | COM_68.P +0xAC64 | 76 | [com_68_mode_four_record_value_ac64](src/units/com_68_mode_four_record_value_ac64.asm) |
 | main 68000 | COM_68.P +0x8A48 | 68 | [com_68_selected_record_empty_cell_setup_8a48](src/units/com_68_selected_record_empty_cell_setup_8a48.asm) |
 | main 68000 | COM_68.P +0x9210 | 64 | [com_68_selected_record_cell_setup_9210](src/units/com_68_selected_record_cell_setup_9210.asm) |
 | main 68000 | COM_68.P +0x8346 | 60 | [com_68_record_pool_category_cleanup_8346](src/units/com_68_record_pool_category_cleanup_8346.asm) |

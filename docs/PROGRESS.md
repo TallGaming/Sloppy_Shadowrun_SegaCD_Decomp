@@ -1,3 +1,3 @@
-State: 196 authored matches / 17,268 bytes; current task +5 matches / +308 bytes; 1 blocked; zero active claims.
-Evidence: static gate 196 ranges; ISO ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt 821ec5e8983d62e1aa3dfe328a71925052234d6014258434ac2b875740c5c5ba; authoritative attempt-event replay/effective queue parity verified.
-Next: Continue to 206 total. COM_68.P +0xAC64, Tier 1, 76 bytes, SHA-256 77ede037e9f730b0a880680f9cbe40b773d665038bdb43bb295a0d0e3af143e8; unclaimed. Entry/CFG and ownership require review before source reconstruction. Ownership inferred; meanings/runtime unknown; denominator UNKNOWN.
+State: 201 authored matches / 17,660 bytes; current task +10 matches / +700 bytes; 2 blocked; zero active claims.
+Evidence: static gate 201 ranges; ISO ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt 9e48c9d637b9dcc443e06d70c8f750c0a84d0a4f0c4a0fee24d2c45dfb068146; authoritative attempt-event replay/effective queue parity verified.
+Next: Continue to 206 total. COM_68.P +0xA4D4, Tier 1, 86 bytes, SHA-256 299a3317ab9739d5775a622c949059d3ea39c9a491ce106e1c013f82a004ac53; unclaimed. Entry/CFG and ownership require review before source reconstruction. Ownership inferred; meanings/runtime unknown; denominator UNKNOWN.

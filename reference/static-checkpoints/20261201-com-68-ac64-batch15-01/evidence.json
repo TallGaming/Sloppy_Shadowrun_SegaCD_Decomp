@@ -1,0 +1,39 @@
+{
+  "unit_id": "com-68-mode-four-record-value-ac64",
+  "function_id": "COM_68.P:[0xAC64,extent-pending)",
+  "attempt_id": "20261201-com-68-ac64-batch15-01",
+  "summary": "COM_68 mode-four selected-record value",
+  "proof": "Complete 76-byte Tier 1 body [0xAC64,0xACB0), runtime [0xFFAC64,0xFFACB0), SHA-256 77ede037e9f730b0a880680f9cbe40b773d665038bdb43bb295a0d0e3af143e8; 21 strict M68000 instructions. Twenty-one strict instructions with internal conditional paths and sole RTS ACAE establish [AC64,ACB0). Decoded BSR 4CD8 in rooted mode entry 4A92 (pointer 44CE) and BEQ 5C20 for mode word 21ABEC=4 establish incoming paths. Candidate publishes nonzero byte 21AB59 directly, otherwise reads selected-record pointer 21ABDE, selects record byte 48/4D based on byte 21AB54, calls preserved A7CA with captured record 21ABDA, adds returned D1.w and word 21AD4C, clamps negative or unsigned-below-two sum to two, and publishes word 21ABF0. Preserved A7CA preserves D0/A2, indexes table A65C using captured record bytes 79 and 78, sums bytes then masks D1.w to FF. Maintained 5A8A captures 21ABDA; selected record pointer 21ABDE is written at 5B4E after 21ABE4 lookup. The rooted mode/record/lookup/value protocol supports inferred game ownership. Meaning of fields/table/helper/supplier and runtime remain unknown; all callers, helpers and data preserved. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 76 bytes. Exact bytes occur 1 time(s) in 1 file(s); complete aligned signature occurs 1 time(s) in 1 file(s) across 46 hash-verified executable files.",
+  "event": {
+    "approach": "Review exact CFG, decoded callers and game-specific record/state flow; author commented 68000 assembly only after eligibility review; pinned vasm exact component comparison and canonical static ISO gate.",
+    "at": "2026-12-01T19:42:01-05:00",
+    "attempt_id": "20261201-com-68-ac64-batch15-01",
+    "baseline_receipt_sha256": "821ec5e8983d62e1aa3dfe328a71925052234d6014258434ac2b875740c5c5ba",
+    "canonical_target_sha256": "77ede037e9f730b0a880680f9cbe40b773d665038bdb43bb295a0d0e3af143e8",
+    "claimed_at": "2026-12-01T19:41:12-05:00",
+    "dedup_key": "c7cacc1b93e9d4aac3edeccae42293f12ad27456bdadff5fb43a532d5360d5d3",
+    "event": "CLOSE",
+    "evidence": "Complete 76-byte Tier 1 body [0xAC64,0xACB0), runtime [0xFFAC64,0xFFACB0), SHA-256 77ede037e9f730b0a880680f9cbe40b773d665038bdb43bb295a0d0e3af143e8; 21 strict M68000 instructions. Twenty-one strict instructions with internal conditional paths and sole RTS ACAE establish [AC64,ACB0). Decoded BSR 4CD8 in rooted mode entry 4A92 (pointer 44CE) and BEQ 5C20 for mode word 21ABEC=4 establish incoming paths. Candidate publishes nonzero byte 21AB59 directly, otherwise reads selected-record pointer 21ABDE, selects record byte 48/4D based on byte 21AB54, calls preserved A7CA with captured record 21ABDA, adds returned D1.w and word 21AD4C, clamps negative or unsigned-below-two sum to two, and publishes word 21ABF0. Preserved A7CA preserves D0/A2, indexes table A65C using captured record bytes 79 and 78, sums bytes then masks D1.w to FF. Maintained 5A8A captures 21ABDA; selected record pointer 21ABDE is written at 5B4E after 21ABE4 lookup. The rooted mode/record/lookup/value protocol supports inferred game ownership. Meaning of fields/table/helper/supplier and runtime remain unknown; all callers, helpers and data preserved. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 76 bytes. Exact bytes occur 1 time(s) in 1 file(s); complete aligned signature occurs 1 time(s) in 1 file(s) across 46 hash-verified executable files. Static gate verified 197 ranges / 17344 authored bytes; ISO ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt f2aa037405fd1e42367e7bedf4c877c7c695c53d4d034869153fedbe53fbcd31. Runtime unobserved.",
+    "evidence_digest": "22e716d9009ac5d65eabb2f2cd394f9da2c6871d1ababa75b0eeb6b2533541ac",
+    "function_id": "COM_68.P:[0xAC64,extent-pending)",
+    "hypothesis": "COM_68.P-ac64-rooted-local-state-v1",
+    "ladder": {
+      "budget_minutes": 10,
+      "effort": "not exposed by session metadata",
+      "model": "GPT-6 / current Codex session (exact serving model ID not exposed)"
+    },
+    "owner": "lead",
+    "parks": 0,
+    "receipt_path": "gate_receipt.json",
+    "receipt_sha256": "f2aa037405fd1e42367e7bedf4c877c7c695c53d4d034869153fedbe53fbcd31",
+    "result": "MATCH",
+    "scheduled_ladder": {
+      "budget_minutes": 10,
+      "effort": "medium",
+      "model": "GPT-6 Luna"
+    },
+    "toolchain": "Ghidra 12.2 schema-2; Capstone 5.0.7 M68000; vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt",
+    "worker_authorization": "2026-12-01 user authorizes current session model for 15 new Tier-1/Tier-2 matches; checkpoint every 5 matches or 10 blocked/dedup closures; retain attempt caps"
+  },
+  "source_sha256": "0d08dfc627625c038efbe0dff375856e26ddf25cda41af84de63ead9294eb9b8"
+}

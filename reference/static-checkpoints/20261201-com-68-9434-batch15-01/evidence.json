@@ -1,0 +1,39 @@
+{
+  "unit_id": "com-68-record-state-four-continuation-9434",
+  "function_id": "COM_68.P:[0x9434,extent-pending)",
+  "attempt_id": "20261201-com-68-9434-batch15-01",
+  "summary": "COM_68 state-four record continuation",
+  "proof": "Complete 78-byte Tier 1 body [0x9434,0x9482), runtime [0xFF9434,0xFF9482), SHA-256 a4b3aaaa1ae7fd259f2eedcaf935d4051ce08b1a556a8b70f21a99b6046283d3; 18 strict M68000 instructions. Eighteen strict instructions; RTS 9460 and indirect JMP 9480 establish exact [9434,9482), helper 9482 excluded. Raw aligned BSR 93FA verified in callback state-4 branch: callback 926A reads byte 7C at 92D0 and compares 4 at 92EC before BEQ 92F0 to 93FA. Maintained 9210 registers that callback. Candidate pops BSR return into D0 using MOVEM and saves record 38, then copies memory contents at FF9444 into continuation 02; this unusual absolute memory read is deliberately preserved without reinterpreting it as an immediate address or asserting runtime correctness. Sets byte 3C=2, invokes 528A/3F1E/9482/3F1E/40CC; carry clear returns, carry set publishes byte 20 through preserved 8FB0, restores payload pointer 21AC12 to record 34 and word 22=0100, restores continuation from 38 to 02 and jumps through A2. Helper 9482 reads selected record 21ABDE, derives record bytes 43/31/09, saves payload 34 at 21AC12 and installs local FF94C2 payload. This state/selected-record/payload/continuation protocol supports inferred game ownership. All helpers, callback, callers and payloads preserved; exact semantics/supplier/runtime unknown. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 78 bytes. Exact bytes occur 1 time(s) in 1 file(s); complete aligned signature occurs 1 time(s) in 1 file(s) across 46 hash-verified executable files.",
+  "event": {
+    "approach": "Review exact CFG, decoded callers and game-specific record/state flow; author commented 68000 assembly only after eligibility review; pinned vasm exact component comparison and canonical static ISO gate.",
+    "at": "2026-12-01T19:46:03-05:00",
+    "attempt_id": "20261201-com-68-9434-batch15-01",
+    "baseline_receipt_sha256": "afe28a6595440565f6f7dea1daeda57d471bd412ca85c8cdf1cc2bedcb0f019f",
+    "canonical_target_sha256": "a4b3aaaa1ae7fd259f2eedcaf935d4051ce08b1a556a8b70f21a99b6046283d3",
+    "claimed_at": "2026-12-01T19:44:59-05:00",
+    "dedup_key": "e17699d36274754dd3e43f510e0b47677383bfeea93f717e18ba1d612c976a9b",
+    "event": "CLOSE",
+    "evidence": "Complete 78-byte Tier 1 body [0x9434,0x9482), runtime [0xFF9434,0xFF9482), SHA-256 a4b3aaaa1ae7fd259f2eedcaf935d4051ce08b1a556a8b70f21a99b6046283d3; 18 strict M68000 instructions. Eighteen strict instructions; RTS 9460 and indirect JMP 9480 establish exact [9434,9482), helper 9482 excluded. Raw aligned BSR 93FA verified in callback state-4 branch: callback 926A reads byte 7C at 92D0 and compares 4 at 92EC before BEQ 92F0 to 93FA. Maintained 9210 registers that callback. Candidate pops BSR return into D0 using MOVEM and saves record 38, then copies memory contents at FF9444 into continuation 02; this unusual absolute memory read is deliberately preserved without reinterpreting it as an immediate address or asserting runtime correctness. Sets byte 3C=2, invokes 528A/3F1E/9482/3F1E/40CC; carry clear returns, carry set publishes byte 20 through preserved 8FB0, restores payload pointer 21AC12 to record 34 and word 22=0100, restores continuation from 38 to 02 and jumps through A2. Helper 9482 reads selected record 21ABDE, derives record bytes 43/31/09, saves payload 34 at 21AC12 and installs local FF94C2 payload. This state/selected-record/payload/continuation protocol supports inferred game ownership. All helpers, callback, callers and payloads preserved; exact semantics/supplier/runtime unknown. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 78 bytes. Exact bytes occur 1 time(s) in 1 file(s); complete aligned signature occurs 1 time(s) in 1 file(s) across 46 hash-verified executable files. Static gate verified 200 ranges / 17578 authored bytes; ISO ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt 2cd0b63ef96f21b0801e76740a68d53acf9290700cfb81381d220974d548c935. Runtime unobserved.",
+    "evidence_digest": "cf6933ee466877cfb344ca88e3c10c5685353ee992046ab3aef2bce7192ab097",
+    "function_id": "COM_68.P:[0x9434,extent-pending)",
+    "hypothesis": "COM_68.P-9434-rooted-local-state-v1",
+    "ladder": {
+      "budget_minutes": 10,
+      "effort": "not exposed by session metadata",
+      "model": "GPT-6 / current Codex session (exact serving model ID not exposed)"
+    },
+    "owner": "lead",
+    "parks": 0,
+    "receipt_path": "gate_receipt.json",
+    "receipt_sha256": "2cd0b63ef96f21b0801e76740a68d53acf9290700cfb81381d220974d548c935",
+    "result": "MATCH",
+    "scheduled_ladder": {
+      "budget_minutes": 10,
+      "effort": "medium",
+      "model": "GPT-6 Luna"
+    },
+    "toolchain": "Ghidra 12.2 schema-2; Capstone 5.0.7 M68000; vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt",
+    "worker_authorization": "2026-12-01 user authorizes current session model for 15 new Tier-1/Tier-2 matches; checkpoint every 5 matches or 10 blocked/dedup closures; retain attempt caps"
+  },
+  "source_sha256": "f0289bbb327f2cfa4145606142c94d464a4e422475dbd8c94e2d8216bd668854"
+}

@@ -1,0 +1,39 @@
+{
+  "unit_id": "com-68-record-snapshot-stream-resume-238e",
+  "function_id": "COM_68.P:[0x238E,extent-pending)",
+  "attempt_id": "20261201-com-68-238e-batch15-01",
+  "summary": "COM_68 record snapshot and stream resumption",
+  "proof": "Complete 78-byte Tier 1 body [0x238E,0x23DC), runtime [0xFF238E,0xFF23DC), SHA-256 9f7f3ae580333045613ca1a5004e0a938b7637a7a055f7b8969bd02fcffa9f10; 12 strict M68000 instructions. Twelve strict instructions, conditional skip to 23B0, sole RTS 23DA establish [238E,23DC). Canonical pointer 16BA equals FF238E, slot 39 in 116-entry table [161E,17EE). Reviewed dispatcher 15FC reads command words, stores advanced FFC40C cursor, scales D1 and invokes table-selected target through A0 at 1612. Candidate skips snapshot when FFC448=3; otherwise copies low coordinate bytes 21AB9F/21ABA1 to FFC014/15 and calls preserved 244E. That helper visits 32 records FFD000 stride 80, selects active category byte 47=3 and byte 44 below four, then copies 58 bytes from record+40 to FFC200+index*40. Candidate restores stream pointer FFBD04 into FFC40C, clears FFC44A, sets FFC448=1 and both input bytes FFC415/14=FF. Maintained 21CA also uses coordinate/state words 21AB9E/A0 and stream cursor FFC40C. This distinguishing record snapshot/coordinate/stream protocol supports inferred game ownership; precise field/payload/helper/supplier meanings and runtime unknown. All helpers, tables and payloads preserved. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 78 bytes. Exact bytes occur 1 time(s) in 1 file(s); complete aligned signature occurs 1 time(s) in 1 file(s) across 46 hash-verified executable files.",
+  "event": {
+    "approach": "Review exact CFG, decoded callers and game-specific record/state flow; author commented 68000 assembly only after eligibility review; pinned vasm exact component comparison and canonical static ISO gate.",
+    "at": "2026-12-01T19:43:28-05:00",
+    "attempt_id": "20261201-com-68-238e-batch15-01",
+    "baseline_receipt_sha256": "f2aa037405fd1e42367e7bedf4c877c7c695c53d4d034869153fedbe53fbcd31",
+    "canonical_target_sha256": "9f7f3ae580333045613ca1a5004e0a938b7637a7a055f7b8969bd02fcffa9f10",
+    "claimed_at": "2026-12-01T19:42:21-05:00",
+    "dedup_key": "8ff6d855e2dc756ae5f9acd13263da8d2656ef233e172edad1000f380212841f",
+    "event": "CLOSE",
+    "evidence": "Complete 78-byte Tier 1 body [0x238E,0x23DC), runtime [0xFF238E,0xFF23DC), SHA-256 9f7f3ae580333045613ca1a5004e0a938b7637a7a055f7b8969bd02fcffa9f10; 12 strict M68000 instructions. Twelve strict instructions, conditional skip to 23B0, sole RTS 23DA establish [238E,23DC). Canonical pointer 16BA equals FF238E, slot 39 in 116-entry table [161E,17EE). Reviewed dispatcher 15FC reads command words, stores advanced FFC40C cursor, scales D1 and invokes table-selected target through A0 at 1612. Candidate skips snapshot when FFC448=3; otherwise copies low coordinate bytes 21AB9F/21ABA1 to FFC014/15 and calls preserved 244E. That helper visits 32 records FFD000 stride 80, selects active category byte 47=3 and byte 44 below four, then copies 58 bytes from record+40 to FFC200+index*40. Candidate restores stream pointer FFBD04 into FFC40C, clears FFC44A, sets FFC448=1 and both input bytes FFC415/14=FF. Maintained 21CA also uses coordinate/state words 21AB9E/A0 and stream cursor FFC40C. This distinguishing record snapshot/coordinate/stream protocol supports inferred game ownership; precise field/payload/helper/supplier meanings and runtime unknown. All helpers, tables and payloads preserved. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 78 bytes. Exact bytes occur 1 time(s) in 1 file(s); complete aligned signature occurs 1 time(s) in 1 file(s) across 46 hash-verified executable files. Static gate verified 198 ranges / 17422 authored bytes; ISO ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt 9b9772e84fe10124c6fcc22afe8c2519b82ccb3df46cd766396648c7a4289921. Runtime unobserved.",
+    "evidence_digest": "8e2af0a120aba43b67b7eced1936be93a6aa101019f59b33e319f3695e5a48ce",
+    "function_id": "COM_68.P:[0x238E,extent-pending)",
+    "hypothesis": "COM_68.P-238e-rooted-local-state-v1",
+    "ladder": {
+      "budget_minutes": 10,
+      "effort": "not exposed by session metadata",
+      "model": "GPT-6 / current Codex session (exact serving model ID not exposed)"
+    },
+    "owner": "lead",
+    "parks": 0,
+    "receipt_path": "gate_receipt.json",
+    "receipt_sha256": "9b9772e84fe10124c6fcc22afe8c2519b82ccb3df46cd766396648c7a4289921",
+    "result": "MATCH",
+    "scheduled_ladder": {
+      "budget_minutes": 10,
+      "effort": "medium",
+      "model": "GPT-6 Luna"
+    },
+    "toolchain": "Ghidra 12.2 schema-2; Capstone 5.0.7 M68000; vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt",
+    "worker_authorization": "2026-12-01 user authorizes current session model for 15 new Tier-1/Tier-2 matches; checkpoint every 5 matches or 10 blocked/dedup closures; retain attempt caps"
+  },
+  "source_sha256": "9f80331fb5e5864f37f803e450fb0139be04e18b10d37be06391158b12821cc7"
+}

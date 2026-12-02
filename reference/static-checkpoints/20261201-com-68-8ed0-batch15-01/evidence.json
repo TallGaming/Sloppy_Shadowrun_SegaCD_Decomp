@@ -1,0 +1,39 @@
+{
+  "unit_id": "com-68-packed-record-list-dispatch-8ed0",
+  "function_id": "COM_68.P:[0x8ED0,extent-pending)",
+  "attempt_id": "20261201-com-68-8ed0-batch15-01",
+  "summary": "COM_68 packed local record-list dispatcher",
+  "proof": "Complete 78-byte Tier 1 body [0x8ED0,0x8F1E), runtime [0xFF8ED0,0xFF8F1E), SHA-256 ffcdf090c3cec419b6f087e160aa75df49a1d93625f50274c497ec6a588195f9; 22 strict M68000 instructions. Twenty-two strict instructions, internal loop/sentinel branch and sole RTS 8F1C establish [8ED0,8F1E). Pointer A452 equals FF8ED0, entry 3 in thirteen-entry table A446..A47A. Reviewed consumers 1C46/1C54 select this table; second path reads a long operand from FFC40C and advances that stream before jumping A2. Candidate saves low D0.w to FFC018, uses swapped high word plus 210000 as pointer-table address, indexes by original low D0.w times four, then walks selected 39-byte records. It saves A2, checks record byte 01 for FF sentinel, dispatches through local A498 table and restores A2 before advancing; sentinel path also restores A2. Table callbacks include maintained selected-record/cell setup 9210 and empty-cell setup 8A48, which initialize payload/selector/cell state and publish record IDs. This rooted packed-list/record/cell protocol supports inferred game ownership beyond generic dispatch shape. Single-register MOVEM and signed word indexing remain exact. All other callbacks/tables/input bytes preserved; precise field/payload/helper/supplier meanings and runtime unknown. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 78 bytes. Exact bytes occur 1 time(s) in 1 file(s); complete aligned signature occurs 1 time(s) in 1 file(s) across 46 hash-verified executable files.",
+  "event": {
+    "approach": "Review exact CFG, decoded callers and game-specific record/state flow; author commented 68000 assembly only after eligibility review; pinned vasm exact component comparison and canonical static ISO gate.",
+    "at": "2026-12-01T19:44:37-05:00",
+    "attempt_id": "20261201-com-68-8ed0-batch15-01",
+    "baseline_receipt_sha256": "9b9772e84fe10124c6fcc22afe8c2519b82ccb3df46cd766396648c7a4289921",
+    "canonical_target_sha256": "ffcdf090c3cec419b6f087e160aa75df49a1d93625f50274c497ec6a588195f9",
+    "claimed_at": "2026-12-01T19:43:50-05:00",
+    "dedup_key": "dda4e6e882628cd506bdba6e73931578784854005d3526631b79772633a3addb",
+    "event": "CLOSE",
+    "evidence": "Complete 78-byte Tier 1 body [0x8ED0,0x8F1E), runtime [0xFF8ED0,0xFF8F1E), SHA-256 ffcdf090c3cec419b6f087e160aa75df49a1d93625f50274c497ec6a588195f9; 22 strict M68000 instructions. Twenty-two strict instructions, internal loop/sentinel branch and sole RTS 8F1C establish [8ED0,8F1E). Pointer A452 equals FF8ED0, entry 3 in thirteen-entry table A446..A47A. Reviewed consumers 1C46/1C54 select this table; second path reads a long operand from FFC40C and advances that stream before jumping A2. Candidate saves low D0.w to FFC018, uses swapped high word plus 210000 as pointer-table address, indexes by original low D0.w times four, then walks selected 39-byte records. It saves A2, checks record byte 01 for FF sentinel, dispatches through local A498 table and restores A2 before advancing; sentinel path also restores A2. Table callbacks include maintained selected-record/cell setup 9210 and empty-cell setup 8A48, which initialize payload/selector/cell state and publish record IDs. This rooted packed-list/record/cell protocol supports inferred game ownership beyond generic dispatch shape. Single-register MOVEM and signed word indexing remain exact. All other callbacks/tables/input bytes preserved; precise field/payload/helper/supplier meanings and runtime unknown. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 78 bytes. Exact bytes occur 1 time(s) in 1 file(s); complete aligned signature occurs 1 time(s) in 1 file(s) across 46 hash-verified executable files. Static gate verified 199 ranges / 17500 authored bytes; ISO ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt afe28a6595440565f6f7dea1daeda57d471bd412ca85c8cdf1cc2bedcb0f019f. Runtime unobserved.",
+    "evidence_digest": "e6884d0d24f735dbd95ffc1a650135a0635b29b2fbbd29dae018d7dce1dee3b3",
+    "function_id": "COM_68.P:[0x8ED0,extent-pending)",
+    "hypothesis": "COM_68.P-8ed0-rooted-local-state-v1",
+    "ladder": {
+      "budget_minutes": 10,
+      "effort": "not exposed by session metadata",
+      "model": "GPT-6 / current Codex session (exact serving model ID not exposed)"
+    },
+    "owner": "lead",
+    "parks": 0,
+    "receipt_path": "gate_receipt.json",
+    "receipt_sha256": "afe28a6595440565f6f7dea1daeda57d471bd412ca85c8cdf1cc2bedcb0f019f",
+    "result": "MATCH",
+    "scheduled_ladder": {
+      "budget_minutes": 10,
+      "effort": "medium",
+      "model": "GPT-6 Luna"
+    },
+    "toolchain": "Ghidra 12.2 schema-2; Capstone 5.0.7 M68000; vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt",
+    "worker_authorization": "2026-12-01 user authorizes current session model for 15 new Tier-1/Tier-2 matches; checkpoint every 5 matches or 10 blocked/dedup closures; retain attempt caps"
+  },
+  "source_sha256": "f62894c7bb7c7b37b90e908de8f81612246b80b4d83e7976ae601c588f5b3683"
+}

@@ -1,0 +1,39 @@
+{
+  "unit_id": "com-68-record-snapshot-restore-46b0",
+  "function_id": "COM_68.P:[0x46B0,extent-pending)",
+  "attempt_id": "20261201-com-68-46b0-batch15-01",
+  "summary": "COM_68 packed record snapshot restoration",
+  "proof": "Complete 82-byte Tier 1 body [0x46B0,0x4702), runtime [0xFF46B0,0xFF4702), SHA-256 9057701176e6994fc1831e89c119a420b377e1d2a230ecd00e47c78b8b8f5d17; 20 strict M68000 instructions. Twenty strict instructions with internal DBRA copy loop and sole RTS 4700 establish [46B0,4702). Three decoded callers 8A54/921C/A4E0; first two lie in maintained setup functions 8A48/9210, themselves selected by local record dispatch table A498 and maintained dispatcher 8ED0. Candidate consumes packed entry first byte to record 08, reads next byte as snapshot slot index, multiplies by 40 and masks low 16 bits, then copies 58 bytes from FFC200+slot*40 into record+40. It overrides record bytes 41/42/43/46 from remaining packed entry offsets 01/02/03/06 and calls preserved 51D8/52D8/5302. Reciprocal producer 244E, reviewed for maintained 238E, selects active category-3 records with slot below four and copies record+40 to the same snapshot slots. Maintained setup callers then assign selected-record selector, cell and local publication state. This rooted packed-entry/snapshot/record/cell lifecycle supports inferred game ownership. Copy length, pointer advancement and DBRA side effects exact; field/helper/payload/supplier meanings and runtime unknown; all helpers and input data preserved. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 82 bytes. Exact bytes occur 1 time(s) in 1 file(s); complete aligned signature occurs 1 time(s) in 1 file(s) across 46 hash-verified executable files.",
+  "event": {
+    "approach": "Review exact CFG, decoded callers and game-specific record/state flow; author commented 68000 assembly only after eligibility review; pinned vasm exact component comparison and canonical static ISO gate.",
+    "at": "2026-12-01T19:48:03-05:00",
+    "attempt_id": "20261201-com-68-46b0-batch15-01",
+    "baseline_receipt_sha256": "2cd0b63ef96f21b0801e76740a68d53acf9290700cfb81381d220974d548c935",
+    "canonical_target_sha256": "9057701176e6994fc1831e89c119a420b377e1d2a230ecd00e47c78b8b8f5d17",
+    "claimed_at": "2026-12-01T19:47:10-05:00",
+    "dedup_key": "a75642fc2a050febdc8ac323e1fcb83385647c9e637ee2fd99b5ef1e00f07348",
+    "event": "CLOSE",
+    "evidence": "Complete 82-byte Tier 1 body [0x46B0,0x4702), runtime [0xFF46B0,0xFF4702), SHA-256 9057701176e6994fc1831e89c119a420b377e1d2a230ecd00e47c78b8b8f5d17; 20 strict M68000 instructions. Twenty strict instructions with internal DBRA copy loop and sole RTS 4700 establish [46B0,4702). Three decoded callers 8A54/921C/A4E0; first two lie in maintained setup functions 8A48/9210, themselves selected by local record dispatch table A498 and maintained dispatcher 8ED0. Candidate consumes packed entry first byte to record 08, reads next byte as snapshot slot index, multiplies by 40 and masks low 16 bits, then copies 58 bytes from FFC200+slot*40 into record+40. It overrides record bytes 41/42/43/46 from remaining packed entry offsets 01/02/03/06 and calls preserved 51D8/52D8/5302. Reciprocal producer 244E, reviewed for maintained 238E, selects active category-3 records with slot below four and copies record+40 to the same snapshot slots. Maintained setup callers then assign selected-record selector, cell and local publication state. This rooted packed-entry/snapshot/record/cell lifecycle supports inferred game ownership. Copy length, pointer advancement and DBRA side effects exact; field/helper/payload/supplier meanings and runtime unknown; all helpers and input data preserved. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 82 bytes. Exact bytes occur 1 time(s) in 1 file(s); complete aligned signature occurs 1 time(s) in 1 file(s) across 46 hash-verified executable files. Static gate verified 201 ranges / 17660 authored bytes; ISO ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt 9e48c9d637b9dcc443e06d70c8f750c0a84d0a4f0c4a0fee24d2c45dfb068146. Runtime unobserved.",
+    "evidence_digest": "8bdc65a61e7121ffd9267de94fa3fb360d154803e4567f465d4d58826a18853c",
+    "function_id": "COM_68.P:[0x46B0,extent-pending)",
+    "hypothesis": "COM_68.P-46b0-rooted-local-state-v1",
+    "ladder": {
+      "budget_minutes": 10,
+      "effort": "not exposed by session metadata",
+      "model": "GPT-6 / current Codex session (exact serving model ID not exposed)"
+    },
+    "owner": "lead",
+    "parks": 0,
+    "receipt_path": "gate_receipt.json",
+    "receipt_sha256": "9e48c9d637b9dcc443e06d70c8f750c0a84d0a4f0c4a0fee24d2c45dfb068146",
+    "result": "MATCH",
+    "scheduled_ladder": {
+      "budget_minutes": 10,
+      "effort": "medium",
+      "model": "GPT-6 Luna"
+    },
+    "toolchain": "Ghidra 12.2 schema-2; Capstone 5.0.7 M68000; vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt",
+    "worker_authorization": "2026-12-01 user authorizes current session model for 15 new Tier-1/Tier-2 matches; checkpoint every 5 matches or 10 blocked/dedup closures; retain attempt caps"
+  },
+  "source_sha256": "1d4502f31adaa9ae592c997acbe70482d53518e219f6d50f5ea8700675ee56d0"
+}
