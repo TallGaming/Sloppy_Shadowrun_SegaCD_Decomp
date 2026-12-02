@@ -83,6 +83,22 @@ def strict_block(blob, lo, hi, base, md):
     return result
 
 
+def slice_window(insns, at):
+    """Portable review evidence for the conservative local backward slice."""
+    out = []
+    cursor = insns[at].address
+    for insn in reversed(insns[max(0, at - 18):at]):
+        if insn.address + insn.size != cursor:
+            break
+        out.append(dict(pc=insn.address, instruction_bytes=bytes(insn.bytes).hex(),
+                        form=insn.mnemonic + ' ' + insn.op_str))
+        cursor = insn.address
+        mnemonic = insn.mnemonic.split('.')[0]
+        if mnemonic in ('jsr', 'bsr', 'jmp', 'rts', 'rte', 'movem', 'exg') or mnemonic.startswith(('b', 'db')):
+            break
+    return list(reversed(out))
+
+
 def resolve_indirect(insns, at, blob, base):
     """Small conservative backward slice; reject calls and unknown definitions.
 
@@ -236,6 +252,8 @@ def build(root=ROOT, stage='f'):
                         retry_trigger=None if targets else 'Supply dominating index bounds/table base or a register/record producer trace'))
                     if table:
                         indirect[-1]['table_range'] = list(table)
+                    if level >= 2:
+                        indirect[-1]['backward_slice_window'] = slice_window(ordered, pos)
             operands = insn.operands
             if insn.mnemonic == 'move.l' and len(operands) == 2 and operands[0].type == M68K_OP_IMM and operands[1].type == M68K_OP_MEM:
                 value = operands[0].imm
