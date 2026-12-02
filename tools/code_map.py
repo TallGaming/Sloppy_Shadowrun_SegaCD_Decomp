@@ -56,6 +56,8 @@ def partitions(kinds, reasons):
             out[-1]['end'] = offset + 1
         else:
             out.append(dict(start=offset, end=offset + 1, kind=kind, evidence=[reason]))
+            if kind == 'unknown':
+                out[-1].update(status='UNRESOLVED', retry_trigger='Supply typed-resource/control-flow or image-attributed trace evidence for this exact range')
     return out
 
 
@@ -325,7 +327,42 @@ def build(root=ROOT, stage='f'):
         kinds = ['code' if flag else 'unknown' for flag in covered]
         reasons = ['schema-2 exact body range; strict M68000 decode' if flag else
                    'UNRESOLVED: residual bytes have no verified code/data type; require control use or typed resource evidence' for flag in covered]
+        conflicts = []
         if level >= 4:
+            # Accepted instruction-only assembly units provide independent byte-
+            # exact entry/range evidence where the Ghidra model is incomplete.
+            for unit in manifest['assembly_units']:
+                if unit['file'] != name:
+                    continue
+                source = root / unit['authored_source']
+                source_text = source.read_text(encoding='utf-8')
+                bindings[unit['authored_source']] = sha(source.read_bytes())
+                source_code = '\n'.join(line.split(';', 1)[0] for line in source_text.splitlines())
+                if re.search(r'(?i)\b(?:dc|dcb|ds)\.[bwl]\b|\b(?:incbin|include|even|cnop|align)\b', source_code):
+                    raise ValueError('maintained unit needs explicit typed spans before mapping: ' + unit['id'])
+                lo, hi = unit['start'], unit['end_exclusive']
+                if sha(blob[lo:hi]) != unit['sha256']:
+                    raise ValueError('maintained canonical range hash mismatch: ' + unit['id'])
+                for insn in strict_block(blob, lo, hi, base, md):
+                    instructions.setdefault(insn.address - base, insn)
+                for offset in range(lo, hi):
+                    kinds[offset], reasons[offset] = 'code', 'byte-exact maintained instruction-only unit: ' + unit['id']
+                add_entry(lo, 'function', 'byte-exact maintained unit entry: ' + unit['id'])
+            pilot = manifest['pilot']
+            if name == pilot['file']:
+                if sha(blob[pilot['start']:pilot['end_exclusive']]) != pilot['sha256']:
+                    raise ValueError('pilot range hash mismatch')
+                bindings[pilot['authored_source']] = sha((root / pilot['authored_source']).read_bytes())
+                for span in pilot['spans']:
+                    lo, hi = span['start'], span['end_exclusive']
+                    kind = ('code' if span['kind'].startswith('code') else
+                            'pointer_table' if span['kind'] == 'relocated_pointer_table' else 'data')
+                    if kind == 'code':
+                        for insn in strict_block(blob, lo, hi, base, md):
+                            instructions.setdefault(insn.address - base, insn)
+                    for offset in range(lo, hi):
+                        kinds[offset], reasons[offset] = kind, 'manifest reviewed pilot typed span: ' + span['kind']
+                add_entry(pilot['start'], 'function', 'manifest pilot entry and byte-exact typed source')
             # The copy stub is independently identified by its terminal absolute
             # JMP to FF002A and strict decode of all 42 bytes. This does not prove
             # the pre-copy source alias, which belongs to the loader map.
@@ -343,12 +380,47 @@ def build(root=ROOT, stage='f'):
                 if text in iso_names and not any(covered[match.start():match.end()]):
                     for offset in range(match.start(), match.end()):
                         kinds[offset], reasons[offset] = 'data', 'exact null-terminated ISO filename; filename-table role is inference'
+            # Recover the Sub filename table using its actual stride-eight
+            # consumer, not a printable-byte heuristic. Type only exact names.
+            if name == 'SRUN_S.PRG':
+                rows = sorted(instructions.values(), key=lambda i: i.address)
+                for pos in range(1, len(rows) - 3):
+                    insn = rows[pos]
+                    prev, after, call = rows[pos - 1], rows[pos + 1], rows[pos + 3]
+                    if (insn.mnemonic == 'lea.l' and insn.operands[0].address_mode == M68K_AM_ABSOLUTE_DATA_LONG
+                            and insn.op_str.endswith(', a0') and prev.mnemonic == 'lsl.w'
+                            and prev.operands[0].type == M68K_OP_IMM and prev.operands[0].imm == 3
+                            and prev.address + prev.size == insn.address and after.mnemonic == 'adda.w'
+                            and after.op_str == 'd0, a0' and call.mnemonic == 'jsr'
+                            and file_target(call, base) == 0x5f3a - base):
+                        table = insn.operands[0].imm - base
+                        if not 0 <= table < len(blob):
+                            continue
+                        for lo in range(table, len(blob) - 7, 8):
+                            cell = blob[lo:lo + 8]
+                            try:
+                                text = cell.rstrip(b'\x00 ').decode('ascii')
+                            except UnicodeDecodeError:
+                                continue
+                            if text in iso_names and all(k == 'unknown' for k in kinds[lo:lo + 8]):
+                                for offset in range(lo, lo + 8):
+                                    kinds[offset], reasons[offset] = 'data', f'stride-eight table consumer {insn.address:#x}; exact ISO filename slot {text}'
             for site in indirect:
                 if site.get('table_range'):
                     lo, hi = site['table_range']
                     if not any(covered[lo:hi]):
                         for offset in range(lo, hi):
                             kinds[offset], reasons[offset] = 'pointer_table', f'bounded table consumed by indirect site {site["site"]:#x}'
+            # Typed manual data overrides a speculative catalog decode. Preserve
+            # the discrepancy as evidence rather than exporting data as PCs.
+            conflicts = [off for off, insn in instructions.items()
+                         if any(k != 'code' for k in kinds[off:off + insn.size])]
+            for off in conflicts:
+                instructions.pop(off)
+                if off in entries:
+                    entries[off].update(root_status='UNRESOLVED', exportable=False,
+                        unresolved_reason='Catalog/source entry conflicts with reviewed typed data',
+                        retry_trigger='Reconcile exact body/typed data boundary before exporting this PC')
         regions = partitions(kinds, reasons)
         for region in regions:
             if region['kind'] == 'unknown':
@@ -361,10 +433,17 @@ def build(root=ROOT, stage='f'):
                     pointer['classification'] = kinds[target].upper()
                     pointer['reason'] = None
                     pointer['retry_trigger'] = None
+                elif target in instructions:
+                    pointer['classification'] = 'CODE'
+                    pointer['reason'] = None
+                    pointer['retry_trigger'] = None
+                    if pointer['form'] == 'move_immediate' and pointer['baseline_class'] == 'outside_body':
+                        add_entry(target, 'resume_point', 'literal stored PC now supported by maintained-source instruction boundary')
         mapped_keys.update((cpu, base + off, bytes(insn.bytes)) for off, insn in instructions.items())
         images.append(dict(file=name, cpu=cpu, load_base=base, sha256=sha(blob), length=len(blob),
             mapping_evidence=['LAYOUT.md: copy stub to FF0000' if base == 0xff0000 else 'LAYOUT.md: Sub-CPU PRG load at 010000'],
             entries=sorted(entries.values(), key=lambda e: e['pc']), regions=regions,
+            catalog_instruction_offsets_reclassified_by_typed_source=conflicts,
             indirect_sites=indirect, pointer_targets=pointers,
             instruction_starts=sorted(base + o for o in instructions),
             unsupported_entries=sum(e['root_status'] == 'UNSUPPORTED' for e in entries.values()),
@@ -393,6 +472,13 @@ def build(root=ROOT, stage='f'):
         result['overlay_layout_families'] = layout_families(blobs, md)
     if level >= 6:
         result['trace_coverage'] = map_traces(root, images, bindings)
+        observed = {(row['cpu'], row['pc'], bytes.fromhex(row['instruction_bytes']))
+                    for row in result['trace_coverage'].get('observed_keys', [])}
+        mapped_keys.update(observed)
+        result['mapped_distinct_instruction_keys'] = len(mapped_keys)
+        result['trace_coverage']['observed_catalog_instruction_keys'] = len(observed & instruction_keys)
+        result['trace_coverage']['newly_observed_instruction_keys'] = len(observed - instruction_keys)
+        result['trace_coverage']['catalog_key_coverage_fraction'] = len(observed & instruction_keys) / len(instruction_keys)
     result['summary'] = summarize(result)
     return result
 
@@ -507,24 +593,51 @@ def map_traces(root, images, bindings):
             distinct_observed_instruction_keys=0, known_instruction_key_denominator=72543)
     frozen = read_json(root / path)
     bindings[path] = sha((root / path).read_bytes())
+    lock_path = root / 'config/genesis_plus_gx.lock.json'
+    if frozen['pinned_lock_sha256'] != sha(lock_path.read_bytes()):
+        raise ValueError('trace snapshot does not match the pinned GX lock')
+    bindings['config/genesis_plus_gx.lock.json'] = sha(lock_path.read_bytes())
     by_file = {im['file']: im for im in images}
     observed = set()
     for capture in frozen['captures']:
         image = by_file[capture['file']]
         if capture['image_sha256'] != image['sha256']:
             raise ValueError('trace image identity mismatch')
+        blob = (root / 'extracted/full/files' / image['file']).read_bytes()
+        guest_entries = {e['pc']: e for e in image['entries']}
         for pc, instruction_hex in capture['instructions']:
-            blob = (root / 'extracted/full/files' / image['file']).read_bytes()
             off = pc - image['load_base']
             raw = bytes.fromhex(instruction_hex)
             if not 0 <= off <= len(blob) - len(raw) or blob[off:off + len(raw)] != raw:
                 raise ValueError('trace instruction byte mismatch')
             observed.add((image['cpu'], pc, raw.hex()))
-            if pc in image['instruction_starts']:
-                for entry in image['entries']:
-                    if entry['pc'] == pc:
-                        entry['evidence'].append('positive pinned GX execution evidence: ' + capture['receipt_sha256'])
-                        entry['root_status'] = 'SUPPORTED_STATIC_AND_TRACE'
+            evidence = 'positive pinned GX execution evidence: ' + capture['receipt_sha256']
+            if pc not in guest_entries and pc in capture.get('entry_pcs', []):
+                entry = dict(pc=pc, file_offset=off, kind='overlay_entry', kinds=['overlay_entry'],
+                    evidence=[], in_ghidra=False, root_status='SUPPORTED_STATIC_AND_TRACE')
+                image['entries'].append(entry)
+                guest_entries[pc] = entry
+            if pc in guest_entries:
+                entry = guest_entries[pc]
+                if evidence not in entry['evidence']:
+                    entry['evidence'].append(evidence)
+                entry['root_status'] = 'SUPPORTED_STATIC_AND_TRACE'
+                entry.pop('unresolved_reason', None)
+                entry.pop('retry_trigger', None)
+            if pc not in image['instruction_starts']:
+                image['instruction_starts'].append(pc)
+                # Positive execution can type these exact instruction bytes only.
+                kinds, reasons = [], []
+                for region in image['regions']:
+                    kinds.extend([region['kind']] * (region['end'] - region['start']))
+                    reasons.extend([region['evidence'][0]] * (region['end'] - region['start']))
+                for offset in range(off, off + len(raw)):
+                    kinds[offset], reasons[offset] = 'code', evidence
+                image['regions'] = partitions(kinds, reasons)
+                image['residual_unknown_bytes'] = kinds.count('unknown')
+        image['entries'].sort(key=lambda e: e['pc'])
+        image['instruction_starts'].sort()
+        image['unsupported_entries'] = sum(e['root_status'] == 'UNSUPPORTED' for e in image['entries'])
     return dict(status='POSITIVE_ONLY_BOUNDED_CAPTURE', distinct_observed_instruction_keys=len(observed),
         known_instruction_key_denominator=72543, captures=len(frozen['captures']),
         observed_keys=[dict(cpu=cpu, pc=pc, instruction_bytes=raw) for cpu, pc, raw in sorted(observed)],
@@ -532,14 +645,16 @@ def map_traces(root, images, bindings):
 
 
 def summarize(report):
-    entries, kinds, indirect = Counter(), Counter(), Counter()
+    entries, memberships, kinds, indirect = Counter(), Counter(), Counter(), Counter()
     unknown = {}
     for image in report['images']:
         entries.update(e['kind'] for e in image['entries'])
+        memberships.update(k for e in image['entries'] for k in e['kinds'])
         kinds.update(r['kind'] for r in image['regions'])
         indirect.update(s['status'] for s in image['indirect_sites'])
         unknown[image['file']] = image['residual_unknown_bytes']
     return dict(entries_by_kind={k: entries[k] for k in ('function', 'resume_point', 'table_target', 'indirect_target', 'interrupt', 'overlay_entry', 'branch_in')},
+        entry_kind_memberships=dict(memberships),
         regions_by_kind={k: kinds[k] for k in ('code', 'data', 'pointer_table', 'padding', 'unknown')},
         indirect_sites={k: indirect[k] for k in ('RESOLVED', 'UNRESOLVED')},
         residual_unknown_bytes_by_file=unknown, total_unknown_bytes=sum(unknown.values()),
@@ -550,11 +665,22 @@ def summarize(report):
 
 
 def exports(report):
+    rows = []
+    for im in report['images']:
+        pcs = sorted({e['pc'] for e in im['entries'] if e['pc'] is not None and e.get('exportable', True)})
+        instructions = sorted(set(im['instruction_starts']))
+        row = dict(file=im['file'], cpu=im['cpu'], load_base=im['load_base'], sha256=im['sha256'],
+            pc_list=pcs, instruction_pc_list=instructions,
+            unresolved_reason=None if im['load_base'] is not None else 'CPU/load base unresolved; no runtime PC list emitted')
+        if im['load_base'] is not None:
+            row['entry_recipe_root_fields'] = dict(load_base=im['load_base'], roots_encoding='pc_list', roots=pcs, required_entries=len(pcs))
+            row['instruction_recipe_root_fields'] = dict(load_base=im['load_base'], roots_encoding='pc_list', roots=instructions, required_entries=len(instructions))
+            row['recipe_cpu'] = 'SUB' if im['cpu'] == 'sub_68000' else 'MAIN'
+            row['unresolved_recipe_fields'] = ['qualified generator guard_sha256', 'complete entry/code/data/load map', 'N64 memory-fit qualification']
+        rows.append(row)
     return dict(schema_version=1, status='PARTIAL_NOT_RECIPE_READY', distinct_instruction_keys=report['baseline']['distinct_instruction_keys'],
-        images=[dict(file=im['file'], cpu=im['cpu'], load_base=im['load_base'], sha256=im['sha256'],
-            pc_list=sorted({e['pc'] for e in im['entries'] if e['pc'] is not None}),
-            instruction_pc_list=im['instruction_starts'],
-            unresolved_reason=None if im['load_base'] is not None else 'CPU/load base unresolved; no runtime PC list emitted') for im in report['images']],
+        upstream_root_format='https://github.com/mstan/segacdrecomp/blob/73c9508cf2fa21a5c7f7c9270bdc65bcb329d7c8/tools/segacd/owned_native_generate.py#L88-L109',
+        images=rows,
         limitation='Use pc_list as explicit discovery roots; instruction_pc_list is proven instruction starts. Do not use every even address. Unknown regions/targets still prevent a complete recipe.')
 
 
@@ -575,6 +701,21 @@ def main():
     elif not args.summary:
         for output, value in outputs.items():
             output.write_bytes(encoded(value))
+    if not args.summary:
+        directory = ROOT / 'reference/code_map_pc_lists'
+        for image in report['images']:
+            if image['load_base'] is None:
+                continue
+            for suffix, pcs in (('pcs', image['instruction_starts']),
+                                ('entry_roots.pcs', [e['pc'] for e in image['entries'] if e.get('exportable', True)])):
+                output = directory / (image['file'] + '.' + suffix)
+                content = ''.join(f'0x{pc:06X}\n' for pc in sorted(set(pcs)))
+                if args.check:
+                    if not output.exists() or output.read_text(encoding='ascii') != content:
+                        raise SystemExit('PC list stale: ' + output.name)
+                else:
+                    output.parent.mkdir(exist_ok=True)
+                    output.write_bytes(content.encode('ascii'))
     print(json.dumps(dict(stage=stage, baseline=report['baseline'], summary=report['summary']), indent=2))
 
 

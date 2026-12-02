@@ -52,6 +52,13 @@ class MappingPrimitives(unittest.TestCase):
         insns[-1] = next(self.md.disasm(bytes(insns[-1].bytes), insns[-1].address + 8))
         self.assertFalse(cm.resolve_indirect(insns, len(insns) - 1, image, 0xff0000)[0])
 
+    def test_vendor_cfg_terminates_on_loops_and_keeps_invalid_bytes_open(self):
+        instructions, _ = cm.vendor_cfg(bytes.fromhex('60fe'), [0])
+        self.assertEqual(list(instructions), [0])
+        instructions, reasons = cm.vendor_cfg(bytes.fromhex('ffff'), [0])
+        self.assertFalse(instructions)
+        self.assertIn('UNRESOLVED', reasons[0]['reason'])
+
 
 class CanonicalBaseline(unittest.TestCase):
     @classmethod
@@ -86,6 +93,46 @@ class CanonicalBaseline(unittest.TestCase):
         with mock.patch.object(cm, 'read_json', side_effect=read):
             with self.assertRaisesRegex(ValueError, 'census input hash mismatch'):
                 cm.build(stage='baseline')
+
+
+class TypedSourceMapping(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.report = cm.build(stage='d')
+
+    def test_typed_pilot_data_is_not_exported_as_instructions(self):
+        image = next(i for i in self.report['images'] if i['file'] == 'SRUN_A.P')
+        exported = next(i for i in cm.exports(self.report)['images'] if i['file'] == image['file'])
+        manifest = cm.read_json(cm.ROOT / 'reference/manifest.json')
+        for span in manifest['pilot']['spans']:
+            if not span['kind'].startswith('code'):
+                for pc in exported['instruction_pc_list'] + exported['pc_list']:
+                    self.assertFalse(span['start'] <= pc - image['load_base'] < span['end_exclusive'])
+        self.assertTrue(image['catalog_instruction_offsets_reclassified_by_typed_source'])
+
+    def test_maintained_source_inputs_are_bound_and_baseline_stays_separate(self):
+        manifest = cm.read_json(cm.ROOT / 'reference/manifest.json')
+        for unit in manifest['assembly_units']:
+            self.assertEqual(self.report['inputs'][unit['authored_source']],
+                             cm.sha((cm.ROOT / unit['authored_source']).read_bytes()))
+        self.assertEqual(self.report['baseline']['distinct_instruction_keys'], 72543)
+        self.assertGreater(self.report['mapped_distinct_instruction_keys'], 72543)
+
+    def test_layout_families_and_unknowns_have_review_evidence(self):
+        self.assertEqual({f['size_routine_file_offset'] for f in self.report['overlay_layout_families']},
+                         {0x2d12, 0x2fb6, 0x34a8, 0x3a4a})
+        for image in self.report['images']:
+            for region in image['regions']:
+                if region['kind'] == 'unknown':
+                    self.assertEqual(region['status'], 'UNRESOLVED')
+                    self.assertTrue(region['retry_trigger'])
+
+    def test_recipe_pc_lists_match_upstream_root_field_contract(self):
+        for row in cm.exports(self.report)['images']:
+            fields = row['instruction_recipe_root_fields']
+            self.assertEqual(fields['roots_encoding'], 'pc_list')
+            self.assertEqual(fields['required_entries'], len(set(fields['roots'])))
+            self.assertTrue(all(not pc & 1 and row['load_base'] <= pc for pc in fields['roots']))
 
 
 if __name__ == '__main__':
