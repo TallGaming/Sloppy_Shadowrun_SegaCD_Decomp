@@ -4,15 +4,15 @@ Use [definitions](definitions.md), [matching history](MATCHING.md) and [source i
 
 ## VERIFIED
 
-Authored matching count is **216 total**; total authored coverage is 19,332 bytes.
+Authored matching count is **217 total**; total authored coverage is 19,480 bytes.
 
-216 authored matches: one 734-byte pilot and 215 assembly units, totaling 19,332 bytes. Ten current-session COM_68.P units add 1,204 bytes. Static gate preserves 190,409,852 non-target ISO bytes and verifies SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt `7588caa4c9132b46ad89154c89b8abb0a66bfebc5415c0c577a67d5058ef810a`. Ownership inferred; runtime unobserved; game-authored denominator unknown. Preserve suspected vendor and shared code.
+217 authored matches: one 734-byte pilot and 216 assembly units, totaling 19,480 bytes. Eleven current-session COM_68.P units add 1,352 bytes. Static gate preserves 190,409,704 non-target ISO bytes and verifies SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt `2766d3570e519bf10d041f085ac49387c0f4842108e361bdc3d4fc38d30149d7`. Ownership inferred; runtime unobserved; game-authored denominator unknown. Preserve suspected vendor and shared code.
 
 See the dated ledger for per-unit evidence and the current queue for remaining candidates.
 
-## Latest fifteen enrolled units
+## Prior fifteen enrolled units
 
-All fifteen rows are verified by the current gate receipt SHA-256 `951863b3846d4062e09a5a4dbff1294170c97b4e856768f27fee47a1ce4041ae`; per-attempt acceptance receipts in the dated sections of MATCHING.md remain historical evidence.
+All fifteen rows are verified by the current gate receipt SHA-256 `2766d3570e519bf10d041f085ac49387c0f4842108e361bdc3d4fc38d30149d7`; per-attempt acceptance receipts in the dated sections of MATCHING.md remain historical evidence.
 
 | File | Start | End exclusive | Bytes | Maintained source |
 |---|---:|---:|---:|---|
@@ -61,12 +61,26 @@ All fifteen rows are verified by the current gate receipt SHA-256 `951863b3846d4
 
 Game-specific ownership remains inferred. Field/helper/supplier meanings and runtime execution of later units remain unknown; historical pilot traces do not bind this static receipt. Game-authored denominator UNKNOWN. Preserve MSCDM.BIN, MSCDS.BIN and multi-overlay shared/template routines. SRUN_A.P +0x6D76 retains unknown caller root and runtime.
 
-## Next candidate — unclaimed
+## Queue and gates
 
-COM_68.P +0x4256, Tier 1, 108-byte candidate [0x4256,0x42C2), SHA-256 `af9cc6fe008f5316ec064065b26e1ecbdc727ea26820285a74b39f5f10ebdf68`; zero parks, unclaimed. Queue evidence: complete decoded candidate extent, one incoming XREF and pointer-table entry 0/13 at +0xA446. Incoming session must recheck history, CFG and game-specific ownership before claiming; ranking is not authorship proof.
+1,685 closed / zero active; 19,927 open after filters: Tier 1 = 18, Tier 2 = 18, Tier 3 = 19,891. Next ready candidate is COM_68.P +0x94CE, 172 bytes [0x94CE,0x957A), SHA-256 `cf77322349048c26567d7d4a56f9212e0a9a63e0a5a4f9d636f1d011aa2eba6b`; verify history, CFG and ownership. B5EE was interrupted and closed BLOCKED at user request; reconsider on authorized resume.
 
-## Latest canonical gates
+Full doctor passed 150 tests; explicit static gate passed with canonical ISO SHA-256 and current receipt above. Runtime remains unobserved.
 
-Final handoff validation passed: doctor --full (150 tests, 10 passes / one expected pre-commit working-tree warning / zero failures), explicit baseline gate --static, candidate-inventory check, discovery check and census check. Canonical ISO identity and current receipt SHA-256 are unchanged; both queues have zero active claims and append-only journals were untouched. Final commits and new unique full-history bundles are sealed after these checks.
+## Current session units
 
-Evidence: [reference/static-checkpoints/clean-handoff-206-b935be09-2026-12-01/evidence.json](../reference/static-checkpoints/clean-handoff-206-b935be09-2026-12-01/evidence.json). Runtime remains unobserved for later units.
+Each unit passed the static whole-disc gate; current receipt SHA-256 `2766d3570e519bf10d041f085ac49387c0f4842108e361bdc3d4fc38d30149d7`.
+
+| File | Range (end exclusive) | Bytes | Source |
+|---|---|---:|---|
+| COM_68.P | 0x4256–0x42C2 | 108 | [com-68-stream-record-init-4256](../src/units/com_68_stream_record_init_4256.asm) |
+| COM_68.P | 0x23DC–0x244E | 114 | [com-68-stream-transition-23dc](../src/units/com_68_stream_transition_23dc.asm) |
+| COM_68.P | 0x2E14–0x2E86 | 114 | [com-68-grid-record-init-2e14](../src/units/com_68_grid_record_init_2e14.asm) |
+| COM_68.P | 0x9FC6–0xA03A | 116 | [com-68-linked-record-init-9fc6](../src/units/com_68_linked_record_init_9fc6.asm) |
+| COM_68.P | 0xA144–0xA1BA | 118 | [com-68-selected-linked-record-init-a144](../src/units/com_68_selected_linked_record_init_a144.asm) |
+| COM_68.P | 0x8F1E–0x8F96 | 120 | [com-68-record-stream-select-8f1e](../src/units/com_68_record_stream_select_8f1e.asm) |
+| COM_68.P | 0x83E2–0x845E | 124 | [com-68-grid-stream-init-83e2](../src/units/com_68_grid_stream_init_83e2.asm) |
+| COM_68.P | 0x76FA–0x777C | 130 | [com-68-selected-list-input-76fa](../src/units/com_68_selected_list_input_76fa.asm) |
+| COM_68.P | 0x77FC–0x787E | 130 | [com-68-counted-list-input-77fc](../src/units/com_68_counted_list_input_77fc.asm) |
+| COM_68.P | 0x8D74–0x8DF6 | 130 | [com-68-grid-coordinate-run-8d74](../src/units/com_68_grid_coordinate_run_8d74.asm) |
+| COM_68.P | 0x8958–0x89EC | 148 | [com-68-stream-record-state-8958](../src/units/com_68_stream_record_state_8958.asm) |

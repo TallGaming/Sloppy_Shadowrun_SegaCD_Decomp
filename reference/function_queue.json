@@ -1511,6 +1511,13 @@
       "file": "COM_68.P",
       "start": "0x8d74",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x89ec",
+      "evidence": "src/units/com_68_stream_record_state_8958.asm",
+      "file": "COM_68.P",
+      "start": "0x8958",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -2074,8 +2081,8 @@
       "files": 44,
       "function_entries": 21479,
       "merged_existing_candidates": 854,
-      "new_queue_candidates": 20420,
-      "skipped_accepted_overlap": 205
+      "new_queue_candidates": 20419,
+      "skipped_accepted_overlap": 206
     },
     "indexed_dispatch_sites": [],
     "new_gap_candidates": 9,
@@ -4081,7 +4088,7 @@
       }
     ],
     "schema_version": 1,
-    "validated_pointer_targets": 6024
+    "validated_pointer_targets": 6023
   },
   "limitations": [
     "Discovery v6 code-gap candidates require explicit incoming direct-call XREFs or validated pointer/jump-table roots and must not overlap any Ghidra function body",
@@ -331588,27 +331595,6 @@
       },
       "kind": "ghidra_function",
       "offset": "0x875A",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0x8958,0x89EC); incoming XREFs=0; switch/jump-table reach=yes; heuristic discovery only, verify CFG boundary and ownership",
-        "validated 32-bit runtime pointer table COM_68.P:[0xA446,0xA47A) entry 11/13; target CFG [0x8958,0x89EC)"
-      ],
-      "file": "COM_68.P",
-      "first_instruction": "clr.b",
-      "ghidra": {
-        "file_end": "0x89EC",
-        "function_name": "FUN_00ff8958",
-        "incoming_xref_count": 0,
-        "reached_via_switch_or_jump_table": true,
-        "switch_or_jump_table_evidence": [
-          "pointer_table_file_offset=0xA472"
-        ]
-      },
-      "kind": "ghidra_function",
-      "offset": "0x8958",
       "ownership": "unknown",
       "priority": 60
     },

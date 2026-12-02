@@ -39410,6 +39410,37 @@
       "toolchain": "vasm-1.9a-m68000-no-opt",
       "worker_authorization": "2026-12-01 current continuous matching task"
     },
+    "COM_68.P:[0x8958,extent-pending)": {
+      "approach": "Review CFG and ownership then exact assembly and static gate",
+      "at": "2026-12-01T20:34:47-05:00",
+      "attempt_id": "20261201-com68-8958-continuous-01",
+      "baseline_receipt_sha256": "7588caa4c9132b46ad89154c89b8abb0a66bfebc5415c0c577a67d5058ef810a",
+      "canonical_target_sha256": "ed4931c6994d9c96596a3f60696367bdf03d698a3247888fec12eecb0779be97",
+      "claimed_at": "2026-12-01T20:33:57-05:00",
+      "dedup_key": "8c73b424d441055f16563bb981ac04c37cd9c4aabbbe662e49925513612fa2fb",
+      "event": "CLOSE",
+      "evidence": "148-byte CFG; stream-dispatched record lifecycle supports inferred game ownership; exact static ISO gate",
+      "evidence_digest": "ed4931c6994d9c96596a3f60696367bdf03d698a3247888fec12eecb0779be97",
+      "function_id": "COM_68.P:[0x8958,extent-pending)",
+      "hypothesis": "com68-8958-ownership-cfg-v1",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "unexposed",
+        "model": "GPT-6 Codex current session exact ID unexposed"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "2766d3570e519bf10d041f085ac49387c0f4842108e361bdc3d4fc38d30149d7",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm-1.9a-m68000-no-opt",
+      "worker_authorization": "2026-12-01 current continuous matching task"
+    },
     "COM_68.P:[0x8A48,extent-pending)": {
       "approach": "Review exact CFG, decoded callers and game-specific record/state flow; author commented 68000 assembly only after eligibility review; pinned vasm exact component comparison and canonical static ISO gate.",
       "at": "2026-12-01T19:37:46-05:00",
@@ -40225,6 +40256,35 @@
       },
       "toolchain": "Ghidra 12.2 schema-2; Capstone 5.0.7 M68000; vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt",
       "worker_authorization": "2026-12-01 user authorizes current session model for 15 new Tier-1/Tier-2 matches; checkpoint every 5 matches or 10 blocked/dedup closures; retain attempt caps"
+    },
+    "COM_68.P:[0xB5EE,extent-pending)": {
+      "approach": "Review CFG and ownership then exact assembly and static gate",
+      "at": "2026-12-01T20:35:41-05:00",
+      "attempt_id": "20261201-com68-b5ee-continuous-01",
+      "canonical_target_sha256": "72cd6b648a42ef85dfb2b18fd3720fa0386e8f1016a0afd87d481a27a2e29c50",
+      "claimed_at": "2026-12-01T20:35:17-05:00",
+      "dedup_key": "d0cc0183edc43a9e848c030857de3ef33e880bf35681b1f1a3c001dbe6528d9e",
+      "event": "CLOSE",
+      "evidence": "User requested stop before ownership review or source attempt; retry after authorized resume with complete CFG and ownership evidence",
+      "evidence_digest": "72cd6b648a42ef85dfb2b18fd3720fa0386e8f1016a0afd87d481a27a2e29c50",
+      "function_id": "COM_68.P:[0xB5EE,extent-pending)",
+      "hypothesis": "com68-b5ee-ownership-cfg-v1",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "unexposed",
+        "model": "GPT-6 Codex current session exact ID unexposed"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_sha256": "2766d3570e519bf10d041f085ac49387c0f4842108e361bdc3d4fc38d30149d7",
+      "result": "BLOCKED",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm-1.9a-m68000-no-opt",
+      "worker_authorization": "2026-12-01 current continuous matching task"
     },
     "COM_68.P:[0xD60,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
