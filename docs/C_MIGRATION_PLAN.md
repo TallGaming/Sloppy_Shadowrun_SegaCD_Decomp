@@ -1,4 +1,5 @@
 # C decompilation audit and migration plan
+**User direction update — 2026-12-02:** the matching-C/readable-assembly recommendations below are historical audit context. The active project direction is original-binary static recompilation for a native N64 port. Assembly matching is paused; follow [CODE_MAP_BRIEF.md](CODE_MAP_BRIEF.md). No compiler-origin inference is needed to authorize code mapping.
 
 **Status: AUDIT COMPLETE; MIGRATION NOT RECOMMENDED. Plan revision 1, dated 2026-12-02.** This read-only audit changed no source, manifest, queue, or bundle. It asks whether the project should move from matching assembly to a matching C decompilation, and how. The evidence below shows that the shipped game code was **not produced by a C compiler**. A matching C decompilation in the N64, PS1, or GBA sense has no original compiler to calibrate against. The plan therefore puts a falsification gate (Phase 1) before any C investment and recommends a readable-assembly track as the default outcome.
 

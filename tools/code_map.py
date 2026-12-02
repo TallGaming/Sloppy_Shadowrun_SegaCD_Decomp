@@ -266,6 +266,9 @@ def build(root=ROOT, stage='f'):
                 if base <= value < base + len(blob):
                     lea_refs[value - base].append(source_offset)
         baseline['unrooted_entries'] += sum(e not in direct_calls and e not in literal_roots for e in entries)
+        for offset, entry in entries.items():
+            entry['baseline_no_call_or_literal_pointer'] = offset not in direct_calls and offset not in literal_roots
+            entry['starts_with_movem_stack_pop'] = offset in coroutine
         for label, refs in (('move', move_refs), ('lea', lea_refs)):
             baseline[label + ('_pointer_targets' if label == 'move' else '_targets')] += len(refs)
             for target in refs:
@@ -345,6 +348,7 @@ def build(root=ROOT, stage='f'):
                     raise ValueError('maintained canonical range hash mismatch: ' + unit['id'])
                 for insn in strict_block(blob, lo, hi, base, md):
                     instructions.setdefault(insn.address - base, insn)
+                    owners.setdefault(insn.address - base, lo)
                 for offset in range(lo, hi):
                     kinds[offset], reasons[offset] = 'code', 'byte-exact maintained instruction-only unit: ' + unit['id']
                 add_entry(lo, 'function', 'byte-exact maintained unit entry: ' + unit['id'])
@@ -360,6 +364,9 @@ def build(root=ROOT, stage='f'):
                     if kind == 'code':
                         for insn in strict_block(blob, lo, hi, base, md):
                             instructions.setdefault(insn.address - base, insn)
+                            owners.setdefault(insn.address - base, lo)
+                        if span['kind'] == 'code_local_clear_routine':
+                            add_entry(lo, 'function', 'reviewed pilot local clear routine entry')
                     for offset in range(lo, hi):
                         kinds[offset], reasons[offset] = kind, 'manifest reviewed pilot typed span: ' + span['kind']
                 add_entry(pilot['start'], 'function', 'manifest pilot entry and byte-exact typed source')
@@ -373,6 +380,20 @@ def build(root=ROOT, stage='f'):
                 for insn in stub:
                     instructions.setdefault(insn.address - base, insn)
                 add_entry(42, 'overlay_entry', 'copy stub terminal JMP to FF002A; final overlay base documented in LAYOUT.md')
+                size_offset = file_target(stub[0], base)
+                if size_offset is not None and 0 <= size_offset <= len(blob) - 8:
+                    size_insns = list(md.disasm(blob[size_offset:size_offset + 8], base + size_offset))
+                    if (len(size_insns) == 2 and size_insns[0].mnemonic == 'move.l'
+                            and size_insns[0].operands[0].type == M68K_OP_IMM
+                            and size_insns[0].op_str.endswith(', d0') and size_insns[1].mnemonic == 'rts'
+                            and sum(i.size for i in size_insns) == 8
+                            and 0 < size_insns[0].operands[0].imm <= len(blob)):
+                        for insn in size_insns:
+                            instructions.setdefault(insn.address - base, insn)
+                            owners.setdefault(insn.address - base, size_offset)
+                        for offset in range(size_offset, size_offset + 8):
+                            kinds[offset], reasons[offset] = 'code', 'copy stub BRA/JSR target verified as MOVE.L #copy_length,D0; RTS'
+                        add_entry(size_offset, 'function', 'verified copy-length routine targeted by both header BRA and JSR')
             # Exact null-terminated names from the actual ISO inventory, outside code.
             iso_names = {x['filename'] for x in read_json(root / INPUTS[0])['files']}
             for match in re.finditer(rb'[A-Z0-9_][A-Z0-9_.; -]{5,63}\x00', blob):
@@ -421,6 +442,62 @@ def build(root=ROOT, stage='f'):
                     entries[off].update(root_status='UNRESOLVED', exportable=False,
                         unresolved_reason='Catalog/source entry conflicts with reviewed typed data',
                         retry_trigger='Reconcile exact body/typed data boundary before exporting this PC')
+            # Re-enumerate after source reconciliation: the baseline site counts
+            # deliberately excluded instructions outside exported bodies.
+            expanded = [instructions[o] for o in sorted(instructions)]
+            indirect = []
+            for pos, insn in enumerate(expanded):
+                if insn.mnemonic.split('.')[0] not in ('jmp', 'jsr') or file_target(insn, base) is not None:
+                    continue
+                targets, table, reason = resolve_indirect(expanded, pos, blob, base)
+                if targets and any(target - base not in instructions for target in targets):
+                    reason = 'UNRESOLVED: expression is bounded but at least one target lacks a verified instruction boundary'
+                site = dict(site=insn.address, file_offset=insn.address - base,
+                    form=insn.mnemonic + ' ' + insn.op_str, targets=targets,
+                    status='RESOLVED' if targets and reason is None else 'UNRESOLVED', reason=reason,
+                    evidence=['strict mapped instruction after maintained-source/typed-data reconciliation'],
+                    backward_slice_window=slice_window(expanded, pos),
+                    retry_trigger=None if targets and reason is None else 'Supply dominating index bounds/table base, verified target CFG, or a register/record producer trace')
+                if table:
+                    site['table_range'] = list(table)
+                    lo, hi = table
+                    if all(k == 'unknown' for k in kinds[lo:hi]):
+                        for offset in range(lo, hi):
+                            kinds[offset], reasons[offset] = 'pointer_table', f'bounded table consumed at {insn.address:#x}'
+                indirect.append(site)
+                if site['status'] == 'RESOLVED':
+                    for target in targets:
+                        add_entry(target - base, 'indirect_target', f'bounded static target from {insn.address:#x}')
+            # Bind each reviewed pointer-table slot to its known instruction
+            # target, without pretending that an index domain has been proven.
+            if name == pilot['file']:
+                for span in pilot['spans']:
+                    if span['kind'] == 'relocated_pointer_table':
+                        for slot in range(span['start'], span['end_exclusive'], 4):
+                            target = int.from_bytes(blob[slot:slot + 4], 'big') - base
+                            add_entry(target, 'table_target', f'reviewed pilot runtime-pointer slot file+0x{slot:X}')
+            for offset, insn in sorted(instructions.items()):
+                mnemonic = insn.mnemonic.split('.')[0]
+                if mnemonic not in ('bsr', 'jsr', 'jmp') and not mnemonic.startswith(('b', 'db')):
+                    continue
+                if mnemonic in ('btst', 'bset', 'bclr', 'bchg'):
+                    continue
+                target = file_target(insn, base)
+                if target is None or not 0 <= target < len(blob) or target & 1:
+                    continue
+                refs = direct_calls if mnemonic in ('bsr', 'jsr') else branches
+                if offset not in refs[target]:
+                    refs[target].append(offset)
+                if (refs is branches and target in instructions
+                        and owners.get(target) != owners.get(offset)):
+                    add_entry(target, 'branch_in', f'decoded incoming branch from another unit at file+0x{offset:X}')
+            for entry in entries.values():
+                offset = entry['file_offset']
+                if entry['root_status'] == 'UNSUPPORTED' and (offset in direct_calls or offset in branches):
+                    entry.update(root_status='SUPPORTED_STATIC')
+                    entry['evidence'].append('incoming control flow from additional byte-exact maintained code')
+                    entry.pop('unresolved_reason', None)
+                    entry.pop('retry_trigger', None)
         regions = partitions(kinds, reasons)
         for region in regions:
             if region['kind'] == 'unknown':
@@ -440,11 +517,32 @@ def build(root=ROOT, stage='f'):
                     if pointer['form'] == 'move_immediate' and pointer['baseline_class'] == 'outside_body':
                         add_entry(target, 'resume_point', 'literal stored PC now supported by maintained-source instruction boundary')
         mapped_keys.update((cpu, base + off, bytes(insn.bytes)) for off, insn in instructions.items())
+        unresolved_direct = []
+        for role, refs in (('call', direct_calls), ('branch', branches)):
+            for target, sites in sorted(refs.items()):
+                if target not in instructions:
+                    unresolved_direct.append(dict(pc=base + target, role=role, sites=sorted(set(base + o for o in sites)),
+                        status='UNRESOLVED', reason='Decoded control transfer does not land on a verified instruction boundary after typed-source reconciliation',
+                        retry_trigger='Reconcile the target CFG/code-data boundary with canonical bytes before adding an executable entry'))
+        external_sites = []
+        for offset, insn in sorted(instructions.items()):
+            mnemonic = insn.mnemonic.split('.')[0]
+            if mnemonic not in ('bsr', 'jsr', 'jmp') and not mnemonic.startswith(('b', 'db')):
+                continue
+            if mnemonic in ('btst', 'bset', 'bclr', 'bchg'):
+                continue
+            target = file_target(insn, base)
+            if target is not None and not 0 <= target < len(blob):
+                external_sites.append(dict(site=base + offset, target_pc=(base + target) & 0xffffff,
+                    form=insn.mnemonic + ' ' + insn.op_str, status='UNRESOLVED_EXTERNAL_IMAGE',
+                    reason='Direct target is outside this program image; BIOS/boot/other-image association is not implied',
+                    retry_trigger='Bind the target CPU/address to an owned BIOS/boot/load image in the recompiler recipe'))
         images.append(dict(file=name, cpu=cpu, load_base=base, sha256=sha(blob), length=len(blob),
             mapping_evidence=['LAYOUT.md: copy stub to FF0000' if base == 0xff0000 else 'LAYOUT.md: Sub-CPU PRG load at 010000'],
             entries=sorted(entries.values(), key=lambda e: e['pc']), regions=regions,
             catalog_instruction_offsets_reclassified_by_typed_source=conflicts,
             indirect_sites=indirect, pointer_targets=pointers,
+            unresolved_direct_targets=unresolved_direct, external_control_sites=external_sites,
             instruction_starts=sorted(base + o for o in instructions),
             unsupported_entries=sum(e['root_status'] == 'UNSUPPORTED' for e in entries.values()),
             residual_unknown_bytes=kinds.count('unknown'),
@@ -468,6 +566,20 @@ def build(root=ROOT, stage='f'):
     if level >= 5:
         result['vendor_mapping'] = map_vendor(root, bindings)
         result['images'].extend(result['vendor_mapping']['images'])
+        area = read_json(root / 'reference/inventory.json')['system_area']
+        lock = read_json(root / 'config/genesis_plus_gx.lock.json')
+        local = read_json(root / 'config/local.paths.json')
+        bios = Path(local['japanese_bios']).read_bytes()
+        if sha(bios) != lock['bios_sha256']:
+            raise ValueError('owned BIOS hash mismatch while recording raw vector fields')
+        result['boot_and_bios'] = dict(system_area_header_evidence=area,
+            owned_bios=dict(sha256=sha(bios), length=len(bios),
+                initial_sp_be32=int.from_bytes(bios[:4], 'big'), reset_pc_be32=int.from_bytes(bios[4:8], 'big'),
+                evidence='raw first two big-endian longwords of hash-verified owned BIOS; media bytes never copied into repository'),
+            status='UNRESOLVED_OWNED_RECIPE_MAPPING',
+            reason='IP/SP header tuples alone do not prove runtime entry aliases/security conventions; BIOS/IP/SP generation remains the owned-input recipe scope',
+            retry_trigger='Bind the title-specific BIOS/IP/SP loader and vector derivations to canonical bytes; do not substitute raw disc offsets for PCs')
+        bindings['config/genesis_plus_gx.lock.json'] = sha((root / 'config/genesis_plus_gx.lock.json').read_bytes())
     if level >= 4:
         result['overlay_layout_families'] = layout_families(blobs, md)
     if level >= 6:
@@ -657,6 +769,8 @@ def map_traces(root, images, bindings):
                 if evidence not in entry['evidence']:
                     entry['evidence'].append(evidence)
                 entry['root_status'] = 'SUPPORTED_STATIC_AND_TRACE'
+                if pc in capture.get('entry_pcs', []) and 'overlay_entry' not in entry['kinds']:
+                    entry['kinds'].append('overlay_entry')
                 entry.pop('unresolved_reason', None)
                 entry.pop('retry_trigger', None)
             if pc not in image['instruction_starts']:
@@ -676,26 +790,45 @@ def map_traces(root, images, bindings):
     return dict(status='POSITIVE_ONLY_BOUNDED_CAPTURE', distinct_observed_instruction_keys=len(observed),
         known_instruction_key_denominator=72543, captures=len(frozen['captures']),
         observed_keys=[dict(cpu=cpu, pc=pc, instruction_bytes=raw) for cpu, pc, raw in sorted(observed)],
+        unattributed_bootstrap_pcs=sorted({pc for capture in frozen['captures'] for pc in capture.get('unattributed_bootstrap_pcs', [])}),
+        unattributed_bootstrap_pc_records=[dict(cpu='sub_68000', pc=pc, status='UNRESOLVED_IMAGE',
+            evidence=['positive low-PC hit in hash-bound Sub GX capture'],
+            reason='Observed PC is not attributed to a hash-verified BIOS/IP/SP load image',
+            retry_trigger='Bind the corresponding boot/load image bytes and runtime alias')
+            for pc in sorted({pc for capture in frozen['captures'] for pc in capture.get('unattributed_bootstrap_pcs', [])})],
+        bootstrap_retry_trigger='Bind low Sub-CPU execution bytes to IP/SP/BIOS loader images before attributing these PCs',
         limitation='Unobserved PCs remain possible. Filtered historical traces do not measure full-game coverage or establish vendor load bases.')
 
 
 def summarize(report):
-    entries, memberships, kinds, indirect = Counter(), Counter(), Counter(), Counter()
+    entries, memberships, kinds, region_bytes, indirect = Counter(), Counter(), Counter(), Counter(), Counter()
+    original_unrooted = Counter()
+    pointer_classes = defaultdict(Counter)
     unknown = {}
     for image in report['images']:
         entries.update(e['kind'] for e in image['entries'])
         memberships.update(k for e in image['entries'] for k in e['kinds'])
         kinds.update(r['kind'] for r in image['regions'])
+        for region in image['regions']:
+            region_bytes[region['kind']] += region['end'] - region['start']
+        original_unrooted.update(e['root_status'] for e in image['entries'] if e.get('baseline_no_call_or_literal_pointer'))
+        for pointer in image['pointer_targets']:
+            pointer_classes[pointer['form']][pointer['classification']] += 1
         indirect.update(s['status'] for s in image['indirect_sites'])
         unknown[image['file']] = image['residual_unknown_bytes']
     return dict(entries_by_kind={k: entries[k] for k in ('function', 'resume_point', 'table_target', 'indirect_target', 'interrupt', 'overlay_entry', 'branch_in')},
         entry_kind_memberships=dict(memberships),
         regions_by_kind={k: kinds[k] for k in ('code', 'data', 'pointer_table', 'padding', 'unknown')},
+        region_bytes_by_kind={k: region_bytes[k] for k in ('code', 'data', 'pointer_table', 'padding', 'unknown')},
         indirect_sites={k: indirect[k] for k in ('RESOLVED', 'UNRESOLVED')},
         residual_unknown_bytes_by_file=unknown, total_unknown_bytes=sum(unknown.values()),
         distinct_instruction_keys=report['baseline']['distinct_instruction_keys'],
         mapped_distinct_instruction_keys=report['mapped_distinct_instruction_keys'],
         unsupported_entries=sum(e.get('root_status') == 'UNSUPPORTED' for im in report['images'] for e in im['entries']),
+        unresolved_direct_targets=sum(len(im.get('unresolved_direct_targets', [])) for im in report['images']),
+        external_control_sites=sum(len(im.get('external_control_sites', [])) for im in report['images']),
+        original_unrooted_entry_dispositions=dict(original_unrooted),
+        pointer_target_classes={form: dict(counts) for form, counts in pointer_classes.items()},
         pointer_targets_unresolved=sum(p['classification'] == 'UNRESOLVED' for im in report['images'] for p in im['pointer_targets']))
 
 
@@ -726,6 +859,8 @@ def main():
     parser.add_argument('--summary', action='store_true')
     parser.add_argument('--import-traces', action='store_true', help='validate local pinned GX captures and freeze portable positive evidence')
     args = parser.parse_args()
+    if args.check and args.import_traces:
+        parser.error('--check is read-only and cannot be combined with --import-traces')
     if args.import_traces:
         from .code_map_runtime import collect
         evidence = collect(ROOT)
@@ -743,7 +878,7 @@ def main():
     elif not args.summary:
         for output, value in outputs.items():
             output.write_bytes(encoded(value))
-    if not args.summary:
+    if not args.summary or args.check:
         directory = ROOT / 'reference/code_map_pc_lists'
         for image in report['images']:
             if image['load_base'] is None:

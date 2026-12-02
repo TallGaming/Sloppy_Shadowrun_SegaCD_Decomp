@@ -4,6 +4,7 @@ import unittest
 import json
 from pathlib import Path
 import tempfile
+import sys
 from unittest import mock
 
 from tools import code_map as cm
@@ -70,6 +71,12 @@ class MappingPrimitives(unittest.TestCase):
             (root / 'reference/manifest.json').write_text(json.dumps({'files': [{'role': 'track_1_data', 'sha256': '1' * 64}]}))
             with self.assertRaisesRegex(ValueError, 'another canonical ISO'):
                 cm.map_traces(root, [], {})
+
+    def test_check_mode_cannot_write_imported_evidence(self):
+        with mock.patch.object(sys, 'argv', ['code_map', '--check', '--import-traces']):
+            with self.assertRaises(SystemExit) as error:
+                cm.main()
+        self.assertEqual(error.exception.code, 2)
 
 
 class CanonicalBaseline(unittest.TestCase):
@@ -138,6 +145,17 @@ class TypedSourceMapping(unittest.TestCase):
                 if region['kind'] == 'unknown':
                     self.assertEqual(region['status'], 'UNRESOLVED')
                     self.assertTrue(region['retry_trigger'])
+            for target in image['unresolved_direct_targets']:
+                self.assertTrue(target['reason'])
+                self.assertTrue(target['retry_trigger'])
+        self.assertEqual(sum(self.report['summary']['original_unrooted_entry_dispositions'].values()), 4222)
+
+    def test_copy_size_routines_are_proven_code_and_not_residual_gaps(self):
+        for family in self.report['overlay_layout_families']:
+            image = next(i for i in self.report['images'] if i['file'] == family['representative'])
+            pc = image['load_base'] + family['size_routine_file_offset']
+            self.assertIn(pc, image['instruction_starts'])
+            self.assertTrue(any(e['pc'] == pc and 'function' in e['kinds'] for e in image['entries']))
 
     def test_recipe_pc_lists_match_upstream_root_field_contract(self):
         for row in cm.exports(self.report)['images']:

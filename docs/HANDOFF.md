@@ -1,17 +1,13 @@
-# Handoff
+# Handoff — code mapping, 2026-12-02
 
-## Autonomous matching checkpoint — 2026-12-01
+Assembly matching and matching claims are paused. Native N64 static recompilation is the active direction. The 238 exact matches / 24,244 bytes remain frozen.
 
-238 authored matches: one 734-byte pilot and 237 assembly units, totaling 24,244 bytes. This autonomous run adds 21 matches / 4,764 bytes. Static gate preserves 190,404,940 non-target ISO bytes and verifies SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt `3116ee4131ebf7924ef8a7440ce62dfb52e67cf160fd3aa90a862049ad2689a7`. Ownership inferred; runtime unobserved; game-authored denominator unknown. Preserve suspected vendor and shared code.
-
-Authoritative queue: 1,721 closed identities (1,369 DEDUP_SKIPPED, 231 MATCH, 94 BLOCKED, 27 PARTIAL), 0 active claims. After filters 19,891 open: Tier 1 = 0, Tier 2 = 0, Tier 3 = 19,891. Generated inventory has 21,417 entries; historical closures are not a disjoint partition.
-
-Tier 1/2 ready candidates exhausted. Tier 3 and prior provenance blockers remain preserved; no all-game completion claim.
+The requested baseline is reproduced exactly. The current map has 73,213 distinct known-runtime instruction keys after discovery, 733,948 unknown program bytes (see generated brief for authoritative counts), vendor file-offset maps and per-image explicit PC exports. This is a partial map with explicit UNRESOLVED reasons, not a complete recipe or N64 memory-fit qualification.
 
 ## Next three priorities
 
-1. Reproduce the code-map baseline and classify literal code pointers/resume entries.
-2. Bound indirect targets, attach root evidence and partition every executable image without guessing.
-3. Map vendor load bases read-only, import positive pinned GX evidence, and export per-image PC lists with unresolved reasons.
+1. Trace/bound the 1,495 indirect sites and nine unresolved direct targets; use each site’s stored slice, reason and retry trigger. Resume stores and caller record producers need image-attributed control-flow evidence.
+2. Establish vendor execution CPU/load bases and IP/SP/BIOS loader/vector mappings. MSCDM residency at Sub PRG-RAM 0x5D000 does not establish an execution base.
+3. Type residual ranges and support the remaining catalog roots using typed resource producers and broader positive GX captures. Keep unsupported/unobserved distinctions; export only verified address coordinates.
 
-Assembly matching/claims are suspended. At most two Ares/GX instances for this chat.
+At most two Ares/GX instances for this chat; none launched during this pass. Full evidence: [brief](CODE_MAP_BRIEF.md), [ledger](code-map-2026-12-02.md), [map](../reference/code_map.json).
