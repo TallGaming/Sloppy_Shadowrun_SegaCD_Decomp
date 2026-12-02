@@ -155,6 +155,11 @@ class TypedSourceMapping(unittest.TestCase):
         self.assertGreater(self.report['mapped_distinct_instruction_keys'], 72543)
 
     def test_layout_families_and_unknowns_have_review_evidence(self):
+        for image in self.report['images']:
+            for entry in image['entries']:
+                if entry['root_status'].startswith('SUPPORTED'):
+                    self.assertNotIn('unresolved_reason', entry)
+                    self.assertNotIn('retry_trigger', entry)
         self.assertEqual({f['size_routine_file_offset'] for f in self.report['overlay_layout_families']},
                          {0x2d12, 0x2fb6, 0x34a8, 0x3a4a})
         for image in self.report['images']:

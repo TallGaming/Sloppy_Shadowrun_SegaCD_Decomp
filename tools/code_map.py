@@ -290,6 +290,8 @@ def build(root=ROOT, stage='f'):
                     evidence=[], in_ghidra=False, root_status='SUPPORTED_STATIC')
             entry = entries[offset]
             entry['root_status'] = 'SUPPORTED_STATIC'
+            entry.pop('unresolved_reason', None)
+            entry.pop('retry_trigger', None)
             if kind not in entry['kinds']:
                 entry['kinds'].append(kind)
             if evidence not in entry['evidence']:
