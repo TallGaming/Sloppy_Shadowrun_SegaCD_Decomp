@@ -10,8 +10,8 @@ Tier 1/2 ready candidates exhausted. Tier 3 and prior provenance blockers remain
 
 ## Next three priorities
 
-1. Follow the current queue disposition; continue any ready Tier-1/Tier-2 work, and preserve provenance-blocked ranges until their recorded triggers change.
-2. Verify exact CFG and game-specific ownership; preserve vendor and multi-overlay routines.
-3. Reconcile census/ownership before publishing a game-function denominator.
+1. Reproduce the code-map baseline and classify literal code pointers/resume entries.
+2. Bound indirect targets, attach root evidence and partition every executable image without guessing.
+3. Map vendor load bases read-only, import positive pinned GX evidence, and export per-image PC lists with unresolved reasons.
 
-Ares allocation: maximum four instances on this PC, at most two for this chat; the other two are reserved for another agent. This static matching run launched none.
+Assembly matching/claims are suspended. At most two Ares/GX instances for this chat.
