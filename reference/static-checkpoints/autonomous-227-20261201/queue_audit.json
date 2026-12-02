@@ -1,0 +1,44 @@
+{
+  "count": 227,
+  "total": 22116,
+  "closed": {
+    "DEDUP_SKIPPED": 1369,
+    "MATCH": 220,
+    "BLOCKED": 80,
+    "PARTIAL": 27
+  },
+  "active": 0,
+  "open_tiers": {
+    "1": 7,
+    "2": 18,
+    "3": 19891
+  },
+  "next": {
+    "evidence": [
+      "Ghidra function span [0x9956,0x9B3C); incoming XREFs=1; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
+    ],
+    "file": "COM_68.P",
+    "first_instruction": "movem.l",
+    "ghidra": {
+      "file_end": "0x9B3C",
+      "function_name": "FUN_00ff9956",
+      "incoming_xref_count": 1,
+      "reached_via_switch_or_jump_table": false,
+      "switch_or_jump_table_evidence": []
+    },
+    "kind": "ghidra_function",
+    "offset": "0x9956",
+    "ownership": "unknown",
+    "priority": 1,
+    "priority_tier": 1,
+    "candidate_sha256": "b2d7d8b6992da62e5864450ee41c3ea0238c427cd2dcbcef0cb9f261fc4e4682",
+    "candidate_length": 486,
+    "byte_occurrences": 1,
+    "byte_file_count": 1,
+    "signature_occurrences": 1,
+    "signature_file_count": 1,
+    "signature_com_file_count": 1,
+    "signature_complete": true,
+    "extent_basis": "ghidra-span-confirmed:decoded-cfg-terminators"
+  }
+}

@@ -679,3 +679,9 @@ Current 217-range static receipt SHA-256 `2766d3570e519bf10d041f085ac49387c0f484
 222 authored matches: one 734-byte pilot and 221 assembly units, totaling 20,446 bytes. This autonomous run adds 5 matches / 966 bytes. Static gate preserves 190,408,738 non-target ISO bytes and verifies SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt `6b7bd36844661d1067c6552416830b8cfaf50f927fc90eda20be5ff1c668b369`. Ownership inferred; runtime unobserved; game-authored denominator unknown. Preserve suspected vendor and shared code.
 
 Per-attempt CFG, ownership and exact-source evidence remains append-only in pre-park-2026-12-01.md. Current integrated receipt: ../reference/static-checkpoints/autonomous-222-20261201/gate_receipt.json.
+
+## Autonomous checkpoint 227 — 2026-12-01
+
+227 authored matches: one 734-byte pilot and 226 assembly units, totaling 22,116 bytes. This autonomous run adds 10 matches / 2,636 bytes. Static gate preserves 190,407,068 non-target ISO bytes and verifies SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt `b85f681e0968c3bc7fb9ecb71e295ee6830b211847c40df66628332524dcdf4c`. Ownership inferred; runtime unobserved; game-authored denominator unknown. Preserve suspected vendor and shared code.
+
+Per-attempt CFG, ownership and exact-source evidence remains append-only in pre-park-2026-12-01.md. Current integrated receipt: ../reference/static-checkpoints/autonomous-227-20261201/gate_receipt.json.

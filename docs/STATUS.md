@@ -4,19 +4,14 @@ Use [definitions](definitions.md), [matching history](MATCHING.md) and [source i
 
 ## VERIFIED
 
-Authored matching count is **222 total**; total authored coverage is 20,446 bytes.
+Authored matching count is **227 total**; total authored coverage is 22,116 bytes.
 
-222 authored matches: one 734-byte pilot and 221 assembly units, totaling 20,446 bytes. This autonomous run adds 5 matches / 966 bytes. Static gate preserves 190,408,738 non-target ISO bytes and verifies SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt `6b7bd36844661d1067c6552416830b8cfaf50f927fc90eda20be5ff1c668b369`. Ownership inferred; runtime unobserved; game-authored denominator unknown. Preserve suspected vendor and shared code.
+227 authored matches: one 734-byte pilot and 226 assembly units, totaling 22,116 bytes. This autonomous run adds 10 matches / 2,636 bytes. Static gate preserves 190,407,068 non-target ISO bytes and verifies SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt `b85f681e0968c3bc7fb9ecb71e295ee6830b211847c40df66628332524dcdf4c`. Ownership inferred; runtime unobserved; game-authored denominator unknown. Preserve suspected vendor and shared code.
 
 ## Latest fifteen enrolled units
 
 | File | Start | End exclusive | Bytes | Maintained source |
 |---|---:|---:|---:|---|
-| COM_68.P | 0x23DC | 0x244E | 114 | [com-68-stream-transition-23dc](../src/units/com_68_stream_transition_23dc.asm) |
-| COM_68.P | 0x2E14 | 0x2E86 | 114 | [com-68-grid-record-init-2e14](../src/units/com_68_grid_record_init_2e14.asm) |
-| COM_68.P | 0x9FC6 | 0xA03A | 116 | [com-68-linked-record-init-9fc6](../src/units/com_68_linked_record_init_9fc6.asm) |
-| COM_68.P | 0xA144 | 0xA1BA | 118 | [com-68-selected-linked-record-init-a144](../src/units/com_68_selected_linked_record_init_a144.asm) |
-| COM_68.P | 0x8F1E | 0x8F96 | 120 | [com-68-record-stream-select-8f1e](../src/units/com_68_record_stream_select_8f1e.asm) |
 | COM_68.P | 0x83E2 | 0x845E | 124 | [com-68-grid-stream-init-83e2](../src/units/com_68_grid_stream_init_83e2.asm) |
 | COM_68.P | 0x76FA | 0x777C | 130 | [com-68-selected-list-input-76fa](../src/units/com_68_selected_list_input_76fa.asm) |
 | COM_68.P | 0x77FC | 0x787E | 130 | [com-68-counted-list-input-77fc](../src/units/com_68_counted_list_input_77fc.asm) |
@@ -27,6 +22,11 @@ Authored matching count is **222 total**; total authored coverage is 20,446 byte
 | COM_68.P | 0x26FA | 0x27B8 | 190 | [com-68-stream-panel-record-init-26fa](../src/units/com_68_stream_panel_record_init_26fa.asm) |
 | COM_68.P | 0x9B3C | 0x9C02 | 198 | [com-68-record-view-bounds-9b3c](../src/units/com_68_record_view_bounds_9b3c.asm) |
 | COM_68.P | 0x6870 | 0x6950 | 224 | [com-68-record-vertical-step-6870](../src/units/com_68_record_vertical_step_6870.asm) |
+| COM_68.P | 0x6950 | 0x6A30 | 224 | [com-68-record-horizontal-step-6950](../src/units/com_68_record_horizontal_step_6950.asm) |
+| COM_68.P | 0x7A6A | 0x7B74 | 266 | [com-68-selected-record-panel-draw-7a6a](../src/units/com_68_selected_record_panel_draw_7a6a.asm) |
+| COM_68.P | 0x21F6 | 0x2322 | 300 | [com-68-grid-view-origin-init-21f6](../src/units/com_68_grid_view_origin_init_21f6.asm) |
+| COM_68.P | 0xB9C2 | 0xBB66 | 420 | [com-68-record-axis-step-with-rollback-b9c2](../src/units/com_68_record_axis_step_with_rollback_b9c2.asm) |
+| COM_68.P | 0x9C76 | 0x9E42 | 460 | [com-68-grid-cursor-input-9c76](../src/units/com_68_grid_cursor_input_9c76.asm) |
 
 ## OPEN
 
@@ -61,8 +61,8 @@ Game-specific ownership remains inferred. Field/helper/supplier meanings and run
 
 ## Queue and gates
 
-Authoritative queue: 1,691 closed identities (1,369 DEDUP_SKIPPED, 215 MATCH, 80 BLOCKED, 27 PARTIAL), 0 active claims. After filters 19,921 open: Tier 1 = 12, Tier 2 = 18, Tier 3 = 19,891. Generated inventory has 21,433 entries; historical closures are not a disjoint partition.
+Authoritative queue: 1,696 closed identities (1,369 DEDUP_SKIPPED, 220 MATCH, 80 BLOCKED, 27 PARTIAL), 0 active claims. After filters 19,916 open: Tier 1 = 7, Tier 2 = 18, Tier 3 = 19,891. Generated inventory has 21,428 entries; historical closures are not a disjoint partition.
 
-Next ready candidate: `COM_68.P +0x6950`, Tier 1, 224 bytes; verify dated history, CFG and game-specific ownership before authoring.
+Next ready candidate: `COM_68.P +0x9956`, Tier 1, 486 bytes; verify dated history, CFG and game-specific ownership before authoring.
 
 Per-unit explicit static gates passed. Full doctor passed 150 tests and static gate; discovery and census checks passed (dated ledger). Runtime remains unobserved.
