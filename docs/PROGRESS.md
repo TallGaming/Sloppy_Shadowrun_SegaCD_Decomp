@@ -1,3 +1,3 @@
-State: 206 authored matches / 18,128 bytes; current task +15 matches / +1168 bytes; 2 blocked; zero active claims.
-Evidence: static gate 206 ranges; ISO ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt 951863b3846d4062e09a5a4dbff1294170c97b4e856768f27fee47a1ce4041ae; authoritative attempt-event replay/effective queue parity verified.
-Next: Requested 15-match run complete; next candidate unclaimed. COM_68.P +0x4256, Tier 1, 108 bytes, SHA-256 af9cc6fe008f5316ec064065b26e1ecbdc727ea26820285a74b39f5f10ebdf68; unclaimed. Entry/CFG and ownership require review before source reconstruction. Ownership inferred; meanings/runtime unknown; denominator UNKNOWN.
+State: paused clean handoff; 206 matches = 1 pilot + 205 assembly_units; 18,128 authored bytes; 1,673 closed / 0 active; open Tier 1/2/3 = 30/18/19,891.
+Evidence: 206-range static gate; ISO ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt 951863b3846d4062e09a5a4dbff1294170c97b4e856768f27fee47a1ce4041ae; all 17 session attempts reconciled against canonical/shared journals, dated ledger and source index.
+Next: COM_68.P +0x4256, Tier 1, 108 bytes [0x4256,0x42C2), unclaimed; resume only when authorized. Ownership inferred; meanings/runtime unknown; game denominator UNKNOWN.
