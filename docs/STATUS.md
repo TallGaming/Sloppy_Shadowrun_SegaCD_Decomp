@@ -71,4 +71,4 @@ Per-unit explicit static gates passed. Full doctor passed 150 tests and static g
 
 ## Code mapping — 2026-12-02
 
-Assembly matching and claims paused. Stage b generated and verified by full doctor/static ISO gate and code-map --check. {'branch_in': 0, 'function': 21479, 'indirect_target': 0, 'interrupt': 0, 'overlay_entry': 0, 'resume_point': 236, 'table_target': 0} entries; {'RESOLVED': 0, 'UNRESOLVED': 1493} indirect sites. Full per-image unknown-byte counts and retry reasons: [code-map brief](CODE_MAP_BRIEF.md), [map](../reference/code_map.json), [ledger](code-map-2026-12-02.md). Recompiler recipe remains partial.
+Assembly matching and claims paused. Stage c generated and verified by full doctor/static ISO gate and code-map --check. {'branch_in': 1059, 'function': 21479, 'indirect_target': 0, 'interrupt': 0, 'overlay_entry': 0, 'resume_point': 236, 'table_target': 0} entries; {'RESOLVED': 0, 'UNRESOLVED': 1493} indirect sites. Full per-image unknown-byte counts and retry reasons: [code-map brief](CODE_MAP_BRIEF.md), [map](../reference/code_map.json), [ledger](code-map-2026-12-02.md). Recompiler recipe remains partial.
