@@ -1,5 +1,9 @@
 # Handoff — code mapping, 2026-12-02
 
+Public assembly continuation is documented in [ASM_HANDOFF.md](ASM_HANDOFF.md);
+[README](../README.md) explains exact-distinct versus overlay-instance scope.
+The local mapping priorities below remain separate from that contribution track.
+
 Assembly matching and matching claims are paused. Native N64 static recompilation is the active direction. The 238 exact matches / 24,244 bytes remain frozen.
 
 The requested baseline is reproduced exactly. The current map has 73,213 distinct known-runtime instruction keys after discovery, 733,948 unknown program bytes (see generated brief for authoritative counts), vendor file-offset maps and per-image explicit PC exports. This is a partial map with explicit UNRESOLVED reasons, not a complete recipe or N64 memory-fit qualification.

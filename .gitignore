@@ -28,3 +28,27 @@ Desktop.ini
 
 # Local queue lock; only the journal and claim state are portable
 /config/function_queue_state.json.lock
+
+# Public-source boundary: original media, executable extracts and private backups
+*.iso
+*.ISO
+*.wav
+*.WAV
+*.cue
+*.CUE
+*.bin
+*.BIN
+*.PRG
+*.P
+*.bundle
+*.sav
+*.state
+
+# Never publish local credentials or private keys
+.env
+.env.*
+!.env.example
+*.pem
+*.pfx
+*.p12
+.git-credentials

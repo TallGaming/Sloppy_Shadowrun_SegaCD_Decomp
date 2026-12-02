@@ -72,3 +72,14 @@ Per-unit explicit static gates passed. Full doctor passed 150 tests and static g
 ## Code mapping — 2026-12-02
 
 Assembly matching and claims paused. Stage f generated and verified by full doctor/static ISO gate and code-map --check. {'branch_in': 1059, 'function': 21563, 'indirect_target': 0, 'interrupt': 0, 'overlay_entry': 0, 'resume_point': 236, 'table_target': 0} entries; {'RESOLVED': 0, 'UNRESOLVED': 1495} indirect sites. Full per-image unknown-byte counts and retry reasons: [code-map brief](CODE_MAP_BRIEF.md), [map](../reference/code_map.json), [ledger](code-map-2026-12-02.md). Recompiler recipe remains partial.
+
+## Public assembly handoff — 2026-12-02
+
+Publication preserves all 238 authored units / 24,244 bytes and the partial
+mapping checkpoint. README now explains 3,320 exact-distinct bodies / 222 done /
+3,098 left and the shared-engine scope limit. See [ASM_HANDOFF](ASM_HANDOFF.md)
+and [publication audit](PUBLICATION.md). Full doctor (169 tests), explicit static
+ISO gate, map/export checks, queue/census checks, and six historical receipts
+passed. Census completeness and game-authored ownership remain unresolved.
+No original media, BIOS, extracted modules, raw captures, or dependency binaries
+are included. No new matching or runtime execution is claimed.

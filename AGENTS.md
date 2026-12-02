@@ -6,6 +6,14 @@ Work from the tracked repository root. The canonical workstation checkout is `D:
 
 ## Active direction — 2026-12-02
 
+Public handoff: the user requested publication of the assembly, tools, evidence
+and documentation so another contributor can continue the assembly track. Read
+[the continuation guide](docs/ASM_HANDOFF.md) and [publication scope](docs/PUBLICATION.md).
+The maintainer paths above are historical workstation locations; a contributor
+uses their own clone and local configuration. Keep one authoritative queue per
+coordinated effort. No vendor/shared authoring exception is granted by publishing.
+The publication task changes no accepted assembly or manifest ranges.
+
 Assembly matching and matching queue claims are suspended. Follow [CODE_MAP_BRIEF.md](docs/CODE_MAP_BRIEF.md) for read-only executable/code-data mapping toward a native N64 static-recompilation port. Vendor modules must be mapped, never authored. Preserve all assembly/pilot sources and manifest ranges. Record mapping work in [today’s ledger](docs/code-map-2026-12-02.md).
 
 ## Preserved assembly goal (paused)
@@ -42,6 +50,9 @@ Live summaries must remove superseded counts, receipts, gate claims and next act
 |---|---|---|---|
 | [AGENTS.md](AGENTS.md) | Session startup order, hard rules, queue loop, commands and this index. | Every session start and whenever a path, preservation rule or command is unclear. | Change standing rules only; keep checkpoint facts in live summary documents. |
 | [agent.md](agent.md) | Central project index, current match checkpoint, maintained-source table and record/tool index. | Immediately after this file and when resuming work. | Update after matches or workflow/document changes; remove old live counts and next steps while retaining ledger history. |
+| [docs/ASM_HANDOFF.md](docs/ASM_HANDOFF.md) | Public assembly continuation: setup, queue authority, boundaries, ownership, byte gates, and contribution evidence. | Before continuing matching from a new clone. | Refresh supported commands and constraints; preserve historical evidence. |
+| [docs/PUBLICATION.md](docs/PUBLICATION.md) | Public-source scope, history audit, excluded inputs, and reproduction limits. | Before publishing or redistributing the project. | Re-audit new content/history; publish only reviewed branch ancestry. |
+| [NOTICE.md](NOTICE.md) | Original-game rights boundary, unselected project license, and upstream dependency/patch notices. | Before reuse, redistribution, or adding third-party material. | Preserve attribution; do not assert rights over game/BIOS content. |
 | [README.md](README.md) | Project purpose, setup, quickstart and top-level commands. | First setup or when entry points change. | Update setup, commands or high-level verified state; remove obsolete instructions. |
 | [docs/definitions.md](docs/definitions.md) | Match outcomes, worker rules, budgets, parks, ranking, dedupe and decision history. | Before every new claim, retry or queue-result interpretation. | Record approved rules/assumptions with dates; retain history and mark superseded rules. |
 | [docs/HANDOFF.md](docs/HANDOFF.md) | Current checkpoint, discovery state, constraints and next three priorities. | Before candidate selection or a session handoff. | Refresh after matches, material queue/tool changes or blockers; replace stale counts, receipts and priorities. |

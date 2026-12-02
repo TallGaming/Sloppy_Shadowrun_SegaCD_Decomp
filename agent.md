@@ -8,6 +8,12 @@ For the game-function total and coverage denominator, follow the [function censu
 
 ## Active direction — 2026-12-02
 
+Public continuation: [README](README.md) explains the true catalog scope;
+[ASM_HANDOFF](docs/ASM_HANDOFF.md) documents how another contributor can continue
+matching from their own clone. Maintainer-local pause and path records below
+remain historical context. Publication grants no new vendor/shared authoring
+exception and changes no accepted source or manifest ranges.
+
 Assembly matching and matching queue claims are suspended. Follow [CODE_MAP_BRIEF.md](docs/CODE_MAP_BRIEF.md) for read-only executable/code-data mapping toward a native N64 static-recompilation port. Vendor modules must be mapped, never authored. Preserve all assembly/pilot sources and manifest ranges. Record mapping work in [today’s ledger](docs/code-map-2026-12-02.md).
 
 ## Current matching checkpoint
@@ -270,6 +276,9 @@ The [2026-11-27 ledger](docs/pre-park-2026-11-27.md) records the attempts, the `
 |---|---|---|---|
 | [AGENTS.md](AGENTS.md) | Session entry point, hard rules, canonical/shared paths, startup order, queue loop, and supported commands. | At the start of every session and before any action whose path, gate, or preservation rule is unclear. | A hard rule, path, command, or required session procedure changes; keep this separate from the live checkpoint. |
 | [agent.md](agent.md) | This central index, live match checkpoint, maintained-source list, and links to procedures and records. | Immediately after AGENTS.md and whenever resuming the project. | Every accepted match, document/procedure addition, or checkpoint; remove superseded live counts and next actions while preserving history in ledgers. |
+| [docs/ASM_HANDOFF.md](docs/ASM_HANDOFF.md) | Public assembly continuation: setup, queue authority, boundaries, ownership, byte gates, and contribution evidence. | Before continuing matching from a new clone. | Refresh supported commands and constraints; preserve historical evidence. |
+| [docs/PUBLICATION.md](docs/PUBLICATION.md) | Public-source scope, history audit, excluded inputs, and reproduction limits. | Before publishing or redistributing the project. | Re-audit new content/history; publish only reviewed branch ancestry. |
+| [NOTICE.md](NOTICE.md) | Original-game rights boundary, unselected project license, and upstream dependency/patch notices. | Before reuse, redistribution, or adding third-party material. | Preserve attribution; do not assert rights over game/BIOS content. |
 | [README.md](README.md) | Human overview, setup and quickstart, verified project state, and command entry points. | First-time setup or when the project entry point changes. | Setup, supported launch commands, or high-level verified state changes; remove obsolete quickstart steps. |
 | [docs/definitions.md](docs/definitions.md) | Authoritative match outcomes, worker authorization, budgets, park counts, queue ranking, dedup rules, checkpoint cadence, and decision history. | Before every new matching claim, retry, or interpretation of a queue result. | A user-directed rule, approved revision, or explicitly adopted assumption changes; retain dated decision history. |
 | [docs/HANDOFF.md](docs/HANDOFF.md) | Current checkpoint, exact next three tasks, fixed paths, discovery state, and active constraints. | Before selecting the next function or handing work across sessions. | Every match, five substantive reviews, queue/candidate change, or material blocker/path change; replace superseded priorities and figures. |
