@@ -4,19 +4,14 @@ Use [definitions](definitions.md), [matching history](MATCHING.md) and [source i
 
 ## VERIFIED
 
-Authored matching count is **227 total**; total authored coverage is 22,116 bytes.
+Authored matching count is **232 total**; total authored coverage is 23,784 bytes.
 
-227 authored matches: one 734-byte pilot and 226 assembly units, totaling 22,116 bytes. This autonomous run adds 10 matches / 2,636 bytes. Static gate preserves 190,407,068 non-target ISO bytes and verifies SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt `b85f681e0968c3bc7fb9ecb71e295ee6830b211847c40df66628332524dcdf4c`. Ownership inferred; runtime unobserved; game-authored denominator unknown. Preserve suspected vendor and shared code.
+232 authored matches: one 734-byte pilot and 231 assembly units, totaling 23,784 bytes. This autonomous run adds 15 matches / 4,304 bytes. Static gate preserves 190,405,400 non-target ISO bytes and verifies SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt `8ab98114cf329131aa11696a894f895263401acb266feb25853731a8b61d4866`. Ownership inferred; runtime unobserved; game-authored denominator unknown. Preserve suspected vendor and shared code.
 
 ## Latest fifteen enrolled units
 
 | File | Start | End exclusive | Bytes | Maintained source |
 |---|---:|---:|---:|---|
-| COM_68.P | 0x83E2 | 0x845E | 124 | [com-68-grid-stream-init-83e2](../src/units/com_68_grid_stream_init_83e2.asm) |
-| COM_68.P | 0x76FA | 0x777C | 130 | [com-68-selected-list-input-76fa](../src/units/com_68_selected_list_input_76fa.asm) |
-| COM_68.P | 0x77FC | 0x787E | 130 | [com-68-counted-list-input-77fc](../src/units/com_68_counted_list_input_77fc.asm) |
-| COM_68.P | 0x8D74 | 0x8DF6 | 130 | [com-68-grid-coordinate-run-8d74](../src/units/com_68_grid_coordinate_run_8d74.asm) |
-| COM_68.P | 0x8958 | 0x89EC | 148 | [com-68-stream-record-state-8958](../src/units/com_68_stream_record_state_8958.asm) |
 | COM_68.P | 0x94CE | 0x957A | 172 | [com-68-record-callback-paths-94ce](../src/units/com_68_record_callback_paths_94ce.asm) |
 | COM_68.P | 0x8DF6 | 0x8EAC | 182 | [com-68-grid-cell-record-selection-8df6](../src/units/com_68_grid_cell_record_selection_8df6.asm) |
 | COM_68.P | 0x26FA | 0x27B8 | 190 | [com-68-stream-panel-record-init-26fa](../src/units/com_68_stream_panel_record_init_26fa.asm) |
@@ -27,8 +22,15 @@ Authored matching count is **227 total**; total authored coverage is 22,116 byte
 | COM_68.P | 0x21F6 | 0x2322 | 300 | [com-68-grid-view-origin-init-21f6](../src/units/com_68_grid_view_origin_init_21f6.asm) |
 | COM_68.P | 0xB9C2 | 0xBB66 | 420 | [com-68-record-axis-step-with-rollback-b9c2](../src/units/com_68_record_axis_step_with_rollback_b9c2.asm) |
 | COM_68.P | 0x9C76 | 0x9E42 | 460 | [com-68-grid-cursor-input-9c76](../src/units/com_68_grid_cursor_input_9c76.asm) |
+| COM_68.P | 0x9956 | 0x9B3C | 486 | [com-68-grid-cursor-live-or-stream-9956](../src/units/com_68_grid_cursor_live_or_stream_9956.asm) |
+| COM_68.P | 0x2B80 | 0x2D6A | 490 | [com-68-grid-scene-stream-setup-2b80](../src/units/com_68_grid_scene_stream_setup_2b80.asm) |
+| COM_68.P | 0x95E2 | 0x9864 | 642 | [com-68-record-directional-input-95e2](../src/units/com_68_record_directional_input_95e2.asm) |
+| SRUN_A.P | 0xAE7A | 0xAE92 | 24 | [srun-a-selection-row-buffer-reset-ae7a](../src/units/srun_a_selection_row_buffer_reset_ae7a.asm) |
+| SRUN_A.P | 0x7D64 | 0x7D7E | 26 | [srun-a-selection-marker-setup-7d64](../src/units/srun_a_selection_marker_setup_7d64.asm) |
 
 ## OPEN
+
+- COM_70.P +0xA582, COM_71.P +0xA50A, COM_72.P +0xA51E and COM_73.P +0xA51A remain BLOCKED at zero parks: reviewed generic callback/timer/animation interfaces lack distinguishing game-specific producer or attributable supplier boundaries. Preserve wrappers and helpers; retry triggers are in STUCK.md and the dated ledger.
 
 - COM_68.P +0x2604 is BLOCKED at zero parks for suspected shared-template provenance; see STUCK.md and dated ledger for the comparison and observable retry trigger.
 
@@ -61,8 +63,8 @@ Game-specific ownership remains inferred. Field/helper/supplier meanings and run
 
 ## Queue and gates
 
-Authoritative queue: 1,696 closed identities (1,369 DEDUP_SKIPPED, 220 MATCH, 80 BLOCKED, 27 PARTIAL), 0 active claims. After filters 19,916 open: Tier 1 = 7, Tier 2 = 18, Tier 3 = 19,891. Generated inventory has 21,428 entries; historical closures are not a disjoint partition.
+Authoritative queue: 1,705 closed identities (1,369 DEDUP_SKIPPED, 225 MATCH, 84 BLOCKED, 27 PARTIAL), 0 active claims. After filters 19,907 open: Tier 1 = 0, Tier 2 = 16, Tier 3 = 19,891. Generated inventory has 21,423 entries; historical closures are not a disjoint partition.
 
-Next ready candidate: `COM_68.P +0x9956`, Tier 1, 486 bytes; verify dated history, CFG and game-specific ownership before authoring.
+Next ready candidate: `SRUN_A.P +0x7D7E`, Tier 2, 26 bytes; verify dated history, CFG and game-specific ownership before authoring.
 
 Per-unit explicit static gates passed. Full doctor passed 150 tests and static gate; discovery and census checks passed (dated ledger). Runtime remains unobserved.

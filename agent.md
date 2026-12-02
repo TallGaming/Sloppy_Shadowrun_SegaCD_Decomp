@@ -8,16 +8,21 @@ For the game-function total and coverage denominator, follow the [function censu
 
 ## Current matching checkpoint
 
-227 authored matches: one 734-byte pilot and 226 assembly units, totaling 22,116 bytes. This autonomous run adds 10 matches / 2,636 bytes. Static gate preserves 190,407,068 non-target ISO bytes and verifies SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt `b85f681e0968c3bc7fb9ecb71e295ee6830b211847c40df66628332524dcdf4c`. Ownership inferred; runtime unobserved; game-authored denominator unknown. Preserve suspected vendor and shared code.
+232 authored matches: one 734-byte pilot and 231 assembly units, totaling 23,784 bytes. This autonomous run adds 15 matches / 4,304 bytes. Static gate preserves 190,405,400 non-target ISO bytes and verifies SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt `8ab98114cf329131aa11696a894f895263401acb266feb25853731a8b61d4866`. Ownership inferred; runtime unobserved; game-authored denominator unknown. Preserve suspected vendor and shared code.
 
-Authoritative queue: 1,696 closed identities (1,369 DEDUP_SKIPPED, 220 MATCH, 80 BLOCKED, 27 PARTIAL), 0 active claims. After filters 19,916 open: Tier 1 = 7, Tier 2 = 18, Tier 3 = 19,891. Generated inventory has 21,428 entries; historical closures are not a disjoint partition.
+Authoritative queue: 1,705 closed identities (1,369 DEDUP_SKIPPED, 225 MATCH, 84 BLOCKED, 27 PARTIAL), 0 active claims. After filters 19,907 open: Tier 1 = 0, Tier 2 = 16, Tier 3 = 19,891. Generated inventory has 21,423 entries; historical closures are not a disjoint partition.
 
-Next ready candidate: `COM_68.P +0x9956`, Tier 1, 486 bytes; verify dated history, CFG and game-specific ownership before authoring.
+Next ready candidate: `SRUN_A.P +0x7D7E`, Tier 2, 26 bytes; verify dated history, CFG and game-specific ownership before authoring.
 
 ## Verified functions since the pilot
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | SRUN_A.P +0x7D64 | 26 | [srun-a-selection-marker-setup-7d64](src/units/srun_a_selection_marker_setup_7d64.asm) |
+| main 68000 | SRUN_A.P +0xAE7A | 24 | [srun-a-selection-row-buffer-reset-ae7a](src/units/srun_a_selection_row_buffer_reset_ae7a.asm) |
+| main 68000 | COM_68.P +0x95E2 | 642 | [com-68-record-directional-input-95e2](src/units/com_68_record_directional_input_95e2.asm) |
+| main 68000 | COM_68.P +0x2B80 | 490 | [com-68-grid-scene-stream-setup-2b80](src/units/com_68_grid_scene_stream_setup_2b80.asm) |
+| main 68000 | COM_68.P +0x9956 | 486 | [com-68-grid-cursor-live-or-stream-9956](src/units/com_68_grid_cursor_live_or_stream_9956.asm) |
 | main 68000 | COM_68.P +0x9C76 | 460 | [com-68-grid-cursor-input-9c76](src/units/com_68_grid_cursor_input_9c76.asm) |
 | main 68000 | COM_68.P +0xB9C2 | 420 | [com-68-record-axis-step-with-rollback-b9c2](src/units/com_68_record_axis_step_with_rollback_b9c2.asm) |
 | main 68000 | COM_68.P +0x21F6 | 300 | [com-68-grid-view-origin-init-21f6](src/units/com_68_grid_view_origin_init_21f6.asm) |
