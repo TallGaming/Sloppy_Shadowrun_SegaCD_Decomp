@@ -4,17 +4,11 @@ Use [definitions](definitions.md), [matching history](MATCHING.md) and [source i
 
 ## VERIFIED
 
-Authored matching count is **206 total**; total authored coverage is 18,128 bytes.
+Authored matching count is **211 total**; total authored coverage is 18,698 bytes.
 
-206 authored matches = one 734-byte historical pilot + 205 enrolled assembly_units (17,394 bytes), totaling 18,128 authored bytes. The current static gate covers all 206 ranges and preserves 190,411,056 non-target ISO bytes; canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Current `build/disc/static/gate_receipt.json` SHA-256 `951863b3846d4062e09a5a4dbff1294170c97b4e856768f27fee47a1ce4041ae`.
+211 authored matches: one 734-byte pilot and 210 assembly units, totaling 18,698 bytes. Five new COM_68.P units add 570 bytes. Static gate preserves 190,410,486 non-target ISO bytes and verifies SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt `65ba48815a1163102944fb0ed8654cd8dc153273f387bfe5228b98c2643adb41`. Ownership inferred; runtime unobserved; game-authored denominator unknown. Preserve suspected vendor and shared code.
 
-Authoritative shared and canonical queue state agree: 1,673 closed identities (1,369 DEDUP_SKIPPED, 199 MATCH, 78 BLOCKED, 27 PARTIAL), zero active claims. Open after queue-next filters: 19,939 candidates — Tier 1 = 30, Tier 2 = 18, Tier 3 = 19,891. The generated inventory has 21,449 entries; historical closed identities are not a disjoint partition of that inventory. Six earliest post-pilot units predate queue claims.
-
-Post-pilot coverage: COM_22.P: 2 units / 200 bytes; COM_30.P: 1 units / 36 bytes; COM_31.P: 2 units / 112 bytes; COM_32.P: 2 units / 88 bytes; COM_33.P: 1 units / 48 bytes; COM_34.P: 2 units / 152 bytes; COM_41.P: 1 units / 72 bytes; COM_50.P: 1 units / 50 bytes; COM_51.P: 1 units / 48 bytes; COM_61.P: 2 units / 118 bytes; COM_65.P: 1 units / 82 bytes; COM_67.P: 1 units / 64 bytes; COM_68.P: 27 units / 2,060 bytes; SRUN_A.P: 90 units / 6,966 bytes; SRUN_M.PRG: 26 units / 3,104 bytes; SRUN_S.PRG: 22 units / 2,204 bytes; SRUN_X.P: 23 units / 1,990 bytes. The separate pilot contributes 734 bytes.
-
-Inventory: 1,211 regular ISO files; 46 hash-verified executable-bearing comparison files (44 game candidates, two suspected vendor modules). Discovery v6: 222 pointer tables, 6,034 validated pointer targets, 70 new pointer candidates and 9 code-gap candidates. The strict census remains 21,479 entries and 3,320 exact-body groups; these are not a game-authored denominator.
-
-Matching and queue expansion are paused by the user. The completed run added 15 Tier 1 COM_68.P matches / 1,168 bytes and two provenance BLOCKED closures, with no added parks. All 17 attempts have exact START/CLOSE ledger and journal parity; no new attempt was opened for this handoff.
+See the dated ledger for per-unit evidence and the current queue for remaining candidates.
 
 ## Latest fifteen enrolled units
 

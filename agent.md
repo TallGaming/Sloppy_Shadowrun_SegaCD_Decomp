@@ -8,20 +8,19 @@ For the game-function total and coverage denominator, follow the [function censu
 
 ## Current matching checkpoint
 
-206 authored matches = one 734-byte historical pilot + 205 enrolled assembly_units (17,394 bytes), totaling 18,128 authored bytes. The current static gate covers all 206 ranges and preserves 190,411,056 non-target ISO bytes; canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Current `build/disc/static/gate_receipt.json` SHA-256 `951863b3846d4062e09a5a4dbff1294170c97b4e856768f27fee47a1ce4041ae`.
+211 authored matches: one 734-byte pilot and 210 assembly units, totaling 18,698 bytes. Five new COM_68.P units add 570 bytes. Static gate preserves 190,410,486 non-target ISO bytes and verifies SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt `65ba48815a1163102944fb0ed8654cd8dc153273f387bfe5228b98c2643adb41`. Ownership inferred; runtime unobserved; game-authored denominator unknown. Preserve suspected vendor and shared code.
 
-Authoritative shared and canonical queue state agree: 1,673 closed identities (1,369 DEDUP_SKIPPED, 199 MATCH, 78 BLOCKED, 27 PARTIAL), zero active claims. Open after queue-next filters: 19,939 candidates — Tier 1 = 30, Tier 2 = 18, Tier 3 = 19,891. The generated inventory has 21,449 entries; historical closed identities are not a disjoint partition of that inventory. Six earliest post-pilot units predate queue claims.
-
-Matching and queue expansion are paused by the user. The completed run added 15 Tier 1 COM_68.P matches / 1,168 bytes and two provenance BLOCKED closures, with no added parks. All 17 attempts have exact START/CLOSE ledger and journal parity; no new attempt was opened for this handoff.
-
-COM_68.P +0x4256, Tier 1, 108-byte candidate [0x4256,0x42C2), SHA-256 `af9cc6fe008f5316ec064065b26e1ecbdc727ea26820285a74b39f5f10ebdf68`; zero parks, unclaimed. Queue evidence: complete decoded candidate extent, one incoming XREF and pointer-table entry 0/13 at +0xA446. Incoming session must recheck history, CFG and game-specific ownership before claiming; ranking is not authorship proof.
-
-Game-specific ownership remains inferred. Field/helper/supplier meanings and runtime execution of later units remain unknown; historical pilot traces do not bind this static receipt. Game-authored denominator UNKNOWN. Preserve MSCDM.BIN, MSCDS.BIN and multi-overlay shared/template routines. SRUN_A.P +0x6D76 retains unknown caller root and runtime.
+Matching is active under the current continuous Tier 1/2 task; see the dated ledger for individual proofs.
 
 ## Verified functions since the pilot
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_68.P +0x4256 | 108 | [stream record initializer](src/units/com_68_stream_record_init_4256.asm) |
+| main 68000 | COM_68.P +0x23DC | 114 | [stream transition](src/units/com_68_stream_transition_23dc.asm) |
+| main 68000 | COM_68.P +0x2E14 | 114 | [grid record initializer](src/units/com_68_grid_record_init_2e14.asm) |
+| main 68000 | COM_68.P +0x9FC6 | 116 | [linked record initializer](src/units/com_68_linked_record_init_9fc6.asm) |
+| main 68000 | COM_68.P +0xA144 | 118 | [selected linked record initializer](src/units/com_68_selected_linked_record_init_a144.asm) |
 | main 68000 | COM_68.P +0xABFE | 102 | [com_68_mode_four_decoded_values_abfe](src/units/com_68_mode_four_decoded_values_abfe.asm) |
 | main 68000 | COM_68.P +0xA7FE | 100 | [com_68_mode_pair_record_values_a7fe](src/units/com_68_mode_pair_record_values_a7fe.asm) |
 | main 68000 | COM_68.P +0x8382 | 92 | [com_68_packed_grid_state_load_8382](src/units/com_68_packed_grid_state_load_8382.asm) |
@@ -294,4 +293,4 @@ Read all existing ledgers before selecting a function or retrying a parked ident
 | [config/function_queue_attempts.jsonl](config/function_queue_attempts.jsonl) and [config/function_queue_state.json](config/function_queue_state.json) | Shared authoritative attempt events and current claim/closure state. | Before selecting, retrying, closing, or reconciling any function. | Use queue commands in the shared checkout; preserve append-only events and synchronize verified state to the canonical checkout. |
 | Parent workspace [`_backups/`](../_backups/) | Append-only verified full-history Git bundles. | Before transfer/recovery or confirming a checkpoint is backed up. | After a coherent verified commit, create a new unique bundle and verify it contains the commit; never delete or overwrite a bundle. |
 | [Historical 191-match handoff evidence](reference/static-checkpoints/clean-handoff-191-a4693c2e-2026-12-01/evidence.json) | Historical 191-match receipt, queue audit and session reconciliation. Superseded for current state by the clean 206-match handoff below. | Historical checkpoint review. | Immutable; preserve. |
-| [Clean 206-match handoff evidence](reference/static-checkpoints/clean-handoff-206-b935be09-2026-12-01/evidence.json) | Current receipt, exact open-tier audit, next candidate, 17-attempt reconciliation and validation results; queue paused. | Incoming session / current checkpoint review. | Immutable; create a fresh checkpoint when inputs change. |
+| [Clean 206-match handoff evidence](reference/static-checkpoints/clean-handoff-206-b935be09-2026-12-01/evidence.json) | Historical receipt, open-tier audit, 17-attempt reconciliation and validation results at the prior handoff. | Historical checkpoint review. | Immutable; create a fresh checkpoint when inputs change. |
