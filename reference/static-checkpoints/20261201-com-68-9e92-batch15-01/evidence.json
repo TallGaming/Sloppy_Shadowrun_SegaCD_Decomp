@@ -1,0 +1,39 @@
+{
+  "unit_id": "com-68-record-cell-selection-validate-9e92",
+  "function_id": "COM_68.P:[0x9E92,extent-pending)",
+  "attempt_id": "20261201-com-68-9e92-batch15-01",
+  "summary": "COM_68 record-grid selection validation",
+  "proof": "Complete 56-byte Tier 1 body [0x9E92,0x9ECA), runtime [0xFF9E92,0xFF9ECA), SHA-256 5349b64402ad5aedcc466075bbf20d8af72f67542ad9a37422e8d2c876ed3f62; 18 strict M68000 instructions. Eighteen instructions, two RTS exits at 9EC2/9EC8; all conditional targets reach reject block 9EC4 inside exact contiguous Ghidra extent. Sole decoded caller 9B24 lies in 9956 input continuation: bit 6 of D1 selects validation unless record byte 2D requests alternate path; carry set returns, carry clear resumes saved record continuation 38 through 02 and clears FFCE14. Preserved 9ECA addresses a word using record bytes 41/42, width 21ABA2 and base FFCFB6. Candidate requires nonempty low byte and high byte 1..63 different from captured selector 21ABE2, then publishes 21ABE4. Maintained context capture 5A8A sets 21ABE2; rooted mode entry 4800 at pointer 44C6 calls 5A8A and 5AE0, then consumes 21ABE4 to select record state changes. The latter also gates continuation work on record byte 7C and selector 21ABE4 at 5B1A/5B22. This distinguishing record/cell/selector protocol supports inferred game ownership; precise field/supplier/helper meanings and runtime unknown. All callers/helpers/data preserved. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 56 bytes. Exact bytes occur 1 time(s) in 1 file(s); complete aligned signature occurs 1 time(s) in 1 file(s) across 46 hash-verified executable files.",
+  "event": {
+    "approach": "Review exact CFG, decoded callers and game-specific record/state flow; author commented 68000 assembly only after eligibility review; pinned vasm exact component comparison and canonical static ISO gate.",
+    "at": "2026-12-01T19:30:58-05:00",
+    "attempt_id": "20261201-com-68-9e92-batch15-01",
+    "baseline_receipt_sha256": "f315ac8c31a4cba0bbe6d50e4b33dbd23d0fe4a5a8eafbfd547c0f5f78de4fc9",
+    "canonical_target_sha256": "5349b64402ad5aedcc466075bbf20d8af72f67542ad9a37422e8d2c876ed3f62",
+    "claimed_at": "2026-12-01T19:29:58-05:00",
+    "dedup_key": "9088e777d263ad5d466da95db3d5ffbc109e9cec84ec79c90cf3772a910c5e96",
+    "event": "CLOSE",
+    "evidence": "Complete 56-byte Tier 1 body [0x9E92,0x9ECA), runtime [0xFF9E92,0xFF9ECA), SHA-256 5349b64402ad5aedcc466075bbf20d8af72f67542ad9a37422e8d2c876ed3f62; 18 strict M68000 instructions. Eighteen instructions, two RTS exits at 9EC2/9EC8; all conditional targets reach reject block 9EC4 inside exact contiguous Ghidra extent. Sole decoded caller 9B24 lies in 9956 input continuation: bit 6 of D1 selects validation unless record byte 2D requests alternate path; carry set returns, carry clear resumes saved record continuation 38 through 02 and clears FFCE14. Preserved 9ECA addresses a word using record bytes 41/42, width 21ABA2 and base FFCFB6. Candidate requires nonempty low byte and high byte 1..63 different from captured selector 21ABE2, then publishes 21ABE4. Maintained context capture 5A8A sets 21ABE2; rooted mode entry 4800 at pointer 44C6 calls 5A8A and 5AE0, then consumes 21ABE4 to select record state changes. The latter also gates continuation work on record byte 7C and selector 21ABE4 at 5B1A/5B22. This distinguishing record/cell/selector protocol supports inferred game ownership; precise field/supplier/helper meanings and runtime unknown. All callers/helpers/data preserved. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 56 bytes. Exact bytes occur 1 time(s) in 1 file(s); complete aligned signature occurs 1 time(s) in 1 file(s) across 46 hash-verified executable files. Static gate verified 192 ranges / 17016 authored bytes; ISO ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt 8e56f1aa57898c065e5a1d43ecdf04c0d623192f3be183ff3c082d9529be5dda. Runtime unobserved.",
+    "evidence_digest": "1447942cc591b47761de1269c89b143bfb35d1542da93fd77d213d3abf6c31e2",
+    "function_id": "COM_68.P:[0x9E92,extent-pending)",
+    "hypothesis": "COM_68.P-9e92-rooted-local-state-v1",
+    "ladder": {
+      "budget_minutes": 10,
+      "effort": "not exposed by session metadata",
+      "model": "GPT-6 / current Codex session (exact serving model ID not exposed)"
+    },
+    "owner": "lead",
+    "parks": 0,
+    "receipt_path": "gate_receipt.json",
+    "receipt_sha256": "8e56f1aa57898c065e5a1d43ecdf04c0d623192f3be183ff3c082d9529be5dda",
+    "result": "MATCH",
+    "scheduled_ladder": {
+      "budget_minutes": 10,
+      "effort": "medium",
+      "model": "GPT-6 Luna"
+    },
+    "toolchain": "Ghidra 12.2 schema-2; Capstone 5.0.7 M68000; vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt",
+    "worker_authorization": "2026-12-01 user authorizes current session model for 15 new Tier-1/Tier-2 matches; checkpoint every 5 matches or 10 blocked/dedup closures; retain attempt caps"
+  },
+  "source_sha256": "c73d852bb2a8c52cc78a8640305db2a1c8de9eacbacb817ae256e8c7bc80076f"
+}

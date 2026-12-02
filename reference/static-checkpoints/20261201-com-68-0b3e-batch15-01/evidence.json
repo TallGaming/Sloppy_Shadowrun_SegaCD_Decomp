@@ -1,0 +1,39 @@
+{
+  "unit_id": "com-68-record-grid-border-run-0b3e",
+  "function_id": "COM_68.P:[0xB3E,extent-pending)",
+  "attempt_id": "20261201-com-68-0b3e-batch15-01",
+  "summary": "COM_68 record-grid descriptor border runs",
+  "proof": "Complete 60-byte Tier 1 body [0xB3E,0xB7A), runtime [0xFF0B3E,0xFF0B7A), SHA-256 b5ede54c7318fc8a5b9f75093e6a3764bc560656d4cf36aace2fe94e0bfe20cd; 17 strict M68000 instructions. Seventeen strict instructions, internal BMI/DBRA paths and sole RTS at B78 establish [B3E,B7A). Decoded caller B30 is in rooted table callback B00 (pointer at 530); it chooses D6 CE8C/C690 and descriptor 21AC24, or alternate 8000 and 21AC2C based on bit zero of (A2). After B30 returns, B34/B36 selects second D6 and VDP increment then falls through B3E for the second descriptor. Producer 9B3C, called from record input continuation 9956 at 9AE0, derives descriptors from record bytes 41/42 and position words 0A/0E relative to 21AB9E/21ABA0, computes axis endpoints and counts clamped at zero and publishes 21AC24..2B. Selection continuation 9C0E snapshots both longwords into 21AC2C/30; it is called at 994E after selection protocol containing matched 9E92. Candidate writes each descriptor count of D6 with two 8000 middle words; skips zero counts. This specific local record/selection/descriptor consumer supports inferred game ownership, beyond generic VDP access. Supplier/field meanings and runtime unknown. All producer/caller/helper/table bytes preserved. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 60 bytes. Exact bytes occur 1 time(s) in 1 file(s); complete aligned signature occurs 1 time(s) in 1 file(s) across 46 hash-verified executable files.",
+  "event": {
+    "approach": "Review exact CFG, decoded callers and game-specific record/state flow; author commented 68000 assembly only after eligibility review; pinned vasm exact component comparison and canonical static ISO gate.",
+    "at": "2026-12-01T19:32:54-05:00",
+    "attempt_id": "20261201-com-68-0b3e-batch15-01",
+    "baseline_receipt_sha256": "8e56f1aa57898c065e5a1d43ecdf04c0d623192f3be183ff3c082d9529be5dda",
+    "canonical_target_sha256": "b5ede54c7318fc8a5b9f75093e6a3764bc560656d4cf36aace2fe94e0bfe20cd",
+    "claimed_at": "2026-12-01T19:31:21-05:00",
+    "dedup_key": "3b6b3744245852608a33e0804dd49d0e4736de2caa35e6e1ed7a0199c12ba7b4",
+    "event": "CLOSE",
+    "evidence": "Complete 60-byte Tier 1 body [0xB3E,0xB7A), runtime [0xFF0B3E,0xFF0B7A), SHA-256 b5ede54c7318fc8a5b9f75093e6a3764bc560656d4cf36aace2fe94e0bfe20cd; 17 strict M68000 instructions. Seventeen strict instructions, internal BMI/DBRA paths and sole RTS at B78 establish [B3E,B7A). Decoded caller B30 is in rooted table callback B00 (pointer at 530); it chooses D6 CE8C/C690 and descriptor 21AC24, or alternate 8000 and 21AC2C based on bit zero of (A2). After B30 returns, B34/B36 selects second D6 and VDP increment then falls through B3E for the second descriptor. Producer 9B3C, called from record input continuation 9956 at 9AE0, derives descriptors from record bytes 41/42 and position words 0A/0E relative to 21AB9E/21ABA0, computes axis endpoints and counts clamped at zero and publishes 21AC24..2B. Selection continuation 9C0E snapshots both longwords into 21AC2C/30; it is called at 994E after selection protocol containing matched 9E92. Candidate writes each descriptor count of D6 with two 8000 middle words; skips zero counts. This specific local record/selection/descriptor consumer supports inferred game ownership, beyond generic VDP access. Supplier/field meanings and runtime unknown. All producer/caller/helper/table bytes preserved. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 60 bytes. Exact bytes occur 1 time(s) in 1 file(s); complete aligned signature occurs 1 time(s) in 1 file(s) across 46 hash-verified executable files. Static gate verified 193 ranges / 17076 authored bytes; ISO ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt f9254b47c3ada021e1fb31afd490b1f91b18227fdab836abbd108c490c981b21. Runtime unobserved.",
+    "evidence_digest": "7f7dc338e138ec20748dda3a2b8c43b0190678c8f16b06c9b70e05068da5ca16",
+    "function_id": "COM_68.P:[0xB3E,extent-pending)",
+    "hypothesis": "COM_68.P-0b3e-rooted-local-state-v1",
+    "ladder": {
+      "budget_minutes": 10,
+      "effort": "not exposed by session metadata",
+      "model": "GPT-6 / current Codex session (exact serving model ID not exposed)"
+    },
+    "owner": "lead",
+    "parks": 0,
+    "receipt_path": "gate_receipt.json",
+    "receipt_sha256": "f9254b47c3ada021e1fb31afd490b1f91b18227fdab836abbd108c490c981b21",
+    "result": "MATCH",
+    "scheduled_ladder": {
+      "budget_minutes": 10,
+      "effort": "medium",
+      "model": "GPT-6 Luna"
+    },
+    "toolchain": "Ghidra 12.2 schema-2; Capstone 5.0.7 M68000; vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt",
+    "worker_authorization": "2026-12-01 user authorizes current session model for 15 new Tier-1/Tier-2 matches; checkpoint every 5 matches or 10 blocked/dedup closures; retain attempt caps"
+  },
+  "source_sha256": "12266923a53a9603db84190feaa2af2ffba7a7c44523f280a80ac7086614f30c"
+}

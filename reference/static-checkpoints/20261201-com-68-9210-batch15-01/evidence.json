@@ -1,0 +1,39 @@
+{
+  "unit_id": "com-68-selected-record-cell-setup-9210",
+  "function_id": "COM_68.P:[0x9210,extent-pending)",
+  "attempt_id": "20261201-com-68-9210-batch15-01",
+  "summary": "COM_68 selected record and cell setup",
+  "proof": "Complete 64-byte Tier 1 body [0x9210,0x9250), runtime [0xFF9210,0xFF9250), SHA-256 80f1cdf93fbb763131a02af039768391561b47cdcdce77d670eca5ece0ccbc9e; 14 strict M68000 instructions. Fourteen strict instructions in contiguous body [9210,9250), sole RTS 924E. Three canonical pointers A498/A49C/A4A4 equal FF9210 in twelve-entry table [A498,A4C8). Verified consumers 467A and table-rooted 8ED0 read byte 01 of A2, check FF, scale by four and use A498 at 4692/8F00 before JSR (A3) at 469C/8F0A, then advance A2 by 39. Candidate registers callback 926A via 3E1C, initializes record via 46B0, assigns words 06=A3C0 and 22=0100, payload pointer 34=FF9EEE, obtains pool index via 67D8 and stores 21ABD8. Maintained context capture 5A8A reads that selector into 21ABE2. It calls maintained cell assignment 517C, increments 21AC10, then 9250 publishes record byte 01 to indexed FFBFF6 and advances FFCFD4. Callback 926A chooses byte 46 based on FFC04C and record byte 44, clears byte 7C and tests byte 40. Distinct local dispatch/record/payload/selector/cell/publication flow supports inferred game ownership; helper/payload/field/supplier meanings and runtime remain unknown. All callbacks, helpers, tables and payload preserved. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 64 bytes. Exact bytes occur 1 time(s) in 1 file(s); complete aligned signature occurs 1 time(s) in 1 file(s) across 46 hash-verified executable files.",
+  "event": {
+    "approach": "Review exact CFG, decoded callers and game-specific record/state flow; author commented 68000 assembly only after eligibility review; pinned vasm exact component comparison and canonical static ISO gate.",
+    "at": "2026-12-01T19:36:38-05:00",
+    "attempt_id": "20261201-com-68-9210-batch15-01",
+    "baseline_receipt_sha256": "3536e1308bd717c20e92be292743ac568dd4e603c3248d3d965709e4759538eb",
+    "canonical_target_sha256": "80f1cdf93fbb763131a02af039768391561b47cdcdce77d670eca5ece0ccbc9e",
+    "claimed_at": "2026-12-01T19:34:47-05:00",
+    "dedup_key": "3f0c11faef605324060ade3593cd5b0de3d149849ff74936b3109fda4c51d55c",
+    "event": "CLOSE",
+    "evidence": "Complete 64-byte Tier 1 body [0x9210,0x9250), runtime [0xFF9210,0xFF9250), SHA-256 80f1cdf93fbb763131a02af039768391561b47cdcdce77d670eca5ece0ccbc9e; 14 strict M68000 instructions. Fourteen strict instructions in contiguous body [9210,9250), sole RTS 924E. Three canonical pointers A498/A49C/A4A4 equal FF9210 in twelve-entry table [A498,A4C8). Verified consumers 467A and table-rooted 8ED0 read byte 01 of A2, check FF, scale by four and use A498 at 4692/8F00 before JSR (A3) at 469C/8F0A, then advance A2 by 39. Candidate registers callback 926A via 3E1C, initializes record via 46B0, assigns words 06=A3C0 and 22=0100, payload pointer 34=FF9EEE, obtains pool index via 67D8 and stores 21ABD8. Maintained context capture 5A8A reads that selector into 21ABE2. It calls maintained cell assignment 517C, increments 21AC10, then 9250 publishes record byte 01 to indexed FFBFF6 and advances FFCFD4. Callback 926A chooses byte 46 based on FFC04C and record byte 44, clears byte 7C and tests byte 40. Distinct local dispatch/record/payload/selector/cell/publication flow supports inferred game ownership; helper/payload/field/supplier meanings and runtime remain unknown. All callbacks, helpers, tables and payload preserved. Pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt reproduced all 64 bytes. Exact bytes occur 1 time(s) in 1 file(s); complete aligned signature occurs 1 time(s) in 1 file(s) across 46 hash-verified executable files. Static gate verified 195 ranges / 17200 authored bytes; ISO ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt 16586152cdf78aa2891d7d5219f49979fa75b819382f8ce56902ba7beee6c3cc. Runtime unobserved.",
+    "evidence_digest": "d188217b371447f5209b3a6707197fe57e4745f6c620f636af5d9a76cd0f4596",
+    "function_id": "COM_68.P:[0x9210,extent-pending)",
+    "hypothesis": "COM_68.P-9210-rooted-local-state-v1",
+    "ladder": {
+      "budget_minutes": 10,
+      "effort": "not exposed by session metadata",
+      "model": "GPT-6 / current Codex session (exact serving model ID not exposed)"
+    },
+    "owner": "lead",
+    "parks": 0,
+    "receipt_path": "gate_receipt.json",
+    "receipt_sha256": "16586152cdf78aa2891d7d5219f49979fa75b819382f8ce56902ba7beee6c3cc",
+    "result": "MATCH",
+    "scheduled_ladder": {
+      "budget_minutes": 10,
+      "effort": "medium",
+      "model": "GPT-6 Luna"
+    },
+    "toolchain": "Ghidra 12.2 schema-2; Capstone 5.0.7 M68000; vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt",
+    "worker_authorization": "2026-12-01 user authorizes current session model for 15 new Tier-1/Tier-2 matches; checkpoint every 5 matches or 10 blocked/dedup closures; retain attempt caps"
+  },
+  "source_sha256": "fb7b6f4c0a5ee32e84df9b03032727012b67ae71c920e7ddd5fae8ae86e043af"
+}

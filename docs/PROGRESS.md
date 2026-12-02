@@ -1,3 +1,3 @@
-State: paused clean handoff; 191 matches = 1 pilot + 190 assembly_units; 16,960 authored bytes; 1,656 closed / 0 active; open Tier 1/2/3 = 47/18/19,891.
-Evidence: 191-range static gate; ISO ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt f315ac8c31a4cba0bbe6d50e4b33dbd23d0fe4a5a8eafbfd547c0f5f78de4fc9; exact attempt replay/effective queue parity verified.
-Next: COM_68.P +0x9E92, Tier 1, 56 bytes [0x9E92,0x9ECA), unclaimed; resume only when authorized. Ownership inferred; meanings/runtime unknown; game denominator UNKNOWN.
+State: 196 authored matches / 17,268 bytes; current task +5 matches / +308 bytes; 1 blocked; zero active claims.
+Evidence: static gate 196 ranges; ISO ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt 821ec5e8983d62e1aa3dfe328a71925052234d6014258434ac2b875740c5c5ba; authoritative attempt-event replay/effective queue parity verified.
+Next: Continue to 206 total. COM_68.P +0xAC64, Tier 1, 76 bytes, SHA-256 77ede037e9f730b0a880680f9cbe40b773d665038bdb43bb295a0d0e3af143e8; unclaimed. Entry/CFG and ownership require review before source reconstruction. Ownership inferred; meanings/runtime unknown; denominator UNKNOWN.
