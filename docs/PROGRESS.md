@@ -1,3 +1,3 @@
-State: One checkout; 238 accepted units / 24,244 bytes. Permanently preserve MSCDM.BIN and MSCDS.BIN; never author, enroll or decompile them.
-Evidence: Static whole-ISO gate, code-map check and unit tests verify the current baseline; runtime was not run.
-Next: Verify complete CFG and non-vendor provenance for shared SRUN/COM code; use one named source and verify every enrolled span and the whole ISO.
+State: 244 matched spans / 24,620 bytes; 241 source files. Preserve MSCDM.BIN and MSCDS.BIN.
+Evidence: Six new shared spans match; all six requested gates and 179 tests passed. Runtime was not run.
+Next: Inspect the next shared candidates read-only; preserve vendor modules and verify each new boundary.

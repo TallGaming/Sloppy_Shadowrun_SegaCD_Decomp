@@ -19,6 +19,15 @@ def unit(unit_id: str, start: int, end: int, *, file_name: str = "UNIT.P") -> di
 
 
 class AssemblyUnitManifestChecks(unittest.TestCase):
+    def test_overlay_units_can_share_one_source(self) -> None:
+        first = unit("first", 0, 8, file_name="A.P")
+        second = unit("second", 16, 24, file_name="M.PRG")
+        second["file_lba"] = 10
+        second["authored_source"] = first["authored_source"]
+        loaded = assembly_units.load_units({"assembly_units": [first, second]})
+        self.assertEqual(len(loaded), 2)
+        self.assertEqual(loaded[0]["source_path"], loaded[1]["source_path"])
+
     def test_overlapping_units_are_rejected_before_any_build(self) -> None:
         with self.assertRaisesRegex(ValueError, r"second: overlaps first"):
             assembly_units.load_units({"assembly_units": [unit("first", 0, 8), unit("second", 7, 12)]})

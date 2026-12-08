@@ -95,6 +95,26 @@ class MappingPrimitives(unittest.TestCase):
                 cm.main()
         self.assertEqual(error.exception.code, 2)
 
+    def test_recorded_bios_vectors_are_bound_and_do_not_require_a_bios_file(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            (root / 'reference').mkdir()
+            path = root / 'reference/code_map_bios_vectors.json'
+            vectors = {'sha256': 'a' * 64, 'length': 8,
+                       'initial_sp_be32': 123, 'reset_pc_be32': 456}
+            path.write_text(json.dumps({'schema_version': 1, 'owned_bios': vectors}))
+            bindings = {}
+            result = cm.recorded_bios_vectors(root, {'bios_sha256': 'a' * 64}, bindings)
+            self.assertEqual(result['initial_sp_be32'], 123)
+            self.assertIn('not read or reverified', result['evidence'])
+            self.assertEqual(bindings['reference/code_map_bios_vectors.json'], cm.sha(path.read_bytes()))
+            with self.assertRaisesRegex(ValueError, 'does not match the BIOS lock'):
+                cm.recorded_bios_vectors(root, {'bios_sha256': 'b' * 64}, {})
+            vectors['reset_pc_be32'] = -1
+            path.write_text(json.dumps({'schema_version': 1, 'owned_bios': vectors}))
+            with self.assertRaisesRegex(ValueError, 'invalid recorded BIOS vector'):
+                cm.recorded_bios_vectors(root, {'bios_sha256': 'a' * 64}, {})
+
 
 class CanonicalBaseline(unittest.TestCase):
     @classmethod

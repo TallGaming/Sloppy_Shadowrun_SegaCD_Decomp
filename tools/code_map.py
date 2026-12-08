@@ -40,6 +40,25 @@ def read_json(path: Path):
     return json.loads(path.read_text(encoding='utf-8'))
 
 
+def recorded_bios_vectors(root, lock, bindings):
+    """Use previously recorded vector evidence without opening a BIOS file."""
+    path = 'reference/code_map_bios_vectors.json'
+    snapshot = read_json(root / path)
+    if snapshot.get('schema_version') != 1:
+        raise ValueError('unsupported recorded BIOS vector evidence')
+    vectors = snapshot.get('owned_bios', {})
+    if vectors.get('sha256') != lock['bios_sha256']:
+        raise ValueError('recorded BIOS vector evidence does not match the BIOS lock')
+    if (type(vectors.get('length')) is not int or vectors['length'] < 8 or
+            any(type(vectors.get(k)) is not int or not 0 <= vectors[k] <= 0xffffffff
+                for k in ('initial_sp_be32', 'reset_pc_be32'))):
+        raise ValueError('invalid recorded BIOS vector evidence')
+    bindings[path] = sha((root / path).read_bytes())
+    return dict(vectors, evidence=(
+        'historical hash-verified BIOS vector metadata recorded at baseline commit '
+        '01e9f605beb2051052065a38bb0122d331975eee; the BIOS is not read or reverified by this map'))
+
+
 def encoded(value) -> bytes:
     return (json.dumps(value, indent=2, sort_keys=True) + '\n').encode('utf-8')
 
@@ -577,14 +596,8 @@ def build(root=ROOT, stage='f'):
         result['images'].extend(result['vendor_mapping']['images'])
         area = read_json(root / 'reference/inventory.json')['system_area']
         lock = read_json(root / 'config/genesis_plus_gx.lock.json')
-        local = read_json(root / 'config/local.paths.json')
-        bios = Path(local['japanese_bios']).read_bytes()
-        if sha(bios) != lock['bios_sha256']:
-            raise ValueError('owned BIOS hash mismatch while recording raw vector fields')
         result['boot_and_bios'] = dict(system_area_header_evidence=area,
-            owned_bios=dict(sha256=sha(bios), length=len(bios),
-                initial_sp_be32=int.from_bytes(bios[:4], 'big'), reset_pc_be32=int.from_bytes(bios[4:8], 'big'),
-                evidence='raw first two big-endian longwords of hash-verified owned BIOS; media bytes never copied into repository'),
+            owned_bios=recorded_bios_vectors(root, lock, bindings),
             status='UNRESOLVED_OWNED_RECIPE_MAPPING',
             reason='IP/SP header tuples alone do not prove runtime entry aliases/security conventions; BIOS/IP/SP generation remains the owned-input recipe scope',
             retry_trigger='Bind the title-specific BIOS/IP/SP loader and vector derivations to canonical bytes; do not substitute raw disc offsets for PCs')

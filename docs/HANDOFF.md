@@ -4,9 +4,9 @@ Active direction: **Assembly Matching + Integrated Code Mapping**. This clone is
 
 The clone uses Python 3.12.16 in `.venv`, capstone 5.0.7 and pywinpty 3.1.2. The pinned headless BlastEm build requires Python 3.13.14. Doctor fails only its pinned Git Perl check: the locked absolute path is absent and the installed portable Git contains no Perl. Do not change the read-only backup directory.
 
-The baseline verified 4 files, 92,983 ISO sectors and 450 trailing zero sectors. Extraction verified 1,211 files. The build matched the 734-byte pilot and 237 assembly units. The static gate verified the 190,429,184-byte ISO and SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. `tools.code_map --check` passed. The test suite passed 177 tests. No runtime gate was executed.
+The baseline verified 4 local files, 92,983 ISO sectors and 450 trailing zero sectors. The build matched the 734-byte pilot and 243 assembly spans. The static gate verified the 190,429,184-byte ISO and SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Coverage is 244 spans / 24,620 bytes across 241 source files; three new shared sources cover six spans / 376 bytes. The map, census and queue checks passed, and the full test suite passed 179 tests. No runtime gate was executed.
 
-The map binds raw source hashes. With user approval, 32 source-hash bindings were updated for LF checkout bytes: 21 formerly expected CRLF; 11 expected LF with a final CRLF. No ASM content or mapped ranges changed. `.gitattributes` records hash-bound checkout endings.
+The map binds raw source hashes. Stage-f mapping uses recorded, lock-bound historical BIOS vectors and does not open or reverify the BIOS. With user approval, 32 source-hash bindings were updated for LF checkout bytes: 21 formerly expected CRLF; 11 expected LF with a final CRLF. No ASM content or mapped ranges changed. `.gitattributes` records hash-bound checkout endings.
 
 ## Next priorities
 

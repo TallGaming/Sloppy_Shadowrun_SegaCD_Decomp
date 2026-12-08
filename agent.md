@@ -8,7 +8,7 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-238 accepted units cover 24,244 bytes. The current build, whole-ISO static gate, code-map check and 177 tests passed. The whole ISO SHA-256 is `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. No runtime gate was run here. Doctor reports missing pinned Git Perl and a Python version warning; see [status](docs/STATUS.md).
+244 accepted spans cover 24,620 bytes from 241 source files. Three shared sources add six spans and 376 bytes. All six requested gates passed, including 179 tests. The whole ISO SHA-256 is `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. No runtime gate was run here. Doctor reports missing pinned Git Perl and a Python version warning; see [status](docs/STATUS.md).
 
 The prior queue checkpoint had 19,891 open Tier 3 entries and no ready Tier 1/2 entries. These are candidate instances, not a confirmed game-authored denominator.
 
@@ -16,6 +16,12 @@ The prior queue checkpoint had 19,891 open Tier 3 entries and no ready Tier 1/2 
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | SRUN_A.P +0x9C84 | 102 | [init_display_row_rotation_record](src/shared/init_display_row_rotation_record.s) |
+| main 68000 | SRUN_M.PRG +0x80BE | 102 | [init_display_row_rotation_record](src/shared/init_display_row_rotation_record.s) |
+| main 68000 | SRUN_A.P +0x9082 | 64 | [load_selected_word_ram_block](src/shared/load_selected_word_ram_block.s) |
+| main 68000 | SRUN_M.PRG +0x74BC | 64 | [load_selected_word_ram_block](src/shared/load_selected_word_ram_block.s) |
+| main 68000 | SRUN_A.P +0x8CE8 | 22 | [refresh_then_resume_continuation](src/shared/refresh_then_resume_continuation.s) |
+| main 68000 | SRUN_M.PRG +0x7122 | 22 | [refresh_then_resume_continuation](src/shared/refresh_then_resume_continuation.s) |
 | main 68000 | COM_68.P +0xB5EE | 162 | [com-68-related-record-view-setup-b5ee](src/units/com_68_related_record_view_setup_b5ee.asm) |
 | main 68000 | COM_68.P +0x8A10 | 54 | [com-68-grid-record-descriptor-dispatch-8a10](src/units/com_68_grid_record_descriptor_dispatch_8a10.asm) |
 | main 68000 | COM_68.P +0x467A | 54 | [com-68-record-descriptor-dispatch-467a](src/units/com_68_record_descriptor_dispatch_467a.asm) |

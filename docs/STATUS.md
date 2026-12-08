@@ -7,12 +7,12 @@ The active direction is **Assembly Matching + Integrated Code Mapping**. This re
 - Python 3.12.16 virtual environment; capstone 5.0.7 and pywinpty 3.1.2. The source, emulator and GX core copies match their pinned hashes.
 - `tools.baseline verify`: `BASELINE VERIFIED`; four files, 92,983 ISO sectors and 450 trailing zero sectors. Raw-disc provenance remains unresolved.
 - `tools.baseline extract`: `EXTRACTION VERIFIED files=1211 file_bytes=188371384`.
-- `tools.baseline build-pilot`: the 734-byte pilot and all 237 assembly units match their canonical spans.
-- `tools.baseline gate --static`: `STATIC WHOLE-DISC GATE VERIFIED iso_bytes=190429184 non_target=190404940 sha256=ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. It verifies the filesystem, padding, system area and 450-sector tail.
-- `tools.code_map --check`: exit 0, stage f. `unittest discover -s tests -q`: 177 tests, OK.
-- **238 total** accepted units; total authored coverage is 24,244 bytes. The strict map remains partial. Prior census: 21,479 function records and 3,320 exact-body groups; these are not a confirmed game-authored denominator.
+- `tools.baseline build-pilot`: the 734-byte pilot and all 243 assembly spans match their canonical bytes.
+- `tools.baseline gate --static`: `STATIC WHOLE-DISC GATE VERIFIED iso_bytes=190429184 non_target=190404564 sha256=ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. It verifies the filesystem, padding, system area and 450-sector tail.
+- The stage-f code-map, census and queue checks passed. `unittest discover -s tests -q`: 179 tests, OK.
+- **244 total** accepted spans; total authored coverage is 24,620 bytes. They use 241 source files; three shared sources cover six spans (376 bytes). The strict map remains partial. Prior census: 21,479 function records and 3,320 exact-body groups; these are not a confirmed game-authored denominator.
 
-The current receipt is `build/disc/static/gate_receipt.json`, in ignored build output. With user approval, 32 source-hash bindings now use LF checkout bytes: 21 formerly expected CRLF and 11 expected LF with a final CRLF. ASM content and mapped ranges were not changed. `.gitattributes` records hash-bound checkout line endings.
+The current receipt is `build/disc/static/gate_receipt.json`, in ignored build output. Stage-f map generation uses locked historical BIOS-vector metadata and does not read or reverify a BIOS file. With user approval, 32 source-hash bindings now use LF checkout bytes: 21 formerly expected CRLF and 11 expected LF with a final CRLF. ASM content and mapped ranges were not changed. `.gitattributes` records hash-bound checkout line endings.
 
 ## Warnings and open work
 

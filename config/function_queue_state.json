@@ -50835,6 +50835,99 @@
       "source_start": 23108,
       "toolchain": "Python hashlib; verified inventory bytes"
     },
+    "SRUN_A.P:[0x8CE8,extent-pending)": {
+      "approach": "Check local caller and state flow; assemble one shared source and verify both ISO spans",
+      "at": "2026-12-08T15:00:58-05:00",
+      "attempt_id": "20261208-shared-srun_a-p-8ce8",
+      "baseline_receipt_sha256": "3116ee4131ebf7924ef8a7440ce62dfb52e67cf160fd3aa90a862049ad2689a7",
+      "canonical_target_sha256": "c2aaa0192739f669f60bd046d1080973f9b3c8b0ce86c6d317a2f98031826c91",
+      "claimed_at": "2026-12-08T14:55:05-05:00",
+      "dedup_key": "f76c85c6c2c0c448fa07654a837d7a4fde20aed7097ae752ff1c4ea5b33272e1",
+      "event": "CLOSE",
+      "evidence": "Complete span [0x8CE8,0x8CFE); shared source src/shared/refresh_then_resume_continuation.s; both canonical spans and integrated whole-disc static gate verified; runtime unobserved; parks 0.",
+      "evidence_digest": "76bd8f7da50a69d5ed6e87329dc0eaea4fa5b7f3125993b6e2d33b456f02076d",
+      "function_id": "SRUN_A.P:[0x8CE8,extent-pending)",
+      "hypothesis": "Game-specific shared routine has complete matching CFG and canonical bytes",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6 Codex current session"
+      },
+      "owner": "codex-shared-batch",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "90dd5706bec1b496a2d4b91bba8cd2d8c2ea5e4bd7d7d34bc11994ca2e422bc2",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-12-08 user directly assigned this shared-function batch to current session"
+    },
+    "SRUN_A.P:[0x9082,extent-pending)": {
+      "approach": "Check local caller and state flow; assemble one shared source and verify both ISO spans",
+      "at": "2026-12-08T15:00:57-05:00",
+      "attempt_id": "20261208-shared-srun_a-p-9082",
+      "baseline_receipt_sha256": "3116ee4131ebf7924ef8a7440ce62dfb52e67cf160fd3aa90a862049ad2689a7",
+      "canonical_target_sha256": "d37e4d336d3945f790a1bd30e45f48ab0fc945d68a2679fff0e5872650b6e7e2",
+      "claimed_at": "2026-12-08T14:55:04-05:00",
+      "dedup_key": "f8e6c8530f91c6318513beda63c9668f7570c0e91ea6fa3737733ff446806f6a",
+      "event": "CLOSE",
+      "evidence": "Complete span [0x9082,0x90C2); shared source src/shared/load_selected_word_ram_block.s; both canonical spans and integrated whole-disc static gate verified; runtime unobserved; parks 0.",
+      "evidence_digest": "76bd8f7da50a69d5ed6e87329dc0eaea4fa5b7f3125993b6e2d33b456f02076d",
+      "function_id": "SRUN_A.P:[0x9082,extent-pending)",
+      "hypothesis": "Game-specific shared routine has complete matching CFG and canonical bytes",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6 Codex current session"
+      },
+      "owner": "codex-shared-batch",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "90dd5706bec1b496a2d4b91bba8cd2d8c2ea5e4bd7d7d34bc11994ca2e422bc2",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-12-08 user directly assigned this shared-function batch to current session"
+    },
+    "SRUN_A.P:[0x9C84,extent-pending)": {
+      "approach": "Check local caller and state flow; assemble one shared source and verify both ISO spans",
+      "at": "2026-12-08T15:00:57-05:00",
+      "attempt_id": "20261208-shared-srun_a-p-9c84",
+      "baseline_receipt_sha256": "3116ee4131ebf7924ef8a7440ce62dfb52e67cf160fd3aa90a862049ad2689a7",
+      "canonical_target_sha256": "aab8ffb5b8640069798e479129f6344c86edb51cb325f5306bdae57165a60f0e",
+      "claimed_at": "2026-12-08T14:55:03-05:00",
+      "dedup_key": "da9456a6743f281e1f792c60292ac1ada6dc14e84e33547b8fe420a9860cfbe9",
+      "event": "CLOSE",
+      "evidence": "Complete span [0x9C84,0x9CEA); shared source src/shared/init_display_row_rotation_record.s; both canonical spans and integrated whole-disc static gate verified; runtime unobserved; parks 0.",
+      "evidence_digest": "76bd8f7da50a69d5ed6e87329dc0eaea4fa5b7f3125993b6e2d33b456f02076d",
+      "function_id": "SRUN_A.P:[0x9C84,extent-pending)",
+      "hypothesis": "Game-specific shared routine has complete matching CFG and canonical bytes",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6 Codex current session"
+      },
+      "owner": "codex-shared-batch",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "90dd5706bec1b496a2d4b91bba8cd2d8c2ea5e4bd7d7d34bc11994ca2e422bc2",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-12-08 user directly assigned this shared-function batch to current session"
+    },
     "SRUN_A.P:[0xA350,extent-pending)": {
       "approach": "Verify the complete CFG boundary and adjacent callback entry; trace the sole caller and matched overlay-local dispatch/callback/state-transfer path; confirm exact bytes and aligned instruction uniqueness across the 46 verified executable files; reconstruct readable assembly, reproduce with pinned vasm, and pass the canonical static whole-disc gate.",
       "at": "2026-11-30T23:38:00-05:00",
@@ -53530,6 +53623,99 @@
       "source_result": "BLOCKED",
       "source_start": 20020,
       "toolchain": "Python hashlib; verified inventory bytes"
+    },
+    "SRUN_M.PRG:[0x7122,extent-pending)": {
+      "approach": "Check local caller and state flow; assemble one shared source and verify both ISO spans",
+      "at": "2026-12-08T15:00:58-05:00",
+      "attempt_id": "20261208-shared-srun_m-prg-7122",
+      "baseline_receipt_sha256": "3116ee4131ebf7924ef8a7440ce62dfb52e67cf160fd3aa90a862049ad2689a7",
+      "canonical_target_sha256": "c2aaa0192739f669f60bd046d1080973f9b3c8b0ce86c6d317a2f98031826c91",
+      "claimed_at": "2026-12-08T14:55:06-05:00",
+      "dedup_key": "e43a4057be721da54ccb6881f840c67e3fae99c938f3a38b13a214b997027aaa",
+      "event": "CLOSE",
+      "evidence": "Complete span [0x7122,0x7138); shared source src/shared/refresh_then_resume_continuation.s; both canonical spans and integrated whole-disc static gate verified; runtime unobserved; parks 0.",
+      "evidence_digest": "76bd8f7da50a69d5ed6e87329dc0eaea4fa5b7f3125993b6e2d33b456f02076d",
+      "function_id": "SRUN_M.PRG:[0x7122,extent-pending)",
+      "hypothesis": "Game-specific shared routine has complete matching CFG and canonical bytes",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6 Codex current session"
+      },
+      "owner": "codex-shared-batch",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "90dd5706bec1b496a2d4b91bba8cd2d8c2ea5e4bd7d7d34bc11994ca2e422bc2",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-12-08 user directly assigned this shared-function batch to current session"
+    },
+    "SRUN_M.PRG:[0x74BC,extent-pending)": {
+      "approach": "Check local caller and state flow; assemble one shared source and verify both ISO spans",
+      "at": "2026-12-08T15:00:58-05:00",
+      "attempt_id": "20261208-shared-srun_m-prg-74bc",
+      "baseline_receipt_sha256": "3116ee4131ebf7924ef8a7440ce62dfb52e67cf160fd3aa90a862049ad2689a7",
+      "canonical_target_sha256": "d37e4d336d3945f790a1bd30e45f48ab0fc945d68a2679fff0e5872650b6e7e2",
+      "claimed_at": "2026-12-08T14:55:05-05:00",
+      "dedup_key": "43044b94fcf67c8a9c57db63235c86eaeaa95d470033ce54c6c0a368f569ebee",
+      "event": "CLOSE",
+      "evidence": "Complete span [0x74BC,0x74FC); shared source src/shared/load_selected_word_ram_block.s; both canonical spans and integrated whole-disc static gate verified; runtime unobserved; parks 0.",
+      "evidence_digest": "76bd8f7da50a69d5ed6e87329dc0eaea4fa5b7f3125993b6e2d33b456f02076d",
+      "function_id": "SRUN_M.PRG:[0x74BC,extent-pending)",
+      "hypothesis": "Game-specific shared routine has complete matching CFG and canonical bytes",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6 Codex current session"
+      },
+      "owner": "codex-shared-batch",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "90dd5706bec1b496a2d4b91bba8cd2d8c2ea5e4bd7d7d34bc11994ca2e422bc2",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-12-08 user directly assigned this shared-function batch to current session"
+    },
+    "SRUN_M.PRG:[0x80BE,extent-pending)": {
+      "approach": "Check local caller and state flow; assemble one shared source and verify both ISO spans",
+      "at": "2026-12-08T15:00:57-05:00",
+      "attempt_id": "20261208-shared-srun_m-prg-80be",
+      "baseline_receipt_sha256": "3116ee4131ebf7924ef8a7440ce62dfb52e67cf160fd3aa90a862049ad2689a7",
+      "canonical_target_sha256": "aab8ffb5b8640069798e479129f6344c86edb51cb325f5306bdae57165a60f0e",
+      "claimed_at": "2026-12-08T14:55:04-05:00",
+      "dedup_key": "c7066b635f46e0ef4730520bffb4f3e90b5ce24bc6f8fdc6cea515d581063754",
+      "event": "CLOSE",
+      "evidence": "Complete span [0x80BE,0x8124); shared source src/shared/init_display_row_rotation_record.s; both canonical spans and integrated whole-disc static gate verified; runtime unobserved; parks 0.",
+      "evidence_digest": "76bd8f7da50a69d5ed6e87329dc0eaea4fa5b7f3125993b6e2d33b456f02076d",
+      "function_id": "SRUN_M.PRG:[0x80BE,extent-pending)",
+      "hypothesis": "Game-specific shared routine has complete matching CFG and canonical bytes",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6 Codex current session"
+      },
+      "owner": "codex-shared-batch",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "90dd5706bec1b496a2d4b91bba8cd2d8c2ea5e4bd7d7d34bc11994ca2e422bc2",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-12-08 user directly assigned this shared-function batch to current session"
     },
     "SRUN_M.PRG:[0x850,extent-pending)": {
       "approach": "Bounded read-only review of CFG extent, callers, exact-byte copies, aligned signature, and cross-overlay context; no source reconstruction.",
