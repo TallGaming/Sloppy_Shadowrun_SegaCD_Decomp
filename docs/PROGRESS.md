@@ -1,3 +1,3 @@
-State: 244 matched spans / 24,620 bytes; 241 source files. Preserve MSCDM.BIN and MSCDS.BIN.
-Evidence: Six new shared spans match; all six requested gates and 179 tests passed. Runtime was not run.
-Next: Inspect the next shared candidates read-only; preserve vendor modules and verify each new boundary.
+State: 248 matched spans / 25,104 bytes; 245 source files. Preserve MSCDM.BIN and MSCDS.BIN.
+Evidence: Four new spans match; all six gates and 179 tests passed. Runtime was not run.
+Next: Audit the four shared core routines read-only for the next batch.

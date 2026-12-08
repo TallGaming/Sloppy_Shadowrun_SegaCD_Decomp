@@ -1707,6 +1707,34 @@
       "file": "SRUN_M.PRG",
       "start": "0x7122",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x9c4a",
+      "evidence": "src/units/srun_a_start_display_row_rotation_task_9c2c.asm",
+      "file": "SRUN_A.P",
+      "start": "0x9c2c",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x8084",
+      "evidence": "src/units/srun_m_start_display_row_rotation_task_8066.asm",
+      "file": "SRUN_M.PRG",
+      "start": "0x8066",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x8dd2",
+      "evidence": "src/units/srun_a_refresh_or_clear_word_ram_buffers_8cfe.asm",
+      "file": "SRUN_A.P",
+      "start": "0x8cfe",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x720c",
+      "evidence": "src/units/srun_m_refresh_or_clear_word_ram_buffers_7138.asm",
+      "file": "SRUN_M.PRG",
+      "start": "0x7138",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -2269,9 +2297,9 @@
       "catalog_sha256": "cf7275b3567355eae48515b6d560dc1920b045f451ab7a18034df59bddb1e169",
       "files": 44,
       "function_entries": 21479,
-      "merged_existing_candidates": 854,
-      "new_queue_candidates": 20392,
-      "skipped_accepted_overlap": 233
+      "merged_existing_candidates": 853,
+      "new_queue_candidates": 20387,
+      "skipped_accepted_overlap": 239
     },
     "indexed_dispatch_sites": [],
     "new_gap_candidates": 9,
@@ -384690,24 +384718,6 @@
     },
     {
       "evidence": [
-        "Ghidra function span [0x8CFE,0x8DD2); incoming XREFs=1; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "tst.w",
-      "ghidra": {
-        "file_end": "0x8DD2",
-        "function_name": "FUN_00ff8cfe",
-        "incoming_xref_count": 1,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0x8CFE",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "Ghidra function span [0x8DD2,0x8ED2); incoming XREFs=2; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
       ],
       "file": "SRUN_A.P",
@@ -384901,42 +384911,6 @@
       },
       "kind": "ghidra_function",
       "offset": "0x92FE",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0x9C2C,0x9C3A); incoming XREFs=1; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "lea.l",
-      "ghidra": {
-        "file_end": "0x9C3A",
-        "function_name": "FUN_00ff9c2c",
-        "incoming_xref_count": 1,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0x9C2C",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0x9C3A,0x9C4A); incoming XREFs=1; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "movem.l",
-      "ghidra": {
-        "file_end": "0x9C4A",
-        "function_name": "FUN_00ff9c3a",
-        "incoming_xref_count": 1,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0x9C3A",
       "ownership": "unknown",
       "priority": 60
     },
@@ -390171,42 +390145,6 @@
       },
       "kind": "ghidra_function",
       "offset": "0x7738",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0x8066,0x8074); incoming XREFs=5; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "lea.l",
-      "ghidra": {
-        "file_end": "0x8074",
-        "function_name": "FUN_00ff8066",
-        "incoming_xref_count": 5,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0x8066",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0x8074,0x8084); incoming XREFs=1; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "movem.l",
-      "ghidra": {
-        "file_end": "0x8084",
-        "function_name": "FUN_00ff8074",
-        "incoming_xref_count": 1,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0x8074",
       "ownership": "unknown",
       "priority": 60
     },
@@ -409630,26 +409568,6 @@
       },
       "kind": "direct_call_target",
       "offset": "0x6442",
-      "ownership": "unknown",
-      "priority": 70
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0x7138,0x720C); incoming XREFs=2; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership",
-        "call_sites=0x100",
-        "direct BSR/JSR target reached by bounded CFG"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "tst.w",
-      "ghidra": {
-        "file_end": "0x720C",
-        "function_name": "FUN_00ff7138",
-        "incoming_xref_count": 2,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "direct_call_target",
-      "offset": "0x7138",
       "ownership": "unknown",
       "priority": 70
     },

@@ -50866,6 +50866,37 @@
       "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "2026-12-08 user directly assigned this shared-function batch to current session"
     },
+    "SRUN_A.P:[0x8CFE,extent-pending)": {
+      "approach": "verify full parent and author exact overlay-local assembly",
+      "at": "2026-12-08T18:13:11-05:00",
+      "attempt_id": "20261208-display-refresh-a-01",
+      "baseline_receipt_sha256": "90dd5706bec1b496a2d4b91bba8cd2d8c2ea5e4bd7d7d34bc11994ca2e422bc2",
+      "canonical_target_sha256": "611f5628bb60107b7ad1f5de115fe86656fd9182ceeb90b79c20fe6c3eaca160",
+      "claimed_at": "2026-12-08T18:10:01-05:00",
+      "dedup_key": "9db389fd875a9bc2fdb8402f6b05c590efc4d47dece175d8385bc1fc906e1dbf",
+      "event": "CLOSE",
+      "evidence": "Complete decoded CFG corrected to [0x8cfe,0x8dd2); no manifest overlap; source src/units/srun_a_refresh_or_clear_word_ram_buffers_8cfe.asm; exact canonical bytes and integrated static gate verified. Catalog split entry, if present, is an internal branch target covered by the parent and was removed from the queue. Game ownership inferred from matched continuation or task-record data flow; runtime unobserved.",
+      "evidence_digest": "4dd5ee4e38231ff91caa2039dbb8faa8bcaab6a61175734c3d0c750ba26d26ca",
+      "function_id": "SRUN_A.P:[0x8CFE,extent-pending)",
+      "hypothesis": "matched game display continuation and row-task CFG",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex"
+      },
+      "owner": "codex-display-refresh",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "70d86089d0ca456fca8ac20ea78f9a6e300770c254b88ae64f78a250c9c3f7ad",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-12-08 user-requested matching in current session"
+    },
     "SRUN_A.P:[0x9082,extent-pending)": {
       "approach": "Check local caller and state flow; assemble one shared source and verify both ISO spans",
       "at": "2026-12-08T15:00:57-05:00",
@@ -50896,6 +50927,37 @@
       },
       "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "2026-12-08 user directly assigned this shared-function batch to current session"
+    },
+    "SRUN_A.P:[0x9C2C,extent-pending)": {
+      "approach": "verify full parent and author exact overlay-local assembly",
+      "at": "2026-12-08T18:13:10-05:00",
+      "attempt_id": "20261208-display-starter-a-01",
+      "baseline_receipt_sha256": "90dd5706bec1b496a2d4b91bba8cd2d8c2ea5e4bd7d7d34bc11994ca2e422bc2",
+      "canonical_target_sha256": "06c078adbd8d0976072bd1b7a8d95ed1a7c95416af17d6108555ef0c7eb593b1",
+      "claimed_at": "2026-12-08T18:09:59-05:00",
+      "dedup_key": "d1df674f5e05f83f4ba38fc37c77f06d5f19f1247147940d210e7f8e9bcb832a",
+      "event": "CLOSE",
+      "evidence": "Complete decoded CFG corrected to [0x9c2c,0x9c4a); no manifest overlap; source src/units/srun_a_start_display_row_rotation_task_9c2c.asm; exact canonical bytes and integrated static gate verified. Catalog split entry, if present, is an internal branch target covered by the parent and was removed from the queue. Game ownership inferred from matched continuation or task-record data flow; runtime unobserved.",
+      "evidence_digest": "6cffd36fd82cc638d0dda16f6bf4c9f4cfb8066ce21dcd8f5fcf176536792fc1",
+      "function_id": "SRUN_A.P:[0x9C2C,extent-pending)",
+      "hypothesis": "matched game display continuation and row-task CFG",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex"
+      },
+      "owner": "codex-display-refresh",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "70d86089d0ca456fca8ac20ea78f9a6e300770c254b88ae64f78a250c9c3f7ad",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-12-08 user-requested matching in current session"
     },
     "SRUN_A.P:[0x9C84,extent-pending)": {
       "approach": "Check local caller and state flow; assemble one shared source and verify both ISO spans",
@@ -53655,6 +53717,37 @@
       "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "2026-12-08 user directly assigned this shared-function batch to current session"
     },
+    "SRUN_M.PRG:[0x7138,extent-pending)": {
+      "approach": "verify full parent and author exact overlay-local assembly",
+      "at": "2026-12-08T18:13:11-05:00",
+      "attempt_id": "20261208-display-refresh-m-01",
+      "baseline_receipt_sha256": "90dd5706bec1b496a2d4b91bba8cd2d8c2ea5e4bd7d7d34bc11994ca2e422bc2",
+      "canonical_target_sha256": "f3f3d0469ae8bb9c2bd1625833508a8b8da8169a3720cda0f76f221844ae736c",
+      "claimed_at": "2026-12-08T18:10:01-05:00",
+      "dedup_key": "a76fb1ea368058a6253ba4e5427f4702d2773dce9332da9be2df66fb67ff14ed",
+      "event": "CLOSE",
+      "evidence": "Complete decoded CFG corrected to [0x7138,0x720c); no manifest overlap; source src/units/srun_m_refresh_or_clear_word_ram_buffers_7138.asm; exact canonical bytes and integrated static gate verified. Catalog split entry, if present, is an internal branch target covered by the parent and was removed from the queue. Game ownership inferred from matched continuation or task-record data flow; runtime unobserved.",
+      "evidence_digest": "ac7c7db4b1edb942af22af6f4cb117457cd3674fe62174b235a6ed0a6be09042",
+      "function_id": "SRUN_M.PRG:[0x7138,extent-pending)",
+      "hypothesis": "matched game display continuation and row-task CFG",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex"
+      },
+      "owner": "codex-display-refresh",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "70d86089d0ca456fca8ac20ea78f9a6e300770c254b88ae64f78a250c9c3f7ad",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-12-08 user-requested matching in current session"
+    },
     "SRUN_M.PRG:[0x74BC,extent-pending)": {
       "approach": "Check local caller and state flow; assemble one shared source and verify both ISO spans",
       "at": "2026-12-08T15:00:58-05:00",
@@ -53685,6 +53778,37 @@
       },
       "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "2026-12-08 user directly assigned this shared-function batch to current session"
+    },
+    "SRUN_M.PRG:[0x8066,extent-pending)": {
+      "approach": "verify full parent and author exact overlay-local assembly",
+      "at": "2026-12-08T18:13:10-05:00",
+      "attempt_id": "20261208-display-starter-m-01",
+      "baseline_receipt_sha256": "90dd5706bec1b496a2d4b91bba8cd2d8c2ea5e4bd7d7d34bc11994ca2e422bc2",
+      "canonical_target_sha256": "371432fb6e940670de1176cfe18b9c921a6499c520ac1161b332451b2be82e0c",
+      "claimed_at": "2026-12-08T18:10:00-05:00",
+      "dedup_key": "e9c653c3fd4a0016d6b053ffa339feaeba390630cfa45abaed8b12ca213ad8ee",
+      "event": "CLOSE",
+      "evidence": "Complete decoded CFG corrected to [0x8066,0x8084); no manifest overlap; source src/units/srun_m_start_display_row_rotation_task_8066.asm; exact canonical bytes and integrated static gate verified. Catalog split entry, if present, is an internal branch target covered by the parent and was removed from the queue. Game ownership inferred from matched continuation or task-record data flow; runtime unobserved.",
+      "evidence_digest": "ae5d85521c431883e1db7967366387b7382955eb3aa9cfe975783b4564b0e8cb",
+      "function_id": "SRUN_M.PRG:[0x8066,extent-pending)",
+      "hypothesis": "matched game display continuation and row-task CFG",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex"
+      },
+      "owner": "codex-display-refresh",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "70d86089d0ca456fca8ac20ea78f9a6e300770c254b88ae64f78a250c9c3f7ad",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-12-08 user-requested matching in current session"
     },
     "SRUN_M.PRG:[0x80BE,extent-pending)": {
       "approach": "Check local caller and state flow; assemble one shared source and verify both ISO spans",

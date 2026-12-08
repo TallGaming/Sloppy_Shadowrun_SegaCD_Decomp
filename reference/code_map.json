@@ -13215,7 +13215,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [256, 28970]"
+            "decoded calls at file offsets [256, 28970]",
+            "byte-exact maintained unit entry: srun-m-refresh-or-clear-word-ram-buffers-7138"
           ],
           "file_offset": 28984,
           "in_ghidra": true,
@@ -13426,7 +13427,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [26306]"
+            "decoded calls at file offsets [26306]",
+            "byte-exact maintained unit entry: srun-m-start-display-row-rotation-task-8066"
           ],
           "file_offset": 32870,
           "in_ghidra": true,
@@ -20867,12 +20869,20 @@
           "start": 28962
         },
         {
+          "end": 29196,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: srun-m-refresh-or-clear-word-ram-buffers-7138"
+          ],
+          "kind": "code",
+          "start": 28984
+        },
+        {
           "end": 29878,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
-          "start": 28984
+          "start": 29196
         },
         {
           "end": 29884,
@@ -21031,7 +21041,7 @@
         {
           "end": 32900,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: srun-m-start-display-row-rotation-task-8066"
           ],
           "kind": "code",
           "start": 32870
@@ -27550,7 +27560,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [36080]"
+            "decoded calls at file offsets [36080]",
+            "byte-exact maintained unit entry: srun-a-refresh-or-clear-word-ram-buffers-8cfe"
           ],
           "file_offset": 36094,
           "in_ghidra": true,
@@ -27760,7 +27771,8 @@
         {
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
-            "schema-2 Ghidra entry; strict M68000 body decode"
+            "schema-2 Ghidra entry; strict M68000 body decode",
+            "byte-exact maintained unit entry: srun-a-start-display-row-rotation-task-9c2c"
           ],
           "file_offset": 39980,
           "in_ghidra": true,
@@ -27769,10 +27781,8 @@
             "function"
           ],
           "pc": 16751660,
-          "retry_trigger": "Add a bounded indirect target, caller outside catalog, or image-attributed execution trace",
-          "root_status": "UNSUPPORTED",
-          "starts_with_movem_stack_pop": false,
-          "unresolved_reason": "No decoded call, validated literal pointer, incoming branch, or resume store in the catalog evidence"
+          "root_status": "SUPPORTED_STATIC",
+          "starts_with_movem_stack_pop": false
         },
         {
           "baseline_no_call_or_literal_pointer": true,
@@ -39002,12 +39012,20 @@
           "start": 36072
         },
         {
+          "end": 36306,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: srun-a-refresh-or-clear-word-ram-buffers-8cfe"
+          ],
+          "kind": "code",
+          "start": 36094
+        },
+        {
           "end": 36988,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
-          "start": 36094
+          "start": 36306
         },
         {
           "end": 36994,
@@ -39166,7 +39184,7 @@
         {
           "end": 40010,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: srun-a-start-display-row-rotation-task-9c2c"
           ],
           "kind": "code",
           "start": 39980
@@ -39472,7 +39490,7 @@
       "review_order": 2,
       "sha256": "0e6b024d7a77ed1b3ea54bf26b6a5c789f5df0313b008266f33e3572cf40a639",
       "unresolved_direct_targets": [],
-      "unsupported_entries": 31
+      "unsupported_entries": 30
     },
     {
       "catalog_instruction_offsets_reclassified_by_typed_source": [],
@@ -912797,11 +912815,11 @@
     "reference/code_map_bios_vectors.json": "dfecd2974a2caa15a1291d6061590194312ef43a5c57fc1ebd5ff859827644d8",
     "reference/code_map_trace_evidence.json": "6f615fa1b46317bf3d5139e008e73598d813b4b5acee5eb9857509613beb9f3b",
     "reference/code_map_vendor_evidence.json": "8dc757288c41b032457e2d7a5fa2fc1c5a74b306806c2fb2db4a35bf8187e7dc",
-    "reference/function_census.json": "636973724b81aa139311f320c862af065cb266178c4c2a0d35cda189ba497285",
+    "reference/function_census.json": "93ddcbcf761640000eabd6197c0789d3ad0d55af036bccfcfe0f8d64dcf0efe1",
     "reference/ghidra_function_discovery.json": "cf7275b3567355eae48515b6d560dc1920b045f451ab7a18034df59bddb1e169",
     "reference/ghidra_vendor_comparison.json": "f4245086831ab8e71c96307fda17aef62193105fa0042f96960759ba1ce4cb38",
     "reference/inventory.json": "720dd688f9d5846527bd2c9d2cb06028ee283ab692c65792e48c061d10cfc9ca",
-    "reference/manifest.json": "0dd6c618644a30f3ac2373bb2d437710c2be359cd462077a0afb084302f1d761",
+    "reference/manifest.json": "c586fc3e6e98edb3ceed1a4bf7c782e07e6600772b46c490cf768fe87218f7c9",
     "reference/static-checkpoints/function-census-reconciliation-2026-12-01/audit.json": "21f55a17e60514908aec65d79a87b91ddaf43d091946bb24d25923e8a8d18b57",
     "src/pilot/srun_a_controller.asm": "e360fffef697a104cafbb1bfea000a234d51606ae4e94e8dcc6bdc017c217419",
     "src/shared/init_display_row_rotation_record.s": "4b4782225d1915f94855d413103af361a719f12b0b3dcf7da3357e5de4c3a2a8",
@@ -912928,6 +912946,7 @@
     "src/units/srun_a_record_setup_5dc6.asm": "19c12bbcc37b8054b1f57e9f697b606594a59202338c618fcd4e5e762d548190",
     "src/units/srun_a_record_setup_8016.asm": "1ba0e4dd6512b3215c8cde349ee0d6dd742d512ca82d82a8d44399a9a08ee8cc",
     "src/units/srun_a_record_transfer_setup_0e8c.asm": "a4140c0978acb68a432d1de1becdc5f2da17f433f03c5813df9ab1d476964135",
+    "src/units/srun_a_refresh_or_clear_word_ram_buffers_8cfe.asm": "234e652ea93cb3a7bf47ebd646667d71cbcaae4125c9252b1a11916492908854",
     "src/units/srun_a_repeated_mask_pass_53a8.asm": "76c442933404299762668efe08d1737d87e5159335b8f09a9026dda6b0b2a98e",
     "src/units/srun_a_scene_initializer_034a.asm": "0662b94807ffb7b41efe31c2c66783c1606cf95eb17bf10b0750a04cc9c48d09",
     "src/units/srun_a_script_operand_18c4.asm": "4d4a519f66bb53fb3008f336e1354045fd61fa37469dfd37908126d0d6dd8ea6",
@@ -912952,6 +912971,7 @@
     "src/units/srun_a_signed_tile_pair_vdp_writer_6440.asm": "25af67853fcae3506c9b2fc656ac4aa73b18eb28a12a137b7334fcad2d8154e7",
     "src/units/srun_a_slot_insert_13c8.asm": "c746d3bf399f878a2643d0623e6d13e3eea03b8c684c55d9cb9af5256a29e372",
     "src/units/srun_a_slot_mark_1562.asm": "c99b3a0cf8724d657917f90eb6899673acdbea0e9420787a4995aa4a6f991477",
+    "src/units/srun_a_start_display_row_rotation_task_9c2c.asm": "de01e5927e19c5e2ddb3fdb6f252998df39fc06c4e0c958880030c7314899414",
     "src/units/srun_a_state_asset_transfer_selector_1346.asm": "ed4e30fa3005c4e0eb3b0c56e4f6a2bf94a5473d9751d411be6847fe92aa143b",
     "src/units/srun_a_state_branch_7ec8.asm": "fe11eab4df5ca6072655ba3199537cd2d6ce2774848a305c028a356c4ae5d413",
     "src/units/srun_a_state_four_entry_map_carry_test_701e.asm": "e3fba77dad70978ee44ec94b7d9843794fc2578ee80f4bb7b629fa453cdf803c",
@@ -912979,11 +912999,13 @@
     "src/units/srun_m_overlay_state_service_initializer_2d8.asm": "e9120d5ba21dd4fb0f06b894301936573ecc6d84f7bac199b4f0260e1fd56f9a",
     "src/units/srun_m_ram_clear_0310.asm": "fa14b129217f5e339a7e892ca53c53fe328aa9e939a029cce72dcecf860f4f4f",
     "src/units/srun_m_record_pair_setup_helper_4038.asm": "4d2eddbfdc573053582458a0f5ac40912be9f18c45146b992f9574327011ce3c",
+    "src/units/srun_m_refresh_or_clear_word_ram_buffers_7138.asm": "71d248cc132f4530515cd2132b85057a79883396ffb2133c6e4ff2785cc1c48a",
     "src/units/srun_m_resource_sequence_callback_41d6.asm": "a23632caa8f74701004e62b288be7d6e0df433a56dd6fa20060cc00b3482a575",
     "src/units/srun_m_resource_sequence_record_setup_4470.asm": "0dd37c7c51586051b5892cac2c776f7fcb606b50c31868df8623f1e4f899d4bf",
     "src/units/srun_m_selection_record_state_handler_4dd6.asm": "f8ff9e27c0bd8419ea1aacc2649fa1ae4943ec00e9e97e7d28e9f48e6e02990c",
     "src/units/srun_m_sequence_callback_44c2.asm": "a6e8f1a8afaacbf45522a6a0eddd88805901405c5a4d211d25b7bd9eccd74bdb",
     "src/units/srun_m_sequence_callback_step_470a.asm": "8fab38d746ad53d85d343ca51692875e10442b9c240cef56a849435e371d16d1",
+    "src/units/srun_m_start_display_row_rotation_task_8066.asm": "56d411d85605f2263f6a5edac2701ff9a1907eec5aa4345721b786e7f2b05d80",
     "src/units/srun_m_startup_counters_0436.asm": "7ae65b569c5853e5f0981d15a84b83e2554185dbcfabbff2ab48b083a56e3ae9",
     "src/units/srun_m_startup_data_setup_0348.asm": "38d3b2b020bcff6176979af8bffbe98d9e8369f127fa622b6b1e249abaf211d2",
     "src/units/srun_m_startup_fields_0458.asm": "b25bd84f763e23a2e4b3d72e6c0b3d81747da60793f5d828de687d7b4f911b5b",
@@ -984525,9 +984547,9 @@
     },
     "mapped_distinct_instruction_keys": 73213,
     "original_unrooted_entry_dispositions": {
-      "SUPPORTED_STATIC": 769,
+      "SUPPORTED_STATIC": 770,
       "SUPPORTED_STATIC_AND_TRACE": 2,
-      "UNSUPPORTED": 3451
+      "UNSUPPORTED": 3450
     },
     "pointer_target_classes": {
       "lea_absolute": {
@@ -984550,7 +984572,7 @@
       "unknown": 733948
     },
     "regions_by_kind": {
-      "code": 4677,
+      "code": 4679,
       "data": 1161,
       "padding": 0,
       "pointer_table": 1,
@@ -984606,7 +984628,7 @@
     },
     "total_unknown_bytes": 733948,
     "unresolved_direct_targets": 9,
-    "unsupported_entries": 3451
+    "unsupported_entries": 3450
   },
   "trace_coverage": {
     "bootstrap_retry_trigger": "Bind low Sub-CPU execution bytes to IP/SP/BIOS loader images before attributing these PCs",

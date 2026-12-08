@@ -8,7 +8,7 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-244 accepted spans cover 24,620 bytes from 241 source files. Three shared sources add six spans and 376 bytes. All six requested gates passed, including 179 tests. The whole ISO SHA-256 is `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. No runtime gate was run here. Doctor reports missing pinned Git Perl and a Python version warning; see [status](docs/STATUS.md).
+248 accepted spans cover 25,104 bytes from 245 source files. Four overlay-specific sources add four spans and 484 bytes. All six requested gates passed, including 179 tests. The whole ISO SHA-256 is `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. No runtime gate was run. Doctor reports missing pinned Git Perl and a Python version warning; see [status](docs/STATUS.md).
 
 The prior queue checkpoint had 19,891 open Tier 3 entries and no ready Tier 1/2 entries. These are candidate instances, not a confirmed game-authored denominator.
 
@@ -16,6 +16,10 @@ The prior queue checkpoint had 19,891 open Tier 3 entries and no ready Tier 1/2 
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | SRUN_A.P +0x9C2C | 30 | [start display row rotation task A](src/units/srun_a_start_display_row_rotation_task_9c2c.asm) |
+| main 68000 | SRUN_M.PRG +0x8066 | 30 | [start display row rotation task M](src/units/srun_m_start_display_row_rotation_task_8066.asm) |
+| main 68000 | SRUN_A.P +0x8CFE | 212 | [refresh or clear Word RAM buffers A](src/units/srun_a_refresh_or_clear_word_ram_buffers_8cfe.asm) |
+| main 68000 | SRUN_M.PRG +0x7138 | 212 | [refresh or clear Word RAM buffers M](src/units/srun_m_refresh_or_clear_word_ram_buffers_7138.asm) |
 | main 68000 | SRUN_A.P +0x9C84 | 102 | [init_display_row_rotation_record](src/shared/init_display_row_rotation_record.s) |
 | main 68000 | SRUN_M.PRG +0x80BE | 102 | [init_display_row_rotation_record](src/shared/init_display_row_rotation_record.s) |
 | main 68000 | SRUN_A.P +0x9082 | 64 | [load_selected_word_ram_block](src/shared/load_selected_word_ram_block.s) |
