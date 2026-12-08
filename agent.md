@@ -8,7 +8,7 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-248 accepted spans cover 25,104 bytes from 245 source files. Four overlay-specific sources add four spans and 484 bytes. All six requested gates passed, including 179 tests. The whole ISO SHA-256 is `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. No runtime gate was run. Doctor reports missing pinned Git Perl and a Python version warning; see [status](docs/STATUS.md).
+361 accepted spans cover 30,212 bytes from 248 source files. Three shared sources add 113 spans and 5,108 bytes. All six requested gates passed, including 179 tests. The ISO SHA-256 is `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Runtime was not run. Doctor reports missing pinned Git Perl and a Python version warning; see [status](docs/STATUS.md).
 
 The prior queue checkpoint had 19,891 open Tier 3 entries and no ready Tier 1/2 entries. These are candidate instances, not a confirmed game-authored denominator.
 
@@ -16,6 +16,119 @@ The prior queue checkpoint had 19,891 open Tier 3 entries and no ready Tier 1/2 
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_10.P +0x3474 | 60 | [copy_and_mark_display_slot](src/shared/copy_and_mark_display_slot.s) |
+| main 68000 | COM_11.P +0x3474 | 60 | [copy_and_mark_display_slot](src/shared/copy_and_mark_display_slot.s) |
+| main 68000 | COM_12.P +0x3474 | 60 | [copy_and_mark_display_slot](src/shared/copy_and_mark_display_slot.s) |
+| main 68000 | COM_13.P +0x3474 | 60 | [copy_and_mark_display_slot](src/shared/copy_and_mark_display_slot.s) |
+| main 68000 | COM_14.P +0x3474 | 60 | [copy_and_mark_display_slot](src/shared/copy_and_mark_display_slot.s) |
+| main 68000 | COM_20.P +0x3474 | 60 | [copy_and_mark_display_slot](src/shared/copy_and_mark_display_slot.s) |
+| main 68000 | COM_21.P +0x3474 | 60 | [copy_and_mark_display_slot](src/shared/copy_and_mark_display_slot.s) |
+| main 68000 | COM_22.P +0x3474 | 60 | [copy_and_mark_display_slot](src/shared/copy_and_mark_display_slot.s) |
+| main 68000 | COM_30.P +0x3474 | 60 | [copy_and_mark_display_slot](src/shared/copy_and_mark_display_slot.s) |
+| main 68000 | COM_31.P +0x3474 | 60 | [copy_and_mark_display_slot](src/shared/copy_and_mark_display_slot.s) |
+| main 68000 | COM_32.P +0x3474 | 60 | [copy_and_mark_display_slot](src/shared/copy_and_mark_display_slot.s) |
+| main 68000 | COM_33.P +0x3474 | 60 | [copy_and_mark_display_slot](src/shared/copy_and_mark_display_slot.s) |
+| main 68000 | COM_34.P +0x3474 | 60 | [copy_and_mark_display_slot](src/shared/copy_and_mark_display_slot.s) |
+| main 68000 | COM_35.P +0x3474 | 60 | [copy_and_mark_display_slot](src/shared/copy_and_mark_display_slot.s) |
+| main 68000 | COM_40.P +0x3474 | 60 | [copy_and_mark_display_slot](src/shared/copy_and_mark_display_slot.s) |
+| main 68000 | COM_41.P +0x3474 | 60 | [copy_and_mark_display_slot](src/shared/copy_and_mark_display_slot.s) |
+| main 68000 | COM_50.P +0x3474 | 60 | [copy_and_mark_display_slot](src/shared/copy_and_mark_display_slot.s) |
+| main 68000 | COM_51.P +0x3474 | 60 | [copy_and_mark_display_slot](src/shared/copy_and_mark_display_slot.s) |
+| main 68000 | COM_52.P +0x3474 | 60 | [copy_and_mark_display_slot](src/shared/copy_and_mark_display_slot.s) |
+| main 68000 | COM_60.P +0x3474 | 60 | [copy_and_mark_display_slot](src/shared/copy_and_mark_display_slot.s) |
+| main 68000 | COM_61.P +0x3474 | 60 | [copy_and_mark_display_slot](src/shared/copy_and_mark_display_slot.s) |
+| main 68000 | COM_62.P +0x3474 | 60 | [copy_and_mark_display_slot](src/shared/copy_and_mark_display_slot.s) |
+| main 68000 | COM_63.P +0x3474 | 60 | [copy_and_mark_display_slot](src/shared/copy_and_mark_display_slot.s) |
+| main 68000 | COM_64.P +0x3474 | 60 | [copy_and_mark_display_slot](src/shared/copy_and_mark_display_slot.s) |
+| main 68000 | COM_65.P +0x3474 | 60 | [copy_and_mark_display_slot](src/shared/copy_and_mark_display_slot.s) |
+| main 68000 | COM_66.P +0x3474 | 60 | [copy_and_mark_display_slot](src/shared/copy_and_mark_display_slot.s) |
+| main 68000 | COM_67.P +0x3474 | 60 | [copy_and_mark_display_slot](src/shared/copy_and_mark_display_slot.s) |
+| main 68000 | COM_68.P +0x36A6 | 60 | [copy_and_mark_display_slot](src/shared/copy_and_mark_display_slot.s) |
+| main 68000 | COM_70.P +0x3474 | 60 | [copy_and_mark_display_slot](src/shared/copy_and_mark_display_slot.s) |
+| main 68000 | COM_71.P +0x3474 | 60 | [copy_and_mark_display_slot](src/shared/copy_and_mark_display_slot.s) |
+| main 68000 | COM_72.P +0x3474 | 60 | [copy_and_mark_display_slot](src/shared/copy_and_mark_display_slot.s) |
+| main 68000 | COM_73.P +0x3474 | 60 | [copy_and_mark_display_slot](src/shared/copy_and_mark_display_slot.s) |
+| main 68000 | SRUN_A.P +0x47BC | 60 | [copy_and_mark_display_slot](src/shared/copy_and_mark_display_slot.s) |
+| main 68000 | SRUN_M.PRG +0x5DCA | 60 | [copy_and_mark_display_slot](src/shared/copy_and_mark_display_slot.s) |
+| main 68000 | SRUN_X.P +0x2F2E | 60 | [copy_and_mark_display_slot](src/shared/copy_and_mark_display_slot.s) |
+| main 68000 | COM_10.P +0x2F94 | 54 | [append_word_to_16_slot_queue](src/shared/append_word_to_16_slot_queue.s) |
+| main 68000 | COM_11.P +0x2F94 | 54 | [append_word_to_16_slot_queue](src/shared/append_word_to_16_slot_queue.s) |
+| main 68000 | COM_12.P +0x2F94 | 54 | [append_word_to_16_slot_queue](src/shared/append_word_to_16_slot_queue.s) |
+| main 68000 | COM_13.P +0x2F94 | 54 | [append_word_to_16_slot_queue](src/shared/append_word_to_16_slot_queue.s) |
+| main 68000 | COM_14.P +0x2F94 | 54 | [append_word_to_16_slot_queue](src/shared/append_word_to_16_slot_queue.s) |
+| main 68000 | COM_20.P +0x2F94 | 54 | [append_word_to_16_slot_queue](src/shared/append_word_to_16_slot_queue.s) |
+| main 68000 | COM_21.P +0x2F94 | 54 | [append_word_to_16_slot_queue](src/shared/append_word_to_16_slot_queue.s) |
+| main 68000 | COM_22.P +0x2F94 | 54 | [append_word_to_16_slot_queue](src/shared/append_word_to_16_slot_queue.s) |
+| main 68000 | COM_30.P +0x2F94 | 54 | [append_word_to_16_slot_queue](src/shared/append_word_to_16_slot_queue.s) |
+| main 68000 | COM_31.P +0x2F94 | 54 | [append_word_to_16_slot_queue](src/shared/append_word_to_16_slot_queue.s) |
+| main 68000 | COM_32.P +0x2F94 | 54 | [append_word_to_16_slot_queue](src/shared/append_word_to_16_slot_queue.s) |
+| main 68000 | COM_33.P +0x2F94 | 54 | [append_word_to_16_slot_queue](src/shared/append_word_to_16_slot_queue.s) |
+| main 68000 | COM_34.P +0x2F94 | 54 | [append_word_to_16_slot_queue](src/shared/append_word_to_16_slot_queue.s) |
+| main 68000 | COM_35.P +0x2F94 | 54 | [append_word_to_16_slot_queue](src/shared/append_word_to_16_slot_queue.s) |
+| main 68000 | COM_40.P +0x2F94 | 54 | [append_word_to_16_slot_queue](src/shared/append_word_to_16_slot_queue.s) |
+| main 68000 | COM_41.P +0x2F94 | 54 | [append_word_to_16_slot_queue](src/shared/append_word_to_16_slot_queue.s) |
+| main 68000 | COM_50.P +0x2F94 | 54 | [append_word_to_16_slot_queue](src/shared/append_word_to_16_slot_queue.s) |
+| main 68000 | COM_51.P +0x2F94 | 54 | [append_word_to_16_slot_queue](src/shared/append_word_to_16_slot_queue.s) |
+| main 68000 | COM_52.P +0x2F94 | 54 | [append_word_to_16_slot_queue](src/shared/append_word_to_16_slot_queue.s) |
+| main 68000 | COM_60.P +0x2F94 | 54 | [append_word_to_16_slot_queue](src/shared/append_word_to_16_slot_queue.s) |
+| main 68000 | COM_61.P +0x2F94 | 54 | [append_word_to_16_slot_queue](src/shared/append_word_to_16_slot_queue.s) |
+| main 68000 | COM_62.P +0x2F94 | 54 | [append_word_to_16_slot_queue](src/shared/append_word_to_16_slot_queue.s) |
+| main 68000 | COM_63.P +0x2F94 | 54 | [append_word_to_16_slot_queue](src/shared/append_word_to_16_slot_queue.s) |
+| main 68000 | COM_64.P +0x2F94 | 54 | [append_word_to_16_slot_queue](src/shared/append_word_to_16_slot_queue.s) |
+| main 68000 | COM_65.P +0x2F94 | 54 | [append_word_to_16_slot_queue](src/shared/append_word_to_16_slot_queue.s) |
+| main 68000 | COM_66.P +0x2F94 | 54 | [append_word_to_16_slot_queue](src/shared/append_word_to_16_slot_queue.s) |
+| main 68000 | COM_67.P +0x2F94 | 54 | [append_word_to_16_slot_queue](src/shared/append_word_to_16_slot_queue.s) |
+| main 68000 | COM_68.P +0x31E8 | 54 | [append_word_to_16_slot_queue](src/shared/append_word_to_16_slot_queue.s) |
+| main 68000 | COM_70.P +0x2F94 | 54 | [append_word_to_16_slot_queue](src/shared/append_word_to_16_slot_queue.s) |
+| main 68000 | COM_71.P +0x2F94 | 54 | [append_word_to_16_slot_queue](src/shared/append_word_to_16_slot_queue.s) |
+| main 68000 | COM_72.P +0x2F94 | 54 | [append_word_to_16_slot_queue](src/shared/append_word_to_16_slot_queue.s) |
+| main 68000 | COM_73.P +0x2F94 | 54 | [append_word_to_16_slot_queue](src/shared/append_word_to_16_slot_queue.s) |
+| main 68000 | SRUN_A.P +0x42DC | 54 | [append_word_to_16_slot_queue](src/shared/append_word_to_16_slot_queue.s) |
+| main 68000 | SRUN_M.PRG +0x58EA | 54 | [append_word_to_16_slot_queue](src/shared/append_word_to_16_slot_queue.s) |
+| main 68000 | SRUN_X.P +0x2A4E | 54 | [append_word_to_16_slot_queue](src/shared/append_word_to_16_slot_queue.s) |
+| main 68000 | COM_10.P +0x3CEA | 26 | [wait_for_timer_or_save_continuation](src/shared/wait_for_timer_or_save_continuation.s) |
+| main 68000 | COM_11.P +0x3CEA | 26 | [wait_for_timer_or_save_continuation](src/shared/wait_for_timer_or_save_continuation.s) |
+| main 68000 | COM_12.P +0x3CEA | 26 | [wait_for_timer_or_save_continuation](src/shared/wait_for_timer_or_save_continuation.s) |
+| main 68000 | COM_13.P +0x3CEA | 26 | [wait_for_timer_or_save_continuation](src/shared/wait_for_timer_or_save_continuation.s) |
+| main 68000 | COM_14.P +0x3CEA | 26 | [wait_for_timer_or_save_continuation](src/shared/wait_for_timer_or_save_continuation.s) |
+| main 68000 | COM_20.P +0x3CEA | 26 | [wait_for_timer_or_save_continuation](src/shared/wait_for_timer_or_save_continuation.s) |
+| main 68000 | COM_21.P +0x3CEA | 26 | [wait_for_timer_or_save_continuation](src/shared/wait_for_timer_or_save_continuation.s) |
+| main 68000 | COM_22.P +0x3CEA | 26 | [wait_for_timer_or_save_continuation](src/shared/wait_for_timer_or_save_continuation.s) |
+| main 68000 | COM_23.P +0x314A | 26 | [wait_for_timer_or_save_continuation](src/shared/wait_for_timer_or_save_continuation.s) |
+| main 68000 | COM_24.P +0x314A | 26 | [wait_for_timer_or_save_continuation](src/shared/wait_for_timer_or_save_continuation.s) |
+| main 68000 | COM_30.P +0x3CEA | 26 | [wait_for_timer_or_save_continuation](src/shared/wait_for_timer_or_save_continuation.s) |
+| main 68000 | COM_31.P +0x3CEA | 26 | [wait_for_timer_or_save_continuation](src/shared/wait_for_timer_or_save_continuation.s) |
+| main 68000 | COM_32.P +0x3CEA | 26 | [wait_for_timer_or_save_continuation](src/shared/wait_for_timer_or_save_continuation.s) |
+| main 68000 | COM_33.P +0x3CEA | 26 | [wait_for_timer_or_save_continuation](src/shared/wait_for_timer_or_save_continuation.s) |
+| main 68000 | COM_34.P +0x3CEA | 26 | [wait_for_timer_or_save_continuation](src/shared/wait_for_timer_or_save_continuation.s) |
+| main 68000 | COM_35.P +0x3CEA | 26 | [wait_for_timer_or_save_continuation](src/shared/wait_for_timer_or_save_continuation.s) |
+| main 68000 | COM_40.P +0x3CEA | 26 | [wait_for_timer_or_save_continuation](src/shared/wait_for_timer_or_save_continuation.s) |
+| main 68000 | COM_41.P +0x3CEA | 26 | [wait_for_timer_or_save_continuation](src/shared/wait_for_timer_or_save_continuation.s) |
+| main 68000 | COM_42.P +0x36EE | 26 | [wait_for_timer_or_save_continuation](src/shared/wait_for_timer_or_save_continuation.s) |
+| main 68000 | COM_43.P +0x36EE | 26 | [wait_for_timer_or_save_continuation](src/shared/wait_for_timer_or_save_continuation.s) |
+| main 68000 | COM_44.P +0x36EE | 26 | [wait_for_timer_or_save_continuation](src/shared/wait_for_timer_or_save_continuation.s) |
+| main 68000 | COM_50.P +0x3D3A | 26 | [wait_for_timer_or_save_continuation](src/shared/wait_for_timer_or_save_continuation.s) |
+| main 68000 | COM_51.P +0x3CEA | 26 | [wait_for_timer_or_save_continuation](src/shared/wait_for_timer_or_save_continuation.s) |
+| main 68000 | COM_52.P +0x3CEA | 26 | [wait_for_timer_or_save_continuation](src/shared/wait_for_timer_or_save_continuation.s) |
+| main 68000 | COM_53.P +0x36EE | 26 | [wait_for_timer_or_save_continuation](src/shared/wait_for_timer_or_save_continuation.s) |
+| main 68000 | COM_54.P +0x36EE | 26 | [wait_for_timer_or_save_continuation](src/shared/wait_for_timer_or_save_continuation.s) |
+| main 68000 | COM_60.P +0x3CEA | 26 | [wait_for_timer_or_save_continuation](src/shared/wait_for_timer_or_save_continuation.s) |
+| main 68000 | COM_61.P +0x3CEA | 26 | [wait_for_timer_or_save_continuation](src/shared/wait_for_timer_or_save_continuation.s) |
+| main 68000 | COM_62.P +0x3CEA | 26 | [wait_for_timer_or_save_continuation](src/shared/wait_for_timer_or_save_continuation.s) |
+| main 68000 | COM_63.P +0x3CEA | 26 | [wait_for_timer_or_save_continuation](src/shared/wait_for_timer_or_save_continuation.s) |
+| main 68000 | COM_64.P +0x3CEA | 26 | [wait_for_timer_or_save_continuation](src/shared/wait_for_timer_or_save_continuation.s) |
+| main 68000 | COM_65.P +0x3CEA | 26 | [wait_for_timer_or_save_continuation](src/shared/wait_for_timer_or_save_continuation.s) |
+| main 68000 | COM_66.P +0x3CEA | 26 | [wait_for_timer_or_save_continuation](src/shared/wait_for_timer_or_save_continuation.s) |
+| main 68000 | COM_67.P +0x3CEA | 26 | [wait_for_timer_or_save_continuation](src/shared/wait_for_timer_or_save_continuation.s) |
+| main 68000 | COM_68.P +0x3F1E | 26 | [wait_for_timer_or_save_continuation](src/shared/wait_for_timer_or_save_continuation.s) |
+| main 68000 | COM_70.P +0x3CEA | 26 | [wait_for_timer_or_save_continuation](src/shared/wait_for_timer_or_save_continuation.s) |
+| main 68000 | COM_71.P +0x3CEA | 26 | [wait_for_timer_or_save_continuation](src/shared/wait_for_timer_or_save_continuation.s) |
+| main 68000 | COM_72.P +0x3CEA | 26 | [wait_for_timer_or_save_continuation](src/shared/wait_for_timer_or_save_continuation.s) |
+| main 68000 | COM_73.P +0x3CEA | 26 | [wait_for_timer_or_save_continuation](src/shared/wait_for_timer_or_save_continuation.s) |
+| main 68000 | COM_74.P +0x36EE | 26 | [wait_for_timer_or_save_continuation](src/shared/wait_for_timer_or_save_continuation.s) |
+| main 68000 | SRUN_A.P +0x3250 | 26 | [wait_for_timer_or_save_continuation](src/shared/wait_for_timer_or_save_continuation.s) |
+| main 68000 | SRUN_M.PRG +0x5334 | 26 | [wait_for_timer_or_save_continuation](src/shared/wait_for_timer_or_save_continuation.s) |
+| main 68000 | SRUN_X.P +0x2498 | 26 | [wait_for_timer_or_save_continuation](src/shared/wait_for_timer_or_save_continuation.s) |
 | main 68000 | SRUN_A.P +0x9C2C | 30 | [start display row rotation task A](src/units/srun_a_start_display_row_rotation_task_9c2c.asm) |
 | main 68000 | SRUN_M.PRG +0x8066 | 30 | [start display row rotation task M](src/units/srun_m_start_display_row_rotation_task_8066.asm) |
 | main 68000 | SRUN_A.P +0x8CFE | 212 | [refresh or clear Word RAM buffers A](src/units/srun_a_refresh_or_clear_word_ram_buffers_8cfe.asm) |
