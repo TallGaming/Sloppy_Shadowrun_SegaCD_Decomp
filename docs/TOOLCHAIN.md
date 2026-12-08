@@ -2,6 +2,8 @@
 
 For current function matching, follow [definitions.md](definitions.md) and use the [document and attempt-log index](../agent.md).
 
+The current clone uses Python 3.12.16. Doctor reports the pinned Git Perl missing; the portable Git here has no Perl. Python 3.13.14 is required only for the pinned headless BlastEm build. See [STATUS.md](STATUS.md) for current gates.
+
 ## VERIFIED active tools
 
 - `vasmm68k_mot.exe` reports vasm 1.9a, M68k backend 2.5a, Motorola syntax 3.15d, and binary output 2.1. The active flat-binary invocation is `-Fbin -m68000 -no-opt`. Executable SHA-256: `5e6203179a14b4750158f7c8342e284e3e228cfeed6b1f7ca47599ec49437d65`.
@@ -24,7 +26,7 @@ The official GUI-subsystem Windows binary allocates its own console, so redirect
 
 For desktop-independent normal controller commands, the separately derived CUI tool pre-scans `-b` before configuration and guards only native-debugger/audio/event-refresh calls that require absent SDL renderer state. The isolated launcher applies process-local Windows error-mode suppression and requires exactly one unsigned decimal `-b FRAMES` value in `1..INT_MAX` before child creation. Programmatic capture uses pinned pywinpty 3.1.2 (MIT; CPython 3.13 x64 wheel SHA-256 `d968dc4300b497f048318387781ed9931dc0038815f25b4f642a1749448769cb`). Qualified invocation: `blastem-headless.exe -b 36000 -d -r J <canonical-named-rebuilt-static.cue>`. Native `frames`, `binddown`, `bindup`, and read-only `io:pads[0]` showed Start released/pressed/released; no SDL dummy backend, CUA, OS input injection, PC/register write, or game-memory write was used.
 
-No original Compile/Sega toolchain provenance has been established. No C compiler is selected; C remains a later option where feasible.
+No original Compile/Sega toolchain provenance has been established. The project authors matching code in named, well-commented hand-written assembly.
 
 ## Pinned Genesis Plus GX runtime qualification
 

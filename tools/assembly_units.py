@@ -26,6 +26,13 @@ LOCK_PATH = REPO_ROOT / "config" / "tools.lock.json"
 OUTPUT_ROOT = REPO_ROOT / "build" / "units"
 FLAGS = ["-Fbin", "-m68000", "-no-opt"]
 
+# Immutable byte extents from the canonical 2048-byte-sector disc inventory.
+SECTOR_SIZE = 2048
+VENDOR_EXTENTS = (
+    ("MSCDM.BIN", 655 * SECTOR_SIZE, 655 * SECTOR_SIZE + 7562),
+    ("MSCDS.BIN", 659 * SECTOR_SIZE, 659 * SECTOR_SIZE + 1284),
+)
+
 
 def sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
@@ -50,6 +57,23 @@ def _fail(message: str) -> None:
     raise ValueError(f"assembly unit manifest: {message}")
 
 
+def _check_sector_size(manifest: dict) -> None:
+    disc = manifest.get("disc", {})
+    if not isinstance(disc, dict) or disc.get("sector_size", SECTOR_SIZE) != SECTOR_SIZE:
+        _fail(f"canonical sector_size must be {SECTOR_SIZE}")
+
+
+def _reject_vendor_enrollment(unit_id: str, identity: object, lba: int, start: int, end: int) -> None:
+    if isinstance(identity, str):
+        basename = identity.replace("\\", "/").rsplit("/", 1)[-1].upper()
+        if any(basename == name for name, _, _ in VENDOR_EXTENTS):
+            _fail(f"{unit_id}: vendor module {basename} is permanently protected")
+    disc_start, disc_end = lba * SECTOR_SIZE + start, lba * SECTOR_SIZE + end
+    for name, protected_start, protected_end in VENDOR_EXTENTS:
+        if disc_start < protected_end and protected_start < disc_end:
+            _fail(f"{unit_id}: disc range overlaps permanently protected vendor module {name}")
+
+
 def _safe_id(value: object) -> str:
     if not isinstance(value, str) or not re.fullmatch(r"[a-z0-9][a-z0-9_-]*", value):
         _fail("unit id must contain only lowercase letters, digits, '_' or '-'")
@@ -67,6 +91,7 @@ def load_units(manifest: dict | None = None) -> list[dict]:
     """Load and validate independently authored, non-overlapping assembly units."""
     if manifest is None:
         manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    _check_sector_size(manifest)
     units = manifest.get("assembly_units", [])
     if not isinstance(units, list):
         _fail("assembly_units must be a list")
@@ -79,6 +104,9 @@ def load_units(manifest: dict | None = None) -> list[dict]:
         pilot_start = _integer(pilot, "start")
         pilot_end = _integer(pilot, "end_exclusive")
         pilot_lba = _integer(pilot, "file_lba")
+        if pilot_end <= pilot_start:
+            _fail("legacy pilot: end_exclusive must follow start")
+        _reject_vendor_enrollment("legacy pilot", pilot.get("file"), pilot_lba, pilot_start, pilot_end)
         intervals[pilot_lba] = [(pilot_start, pilot_end, "legacy pilot")]
     validated: list[dict] = []
     for raw in units:
@@ -96,6 +124,10 @@ def load_units(manifest: dict | None = None) -> list[dict]:
         if length != end - start:
             _fail(f"{unit_id}: length does not equal end_exclusive - start")
         lba = _integer(unit, "file_lba")
+        identity = unit.get("file")
+        if not isinstance(identity, str) or not identity:
+            _fail(f"{unit_id}: file is required for canonical identity validation")
+        _reject_vendor_enrollment(unit_id, identity, lba, start, end)
         source = unit.get("authored_source", unit.get("source"))
         if not isinstance(source, str) or not source:
             _fail(f"{unit_id}: authored_source is required")
@@ -106,9 +138,6 @@ def load_units(manifest: dict | None = None) -> list[dict]:
         expected_hash = unit.get("sha256")
         if not isinstance(expected_hash, str) or not re.fullmatch(r"[0-9a-f]{64}", expected_hash):
             _fail(f"{unit_id}: sha256 must be a lowercase SHA-256")
-        identity = unit.get("file")
-        if not isinstance(identity, str) or not identity:
-            _fail(f"{unit_id}: file is required for canonical identity validation")
         for old_start, old_end, old_id in intervals.setdefault(lba, []):
             if start < old_end and old_start < end:
                 _fail(f"{unit_id}: overlaps {old_id} at file LBA {lba}")
@@ -199,6 +228,11 @@ def fresh_canonical_inventory(manifest: dict, iso_path: Path) -> dict:
 
 def validate_canonical_identity(unit: dict, manifest: dict, iso_path: Path, inventory: dict | None = None) -> int:
     """Bind a unit to exactly one inventory file and one canonical ISO extent."""
+    _check_sector_size(manifest)
+    _reject_vendor_enrollment(
+        unit.get("id", "<unknown>"), unit.get("file"),
+        _integer(unit, "file_lba"), _integer(unit, "start"), _integer(unit, "end_exclusive"),
+    )
     if inventory is None:
         inventory = fresh_canonical_inventory(manifest, iso_path)
     matches = [entry for entry in inventory["files"] if entry["filename"] == unit["file"]]

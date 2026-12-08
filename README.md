@@ -76,13 +76,10 @@ Shining Force CD, Final Fight CD, or After Burner III. Shadowrun-specific engine
 code linked into each overlay is the working inference; a failed comparison is
 not proof of ownership.
 
-Those rows are at zero authored matches because the existing rules preserve
-multi-overlay shared routines. Zero does not mean they are irrelevant, already
-implemented, or safely removable. Future shared-code matching needs an explicit
-scope/provenance decision. For exact duplicates, one reviewed source can serve
-multiple overlay instances; address-dependent variants still need separate
-build and byte verification at every enrolled site. That reuse reduces repeated
-writing, not the validation requirement.
+Those shared rows currently have zero authored matches. Game-authored shared
+SRUN/COM bodies are eligible after complete CFG and non-vendor provenance checks.
+Use one named, commented source per shared body; enroll each occurrence and
+verify its canonical slice and the whole ISO.
 
 Two useful estimates for continuing the catalog work are:
 
@@ -91,8 +88,8 @@ Two useful estimates for continuing the catalog work are:
 - **Full game-code coverage, including the repeated engine:** 3,098 exact-distinct
   bodies left (about 3,100), or roughly 1,850 after normalization.
 
-The full-game target would require reviewing the current shared-code
-preservation policy; this publication does not silently relax it.
+Permanently preserve `MSCDM.BIN` and `MSCDS.BIN` as mapped canonical bytes;
+never author, enroll or decompile them.
 
 ## Where to start
 
@@ -192,8 +189,8 @@ choosing a span. `python -m tools.queue next` previews the next candidate withou
 claiming it; take an explicit claim in the one authoritative queue for your
 work before substantive analysis. Read the earlier outcomes and only retry a
 blocked attempt when its recorded trigger changes. Ready Tier 1/2 candidates are currently
-exhausted; remaining Tier 3 work needs new evidence/discovery or a reviewed scope
-decision, rather than treating a queue preview as authoring permission.
+exhausted; remaining Tier 3 work needs complete CFG and non-vendor provenance
+evidence before authoring.
 
 A match means readable maintained assembly, independently built with the pinned
 assembler, exact canonical bytes, sound CFG boundaries, manifest enrollment, and
@@ -201,12 +198,7 @@ an integrated static gate. Original-byte `incbin` blocks, raw opcode dumps,
 approximate behavior, or a matching first basic block are not substitutes.
 Document unknown field meanings as unknown and keep ownership inferences labeled.
 
-**The maintainer's local assembly loop was paused on 2026-12-02** to map code for a
-native Nintendo 64 static-recompilation investigation. This repository preserves
-that checkpoint and explicitly supports another contributor continuing the
-assembly track. Historical pause notices describe that local direction; they
-do not mean the assembly is finished. The current publication performs no new
-matching and changes no accepted assembly or manifest ranges.
+**Assembly Matching + Integrated Code Mapping are active.** The 2026-12-02 N64-only pause is historical. The current policy permanently preserves the vendor modules and permits verified game-authored shared bodies.
 
 ## Mapping track and known gaps
 

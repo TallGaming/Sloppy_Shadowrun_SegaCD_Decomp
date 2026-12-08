@@ -1,0 +1,48 @@
+# Hash-bound inputs must have the recorded checkout bytes.
+src/** text eol=lf
+reference/** text eol=lf
+reference/manifest.json text eol=crlf
+reference/code_map_vendor_evidence.json text eol=crlf
+reference/static-checkpoints/function-census-reconciliation-2026-12-01/audit.json text eol=crlf
+tools/code_map.py text eol=lf
+tools/assembly_units.py text eol=lf
+tests/test_vendor_guard.py text eol=lf
+tools/code_map_runtime.py text eol=crlf
+
+# These committed files contain CRLF or mixed endings; keep their bytes.
+/config/genesis_plus_gx.lock.json -text
+/tests/test_compare_afterburner3.py -text
+/tests/test_compare_afterburner_table.py -text
+/tests/test_compare_final_fight_cd.py -text
+/tests/test_compare_robo_aleste.py -text
+/tests/test_compare_shining_force_cd.py -text
+/tests/test_compare_vendor_bios.py -text
+/tests/test_genesis_plus_gx.py -text
+/tests/test_map_shared_sound_interface.py -text
+/tests/test_pilot_boundary_audit.py -text
+/tools/audit_pilot_boundary.py -text
+/tools/baseline.py -text whitespace=cr-at-eol
+/tools/bootstrap_genesis_plus_gx.py -text
+/tools/bootstrap_tools.py -text
+/tools/compare_afterburner3.py -text
+/tools/compare_afterburner_table.py -text
+/tools/compare_final_fight_cd.py -text
+/tools/compare_robo_aleste.py -text
+/tools/compare_shining_force_cd.py -text
+/tools/compare_vendor_bios.py -text
+/tools/gx_boundary_hook.c -text
+/tools/gx_runner.py -text
+/tools/gx_trace_hook.c -text
+/tools/map_shared_sound_interface.py -text
+/tools/qualify_genesis_plus_gx.py -text
+/tools/reintegrate.py -text whitespace=cr-at-eol
+/docs/pre-park-2026-11-26.md -text
+/docs/pre-park-2026-11-27.md -text
+
+# Binary assets are never normalized.
+*.bin binary
+*.BIN binary
+*.iso binary
+*.ISO binary
+*.wav binary
+*.WAV binary

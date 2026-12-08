@@ -146,6 +146,7 @@ def load_context() -> tuple[dict, Path]:
 def prepare_static_disc() -> dict:
     """Fresh-build the pilot and create the ignored reconstructed disc set."""
     manifest, reference_root = load_context()
+    load_units(manifest)
     # New authored ranges are manifest-driven.  Keep the established pilot
     # path intact until a manifest explicitly opts into this generalized form.
     if "assembly_units" in manifest:

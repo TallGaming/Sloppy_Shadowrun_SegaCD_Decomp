@@ -4,7 +4,7 @@ This guide accompanies the 2026-12-02 public handoff. The maintainer's local
 session pivoted to N64 static-recompilation mapping, leaving 238 verified
 authored units / 24,244 bytes intact. Publishing them is intended to let another
 contributor continue the assembly track; this handoff itself performs no new
-matching and grants no new vendor/shared-code authoring exception.
+matching. The current shared-code and permanent vendor policies are in [AGENTS.md](../AGENTS.md).
 
 ## 1. Establish your checkout and inputs
 
@@ -18,15 +18,13 @@ and follow the setup commands in [README.md](../README.md).
 Read [AGENTS.md](../AGENTS.md), [agent.md](../agent.md),
 [definitions.md](definitions.md), [WORKFLOW.md section 0](WORKFLOW.md#0-hard-gates),
 [HANDOFF.md](HANDOFF.md), [STATUS.md](STATUS.md), [LAYOUT.md](LAYOUT.md), and all
-dated logs relevant to a candidate. Current HANDOFF priorities describe the
-mapping track; use this guide for the independent matching track. Historical
+dated logs relevant to a candidate. Current HANDOFF priorities integrate matching and mapping. Historical
 model budgets and multi-agent machine allocations are session records, not
 requirements to reproduce someone else's account or hardware.
 
 Run the baseline/doctor checks before analysis once your inputs and dependencies
 are configured. A fresh clone without originals cannot reproduce the disc gate.
-Never alter your original disc/BIOS files, and never overwrite existing backup
-bundles. Keep build outputs and captures ignored.
+Never alter the original disc, BIOS or configured backup directory. Keep build outputs and captures ignored.
 
 ## 2. Use the right denominator
 
@@ -49,10 +47,7 @@ to make old blocked candidates appear new. At publication the recorded active
 claims are empty; if a future snapshot has claims, coordinate or explicitly
 release them with a recorded reason before taking ownership.
 
-Use one authoritative queue checkout for a coordinated matching effort. An
-independent fork has its own authority; do not write into the maintainer's
-historical C: checkout. `sync_workspaces` targets that local workflow and is not
-needed for a single-clone contributor.
+Use this single checkout and its queue as the authority. `sync_workspaces` is an optional legacy utility and is not part of this workflow.
 
 Read-only preview and validation commands:
 
@@ -78,10 +73,8 @@ retry. A prior BLOCKED outcome needs changed evidence matching its retry trigger
 a new date or renamed attempt is not new evidence.
 
 At this snapshot, ready Tier 1 and Tier 2 candidates are exhausted; 19,891 open
-candidates rank Tier 3. `queue next` may therefore show a preserved shared or
-incomplete candidate, not an automatically eligible match. Further progress
-needs new boundary/provenance evidence, new discovery, changed blocker triggers,
-or an explicit reviewed shared-code scope decision.
+candidates rank Tier 3. `queue next` can show a shared or incomplete candidate;
+validate complete boundaries and game-authored, non-vendor provenance before a match.
 
 ## 4. Establish boundaries and ownership
 
@@ -96,12 +89,11 @@ separately justified next entry. Shared tails, disjoint ranges, coroutine resume
 PCs, and branches into a body need explicit evidence. Do not guess an end from
 the next convenient instruction or overwrite an unmodeled gap.
 
-Preserve `MSCDM.BIN` / `MSCDS.BIN` and suspected vendor/template routines. The
-1,529 distinct COM-engine/SRUN-COM-kernel bodies are important remaining work,
-but existing rules also preserve multi-overlay shared routines. Their absence
-from the authored count is a scope restriction, not proof they are an external
-library. Propose a provenance-backed policy change before authoring them; the
-current publication does not grant it.
+Permanently preserve `MSCDM.BIN` / `MSCDS.BIN` as mapped canonical bytes; never
+author, enroll or decompile them. Preserve other suspected vendor routines.
+Game-authored shared SRUN/COM bodies are eligible after complete CFG and
+non-vendor provenance checks. Use one named, commented source per body; verify
+each enrolled occurrence against its canonical slice and the whole ISO.
 
 ## 5. Write readable source and verify independently
 
@@ -142,9 +134,7 @@ as executed because the old pilot was captured.
 
 ## 6. Preserve evidence and refresh dependent metadata
 
-Append START/outcome/evidence/retry information to that day's ledger; index a new
-Markdown ledger in AGENTS.md and agent.md. Update the source index, STATUS,
-three-line PROGRESS, and matching notes. Use exact-duplicate anchors only as
+Record START/outcome/evidence/retry information in an approved record. Preserve existing historical ledgers. Obtain user approval and register a new Markdown file in the AGENTS.md index before creation. Update the source index, STATUS, three-line PROGRESS and matching notes. Use exact-duplicate anchors only as
 allowed in definitions; do not hide failures by relabeling them as duplicates.
 
 Manifest/source changes invalidate census and mapper hash bindings. Regenerate
@@ -155,8 +145,7 @@ manifest, not every later manifest. Regenerating mapping after further matching
 must preserve unresolved reasons and the distinction between baseline catalog
 counts and new discoveries.
 
-Commit a coherent verified checkpoint and create a new uniquely named verified
-Git bundle. For a contribution, provide source/ranges, byte results, static-gate
+Commit or push only when authorized; the configured backup directory is read-only. For a contribution, provide source/ranges, byte results, static-gate
 result, test result, and limits. Publish hashes and compact receipts, never game
 files, a rebuilt disc, BIOS, or raw memory dumps. See [PUBLICATION.md](PUBLICATION.md).
 

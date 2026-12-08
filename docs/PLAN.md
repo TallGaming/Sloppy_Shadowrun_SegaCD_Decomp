@@ -11,7 +11,7 @@ On native Windows: inventory the fixed reference; reconstruct a meaningful game-
 - Use `SRUN_A.P [0x2A,0x308)` as the reviewed 734-byte code-plus-data pilot, subject to runtime-semantic and vendor-boundary confirmation.
 - Reject `MSCDS.BIN` as the pilot; preserve it as suspected vendor code.
 - Identify and preserve all Sega, Compile, and third-party libraries, including embedded ranges. Do not reconstruct vendor code.
-- Prefer human-readable, well-commented authored C later where feasible. Use assembly where exact matching requires it and explain awkward forms.
+- Use fully named, well-commented, human-readable hand-written M68000 assembly. The former C preference is superseded.
 - Use the continuous function-matching procedure, model ladder and review process in [definitions.md](definitions.md). The pilot gates below record the foundational milestone.
 
 ## Staged gates
@@ -22,6 +22,6 @@ On native Windows: inventory the fixed reference; reconstruct a meaningful game-
 4. Component — VERIFIED: rebuilt pilot is byte-identical to the canonical slice.
 5. Reinsertion — VERIFIED STATICALLY: output size/layout are unchanged; pilot location matches; unrelated bytes match.
 6. Full image — VERIFIED: entire ISO SHA-256 equals the canonical ISO.
-7. Runtime — VERIFIED: the rebuilt disc boots with the Japanese BIOS and its exact loaded pilot executes in the pinned headless GX core.
+7. Runtime — HISTORICALLY VERIFIED for the recorded pilot receipt. The current workstation has not run the runtime gate.
 
-Gates 1–6 pass for the canonical inputs and ignored rebuilt disc set. Gate 2's file-level inventory is complete, while embedded vendor/runtime boundaries remain explicitly unresolved. Gate 7 passes the integrated full gate. This milestone does not resolve the embedded vendor/runtime audit or prove broader gameplay semantics.
+Gates 1–6 pass for this workstation's ignored rebuilt disc set. Gate 2's file-level inventory is complete, while embedded vendor/runtime boundaries remain unresolved. The historical gate 7 receipt does not qualify the current static receipt.

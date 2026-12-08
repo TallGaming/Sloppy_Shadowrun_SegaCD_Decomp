@@ -1,17 +1,15 @@
-# Handoff — code mapping, 2026-12-02
+# Handoff — 2026-12-08
 
-Public assembly continuation is documented in [ASM_HANDOFF.md](ASM_HANDOFF.md);
-[README](../README.md) explains exact-distinct versus overlay-instance scope.
-The local mapping priorities below remain separate from that contribution track.
+Active direction: **Assembly Matching + Integrated Code Mapping**. This clone is the single authoritative checkout. The 2026-12-02 N64-only pause is historical. Use ignored `config/local.paths.json` for the read-only reference, BIOS and backups. Ghidra is not configured.
 
-Assembly matching and matching claims are paused. Native N64 static recompilation is the active direction. The 238 exact matches / 24,244 bytes remain frozen.
+The clone uses Python 3.12.16 in `.venv`, capstone 5.0.7 and pywinpty 3.1.2. The pinned headless BlastEm build requires Python 3.13.14. Doctor fails only its pinned Git Perl check: the locked absolute path is absent and the installed portable Git contains no Perl. Do not change the read-only backup directory.
 
-The requested baseline is reproduced exactly. The current map has 73,213 distinct known-runtime instruction keys after discovery, 733,948 unknown program bytes (see generated brief for authoritative counts), vendor file-offset maps and per-image explicit PC exports. This is a partial map with explicit UNRESOLVED reasons, not a complete recipe or N64 memory-fit qualification.
+The baseline verified 4 files, 92,983 ISO sectors and 450 trailing zero sectors. Extraction verified 1,211 files. The build matched the 734-byte pilot and 237 assembly units. The static gate verified the 190,429,184-byte ISO and SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. `tools.code_map --check` passed. The test suite passed 177 tests. No runtime gate was executed.
 
-## Next three priorities
+The map binds raw source hashes. With user approval, 32 source-hash bindings were updated for LF checkout bytes: 21 formerly expected CRLF; 11 expected LF with a final CRLF. No ASM content or mapped ranges changed. `.gitattributes` records hash-bound checkout endings.
 
-1. Trace/bound the 1,495 indirect sites and nine unresolved direct targets; use each site’s stored slice, reason and retry trigger. Resume stores and caller record producers need image-attributed control-flow evidence.
-2. Establish vendor execution CPU/load bases and IP/SP/BIOS loader/vector mappings. MSCDM residency at Sub PRG-RAM 0x5D000 does not establish an execution base.
-3. Type residual ranges and support the remaining catalog roots using typed resource producers and broader positive GX captures. Keep unsupported/unobserved distinctions; export only verified address coordinates.
+## Next priorities
 
-At most two Ares/GX instances for this chat; none launched during this pass. Full evidence: [brief](CODE_MAP_BRIEF.md), [ledger](code-map-2026-12-02.md), [map](../reference/code_map.json).
+1. Permanently preserve `MSCDM.BIN` and `MSCDS.BIN` as mapped canonical bytes; never author, enroll or decompile them. Shared game-authored `SRUN_*`/`COM*` bodies are eligible after complete CFG and non-vendor provenance checks. Use one named, commented source per body and verify each enrolled span and the whole ISO.
+2. Review eligible queue entries and resolve function boundaries and ownership. Update the strict M68000 map with new evidence.
+3. Resolve the missing pinned Git Perl for disassembler qualification. Install Python 3.13.14 only if the pinned headless BlastEm build is needed.
