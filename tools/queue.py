@@ -397,7 +397,6 @@ def close_transition(args, state, match_context=None):
     return event
 
 def match_evidence(receipt_value):
-    enrolled=accepted()
     if not receipt_value:
         raise ValueError("MATCH requires --receipt-path")
     receipt_path=Path(receipt_value)
@@ -413,6 +412,9 @@ def match_evidence(receipt_value):
         raise ValueError("MATCH requires a verified integrated whole-disc gate receipt")
     manifest=json.loads((ROOT/"reference"/"manifest.json").read_text(encoding="utf-8"))
     units={(item.get("file"), int(item.get("start",-1))):item for item in manifest.get("assembly_units", [])}
+    # The manifest and gate receipt are current even before the derived queue
+    # is rebuilt. Close verified claims against those authoritative inputs.
+    enrolled=set(units)
     return enrolled, receipt_path, actual_receipt, receipt_data, manifest, units
 
 def command_close(args):

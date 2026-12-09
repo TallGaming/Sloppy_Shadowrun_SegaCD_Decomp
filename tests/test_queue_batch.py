@@ -89,6 +89,29 @@ class BatchQueueTests(unittest.TestCase):
         self.assertEqual(self.state.read_bytes(), expected_state)
         self.assertEqual(self.log.read_bytes(), expected_log)
 
+    def test_match_closes_before_the_derived_queue_is_rebuilt(self):
+        self.run_batch(queue.command_claim_batch, self.claims())
+        receipt = self.enroll_and_receipt()
+        raw = json.loads(self.inventory.read_text(encoding="utf-8"))
+        raw["accepted_coverage"] = []
+        self.inventory.write_text(json.dumps(raw), encoding="utf-8")
+        self.run_batch(queue.command_close_batch, self.closes(receipt))
+        state = queue.load_state()
+        self.assertFalse(state["claims"])
+        self.assertEqual(len(state["closed"]), 2)
+
+    def test_queue_coverage_cannot_replace_a_manifest_unit(self):
+        self.run_batch(queue.command_claim_batch, self.claims())
+        receipt = self.enroll_and_receipt()
+        path = self.root / "reference" / "manifest.json"
+        manifest = json.loads(path.read_text(encoding="utf-8"))
+        manifest["assembly_units"].pop()
+        path.write_text(json.dumps(manifest), encoding="utf-8")
+        before = self.state.read_bytes(), self.log.read_bytes()
+        with self.assertRaisesRegex(ValueError, "enrolled canonical identity"):
+            self.run_batch(queue.command_close_batch, self.closes(receipt))
+        self.assertEqual((self.state.read_bytes(), self.log.read_bytes()), before)
+
     def test_invalid_or_duplicate_claim_rejects_the_entire_batch(self):
         claims = self.claims()
         for invalid in (claims[0], {**claims[1], "attempt_id": claims[0]["attempt_id"]},
