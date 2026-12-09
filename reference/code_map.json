@@ -12602,6 +12602,7 @@
             "decoded branch from other catalog body: [8884]",
             "decoded calls at file offsets [16832, 17580, 19074, 19092, 19110, 19128]",
             "decoded incoming branch(es) [8884]",
+            "byte-exact maintained unit entry: srun-m-record-slot-resource-setup-5c1c",
             "decoded incoming branch from another unit at file+0x22B4"
           ],
           "file_offset": 23580,
@@ -20752,7 +20753,7 @@
         {
           "end": 23694,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: srun-m-record-slot-resource-setup-5c1c"
           ],
           "kind": "code",
           "start": 23580
@@ -24002,7 +24003,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [10964, 25872, 26520, 27692, 30810, 41880]"
+            "decoded calls at file offsets [10964, 25872, 26520, 27692, 30810, 41880]",
+            "byte-exact maintained unit entry: srun-a-record-singleton-task-setup-2d04"
           ],
           "file_offset": 11524,
           "in_ghidra": true,
@@ -25514,6 +25516,7 @@
             "decoded branch from other catalog body: [8006]",
             "decoded calls at file offsets [5946, 24438]",
             "decoded incoming branch(es) [8006]",
+            "byte-exact maintained unit entry: srun-a-record-slot-resource-setup-460e",
             "decoded incoming branch from another unit at file+0x1F46"
           ],
           "file_offset": 17934,
@@ -37378,12 +37381,20 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 11576,
+          "end": 11524,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 11308
+        },
+        {
+          "end": 11576,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: srun-a-record-singleton-task-setup-2d04"
+          ],
+          "kind": "code",
+          "start": 11524
         },
         {
           "end": 11678,
@@ -37810,7 +37821,7 @@
         {
           "end": 18048,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: srun-a-record-slot-resource-setup-460e"
           ],
           "kind": "code",
           "start": 17934
@@ -944525,11 +944536,11 @@
     "reference/code_map_bios_vectors.json": "dfecd2974a2caa15a1291d6061590194312ef43a5c57fc1ebd5ff859827644d8",
     "reference/code_map_trace_evidence.json": "6f615fa1b46317bf3d5139e008e73598d813b4b5acee5eb9857509613beb9f3b",
     "reference/code_map_vendor_evidence.json": "8dc757288c41b032457e2d7a5fa2fc1c5a74b306806c2fb2db4a35bf8187e7dc",
-    "reference/function_census.json": "7e865351286464e15a602ecdb1dcaeba1455ad6812e1232fccaf5fdc268437e2",
+    "reference/function_census.json": "0b396f503b74f80a3f261a5f9a30b69f56d209f63d8bdda2b9066bd40b9f9b50",
     "reference/ghidra_function_discovery.json": "cf7275b3567355eae48515b6d560dc1920b045f451ab7a18034df59bddb1e169",
     "reference/ghidra_vendor_comparison.json": "f4245086831ab8e71c96307fda17aef62193105fa0042f96960759ba1ce4cb38",
     "reference/inventory.json": "720dd688f9d5846527bd2c9d2cb06028ee283ab692c65792e48c061d10cfc9ca",
-    "reference/manifest.json": "1fba4351d301c3aa3c86ba0f2f87764162bb4ed551a53a1418d2adbc9aad6e0d",
+    "reference/manifest.json": "2607ae2f35deaf16ded4ef4bb74fd784cb92fa85604aec417cf063652256db2a",
     "reference/static-checkpoints/function-census-reconciliation-2026-12-01/audit.json": "21f55a17e60514908aec65d79a87b91ddaf43d091946bb24d25923e8a8d18b57",
     "src/pilot/srun_a_controller.asm": "e360fffef697a104cafbb1bfea000a234d51606ae4e94e8dcc6bdc017c217419",
     "src/shared/append_word_to_16_slot_queue.s": "7b9b441901f053f220dbf2f23ce2281333999100f7d54fea7a33245b750984f6",
@@ -944825,6 +944836,8 @@
     "src/units/srun_a_record_publish_5fce.asm": "57c5a2b5f21ad9f9185d39dc686faa8e45b312c0f49a61d9304366dbd439930c",
     "src/units/srun_a_record_setup_5dc6.asm": "19c12bbcc37b8054b1f57e9f697b606594a59202338c618fcd4e5e762d548190",
     "src/units/srun_a_record_setup_8016.asm": "1ba0e4dd6512b3215c8cde349ee0d6dd742d512ca82d82a8d44399a9a08ee8cc",
+    "src/units/srun_a_record_singleton_task_setup_2d04.asm": "95a4d5971fe6e6f5b4a5c0691064f29a49966a2720f664e321ad1fdf40237394",
+    "src/units/srun_a_record_slot_resource_setup_460e.asm": "1ceb0e0ca85a34174ac8bf34321c79fe1d9c94acf4ee8e43777c1f92038c4a8f",
     "src/units/srun_a_record_transfer_setup_0e8c.asm": "a4140c0978acb68a432d1de1becdc5f2da17f433f03c5813df9ab1d476964135",
     "src/units/srun_a_refresh_or_clear_word_ram_buffers_8cfe.asm": "234e652ea93cb3a7bf47ebd646667d71cbcaae4125c9252b1a11916492908854",
     "src/units/srun_a_repeated_mask_pass_53a8.asm": "76c442933404299762668efe08d1737d87e5159335b8f09a9026dda6b0b2a98e",
@@ -944879,6 +944892,7 @@
     "src/units/srun_m_overlay_state_service_initializer_2d8.asm": "e9120d5ba21dd4fb0f06b894301936573ecc6d84f7bac199b4f0260e1fd56f9a",
     "src/units/srun_m_ram_clear_0310.asm": "fa14b129217f5e339a7e892ca53c53fe328aa9e939a029cce72dcecf860f4f4f",
     "src/units/srun_m_record_pair_setup_helper_4038.asm": "4d2eddbfdc573053582458a0f5ac40912be9f18c45146b992f9574327011ce3c",
+    "src/units/srun_m_record_slot_resource_setup_5c1c.asm": "c8971519078ae9486bf9201ca12203d0688ea8b2150ada2f227a914334973429",
     "src/units/srun_m_refresh_or_clear_word_ram_buffers_7138.asm": "71d248cc132f4530515cd2132b85057a79883396ffb2133c6e4ff2785cc1c48a",
     "src/units/srun_m_resource_sequence_callback_41d6.asm": "a23632caa8f74701004e62b288be7d6e0df433a56dd6fa20060cc00b3482a575",
     "src/units/srun_m_resource_sequence_record_setup_4470.asm": "0dd37c7c51586051b5892cac2c776f7fcb606b50c31868df8623f1e4f899d4bf",
@@ -1016452,7 +1016466,7 @@
       "unknown": 733948
     },
     "regions_by_kind": {
-      "code": 8285,
+      "code": 8286,
       "data": 1161,
       "padding": 0,
       "pointer_table": 1,

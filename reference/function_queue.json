@@ -21769,6 +21769,27 @@
       "file": "COM_74.P",
       "start": "0x9fb8",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x5c8e",
+      "evidence": "src/units/srun_m_record_slot_resource_setup_5c1c.asm",
+      "file": "SRUN_M.PRG",
+      "start": "0x5c1c",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x4680",
+      "evidence": "src/units/srun_a_record_slot_resource_setup_460e.asm",
+      "file": "SRUN_A.P",
+      "start": "0x460e",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x2d38",
+      "evidence": "src/units/srun_a_record_singleton_task_setup_2d04.asm",
+      "file": "SRUN_A.P",
+      "start": "0x2d04",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -22304,15 +22325,15 @@
     "code_gaps": {
       "SRUN_A.P": {
         "candidate_entries_added": 5,
-        "even_offsets_scanned": 12132,
-        "uncovered_bytes": 24526,
-        "uncovered_intervals": 108
+        "even_offsets_scanned": 12152,
+        "uncovered_bytes": 24566,
+        "uncovered_intervals": 109
       },
       "SRUN_M.PRG": {
         "candidate_entries_added": 1,
-        "even_offsets_scanned": 15492,
-        "uncovered_bytes": 31238,
-        "uncovered_intervals": 81
+        "even_offsets_scanned": 15512,
+        "uncovered_bytes": 31278,
+        "uncovered_intervals": 82
       },
       "SRUN_S.PRG": {
         "candidate_entries_added": 0,
@@ -22332,8 +22353,8 @@
       "files": 44,
       "function_entries": 21479,
       "merged_existing_candidates": 819,
-      "new_queue_candidates": 17405,
-      "skipped_accepted_overlap": 3255
+      "new_queue_candidates": 17402,
+      "skipped_accepted_overlap": 3258
     },
     "indexed_dispatch_sites": [],
     "new_gap_candidates": 9,
@@ -348572,24 +348593,6 @@
     },
     {
       "evidence": [
-        "Ghidra function span [0x2D04,0x2D38); incoming XREFs=6; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "tst.w",
-      "ghidra": {
-        "file_end": "0x2D38",
-        "function_name": "FUN_00ff2d04",
-        "incoming_xref_count": 6,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0x2D04",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "Ghidra function span [0x2D9E,0x2DCA); incoming XREFs=0; switch/jump-table reach=yes; heuristic discovery only, verify CFG boundary and ownership",
         "validated 32-bit runtime pointer table SRUN_A.P:[0x1972,0x1B4A) entry 84/118; target CFG [0x2D9E,0x2DCA)"
       ],
@@ -349902,24 +349905,6 @@
       },
       "kind": "ghidra_function",
       "offset": "0x45DE",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0x460E,0x4680); incoming XREFs=12; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "SRUN_A.P",
-      "first_instruction": "lea.l",
-      "ghidra": {
-        "file_end": "0x4680",
-        "function_name": "FUN_00ff460e",
-        "incoming_xref_count": 12,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0x460E",
       "ownership": "unknown",
       "priority": 60
     },
@@ -355447,24 +355432,6 @@
       },
       "kind": "ghidra_function",
       "offset": "0x5BEC",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0x5C1C,0x5C8E); incoming XREFs=11; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "SRUN_M.PRG",
-      "first_instruction": "lea.l",
-      "ghidra": {
-        "file_end": "0x5C8E",
-        "function_name": "FUN_00ff5c1c",
-        "incoming_xref_count": 11,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0x5C1C",
       "ownership": "unknown",
       "priority": 60
     },

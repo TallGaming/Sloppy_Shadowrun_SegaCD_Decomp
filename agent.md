@@ -8,14 +8,17 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-3110 accepted spans cover 282,978 bytes from 415 source files. The latest ten shared sources add 44 spans and 2,216 bytes. All six requested gates passed, including 186 tests. The ISO SHA-256 is `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Runtime was not run. Doctor reports missing pinned Git Perl and a Python version warning; see [status](docs/STATUS.md).
+3113 accepted spans cover 283,258 bytes from 418 source files. The latest three unique SRUN sources add 3 spans and 280 bytes. All six requested gates passed, including 186 tests. The ISO SHA-256 is `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Runtime was not run. Doctor reports missing pinned Git Perl and a Python version warning; see [status](docs/STATUS.md).
 
-The full-rebuilt queue has 18,389 entries, 4,559 closed identities and no active claims. Candidate instances do not establish the game-authored denominator. Batch closure checks the current manifest and static receipt before the derived queue is rebuilt.
+The full-rebuilt queue has 18,386 entries, 4,562 closed identities and no active claims. Candidate instances do not establish the game-authored denominator. Batch closure checks the current manifest and static receipt before the derived queue is rebuilt.
 
 ## Verified functions since the pilot
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | SRUN_M.PRG +0x5C1C | 114 | [srun_m_record_slot_resource_setup_5c1c](src/units/srun_m_record_slot_resource_setup_5c1c.asm) |
+| main 68000 | SRUN_A.P +0x460E | 114 | [srun_a_record_slot_resource_setup_460e](src/units/srun_a_record_slot_resource_setup_460e.asm) |
+| main 68000 | SRUN_A.P +0x2D04 | 52 | [srun_a_record_singleton_task_setup_2d04](src/units/srun_a_record_singleton_task_setup_2d04.asm) |
 | main 68000 | COM_42.P +0x9CCC | 38 | [calculate_target_action_minimum](src/shared/calculate_target_action_minimum.s) |
 | main 68000 | COM_43.P +0x9CCC | 38 | [calculate_target_action_minimum](src/shared/calculate_target_action_minimum.s) |
 | main 68000 | COM_44.P +0x9CCC | 38 | [calculate_target_action_minimum](src/shared/calculate_target_action_minimum.s) |
