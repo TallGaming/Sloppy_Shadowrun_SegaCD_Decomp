@@ -66,7 +66,7 @@ def locked():
             if os.name == "nt": msvcrt.locking(stream.fileno(), msvcrt.LK_UNLCK, 1)
             else: fcntl.flock(stream.fileno(), fcntl.LOCK_UN)
 
-def load_state() -> dict:
+def load_state(journal: list[dict] | None = None) -> dict:
     if not STATE.exists():
         data = {"schema_version": 1, "claims": {}, "closed": {}}
     else:
@@ -75,7 +75,7 @@ def load_state() -> dict:
             raise ValueError("invalid queue state")
     # JSONL is the durable operation journal.  A process can die after the
     # journal append and before replacing state; replay unfinished STARTs.
-    for event in events():
+    for event in events() if journal is None else journal:
         key = event.get("function_id")
         if event.get("event") == "START" and key:
             # A new, distinct attempt supersedes the previous concluded state.
@@ -96,11 +96,30 @@ def save_state(state: dict) -> None:
     tmp.write_text(json.dumps(state, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
     os.replace(tmp, STATE)
 def append(event: dict) -> None:
+    append_many([event])
+
+def append_many(records: list[dict]) -> None:
+    """Append validated journal rows in one write and one durable flush."""
     LOG.parent.mkdir(parents=True, exist_ok=True)
     with LOG.open("a", encoding="utf-8", newline="\n") as stream:
-        stream.write(canonical(event) + "\n")
+        stream.write("".join(canonical(event) + "\n" for event in records))
         stream.flush()
         os.fsync(stream.fileno())
+
+def append_batch_atomic(records: list[dict]) -> None:
+    """Publish a whole batch at once; replay repairs an interrupted state save."""
+    LOG.parent.mkdir(parents=True, exist_ok=True)
+    tmp = LOG.with_suffix(LOG.suffix + ".tmp")
+    try:
+        with tmp.open("wb") as stream:
+            if LOG.exists():
+                stream.write(LOG.read_bytes())
+            stream.write("".join(canonical(event) + "\n" for event in records).encode("utf-8"))
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(tmp, LOG)
+    finally:
+        tmp.unlink(missing_ok=True)
 def events() -> list[dict]:
     if not LOG.exists(): return []
     return [json.loads(line) for line in LOG.read_text(encoding="utf-8").splitlines() if line.strip()]
@@ -153,16 +172,17 @@ def candidates() -> list[dict]:
     from .queue_priority import rank_candidates
     return rank_candidates(candidate_inventory(), ROOT)
 
-def historical_parks(function_id: str) -> int:
-    current_events = events()
+def historical_parks(function_id: str, current_events=None, ledger_texts=None) -> int:
+    current_events = events() if current_events is None else current_events
     # A corrected CLOSE can repeat the same result for one attempt. Count
     # attempt IDs, not journal rows, so boundary corrections never add parks.
     parked_attempts={e.get("attempt_id") for e in current_events if e.get("function_id")==function_id and e.get("result") in {"NO_MATCH","PARTIAL"} and e.get("attempt_id")}
     count=len(parked_attempts)
     logged_attempts={e.get("attempt_id") for e in current_events}
     file_name, start = function_id.split(":[", 1)[0], function_id.split("[", 1)[1].split(",", 1)[0].lower()
-    for path in DOCS.glob("pre-park-*.md"):
-        text=path.read_text(encoding="utf-8")
+    if ledger_texts is None:
+        ledger_texts = [path.read_text(encoding="utf-8") for path in DOCS.glob("pre-park-*.md")]
+    for text in ledger_texts:
         # Markdown ranges resolve an end offset; match only this identity's
         # file/start, and do not mirror a JSONL attempt already counted.
         for line in text.splitlines():
@@ -292,50 +312,55 @@ def next_item(state: dict) -> dict:
 
 def command_next(args):
     state=load_state(); item=next_item(state); out={"function_id":fid(item),"candidate":item,"parks":historical_parks(fid(item)),"ladder":ladder(historical_parks(fid(item)))}; print(json.dumps(out,indent=2,sort_keys=True))
+def claim_transition(args, state, item, journal, ledger_texts=None):
+    key=fid(item)
+    if key in state["claims"]: raise ValueError(f"already claimed by {state['claims'][key]['owner']}")
+    closed=state["closed"].get(key)
+    if closed and closed.get("result") == "MATCH": raise ValueError("function is matched")
+    if closed and closed.get("result") in {"BLOCKED", "DEDUP_SKIPPED"}:
+        if args.evidence_digest == closed.get("evidence_digest"):
+            if closed.get("result") == "DEDUP_SKIPPED":
+                raise ValueError("dedup_skipped: supply a changed evidence digest before retrying")
+            raise ValueError("blocked: supply a changed observable trigger digest")
+        state["closed"].pop(key)
+    elif closed and closed.get("result") in {"NO_MATCH", "PARTIAL"}:
+        # Move on after a concluded attempt; a materially different retry
+        # is allowed, while an identical dedup_key is rejected below.
+        state["closed"].pop(key)
+    parks=historical_parks(key, journal, ledger_texts)
+    assignment=ladder(parks)
+    override = getattr(args, "worker_model", None)
+    authorization = getattr(args, "worker_authorization", None)
+    if bool(override) != bool(authorization):
+        raise ValueError("worker override requires both --worker-model and --worker-authorization")
+    scheduled_assignment = dict(assignment)
+    if override:
+        assignment = {**assignment, "model": override,
+                      "effort": getattr(args, "worker_effort", None) or "session-configured"}
+    if not args.evidence_digest:
+        raise ValueError("evidence digest is required for a claim")
+    evidence=sha256_argument(args.evidence_digest, "evidence digest")
+    receipt=sha256_argument(args.receipt_sha256, "receipt SHA-256")
+    target=sha256_argument(args.target_sha256, "canonical target SHA-256")
+    ck=digest([key,target,args.hypothesis,args.approach,args.toolchain,evidence])
+    if any(e.get("attempt_id") == args.attempt_id for e in journal):
+        raise ValueError("duplicate attempt_id")
+    prior=[e for e in journal if e.get("dedup_key")==ck and e.get("result") in {"NO_MATCH","PARTIAL","MATCH","DEDUP_SKIPPED"}]
+    if prior: raise ValueError("dedup_skipped: identical completed attempt exists")
+    record={"function_id":key,"owner":args.owner,"attempt_id":args.attempt_id,"claimed_at":now(),"parks":parks,"ladder":assignment,"dedup_key":ck,"hypothesis":args.hypothesis,"approach":args.approach,"toolchain":args.toolchain,"canonical_target_sha256":target,"evidence_digest":evidence,"receipt_sha256":receipt}
+    if override:
+        record.update(scheduled_ladder=scheduled_assignment, worker_authorization=authorization)
+    state["claims"][key]=record
+    return {"event":"START",**record}
+
 def command_claim(args):
     with locked():
-        state=load_state(); item=find(args.function_id) if args.function_id else next_item(state); key=fid(item)
-        if key in state["claims"]: raise ValueError(f"already claimed by {state['claims'][key]['owner']}")
-        closed=state["closed"].get(key)
-        if closed and closed.get("result") == "MATCH": raise ValueError("function is matched")
-        if closed and closed.get("result") in {"BLOCKED", "DEDUP_SKIPPED"}:
-            if args.evidence_digest == closed.get("evidence_digest"):
-                if closed.get("result") == "DEDUP_SKIPPED":
-                    raise ValueError("dedup_skipped: supply a changed evidence digest before retrying")
-                raise ValueError("blocked: supply a changed observable trigger digest")
-            state["closed"].pop(key)
-        elif closed and closed.get("result") in {"NO_MATCH", "PARTIAL"}:
-            # Move on after a concluded attempt; a materially different retry
-            # is allowed, while an identical dedup_key is rejected below.
-            state["closed"].pop(key)
-        parks=historical_parks(key)
-        assignment=ladder(parks)
-        override = getattr(args, "worker_model", None)
-        authorization = getattr(args, "worker_authorization", None)
-        if bool(override) != bool(authorization):
-            raise ValueError("worker override requires both --worker-model and --worker-authorization")
-        scheduled_assignment = dict(assignment)
-        if override:
-            assignment = {**assignment, "model": override,
-                          "effort": getattr(args, "worker_effort", None) or "session-configured"}
-        if not args.evidence_digest:
-            raise ValueError("evidence digest is required for a claim")
-        evidence=sha256_argument(args.evidence_digest, "evidence digest")
-        receipt=sha256_argument(args.receipt_sha256, "receipt SHA-256")
-        target=sha256_argument(args.target_sha256, "canonical target SHA-256")
-        ck=digest([key,target,args.hypothesis,args.approach,args.toolchain,evidence])
-        if any(e.get("attempt_id") == args.attempt_id for e in events()):
-            raise ValueError("duplicate attempt_id")
-        prior=[e for e in events() if e.get("dedup_key")==ck and e.get("result") in {"NO_MATCH","PARTIAL","MATCH","DEDUP_SKIPPED"}]
-        if prior: raise ValueError("dedup_skipped: identical completed attempt exists")
-        record={"function_id":key,"owner":args.owner,"attempt_id":args.attempt_id,"claimed_at":now(),"parks":parks,"ladder":assignment,"dedup_key":ck,"hypothesis":args.hypothesis,"approach":args.approach,"toolchain":args.toolchain,"canonical_target_sha256":target,"evidence_digest":evidence,"receipt_sha256":receipt}
-        if override:
-            record.update(scheduled_ladder=scheduled_assignment, worker_authorization=authorization)
+        journal=events(); state=load_state(journal)
+        item=find(args.function_id) if args.function_id else next_item(state)
+        event=claim_transition(args, state, item, journal)
         # Persist the journal first; load_state can replay it after a crash.
-        append({"event":"START",**record})
-        state["claims"][key]=record
-        save_state(state)
-        print(json.dumps(record,indent=2,sort_keys=True))
+        append(event); save_state(state)
+        print(json.dumps({k:v for k,v in event.items() if k != "event"},indent=2,sort_keys=True))
 def command_release(args):
     with locked():
         state=load_state(); record=state["claims"].pop(args.function_id,None)
@@ -343,50 +368,119 @@ def command_release(args):
         if record["owner"] != args.owner or record["attempt_id"] != args.attempt_id: raise ValueError("claim owner/attempt mismatch")
         event={"event":"RELEASE","at":now(),**record,"reason":args.reason}
         append(event); save_state(state)
-def command_close(args):
+def close_transition(args, state, match_context=None):
     result=args.result.upper()
     if result not in {"MATCH","NO_MATCH","PARTIAL","BLOCKED","DEDUP_SKIPPED"}: raise ValueError("invalid result")
+    record=state["claims"].pop(args.function_id,None)
+    if not record: raise ValueError("function is not claimed")
+    if record["owner"] != args.owner or record["attempt_id"] != args.attempt_id: raise ValueError("claim owner/attempt mismatch")
+    event={"event":"CLOSE","result":result,"at":now(),**record,"evidence":args.evidence}
+    if result == "MATCH":
+        if match_context is None:
+            match_context = match_evidence(args.receipt_path)
+        enrolled, receipt_path, actual_receipt, receipt_data, manifest, units = match_context
+        file_name, offset=args.function_id.split(":[",1)[0], integer(args.function_id.split("[",1)[1].split(",",1)[0])
+        if (file_name,offset) not in enrolled: raise ValueError("MATCH requires enrolled canonical identity")
+        unit=units.get((file_name, offset))
+        if unit is None or unit.get("id") not in receipt_data.get("assembly_units", []):
+            raise ValueError("MATCH gate receipt does not cover the enrolled function")
+        reference_iso=next((item for item in manifest.get("files", [])
+                            if item.get("role")=="track_1_data"),None)
+        if not reference_iso or receipt_data.get("iso",{}).get("sha256")!=reference_iso.get("sha256"):
+            raise ValueError("MATCH gate receipt does not reproduce the canonical ISO hash")
+        event["baseline_receipt_sha256"]=record["receipt_sha256"]
+        event["receipt_sha256"]=actual_receipt
+        # Keep machine-specific workstation paths out of the tracked queue
+        # journal while retaining the portable receipt name.
+        event["receipt_path"]=receipt_path.name
+    if result in {"MATCH","BLOCKED","DEDUP_SKIPPED","NO_MATCH","PARTIAL"}: state["closed"][args.function_id]=event
+    return event
+
+def match_evidence(receipt_value):
+    enrolled=accepted()
+    if not receipt_value:
+        raise ValueError("MATCH requires --receipt-path")
+    receipt_path=Path(receipt_value)
+    if not receipt_path.is_file():
+        raise ValueError("MATCH requires an existing receipt path")
+    raw=receipt_path.read_bytes()
+    actual_receipt=hashlib.sha256(raw).hexdigest()
+    try:
+        receipt_data=json.loads(raw)
+    except (ValueError, UnicodeError) as exc:
+        raise ValueError("MATCH receipt SHA-256 evidence is not a valid integrated gate receipt") from exc
+    if receipt_data.get("status") not in {"STATIC WHOLE-DISC GATE VERIFIED; runtime proof absent", "WHOLE-DISC GATE VERIFIED"}:
+        raise ValueError("MATCH requires a verified integrated whole-disc gate receipt")
+    manifest=json.loads((ROOT/"reference"/"manifest.json").read_text(encoding="utf-8"))
+    units={(item.get("file"), int(item.get("start",-1))):item for item in manifest.get("assembly_units", [])}
+    return enrolled, receipt_path, actual_receipt, receipt_data, manifest, units
+
+def command_close(args):
     with locked():
-        state=load_state(); record=state["claims"].pop(args.function_id,None)
-        if not record: raise ValueError("function is not claimed")
-        if record["owner"] != args.owner or record["attempt_id"] != args.attempt_id: raise ValueError("claim owner/attempt mismatch")
-        event={"event":"CLOSE","result":result,"at":now(),**record,"evidence":args.evidence}
-        if result == "MATCH":
-            enrolled=accepted()
-            file_name, offset=args.function_id.split(":[",1)[0], integer(args.function_id.split("[",1)[1].split(",",1)[0])
-            if (file_name,offset) not in enrolled: raise ValueError("MATCH requires enrolled canonical identity")
-            if not args.receipt_path:
-                raise ValueError("MATCH requires --receipt-path")
-            receipt_path=Path(args.receipt_path)
-            if not receipt_path.is_file():
-                raise ValueError("MATCH requires an existing receipt path")
-            actual_receipt=hashlib.sha256(receipt_path.read_bytes()).hexdigest()
-            try:
-                receipt_data=json.loads(receipt_path.read_text(encoding="utf-8"))
-            except (ValueError, UnicodeError) as exc:
-                raise ValueError("MATCH receipt SHA-256 evidence is not a valid integrated gate receipt") from exc
-            allowed_statuses={
-                "STATIC WHOLE-DISC GATE VERIFIED; runtime proof absent",
-                "WHOLE-DISC GATE VERIFIED",
-            }
-            if receipt_data.get("status") not in allowed_statuses:
-                raise ValueError("MATCH requires a verified integrated whole-disc gate receipt")
-            manifest=json.loads((ROOT/"reference"/"manifest.json").read_text(encoding="utf-8"))
-            unit=next((item for item in manifest.get("assembly_units", [])
-                       if item.get("file")==file_name and int(item.get("start",-1))==offset),None)
-            if unit is None or unit.get("id") not in receipt_data.get("assembly_units", []):
-                raise ValueError("MATCH gate receipt does not cover the enrolled function")
-            reference_iso=next((item for item in manifest.get("files", [])
-                                if item.get("role")=="track_1_data"),None)
-            if not reference_iso or receipt_data.get("iso",{}).get("sha256")!=reference_iso.get("sha256"):
-                raise ValueError("MATCH gate receipt does not reproduce the canonical ISO hash")
-            event["baseline_receipt_sha256"]=record["receipt_sha256"]
-            event["receipt_sha256"]=actual_receipt
-            # Keep machine-specific workstation paths out of the tracked queue
-            # journal while retaining the portable receipt name.
-            event["receipt_path"]=receipt_path.name
-        if result in {"MATCH","BLOCKED","DEDUP_SKIPPED","NO_MATCH","PARTIAL"}: state["closed"][args.function_id]=event
+        state=load_state(); event=close_transition(args, state)
         append(event); save_state(state); print(json.dumps(event,indent=2,sort_keys=True))
+
+def read_batch(path, required, optional=()):
+    """Read a JSON array of command argument objects from a path or stdin."""
+    from types import SimpleNamespace
+    try:
+        data = json.loads(sys.stdin.read() if path == "-" else Path(path).read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, ValueError) as exc:
+        raise ValueError(f"cannot read batch JSON: {exc}") from exc
+    if not isinstance(data, list) or not data:
+        raise ValueError("batch must be a nonempty JSON array")
+    allowed = set(required) | set(optional)
+    result = []
+    for index, row in enumerate(data, 1):
+        if not isinstance(row, dict) or set(row) - allowed or set(required) - set(row):
+            raise ValueError(f"batch item {index}: missing or unknown fields")
+        if any(not isinstance(value, str) for value in row.values()):
+            raise ValueError(f"batch item {index}: fields must be strings")
+        result.append(SimpleNamespace(**{**dict.fromkeys(optional), **row}))
+    return result
+
+def command_claim_batch(args):
+    rows = read_batch(args.spec, ("function_id", "owner", "attempt_id", "hypothesis", "approach", "toolchain", "target_sha256", "evidence_digest", "receipt_sha256"),
+                      ("worker_model", "worker_effort", "worker_authorization"))
+    with locked():
+        journal = events()
+        state = load_state(journal)
+        inventory = {fid(item): item for item in candidate_inventory()}
+        # The dated ledgers can be large. Only structured failed attempts can
+        # affect the park count; retain those lines once for the whole batch.
+        outcome = re.compile(r"^\s*(?:-\s*)?\d{4}-\d{2}-\d{2}T.*?[\u00b7|]\s*(?:NO_MATCH|PARTIAL)\s*[\u00b7|]", re.I)
+        ledgers = ["\n".join(line for path in DOCS.glob("pre-park-*.md")
+                              for line in path.read_text(encoding="utf-8").splitlines()
+                              if outcome.match(line))]
+        pending = []
+        for row in rows:
+            item = inventory.get(row.function_id)
+            if item is None:
+                raise ValueError("unknown or ineligible function_id")
+            event = claim_transition(row, state, item, journal, ledgers)
+            pending.append(event)
+            journal.append(event)
+        append_batch_atomic(pending)
+        save_state(state)
+    print(json.dumps({"claimed": len(pending)}))
+
+def command_close_batch(args):
+    rows = read_batch(args.spec, ("function_id", "owner", "attempt_id", "result", "evidence"), ("receipt_path",))
+    with locked():
+        state = load_state()
+        pending = []
+        receipts = {}
+        for row in rows:
+            context = None
+            if row.result.upper() == "MATCH":
+                if row.receipt_path not in receipts:
+                    receipts[row.receipt_path] = match_evidence(row.receipt_path)
+                context = receipts[row.receipt_path]
+            pending.append(close_transition(row, state, context))
+        append_batch_atomic(pending)
+        save_state(state)
+    print(json.dumps({"closed": len(pending)}))
+
 def command_dedupe(args):
     from datetime import date
     from .queue_dedupe import run
@@ -437,8 +531,14 @@ def main():
     c.add_argument("--worker-effort", help="actual effort for the authorized worker override")
     c.add_argument("--worker-authorization", help="dated user authorization; required with --worker-model")
     c.set_defaults(func=command_claim)
+    cb=sub.add_parser("claim-batch", help="atomically claim a JSON array of candidate arguments")
+    cb.add_argument("spec", help="JSON file path, or - for stdin")
+    cb.set_defaults(func=command_claim_batch)
     r=sub.add_parser("release"); r.add_argument("function_id"); r.add_argument("--owner",required=True); r.add_argument("--attempt-id",required=True); r.add_argument("--reason",required=True); r.set_defaults(func=command_release)
     z=sub.add_parser("close"); z.add_argument("function_id"); z.add_argument("--owner",required=True); z.add_argument("--attempt-id",required=True); z.add_argument("--result",required=True); z.add_argument("--evidence",required=True); z.add_argument("--receipt-path"); z.set_defaults(func=command_close)
+    zb=sub.add_parser("close-batch", help="atomically close a JSON array of claim arguments")
+    zb.add_argument("spec", help="JSON file path, or - for stdin")
+    zb.set_defaults(func=command_close_batch)
     d=sub.add_parser("dedupe", help="preview or batch-close exact screened byte aliases")
     d.add_argument("--apply", action="store_true", help="write one batch to the queue journal and dated ledger")
     d.add_argument("--reconcile", action="store_true", help="reopen previous batch skips without a direct PARTIAL/BLOCKED anchor")
