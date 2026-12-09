@@ -8,14 +8,79 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-361 accepted spans cover 30,212 bytes from 248 source files. Three shared sources add 113 spans and 5,108 bytes. All six requested gates passed, including 179 tests. The ISO SHA-256 is `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Runtime was not run. Doctor reports missing pinned Git Perl and a Python version warning; see [status](docs/STATUS.md).
+426 accepted spans cover 50,630 bytes from 250 source files. The two latest shared sources add 65 spans and 20,418 bytes. All six requested gates passed, including 179 tests. The ISO SHA-256 is `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Runtime was not run. Doctor reports missing pinned Git Perl and a Python version warning; see [status](docs/STATUS.md).
 
-The prior queue checkpoint had 19,891 open Tier 3 entries and no ready Tier 1/2 entries. These are candidate instances, not a confirmed game-authored denominator.
+The queue has 21,227 entries, 1,875 closed identities and no active claims. Candidate instances do not establish the game-authored denominator.
 
 ## Verified functions since the pilot
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_10.P +0x3874 | 358 | [emit_record_sprite_entries](src/shared/emit_record_sprite_entries.s) |
+| main 68000 | COM_11.P +0x3874 | 358 | [emit_record_sprite_entries](src/shared/emit_record_sprite_entries.s) |
+| main 68000 | COM_12.P +0x3874 | 358 | [emit_record_sprite_entries](src/shared/emit_record_sprite_entries.s) |
+| main 68000 | COM_13.P +0x3874 | 358 | [emit_record_sprite_entries](src/shared/emit_record_sprite_entries.s) |
+| main 68000 | COM_14.P +0x3874 | 358 | [emit_record_sprite_entries](src/shared/emit_record_sprite_entries.s) |
+| main 68000 | COM_20.P +0x3874 | 358 | [emit_record_sprite_entries](src/shared/emit_record_sprite_entries.s) |
+| main 68000 | COM_21.P +0x3874 | 358 | [emit_record_sprite_entries](src/shared/emit_record_sprite_entries.s) |
+| main 68000 | COM_22.P +0x3874 | 358 | [emit_record_sprite_entries](src/shared/emit_record_sprite_entries.s) |
+| main 68000 | COM_30.P +0x3874 | 358 | [emit_record_sprite_entries](src/shared/emit_record_sprite_entries.s) |
+| main 68000 | COM_31.P +0x3874 | 358 | [emit_record_sprite_entries](src/shared/emit_record_sprite_entries.s) |
+| main 68000 | COM_32.P +0x3874 | 358 | [emit_record_sprite_entries](src/shared/emit_record_sprite_entries.s) |
+| main 68000 | COM_33.P +0x3874 | 358 | [emit_record_sprite_entries](src/shared/emit_record_sprite_entries.s) |
+| main 68000 | COM_34.P +0x3874 | 358 | [emit_record_sprite_entries](src/shared/emit_record_sprite_entries.s) |
+| main 68000 | COM_35.P +0x3874 | 358 | [emit_record_sprite_entries](src/shared/emit_record_sprite_entries.s) |
+| main 68000 | COM_40.P +0x3874 | 358 | [emit_record_sprite_entries](src/shared/emit_record_sprite_entries.s) |
+| main 68000 | COM_41.P +0x3874 | 358 | [emit_record_sprite_entries](src/shared/emit_record_sprite_entries.s) |
+| main 68000 | COM_50.P +0x3874 | 358 | [emit_record_sprite_entries](src/shared/emit_record_sprite_entries.s) |
+| main 68000 | COM_51.P +0x3874 | 358 | [emit_record_sprite_entries](src/shared/emit_record_sprite_entries.s) |
+| main 68000 | COM_52.P +0x3874 | 358 | [emit_record_sprite_entries](src/shared/emit_record_sprite_entries.s) |
+| main 68000 | COM_60.P +0x3874 | 358 | [emit_record_sprite_entries](src/shared/emit_record_sprite_entries.s) |
+| main 68000 | COM_61.P +0x3874 | 358 | [emit_record_sprite_entries](src/shared/emit_record_sprite_entries.s) |
+| main 68000 | COM_62.P +0x3874 | 358 | [emit_record_sprite_entries](src/shared/emit_record_sprite_entries.s) |
+| main 68000 | COM_63.P +0x3874 | 358 | [emit_record_sprite_entries](src/shared/emit_record_sprite_entries.s) |
+| main 68000 | COM_64.P +0x3874 | 358 | [emit_record_sprite_entries](src/shared/emit_record_sprite_entries.s) |
+| main 68000 | COM_65.P +0x3874 | 358 | [emit_record_sprite_entries](src/shared/emit_record_sprite_entries.s) |
+| main 68000 | COM_66.P +0x3874 | 358 | [emit_record_sprite_entries](src/shared/emit_record_sprite_entries.s) |
+| main 68000 | COM_67.P +0x3874 | 358 | [emit_record_sprite_entries](src/shared/emit_record_sprite_entries.s) |
+| main 68000 | COM_70.P +0x3874 | 358 | [emit_record_sprite_entries](src/shared/emit_record_sprite_entries.s) |
+| main 68000 | COM_71.P +0x3874 | 358 | [emit_record_sprite_entries](src/shared/emit_record_sprite_entries.s) |
+| main 68000 | COM_72.P +0x3874 | 358 | [emit_record_sprite_entries](src/shared/emit_record_sprite_entries.s) |
+| main 68000 | COM_73.P +0x3874 | 358 | [emit_record_sprite_entries](src/shared/emit_record_sprite_entries.s) |
+| main 68000 | SRUN_A.P +0x4BBC | 358 | [emit_record_sprite_entries](src/shared/emit_record_sprite_entries.s) |
+| main 68000 | SRUN_M.PRG +0x61CA | 358 | [emit_record_sprite_entries](src/shared/emit_record_sprite_entries.s) |
+| main 68000 | SRUN_X.P +0x332E | 358 | [emit_record_sprite_entries](src/shared/emit_record_sprite_entries.s) |
+| main 68000 | COM_10.P +0x0FE8 | 266 | [draw_tile_frame](src/shared/draw_tile_frame.s) |
+| main 68000 | COM_11.P +0x0FE8 | 266 | [draw_tile_frame](src/shared/draw_tile_frame.s) |
+| main 68000 | COM_12.P +0x0FE8 | 266 | [draw_tile_frame](src/shared/draw_tile_frame.s) |
+| main 68000 | COM_13.P +0x0FE8 | 266 | [draw_tile_frame](src/shared/draw_tile_frame.s) |
+| main 68000 | COM_14.P +0x0FE8 | 266 | [draw_tile_frame](src/shared/draw_tile_frame.s) |
+| main 68000 | COM_20.P +0x0FE8 | 266 | [draw_tile_frame](src/shared/draw_tile_frame.s) |
+| main 68000 | COM_21.P +0x0FE8 | 266 | [draw_tile_frame](src/shared/draw_tile_frame.s) |
+| main 68000 | COM_22.P +0x0FE8 | 266 | [draw_tile_frame](src/shared/draw_tile_frame.s) |
+| main 68000 | COM_30.P +0x0FE8 | 266 | [draw_tile_frame](src/shared/draw_tile_frame.s) |
+| main 68000 | COM_31.P +0x0FE8 | 266 | [draw_tile_frame](src/shared/draw_tile_frame.s) |
+| main 68000 | COM_32.P +0x0FE8 | 266 | [draw_tile_frame](src/shared/draw_tile_frame.s) |
+| main 68000 | COM_33.P +0x0FE8 | 266 | [draw_tile_frame](src/shared/draw_tile_frame.s) |
+| main 68000 | COM_34.P +0x0FE8 | 266 | [draw_tile_frame](src/shared/draw_tile_frame.s) |
+| main 68000 | COM_35.P +0x0FE8 | 266 | [draw_tile_frame](src/shared/draw_tile_frame.s) |
+| main 68000 | COM_40.P +0x0FE8 | 266 | [draw_tile_frame](src/shared/draw_tile_frame.s) |
+| main 68000 | COM_41.P +0x0FE8 | 266 | [draw_tile_frame](src/shared/draw_tile_frame.s) |
+| main 68000 | COM_50.P +0x0FE8 | 266 | [draw_tile_frame](src/shared/draw_tile_frame.s) |
+| main 68000 | COM_51.P +0x0FE8 | 266 | [draw_tile_frame](src/shared/draw_tile_frame.s) |
+| main 68000 | COM_52.P +0x0FE8 | 266 | [draw_tile_frame](src/shared/draw_tile_frame.s) |
+| main 68000 | COM_60.P +0x0FE8 | 266 | [draw_tile_frame](src/shared/draw_tile_frame.s) |
+| main 68000 | COM_61.P +0x0FE8 | 266 | [draw_tile_frame](src/shared/draw_tile_frame.s) |
+| main 68000 | COM_62.P +0x0FE8 | 266 | [draw_tile_frame](src/shared/draw_tile_frame.s) |
+| main 68000 | COM_63.P +0x0FE8 | 266 | [draw_tile_frame](src/shared/draw_tile_frame.s) |
+| main 68000 | COM_64.P +0x0FE8 | 266 | [draw_tile_frame](src/shared/draw_tile_frame.s) |
+| main 68000 | COM_65.P +0x0FE8 | 266 | [draw_tile_frame](src/shared/draw_tile_frame.s) |
+| main 68000 | COM_66.P +0x0FE8 | 266 | [draw_tile_frame](src/shared/draw_tile_frame.s) |
+| main 68000 | COM_67.P +0x0FE8 | 266 | [draw_tile_frame](src/shared/draw_tile_frame.s) |
+| main 68000 | COM_70.P +0x0FE8 | 266 | [draw_tile_frame](src/shared/draw_tile_frame.s) |
+| main 68000 | COM_71.P +0x0FE8 | 266 | [draw_tile_frame](src/shared/draw_tile_frame.s) |
+| main 68000 | COM_72.P +0x0FE8 | 266 | [draw_tile_frame](src/shared/draw_tile_frame.s) |
+| main 68000 | COM_73.P +0x0FE8 | 266 | [draw_tile_frame](src/shared/draw_tile_frame.s) |
 | main 68000 | COM_10.P +0x3474 | 60 | [copy_and_mark_display_slot](src/shared/copy_and_mark_display_slot.s) |
 | main 68000 | COM_11.P +0x3474 | 60 | [copy_and_mark_display_slot](src/shared/copy_and_mark_display_slot.s) |
 | main 68000 | COM_12.P +0x3474 | 60 | [copy_and_mark_display_slot](src/shared/copy_and_mark_display_slot.s) |
