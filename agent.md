@@ -8,14 +8,53 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-2691 accepted spans cover 238,966 bytes from 323 source files. The latest eight shared sources add 242 spans and 6,354 bytes. All six requested gates passed, including 186 tests. The ISO SHA-256 is `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Runtime was not run. Doctor reports missing pinned Git Perl and a Python version warning; see [status](docs/STATUS.md).
+2730 accepted spans cover 248,110 bytes from 331 source files. The latest eight shared sources add 39 spans and 9,144 bytes. All six requested gates passed, including 186 tests. The ISO SHA-256 is `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Runtime was not run. Doctor reports missing pinned Git Perl and a Python version warning; see [status](docs/STATUS.md).
 
-The full-rebuilt queue has 18,808 entries, 4,140 closed identities and no active claims. Candidate instances do not establish the game-authored denominator. Batch closure checks the current manifest and static receipt before the derived queue is rebuilt.
+The full-rebuilt queue has 18,769 entries, 4,179 closed identities and no active claims. Candidate instances do not establish the game-authored denominator. Batch closure checks the current manifest and static receipt before the derived queue is rebuilt.
 
 ## Verified functions since the pilot
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_42.P +0x5AFA | 240 | [prepare_record_grid_path](src/shared/prepare_record_grid_path.s) |
+| main 68000 | COM_43.P +0x5AFA | 240 | [prepare_record_grid_path](src/shared/prepare_record_grid_path.s) |
+| main 68000 | COM_44.P +0x5AFA | 240 | [prepare_record_grid_path](src/shared/prepare_record_grid_path.s) |
+| main 68000 | COM_53.P +0x5AFA | 240 | [prepare_record_grid_path](src/shared/prepare_record_grid_path.s) |
+| main 68000 | COM_54.P +0x5AFA | 240 | [prepare_record_grid_path](src/shared/prepare_record_grid_path.s) |
+| main 68000 | COM_74.P +0x5AFA | 240 | [prepare_record_grid_path](src/shared/prepare_record_grid_path.s) |
+| main 68000 | COM_42.P +0x5BEA | 234 | [search_record_grid_path](src/shared/search_record_grid_path.s) |
+| main 68000 | COM_43.P +0x5BEA | 234 | [search_record_grid_path](src/shared/search_record_grid_path.s) |
+| main 68000 | COM_44.P +0x5BEA | 234 | [search_record_grid_path](src/shared/search_record_grid_path.s) |
+| main 68000 | COM_53.P +0x5BEA | 234 | [search_record_grid_path](src/shared/search_record_grid_path.s) |
+| main 68000 | COM_54.P +0x5BEA | 234 | [search_record_grid_path](src/shared/search_record_grid_path.s) |
+| main 68000 | COM_74.P +0x5BEA | 234 | [search_record_grid_path](src/shared/search_record_grid_path.s) |
+| main 68000 | COM_42.P +0x5A20 | 198 | [propagate_record_grid_range](src/shared/propagate_record_grid_range.s) |
+| main 68000 | COM_43.P +0x5A20 | 198 | [propagate_record_grid_range](src/shared/propagate_record_grid_range.s) |
+| main 68000 | COM_44.P +0x5A20 | 198 | [propagate_record_grid_range](src/shared/propagate_record_grid_range.s) |
+| main 68000 | COM_53.P +0x5A20 | 198 | [propagate_record_grid_range](src/shared/propagate_record_grid_range.s) |
+| main 68000 | COM_54.P +0x5A20 | 198 | [propagate_record_grid_range](src/shared/propagate_record_grid_range.s) |
+| main 68000 | COM_74.P +0x5A20 | 198 | [propagate_record_grid_range](src/shared/propagate_record_grid_range.s) |
+| main 68000 | COM_42.P +0x5D4E | 176 | [prepare_record_grid_search_area](src/shared/prepare_record_grid_search_area.s) |
+| main 68000 | COM_43.P +0x5D4E | 176 | [prepare_record_grid_search_area](src/shared/prepare_record_grid_search_area.s) |
+| main 68000 | COM_44.P +0x5D4E | 176 | [prepare_record_grid_search_area](src/shared/prepare_record_grid_search_area.s) |
+| main 68000 | COM_53.P +0x5D4E | 176 | [prepare_record_grid_search_area](src/shared/prepare_record_grid_search_area.s) |
+| main 68000 | COM_54.P +0x5D4E | 176 | [prepare_record_grid_search_area](src/shared/prepare_record_grid_search_area.s) |
+| main 68000 | COM_74.P +0x5D4E | 176 | [prepare_record_grid_search_area](src/shared/prepare_record_grid_search_area.s) |
+| main 68000 | COM_42.P +0x9B70 | 348 | [calculate_record_action_value_com42](src/shared/calculate_record_action_value_com42.s) |
+| main 68000 | COM_43.P +0x9B70 | 348 | [calculate_record_action_value_com42](src/shared/calculate_record_action_value_com42.s) |
+| main 68000 | COM_44.P +0x9B70 | 348 | [calculate_record_action_value_com42](src/shared/calculate_record_action_value_com42.s) |
+| main 68000 | COM_53.P +0x9CE0 | 348 | [calculate_record_action_value_com53](src/shared/calculate_record_action_value_com53.s) |
+| main 68000 | COM_54.P +0x9CE0 | 348 | [calculate_record_action_value_com53](src/shared/calculate_record_action_value_com53.s) |
+| main 68000 | COM_74.P +0x9CE0 | 348 | [calculate_record_action_value_com53](src/shared/calculate_record_action_value_com53.s) |
+| main 68000 | COM_42.P +0x5E98 | 168 | [sample_record_grid_line](src/shared/sample_record_grid_line.s) |
+| main 68000 | COM_43.P +0x5E98 | 168 | [sample_record_grid_line](src/shared/sample_record_grid_line.s) |
+| main 68000 | COM_44.P +0x5E98 | 168 | [sample_record_grid_line](src/shared/sample_record_grid_line.s) |
+| main 68000 | COM_53.P +0x5E98 | 168 | [sample_record_grid_line](src/shared/sample_record_grid_line.s) |
+| main 68000 | COM_54.P +0x5E98 | 168 | [sample_record_grid_line](src/shared/sample_record_grid_line.s) |
+| main 68000 | COM_74.P +0x5E98 | 168 | [sample_record_grid_line](src/shared/sample_record_grid_line.s) |
+| main 68000 | COM_42.P +0x83B8 | 320 | [move_record_from_direction_com42](src/shared/move_record_from_direction_com42.s) |
+| main 68000 | COM_43.P +0x83B8 | 320 | [move_record_from_direction_com42](src/shared/move_record_from_direction_com42.s) |
+| main 68000 | COM_44.P +0x83B8 | 320 | [move_record_from_direction_com42](src/shared/move_record_from_direction_com42.s) |
 | main 68000 | COM_10.P +0xA048 | 30 | [select_mode_display_slot](src/shared/select_mode_display_slot.s) |
 | main 68000 | COM_11.P +0xA048 | 30 | [select_mode_display_slot](src/shared/select_mode_display_slot.s) |
 | main 68000 | COM_12.P +0xA048 | 30 | [select_mode_display_slot](src/shared/select_mode_display_slot.s) |
