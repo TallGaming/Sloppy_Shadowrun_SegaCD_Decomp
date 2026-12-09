@@ -56106,7 +56106,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [18686, 22700, 22918, 23130]"
+            "decoded calls at file offsets [18686, 22700, 22918, 23130]",
+            "byte-exact maintained unit entry: com-10-p-setup-selected-value-display-5484"
           ],
           "file_offset": 21636,
           "in_ghidra": true,
@@ -56685,7 +56686,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [22896]"
+            "decoded calls at file offsets [22896]",
+            "byte-exact maintained unit entry: com-10-p-build-mode-selected-value-display-5e10"
           ],
           "file_offset": 24080,
           "in_ghidra": true,
@@ -56813,7 +56815,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [17044]"
+            "decoded calls at file offsets [17044]",
+            "byte-exact maintained unit entry: com-10-p-update-record-value-panels-5f6e"
           ],
           "file_offset": 24430,
           "in_ghidra": true,
@@ -56918,7 +56921,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [24692, 24710]"
+            "decoded calls at file offsets [24692, 24710]",
+            "byte-exact maintained unit entry: com-10-p-build-paired-value-display-6094"
           ],
           "file_offset": 24724,
           "in_ghidra": true,
@@ -71755,7 +71759,7 @@
         {
           "end": 21810,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-10-p-setup-selected-value-display-5484"
           ],
           "kind": "code",
           "start": 21636
@@ -71789,12 +71793,60 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 25036,
+          "end": 24080,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 23188
+        },
+        {
+          "end": 24218,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-10-p-build-mode-selected-value-display-5e10"
+          ],
+          "kind": "code",
+          "start": 24080
+        },
+        {
+          "end": 24430,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24218
+        },
+        {
+          "end": 24672,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-10-p-update-record-value-panels-5f6e"
+          ],
+          "kind": "code",
+          "start": 24430
+        },
+        {
+          "end": 24724,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24672
+        },
+        {
+          "end": 24864,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-10-p-build-paired-value-display-6094"
+          ],
+          "kind": "code",
+          "start": 24724
+        },
+        {
+          "end": 25036,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24864
         },
         {
           "end": 25068,
@@ -78036,7 +78088,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [18686, 22700, 22918, 23130]"
+            "decoded calls at file offsets [18686, 22700, 22918, 23130]",
+            "byte-exact maintained unit entry: com-11-p-setup-selected-value-display-5484"
           ],
           "file_offset": 21636,
           "in_ghidra": true,
@@ -78615,7 +78668,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [22896]"
+            "decoded calls at file offsets [22896]",
+            "byte-exact maintained unit entry: com-11-p-build-mode-selected-value-display-5e10"
           ],
           "file_offset": 24080,
           "in_ghidra": true,
@@ -78743,7 +78797,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [17044]"
+            "decoded calls at file offsets [17044]",
+            "byte-exact maintained unit entry: com-11-p-update-record-value-panels-5f6e"
           ],
           "file_offset": 24430,
           "in_ghidra": true,
@@ -78848,7 +78903,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [24692, 24710]"
+            "decoded calls at file offsets [24692, 24710]",
+            "byte-exact maintained unit entry: com-11-p-build-paired-value-display-6094"
           ],
           "file_offset": 24724,
           "in_ghidra": true,
@@ -93882,7 +93938,7 @@
         {
           "end": 21810,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-11-p-setup-selected-value-display-5484"
           ],
           "kind": "code",
           "start": 21636
@@ -93916,12 +93972,60 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 25036,
+          "end": 24080,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 23188
+        },
+        {
+          "end": 24218,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-11-p-build-mode-selected-value-display-5e10"
+          ],
+          "kind": "code",
+          "start": 24080
+        },
+        {
+          "end": 24430,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24218
+        },
+        {
+          "end": 24672,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-11-p-update-record-value-panels-5f6e"
+          ],
+          "kind": "code",
+          "start": 24430
+        },
+        {
+          "end": 24724,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24672
+        },
+        {
+          "end": 24864,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-11-p-build-paired-value-display-6094"
+          ],
+          "kind": "code",
+          "start": 24724
+        },
+        {
+          "end": 25036,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24864
         },
         {
           "end": 25068,
@@ -100117,7 +100221,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [18686, 22700, 22918, 23130]"
+            "decoded calls at file offsets [18686, 22700, 22918, 23130]",
+            "byte-exact maintained unit entry: com-12-p-setup-selected-value-display-5484"
           ],
           "file_offset": 21636,
           "in_ghidra": true,
@@ -100696,7 +100801,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [22896]"
+            "decoded calls at file offsets [22896]",
+            "byte-exact maintained unit entry: com-12-p-build-mode-selected-value-display-5e10"
           ],
           "file_offset": 24080,
           "in_ghidra": true,
@@ -100824,7 +100930,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [17044]"
+            "decoded calls at file offsets [17044]",
+            "byte-exact maintained unit entry: com-12-p-update-record-value-panels-5f6e"
           ],
           "file_offset": 24430,
           "in_ghidra": true,
@@ -100929,7 +101036,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [24692, 24710]"
+            "decoded calls at file offsets [24692, 24710]",
+            "byte-exact maintained unit entry: com-12-p-build-paired-value-display-6094"
           ],
           "file_offset": 24724,
           "in_ghidra": true,
@@ -115766,7 +115874,7 @@
         {
           "end": 21810,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-12-p-setup-selected-value-display-5484"
           ],
           "kind": "code",
           "start": 21636
@@ -115800,12 +115908,60 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 25036,
+          "end": 24080,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 23188
+        },
+        {
+          "end": 24218,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-12-p-build-mode-selected-value-display-5e10"
+          ],
+          "kind": "code",
+          "start": 24080
+        },
+        {
+          "end": 24430,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24218
+        },
+        {
+          "end": 24672,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-12-p-update-record-value-panels-5f6e"
+          ],
+          "kind": "code",
+          "start": 24430
+        },
+        {
+          "end": 24724,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24672
+        },
+        {
+          "end": 24864,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-12-p-build-paired-value-display-6094"
+          ],
+          "kind": "code",
+          "start": 24724
+        },
+        {
+          "end": 25036,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24864
         },
         {
           "end": 25068,
@@ -121965,7 +122121,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [18686, 22700, 22918, 23130]"
+            "decoded calls at file offsets [18686, 22700, 22918, 23130]",
+            "byte-exact maintained unit entry: com-13-p-setup-selected-value-display-5484"
           ],
           "file_offset": 21636,
           "in_ghidra": true,
@@ -122544,7 +122701,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [22896]"
+            "decoded calls at file offsets [22896]",
+            "byte-exact maintained unit entry: com-13-p-build-mode-selected-value-display-5e10"
           ],
           "file_offset": 24080,
           "in_ghidra": true,
@@ -122672,7 +122830,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [17044]"
+            "decoded calls at file offsets [17044]",
+            "byte-exact maintained unit entry: com-13-p-update-record-value-panels-5f6e"
           ],
           "file_offset": 24430,
           "in_ghidra": true,
@@ -122777,7 +122936,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [24692, 24710]"
+            "decoded calls at file offsets [24692, 24710]",
+            "byte-exact maintained unit entry: com-13-p-build-paired-value-display-6094"
           ],
           "file_offset": 24724,
           "in_ghidra": true,
@@ -137614,7 +137774,7 @@
         {
           "end": 21810,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-13-p-setup-selected-value-display-5484"
           ],
           "kind": "code",
           "start": 21636
@@ -137648,12 +137808,60 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 25036,
+          "end": 24080,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 23188
+        },
+        {
+          "end": 24218,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-13-p-build-mode-selected-value-display-5e10"
+          ],
+          "kind": "code",
+          "start": 24080
+        },
+        {
+          "end": 24430,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24218
+        },
+        {
+          "end": 24672,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-13-p-update-record-value-panels-5f6e"
+          ],
+          "kind": "code",
+          "start": 24430
+        },
+        {
+          "end": 24724,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24672
+        },
+        {
+          "end": 24864,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-13-p-build-paired-value-display-6094"
+          ],
+          "kind": "code",
+          "start": 24724
+        },
+        {
+          "end": 25036,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24864
         },
         {
           "end": 25068,
@@ -143895,7 +144103,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [18686, 22700, 22918, 23130]"
+            "decoded calls at file offsets [18686, 22700, 22918, 23130]",
+            "byte-exact maintained unit entry: com-14-p-setup-selected-value-display-5484"
           ],
           "file_offset": 21636,
           "in_ghidra": true,
@@ -144474,7 +144683,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [22896]"
+            "decoded calls at file offsets [22896]",
+            "byte-exact maintained unit entry: com-14-p-build-mode-selected-value-display-5e10"
           ],
           "file_offset": 24080,
           "in_ghidra": true,
@@ -144602,7 +144812,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [17044]"
+            "decoded calls at file offsets [17044]",
+            "byte-exact maintained unit entry: com-14-p-update-record-value-panels-5f6e"
           ],
           "file_offset": 24430,
           "in_ghidra": true,
@@ -144707,7 +144918,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [24692, 24710]"
+            "decoded calls at file offsets [24692, 24710]",
+            "byte-exact maintained unit entry: com-14-p-build-paired-value-display-6094"
           ],
           "file_offset": 24724,
           "in_ghidra": true,
@@ -159824,7 +160036,7 @@
         {
           "end": 21810,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-14-p-setup-selected-value-display-5484"
           ],
           "kind": "code",
           "start": 21636
@@ -159858,12 +160070,60 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 25036,
+          "end": 24080,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 23188
+        },
+        {
+          "end": 24218,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-14-p-build-mode-selected-value-display-5e10"
+          ],
+          "kind": "code",
+          "start": 24080
+        },
+        {
+          "end": 24430,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24218
+        },
+        {
+          "end": 24672,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-14-p-update-record-value-panels-5f6e"
+          ],
+          "kind": "code",
+          "start": 24430
+        },
+        {
+          "end": 24724,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24672
+        },
+        {
+          "end": 24864,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-14-p-build-paired-value-display-6094"
+          ],
+          "kind": "code",
+          "start": 24724
+        },
+        {
+          "end": 25036,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24864
         },
         {
           "end": 25068,
@@ -166192,7 +166452,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [18686, 22700, 22918, 23130]"
+            "decoded calls at file offsets [18686, 22700, 22918, 23130]",
+            "byte-exact maintained unit entry: com-20-p-setup-selected-value-display-5484"
           ],
           "file_offset": 21636,
           "in_ghidra": true,
@@ -166771,7 +167032,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [22896]"
+            "decoded calls at file offsets [22896]",
+            "byte-exact maintained unit entry: com-20-p-build-mode-selected-value-display-5e10"
           ],
           "file_offset": 24080,
           "in_ghidra": true,
@@ -166899,7 +167161,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [17044]"
+            "decoded calls at file offsets [17044]",
+            "byte-exact maintained unit entry: com-20-p-update-record-value-panels-5f6e"
           ],
           "file_offset": 24430,
           "in_ghidra": true,
@@ -167004,7 +167267,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [24692, 24710]"
+            "decoded calls at file offsets [24692, 24710]",
+            "byte-exact maintained unit entry: com-20-p-build-paired-value-display-6094"
           ],
           "file_offset": 24724,
           "in_ghidra": true,
@@ -182358,7 +182622,7 @@
         {
           "end": 21810,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-20-p-setup-selected-value-display-5484"
           ],
           "kind": "code",
           "start": 21636
@@ -182392,12 +182656,60 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 25036,
+          "end": 24080,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 23188
+        },
+        {
+          "end": 24218,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-20-p-build-mode-selected-value-display-5e10"
+          ],
+          "kind": "code",
+          "start": 24080
+        },
+        {
+          "end": 24430,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24218
+        },
+        {
+          "end": 24672,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-20-p-update-record-value-panels-5f6e"
+          ],
+          "kind": "code",
+          "start": 24430
+        },
+        {
+          "end": 24724,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24672
+        },
+        {
+          "end": 24864,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-20-p-build-paired-value-display-6094"
+          ],
+          "kind": "code",
+          "start": 24724
+        },
+        {
+          "end": 25036,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24864
         },
         {
           "end": 25068,
@@ -188697,7 +189009,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [18686, 22700, 22918, 23130]"
+            "decoded calls at file offsets [18686, 22700, 22918, 23130]",
+            "byte-exact maintained unit entry: com-21-p-setup-selected-value-display-5484"
           ],
           "file_offset": 21636,
           "in_ghidra": true,
@@ -189276,7 +189589,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [22896]"
+            "decoded calls at file offsets [22896]",
+            "byte-exact maintained unit entry: com-21-p-build-mode-selected-value-display-5e10"
           ],
           "file_offset": 24080,
           "in_ghidra": true,
@@ -189404,7 +189718,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [17044]"
+            "decoded calls at file offsets [17044]",
+            "byte-exact maintained unit entry: com-21-p-update-record-value-panels-5f6e"
           ],
           "file_offset": 24430,
           "in_ghidra": true,
@@ -189509,7 +189824,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [24692, 24710]"
+            "decoded calls at file offsets [24692, 24710]",
+            "byte-exact maintained unit entry: com-21-p-build-paired-value-display-6094"
           ],
           "file_offset": 24724,
           "in_ghidra": true,
@@ -204415,7 +204731,7 @@
         {
           "end": 21810,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-21-p-setup-selected-value-display-5484"
           ],
           "kind": "code",
           "start": 21636
@@ -204449,12 +204765,60 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 25036,
+          "end": 24080,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 23188
+        },
+        {
+          "end": 24218,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-21-p-build-mode-selected-value-display-5e10"
+          ],
+          "kind": "code",
+          "start": 24080
+        },
+        {
+          "end": 24430,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24218
+        },
+        {
+          "end": 24672,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-21-p-update-record-value-panels-5f6e"
+          ],
+          "kind": "code",
+          "start": 24430
+        },
+        {
+          "end": 24724,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24672
+        },
+        {
+          "end": 24864,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-21-p-build-paired-value-display-6094"
+          ],
+          "kind": "code",
+          "start": 24724
+        },
+        {
+          "end": 25036,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24864
         },
         {
           "end": 25068,
@@ -210647,7 +211011,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [18686, 22700, 22918, 23130]"
+            "decoded calls at file offsets [18686, 22700, 22918, 23130]",
+            "byte-exact maintained unit entry: com-22-p-setup-selected-value-display-5484"
           ],
           "file_offset": 21636,
           "in_ghidra": true,
@@ -211226,7 +211591,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [22896]"
+            "decoded calls at file offsets [22896]",
+            "byte-exact maintained unit entry: com-22-p-build-mode-selected-value-display-5e10"
           ],
           "file_offset": 24080,
           "in_ghidra": true,
@@ -211354,7 +211720,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [17044]"
+            "decoded calls at file offsets [17044]",
+            "byte-exact maintained unit entry: com-22-p-update-record-value-panels-5f6e"
           ],
           "file_offset": 24430,
           "in_ghidra": true,
@@ -211459,7 +211826,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [24692, 24710]"
+            "decoded calls at file offsets [24692, 24710]",
+            "byte-exact maintained unit entry: com-22-p-build-paired-value-display-6094"
           ],
           "file_offset": 24724,
           "in_ghidra": true,
@@ -226744,7 +227112,7 @@
         {
           "end": 21810,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-22-p-setup-selected-value-display-5484"
           ],
           "kind": "code",
           "start": 21636
@@ -226778,12 +227146,60 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 25036,
+          "end": 24080,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 23188
+        },
+        {
+          "end": 24218,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-22-p-build-mode-selected-value-display-5e10"
+          ],
+          "kind": "code",
+          "start": 24080
+        },
+        {
+          "end": 24430,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24218
+        },
+        {
+          "end": 24672,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-22-p-update-record-value-panels-5f6e"
+          ],
+          "kind": "code",
+          "start": 24430
+        },
+        {
+          "end": 24724,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24672
+        },
+        {
+          "end": 24864,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-22-p-build-paired-value-display-6094"
+          ],
+          "kind": "code",
+          "start": 24724
+        },
+        {
+          "end": 25036,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24864
         },
         {
           "end": 25068,
@@ -274029,7 +274445,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [18686, 22700, 22918, 23130]"
+            "decoded calls at file offsets [18686, 22700, 22918, 23130]",
+            "byte-exact maintained unit entry: com-30-p-setup-selected-value-display-5484"
           ],
           "file_offset": 21636,
           "in_ghidra": true,
@@ -274608,7 +275025,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [22896]"
+            "decoded calls at file offsets [22896]",
+            "byte-exact maintained unit entry: com-30-p-build-mode-selected-value-display-5e10"
           ],
           "file_offset": 24080,
           "in_ghidra": true,
@@ -274736,7 +275154,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [17044]"
+            "decoded calls at file offsets [17044]",
+            "byte-exact maintained unit entry: com-30-p-update-record-value-panels-5f6e"
           ],
           "file_offset": 24430,
           "in_ghidra": true,
@@ -274841,7 +275260,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [24692, 24710]"
+            "decoded calls at file offsets [24692, 24710]",
+            "byte-exact maintained unit entry: com-30-p-build-paired-value-display-6094"
           ],
           "file_offset": 24724,
           "in_ghidra": true,
@@ -290300,7 +290720,7 @@
         {
           "end": 21810,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-30-p-setup-selected-value-display-5484"
           ],
           "kind": "code",
           "start": 21636
@@ -290334,12 +290754,60 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 25036,
+          "end": 24080,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 23188
+        },
+        {
+          "end": 24218,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-30-p-build-mode-selected-value-display-5e10"
+          ],
+          "kind": "code",
+          "start": 24080
+        },
+        {
+          "end": 24430,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24218
+        },
+        {
+          "end": 24672,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-30-p-update-record-value-panels-5f6e"
+          ],
+          "kind": "code",
+          "start": 24430
+        },
+        {
+          "end": 24724,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24672
+        },
+        {
+          "end": 24864,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-30-p-build-paired-value-display-6094"
+          ],
+          "kind": "code",
+          "start": 24724
+        },
+        {
+          "end": 25036,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24864
         },
         {
           "end": 25068,
@@ -296650,7 +297118,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [18686, 22700, 22918, 23130]"
+            "decoded calls at file offsets [18686, 22700, 22918, 23130]",
+            "byte-exact maintained unit entry: com-31-p-setup-selected-value-display-5484"
           ],
           "file_offset": 21636,
           "in_ghidra": true,
@@ -297229,7 +297698,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [22896]"
+            "decoded calls at file offsets [22896]",
+            "byte-exact maintained unit entry: com-31-p-build-mode-selected-value-display-5e10"
           ],
           "file_offset": 24080,
           "in_ghidra": true,
@@ -297357,7 +297827,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [17044]"
+            "decoded calls at file offsets [17044]",
+            "byte-exact maintained unit entry: com-31-p-update-record-value-panels-5f6e"
           ],
           "file_offset": 24430,
           "in_ghidra": true,
@@ -297462,7 +297933,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [24692, 24710]"
+            "decoded calls at file offsets [24692, 24710]",
+            "byte-exact maintained unit entry: com-31-p-build-paired-value-display-6094"
           ],
           "file_offset": 24724,
           "in_ghidra": true,
@@ -312517,7 +312989,7 @@
         {
           "end": 21810,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-31-p-setup-selected-value-display-5484"
           ],
           "kind": "code",
           "start": 21636
@@ -312551,12 +313023,60 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 25036,
+          "end": 24080,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 23188
+        },
+        {
+          "end": 24218,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-31-p-build-mode-selected-value-display-5e10"
+          ],
+          "kind": "code",
+          "start": 24080
+        },
+        {
+          "end": 24430,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24218
+        },
+        {
+          "end": 24672,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-31-p-update-record-value-panels-5f6e"
+          ],
+          "kind": "code",
+          "start": 24430
+        },
+        {
+          "end": 24724,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24672
+        },
+        {
+          "end": 24864,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-31-p-build-paired-value-display-6094"
+          ],
+          "kind": "code",
+          "start": 24724
+        },
+        {
+          "end": 25036,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24864
         },
         {
           "end": 25068,
@@ -318884,7 +319404,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [18686, 22700, 22918, 23130]"
+            "decoded calls at file offsets [18686, 22700, 22918, 23130]",
+            "byte-exact maintained unit entry: com-32-p-setup-selected-value-display-5484"
           ],
           "file_offset": 21636,
           "in_ghidra": true,
@@ -319463,7 +319984,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [22896]"
+            "decoded calls at file offsets [22896]",
+            "byte-exact maintained unit entry: com-32-p-build-mode-selected-value-display-5e10"
           ],
           "file_offset": 24080,
           "in_ghidra": true,
@@ -319591,7 +320113,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [17044]"
+            "decoded calls at file offsets [17044]",
+            "byte-exact maintained unit entry: com-32-p-update-record-value-panels-5f6e"
           ],
           "file_offset": 24430,
           "in_ghidra": true,
@@ -319696,7 +320219,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [24692, 24710]"
+            "decoded calls at file offsets [24692, 24710]",
+            "byte-exact maintained unit entry: com-32-p-build-paired-value-display-6094"
           ],
           "file_offset": 24724,
           "in_ghidra": true,
@@ -335096,7 +335620,7 @@
         {
           "end": 21810,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-32-p-setup-selected-value-display-5484"
           ],
           "kind": "code",
           "start": 21636
@@ -335130,12 +335654,60 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 25036,
+          "end": 24080,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 23188
+        },
+        {
+          "end": 24218,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-32-p-build-mode-selected-value-display-5e10"
+          ],
+          "kind": "code",
+          "start": 24080
+        },
+        {
+          "end": 24430,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24218
+        },
+        {
+          "end": 24672,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-32-p-update-record-value-panels-5f6e"
+          ],
+          "kind": "code",
+          "start": 24430
+        },
+        {
+          "end": 24724,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24672
+        },
+        {
+          "end": 24864,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-32-p-build-paired-value-display-6094"
+          ],
+          "kind": "code",
+          "start": 24724
+        },
+        {
+          "end": 25036,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24864
         },
         {
           "end": 25068,
@@ -341420,7 +341992,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [18686, 22700, 22918, 23130]"
+            "decoded calls at file offsets [18686, 22700, 22918, 23130]",
+            "byte-exact maintained unit entry: com-33-p-setup-selected-value-display-5484"
           ],
           "file_offset": 21636,
           "in_ghidra": true,
@@ -341999,7 +342572,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [22896]"
+            "decoded calls at file offsets [22896]",
+            "byte-exact maintained unit entry: com-33-p-build-mode-selected-value-display-5e10"
           ],
           "file_offset": 24080,
           "in_ghidra": true,
@@ -342127,7 +342701,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [17044]"
+            "decoded calls at file offsets [17044]",
+            "byte-exact maintained unit entry: com-33-p-update-record-value-panels-5f6e"
           ],
           "file_offset": 24430,
           "in_ghidra": true,
@@ -342232,7 +342807,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [24692, 24710]"
+            "decoded calls at file offsets [24692, 24710]",
+            "byte-exact maintained unit entry: com-33-p-build-paired-value-display-6094"
           ],
           "file_offset": 24724,
           "in_ghidra": true,
@@ -357271,7 +357847,7 @@
         {
           "end": 21810,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-33-p-setup-selected-value-display-5484"
           ],
           "kind": "code",
           "start": 21636
@@ -357305,12 +357881,60 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 25036,
+          "end": 24080,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 23188
+        },
+        {
+          "end": 24218,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-33-p-build-mode-selected-value-display-5e10"
+          ],
+          "kind": "code",
+          "start": 24080
+        },
+        {
+          "end": 24430,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24218
+        },
+        {
+          "end": 24672,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-33-p-update-record-value-panels-5f6e"
+          ],
+          "kind": "code",
+          "start": 24430
+        },
+        {
+          "end": 24724,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24672
+        },
+        {
+          "end": 24864,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-33-p-build-paired-value-display-6094"
+          ],
+          "kind": "code",
+          "start": 24724
+        },
+        {
+          "end": 25036,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24864
         },
         {
           "end": 25068,
@@ -363569,7 +364193,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [18686, 22700, 22918, 23130]"
+            "decoded calls at file offsets [18686, 22700, 22918, 23130]",
+            "byte-exact maintained unit entry: com-34-p-setup-selected-value-display-5484"
           ],
           "file_offset": 21636,
           "in_ghidra": true,
@@ -364180,7 +364805,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [22896]"
+            "decoded calls at file offsets [22896]",
+            "byte-exact maintained unit entry: com-34-p-build-mode-selected-value-display-5e10"
           ],
           "file_offset": 24080,
           "in_ghidra": true,
@@ -364308,7 +364934,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [17044]"
+            "decoded calls at file offsets [17044]",
+            "byte-exact maintained unit entry: com-34-p-update-record-value-panels-5f6e"
           ],
           "file_offset": 24430,
           "in_ghidra": true,
@@ -364413,7 +365040,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [24692, 24710]"
+            "decoded calls at file offsets [24692, 24710]",
+            "byte-exact maintained unit entry: com-34-p-build-paired-value-display-6094"
           ],
           "file_offset": 24724,
           "in_ghidra": true,
@@ -379896,7 +380524,7 @@
         {
           "end": 21810,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-34-p-setup-selected-value-display-5484"
           ],
           "kind": "code",
           "start": 21636
@@ -379912,12 +380540,60 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 25036,
+          "end": 24080,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 22012
+        },
+        {
+          "end": 24218,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-34-p-build-mode-selected-value-display-5e10"
+          ],
+          "kind": "code",
+          "start": 24080
+        },
+        {
+          "end": 24430,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24218
+        },
+        {
+          "end": 24672,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-34-p-update-record-value-panels-5f6e"
+          ],
+          "kind": "code",
+          "start": 24430
+        },
+        {
+          "end": 24724,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24672
+        },
+        {
+          "end": 24864,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-34-p-build-paired-value-display-6094"
+          ],
+          "kind": "code",
+          "start": 24724
+        },
+        {
+          "end": 25036,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24864
         },
         {
           "end": 25068,
@@ -386216,7 +386892,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [18686, 22700, 22918, 23130]"
+            "decoded calls at file offsets [18686, 22700, 22918, 23130]",
+            "byte-exact maintained unit entry: com-35-p-setup-selected-value-display-5484"
           ],
           "file_offset": 21636,
           "in_ghidra": true,
@@ -386795,7 +387472,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [22896]"
+            "decoded calls at file offsets [22896]",
+            "byte-exact maintained unit entry: com-35-p-build-mode-selected-value-display-5e10"
           ],
           "file_offset": 24080,
           "in_ghidra": true,
@@ -386923,7 +387601,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [17044]"
+            "decoded calls at file offsets [17044]",
+            "byte-exact maintained unit entry: com-35-p-update-record-value-panels-5f6e"
           ],
           "file_offset": 24430,
           "in_ghidra": true,
@@ -387028,7 +387707,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [24692, 24710]"
+            "decoded calls at file offsets [24692, 24710]",
+            "byte-exact maintained unit entry: com-35-p-build-paired-value-display-6094"
           ],
           "file_offset": 24724,
           "in_ghidra": true,
@@ -402222,7 +402902,7 @@
         {
           "end": 21810,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-35-p-setup-selected-value-display-5484"
           ],
           "kind": "code",
           "start": 21636
@@ -402256,12 +402936,60 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 25036,
+          "end": 24080,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 23188
+        },
+        {
+          "end": 24218,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-35-p-build-mode-selected-value-display-5e10"
+          ],
+          "kind": "code",
+          "start": 24080
+        },
+        {
+          "end": 24430,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24218
+        },
+        {
+          "end": 24672,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-35-p-update-record-value-panels-5f6e"
+          ],
+          "kind": "code",
+          "start": 24430
+        },
+        {
+          "end": 24724,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24672
+        },
+        {
+          "end": 24864,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-35-p-build-paired-value-display-6094"
+          ],
+          "kind": "code",
+          "start": 24724
+        },
+        {
+          "end": 25036,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24864
         },
         {
           "end": 25068,
@@ -408504,7 +409232,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [18686, 22700, 22918, 23130]"
+            "decoded calls at file offsets [18686, 22700, 22918, 23130]",
+            "byte-exact maintained unit entry: com-40-p-setup-selected-value-display-5484"
           ],
           "file_offset": 21636,
           "in_ghidra": true,
@@ -409083,7 +409812,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [22896]"
+            "decoded calls at file offsets [22896]",
+            "byte-exact maintained unit entry: com-40-p-build-mode-selected-value-display-5e10"
           ],
           "file_offset": 24080,
           "in_ghidra": true,
@@ -409211,7 +409941,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [17044]"
+            "decoded calls at file offsets [17044]",
+            "byte-exact maintained unit entry: com-40-p-update-record-value-panels-5f6e"
           ],
           "file_offset": 24430,
           "in_ghidra": true,
@@ -409316,7 +410047,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [24692, 24710]"
+            "decoded calls at file offsets [24692, 24710]",
+            "byte-exact maintained unit entry: com-40-p-build-paired-value-display-6094"
           ],
           "file_offset": 24724,
           "in_ghidra": true,
@@ -424393,7 +425125,7 @@
         {
           "end": 21810,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-40-p-setup-selected-value-display-5484"
           ],
           "kind": "code",
           "start": 21636
@@ -424427,12 +425159,60 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 25036,
+          "end": 24080,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 23188
+        },
+        {
+          "end": 24218,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-40-p-build-mode-selected-value-display-5e10"
+          ],
+          "kind": "code",
+          "start": 24080
+        },
+        {
+          "end": 24430,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24218
+        },
+        {
+          "end": 24672,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-40-p-update-record-value-panels-5f6e"
+          ],
+          "kind": "code",
+          "start": 24430
+        },
+        {
+          "end": 24724,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24672
+        },
+        {
+          "end": 24864,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-40-p-build-paired-value-display-6094"
+          ],
+          "kind": "code",
+          "start": 24724
+        },
+        {
+          "end": 25036,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24864
         },
         {
           "end": 25068,
@@ -430645,7 +431425,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [18686, 22700, 22918, 23130]"
+            "decoded calls at file offsets [18686, 22700, 22918, 23130]",
+            "byte-exact maintained unit entry: com-41-p-setup-selected-value-display-5484"
           ],
           "file_offset": 21636,
           "in_ghidra": true,
@@ -431224,7 +432005,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [22896]"
+            "decoded calls at file offsets [22896]",
+            "byte-exact maintained unit entry: com-41-p-build-mode-selected-value-display-5e10"
           ],
           "file_offset": 24080,
           "in_ghidra": true,
@@ -431352,7 +432134,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [17044]"
+            "decoded calls at file offsets [17044]",
+            "byte-exact maintained unit entry: com-41-p-update-record-value-panels-5f6e"
           ],
           "file_offset": 24430,
           "in_ghidra": true,
@@ -431457,7 +432240,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [24692, 24710]"
+            "decoded calls at file offsets [24692, 24710]",
+            "byte-exact maintained unit entry: com-41-p-build-paired-value-display-6094"
           ],
           "file_offset": 24724,
           "in_ghidra": true,
@@ -446500,7 +447284,7 @@
         {
           "end": 21810,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-41-p-setup-selected-value-display-5484"
           ],
           "kind": "code",
           "start": 21636
@@ -446534,12 +447318,60 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 25036,
+          "end": 24080,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 23188
+        },
+        {
+          "end": 24218,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-41-p-build-mode-selected-value-display-5e10"
+          ],
+          "kind": "code",
+          "start": 24080
+        },
+        {
+          "end": 24430,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24218
+        },
+        {
+          "end": 24672,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-41-p-update-record-value-panels-5f6e"
+          ],
+          "kind": "code",
+          "start": 24430
+        },
+        {
+          "end": 24724,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24672
+        },
+        {
+          "end": 24864,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-41-p-build-paired-value-display-6094"
+          ],
+          "kind": "code",
+          "start": 24724
+        },
+        {
+          "end": 25036,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24864
         },
         {
           "end": 25068,
@@ -532612,7 +533444,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [18686, 22700, 22918, 23130]"
+            "decoded calls at file offsets [18686, 22700, 22918, 23130]",
+            "byte-exact maintained unit entry: com-51-p-setup-selected-value-display-5484"
           ],
           "file_offset": 21636,
           "in_ghidra": true,
@@ -533191,7 +534024,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [22896]"
+            "decoded calls at file offsets [22896]",
+            "byte-exact maintained unit entry: com-51-p-build-mode-selected-value-display-5e10"
           ],
           "file_offset": 24080,
           "in_ghidra": true,
@@ -533319,7 +534153,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [17044]"
+            "decoded calls at file offsets [17044]",
+            "byte-exact maintained unit entry: com-51-p-update-record-value-panels-5f6e"
           ],
           "file_offset": 24430,
           "in_ghidra": true,
@@ -533424,7 +534259,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [24692, 24710]"
+            "decoded calls at file offsets [24692, 24710]",
+            "byte-exact maintained unit entry: com-51-p-build-paired-value-display-6094"
           ],
           "file_offset": 24724,
           "in_ghidra": true,
@@ -548478,7 +549314,7 @@
         {
           "end": 21810,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-51-p-setup-selected-value-display-5484"
           ],
           "kind": "code",
           "start": 21636
@@ -548512,12 +549348,60 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 25036,
+          "end": 24080,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 23188
+        },
+        {
+          "end": 24218,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-51-p-build-mode-selected-value-display-5e10"
+          ],
+          "kind": "code",
+          "start": 24080
+        },
+        {
+          "end": 24430,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24218
+        },
+        {
+          "end": 24672,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-51-p-update-record-value-panels-5f6e"
+          ],
+          "kind": "code",
+          "start": 24430
+        },
+        {
+          "end": 24724,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24672
+        },
+        {
+          "end": 24864,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-51-p-build-paired-value-display-6094"
+          ],
+          "kind": "code",
+          "start": 24724
+        },
+        {
+          "end": 25036,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24864
         },
         {
           "end": 25068,
@@ -554713,7 +555597,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [18686, 22700, 22918, 23130]"
+            "decoded calls at file offsets [18686, 22700, 22918, 23130]",
+            "byte-exact maintained unit entry: com-52-p-setup-selected-value-display-5484"
           ],
           "file_offset": 21636,
           "in_ghidra": true,
@@ -555292,7 +556177,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [22896]"
+            "decoded calls at file offsets [22896]",
+            "byte-exact maintained unit entry: com-52-p-build-mode-selected-value-display-5e10"
           ],
           "file_offset": 24080,
           "in_ghidra": true,
@@ -555420,7 +556306,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [17044]"
+            "decoded calls at file offsets [17044]",
+            "byte-exact maintained unit entry: com-52-p-update-record-value-panels-5f6e"
           ],
           "file_offset": 24430,
           "in_ghidra": true,
@@ -555525,7 +556412,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [24692, 24710]"
+            "decoded calls at file offsets [24692, 24710]",
+            "byte-exact maintained unit entry: com-52-p-build-paired-value-display-6094"
           ],
           "file_offset": 24724,
           "in_ghidra": true,
@@ -570362,7 +571250,7 @@
         {
           "end": 21810,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-52-p-setup-selected-value-display-5484"
           ],
           "kind": "code",
           "start": 21636
@@ -570396,12 +571284,60 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 25036,
+          "end": 24080,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 23188
+        },
+        {
+          "end": 24218,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-52-p-build-mode-selected-value-display-5e10"
+          ],
+          "kind": "code",
+          "start": 24080
+        },
+        {
+          "end": 24430,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24218
+        },
+        {
+          "end": 24672,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-52-p-update-record-value-panels-5f6e"
+          ],
+          "kind": "code",
+          "start": 24430
+        },
+        {
+          "end": 24724,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24672
+        },
+        {
+          "end": 24864,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-52-p-build-paired-value-display-6094"
+          ],
+          "kind": "code",
+          "start": 24724
+        },
+        {
+          "end": 25036,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24864
         },
         {
           "end": 25068,
@@ -613935,7 +614871,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [18686, 22700, 22918, 23130]"
+            "decoded calls at file offsets [18686, 22700, 22918, 23130]",
+            "byte-exact maintained unit entry: com-60-p-setup-selected-value-display-5484"
           ],
           "file_offset": 21636,
           "in_ghidra": true,
@@ -614514,7 +615451,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [22896]"
+            "decoded calls at file offsets [22896]",
+            "byte-exact maintained unit entry: com-60-p-build-mode-selected-value-display-5e10"
           ],
           "file_offset": 24080,
           "in_ghidra": true,
@@ -614642,7 +615580,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [17044]"
+            "decoded calls at file offsets [17044]",
+            "byte-exact maintained unit entry: com-60-p-update-record-value-panels-5f6e"
           ],
           "file_offset": 24430,
           "in_ghidra": true,
@@ -614747,7 +615686,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [24692, 24710]"
+            "decoded calls at file offsets [24692, 24710]",
+            "byte-exact maintained unit entry: com-60-p-build-paired-value-display-6094"
           ],
           "file_offset": 24724,
           "in_ghidra": true,
@@ -629584,7 +630524,7 @@
         {
           "end": 21810,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-60-p-setup-selected-value-display-5484"
           ],
           "kind": "code",
           "start": 21636
@@ -629618,12 +630558,60 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 25036,
+          "end": 24080,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 23188
+        },
+        {
+          "end": 24218,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-60-p-build-mode-selected-value-display-5e10"
+          ],
+          "kind": "code",
+          "start": 24080
+        },
+        {
+          "end": 24430,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24218
+        },
+        {
+          "end": 24672,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-60-p-update-record-value-panels-5f6e"
+          ],
+          "kind": "code",
+          "start": 24430
+        },
+        {
+          "end": 24724,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24672
+        },
+        {
+          "end": 24864,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-60-p-build-paired-value-display-6094"
+          ],
+          "kind": "code",
+          "start": 24724
+        },
+        {
+          "end": 25036,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24864
         },
         {
           "end": 25068,
@@ -635782,7 +636770,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [18686, 22700, 22918, 23130]"
+            "decoded calls at file offsets [18686, 22700, 22918, 23130]",
+            "byte-exact maintained unit entry: com-61-p-setup-selected-value-display-5484"
           ],
           "file_offset": 21636,
           "in_ghidra": true,
@@ -636361,7 +637350,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [22896]"
+            "decoded calls at file offsets [22896]",
+            "byte-exact maintained unit entry: com-61-p-build-mode-selected-value-display-5e10"
           ],
           "file_offset": 24080,
           "in_ghidra": true,
@@ -636489,7 +637479,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [17044]"
+            "decoded calls at file offsets [17044]",
+            "byte-exact maintained unit entry: com-61-p-update-record-value-panels-5f6e"
           ],
           "file_offset": 24430,
           "in_ghidra": true,
@@ -636594,7 +637585,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [24692, 24710]"
+            "decoded calls at file offsets [24692, 24710]",
+            "byte-exact maintained unit entry: com-61-p-build-paired-value-display-6094"
           ],
           "file_offset": 24724,
           "in_ghidra": true,
@@ -651972,7 +652964,7 @@
         {
           "end": 21810,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-61-p-setup-selected-value-display-5484"
           ],
           "kind": "code",
           "start": 21636
@@ -652006,12 +652998,60 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 25036,
+          "end": 24080,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 23188
+        },
+        {
+          "end": 24218,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-61-p-build-mode-selected-value-display-5e10"
+          ],
+          "kind": "code",
+          "start": 24080
+        },
+        {
+          "end": 24430,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24218
+        },
+        {
+          "end": 24672,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-61-p-update-record-value-panels-5f6e"
+          ],
+          "kind": "code",
+          "start": 24430
+        },
+        {
+          "end": 24724,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24672
+        },
+        {
+          "end": 24864,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-61-p-build-paired-value-display-6094"
+          ],
+          "kind": "code",
+          "start": 24724
+        },
+        {
+          "end": 25036,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24864
         },
         {
           "end": 25068,
@@ -658287,7 +659327,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [18686, 22700, 22918, 23130]"
+            "decoded calls at file offsets [18686, 22700, 22918, 23130]",
+            "byte-exact maintained unit entry: com-62-p-setup-selected-value-display-5484"
           ],
           "file_offset": 21636,
           "in_ghidra": true,
@@ -658866,7 +659907,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [22896]"
+            "decoded calls at file offsets [22896]",
+            "byte-exact maintained unit entry: com-62-p-build-mode-selected-value-display-5e10"
           ],
           "file_offset": 24080,
           "in_ghidra": true,
@@ -658994,7 +660036,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [17044]"
+            "decoded calls at file offsets [17044]",
+            "byte-exact maintained unit entry: com-62-p-update-record-value-panels-5f6e"
           ],
           "file_offset": 24430,
           "in_ghidra": true,
@@ -659099,7 +660142,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [24692, 24710]"
+            "decoded calls at file offsets [24692, 24710]",
+            "byte-exact maintained unit entry: com-62-p-build-paired-value-display-6094"
           ],
           "file_offset": 24724,
           "in_ghidra": true,
@@ -674154,7 +675198,7 @@
         {
           "end": 21810,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-62-p-setup-selected-value-display-5484"
           ],
           "kind": "code",
           "start": 21636
@@ -674188,12 +675232,60 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 25036,
+          "end": 24080,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 23188
+        },
+        {
+          "end": 24218,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-62-p-build-mode-selected-value-display-5e10"
+          ],
+          "kind": "code",
+          "start": 24080
+        },
+        {
+          "end": 24430,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24218
+        },
+        {
+          "end": 24672,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-62-p-update-record-value-panels-5f6e"
+          ],
+          "kind": "code",
+          "start": 24430
+        },
+        {
+          "end": 24724,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24672
+        },
+        {
+          "end": 24864,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-62-p-build-paired-value-display-6094"
+          ],
+          "kind": "code",
+          "start": 24724
+        },
+        {
+          "end": 25036,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24864
         },
         {
           "end": 25068,
@@ -680389,7 +681481,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [18686, 22700, 22918, 23130]"
+            "decoded calls at file offsets [18686, 22700, 22918, 23130]",
+            "byte-exact maintained unit entry: com-63-p-setup-selected-value-display-5484"
           ],
           "file_offset": 21636,
           "in_ghidra": true,
@@ -680968,7 +682061,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [22896]"
+            "decoded calls at file offsets [22896]",
+            "byte-exact maintained unit entry: com-63-p-build-mode-selected-value-display-5e10"
           ],
           "file_offset": 24080,
           "in_ghidra": true,
@@ -681096,7 +682190,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [17044]"
+            "decoded calls at file offsets [17044]",
+            "byte-exact maintained unit entry: com-63-p-update-record-value-panels-5f6e"
           ],
           "file_offset": 24430,
           "in_ghidra": true,
@@ -681201,7 +682296,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [24692, 24710]"
+            "decoded calls at file offsets [24692, 24710]",
+            "byte-exact maintained unit entry: com-63-p-build-paired-value-display-6094"
           ],
           "file_offset": 24724,
           "in_ghidra": true,
@@ -696256,7 +697352,7 @@
         {
           "end": 21810,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-63-p-setup-selected-value-display-5484"
           ],
           "kind": "code",
           "start": 21636
@@ -696290,12 +697386,60 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 25036,
+          "end": 24080,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 23188
+        },
+        {
+          "end": 24218,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-63-p-build-mode-selected-value-display-5e10"
+          ],
+          "kind": "code",
+          "start": 24080
+        },
+        {
+          "end": 24430,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24218
+        },
+        {
+          "end": 24672,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-63-p-update-record-value-panels-5f6e"
+          ],
+          "kind": "code",
+          "start": 24430
+        },
+        {
+          "end": 24724,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24672
+        },
+        {
+          "end": 24864,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-63-p-build-paired-value-display-6094"
+          ],
+          "kind": "code",
+          "start": 24724
+        },
+        {
+          "end": 25036,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24864
         },
         {
           "end": 25068,
@@ -702491,7 +703635,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [18686, 22700, 22918, 23130]"
+            "decoded calls at file offsets [18686, 22700, 22918, 23130]",
+            "byte-exact maintained unit entry: com-64-p-setup-selected-value-display-5484"
           ],
           "file_offset": 21636,
           "in_ghidra": true,
@@ -703070,7 +704215,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [22896]"
+            "decoded calls at file offsets [22896]",
+            "byte-exact maintained unit entry: com-64-p-build-mode-selected-value-display-5e10"
           ],
           "file_offset": 24080,
           "in_ghidra": true,
@@ -703198,7 +704344,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [17044]"
+            "decoded calls at file offsets [17044]",
+            "byte-exact maintained unit entry: com-64-p-update-record-value-panels-5f6e"
           ],
           "file_offset": 24430,
           "in_ghidra": true,
@@ -703303,7 +704450,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [24692, 24710]"
+            "decoded calls at file offsets [24692, 24710]",
+            "byte-exact maintained unit entry: com-64-p-build-paired-value-display-6094"
           ],
           "file_offset": 24724,
           "in_ghidra": true,
@@ -718140,7 +719288,7 @@
         {
           "end": 21810,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-64-p-setup-selected-value-display-5484"
           ],
           "kind": "code",
           "start": 21636
@@ -718174,12 +719322,60 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 25036,
+          "end": 24080,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 23188
+        },
+        {
+          "end": 24218,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-64-p-build-mode-selected-value-display-5e10"
+          ],
+          "kind": "code",
+          "start": 24080
+        },
+        {
+          "end": 24430,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24218
+        },
+        {
+          "end": 24672,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-64-p-update-record-value-panels-5f6e"
+          ],
+          "kind": "code",
+          "start": 24430
+        },
+        {
+          "end": 24724,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24672
+        },
+        {
+          "end": 24864,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-64-p-build-paired-value-display-6094"
+          ],
+          "kind": "code",
+          "start": 24724
+        },
+        {
+          "end": 25036,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24864
         },
         {
           "end": 25068,
@@ -724338,7 +725534,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [18686, 22700, 22918, 23130]"
+            "decoded calls at file offsets [18686, 22700, 22918, 23130]",
+            "byte-exact maintained unit entry: com-65-p-setup-selected-value-display-5484"
           ],
           "file_offset": 21636,
           "in_ghidra": true,
@@ -724917,7 +726114,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [22896]"
+            "decoded calls at file offsets [22896]",
+            "byte-exact maintained unit entry: com-65-p-build-mode-selected-value-display-5e10"
           ],
           "file_offset": 24080,
           "in_ghidra": true,
@@ -725045,7 +726243,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [17044]"
+            "decoded calls at file offsets [17044]",
+            "byte-exact maintained unit entry: com-65-p-update-record-value-panels-5f6e"
           ],
           "file_offset": 24430,
           "in_ghidra": true,
@@ -725150,7 +726349,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [24692, 24710]"
+            "decoded calls at file offsets [24692, 24710]",
+            "byte-exact maintained unit entry: com-65-p-build-paired-value-display-6094"
           ],
           "file_offset": 24724,
           "in_ghidra": true,
@@ -740186,7 +741386,7 @@
         {
           "end": 21810,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-65-p-setup-selected-value-display-5484"
           ],
           "kind": "code",
           "start": 21636
@@ -740220,12 +741420,60 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 25036,
+          "end": 24080,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 23188
+        },
+        {
+          "end": 24218,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-65-p-build-mode-selected-value-display-5e10"
+          ],
+          "kind": "code",
+          "start": 24080
+        },
+        {
+          "end": 24430,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24218
+        },
+        {
+          "end": 24672,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-65-p-update-record-value-panels-5f6e"
+          ],
+          "kind": "code",
+          "start": 24430
+        },
+        {
+          "end": 24724,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24672
+        },
+        {
+          "end": 24864,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-65-p-build-paired-value-display-6094"
+          ],
+          "kind": "code",
+          "start": 24724
+        },
+        {
+          "end": 25036,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24864
         },
         {
           "end": 25068,
@@ -746410,7 +747658,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [18686, 22700, 22918, 23130]"
+            "decoded calls at file offsets [18686, 22700, 22918, 23130]",
+            "byte-exact maintained unit entry: com-66-p-setup-selected-value-display-5484"
           ],
           "file_offset": 21636,
           "in_ghidra": true,
@@ -746989,7 +748238,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [22896]"
+            "decoded calls at file offsets [22896]",
+            "byte-exact maintained unit entry: com-66-p-build-mode-selected-value-display-5e10"
           ],
           "file_offset": 24080,
           "in_ghidra": true,
@@ -747117,7 +748367,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [17044]"
+            "decoded calls at file offsets [17044]",
+            "byte-exact maintained unit entry: com-66-p-update-record-value-panels-5f6e"
           ],
           "file_offset": 24430,
           "in_ghidra": true,
@@ -747222,7 +748473,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [24692, 24710]"
+            "decoded calls at file offsets [24692, 24710]",
+            "byte-exact maintained unit entry: com-66-p-build-paired-value-display-6094"
           ],
           "file_offset": 24724,
           "in_ghidra": true,
@@ -762274,7 +763526,7 @@
         {
           "end": 21810,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-66-p-setup-selected-value-display-5484"
           ],
           "kind": "code",
           "start": 21636
@@ -762308,12 +763560,60 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 25036,
+          "end": 24080,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 23188
+        },
+        {
+          "end": 24218,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-66-p-build-mode-selected-value-display-5e10"
+          ],
+          "kind": "code",
+          "start": 24080
+        },
+        {
+          "end": 24430,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24218
+        },
+        {
+          "end": 24672,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-66-p-update-record-value-panels-5f6e"
+          ],
+          "kind": "code",
+          "start": 24430
+        },
+        {
+          "end": 24724,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24672
+        },
+        {
+          "end": 24864,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-66-p-build-paired-value-display-6094"
+          ],
+          "kind": "code",
+          "start": 24724
+        },
+        {
+          "end": 25036,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24864
         },
         {
           "end": 25068,
@@ -768508,7 +769808,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [18686, 22700, 22918, 23130]"
+            "decoded calls at file offsets [18686, 22700, 22918, 23130]",
+            "byte-exact maintained unit entry: com-67-p-setup-selected-value-display-5484"
           ],
           "file_offset": 21636,
           "in_ghidra": true,
@@ -769087,7 +770388,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [22896]"
+            "decoded calls at file offsets [22896]",
+            "byte-exact maintained unit entry: com-67-p-build-mode-selected-value-display-5e10"
           ],
           "file_offset": 24080,
           "in_ghidra": true,
@@ -769215,7 +770517,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [17044]"
+            "decoded calls at file offsets [17044]",
+            "byte-exact maintained unit entry: com-67-p-update-record-value-panels-5f6e"
           ],
           "file_offset": 24430,
           "in_ghidra": true,
@@ -769320,7 +770623,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [24692, 24710]"
+            "decoded calls at file offsets [24692, 24710]",
+            "byte-exact maintained unit entry: com-67-p-build-paired-value-display-6094"
           ],
           "file_offset": 24724,
           "in_ghidra": true,
@@ -784341,7 +785645,7 @@
         {
           "end": 21810,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-67-p-setup-selected-value-display-5484"
           ],
           "kind": "code",
           "start": 21636
@@ -784375,12 +785679,60 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 25036,
+          "end": 24080,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 23188
+        },
+        {
+          "end": 24218,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-67-p-build-mode-selected-value-display-5e10"
+          ],
+          "kind": "code",
+          "start": 24080
+        },
+        {
+          "end": 24430,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24218
+        },
+        {
+          "end": 24672,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-67-p-update-record-value-panels-5f6e"
+          ],
+          "kind": "code",
+          "start": 24430
+        },
+        {
+          "end": 24724,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24672
+        },
+        {
+          "end": 24864,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-67-p-build-paired-value-display-6094"
+          ],
+          "kind": "code",
+          "start": 24724
+        },
+        {
+          "end": 25036,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24864
         },
         {
           "end": 25068,
@@ -814244,7 +815596,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [18686, 22700, 22918, 23130]"
+            "decoded calls at file offsets [18686, 22700, 22918, 23130]",
+            "byte-exact maintained unit entry: com-70-p-setup-selected-value-display-5484"
           ],
           "file_offset": 21636,
           "in_ghidra": true,
@@ -814823,7 +816176,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [22896]"
+            "decoded calls at file offsets [22896]",
+            "byte-exact maintained unit entry: com-70-p-build-mode-selected-value-display-5e10"
           ],
           "file_offset": 24080,
           "in_ghidra": true,
@@ -814951,7 +816305,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [17044]"
+            "decoded calls at file offsets [17044]",
+            "byte-exact maintained unit entry: com-70-p-update-record-value-panels-5f6e"
           ],
           "file_offset": 24430,
           "in_ghidra": true,
@@ -815056,7 +816411,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [24692, 24710]"
+            "decoded calls at file offsets [24692, 24710]",
+            "byte-exact maintained unit entry: com-70-p-build-paired-value-display-6094"
           ],
           "file_offset": 24724,
           "in_ghidra": true,
@@ -830153,7 +831509,7 @@
         {
           "end": 21810,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-70-p-setup-selected-value-display-5484"
           ],
           "kind": "code",
           "start": 21636
@@ -830187,12 +831543,60 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 25036,
+          "end": 24080,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 23188
+        },
+        {
+          "end": 24218,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-70-p-build-mode-selected-value-display-5e10"
+          ],
+          "kind": "code",
+          "start": 24080
+        },
+        {
+          "end": 24430,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24218
+        },
+        {
+          "end": 24672,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-70-p-update-record-value-panels-5f6e"
+          ],
+          "kind": "code",
+          "start": 24430
+        },
+        {
+          "end": 24724,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24672
+        },
+        {
+          "end": 24864,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-70-p-build-paired-value-display-6094"
+          ],
+          "kind": "code",
+          "start": 24724
+        },
+        {
+          "end": 25036,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24864
         },
         {
           "end": 25068,
@@ -836406,7 +837810,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [18686, 22700, 22918, 23130]"
+            "decoded calls at file offsets [18686, 22700, 22918, 23130]",
+            "byte-exact maintained unit entry: com-71-p-setup-selected-value-display-5484"
           ],
           "file_offset": 21636,
           "in_ghidra": true,
@@ -836985,7 +838390,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [22896]"
+            "decoded calls at file offsets [22896]",
+            "byte-exact maintained unit entry: com-71-p-build-mode-selected-value-display-5e10"
           ],
           "file_offset": 24080,
           "in_ghidra": true,
@@ -837113,7 +838519,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [17044]"
+            "decoded calls at file offsets [17044]",
+            "byte-exact maintained unit entry: com-71-p-update-record-value-panels-5f6e"
           ],
           "file_offset": 24430,
           "in_ghidra": true,
@@ -837218,7 +838625,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [24692, 24710]"
+            "decoded calls at file offsets [24692, 24710]",
+            "byte-exact maintained unit entry: com-71-p-build-paired-value-display-6094"
           ],
           "file_offset": 24724,
           "in_ghidra": true,
@@ -852091,7 +853499,7 @@
         {
           "end": 21810,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-71-p-setup-selected-value-display-5484"
           ],
           "kind": "code",
           "start": 21636
@@ -852125,12 +853533,60 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 25036,
+          "end": 24080,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 23188
+        },
+        {
+          "end": 24218,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-71-p-build-mode-selected-value-display-5e10"
+          ],
+          "kind": "code",
+          "start": 24080
+        },
+        {
+          "end": 24430,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24218
+        },
+        {
+          "end": 24672,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-71-p-update-record-value-panels-5f6e"
+          ],
+          "kind": "code",
+          "start": 24430
+        },
+        {
+          "end": 24724,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24672
+        },
+        {
+          "end": 24864,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-71-p-build-paired-value-display-6094"
+          ],
+          "kind": "code",
+          "start": 24724
+        },
+        {
+          "end": 25036,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24864
         },
         {
           "end": 25068,
@@ -858338,7 +859794,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [18686, 22700, 22918, 23130]"
+            "decoded calls at file offsets [18686, 22700, 22918, 23130]",
+            "byte-exact maintained unit entry: com-72-p-setup-selected-value-display-5484"
           ],
           "file_offset": 21636,
           "in_ghidra": true,
@@ -858917,7 +860374,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [22896]"
+            "decoded calls at file offsets [22896]",
+            "byte-exact maintained unit entry: com-72-p-build-mode-selected-value-display-5e10"
           ],
           "file_offset": 24080,
           "in_ghidra": true,
@@ -859045,7 +860503,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [17044]"
+            "decoded calls at file offsets [17044]",
+            "byte-exact maintained unit entry: com-72-p-update-record-value-panels-5f6e"
           ],
           "file_offset": 24430,
           "in_ghidra": true,
@@ -859150,7 +860609,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [24692, 24710]"
+            "decoded calls at file offsets [24692, 24710]",
+            "byte-exact maintained unit entry: com-72-p-build-paired-value-display-6094"
           ],
           "file_offset": 24724,
           "in_ghidra": true,
@@ -874277,7 +875737,7 @@
         {
           "end": 21810,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-72-p-setup-selected-value-display-5484"
           ],
           "kind": "code",
           "start": 21636
@@ -874311,12 +875771,60 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 25036,
+          "end": 24080,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 23188
+        },
+        {
+          "end": 24218,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-72-p-build-mode-selected-value-display-5e10"
+          ],
+          "kind": "code",
+          "start": 24080
+        },
+        {
+          "end": 24430,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24218
+        },
+        {
+          "end": 24672,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-72-p-update-record-value-panels-5f6e"
+          ],
+          "kind": "code",
+          "start": 24430
+        },
+        {
+          "end": 24724,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24672
+        },
+        {
+          "end": 24864,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-72-p-build-paired-value-display-6094"
+          ],
+          "kind": "code",
+          "start": 24724
+        },
+        {
+          "end": 25036,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24864
         },
         {
           "end": 25068,
@@ -880547,7 +882055,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [18686, 22700, 22918, 23130]"
+            "decoded calls at file offsets [18686, 22700, 22918, 23130]",
+            "byte-exact maintained unit entry: com-73-p-setup-selected-value-display-5484"
           ],
           "file_offset": 21636,
           "in_ghidra": true,
@@ -881126,7 +882635,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [22896]"
+            "decoded calls at file offsets [22896]",
+            "byte-exact maintained unit entry: com-73-p-build-mode-selected-value-display-5e10"
           ],
           "file_offset": 24080,
           "in_ghidra": true,
@@ -881254,7 +882764,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [17044]"
+            "decoded calls at file offsets [17044]",
+            "byte-exact maintained unit entry: com-73-p-update-record-value-panels-5f6e"
           ],
           "file_offset": 24430,
           "in_ghidra": true,
@@ -881359,7 +882870,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [24692, 24710]"
+            "decoded calls at file offsets [24692, 24710]",
+            "byte-exact maintained unit entry: com-73-p-build-paired-value-display-6094"
           ],
           "file_offset": 24724,
           "in_ghidra": true,
@@ -896388,7 +897900,7 @@
         {
           "end": 21810,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-73-p-setup-selected-value-display-5484"
           ],
           "kind": "code",
           "start": 21636
@@ -896422,12 +897934,60 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 25036,
+          "end": 24080,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 23188
+        },
+        {
+          "end": 24218,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-73-p-build-mode-selected-value-display-5e10"
+          ],
+          "kind": "code",
+          "start": 24080
+        },
+        {
+          "end": 24430,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24218
+        },
+        {
+          "end": 24672,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-73-p-update-record-value-panels-5f6e"
+          ],
+          "kind": "code",
+          "start": 24430
+        },
+        {
+          "end": 24724,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24672
+        },
+        {
+          "end": 24864,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-73-p-build-paired-value-display-6094"
+          ],
+          "kind": "code",
+          "start": 24724
+        },
+        {
+          "end": 25036,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24864
         },
         {
           "end": 25068,
@@ -917093,14 +918653,16 @@
     "reference/code_map_bios_vectors.json": "dfecd2974a2caa15a1291d6061590194312ef43a5c57fc1ebd5ff859827644d8",
     "reference/code_map_trace_evidence.json": "6f615fa1b46317bf3d5139e008e73598d813b4b5acee5eb9857509613beb9f3b",
     "reference/code_map_vendor_evidence.json": "8dc757288c41b032457e2d7a5fa2fc1c5a74b306806c2fb2db4a35bf8187e7dc",
-    "reference/function_census.json": "81a3c9e0c6fab5b4a1ac52a1a626a83f37194367172bab35bfd789661a347277",
+    "reference/function_census.json": "dc9f52d7340baf13e7a56b9b509124bb96085fc0dba4b849c7066382d4bb8330",
     "reference/ghidra_function_discovery.json": "cf7275b3567355eae48515b6d560dc1920b045f451ab7a18034df59bddb1e169",
     "reference/ghidra_vendor_comparison.json": "f4245086831ab8e71c96307fda17aef62193105fa0042f96960759ba1ce4cb38",
     "reference/inventory.json": "720dd688f9d5846527bd2c9d2cb06028ee283ab692c65792e48c061d10cfc9ca",
-    "reference/manifest.json": "885e1b972b13c9ea77f8f9a7b6a47b3a90868eb590a060f4a150354f9f3f7416",
+    "reference/manifest.json": "803c160714a081598714b721137c48a8e1cadca0b89e8ff4ed99b43300af22ff",
     "reference/static-checkpoints/function-census-reconciliation-2026-12-01/audit.json": "21f55a17e60514908aec65d79a87b91ddaf43d091946bb24d25923e8a8d18b57",
     "src/pilot/srun_a_controller.asm": "e360fffef697a104cafbb1bfea000a234d51606ae4e94e8dcc6bdc017c217419",
     "src/shared/append_word_to_16_slot_queue.s": "7b9b441901f053f220dbf2f23ce2281333999100f7d54fea7a33245b750984f6",
+    "src/shared/build_mode_selected_value_display.s": "97a9c4045f041d0b548d1dc87bb319339db1091386020e09a3844c2ff164d57f",
+    "src/shared/build_paired_value_display.s": "d7066a2cb025ad31c891bc58d8797e08f7cc7a314565f8dd41b96f1ceabdb82d",
     "src/shared/copy_and_mark_display_slot.s": "36f00b950e95835b6f9089cbddadac6b969ebd39eca007d5816864e8301cf8f5",
     "src/shared/derive_record_view_bounds.s": "ef7ae7e5c9587f115cec49252008c20ee7f8e4a0c66303b5232ec32f467b1f0a",
     "src/shared/draw_scrolled_tilemap.s": "fb4d32fe2adc4929efed5feac9c431b3fc98ac0aa9793e12ca505f8199dd79eb",
@@ -917110,8 +918672,10 @@
     "src/shared/load_scene_descriptor.s": "eeea2f97af55c308f31d0f547a5fc558f6193877a75d9b5204fc4fcf05a9f666",
     "src/shared/load_selected_word_ram_block.s": "835a9eceb6dd902e66d1e9ede1380967e73d37ce544b7525e94a6d814143e828",
     "src/shared/refresh_then_resume_continuation.s": "329c93f38baf437b3287aab8576a4f87a85d4d87f8e65e8316e82e744e4b79b0",
+    "src/shared/setup_selected_value_display.s": "99e82491661bf21bdd887ab6248235efd29e1208772673a814392ef06a7ce226",
     "src/shared/step_record_horizontal.s": "f552b3b5202fc72aa334ded8406f968f9a7e71bdcf9697d76e271b44e6b20dfa",
     "src/shared/step_record_vertical.s": "09028da67a9b1e7298f0ccf06b487dc6da19a865673cda750b5f4ad7335df3bb",
+    "src/shared/update_record_value_panels.s": "66b0056ff476faaf3d90731d4e31c65762d622430cee0ba8dec253619d3de4ef",
     "src/shared/wait_for_timer_or_save_continuation.s": "6cbabb469313545c92c880ff4719d17abc0959f1264abfafd7f33cb4bb6b47b4",
     "src/units/com_22_record_pool_attribute_update_a570.asm": "128011cf80827287331d19c21e87e0855106391406bf2ccbeae52616140a4256",
     "src/units/com_22_record_pool_first_mark_a53a.asm": "5943ed50898b46de1beace6dd4fb8c4abac33c5742d159f9306f5a5782d1bd7a",
@@ -988860,7 +990424,7 @@
       "unknown": 733948
     },
     "regions_by_kind": {
-      "code": 5172,
+      "code": 5352,
       "data": 1161,
       "padding": 0,
       "pointer_table": 1,
