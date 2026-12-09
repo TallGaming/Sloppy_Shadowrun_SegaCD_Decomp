@@ -28547,6 +28547,37 @@
       "result": "PARTIAL",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_23.P:[0x420E,extent-pending)": {
+      "approach": "mapped entries, CFG, caller, target, provenance and blocker audit; pinned vasm byte match",
+      "at": "2026-12-09T12:51:19-05:00",
+      "attempt_id": "20261209-p19-c3r-com-23-p-420e",
+      "baseline_receipt_sha256": "08b8a815f29faa28b23e69637b611fc6608adfc92bccda7a91d8c22d0c2ba0ef",
+      "canonical_target_sha256": "441159023ca60a465e5f387810dbd3fa7216fef6d168df416ae841477d6bae7c",
+      "claimed_at": "2026-12-09T12:48:53-05:00",
+      "dedup_key": "5c2da1ba5db4fbc0fa602284b0b400b4d98346e99622b3f97266e76ba3f5d84d",
+      "event": "CLOSE",
+      "evidence": "Complete CFG [0x420E,0x43CC); mapped internal entries 0x423C,0x4294,0x430A,0x4364; mapped direct callers 0x801A; mapped relative control targets 0x42F0,0x4222,0x4282,0x43BE,0x43BE,0x4252,0x4272,0x43CC,0x43BE,0x43BE,0x43BE,0x42C0,0x42E0,0x4408,0x43BE,0x4352,0x43BE,0x43BE,0x4320,0x4340,0x4450,0x43BE,0x43BE,0x43BE,0x4390,0x43B0,0x448C; record scene-grid and matched action-state provenance; SHA-256 441159023ca60a465e5f387810dbd3fa7216fef6d168df416ae841477d6bae7c; pinned vasm and static ISO match; source src/shared/update_record_scene_scroll.s",
+      "evidence_digest": "642f7871bb489a719b297ed32f28734c41ebb759b9c6486984e25ee276a53eb5",
+      "function_id": "COM_23.P:[0x420E,extent-pending)",
+      "hypothesis": "update_record_scene_scroll has a complete game-code shared body",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex / current session"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "b28d2702fc46d8d23bfbff47696d44ff0f385e9eb6f163132b5a4f327240bf88",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-12-09 user requested this matching task in the current session"
+    },
     "COM_23.P:[0x6526,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
       "at": "2026-11-30T10:18:35-05:00",
@@ -28752,6 +28783,37 @@
       "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
+    "COM_23.P:[0x8EE0,extent-pending)": {
+      "approach": "mapped entries, CFG, caller, target, provenance and blocker audit; pinned vasm byte match",
+      "at": "2026-12-09T12:51:19-05:00",
+      "attempt_id": "20261209-p19-c3r-com-23-p-8ee0",
+      "baseline_receipt_sha256": "08b8a815f29faa28b23e69637b611fc6608adfc92bccda7a91d8c22d0c2ba0ef",
+      "canonical_target_sha256": "2ec0a6358533a06f96ade0403caa0203e53a1d83ec9c00036c15093772eee347",
+      "claimed_at": "2026-12-09T12:48:53-05:00",
+      "dedup_key": "eed56bcf0afbacc2d2ce632e47b5b3cdc928522d2aa6d50e302109d6c3cacbaf",
+      "event": "CLOSE",
+      "evidence": "Complete CFG [0x8EE0,0x9044); mapped internal entries none; mapped direct callers 0x4B60; mapped relative control targets 0x8EFE,0x8F0C,0x8F2A,0x8F2A,0x8F2A,0x8FCE,0x8FCE,0x8FCE,0x8FCE,0x8FCE,0x8F98,0x8FA4,0x8FB2,0x8FB2,0x8FB2,0x8D12,0x8FC0,0x8D12,0x8FCE,0x8D4E,0x8D66,0x8D7A,0x8D84,0x8D12,0x900C,0x8C60,0x8FFE,0x900C,0x8D12,0x900C,0x8D12,0x901A,0x9032,0x9032,0x9038,0x903C; record scene-grid and matched action-state provenance; SHA-256 2ec0a6358533a06f96ade0403caa0203e53a1d83ec9c00036c15093772eee347; pinned vasm and static ISO match; source src/shared/calculate_record_action_value_com23.s",
+      "evidence_digest": "2da83ff4199cca07bc39ea58644a6d1a1958e1fcc628b046b56fc5525920021b",
+      "function_id": "COM_23.P:[0x8EE0,extent-pending)",
+      "hypothesis": "calculate_record_action_value_com23 has a complete game-code shared body",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex / current session"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "b28d2702fc46d8d23bfbff47696d44ff0f385e9eb6f163132b5a4f327240bf88",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-12-09 user requested this matching task in the current session"
     },
     "COM_23.P:[0xAC,extent-pending)": {
       "approach": "Verify 28-byte extent, three callers, exact overlays and inventory; compare aligned full-instruction signatures without decompiling",
@@ -29517,6 +29579,37 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_24.P:[0x420E,extent-pending)": {
+      "approach": "mapped entries, CFG, caller, target, provenance and blocker audit; pinned vasm byte match",
+      "at": "2026-12-09T12:51:19-05:00",
+      "attempt_id": "20261209-p19-c3r-com-24-p-420e",
+      "baseline_receipt_sha256": "08b8a815f29faa28b23e69637b611fc6608adfc92bccda7a91d8c22d0c2ba0ef",
+      "canonical_target_sha256": "441159023ca60a465e5f387810dbd3fa7216fef6d168df416ae841477d6bae7c",
+      "claimed_at": "2026-12-09T12:48:53-05:00",
+      "dedup_key": "4e8bbae0f4e4f9ae2201241730f03120ee875e3b2c9114c41d21d1de1693ba56",
+      "event": "CLOSE",
+      "evidence": "Complete CFG [0x420E,0x43CC); mapped internal entries 0x423C,0x4294,0x430A,0x4364; mapped direct callers 0x801A; mapped relative control targets 0x42F0,0x4222,0x4282,0x43BE,0x43BE,0x4252,0x4272,0x43CC,0x43BE,0x43BE,0x43BE,0x42C0,0x42E0,0x4408,0x43BE,0x4352,0x43BE,0x43BE,0x4320,0x4340,0x4450,0x43BE,0x43BE,0x43BE,0x4390,0x43B0,0x448C; record scene-grid and matched action-state provenance; SHA-256 441159023ca60a465e5f387810dbd3fa7216fef6d168df416ae841477d6bae7c; pinned vasm and static ISO match; source src/shared/update_record_scene_scroll.s",
+      "evidence_digest": "dd8b20db22157a8984e11ebcd55224b2e55ea947ac15250ffcfccf16e113ccf1",
+      "function_id": "COM_24.P:[0x420E,extent-pending)",
+      "hypothesis": "update_record_scene_scroll has a complete game-code shared body",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex / current session"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "b28d2702fc46d8d23bfbff47696d44ff0f385e9eb6f163132b5a4f327240bf88",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-12-09 user requested this matching task in the current session"
+    },
     "COM_24.P:[0x6526,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
       "at": "2026-11-30T10:18:35-05:00",
@@ -29722,6 +29815,37 @@
       "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
+    "COM_24.P:[0x8EE0,extent-pending)": {
+      "approach": "mapped entries, CFG, caller, target, provenance and blocker audit; pinned vasm byte match",
+      "at": "2026-12-09T12:51:19-05:00",
+      "attempt_id": "20261209-p19-c3r-com-24-p-8ee0",
+      "baseline_receipt_sha256": "08b8a815f29faa28b23e69637b611fc6608adfc92bccda7a91d8c22d0c2ba0ef",
+      "canonical_target_sha256": "2ec0a6358533a06f96ade0403caa0203e53a1d83ec9c00036c15093772eee347",
+      "claimed_at": "2026-12-09T12:48:53-05:00",
+      "dedup_key": "8e2db033eafd005c57568d8914ec969aab9bae8ece457af8a3bfd43957edccab",
+      "event": "CLOSE",
+      "evidence": "Complete CFG [0x8EE0,0x9044); mapped internal entries none; mapped direct callers 0x4B60; mapped relative control targets 0x8EFE,0x8F0C,0x8F2A,0x8F2A,0x8F2A,0x8FCE,0x8FCE,0x8FCE,0x8FCE,0x8FCE,0x8F98,0x8FA4,0x8FB2,0x8FB2,0x8FB2,0x8D12,0x8FC0,0x8D12,0x8FCE,0x8D4E,0x8D66,0x8D7A,0x8D84,0x8D12,0x900C,0x8C60,0x8FFE,0x900C,0x8D12,0x900C,0x8D12,0x901A,0x9032,0x9032,0x9038,0x903C; record scene-grid and matched action-state provenance; SHA-256 2ec0a6358533a06f96ade0403caa0203e53a1d83ec9c00036c15093772eee347; pinned vasm and static ISO match; source src/shared/calculate_record_action_value_com23.s",
+      "evidence_digest": "4dec15ae2f8b5cca34d7ea17b86d8edf5bd175d47ba54e7f69094779bb1e45d6",
+      "function_id": "COM_24.P:[0x8EE0,extent-pending)",
+      "hypothesis": "calculate_record_action_value_com23 has a complete game-code shared body",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex / current session"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "b28d2702fc46d8d23bfbff47696d44ff0f385e9eb6f163132b5a4f327240bf88",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-12-09 user requested this matching task in the current session"
     },
     "COM_24.P:[0xAC,extent-pending)": {
       "approach": "Check prior COM_23 +0x00AC screening; verify actual COM_24 extent/hash, callers and all inventory hashes; reuse prior exact/signature scan",
@@ -58673,6 +58797,37 @@
       "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "2026-12-09 user requested this matching task in the current session"
     },
+    "COM_42.P:[0x5FA8,extent-pending)": {
+      "approach": "mapped entries, CFG, caller, target, provenance and blocker audit; pinned vasm byte match",
+      "at": "2026-12-09T12:51:19-05:00",
+      "attempt_id": "20261209-p19-c3r-com-42-p-5fa8",
+      "baseline_receipt_sha256": "08b8a815f29faa28b23e69637b611fc6608adfc92bccda7a91d8c22d0c2ba0ef",
+      "canonical_target_sha256": "24da95fbcd4a4a1bc712280de04219408d357324e64ef8b562889c2d16028b2a",
+      "claimed_at": "2026-12-09T12:48:53-05:00",
+      "dedup_key": "af3d720795f2238a420b20aa20634624b0d7ccf1e92ea012ab389e937480bab1",
+      "event": "CLOSE",
+      "evidence": "Complete CFG [0x5FA8,0x6026); mapped internal entries none; mapped direct callers 0x5F98; mapped relative control targets 0x5FD0,0x5FCA,0x600A,0x6004; record scene-grid and matched action-state provenance; SHA-256 24da95fbcd4a4a1bc712280de04219408d357324e64ef8b562889c2d16028b2a; pinned vasm and static ISO match; source src/shared/mask_record_scene_grid_area.s",
+      "evidence_digest": "9c2279bf2a227b2621b51256ce88e4adb5d279aed12785ed31e415af493fff24",
+      "function_id": "COM_42.P:[0x5FA8,extent-pending)",
+      "hypothesis": "mask_record_scene_grid_area has a complete game-code shared body",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex / current session"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "b28d2702fc46d8d23bfbff47696d44ff0f385e9eb6f163132b5a4f327240bf88",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-12-09 user requested this matching task in the current session"
+    },
     "COM_42.P:[0x6984,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
       "at": "2026-11-30T10:18:35-05:00",
@@ -58710,6 +58865,99 @@
       "source_result": "BLOCKED",
       "source_start": 23108,
       "toolchain": "Python hashlib; verified inventory bytes"
+    },
+    "COM_42.P:[0x6BD2,extent-pending)": {
+      "approach": "mapped entries, CFG, caller, target, provenance and blocker audit; pinned vasm byte match",
+      "at": "2026-12-09T12:51:19-05:00",
+      "attempt_id": "20261209-p19-c3r-com-42-p-6bd2",
+      "baseline_receipt_sha256": "08b8a815f29faa28b23e69637b611fc6608adfc92bccda7a91d8c22d0c2ba0ef",
+      "canonical_target_sha256": "a492a729c09ed0622e7c36fe77e8a4b8c5c7fff38d7247497f5585e8dc0acdb7",
+      "claimed_at": "2026-12-09T12:48:53-05:00",
+      "dedup_key": "22cacb2b864ceada375b9ab5305368771e6010dd59e706464890b9ef3e02d988",
+      "event": "CLOSE",
+      "evidence": "Complete CFG [0x6BD2,0x6C50); mapped internal entries none; mapped direct callers 0x502A,0x509A,0x524A,0x52F0,0x53B8,0x5566,0x55D6,0x569A; mapped relative control targets 0x6BDC,0x6C04,0x6C24,0x6C22,0x6C22,0x3F5C,0x6C04,0x6BF6,0x6C44,0x6C38; record scene-grid and matched action-state provenance; SHA-256 a492a729c09ed0622e7c36fe77e8a4b8c5c7fff38d7247497f5585e8dc0acdb7; pinned vasm and static ISO match; source src/shared/count_action_threshold_results.s",
+      "evidence_digest": "33960ff51141c5482d76ff487a43819c42015af52dba939140a063a36f027013",
+      "function_id": "COM_42.P:[0x6BD2,extent-pending)",
+      "hypothesis": "count_action_threshold_results has a complete game-code shared body",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex / current session"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "b28d2702fc46d8d23bfbff47696d44ff0f385e9eb6f163132b5a4f327240bf88",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-12-09 user requested this matching task in the current session"
+    },
+    "COM_42.P:[0x6E68,extent-pending)": {
+      "approach": "mapped entries, CFG, caller, target, provenance and blocker audit; pinned vasm byte match",
+      "at": "2026-12-09T12:51:19-05:00",
+      "attempt_id": "20261209-p19-c3r-com-42-p-6e68",
+      "baseline_receipt_sha256": "08b8a815f29faa28b23e69637b611fc6608adfc92bccda7a91d8c22d0c2ba0ef",
+      "canonical_target_sha256": "6a8af316ed188ca1f567527c34e19cb9069735d21352df210e6ca33741f5ab1e",
+      "claimed_at": "2026-12-09T12:48:53-05:00",
+      "dedup_key": "0e2b2437c284f25cb349af3b1855cc6ec5a46e2ef4d3df7635970f478913b21e",
+      "event": "CLOSE",
+      "evidence": "Complete CFG [0x6E68,0x6EE0); mapped internal entries none; mapped direct callers 0x5406; mapped relative control targets 0x6EE4,0x6F28,0x6EE4,0x6F28,0x6F28,0x6FAC,0x6F28,0x6F28,0x6F28; record scene-grid and matched action-state provenance; SHA-256 6a8af316ed188ca1f567527c34e19cb9069735d21352df210e6ca33741f5ab1e; pinned vasm and static ISO match; source src/shared/prepare_action_result_display.s",
+      "evidence_digest": "91f2cc27e1643d26c32bd1d907b8207b0fa238ace9ea820d8e8203218ddbbf56",
+      "function_id": "COM_42.P:[0x6E68,extent-pending)",
+      "hypothesis": "prepare_action_result_display has a complete game-code shared body",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex / current session"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "b28d2702fc46d8d23bfbff47696d44ff0f385e9eb6f163132b5a4f327240bf88",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-12-09 user requested this matching task in the current session"
+    },
+    "COM_42.P:[0x7DE2,extent-pending)": {
+      "approach": "mapped entries, CFG, caller, target, provenance and blocker audit; pinned vasm byte match",
+      "at": "2026-12-09T12:51:19-05:00",
+      "attempt_id": "20261209-p19-c3r-com-42-p-7de2",
+      "baseline_receipt_sha256": "08b8a815f29faa28b23e69637b611fc6608adfc92bccda7a91d8c22d0c2ba0ef",
+      "canonical_target_sha256": "ed88ccd6b392d865e49cfab74df1c8563965bf53176f59ab341c9c23a9ae2a07",
+      "claimed_at": "2026-12-09T12:48:53-05:00",
+      "dedup_key": "6a22ea2581a2aa351d8f6b6083ad039c7ae14fc938501fd38c3f4f061bbcc52c",
+      "event": "CLOSE",
+      "evidence": "Complete CFG [0x7DE2,0x7E6A); mapped internal entries none; mapped direct callers 0x74CA,0x76CE; mapped relative control targets 0x7E6A,0x7E76,0x7E82,0x7E18,0x7E8E,0x7E34,0x7E98,0x7E50; record scene-grid and matched action-state provenance; SHA-256 ed88ccd6b392d865e49cfab74df1c8563965bf53176f59ab341c9c23a9ae2a07; pinned vasm and static ISO match; source src/shared/draw_selected_action_record_fields.s",
+      "evidence_digest": "9e85b3e76096ddcdea0ca0154256323ebdc7c3a180ca9f97b0c5f41106e673ac",
+      "function_id": "COM_42.P:[0x7DE2,extent-pending)",
+      "hypothesis": "draw_selected_action_record_fields has a complete game-code shared body",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex / current session"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "b28d2702fc46d8d23bfbff47696d44ff0f385e9eb6f163132b5a4f327240bf88",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-12-09 user requested this matching task in the current session"
     },
     "COM_42.P:[0x8174,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
@@ -58885,6 +59133,37 @@
       "source_result": "BLOCKED",
       "source_start": 20020,
       "toolchain": "Python hashlib; verified inventory bytes"
+    },
+    "COM_42.P:[0x9A6C,extent-pending)": {
+      "approach": "mapped entries, CFG, caller, target, provenance and blocker audit; pinned vasm byte match",
+      "at": "2026-12-09T12:51:19-05:00",
+      "attempt_id": "20261209-p19-c3r-com-42-p-9a6c",
+      "baseline_receipt_sha256": "08b8a815f29faa28b23e69637b611fc6608adfc92bccda7a91d8c22d0c2ba0ef",
+      "canonical_target_sha256": "4c064cf6671506661de3e53ac7eb69e308d866518efa0fb4efc694bfebf2b5a9",
+      "claimed_at": "2026-12-09T12:48:53-05:00",
+      "dedup_key": "a06c21b0067741698d79eba6b9853fc4d6b5e65cb761c937808c2a0f42befa29",
+      "event": "CLOSE",
+      "evidence": "Complete CFG [0x9A6C,0x9B70); mapped internal entries none; mapped direct callers 0x4F7A; mapped relative control targets 0x9B30,0x9B30,0x9B06,0x9B30,0x9B20,0x9B2A,0x9B2A,0x9B60,0x9B60; record scene-grid and matched action-state provenance; SHA-256 4c064cf6671506661de3e53ac7eb69e308d866518efa0fb4efc694bfebf2b5a9; pinned vasm and static ISO match; source src/shared/prepare_record_action_range_com42.s",
+      "evidence_digest": "bf465f2ea1552cef6d566e1f477fe7dafaf74c410d681488ef62b6053563e38b",
+      "function_id": "COM_42.P:[0x9A6C,extent-pending)",
+      "hypothesis": "prepare_record_action_range_com42 has a complete game-code shared body",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex / current session"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "b28d2702fc46d8d23bfbff47696d44ff0f385e9eb6f163132b5a4f327240bf88",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-12-09 user requested this matching task in the current session"
     },
     "COM_42.P:[0x9B70,extent-pending)": {
       "approach": "single-entry CFG, mapped caller, target, provenance and blocker audit; pinned vasm byte match",
@@ -59711,6 +59990,37 @@
       "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "2026-12-09 user requested this matching task in the current session"
     },
+    "COM_43.P:[0x5FA8,extent-pending)": {
+      "approach": "mapped entries, CFG, caller, target, provenance and blocker audit; pinned vasm byte match",
+      "at": "2026-12-09T12:51:19-05:00",
+      "attempt_id": "20261209-p19-c3r-com-43-p-5fa8",
+      "baseline_receipt_sha256": "08b8a815f29faa28b23e69637b611fc6608adfc92bccda7a91d8c22d0c2ba0ef",
+      "canonical_target_sha256": "24da95fbcd4a4a1bc712280de04219408d357324e64ef8b562889c2d16028b2a",
+      "claimed_at": "2026-12-09T12:48:53-05:00",
+      "dedup_key": "88ddbdffd6ee8c358c771b90767438be6c37d9076cae6f81179ba5d4200de107",
+      "event": "CLOSE",
+      "evidence": "Complete CFG [0x5FA8,0x6026); mapped internal entries none; mapped direct callers 0x5F98; mapped relative control targets 0x5FD0,0x5FCA,0x600A,0x6004; record scene-grid and matched action-state provenance; SHA-256 24da95fbcd4a4a1bc712280de04219408d357324e64ef8b562889c2d16028b2a; pinned vasm and static ISO match; source src/shared/mask_record_scene_grid_area.s",
+      "evidence_digest": "fb0fdbe1d8efdaa0a9d735608bee0888c9e48572cc9b359b29505bfde9c78111",
+      "function_id": "COM_43.P:[0x5FA8,extent-pending)",
+      "hypothesis": "mask_record_scene_grid_area has a complete game-code shared body",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex / current session"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "b28d2702fc46d8d23bfbff47696d44ff0f385e9eb6f163132b5a4f327240bf88",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-12-09 user requested this matching task in the current session"
+    },
     "COM_43.P:[0x6984,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
       "at": "2026-11-30T10:18:35-05:00",
@@ -59748,6 +60058,99 @@
       "source_result": "BLOCKED",
       "source_start": 23108,
       "toolchain": "Python hashlib; verified inventory bytes"
+    },
+    "COM_43.P:[0x6BD2,extent-pending)": {
+      "approach": "mapped entries, CFG, caller, target, provenance and blocker audit; pinned vasm byte match",
+      "at": "2026-12-09T12:51:19-05:00",
+      "attempt_id": "20261209-p19-c3r-com-43-p-6bd2",
+      "baseline_receipt_sha256": "08b8a815f29faa28b23e69637b611fc6608adfc92bccda7a91d8c22d0c2ba0ef",
+      "canonical_target_sha256": "a492a729c09ed0622e7c36fe77e8a4b8c5c7fff38d7247497f5585e8dc0acdb7",
+      "claimed_at": "2026-12-09T12:48:53-05:00",
+      "dedup_key": "fa20a2b526b949ec12da24ddd8ec76d239d43b5d6908e1850dce3a5e388db6c4",
+      "event": "CLOSE",
+      "evidence": "Complete CFG [0x6BD2,0x6C50); mapped internal entries none; mapped direct callers 0x502A,0x509A,0x524A,0x52F0,0x53B8,0x5566,0x55D6,0x569A; mapped relative control targets 0x6BDC,0x6C04,0x6C24,0x6C22,0x6C22,0x3F5C,0x6C04,0x6BF6,0x6C44,0x6C38; record scene-grid and matched action-state provenance; SHA-256 a492a729c09ed0622e7c36fe77e8a4b8c5c7fff38d7247497f5585e8dc0acdb7; pinned vasm and static ISO match; source src/shared/count_action_threshold_results.s",
+      "evidence_digest": "99182fad15fcb6ef3523d47a990cd9911b746d70df4386a4a4c8887da01f856b",
+      "function_id": "COM_43.P:[0x6BD2,extent-pending)",
+      "hypothesis": "count_action_threshold_results has a complete game-code shared body",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex / current session"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "b28d2702fc46d8d23bfbff47696d44ff0f385e9eb6f163132b5a4f327240bf88",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-12-09 user requested this matching task in the current session"
+    },
+    "COM_43.P:[0x6E68,extent-pending)": {
+      "approach": "mapped entries, CFG, caller, target, provenance and blocker audit; pinned vasm byte match",
+      "at": "2026-12-09T12:51:19-05:00",
+      "attempt_id": "20261209-p19-c3r-com-43-p-6e68",
+      "baseline_receipt_sha256": "08b8a815f29faa28b23e69637b611fc6608adfc92bccda7a91d8c22d0c2ba0ef",
+      "canonical_target_sha256": "6a8af316ed188ca1f567527c34e19cb9069735d21352df210e6ca33741f5ab1e",
+      "claimed_at": "2026-12-09T12:48:53-05:00",
+      "dedup_key": "d3f1d88c62a483f797e73fad83c0d848b3377f92322cce97e210fa464c64fdda",
+      "event": "CLOSE",
+      "evidence": "Complete CFG [0x6E68,0x6EE0); mapped internal entries none; mapped direct callers 0x5406; mapped relative control targets 0x6EE4,0x6F28,0x6EE4,0x6F28,0x6F28,0x6FAC,0x6F28,0x6F28,0x6F28; record scene-grid and matched action-state provenance; SHA-256 6a8af316ed188ca1f567527c34e19cb9069735d21352df210e6ca33741f5ab1e; pinned vasm and static ISO match; source src/shared/prepare_action_result_display.s",
+      "evidence_digest": "cced31e2f97d21e27a7a1377aa972dadfd5a87bf2f6a387c328f4ce3aa6469c8",
+      "function_id": "COM_43.P:[0x6E68,extent-pending)",
+      "hypothesis": "prepare_action_result_display has a complete game-code shared body",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex / current session"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "b28d2702fc46d8d23bfbff47696d44ff0f385e9eb6f163132b5a4f327240bf88",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-12-09 user requested this matching task in the current session"
+    },
+    "COM_43.P:[0x7DE2,extent-pending)": {
+      "approach": "mapped entries, CFG, caller, target, provenance and blocker audit; pinned vasm byte match",
+      "at": "2026-12-09T12:51:19-05:00",
+      "attempt_id": "20261209-p19-c3r-com-43-p-7de2",
+      "baseline_receipt_sha256": "08b8a815f29faa28b23e69637b611fc6608adfc92bccda7a91d8c22d0c2ba0ef",
+      "canonical_target_sha256": "ed88ccd6b392d865e49cfab74df1c8563965bf53176f59ab341c9c23a9ae2a07",
+      "claimed_at": "2026-12-09T12:48:53-05:00",
+      "dedup_key": "764fa9bc9d69e07bae0797f0e354bd00bf67ec7f8ad55acb38edaa825f58aaf7",
+      "event": "CLOSE",
+      "evidence": "Complete CFG [0x7DE2,0x7E6A); mapped internal entries none; mapped direct callers 0x74CA,0x76CE; mapped relative control targets 0x7E6A,0x7E76,0x7E82,0x7E18,0x7E8E,0x7E34,0x7E98,0x7E50; record scene-grid and matched action-state provenance; SHA-256 ed88ccd6b392d865e49cfab74df1c8563965bf53176f59ab341c9c23a9ae2a07; pinned vasm and static ISO match; source src/shared/draw_selected_action_record_fields.s",
+      "evidence_digest": "2834162c51d64c332dad31ff516c186b247316d7a8920aab7281c2fc27fb06d5",
+      "function_id": "COM_43.P:[0x7DE2,extent-pending)",
+      "hypothesis": "draw_selected_action_record_fields has a complete game-code shared body",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex / current session"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "b28d2702fc46d8d23bfbff47696d44ff0f385e9eb6f163132b5a4f327240bf88",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-12-09 user requested this matching task in the current session"
     },
     "COM_43.P:[0x8174,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
@@ -59923,6 +60326,37 @@
       "source_result": "BLOCKED",
       "source_start": 20020,
       "toolchain": "Python hashlib; verified inventory bytes"
+    },
+    "COM_43.P:[0x9A6C,extent-pending)": {
+      "approach": "mapped entries, CFG, caller, target, provenance and blocker audit; pinned vasm byte match",
+      "at": "2026-12-09T12:51:19-05:00",
+      "attempt_id": "20261209-p19-c3r-com-43-p-9a6c",
+      "baseline_receipt_sha256": "08b8a815f29faa28b23e69637b611fc6608adfc92bccda7a91d8c22d0c2ba0ef",
+      "canonical_target_sha256": "4c064cf6671506661de3e53ac7eb69e308d866518efa0fb4efc694bfebf2b5a9",
+      "claimed_at": "2026-12-09T12:48:53-05:00",
+      "dedup_key": "90d484a517a8690e08bf69da54df5d547c0d9c5165e398f286d8afc8075e9b8d",
+      "event": "CLOSE",
+      "evidence": "Complete CFG [0x9A6C,0x9B70); mapped internal entries none; mapped direct callers 0x4F7A; mapped relative control targets 0x9B30,0x9B30,0x9B06,0x9B30,0x9B20,0x9B2A,0x9B2A,0x9B60,0x9B60; record scene-grid and matched action-state provenance; SHA-256 4c064cf6671506661de3e53ac7eb69e308d866518efa0fb4efc694bfebf2b5a9; pinned vasm and static ISO match; source src/shared/prepare_record_action_range_com42.s",
+      "evidence_digest": "40e4dfab2d763370b20ae942f7bba6c8b93901641d3946d164db2ab014898aef",
+      "function_id": "COM_43.P:[0x9A6C,extent-pending)",
+      "hypothesis": "prepare_record_action_range_com42 has a complete game-code shared body",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex / current session"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "b28d2702fc46d8d23bfbff47696d44ff0f385e9eb6f163132b5a4f327240bf88",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-12-09 user requested this matching task in the current session"
     },
     "COM_43.P:[0x9B70,extent-pending)": {
       "approach": "single-entry CFG, mapped caller, target, provenance and blocker audit; pinned vasm byte match",
@@ -60763,6 +61197,37 @@
       "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "2026-12-09 user requested this matching task in the current session"
     },
+    "COM_44.P:[0x5FA8,extent-pending)": {
+      "approach": "mapped entries, CFG, caller, target, provenance and blocker audit; pinned vasm byte match",
+      "at": "2026-12-09T12:51:19-05:00",
+      "attempt_id": "20261209-p19-c3r-com-44-p-5fa8",
+      "baseline_receipt_sha256": "08b8a815f29faa28b23e69637b611fc6608adfc92bccda7a91d8c22d0c2ba0ef",
+      "canonical_target_sha256": "24da95fbcd4a4a1bc712280de04219408d357324e64ef8b562889c2d16028b2a",
+      "claimed_at": "2026-12-09T12:48:53-05:00",
+      "dedup_key": "f71efb8a8d8a5c3517819acbaa71224a0c96948ee2dd446630e33a15cd0b6a8b",
+      "event": "CLOSE",
+      "evidence": "Complete CFG [0x5FA8,0x6026); mapped internal entries none; mapped direct callers 0x5F98; mapped relative control targets 0x5FD0,0x5FCA,0x600A,0x6004; record scene-grid and matched action-state provenance; SHA-256 24da95fbcd4a4a1bc712280de04219408d357324e64ef8b562889c2d16028b2a; pinned vasm and static ISO match; source src/shared/mask_record_scene_grid_area.s",
+      "evidence_digest": "3f4b5ad8a92b2749ec4ed1c77ef0eac6a35fec9bdc4a3a9c09ca1182473c413e",
+      "function_id": "COM_44.P:[0x5FA8,extent-pending)",
+      "hypothesis": "mask_record_scene_grid_area has a complete game-code shared body",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex / current session"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "b28d2702fc46d8d23bfbff47696d44ff0f385e9eb6f163132b5a4f327240bf88",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-12-09 user requested this matching task in the current session"
+    },
     "COM_44.P:[0x6984,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
       "at": "2026-11-30T10:18:35-05:00",
@@ -60800,6 +61265,99 @@
       "source_result": "BLOCKED",
       "source_start": 23108,
       "toolchain": "Python hashlib; verified inventory bytes"
+    },
+    "COM_44.P:[0x6BD2,extent-pending)": {
+      "approach": "mapped entries, CFG, caller, target, provenance and blocker audit; pinned vasm byte match",
+      "at": "2026-12-09T12:51:19-05:00",
+      "attempt_id": "20261209-p19-c3r-com-44-p-6bd2",
+      "baseline_receipt_sha256": "08b8a815f29faa28b23e69637b611fc6608adfc92bccda7a91d8c22d0c2ba0ef",
+      "canonical_target_sha256": "a492a729c09ed0622e7c36fe77e8a4b8c5c7fff38d7247497f5585e8dc0acdb7",
+      "claimed_at": "2026-12-09T12:48:53-05:00",
+      "dedup_key": "3a8911ea75924fc15b9182a40eb67a41f97cdc414abfc428f9f17b067f37c0c2",
+      "event": "CLOSE",
+      "evidence": "Complete CFG [0x6BD2,0x6C50); mapped internal entries none; mapped direct callers 0x502A,0x509A,0x524A,0x52F0,0x53B8,0x5566,0x55D6,0x569A; mapped relative control targets 0x6BDC,0x6C04,0x6C24,0x6C22,0x6C22,0x3F5C,0x6C04,0x6BF6,0x6C44,0x6C38; record scene-grid and matched action-state provenance; SHA-256 a492a729c09ed0622e7c36fe77e8a4b8c5c7fff38d7247497f5585e8dc0acdb7; pinned vasm and static ISO match; source src/shared/count_action_threshold_results.s",
+      "evidence_digest": "5ae26436b1a0b3e48ab27d4741a1794e39dbe0af25796cf12fc1792e6d053fc7",
+      "function_id": "COM_44.P:[0x6BD2,extent-pending)",
+      "hypothesis": "count_action_threshold_results has a complete game-code shared body",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex / current session"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "b28d2702fc46d8d23bfbff47696d44ff0f385e9eb6f163132b5a4f327240bf88",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-12-09 user requested this matching task in the current session"
+    },
+    "COM_44.P:[0x6E68,extent-pending)": {
+      "approach": "mapped entries, CFG, caller, target, provenance and blocker audit; pinned vasm byte match",
+      "at": "2026-12-09T12:51:19-05:00",
+      "attempt_id": "20261209-p19-c3r-com-44-p-6e68",
+      "baseline_receipt_sha256": "08b8a815f29faa28b23e69637b611fc6608adfc92bccda7a91d8c22d0c2ba0ef",
+      "canonical_target_sha256": "6a8af316ed188ca1f567527c34e19cb9069735d21352df210e6ca33741f5ab1e",
+      "claimed_at": "2026-12-09T12:48:53-05:00",
+      "dedup_key": "2edb9bf5c977f3a714f32a3837e854667d92a34124ec5cd9a8e83a9ba9293b74",
+      "event": "CLOSE",
+      "evidence": "Complete CFG [0x6E68,0x6EE0); mapped internal entries none; mapped direct callers 0x5406; mapped relative control targets 0x6EE4,0x6F28,0x6EE4,0x6F28,0x6F28,0x6FAC,0x6F28,0x6F28,0x6F28; record scene-grid and matched action-state provenance; SHA-256 6a8af316ed188ca1f567527c34e19cb9069735d21352df210e6ca33741f5ab1e; pinned vasm and static ISO match; source src/shared/prepare_action_result_display.s",
+      "evidence_digest": "02339f811480ce34a84b6227cf8b23bddf24eb14bdebe877f964894acd399bfb",
+      "function_id": "COM_44.P:[0x6E68,extent-pending)",
+      "hypothesis": "prepare_action_result_display has a complete game-code shared body",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex / current session"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "b28d2702fc46d8d23bfbff47696d44ff0f385e9eb6f163132b5a4f327240bf88",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-12-09 user requested this matching task in the current session"
+    },
+    "COM_44.P:[0x7DE2,extent-pending)": {
+      "approach": "mapped entries, CFG, caller, target, provenance and blocker audit; pinned vasm byte match",
+      "at": "2026-12-09T12:51:19-05:00",
+      "attempt_id": "20261209-p19-c3r-com-44-p-7de2",
+      "baseline_receipt_sha256": "08b8a815f29faa28b23e69637b611fc6608adfc92bccda7a91d8c22d0c2ba0ef",
+      "canonical_target_sha256": "ed88ccd6b392d865e49cfab74df1c8563965bf53176f59ab341c9c23a9ae2a07",
+      "claimed_at": "2026-12-09T12:48:53-05:00",
+      "dedup_key": "cfddfe74d3f4a470f8f7d937d5d80a1128470892010f01ea621afa07db58885c",
+      "event": "CLOSE",
+      "evidence": "Complete CFG [0x7DE2,0x7E6A); mapped internal entries none; mapped direct callers 0x74CA,0x76CE; mapped relative control targets 0x7E6A,0x7E76,0x7E82,0x7E18,0x7E8E,0x7E34,0x7E98,0x7E50; record scene-grid and matched action-state provenance; SHA-256 ed88ccd6b392d865e49cfab74df1c8563965bf53176f59ab341c9c23a9ae2a07; pinned vasm and static ISO match; source src/shared/draw_selected_action_record_fields.s",
+      "evidence_digest": "58ddc1dd596245c0f886338348818580f3812b03ac052d7413d75d4de066871e",
+      "function_id": "COM_44.P:[0x7DE2,extent-pending)",
+      "hypothesis": "draw_selected_action_record_fields has a complete game-code shared body",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex / current session"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "b28d2702fc46d8d23bfbff47696d44ff0f385e9eb6f163132b5a4f327240bf88",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-12-09 user requested this matching task in the current session"
     },
     "COM_44.P:[0x8174,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
@@ -60975,6 +61533,37 @@
       "source_result": "BLOCKED",
       "source_start": 20020,
       "toolchain": "Python hashlib; verified inventory bytes"
+    },
+    "COM_44.P:[0x9A6C,extent-pending)": {
+      "approach": "mapped entries, CFG, caller, target, provenance and blocker audit; pinned vasm byte match",
+      "at": "2026-12-09T12:51:19-05:00",
+      "attempt_id": "20261209-p19-c3r-com-44-p-9a6c",
+      "baseline_receipt_sha256": "08b8a815f29faa28b23e69637b611fc6608adfc92bccda7a91d8c22d0c2ba0ef",
+      "canonical_target_sha256": "4c064cf6671506661de3e53ac7eb69e308d866518efa0fb4efc694bfebf2b5a9",
+      "claimed_at": "2026-12-09T12:48:53-05:00",
+      "dedup_key": "c784cb8145eeff23ab11439438c9ca34b5071f93ef059f1c4e0c8947730ef066",
+      "event": "CLOSE",
+      "evidence": "Complete CFG [0x9A6C,0x9B70); mapped internal entries none; mapped direct callers 0x4F7A; mapped relative control targets 0x9B30,0x9B30,0x9B06,0x9B30,0x9B20,0x9B2A,0x9B2A,0x9B60,0x9B60; record scene-grid and matched action-state provenance; SHA-256 4c064cf6671506661de3e53ac7eb69e308d866518efa0fb4efc694bfebf2b5a9; pinned vasm and static ISO match; source src/shared/prepare_record_action_range_com42.s",
+      "evidence_digest": "b2ee4affa2ca69cbd422e438fa0b8e6f77c1e84192a1b0e09caab2936b0061b2",
+      "function_id": "COM_44.P:[0x9A6C,extent-pending)",
+      "hypothesis": "prepare_record_action_range_com42 has a complete game-code shared body",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex / current session"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "b28d2702fc46d8d23bfbff47696d44ff0f385e9eb6f163132b5a4f327240bf88",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-12-09 user requested this matching task in the current session"
     },
     "COM_44.P:[0x9B70,extent-pending)": {
       "approach": "single-entry CFG, mapped caller, target, provenance and blocker audit; pinned vasm byte match",
@@ -72125,6 +72714,37 @@
       "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "2026-12-09 user requested this matching task in the current session"
     },
+    "COM_53.P:[0x5FA8,extent-pending)": {
+      "approach": "mapped entries, CFG, caller, target, provenance and blocker audit; pinned vasm byte match",
+      "at": "2026-12-09T12:51:19-05:00",
+      "attempt_id": "20261209-p19-c3r-com-53-p-5fa8",
+      "baseline_receipt_sha256": "08b8a815f29faa28b23e69637b611fc6608adfc92bccda7a91d8c22d0c2ba0ef",
+      "canonical_target_sha256": "24da95fbcd4a4a1bc712280de04219408d357324e64ef8b562889c2d16028b2a",
+      "claimed_at": "2026-12-09T12:48:53-05:00",
+      "dedup_key": "a73dae86cd7e902a8180cbce1d8dc14a7e9b5505f763b5dc529bfb5128229ab7",
+      "event": "CLOSE",
+      "evidence": "Complete CFG [0x5FA8,0x6026); mapped internal entries none; mapped direct callers 0x5F98; mapped relative control targets 0x5FD0,0x5FCA,0x600A,0x6004; record scene-grid and matched action-state provenance; SHA-256 24da95fbcd4a4a1bc712280de04219408d357324e64ef8b562889c2d16028b2a; pinned vasm and static ISO match; source src/shared/mask_record_scene_grid_area.s",
+      "evidence_digest": "d82def06b8a732c1ddb4e213ab40f119b104f58263792506707914bb9acdf9de",
+      "function_id": "COM_53.P:[0x5FA8,extent-pending)",
+      "hypothesis": "mask_record_scene_grid_area has a complete game-code shared body",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex / current session"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "b28d2702fc46d8d23bfbff47696d44ff0f385e9eb6f163132b5a4f327240bf88",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-12-09 user requested this matching task in the current session"
+    },
     "COM_53.P:[0x6984,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
       "at": "2026-11-30T10:18:35-05:00",
@@ -72162,6 +72782,99 @@
       "source_result": "BLOCKED",
       "source_start": 23108,
       "toolchain": "Python hashlib; verified inventory bytes"
+    },
+    "COM_53.P:[0x6BD2,extent-pending)": {
+      "approach": "mapped entries, CFG, caller, target, provenance and blocker audit; pinned vasm byte match",
+      "at": "2026-12-09T12:51:19-05:00",
+      "attempt_id": "20261209-p19-c3r-com-53-p-6bd2",
+      "baseline_receipt_sha256": "08b8a815f29faa28b23e69637b611fc6608adfc92bccda7a91d8c22d0c2ba0ef",
+      "canonical_target_sha256": "a492a729c09ed0622e7c36fe77e8a4b8c5c7fff38d7247497f5585e8dc0acdb7",
+      "claimed_at": "2026-12-09T12:48:53-05:00",
+      "dedup_key": "7010af3f160b8c76d60bc4783a9ce5f8f43993cb838a758ef65b052f11b45fb1",
+      "event": "CLOSE",
+      "evidence": "Complete CFG [0x6BD2,0x6C50); mapped internal entries none; mapped direct callers 0x502A,0x509A,0x524A,0x52F0,0x53B8,0x5566,0x55D6,0x569A; mapped relative control targets 0x6BDC,0x6C04,0x6C24,0x6C22,0x6C22,0x3F5C,0x6C04,0x6BF6,0x6C44,0x6C38; record scene-grid and matched action-state provenance; SHA-256 a492a729c09ed0622e7c36fe77e8a4b8c5c7fff38d7247497f5585e8dc0acdb7; pinned vasm and static ISO match; source src/shared/count_action_threshold_results.s",
+      "evidence_digest": "9492ed31ae827bc76c54283492a4933b12b2f33320f7cf2c832abda91b2976f0",
+      "function_id": "COM_53.P:[0x6BD2,extent-pending)",
+      "hypothesis": "count_action_threshold_results has a complete game-code shared body",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex / current session"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "b28d2702fc46d8d23bfbff47696d44ff0f385e9eb6f163132b5a4f327240bf88",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-12-09 user requested this matching task in the current session"
+    },
+    "COM_53.P:[0x6E68,extent-pending)": {
+      "approach": "mapped entries, CFG, caller, target, provenance and blocker audit; pinned vasm byte match",
+      "at": "2026-12-09T12:51:19-05:00",
+      "attempt_id": "20261209-p19-c3r-com-53-p-6e68",
+      "baseline_receipt_sha256": "08b8a815f29faa28b23e69637b611fc6608adfc92bccda7a91d8c22d0c2ba0ef",
+      "canonical_target_sha256": "6a8af316ed188ca1f567527c34e19cb9069735d21352df210e6ca33741f5ab1e",
+      "claimed_at": "2026-12-09T12:48:53-05:00",
+      "dedup_key": "e55114c5f5f4d2837a00c1989487c71e061d209ee6d854b2eeef925c4ea72bdc",
+      "event": "CLOSE",
+      "evidence": "Complete CFG [0x6E68,0x6EE0); mapped internal entries none; mapped direct callers 0x5406; mapped relative control targets 0x6EE4,0x6F28,0x6EE4,0x6F28,0x6F28,0x6FAC,0x6F28,0x6F28,0x6F28; record scene-grid and matched action-state provenance; SHA-256 6a8af316ed188ca1f567527c34e19cb9069735d21352df210e6ca33741f5ab1e; pinned vasm and static ISO match; source src/shared/prepare_action_result_display.s",
+      "evidence_digest": "6e1e39fa5971da703b41e32c4a6de3a7c9a39425f2acf3bdbd8d5839fcf60096",
+      "function_id": "COM_53.P:[0x6E68,extent-pending)",
+      "hypothesis": "prepare_action_result_display has a complete game-code shared body",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex / current session"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "b28d2702fc46d8d23bfbff47696d44ff0f385e9eb6f163132b5a4f327240bf88",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-12-09 user requested this matching task in the current session"
+    },
+    "COM_53.P:[0x7DE2,extent-pending)": {
+      "approach": "mapped entries, CFG, caller, target, provenance and blocker audit; pinned vasm byte match",
+      "at": "2026-12-09T12:51:19-05:00",
+      "attempt_id": "20261209-p19-c3r-com-53-p-7de2",
+      "baseline_receipt_sha256": "08b8a815f29faa28b23e69637b611fc6608adfc92bccda7a91d8c22d0c2ba0ef",
+      "canonical_target_sha256": "ed88ccd6b392d865e49cfab74df1c8563965bf53176f59ab341c9c23a9ae2a07",
+      "claimed_at": "2026-12-09T12:48:53-05:00",
+      "dedup_key": "c1c5960c749061a136129fc9e54003c35102e96002f64ca26f2353c9c38913f3",
+      "event": "CLOSE",
+      "evidence": "Complete CFG [0x7DE2,0x7E6A); mapped internal entries none; mapped direct callers 0x74CA,0x76CE; mapped relative control targets 0x7E6A,0x7E76,0x7E82,0x7E18,0x7E8E,0x7E34,0x7E98,0x7E50; record scene-grid and matched action-state provenance; SHA-256 ed88ccd6b392d865e49cfab74df1c8563965bf53176f59ab341c9c23a9ae2a07; pinned vasm and static ISO match; source src/shared/draw_selected_action_record_fields.s",
+      "evidence_digest": "ecaf5495cf764605e39b2f0e257613c6db3918de71f4649cd2fef577ccb31ae9",
+      "function_id": "COM_53.P:[0x7DE2,extent-pending)",
+      "hypothesis": "draw_selected_action_record_fields has a complete game-code shared body",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex / current session"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "b28d2702fc46d8d23bfbff47696d44ff0f385e9eb6f163132b5a4f327240bf88",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-12-09 user requested this matching task in the current session"
     },
     "COM_53.P:[0x80B4,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
@@ -72268,6 +72981,37 @@
       "source_result": "BLOCKED",
       "source_start": 20020,
       "toolchain": "Python hashlib; verified inventory bytes"
+    },
+    "COM_53.P:[0x9BDC,extent-pending)": {
+      "approach": "mapped entries, CFG, caller, target, provenance and blocker audit; pinned vasm byte match",
+      "at": "2026-12-09T12:51:19-05:00",
+      "attempt_id": "20261209-p19-c3r-com-53-p-9bdc",
+      "baseline_receipt_sha256": "08b8a815f29faa28b23e69637b611fc6608adfc92bccda7a91d8c22d0c2ba0ef",
+      "canonical_target_sha256": "57a6b875f09402b46ee073d4f2936a94132b82700d00884f49ea521f4e59fd81",
+      "claimed_at": "2026-12-09T12:48:53-05:00",
+      "dedup_key": "28609efcfd5dc3cc53cb663097b745372f7a9e4e3a27cace78d2ce62ac342d8e",
+      "event": "CLOSE",
+      "evidence": "Complete CFG [0x9BDC,0x9CE0); mapped internal entries none; mapped direct callers 0x4F7A; mapped relative control targets 0x9CA0,0x9CA0,0x9C76,0x9CA0,0x9C90,0x9C9A,0x9C9A,0x9CD0,0x9CD0; record scene-grid and matched action-state provenance; SHA-256 57a6b875f09402b46ee073d4f2936a94132b82700d00884f49ea521f4e59fd81; pinned vasm and static ISO match; source src/shared/prepare_record_action_range_com53.s",
+      "evidence_digest": "135279377b423222946f7b37048ab308e5a7f816c6c195f05e26e0a39f3ea3e2",
+      "function_id": "COM_53.P:[0x9BDC,extent-pending)",
+      "hypothesis": "prepare_record_action_range_com53 has a complete game-code shared body",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex / current session"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "b28d2702fc46d8d23bfbff47696d44ff0f385e9eb6f163132b5a4f327240bf88",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-12-09 user requested this matching task in the current session"
     },
     "COM_53.P:[0x9CE0,extent-pending)": {
       "approach": "single-entry CFG, mapped caller, target, provenance and blocker audit; pinned vasm byte match",
@@ -73078,6 +73822,37 @@
       "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "2026-12-09 user requested this matching task in the current session"
     },
+    "COM_54.P:[0x5FA8,extent-pending)": {
+      "approach": "mapped entries, CFG, caller, target, provenance and blocker audit; pinned vasm byte match",
+      "at": "2026-12-09T12:51:19-05:00",
+      "attempt_id": "20261209-p19-c3r-com-54-p-5fa8",
+      "baseline_receipt_sha256": "08b8a815f29faa28b23e69637b611fc6608adfc92bccda7a91d8c22d0c2ba0ef",
+      "canonical_target_sha256": "24da95fbcd4a4a1bc712280de04219408d357324e64ef8b562889c2d16028b2a",
+      "claimed_at": "2026-12-09T12:48:53-05:00",
+      "dedup_key": "9e9f1e3a619b74989d770de9183e53a6d955c59911af359f91d9e28c9ba717bf",
+      "event": "CLOSE",
+      "evidence": "Complete CFG [0x5FA8,0x6026); mapped internal entries none; mapped direct callers 0x5F98; mapped relative control targets 0x5FD0,0x5FCA,0x600A,0x6004; record scene-grid and matched action-state provenance; SHA-256 24da95fbcd4a4a1bc712280de04219408d357324e64ef8b562889c2d16028b2a; pinned vasm and static ISO match; source src/shared/mask_record_scene_grid_area.s",
+      "evidence_digest": "ba441b5f710b3744262a3bdc8cfe870864e843245751a3641be79ff73021f60f",
+      "function_id": "COM_54.P:[0x5FA8,extent-pending)",
+      "hypothesis": "mask_record_scene_grid_area has a complete game-code shared body",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex / current session"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "b28d2702fc46d8d23bfbff47696d44ff0f385e9eb6f163132b5a4f327240bf88",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-12-09 user requested this matching task in the current session"
+    },
     "COM_54.P:[0x6984,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
       "at": "2026-11-30T10:18:35-05:00",
@@ -73115,6 +73890,99 @@
       "source_result": "BLOCKED",
       "source_start": 23108,
       "toolchain": "Python hashlib; verified inventory bytes"
+    },
+    "COM_54.P:[0x6BD2,extent-pending)": {
+      "approach": "mapped entries, CFG, caller, target, provenance and blocker audit; pinned vasm byte match",
+      "at": "2026-12-09T12:51:19-05:00",
+      "attempt_id": "20261209-p19-c3r-com-54-p-6bd2",
+      "baseline_receipt_sha256": "08b8a815f29faa28b23e69637b611fc6608adfc92bccda7a91d8c22d0c2ba0ef",
+      "canonical_target_sha256": "a492a729c09ed0622e7c36fe77e8a4b8c5c7fff38d7247497f5585e8dc0acdb7",
+      "claimed_at": "2026-12-09T12:48:53-05:00",
+      "dedup_key": "c1b4609910161b0a6298e9965c7209461cb0927a79da846feece64e40a0a1021",
+      "event": "CLOSE",
+      "evidence": "Complete CFG [0x6BD2,0x6C50); mapped internal entries none; mapped direct callers 0x502A,0x509A,0x524A,0x52F0,0x53B8,0x5566,0x55D6,0x569A; mapped relative control targets 0x6BDC,0x6C04,0x6C24,0x6C22,0x6C22,0x3F5C,0x6C04,0x6BF6,0x6C44,0x6C38; record scene-grid and matched action-state provenance; SHA-256 a492a729c09ed0622e7c36fe77e8a4b8c5c7fff38d7247497f5585e8dc0acdb7; pinned vasm and static ISO match; source src/shared/count_action_threshold_results.s",
+      "evidence_digest": "99227752b5e27b8f3a096b3c73899a782653fb6e717495330e913d87e6f71c5f",
+      "function_id": "COM_54.P:[0x6BD2,extent-pending)",
+      "hypothesis": "count_action_threshold_results has a complete game-code shared body",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex / current session"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "b28d2702fc46d8d23bfbff47696d44ff0f385e9eb6f163132b5a4f327240bf88",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-12-09 user requested this matching task in the current session"
+    },
+    "COM_54.P:[0x6E68,extent-pending)": {
+      "approach": "mapped entries, CFG, caller, target, provenance and blocker audit; pinned vasm byte match",
+      "at": "2026-12-09T12:51:19-05:00",
+      "attempt_id": "20261209-p19-c3r-com-54-p-6e68",
+      "baseline_receipt_sha256": "08b8a815f29faa28b23e69637b611fc6608adfc92bccda7a91d8c22d0c2ba0ef",
+      "canonical_target_sha256": "6a8af316ed188ca1f567527c34e19cb9069735d21352df210e6ca33741f5ab1e",
+      "claimed_at": "2026-12-09T12:48:53-05:00",
+      "dedup_key": "f9ae8dcc6e1f952c22940b10e446f34cae224c4a78387ef94123dbb47a00340d",
+      "event": "CLOSE",
+      "evidence": "Complete CFG [0x6E68,0x6EE0); mapped internal entries none; mapped direct callers 0x5406; mapped relative control targets 0x6EE4,0x6F28,0x6EE4,0x6F28,0x6F28,0x6FAC,0x6F28,0x6F28,0x6F28; record scene-grid and matched action-state provenance; SHA-256 6a8af316ed188ca1f567527c34e19cb9069735d21352df210e6ca33741f5ab1e; pinned vasm and static ISO match; source src/shared/prepare_action_result_display.s",
+      "evidence_digest": "02fe73bb18875392adce3be30fd9ff9486251ce65ea27e82406e8c83cc55a9e7",
+      "function_id": "COM_54.P:[0x6E68,extent-pending)",
+      "hypothesis": "prepare_action_result_display has a complete game-code shared body",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex / current session"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "b28d2702fc46d8d23bfbff47696d44ff0f385e9eb6f163132b5a4f327240bf88",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-12-09 user requested this matching task in the current session"
+    },
+    "COM_54.P:[0x7DE2,extent-pending)": {
+      "approach": "mapped entries, CFG, caller, target, provenance and blocker audit; pinned vasm byte match",
+      "at": "2026-12-09T12:51:19-05:00",
+      "attempt_id": "20261209-p19-c3r-com-54-p-7de2",
+      "baseline_receipt_sha256": "08b8a815f29faa28b23e69637b611fc6608adfc92bccda7a91d8c22d0c2ba0ef",
+      "canonical_target_sha256": "ed88ccd6b392d865e49cfab74df1c8563965bf53176f59ab341c9c23a9ae2a07",
+      "claimed_at": "2026-12-09T12:48:53-05:00",
+      "dedup_key": "d1b01f3fd55de9bacc0a87ab6c54ed77716aa9a627ad531fe0c85a90adb6ddc0",
+      "event": "CLOSE",
+      "evidence": "Complete CFG [0x7DE2,0x7E6A); mapped internal entries none; mapped direct callers 0x74CA,0x76CE; mapped relative control targets 0x7E6A,0x7E76,0x7E82,0x7E18,0x7E8E,0x7E34,0x7E98,0x7E50; record scene-grid and matched action-state provenance; SHA-256 ed88ccd6b392d865e49cfab74df1c8563965bf53176f59ab341c9c23a9ae2a07; pinned vasm and static ISO match; source src/shared/draw_selected_action_record_fields.s",
+      "evidence_digest": "7f3047c4d19e89d47c86b7cc134439369260bbcc20da2beda969b82f5e9c051d",
+      "function_id": "COM_54.P:[0x7DE2,extent-pending)",
+      "hypothesis": "draw_selected_action_record_fields has a complete game-code shared body",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex / current session"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "b28d2702fc46d8d23bfbff47696d44ff0f385e9eb6f163132b5a4f327240bf88",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-12-09 user requested this matching task in the current session"
     },
     "COM_54.P:[0x80B4,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
@@ -73221,6 +74089,37 @@
       "source_result": "BLOCKED",
       "source_start": 20020,
       "toolchain": "Python hashlib; verified inventory bytes"
+    },
+    "COM_54.P:[0x9BDC,extent-pending)": {
+      "approach": "mapped entries, CFG, caller, target, provenance and blocker audit; pinned vasm byte match",
+      "at": "2026-12-09T12:51:19-05:00",
+      "attempt_id": "20261209-p19-c3r-com-54-p-9bdc",
+      "baseline_receipt_sha256": "08b8a815f29faa28b23e69637b611fc6608adfc92bccda7a91d8c22d0c2ba0ef",
+      "canonical_target_sha256": "57a6b875f09402b46ee073d4f2936a94132b82700d00884f49ea521f4e59fd81",
+      "claimed_at": "2026-12-09T12:48:53-05:00",
+      "dedup_key": "978caad0f6800ea72e0148663a32cd6c5dc9be7e5661d3da567cf5274c664899",
+      "event": "CLOSE",
+      "evidence": "Complete CFG [0x9BDC,0x9CE0); mapped internal entries none; mapped direct callers 0x4F7A; mapped relative control targets 0x9CA0,0x9CA0,0x9C76,0x9CA0,0x9C90,0x9C9A,0x9C9A,0x9CD0,0x9CD0; record scene-grid and matched action-state provenance; SHA-256 57a6b875f09402b46ee073d4f2936a94132b82700d00884f49ea521f4e59fd81; pinned vasm and static ISO match; source src/shared/prepare_record_action_range_com53.s",
+      "evidence_digest": "aff31d6ab75fd1d2eba14be4158a46d9db2aa8c7d843c427a711166c45dbd791",
+      "function_id": "COM_54.P:[0x9BDC,extent-pending)",
+      "hypothesis": "prepare_record_action_range_com53 has a complete game-code shared body",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex / current session"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "b28d2702fc46d8d23bfbff47696d44ff0f385e9eb6f163132b5a4f327240bf88",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-12-09 user requested this matching task in the current session"
     },
     "COM_54.P:[0x9CE0,extent-pending)": {
       "approach": "single-entry CFG, mapped caller, target, provenance and blocker audit; pinned vasm byte match",
@@ -121983,6 +122882,37 @@
       "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "2026-12-09 user requested this matching task in the current session"
     },
+    "COM_74.P:[0x5FA8,extent-pending)": {
+      "approach": "mapped entries, CFG, caller, target, provenance and blocker audit; pinned vasm byte match",
+      "at": "2026-12-09T12:51:19-05:00",
+      "attempt_id": "20261209-p19-c3r-com-74-p-5fa8",
+      "baseline_receipt_sha256": "08b8a815f29faa28b23e69637b611fc6608adfc92bccda7a91d8c22d0c2ba0ef",
+      "canonical_target_sha256": "24da95fbcd4a4a1bc712280de04219408d357324e64ef8b562889c2d16028b2a",
+      "claimed_at": "2026-12-09T12:48:53-05:00",
+      "dedup_key": "e2408220a5f7b20a97a65f911b5a9323ae4d4aa67136a2a674ce9dbc842c9060",
+      "event": "CLOSE",
+      "evidence": "Complete CFG [0x5FA8,0x6026); mapped internal entries none; mapped direct callers 0x5F98; mapped relative control targets 0x5FD0,0x5FCA,0x600A,0x6004; record scene-grid and matched action-state provenance; SHA-256 24da95fbcd4a4a1bc712280de04219408d357324e64ef8b562889c2d16028b2a; pinned vasm and static ISO match; source src/shared/mask_record_scene_grid_area.s",
+      "evidence_digest": "585f275ea8caba8409b2b3be9f49f614407c52ec0decb4fa8547d68c27d8cbc9",
+      "function_id": "COM_74.P:[0x5FA8,extent-pending)",
+      "hypothesis": "mask_record_scene_grid_area has a complete game-code shared body",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex / current session"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "b28d2702fc46d8d23bfbff47696d44ff0f385e9eb6f163132b5a4f327240bf88",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-12-09 user requested this matching task in the current session"
+    },
     "COM_74.P:[0x6984,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
       "at": "2026-11-30T10:18:35-05:00",
@@ -122020,6 +122950,99 @@
       "source_result": "BLOCKED",
       "source_start": 23108,
       "toolchain": "Python hashlib; verified inventory bytes"
+    },
+    "COM_74.P:[0x6BD2,extent-pending)": {
+      "approach": "mapped entries, CFG, caller, target, provenance and blocker audit; pinned vasm byte match",
+      "at": "2026-12-09T12:51:19-05:00",
+      "attempt_id": "20261209-p19-c3r-com-74-p-6bd2",
+      "baseline_receipt_sha256": "08b8a815f29faa28b23e69637b611fc6608adfc92bccda7a91d8c22d0c2ba0ef",
+      "canonical_target_sha256": "a492a729c09ed0622e7c36fe77e8a4b8c5c7fff38d7247497f5585e8dc0acdb7",
+      "claimed_at": "2026-12-09T12:48:53-05:00",
+      "dedup_key": "d2abc010222639fadea43dbd550f702a969841515b4851fded9bada74917097f",
+      "event": "CLOSE",
+      "evidence": "Complete CFG [0x6BD2,0x6C50); mapped internal entries none; mapped direct callers 0x502A,0x509A,0x524A,0x52F0,0x53B8,0x5566,0x55D6,0x569A; mapped relative control targets 0x6BDC,0x6C04,0x6C24,0x6C22,0x6C22,0x3F5C,0x6C04,0x6BF6,0x6C44,0x6C38; record scene-grid and matched action-state provenance; SHA-256 a492a729c09ed0622e7c36fe77e8a4b8c5c7fff38d7247497f5585e8dc0acdb7; pinned vasm and static ISO match; source src/shared/count_action_threshold_results.s",
+      "evidence_digest": "50858f5f2ce183fbdd6d853e8d86b67aec2eca56e940ceeeb6b51083c2ee19db",
+      "function_id": "COM_74.P:[0x6BD2,extent-pending)",
+      "hypothesis": "count_action_threshold_results has a complete game-code shared body",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex / current session"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "b28d2702fc46d8d23bfbff47696d44ff0f385e9eb6f163132b5a4f327240bf88",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-12-09 user requested this matching task in the current session"
+    },
+    "COM_74.P:[0x6E68,extent-pending)": {
+      "approach": "mapped entries, CFG, caller, target, provenance and blocker audit; pinned vasm byte match",
+      "at": "2026-12-09T12:51:19-05:00",
+      "attempt_id": "20261209-p19-c3r-com-74-p-6e68",
+      "baseline_receipt_sha256": "08b8a815f29faa28b23e69637b611fc6608adfc92bccda7a91d8c22d0c2ba0ef",
+      "canonical_target_sha256": "6a8af316ed188ca1f567527c34e19cb9069735d21352df210e6ca33741f5ab1e",
+      "claimed_at": "2026-12-09T12:48:53-05:00",
+      "dedup_key": "b2bf5d9578ba72a540c5ec8c70ffb77b3643f48aa215a5c4ff7ef27f6a5d4cb8",
+      "event": "CLOSE",
+      "evidence": "Complete CFG [0x6E68,0x6EE0); mapped internal entries none; mapped direct callers 0x5406; mapped relative control targets 0x6EE4,0x6F28,0x6EE4,0x6F28,0x6F28,0x6FAC,0x6F28,0x6F28,0x6F28; record scene-grid and matched action-state provenance; SHA-256 6a8af316ed188ca1f567527c34e19cb9069735d21352df210e6ca33741f5ab1e; pinned vasm and static ISO match; source src/shared/prepare_action_result_display.s",
+      "evidence_digest": "178860c25efaad8bb2ddc4ae9dfba603878ef057b8d528736edc091e8aa69493",
+      "function_id": "COM_74.P:[0x6E68,extent-pending)",
+      "hypothesis": "prepare_action_result_display has a complete game-code shared body",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex / current session"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "b28d2702fc46d8d23bfbff47696d44ff0f385e9eb6f163132b5a4f327240bf88",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-12-09 user requested this matching task in the current session"
+    },
+    "COM_74.P:[0x7DE2,extent-pending)": {
+      "approach": "mapped entries, CFG, caller, target, provenance and blocker audit; pinned vasm byte match",
+      "at": "2026-12-09T12:51:19-05:00",
+      "attempt_id": "20261209-p19-c3r-com-74-p-7de2",
+      "baseline_receipt_sha256": "08b8a815f29faa28b23e69637b611fc6608adfc92bccda7a91d8c22d0c2ba0ef",
+      "canonical_target_sha256": "ed88ccd6b392d865e49cfab74df1c8563965bf53176f59ab341c9c23a9ae2a07",
+      "claimed_at": "2026-12-09T12:48:53-05:00",
+      "dedup_key": "2e40a4d3bae0350d46ff97f8d08be0880db994e8d00cd9fe0630d9c9977010c0",
+      "event": "CLOSE",
+      "evidence": "Complete CFG [0x7DE2,0x7E6A); mapped internal entries none; mapped direct callers 0x74CA,0x76CE; mapped relative control targets 0x7E6A,0x7E76,0x7E82,0x7E18,0x7E8E,0x7E34,0x7E98,0x7E50; record scene-grid and matched action-state provenance; SHA-256 ed88ccd6b392d865e49cfab74df1c8563965bf53176f59ab341c9c23a9ae2a07; pinned vasm and static ISO match; source src/shared/draw_selected_action_record_fields.s",
+      "evidence_digest": "3ef643347ff75e9234e7d1caf6c90aeea1b5672147ac5f65b38e74e27d2f8a92",
+      "function_id": "COM_74.P:[0x7DE2,extent-pending)",
+      "hypothesis": "draw_selected_action_record_fields has a complete game-code shared body",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex / current session"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "b28d2702fc46d8d23bfbff47696d44ff0f385e9eb6f163132b5a4f327240bf88",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-12-09 user requested this matching task in the current session"
     },
     "COM_74.P:[0x80B4,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
@@ -122126,6 +123149,37 @@
       "source_result": "BLOCKED",
       "source_start": 20020,
       "toolchain": "Python hashlib; verified inventory bytes"
+    },
+    "COM_74.P:[0x9BDC,extent-pending)": {
+      "approach": "mapped entries, CFG, caller, target, provenance and blocker audit; pinned vasm byte match",
+      "at": "2026-12-09T12:51:19-05:00",
+      "attempt_id": "20261209-p19-c3r-com-74-p-9bdc",
+      "baseline_receipt_sha256": "08b8a815f29faa28b23e69637b611fc6608adfc92bccda7a91d8c22d0c2ba0ef",
+      "canonical_target_sha256": "57a6b875f09402b46ee073d4f2936a94132b82700d00884f49ea521f4e59fd81",
+      "claimed_at": "2026-12-09T12:48:53-05:00",
+      "dedup_key": "c5886f18e6eb1caf5c9c0b5c40b884752c36cf000c51d329c477ae8c9df201d9",
+      "event": "CLOSE",
+      "evidence": "Complete CFG [0x9BDC,0x9CE0); mapped internal entries none; mapped direct callers 0x4F7A; mapped relative control targets 0x9CA0,0x9CA0,0x9C76,0x9CA0,0x9C90,0x9C9A,0x9C9A,0x9CD0,0x9CD0; record scene-grid and matched action-state provenance; SHA-256 57a6b875f09402b46ee073d4f2936a94132b82700d00884f49ea521f4e59fd81; pinned vasm and static ISO match; source src/shared/prepare_record_action_range_com53.s",
+      "evidence_digest": "151d24d0ce5bd42acf9895454e2598964ccb055a54b6db7ea78cd6258879f70b",
+      "function_id": "COM_74.P:[0x9BDC,extent-pending)",
+      "hypothesis": "prepare_record_action_range_com53 has a complete game-code shared body",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex / current session"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "b28d2702fc46d8d23bfbff47696d44ff0f385e9eb6f163132b5a4f327240bf88",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-12-09 user requested this matching task in the current session"
     },
     "COM_74.P:[0x9CE0,extent-pending)": {
       "approach": "single-entry CFG, mapped caller, target, provenance and blocker audit; pinned vasm byte match",
