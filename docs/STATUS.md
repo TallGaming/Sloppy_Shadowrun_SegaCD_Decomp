@@ -6,14 +6,14 @@ Assembly Matching + Integrated Code Mapping is active. Preserve MSCDM.BIN, MSCDS
 
 - Python 3.12.16, capstone 5.0.7 and pywinpty 3.1.2. Doctor verified the reference inputs and BIOS; pinned Git Perl is missing.
 - The baseline verified four files, 92,983 ISO sectors and 450 trailing zero sectors. Raw-disc provenance is unresolved.
-- The pilot and 1416 assembly units match their reference bytes.
-- The static gate verified 190,429,184 ISO bytes and 190,245,336 non-target bytes. ISO SHA-256: ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Initial gate receipt SHA-256: f77746a3396af5648f07851be27ee3b7796a1ef4b057ff6425691c5fede36fec.
-- **1417 total** accepted spans; total authored coverage is 183,848 bytes from 282 source files. The latest six sources add 187 spans and 15,238 bytes.
-- The census records 21,479 cataloged entries and 3,320 exact-body groups. The game-authored denominator remains unknown. The full-rebuilt queue has 20,082 entries, 2,866 closed identities and no active claims.
+- The pilot and 1601 assembly units match their reference bytes.
+- The static gate verified 190,429,184 ISO bytes and 190,232,770 non-target bytes. ISO SHA-256: ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Initial gate receipt SHA-256: 2968ea8ea1e5943f82120e24e4b40b453b02552d0089d7b360d8950c09c08772.
+- **1602 total** accepted spans; total authored coverage is 196,414 bytes from 288 source files. The latest six sources add 185 spans and 12,566 bytes.
+- The census records 21,479 cataloged entries and 3,320 exact-body groups. The game-authored denominator remains unknown. The full-rebuilt queue has 19,897 entries, 3,051 closed identities and no active claims.
 - All six requested gates passed, including 179 tests.
 
 ## Warnings and open work
 
 - Python differs from the 3.13.14 headless-build pin. Missing Git Perl does not invalidate the static gate.
 - Runtime was not run. Supplier attribution is unverified.
-- All 187 new spans have complete decoded CFGs, mapped direct callers and no mapped mid-body entry. Panel lookup, digit and grid bounds remain unproven.
+- All 185 new spans have complete decoded CFGs and mapped direct callers. The resume routine has consistent entries at +0x00/+0x08 and a dynamic saved-continuation jump. Record, grid and table bounds remain unproven.
