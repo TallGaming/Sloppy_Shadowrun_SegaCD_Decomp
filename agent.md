@@ -8,7 +8,9 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-3113 accepted spans cover 283,258 bytes from 418 source files. The latest three unique SRUN sources add 3 spans and 280 bytes. All six requested gates passed, including 186 tests. The ISO SHA-256 is `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Runtime was not run. Doctor reports missing pinned Git Perl and a Python version warning; see [status](docs/STATUS.md).
+3113 accepted spans cover 283,258 bytes from 418 source files. No new ASM was enrolled. All six requested gates passed, including 194 tests. The ISO SHA-256 is `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Runtime was not run. Doctor reports missing pinned Git Perl and a Python version warning; see [status](docs/STATUS.md).
+
+The strict game-code map grew from 1,360,354 to 1,603,072 bytes. It records 1,281 callback target identities through 1,318 proven possible edges and rejects 83 candidate edges. The 43 scheduler writer sets remain unresolved. Matched code is 283,144 bytes, or 17.66% of mapped game code.
 
 The full-rebuilt queue has 18,386 entries, 4,562 closed identities and no active claims. Candidate instances do not establish the game-authored denominator. Batch closure checks the current manifest and static receipt before the derived queue is rebuilt.
 

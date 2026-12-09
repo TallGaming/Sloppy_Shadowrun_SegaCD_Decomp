@@ -17,6 +17,7 @@ import time
 from collections import defaultdict, deque
 from pathlib import Path
 
+from .function_census import callback_provenance
 from .inventory import read_extent
 from .iso9660 import parse_iso
 

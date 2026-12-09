@@ -193,6 +193,270 @@ def resolve_indirect(insns, at, blob, base):
     return sorted(set(values)), (table, table + bound * 4), None
 
 
+# These are complete, reviewed instruction sequences, not signatures with
+# wildcards. The scheduler prefix includes its pool walk, load, call and loop;
+# each registration sequence includes both the pool walk and the A1 store.
+RECORD_CALLBACK_LAYOUTS = (
+    dict(pool=0xffd000, call_offset=0x30, primary_offset=0x62, secondary_offset=0xcc,
+         scheduler=bytes.fromhex(
+             '41f900ffd000303c001f0c79000300ffc4486604303c000f4a2800006a000018'
+             '082800040007660e48e7c000226800024e914cdf0003d1fc0000008051c8ffda'),
+         primary=bytes.fromhex(
+             '610000686400005848e7808041f900ffd000303c001f0c79000300ffc4486604'
+             '303c000f08280006000067000016d1fc0000008051c8ffee4cdf0101007c0001'
+             '4e75214900022248d1fc00000006303c003c30fc000051c8fffa4cdf01010029'
+             '00400000027cfffe4e75'),
+         secondary=bytes.fromhex(
+             '48e7808041f900ffd000303c001f0c79000300ffc4486604303c000f4a680000'
+             '67000016d1fc0000008051c8fff04cdf0101007c00014e750440001f44400040'
+             '8000314000002149000222484cdf0101027cfffe4e75')),
+    dict(pool=0xffc800, call_offset=0x1a, primary_offset=0x4c, secondary_offset=0xa8,
+         scheduler=bytes.fromhex(
+             '41f900ffc800303c002f4a2800006a00001048e7c000226800024e914cdf0003'
+             'd1fc0000008051c8ffe2'),
+         primary=bytes.fromhex(
+             '6100005a6400004a48e7808041f900ffc800303c002f08280006000067000016'
+             'd1fc0000008051c8ffee4cdf0101007c00014e75214900022248d1fc00000006'
+             '303c003c30fc000051c8fffa4cdf0101002900400000027cfffe4e75'),
+         secondary=bytes.fromhex(
+             '48e7808041f900ffc800303c002f4a68000067000016d1fc0000008051c8fff0'
+             '4cdf0101007c00014e750440002f444000408000314000002149000222484cdf'
+             '0101027cfffe4e75')),
+)
+CALLBACK_VENDOR_FILES = frozenset(('MSCDM.BIN', 'MSCDS.BIN'))
+
+
+def callback_cfg(blob, base, target, kinds, instructions, occupied, md):
+    """Decode one closed intraprocedural CFG without changing the map.
+
+    Direct calls are checked as edges but are not recursively treated as part
+    of the caller. Unknown indirect calls/jumps and all typed-data conflicts
+    fail closed. Existing instruction interiors are never new boundaries.
+    """
+    pending, decoded, local_occupied = [target], {}, {}
+    while pending:
+        offset = pending.pop()
+        while offset not in decoded:
+            if offset < 0 or offset >= len(blob) or offset & 1:
+                return None, 'out-of-image or unaligned control target'
+            if occupied[offset] not in (-1, offset) or (offset in local_occupied and local_occupied[offset] != offset):
+                return None, 'control target overlaps an instruction interior'
+            insn = instructions.get(offset)
+            if insn is None:
+                insn = next(md.disasm(blob[offset:offset + 12], base + offset, count=1), None)
+            if (insn is None or insn.address != base + offset or not insn.size or
+                    offset + insn.size > len(blob) or insn.mnemonic in ('dc.w', 'illegal')):
+                return None, 'invalid or incomplete instruction'
+            if any(k not in ('code', 'unknown') for k in kinds[offset:offset + insn.size]):
+                return None, 'instruction overlaps typed data or pointer table'
+            if any(occupied[n] not in (-1, offset) or
+                   (n in local_occupied and local_occupied[n] != offset)
+                   for n in range(offset, offset + insn.size)):
+                return None, 'instruction overlaps another decode'
+            if any(kinds[n] == 'code' and occupied[n] == -1
+                   for n in range(offset, offset + insn.size)):
+                return None, 'instruction overlaps code without a verified boundary'
+            decoded[offset] = insn
+            for n in range(offset, offset + insn.size):
+                local_occupied[n] = offset
+            if len(decoded) > 2048:
+                return None, 'CFG exceeds the bounded decode limit'
+            mnemonic = insn.mnemonic.split('.')[0]
+            if mnemonic in ('trap', 'trapv', 'stop', 'reset'):
+                return None, 'exception or processor-control flow is unresolved'
+            control = file_target(insn, base) if (mnemonic in ('bsr', 'jsr', 'jmp', 'bra') or
+                       (insn.operands and insn.operands[-1].type == M68K_OP_BR_DISP)) else None
+            if mnemonic in ('bsr', 'jsr'):
+                if control is None or not 0 <= control < len(blob) or control & 1:
+                    return None, 'indirect or external call has no verified target'
+                if (occupied[control] not in (-1, control) or
+                    (control in local_occupied and local_occupied[control] != control) or
+                    kinds[control] not in ('code', 'unknown') or
+                    (kinds[control] == 'code' and occupied[control] == -1)):
+                    return None, 'call target conflicts with code/data boundaries'
+                first = instructions.get(control) or next(md.disasm(blob[control:control + 12], base + control, count=1), None)
+                if not first or first.mnemonic in ('dc.w', 'illegal') or control + first.size > len(blob):
+                    return None, 'call target has no valid first instruction'
+                if any(kinds[n] not in ('code', 'unknown') or occupied[n] not in (-1, control) or
+                       (n in local_occupied and local_occupied[n] != control) or
+                       (kinds[n] == 'code' and occupied[n] == -1)
+                       for n in range(control, control + first.size)):
+                    return None, 'call target conflicts with code/data boundaries'
+            elif mnemonic in ('jmp', 'bra'):
+                if control is None:
+                    return None, 'indirect jump target is unresolved'
+                pending.append(control)
+                break
+            elif insn.operands and insn.operands[-1].type == M68K_OP_BR_DISP:
+                if control is None:
+                    return None, 'conditional branch target is unresolved'
+                pending.append(control)
+            if mnemonic in ('rts', 'rte', 'rtr'):
+                break
+            offset += insn.size
+    return decoded, None
+
+
+def resolve_record_callbacks(name, blob, expected_hash, base, instructions, owners,
+                             kinds, reasons, entries, indirect, md, add_entry):
+    """Map individually proven callbacks; never close an incomplete writer set."""
+    result = dict(bindings=[], possible_edges=[], rejected=[], new_callback_entries=[], newly_mapped_direct_calls=[],
+                  writer_set_status='UNRESOLVED',
+                  writer_set_reason='Stack continuations and other record writes are not exhaustively resolved')
+    if name.replace('\\', '/').rsplit('/', 1)[-1].upper() in CALLBACK_VENDOR_FILES:
+        result['writer_set_reason'] = 'Protected vendor image: callback resolution is disabled'
+        return result
+    if sha(blob) != expected_hash:
+        raise ValueError('callback image hash mismatch: ' + name)
+    initial_instruction_starts = set(instructions)
+    initial_entries = set(entries)
+
+    def mapped_sequence(offset, expected):
+        if offset < 0 or blob[offset:offset + len(expected)] != expected:
+            return False
+        try:
+            decoded = strict_block(blob, offset, offset + len(expected), base, md)
+        except ValueError:
+            return False
+        return all((i.address - base in instructions and
+                    bytes(instructions[i.address - base].bytes) == bytes(i.bytes) and
+                    all(k == 'code' for k in kinds[i.address - base:i.address - base + i.size]))
+                   for i in decoded)
+
+    occupied = [-1] * len(blob)
+    for offset, insn in instructions.items():
+        for n in range(offset, offset + insn.size):
+            if occupied[n] not in (-1, offset):
+                raise ValueError('overlapping mapped instruction boundaries in ' + name)
+            occupied[n] = offset
+
+    bindings = []
+    for layout in RECORD_CALLBACK_LAYOUTS:
+        start = 0
+        while True:
+            pool_site = blob.find(layout['scheduler'], start)
+            if pool_site < 0:
+                break
+            start = pool_site + 1
+            if not mapped_sequence(pool_site, layout['scheduler']):
+                continue
+            primary = pool_site + layout['primary_offset']
+            secondary = pool_site + layout['secondary_offset']
+            primary_ok = mapped_sequence(primary, layout['primary'])
+            secondary_ok = mapped_sequence(secondary, layout['secondary'])
+            scheduler_site = pool_site + layout['call_offset']
+            binding = dict(id=f'{name}:record-pool:{pool_site:04x}', image_sha256=expected_hash,
+                pool_address=layout['pool'], pool_stride=0x80, scheduler_pool_file_offset=pool_site,
+                scheduler_call_file_offset=scheduler_site, scheduler_instruction_bytes=layout['scheduler'].hex(),
+                primary_helper_file_offset=primary, primary_instruction_bytes=layout['primary'].hex(),
+                primary_verified=primary_ok, secondary_helper_file_offset=secondary,
+                secondary_instruction_bytes=layout['secondary'].hex(), secondary_verified=secondary_ok,
+                status='REGISTRATION_PATHS_VERIFIED' if primary_ok and secondary_ok else 'INCOMPLETE_REGISTRATION_PATHS')
+            bindings.append((binding, layout))
+            result['bindings'].append(binding)
+            for site in indirect:
+                if site['file_offset'] == scheduler_site:
+                    site['record_callback_binding'] = binding['id']
+                    site['status'] = 'UNRESOLVED'
+                    site['targets'] = []
+                    site['reason'] = result['writer_set_reason']
+                    site['retry_trigger'] = 'Prove every record+0x02 writer and continuation for this image and pool'
+
+    # A promoted callback may itself contain a registration producer. Iterate
+    # only after its entire CFG has been checked and added to mapped code.
+    visited = set()
+    while True:
+        candidates = []
+        for binding, layout in bindings:
+            primary, secondary = binding['primary_helper_file_offset'], binding['secondary_helper_file_offset']
+            for call_offset, call in sorted(instructions.items()):
+                if call_offset == primary or call.mnemonic.split('.')[0] not in ('bsr', 'jsr'):
+                    continue
+                helper = file_target(call, base)
+                if helper not in (primary, secondary):
+                    continue
+                lea_offset = call_offset - 6
+                lea = instructions.get(lea_offset)
+                if (lea is None or lea.size != 6 or lea.mnemonic != 'lea.l' or
+                    lea.operands[0].address_mode != M68K_AM_ABSOLUTE_DATA_LONG or
+                    lea.op_str.split(',')[-1].strip() != 'a1' or
+                    lea.address + lea.size != call.address):
+                    continue
+                if blob[lea_offset:call_offset] != bytes(lea.bytes) or blob[call_offset:call_offset + call.size] != bytes(call.bytes):
+                    continue
+                target = int(lea.operands[0].imm) - base
+                identity = (binding['id'], lea_offset, call_offset, target)
+                if identity in visited:
+                    continue
+                visited.add(identity)
+                candidates.append((target, lea_offset, call_offset, helper, binding, lea, call))
+        if not candidates:
+            break
+        added_code = False
+        for target, lea_offset, call_offset, helper, binding, lea, call in sorted(candidates, key=lambda x: (x[0], x[1], x[2], x[4]['id'])):
+            edge = dict(id=f'{binding["id"]}:{lea_offset:04x}:{target:04x}',
+                binding_id=binding['id'], image_sha256=expected_hash,
+                producer_file_offset=lea_offset, producer_instruction_bytes=bytes(lea.bytes).hex(),
+                call_file_offset=call_offset, call_instruction_bytes=bytes(call.bytes).hex(),
+                producer_owner_file_offset=owners.get(lea_offset), helper_file_offset=helper,
+                scheduler_call_file_offset=binding['scheduler_call_file_offset'], target_file_offset=target)
+            helper_verified = binding['primary_verified'] if helper == binding['primary_helper_file_offset'] else binding['secondary_verified']
+            if not helper_verified:
+                edge.update(status='REJECTED', reason='registration helper instruction evidence does not match')
+                result['rejected'].append(edge)
+                continue
+            if not (binding['primary_verified'] and binding['secondary_verified']):
+                edge.update(status='UNPROMOTED', reason='registration writer paths are incompletely verified')
+                result['possible_edges'].append(edge)
+                continue
+            decoded, reason = callback_cfg(blob, base, target, kinds, instructions, occupied, md)
+            if reason:
+                edge.update(status='REJECTED', reason=reason)
+                result['rejected'].append(edge)
+                continue
+            cfg_ranges = []
+            for offset, insn in sorted(decoded.items()):
+                if cfg_ranges and cfg_ranges[-1][1] == offset:
+                    cfg_ranges[-1][1] += insn.size
+                else:
+                    cfg_ranges.append([offset, offset + insn.size])
+            edge.update(status='POSSIBLE_TARGET_CFG_VERIFIED', cfg_instruction_count=len(decoded),
+                        cfg_ranges=cfg_ranges)
+            result['possible_edges'].append(edge)
+            for offset, insn in sorted(decoded.items()):
+                if offset not in instructions:
+                    added_code = True
+                    instructions[offset] = insn
+                    owners[offset] = target
+                    for n in range(offset, offset + insn.size):
+                        occupied[n] = offset
+                        kinds[n] = 'code'
+                        reasons[n] = 'strict callback CFG; proven possible registration edge ' + edge['id']
+            if add_entry(target, 'indirect_target', 'verified record callback producer: ' + edge['id']):
+                entry = entries[target]
+                entry.setdefault('record_callback_edge_ids', []).append(edge['id'])
+        if not added_code:
+            break
+    for offset in sorted(set(instructions) - initial_instruction_starts):
+        insn = instructions[offset]
+        if insn.mnemonic.split('.')[0] not in ('bsr', 'jsr'):
+            continue
+        target = file_target(insn, base)
+        owner = owners[offset]
+        result['newly_mapped_direct_calls'].append(dict(
+            site_file_offset=offset, instruction_bytes=bytes(insn.bytes).hex(),
+            target_file_offset=target, callback_file_offset=owner,
+            callback_edge_ids=entries[owner].get('record_callback_edge_ids', [])))
+    result['new_callback_entries'] = sorted({
+        edge['target_file_offset'] for edge in result['possible_edges']
+        if edge['status'] == 'POSSIBLE_TARGET_CFG_VERIFIED' and edge['target_file_offset'] not in initial_entries})
+    for site in indirect:
+        binding_id = site.get('record_callback_binding')
+        if binding_id:
+            site['possible_record_callback_edges'] = [e['id'] for e in result['possible_edges'] if e['binding_id'] == binding_id]
+    return result
+
+
 def build(root=ROOT, stage='f'):
     level = STAGES.index(stage)
     blobs, inventory, manifest = _canonical_game_bytes(root)
@@ -359,6 +623,7 @@ def build(root=ROOT, stage='f'):
         reasons = ['schema-2 exact body range; strict M68000 decode' if flag else
                    'UNRESOLVED: residual bytes have no verified code/data type; require control use or typed resource evidence' for flag in covered]
         conflicts = []
+        record_callbacks = None
         if level >= 4:
             # Accepted instruction-only assembly units provide independent byte-
             # exact entry/range evidence where the Ghidra model is incomplete.
@@ -496,6 +761,9 @@ def build(root=ROOT, stage='f'):
                 if site['status'] == 'RESOLVED':
                     for target in targets:
                         add_entry(target - base, 'indirect_target', f'bounded static target from {insn.address:#x}')
+            record_callbacks = resolve_record_callbacks(
+                name, blob, record['input_sha256'], base, instructions, owners,
+                kinds, reasons, entries, indirect, md, add_entry)
             # Bind each reviewed pointer-table slot to its known instruction
             # target, without pretending that an index domain has been proven.
             if name == pilot['file']:
@@ -574,6 +842,7 @@ def build(root=ROOT, stage='f'):
             instruction_starts=sorted(base + o for o in instructions),
             unsupported_entries=sum(e['root_status'] == 'UNSUPPORTED' for e in entries.values()),
             residual_unknown_bytes=kinds.count('unknown'),
+            **({'record_callback_resolution': record_callbacks} if record_callbacks is not None else {}),
             review_order={'SRUN_X.P': 0, 'SRUN_M.PRG': 1, 'SRUN_A.P': 2, 'SRUN_S.PRG': 3}.get(name, 4)))
     baseline.update(exact_distinct_bodies=len(groups), distinct_instruction_keys=len(instruction_keys), distinct_game_images=len(image_groups))
     for key in EXPECTED:
@@ -826,6 +1095,7 @@ def summarize(report):
     entries, memberships, kinds, region_bytes, indirect = Counter(), Counter(), Counter(), Counter(), Counter()
     original_unrooted = Counter()
     pointer_classes = defaultdict(Counter)
+    callbacks = Counter()
     unknown = {}
     for image in report['images']:
         entries.update(e['kind'] for e in image['entries'])
@@ -837,12 +1107,22 @@ def summarize(report):
         for pointer in image['pointer_targets']:
             pointer_classes[pointer['form']][pointer['classification']] += 1
         indirect.update(s['status'] for s in image['indirect_sites'])
+        callback = image.get('record_callback_resolution')
+        if callback:
+            callbacks['scheduler_bindings'] += len(callback['bindings'])
+            callbacks['possible_edges'] += len(callback['possible_edges'])
+            callbacks['rejected_edges'] += len(callback['rejected'])
+            callbacks['promoted_target_identities'] += len({e['target_file_offset'] for e in callback['possible_edges']
+                                                             if e['status'] == 'POSSIBLE_TARGET_CFG_VERIFIED'})
+            callbacks['new_callback_entries'] += len(callback['new_callback_entries'])
+            callbacks['newly_mapped_direct_calls'] += len(callback['newly_mapped_direct_calls'])
         unknown[image['file']] = image['residual_unknown_bytes']
     return dict(entries_by_kind={k: entries[k] for k in ('function', 'resume_point', 'table_target', 'indirect_target', 'interrupt', 'overlay_entry', 'branch_in')},
         entry_kind_memberships=dict(memberships),
         regions_by_kind={k: kinds[k] for k in ('code', 'data', 'pointer_table', 'padding', 'unknown')},
         region_bytes_by_kind={k: region_bytes[k] for k in ('code', 'data', 'pointer_table', 'padding', 'unknown')},
         indirect_sites={k: indirect[k] for k in ('RESOLVED', 'UNRESOLVED')},
+        record_callbacks=dict(callbacks),
         residual_unknown_bytes_by_file=unknown, total_unknown_bytes=sum(unknown.values()),
         distinct_instruction_keys=report['baseline']['distinct_instruction_keys'],
         mapped_distinct_instruction_keys=report['mapped_distinct_instruction_keys'],

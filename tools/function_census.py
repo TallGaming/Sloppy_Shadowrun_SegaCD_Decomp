@@ -26,6 +26,39 @@ EXPECTED_GAME_FILES = 44
 VENDOR_FILES = ("MSCDM.BIN", "MSCDS.BIN")
 
 
+def callback_provenance(code_map: dict, filename: str, file_offset: int) -> list[dict]:
+    """Follow a mapped callback entry to its hash-bound producer and scheduler.
+
+    This reads supplied map metadata only. It does not change the historical
+    catalog census or imply that an incomplete scheduler writer set is closed.
+    """
+    if filename.replace("\\", "/").rsplit("/", 1)[-1].upper() in VENDOR_FILES:
+        return []
+    image = next((item for item in code_map["images"] if item["file"] == filename), None)
+    if image is None:
+        return []
+    entry = next((item for item in image["entries"] if item["file_offset"] == file_offset), None)
+    if entry is None or not entry.get("record_callback_edge_ids"):
+        return []
+    resolution = image["record_callback_resolution"]
+    edges = {edge["id"]: edge for edge in resolution["possible_edges"]}
+    bindings = {binding["id"]: binding for binding in resolution["bindings"]}
+    rows = []
+    for edge_id in entry["record_callback_edge_ids"]:
+        edge = edges.get(edge_id)
+        binding = bindings.get(edge["binding_id"]) if edge else None
+        if (not edge or not binding or edge["target_file_offset"] != file_offset or
+                edge["image_sha256"] != image["sha256"] or binding["image_sha256"] != image["sha256"] or
+                edge["status"] != "POSSIBLE_TARGET_CFG_VERIFIED" or
+                binding["status"] != "REGISTRATION_PATHS_VERIFIED" or
+                edge["helper_file_offset"] not in (binding["primary_helper_file_offset"],
+                                                    binding["secondary_helper_file_offset"]) or
+                edge["scheduler_call_file_offset"] != binding["scheduler_call_file_offset"]):
+            raise ValueError("callback provenance is incomplete or inconsistent")
+        rows.append({"edge": edge, "binding": binding})
+    return rows
+
+
 def _sha256_json(value: object) -> str:
     encoded = json.dumps(value, sort_keys=True, separators=(",", ":")).encode("utf-8")
     return hashlib.sha256(encoded).hexdigest()
