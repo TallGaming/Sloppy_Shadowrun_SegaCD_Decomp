@@ -8,14 +8,35 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-2764 accepted spans cover 254,322 bytes from 339 source files. The latest eight shared sources add 34 spans and 6,212 bytes. All six requested gates passed, including 186 tests. The ISO SHA-256 is `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Runtime was not run. Doctor reports missing pinned Git Perl and a Python version warning; see [status](docs/STATUS.md).
+2785 accepted spans cover 259,650 bytes from 347 source files. The latest eight shared sources add 21 spans and 5,328 bytes. All six requested gates passed, including 186 tests. The ISO SHA-256 is `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Runtime was not run. Doctor reports missing pinned Git Perl and a Python version warning; see [status](docs/STATUS.md).
 
-The full-rebuilt queue has 18,735 entries, 4,213 closed identities and no active claims. Candidate instances do not establish the game-authored denominator. Batch closure checks the current manifest and static receipt before the derived queue is rebuilt.
+The full-rebuilt queue has 18,714 entries, 4,234 closed identities and no active claims. Candidate instances do not establish the game-authored denominator. Batch closure checks the current manifest and static receipt before the derived queue is rebuilt.
 
 ## Verified functions since the pilot
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_12.P +0x2148 | 342 | [setup_scene_grid_com12](src/shared/setup_scene_grid_com12.s) |
+| main 68000 | COM_13.P +0x2148 | 342 | [setup_scene_grid_com12](src/shared/setup_scene_grid_com12.s) |
+| main 68000 | COM_30.P +0x2148 | 342 | [setup_scene_grid_com30](src/shared/setup_scene_grid_com30.s) |
+| main 68000 | COM_72.P +0x2148 | 342 | [setup_scene_grid_com30](src/shared/setup_scene_grid_com30.s) |
+| main 68000 | COM_60.P +0x2148 | 342 | [setup_scene_grid_com60](src/shared/setup_scene_grid_com60.s) |
+| main 68000 | COM_64.P +0x2148 | 342 | [setup_scene_grid_com60](src/shared/setup_scene_grid_com60.s) |
+| main 68000 | COM_62.P +0x2148 | 342 | [setup_scene_grid_com62](src/shared/setup_scene_grid_com62.s) |
+| main 68000 | COM_63.P +0x2148 | 342 | [setup_scene_grid_com62](src/shared/setup_scene_grid_com62.s) |
+| main 68000 | COM_42.P +0x6DF6 | 114 | [prepare_action_display_with_values](src/shared/prepare_action_display_with_values.s) |
+| main 68000 | COM_43.P +0x6DF6 | 114 | [prepare_action_display_with_values](src/shared/prepare_action_display_with_values.s) |
+| main 68000 | COM_44.P +0x6DF6 | 114 | [prepare_action_display_with_values](src/shared/prepare_action_display_with_values.s) |
+| main 68000 | COM_53.P +0x6DF6 | 114 | [prepare_action_display_with_values](src/shared/prepare_action_display_with_values.s) |
+| main 68000 | COM_54.P +0x6DF6 | 114 | [prepare_action_display_with_values](src/shared/prepare_action_display_with_values.s) |
+| main 68000 | COM_74.P +0x6DF6 | 114 | [prepare_action_display_with_values](src/shared/prepare_action_display_with_values.s) |
+| main 68000 | COM_60.P +0xADF2 | 318 | [prepare_selected_record_panel_com60](src/shared/prepare_selected_record_panel_com60.s) |
+| main 68000 | COM_64.P +0xADF2 | 318 | [prepare_selected_record_panel_com60](src/shared/prepare_selected_record_panel_com60.s) |
+| main 68000 | COM_62.P +0xADF4 | 318 | [prepare_selected_record_panel_com62](src/shared/prepare_selected_record_panel_com62.s) |
+| main 68000 | COM_63.P +0xADF4 | 318 | [prepare_selected_record_panel_com62](src/shared/prepare_selected_record_panel_com62.s) |
+| main 68000 | COM_42.P +0x7BF2 | 212 | [draw_selected_record_details_com42](src/shared/draw_selected_record_details_com42.s) |
+| main 68000 | COM_43.P +0x7BF2 | 212 | [draw_selected_record_details_com42](src/shared/draw_selected_record_details_com42.s) |
+| main 68000 | COM_44.P +0x7BF2 | 212 | [draw_selected_record_details_com42](src/shared/draw_selected_record_details_com42.s) |
 | main 68000 | COM_23.P +0x420E | 446 | [update_record_scene_scroll](src/shared/update_record_scene_scroll.s) |
 | main 68000 | COM_24.P +0x420E | 446 | [update_record_scene_scroll](src/shared/update_record_scene_scroll.s) |
 | main 68000 | COM_42.P +0x7DE2 | 136 | [draw_selected_action_record_fields](src/shared/draw_selected_action_record_fields.s) |
