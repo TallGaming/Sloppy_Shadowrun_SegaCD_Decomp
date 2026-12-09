@@ -27,6 +27,8 @@ Classify code as confirmed vendor, suspected vendor, game-authored, or unknown. 
 
 ## 3. Per-unit source loop
 
+On 2026-12-08, the user approved one canonical ASM unit for a verified multi-entry or fallthrough-prologue routine. Label and comment every entry; verify each against `code_map.json` and decoded instruction boundaries in every span. Reject overlapping manifest spans and protected vendor modules. Queue ranking may still split at known entries.
+
 Confirm boundaries and references; write readable source/data; build with a pinned command; compare exact bytes; explain mismatches; update status. Use fully named, well-commented, human-readable hand-written M68000 assembly. On MATCH, enroll and continue immediately. On NO_MATCH/PARTIAL, increment the park count, log the next hypothesis, and move to the next eligible function.
 
 ## 4. Reinsertion and exactness

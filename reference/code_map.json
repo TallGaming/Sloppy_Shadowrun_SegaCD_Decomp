@@ -517,7 +517,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [2476]"
+            "decoded calls at file offsets [2476]",
+            "byte-exact maintained unit entry: srun-x-p-draw-scrolled-tilemap-9ee"
           ],
           "file_offset": 2542,
           "in_ghidra": true,
@@ -7132,12 +7133,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 3000,
+          "end": 2542,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 2476
+        },
+        {
+          "end": 2770,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: srun-x-p-draw-scrolled-tilemap-9ee"
+          ],
+          "kind": "code",
+          "start": 2542
+        },
+        {
+          "end": 3000,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 2770
         },
         {
           "end": 3036,
@@ -8615,7 +8632,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [4042]"
+            "decoded calls at file offsets [4042]",
+            "byte-exact maintained unit entry: srun-m-prg-draw-scrolled-tilemap-100c"
           ],
           "file_offset": 4108,
           "in_ghidra": true,
@@ -19661,12 +19679,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 4566,
+          "end": 4108,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 4042
+        },
+        {
+          "end": 4336,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: srun-m-prg-draw-scrolled-tilemap-100c"
+          ],
+          "kind": "code",
+          "start": 4108
+        },
+        {
+          "end": 4566,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 4336
         },
         {
           "end": 4602,
@@ -24573,7 +24607,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [14760]"
+            "decoded calls at file offsets [14760]",
+            "byte-exact maintained unit entry: srun-a-p-draw-scrolled-tilemap-39ea"
           ],
           "file_offset": 14826,
           "in_ghidra": true,
@@ -37434,12 +37469,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 15284,
+          "end": 14826,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 14760
+        },
+        {
+          "end": 15054,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: srun-a-p-draw-scrolled-tilemap-39ea"
+          ],
+          "kind": "code",
+          "start": 14826
+        },
+        {
+          "end": 15284,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 15054
         },
         {
           "end": 15320,
@@ -51230,7 +51281,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [2248]"
+            "decoded calls at file offsets [2248]",
+            "byte-exact maintained unit entry: com-10-p-draw-scrolled-tilemap-90a"
           ],
           "file_offset": 2314,
           "in_ghidra": true,
@@ -58572,7 +58624,8 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0xA49E; consumer not implied",
             "decoded calls at file offsets [33706]",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-10-p-load-scene-descriptor-81e4"
           ],
           "file_offset": 33252,
           "in_ghidra": true,
@@ -70761,12 +70814,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 2772,
+          "end": 2314,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 2248
+        },
+        {
+          "end": 2542,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-10-p-draw-scrolled-tilemap-90a"
+          ],
+          "kind": "code",
+          "start": 2314
+        },
+        {
+          "end": 2772,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 2542
         },
         {
           "end": 2808,
@@ -72077,12 +72146,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 33750,
+          "end": 33252,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 33148
+        },
+        {
+          "end": 33568,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-10-p-load-scene-descriptor-81e4"
+          ],
+          "kind": "code",
+          "start": 33252
+        },
+        {
+          "end": 33750,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 33568
         },
         {
           "end": 34536,
@@ -73001,7 +73086,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [2248]"
+            "decoded calls at file offsets [2248]",
+            "byte-exact maintained unit entry: com-11-p-draw-scrolled-tilemap-90a"
           ],
           "file_offset": 2314,
           "in_ghidra": true,
@@ -80425,7 +80511,8 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0xA49E; consumer not implied",
             "decoded calls at file offsets [33706]",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-11-p-load-scene-descriptor-81e4"
           ],
           "file_offset": 33252,
           "in_ghidra": true,
@@ -92865,12 +92952,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 2772,
+          "end": 2314,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 2248
+        },
+        {
+          "end": 2542,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-11-p-draw-scrolled-tilemap-90a"
+          ],
+          "kind": "code",
+          "start": 2314
+        },
+        {
+          "end": 2772,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 2542
         },
         {
           "end": 2808,
@@ -94127,12 +94230,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 33750,
+          "end": 33252,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 33148
+        },
+        {
+          "end": 33568,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-11-p-load-scene-descriptor-81e4"
+          ],
+          "kind": "code",
+          "start": 33252
+        },
+        {
+          "end": 33750,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 33568
         },
         {
           "end": 34536,
@@ -95087,7 +95206,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [2248]"
+            "decoded calls at file offsets [2248]",
+            "byte-exact maintained unit entry: com-12-p-draw-scrolled-tilemap-90a"
           ],
           "file_offset": 2314,
           "in_ghidra": true,
@@ -102429,7 +102549,8 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0xA49E; consumer not implied",
             "decoded calls at file offsets [33706]",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-12-p-load-scene-descriptor-81e4"
           ],
           "file_offset": 33252,
           "in_ghidra": true,
@@ -114618,12 +114739,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 2772,
+          "end": 2314,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 2248
+        },
+        {
+          "end": 2542,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-12-p-draw-scrolled-tilemap-90a"
+          ],
+          "kind": "code",
+          "start": 2314
+        },
+        {
+          "end": 2772,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 2542
         },
         {
           "end": 2808,
@@ -115934,12 +116071,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 33750,
+          "end": 33252,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 33148
+        },
+        {
+          "end": 33568,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-12-p-load-scene-descriptor-81e4"
+          ],
+          "kind": "code",
+          "start": 33252
+        },
+        {
+          "end": 33750,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 33568
         },
         {
           "end": 34536,
@@ -116858,7 +117011,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [2248]"
+            "decoded calls at file offsets [2248]",
+            "byte-exact maintained unit entry: com-13-p-draw-scrolled-tilemap-90a"
           ],
           "file_offset": 2314,
           "in_ghidra": true,
@@ -124200,7 +124354,8 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0xA49E; consumer not implied",
             "decoded calls at file offsets [33706]",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-13-p-load-scene-descriptor-81e4"
           ],
           "file_offset": 33252,
           "in_ghidra": true,
@@ -136389,12 +136544,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 2772,
+          "end": 2314,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 2248
+        },
+        {
+          "end": 2542,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-13-p-draw-scrolled-tilemap-90a"
+          ],
+          "kind": "code",
+          "start": 2314
+        },
+        {
+          "end": 2772,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 2542
         },
         {
           "end": 2808,
@@ -137705,12 +137876,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 33750,
+          "end": 33252,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 33148
+        },
+        {
+          "end": 33568,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-13-p-load-scene-descriptor-81e4"
+          ],
+          "kind": "code",
+          "start": 33252
+        },
+        {
+          "end": 33750,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 33568
         },
         {
           "end": 34536,
@@ -138629,7 +138816,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [2248]"
+            "decoded calls at file offsets [2248]",
+            "byte-exact maintained unit entry: com-14-p-draw-scrolled-tilemap-90a"
           ],
           "file_offset": 2314,
           "in_ghidra": true,
@@ -146053,7 +146241,8 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0xA49E; consumer not implied",
             "decoded calls at file offsets [33706]",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-14-p-load-scene-descriptor-81e4"
           ],
           "file_offset": 33252,
           "in_ghidra": true,
@@ -158576,12 +158765,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 2772,
+          "end": 2314,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 2248
+        },
+        {
+          "end": 2542,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-14-p-draw-scrolled-tilemap-90a"
+          ],
+          "kind": "code",
+          "start": 2314
+        },
+        {
+          "end": 2772,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 2542
         },
         {
           "end": 2808,
@@ -159838,12 +160043,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 33750,
+          "end": 33252,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 33148
+        },
+        {
+          "end": 33568,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-14-p-load-scene-descriptor-81e4"
+          ],
+          "kind": "code",
+          "start": 33252
+        },
+        {
+          "end": 33750,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 33568
         },
         {
           "end": 34536,
@@ -160834,7 +161055,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [2248]"
+            "decoded calls at file offsets [2248]",
+            "byte-exact maintained unit entry: com-20-p-draw-scrolled-tilemap-90a"
           ],
           "file_offset": 2314,
           "in_ghidra": true,
@@ -168273,7 +168495,8 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0xA49E; consumer not implied",
             "decoded calls at file offsets [33706]",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-20-p-load-scene-descriptor-81e4"
           ],
           "file_offset": 33252,
           "in_ghidra": true,
@@ -181033,12 +181256,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 2772,
+          "end": 2314,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 2248
+        },
+        {
+          "end": 2542,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-20-p-draw-scrolled-tilemap-90a"
+          ],
+          "kind": "code",
+          "start": 2314
+        },
+        {
+          "end": 2772,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 2542
         },
         {
           "end": 2808,
@@ -182295,12 +182534,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 33750,
+          "end": 33252,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 33148
+        },
+        {
+          "end": 33568,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-20-p-load-scene-descriptor-81e4"
+          ],
+          "kind": "code",
+          "start": 33252
+        },
+        {
+          "end": 33750,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 33568
         },
         {
           "end": 34536,
@@ -183327,7 +183582,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [2248]"
+            "decoded calls at file offsets [2248]",
+            "byte-exact maintained unit entry: com-21-p-draw-scrolled-tilemap-90a"
           ],
           "file_offset": 2314,
           "in_ghidra": true,
@@ -190701,7 +190957,8 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0xA49E; consumer not implied",
             "decoded calls at file offsets [33706]",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-21-p-load-scene-descriptor-81e4"
           ],
           "file_offset": 33252,
           "in_ghidra": true,
@@ -202977,12 +203234,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 2772,
+          "end": 2314,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 2248
+        },
+        {
+          "end": 2542,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-21-p-draw-scrolled-tilemap-90a"
+          ],
+          "kind": "code",
+          "start": 2314
+        },
+        {
+          "end": 2772,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 2542
         },
         {
           "end": 2808,
@@ -204275,12 +204548,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 33750,
+          "end": 33252,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 33148
+        },
+        {
+          "end": 33568,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-21-p-load-scene-descriptor-81e4"
+          ],
+          "kind": "code",
+          "start": 33252
+        },
+        {
+          "end": 33750,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 33568
         },
         {
           "end": 34536,
@@ -205217,7 +205506,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [2248]"
+            "decoded calls at file offsets [2248]",
+            "byte-exact maintained unit entry: com-22-p-draw-scrolled-tilemap-90a"
           ],
           "file_offset": 2314,
           "in_ghidra": true,
@@ -212574,7 +212864,8 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0xA49E; consumer not implied",
             "decoded calls at file offsets [33706]",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-22-p-load-scene-descriptor-81e4"
           ],
           "file_offset": 33252,
           "in_ghidra": true,
@@ -225211,12 +225502,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 2772,
+          "end": 2314,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 2248
+        },
+        {
+          "end": 2542,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-22-p-draw-scrolled-tilemap-90a"
+          ],
+          "kind": "code",
+          "start": 2314
+        },
+        {
+          "end": 2772,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 2542
         },
         {
           "end": 2808,
@@ -226527,12 +226834,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 33750,
+          "end": 33252,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 33148
+        },
+        {
+          "end": 33568,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-22-p-load-scene-descriptor-81e4"
+          ],
+          "kind": "code",
+          "start": 33252
+        },
+        {
+          "end": 33750,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 33568
         },
         {
           "end": 34536,
@@ -268505,7 +268828,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [2248]"
+            "decoded calls at file offsets [2248]",
+            "byte-exact maintained unit entry: com-30-p-draw-scrolled-tilemap-90a"
           ],
           "file_offset": 2314,
           "in_ghidra": true,
@@ -275879,7 +276203,8 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0xA49E; consumer not implied",
             "decoded calls at file offsets [33706]",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-30-p-load-scene-descriptor-81e4"
           ],
           "file_offset": 33252,
           "in_ghidra": true,
@@ -288708,12 +289033,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 2772,
+          "end": 2314,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 2248
+        },
+        {
+          "end": 2542,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-30-p-draw-scrolled-tilemap-90a"
+          ],
+          "kind": "code",
+          "start": 2314
+        },
+        {
+          "end": 2772,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 2542
         },
         {
           "end": 2808,
@@ -290006,12 +290347,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 33750,
+          "end": 33252,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 33148
+        },
+        {
+          "end": 33568,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-30-p-load-scene-descriptor-81e4"
+          ],
+          "kind": "code",
+          "start": 33252
+        },
+        {
+          "end": 33750,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 33568
         },
         {
           "end": 34536,
@@ -291082,7 +291439,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [2248]"
+            "decoded calls at file offsets [2248]",
+            "byte-exact maintained unit entry: com-31-p-draw-scrolled-tilemap-90a"
           ],
           "file_offset": 2314,
           "in_ghidra": true,
@@ -298423,7 +298781,8 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0xA49E; consumer not implied",
             "decoded calls at file offsets [33706]",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-31-p-load-scene-descriptor-81e4"
           ],
           "file_offset": 33252,
           "in_ghidra": true,
@@ -310830,12 +311189,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 2772,
+          "end": 2314,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 2248
+        },
+        {
+          "end": 2542,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-31-p-draw-scrolled-tilemap-90a"
+          ],
+          "kind": "code",
+          "start": 2314
+        },
+        {
+          "end": 2772,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 2542
         },
         {
           "end": 2808,
@@ -312146,12 +312521,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 33750,
+          "end": 33252,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 33148
+        },
+        {
+          "end": 33568,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-31-p-load-scene-descriptor-81e4"
+          ],
+          "kind": "code",
+          "start": 33252
+        },
+        {
+          "end": 33750,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 33568
         },
         {
           "end": 34536,
@@ -313124,7 +313515,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [2248]"
+            "decoded calls at file offsets [2248]",
+            "byte-exact maintained unit entry: com-32-p-draw-scrolled-tilemap-90a"
           ],
           "file_offset": 2314,
           "in_ghidra": true,
@@ -320580,7 +320972,8 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0xA49E; consumer not implied",
             "decoded calls at file offsets [33706]",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-32-p-load-scene-descriptor-81e4"
           ],
           "file_offset": 33252,
           "in_ghidra": true,
@@ -333404,12 +333797,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 2772,
+          "end": 2314,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 2248
+        },
+        {
+          "end": 2542,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-32-p-draw-scrolled-tilemap-90a"
+          ],
+          "kind": "code",
+          "start": 2314
+        },
+        {
+          "end": 2772,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 2542
         },
         {
           "end": 2808,
@@ -334648,12 +335057,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 33750,
+          "end": 33252,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 33148
+        },
+        {
+          "end": 33568,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-32-p-load-scene-descriptor-81e4"
+          ],
+          "kind": "code",
+          "start": 33252
+        },
+        {
+          "end": 33750,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 33568
         },
         {
           "end": 34536,
@@ -335698,7 +336123,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [2248]"
+            "decoded calls at file offsets [2248]",
+            "byte-exact maintained unit entry: com-33-p-draw-scrolled-tilemap-90a"
           ],
           "file_offset": 2314,
           "in_ghidra": true,
@@ -343039,7 +343465,8 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0xA49E; consumer not implied",
             "decoded calls at file offsets [33706]",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-33-p-load-scene-descriptor-81e4"
           ],
           "file_offset": 33252,
           "in_ghidra": true,
@@ -355430,12 +355857,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 2772,
+          "end": 2314,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 2248
+        },
+        {
+          "end": 2542,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-33-p-draw-scrolled-tilemap-90a"
+          ],
+          "kind": "code",
+          "start": 2314
+        },
+        {
+          "end": 2772,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 2542
         },
         {
           "end": 2808,
@@ -356746,12 +357189,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 33750,
+          "end": 33252,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 33148
+        },
+        {
+          "end": 33568,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-33-p-load-scene-descriptor-81e4"
+          ],
+          "kind": "code",
+          "start": 33252
+        },
+        {
+          "end": 33750,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 33568
         },
         {
           "end": 34536,
@@ -357706,7 +358165,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [2248]"
+            "decoded calls at file offsets [2248]",
+            "byte-exact maintained unit entry: com-34-p-draw-scrolled-tilemap-90a"
           ],
           "file_offset": 2314,
           "in_ghidra": true,
@@ -365058,7 +365518,8 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0xA49E; consumer not implied",
             "decoded calls at file offsets [33706]",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-34-p-load-scene-descriptor-81e4"
           ],
           "file_offset": 33252,
           "in_ghidra": true,
@@ -378032,12 +378493,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 2772,
+          "end": 2314,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 2248
+        },
+        {
+          "end": 2542,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-34-p-draw-scrolled-tilemap-90a"
+          ],
+          "kind": "code",
+          "start": 2314
+        },
+        {
+          "end": 2772,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 2542
         },
         {
           "end": 2808,
@@ -379258,12 +379735,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 33750,
+          "end": 33252,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 33148
+        },
+        {
+          "end": 33568,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-34-p-load-scene-descriptor-81e4"
+          ],
+          "kind": "code",
+          "start": 33252
+        },
+        {
+          "end": 33750,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 33568
         },
         {
           "end": 34536,
@@ -380324,7 +380817,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [2248]"
+            "decoded calls at file offsets [2248]",
+            "byte-exact maintained unit entry: com-35-p-draw-scrolled-tilemap-90a"
           ],
           "file_offset": 2314,
           "in_ghidra": true,
@@ -387681,7 +388175,8 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0xA49E; consumer not implied",
             "decoded calls at file offsets [33706]",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-35-p-load-scene-descriptor-81e4"
           ],
           "file_offset": 33252,
           "in_ghidra": true,
@@ -400227,12 +400722,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 2772,
+          "end": 2314,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 2248
+        },
+        {
+          "end": 2542,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-35-p-draw-scrolled-tilemap-90a"
+          ],
+          "kind": "code",
+          "start": 2314
+        },
+        {
+          "end": 2772,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 2542
         },
         {
           "end": 2808,
@@ -401543,12 +402054,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 33750,
+          "end": 33252,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 33148
+        },
+        {
+          "end": 33568,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-35-p-load-scene-descriptor-81e4"
+          ],
+          "kind": "code",
+          "start": 33252
+        },
+        {
+          "end": 33750,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 33568
         },
         {
           "end": 34536,
@@ -402535,7 +403062,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [2248]"
+            "decoded calls at file offsets [2248]",
+            "byte-exact maintained unit entry: com-40-p-draw-scrolled-tilemap-90a"
           ],
           "file_offset": 2314,
           "in_ghidra": true,
@@ -409892,7 +410420,8 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0xA49E; consumer not implied",
             "decoded calls at file offsets [33706]",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-40-p-load-scene-descriptor-81e4"
           ],
           "file_offset": 33252,
           "in_ghidra": true,
@@ -422321,12 +422850,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 2772,
+          "end": 2314,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 2248
+        },
+        {
+          "end": 2542,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-40-p-draw-scrolled-tilemap-90a"
+          ],
+          "kind": "code",
+          "start": 2314
+        },
+        {
+          "end": 2772,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 2542
         },
         {
           "end": 2808,
@@ -423637,12 +424182,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 33750,
+          "end": 33252,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 33148
+        },
+        {
+          "end": 33568,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-40-p-load-scene-descriptor-81e4"
+          ],
+          "kind": "code",
+          "start": 33252
+        },
+        {
+          "end": 33750,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 33568
         },
         {
           "end": 34536,
@@ -424615,7 +425176,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [2248]"
+            "decoded calls at file offsets [2248]",
+            "byte-exact maintained unit entry: com-41-p-draw-scrolled-tilemap-90a"
           ],
           "file_offset": 2314,
           "in_ghidra": true,
@@ -431956,7 +432518,8 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0xA49E; consumer not implied",
             "decoded calls at file offsets [33706]",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-41-p-load-scene-descriptor-81e4"
           ],
           "file_offset": 33252,
           "in_ghidra": true,
@@ -444351,12 +444914,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 2772,
+          "end": 2314,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 2248
+        },
+        {
+          "end": 2542,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-41-p-draw-scrolled-tilemap-90a"
+          ],
+          "kind": "code",
+          "start": 2314
+        },
+        {
+          "end": 2772,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 2542
         },
         {
           "end": 2808,
@@ -445667,12 +446246,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 33750,
+          "end": 33252,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 33148
+        },
+        {
+          "end": 33568,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-41-p-load-scene-descriptor-81e4"
+          ],
+          "kind": "code",
+          "start": 33252
+        },
+        {
+          "end": 33750,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 33568
         },
         {
           "end": 34536,
@@ -504530,7 +505125,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [2248]"
+            "decoded calls at file offsets [2248]",
+            "byte-exact maintained unit entry: com-50-p-draw-scrolled-tilemap-90a"
           ],
           "file_offset": 2314,
           "in_ghidra": true,
@@ -524195,12 +524791,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 2772,
+          "end": 2314,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 2248
+        },
+        {
+          "end": 2542,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-50-p-draw-scrolled-tilemap-90a"
+          ],
+          "kind": "code",
+          "start": 2314
+        },
+        {
+          "end": 2772,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 2542
         },
         {
           "end": 2808,
@@ -526461,7 +527073,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [2248]"
+            "decoded calls at file offsets [2248]",
+            "byte-exact maintained unit entry: com-51-p-draw-scrolled-tilemap-90a"
           ],
           "file_offset": 2314,
           "in_ghidra": true,
@@ -533803,7 +534416,8 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0xA49E; consumer not implied",
             "decoded calls at file offsets [33706]",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-51-p-load-scene-descriptor-81e4"
           ],
           "file_offset": 33252,
           "in_ghidra": true,
@@ -546209,12 +546823,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 2772,
+          "end": 2314,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 2248
+        },
+        {
+          "end": 2542,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-51-p-draw-scrolled-tilemap-90a"
+          ],
+          "kind": "code",
+          "start": 2314
+        },
+        {
+          "end": 2772,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 2542
         },
         {
           "end": 2808,
@@ -547525,12 +548155,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 33750,
+          "end": 33252,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 33148
+        },
+        {
+          "end": 33568,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-51-p-load-scene-descriptor-81e4"
+          ],
+          "kind": "code",
+          "start": 33252
+        },
+        {
+          "end": 33750,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 33568
         },
         {
           "end": 34536,
@@ -548485,7 +549131,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [2248]"
+            "decoded calls at file offsets [2248]",
+            "byte-exact maintained unit entry: com-52-p-draw-scrolled-tilemap-90a"
           ],
           "file_offset": 2314,
           "in_ghidra": true,
@@ -555827,7 +556474,8 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0xA49E; consumer not implied",
             "decoded calls at file offsets [33706]",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-52-p-load-scene-descriptor-81e4"
           ],
           "file_offset": 33252,
           "in_ghidra": true,
@@ -568016,12 +568664,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 2772,
+          "end": 2314,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 2248
+        },
+        {
+          "end": 2542,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-52-p-draw-scrolled-tilemap-90a"
+          ],
+          "kind": "code",
+          "start": 2314
+        },
+        {
+          "end": 2772,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 2542
         },
         {
           "end": 2808,
@@ -569332,12 +569996,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 33750,
+          "end": 33252,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 33148
+        },
+        {
+          "end": 33568,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-52-p-load-scene-descriptor-81e4"
+          ],
+          "kind": "code",
+          "start": 33252
+        },
+        {
+          "end": 33750,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 33568
         },
         {
           "end": 34536,
@@ -607630,7 +608310,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [2248]"
+            "decoded calls at file offsets [2248]",
+            "byte-exact maintained unit entry: com-60-p-draw-scrolled-tilemap-90a"
           ],
           "file_offset": 2314,
           "in_ghidra": true,
@@ -614972,7 +615653,8 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0xA49E; consumer not implied",
             "decoded calls at file offsets [33706]",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-60-p-load-scene-descriptor-81e4"
           ],
           "file_offset": 33252,
           "in_ghidra": true,
@@ -627161,12 +627843,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 2772,
+          "end": 2314,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 2248
+        },
+        {
+          "end": 2542,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-60-p-draw-scrolled-tilemap-90a"
+          ],
+          "kind": "code",
+          "start": 2314
+        },
+        {
+          "end": 2772,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 2542
         },
         {
           "end": 2808,
@@ -628477,12 +629175,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 33750,
+          "end": 33252,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 33148
+        },
+        {
+          "end": 33568,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-60-p-load-scene-descriptor-81e4"
+          ],
+          "kind": "code",
+          "start": 33252
+        },
+        {
+          "end": 33750,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 33568
         },
         {
           "end": 34536,
@@ -629401,7 +630115,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [2248]"
+            "decoded calls at file offsets [2248]",
+            "byte-exact maintained unit entry: com-61-p-draw-scrolled-tilemap-90a"
           ],
           "file_offset": 2314,
           "in_ghidra": true,
@@ -636742,7 +637457,8 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0xA49E; consumer not implied",
             "decoded calls at file offsets [33706]",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-61-p-load-scene-descriptor-81e4"
           ],
           "file_offset": 33252,
           "in_ghidra": true,
@@ -649472,12 +650188,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 2772,
+          "end": 2314,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 2248
+        },
+        {
+          "end": 2542,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-61-p-draw-scrolled-tilemap-90a"
+          ],
+          "kind": "code",
+          "start": 2314
+        },
+        {
+          "end": 2772,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 2542
         },
         {
           "end": 2808,
@@ -650788,12 +651520,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 33750,
+          "end": 33252,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 33148
+        },
+        {
+          "end": 33568,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-61-p-load-scene-descriptor-81e4"
+          ],
+          "kind": "code",
+          "start": 33252
+        },
+        {
+          "end": 33750,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 33568
         },
         {
           "end": 34536,
@@ -651828,7 +652576,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [2248]"
+            "decoded calls at file offsets [2248]",
+            "byte-exact maintained unit entry: com-62-p-draw-scrolled-tilemap-90a"
           ],
           "file_offset": 2314,
           "in_ghidra": true,
@@ -659170,7 +659919,8 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0xA49E; consumer not implied",
             "decoded calls at file offsets [33706]",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-62-p-load-scene-descriptor-81e4"
           ],
           "file_offset": 33252,
           "in_ghidra": true,
@@ -671577,12 +672327,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 2772,
+          "end": 2314,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 2248
+        },
+        {
+          "end": 2542,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-62-p-draw-scrolled-tilemap-90a"
+          ],
+          "kind": "code",
+          "start": 2314
+        },
+        {
+          "end": 2772,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 2542
         },
         {
           "end": 2808,
@@ -672893,12 +673659,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 33750,
+          "end": 33252,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 33148
+        },
+        {
+          "end": 33568,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-62-p-load-scene-descriptor-81e4"
+          ],
+          "kind": "code",
+          "start": 33252
+        },
+        {
+          "end": 33750,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 33568
         },
         {
           "end": 34536,
@@ -673853,7 +674635,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [2248]"
+            "decoded calls at file offsets [2248]",
+            "byte-exact maintained unit entry: com-63-p-draw-scrolled-tilemap-90a"
           ],
           "file_offset": 2314,
           "in_ghidra": true,
@@ -681195,7 +681978,8 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0xA49E; consumer not implied",
             "decoded calls at file offsets [33706]",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-63-p-load-scene-descriptor-81e4"
           ],
           "file_offset": 33252,
           "in_ghidra": true,
@@ -693602,12 +694386,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 2772,
+          "end": 2314,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 2248
+        },
+        {
+          "end": 2542,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-63-p-draw-scrolled-tilemap-90a"
+          ],
+          "kind": "code",
+          "start": 2314
+        },
+        {
+          "end": 2772,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 2542
         },
         {
           "end": 2808,
@@ -694918,12 +695718,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 33750,
+          "end": 33252,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 33148
+        },
+        {
+          "end": 33568,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-63-p-load-scene-descriptor-81e4"
+          ],
+          "kind": "code",
+          "start": 33252
+        },
+        {
+          "end": 33750,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 33568
         },
         {
           "end": 34536,
@@ -695878,7 +696694,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [2248]"
+            "decoded calls at file offsets [2248]",
+            "byte-exact maintained unit entry: com-64-p-draw-scrolled-tilemap-90a"
           ],
           "file_offset": 2314,
           "in_ghidra": true,
@@ -703220,7 +704037,8 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0xA49E; consumer not implied",
             "decoded calls at file offsets [33706]",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-64-p-load-scene-descriptor-81e4"
           ],
           "file_offset": 33252,
           "in_ghidra": true,
@@ -715409,12 +716227,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 2772,
+          "end": 2314,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 2248
+        },
+        {
+          "end": 2542,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-64-p-draw-scrolled-tilemap-90a"
+          ],
+          "kind": "code",
+          "start": 2314
+        },
+        {
+          "end": 2772,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 2542
         },
         {
           "end": 2808,
@@ -716725,12 +717559,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 33750,
+          "end": 33252,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 33148
+        },
+        {
+          "end": 33568,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-64-p-load-scene-descriptor-81e4"
+          ],
+          "kind": "code",
+          "start": 33252
+        },
+        {
+          "end": 33750,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 33568
         },
         {
           "end": 34536,
@@ -717649,7 +718499,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [2248]"
+            "decoded calls at file offsets [2248]",
+            "byte-exact maintained unit entry: com-65-p-draw-scrolled-tilemap-90a"
           ],
           "file_offset": 2314,
           "in_ghidra": true,
@@ -724990,7 +725841,8 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0xA49E; consumer not implied",
             "decoded calls at file offsets [33706]",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-65-p-load-scene-descriptor-81e4"
           ],
           "file_offset": 33252,
           "in_ghidra": true,
@@ -737378,12 +738230,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 2772,
+          "end": 2314,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 2248
+        },
+        {
+          "end": 2542,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-65-p-draw-scrolled-tilemap-90a"
+          ],
+          "kind": "code",
+          "start": 2314
+        },
+        {
+          "end": 2772,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 2542
         },
         {
           "end": 2808,
@@ -738694,12 +739562,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 33750,
+          "end": 33252,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 33148
+        },
+        {
+          "end": 33568,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-65-p-load-scene-descriptor-81e4"
+          ],
+          "kind": "code",
+          "start": 33252
+        },
+        {
+          "end": 33750,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 33568
         },
         {
           "end": 34536,
@@ -739644,7 +740528,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [2248]"
+            "decoded calls at file offsets [2248]",
+            "byte-exact maintained unit entry: com-66-p-draw-scrolled-tilemap-90a"
           ],
           "file_offset": 2314,
           "in_ghidra": true,
@@ -746985,7 +747870,8 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0xA49E; consumer not implied",
             "decoded calls at file offsets [33706]",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-66-p-load-scene-descriptor-81e4"
           ],
           "file_offset": 33252,
           "in_ghidra": true,
@@ -759389,12 +760275,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 2772,
+          "end": 2314,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 2248
+        },
+        {
+          "end": 2542,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-66-p-draw-scrolled-tilemap-90a"
+          ],
+          "kind": "code",
+          "start": 2314
+        },
+        {
+          "end": 2772,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 2542
         },
         {
           "end": 2808,
@@ -760705,12 +761607,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 33750,
+          "end": 33252,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 33148
+        },
+        {
+          "end": 33568,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-66-p-load-scene-descriptor-81e4"
+          ],
+          "kind": "code",
+          "start": 33252
+        },
+        {
+          "end": 33750,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 33568
         },
         {
           "end": 34536,
@@ -761665,7 +762583,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [2248]"
+            "decoded calls at file offsets [2248]",
+            "byte-exact maintained unit entry: com-67-p-draw-scrolled-tilemap-90a"
           ],
           "file_offset": 2314,
           "in_ghidra": true,
@@ -769006,7 +769925,8 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0xA49E; consumer not implied",
             "decoded calls at file offsets [33706]",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-67-p-load-scene-descriptor-81e4"
           ],
           "file_offset": 33252,
           "in_ghidra": true,
@@ -781379,12 +782299,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 2772,
+          "end": 2314,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 2248
+        },
+        {
+          "end": 2542,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-67-p-draw-scrolled-tilemap-90a"
+          ],
+          "kind": "code",
+          "start": 2314
+        },
+        {
+          "end": 2772,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 2542
         },
         {
           "end": 2808,
@@ -782695,12 +783631,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 33750,
+          "end": 33252,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 33148
+        },
+        {
+          "end": 33568,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-67-p-load-scene-descriptor-81e4"
+          ],
+          "kind": "code",
+          "start": 33252
+        },
+        {
+          "end": 33750,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 33568
         },
         {
           "end": 34536,
@@ -807293,7 +808245,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [2248]"
+            "decoded calls at file offsets [2248]",
+            "byte-exact maintained unit entry: com-70-p-draw-scrolled-tilemap-90a"
           ],
           "file_offset": 2314,
           "in_ghidra": true,
@@ -814665,7 +815618,8 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0xA49E; consumer not implied",
             "decoded calls at file offsets [33706]",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-70-p-load-scene-descriptor-81e4"
           ],
           "file_offset": 33252,
           "in_ghidra": true,
@@ -827132,12 +828086,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 2772,
+          "end": 2314,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 2248
+        },
+        {
+          "end": 2542,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-70-p-draw-scrolled-tilemap-90a"
+          ],
+          "kind": "code",
+          "start": 2314
+        },
+        {
+          "end": 2772,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 2542
         },
         {
           "end": 2808,
@@ -828430,12 +829400,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 33750,
+          "end": 33252,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 33148
+        },
+        {
+          "end": 33568,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-70-p-load-scene-descriptor-81e4"
+          ],
+          "kind": "code",
+          "start": 33252
+        },
+        {
+          "end": 33750,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 33568
         },
         {
           "end": 34536,
@@ -829408,7 +830394,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [2248]"
+            "decoded calls at file offsets [2248]",
+            "byte-exact maintained unit entry: com-71-p-draw-scrolled-tilemap-90a"
           ],
           "file_offset": 2314,
           "in_ghidra": true,
@@ -836750,7 +837737,8 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0xA49E; consumer not implied",
             "decoded calls at file offsets [33706]",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-71-p-load-scene-descriptor-81e4"
           ],
           "file_offset": 33252,
           "in_ghidra": true,
@@ -848975,12 +849963,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 2772,
+          "end": 2314,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 2248
+        },
+        {
+          "end": 2542,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-71-p-draw-scrolled-tilemap-90a"
+          ],
+          "kind": "code",
+          "start": 2314
+        },
+        {
+          "end": 2772,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 2542
         },
         {
           "end": 2808,
@@ -850291,12 +851295,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 33750,
+          "end": 33252,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 33148
+        },
+        {
+          "end": 33568,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-71-p-load-scene-descriptor-81e4"
+          ],
+          "kind": "code",
+          "start": 33252
+        },
+        {
+          "end": 33750,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 33568
         },
         {
           "end": 34536,
@@ -851233,7 +852253,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [2248]"
+            "decoded calls at file offsets [2248]",
+            "byte-exact maintained unit entry: com-72-p-draw-scrolled-tilemap-90a"
           ],
           "file_offset": 2314,
           "in_ghidra": true,
@@ -858605,7 +859626,8 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0xA49E; consumer not implied",
             "decoded calls at file offsets [33706]",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-72-p-load-scene-descriptor-81e4"
           ],
           "file_offset": 33252,
           "in_ghidra": true,
@@ -871102,12 +872124,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 2772,
+          "end": 2314,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 2248
+        },
+        {
+          "end": 2542,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-72-p-draw-scrolled-tilemap-90a"
+          ],
+          "kind": "code",
+          "start": 2314
+        },
+        {
+          "end": 2772,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 2542
         },
         {
           "end": 2808,
@@ -872400,12 +873438,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 33750,
+          "end": 33252,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 33148
+        },
+        {
+          "end": 33568,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-72-p-load-scene-descriptor-81e4"
+          ],
+          "kind": "code",
+          "start": 33252
+        },
+        {
+          "end": 33750,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 33568
         },
         {
           "end": 34536,
@@ -873396,7 +874450,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [2248]"
+            "decoded calls at file offsets [2248]",
+            "byte-exact maintained unit entry: com-73-p-draw-scrolled-tilemap-90a"
           ],
           "file_offset": 2314,
           "in_ghidra": true,
@@ -880737,7 +881792,8 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0xA49E; consumer not implied",
             "decoded calls at file offsets [33706]",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-73-p-load-scene-descriptor-81e4"
           ],
           "file_offset": 33252,
           "in_ghidra": true,
@@ -893118,12 +894174,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 2772,
+          "end": 2314,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 2248
+        },
+        {
+          "end": 2542,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-73-p-draw-scrolled-tilemap-90a"
+          ],
+          "kind": "code",
+          "start": 2314
+        },
+        {
+          "end": 2772,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 2542
         },
         {
           "end": 2808,
@@ -894434,12 +895506,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 33750,
+          "end": 33252,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 33148
+        },
+        {
+          "end": 33568,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-73-p-load-scene-descriptor-81e4"
+          ],
+          "kind": "code",
+          "start": 33252
+        },
+        {
+          "end": 33750,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 33568
         },
         {
           "end": 34536,
@@ -914689,18 +915777,20 @@
     "reference/code_map_bios_vectors.json": "dfecd2974a2caa15a1291d6061590194312ef43a5c57fc1ebd5ff859827644d8",
     "reference/code_map_trace_evidence.json": "6f615fa1b46317bf3d5139e008e73598d813b4b5acee5eb9857509613beb9f3b",
     "reference/code_map_vendor_evidence.json": "8dc757288c41b032457e2d7a5fa2fc1c5a74b306806c2fb2db4a35bf8187e7dc",
-    "reference/function_census.json": "ba87722f227d0b533def6210737b2cf621953687ab9477de56974da0a9c9de8b",
+    "reference/function_census.json": "16b6e03c12cd01b969ce865b4b2f47165165bebd58597001def03627499aa0cb",
     "reference/ghidra_function_discovery.json": "cf7275b3567355eae48515b6d560dc1920b045f451ab7a18034df59bddb1e169",
     "reference/ghidra_vendor_comparison.json": "f4245086831ab8e71c96307fda17aef62193105fa0042f96960759ba1ce4cb38",
     "reference/inventory.json": "720dd688f9d5846527bd2c9d2cb06028ee283ab692c65792e48c061d10cfc9ca",
-    "reference/manifest.json": "e36cddd3dd35deff8292155c21158a683fc2eb16d1498e2ebe145e3dde203a34",
+    "reference/manifest.json": "4d84365ccf3b7bdcebb386c9912eb6e489a1bad4bd00694dea80e0d3989b65cd",
     "reference/static-checkpoints/function-census-reconciliation-2026-12-01/audit.json": "21f55a17e60514908aec65d79a87b91ddaf43d091946bb24d25923e8a8d18b57",
     "src/pilot/srun_a_controller.asm": "e360fffef697a104cafbb1bfea000a234d51606ae4e94e8dcc6bdc017c217419",
     "src/shared/append_word_to_16_slot_queue.s": "7b9b441901f053f220dbf2f23ce2281333999100f7d54fea7a33245b750984f6",
     "src/shared/copy_and_mark_display_slot.s": "36f00b950e95835b6f9089cbddadac6b969ebd39eca007d5816864e8301cf8f5",
+    "src/shared/draw_scrolled_tilemap.s": "fb4d32fe2adc4929efed5feac9c431b3fc98ac0aa9793e12ca505f8199dd79eb",
     "src/shared/draw_tile_frame.s": "14069a94550237722575bc514f52761d40609a4a18884b0059602d8a1cfac3f3",
     "src/shared/emit_record_sprite_entries.s": "cd58aef408e0c1457a05eba72b80c9dd742171b59862f796112dfc10c17dedcf",
     "src/shared/init_display_row_rotation_record.s": "4b4782225d1915f94855d413103af361a719f12b0b3dcf7da3357e5de4c3a2a8",
+    "src/shared/load_scene_descriptor.s": "eeea2f97af55c308f31d0f547a5fc558f6193877a75d9b5204fc4fcf05a9f666",
     "src/shared/load_selected_word_ram_block.s": "835a9eceb6dd902e66d1e9ede1380967e73d37ce544b7525e94a6d814143e828",
     "src/shared/refresh_then_resume_continuation.s": "329c93f38baf437b3287aab8576a4f87a85d4d87f8e65e8316e82e744e4b79b0",
     "src/shared/wait_for_timer_or_save_continuation.s": "6cbabb469313545c92c880ff4719d17abc0959f1264abfafd7f33cb4bb6b47b4",
@@ -986451,7 +987541,7 @@
       "unknown": 733948
     },
     "regions_by_kind": {
-      "code": 4891,
+      "code": 5019,
       "data": 1161,
       "padding": 0,
       "pointer_table": 1,
