@@ -1,3 +1,3 @@
-State: 490 matched spans / 67,862 bytes; 252 source files. Preserve MSCDM.BIN and MSCDS.BIN.
-Evidence: All six requested gates and 179 tests passed; all 64 new spans match. Runtime was not run.
-Next: Inspect C2 provenance, the tilemap prologue and Prompt #10 candidates read-only after the local commit.
+State: 582 matched spans / 89,334 bytes; 255 source files. Preserve MSCDM.BIN and MSCDS.BIN.
+Evidence: All six requested gates and 179 tests passed; all 92 new spans match. Runtime was not run.
+Next: Review Prompt #11 record-value candidates and the next clean shared routines.
