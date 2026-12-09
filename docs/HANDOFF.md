@@ -2,9 +2,9 @@
 
 Assembly Matching + Integrated Code Mapping is active in this authoritative checkout. Use config/local.paths.json for read-only reference inputs. Preserve MSCDM.BIN, MSCDS.BIN, transfer_vdp_data, the blocked COM_50 renderer family, locked COM_10 families, preserved frame-transfer variants, and generic allocators and mailboxes.
 
-The pilot and 2942 assembly units cover 2943 spans / 272,186 bytes using 375 sources. The latest ten shared sources add 52 spans / 3,676 bytes. Every copy has a complete decoded CFG with consistent mapped entries and a mapped direct caller. Scene-grid and record data flow support inferred game authorship. See [matching evidence](MATCHING.md).
+The pilot and 2989 assembly units cover 2990 spans / 275,426 bytes using 385 sources. The latest ten shared sources add 47 spans / 3,240 bytes. Every copy has a complete decoded CFG with consistent mapped entries and a mapped direct caller. Scene-grid and record data flow support inferred game authorship. See [matching evidence](MATCHING.md).
 
-The initial static gate reproduced the 190,429,184-byte ISO, SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 d16f6131a65a654ca1aca1ba2ba628e8116815bd942b2ddcf289e98d2920789b. Runtime was not run. All six requested gates passed, including 186 tests. The full-rebuilt queue has 18,556 entries, 4,392 closed identities and no active claims.
+The initial static gate reproduced the 190,429,184-byte ISO, SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 1c15df88ca4509d104f9070d83260fb30eb5674ce98231667be7d5cf59e300ac. Runtime was not run. All six requested gates passed, including 186 tests. The full-rebuilt queue has 18,509 entries, 4,439 closed identities and no active claims.
 
 The queue supports atomic JSON batch claims and closures; see [workflow](WORKFLOW.md). MATCH closure validates the current manifest and static receipt before the derived queue is rebuilt. Record, grid and output-buffer bounds remain unproven. The target action display has a labeled internal entry at +0x6D7E, with both incoming branches mapped in every copy. The display-frame transfer helper and its COM_50 variant remain preserved. COM_42/43/44/53/54/74 [0x6170,0x61EA) is also a protected renderer-family variant.
 
