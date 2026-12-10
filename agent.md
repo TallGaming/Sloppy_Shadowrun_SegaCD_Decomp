@@ -8,16 +8,28 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-6197 accepted spans cover 470,322 bytes from 1196 source files. The latest cycle added 20 game routines, 33 spans and 712 bytes. All six requested gates passed, including 194 tests. The ISO SHA-256 is `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Runtime was not run. Doctor reports missing pinned Git Perl and a Python version warning; see [status](docs/STATUS.md).
+6209 accepted spans cover 470,490 bytes from 1198 source files. The latest cycle added 2 game routines, 12 spans and 168 bytes. All six requested gates passed, including 194 tests. The ISO SHA-256 is `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Runtime was not run. Doctor reports missing pinned Git Perl and a Python version warning; see [status](docs/STATUS.md).
 
-The strict game-code map covers 1,603,072 bytes; 470,208 matched code bytes are 29.33% of that total. The cataloged-body overlap is 467,512 / 1,355,508 bytes. The 121,970 unique source bytes are 37.15% of the reference estimate.
+The strict game-code map covers 1,603,072 bytes; 470,376 matched code bytes are 29.34% of that total. The cataloged-body overlap is 467,680 / 1,355,508 bytes. The 121,998 unique source bytes are 37.16% of the reference estimate.
 
-The full-rebuilt queue has 15,302 entries, 7,646 closed identities and no active claims. Candidate instances do not establish the game-authored denominator. Batch closure checks the current manifest and static receipt before the derived queue is rebuilt.
+The full-rebuilt queue has 15,290 entries, 7,658 closed identities and no active claims. Candidate instances do not establish the game-authored denominator. Batch closure checks the current manifest and static receipt before the derived queue is rebuilt.
 
 ## Verified functions since the pilot
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_42.P +0x77E4 | 14 | [queue_record_status_code_9103_com42_77e4](src/shared/queue_record_status_code_9103_com42_77e4.s) |
+| main 68000 | COM_43.P +0x77E4 | 14 | [queue_record_status_code_9103_com42_77e4](src/shared/queue_record_status_code_9103_com42_77e4.s) |
+| main 68000 | COM_44.P +0x77E4 | 14 | [queue_record_status_code_9103_com42_77e4](src/shared/queue_record_status_code_9103_com42_77e4.s) |
+| main 68000 | COM_53.P +0x77E4 | 14 | [queue_record_status_code_9103_com42_77e4](src/shared/queue_record_status_code_9103_com42_77e4.s) |
+| main 68000 | COM_54.P +0x77E4 | 14 | [queue_record_status_code_9103_com42_77e4](src/shared/queue_record_status_code_9103_com42_77e4.s) |
+| main 68000 | COM_74.P +0x77E4 | 14 | [queue_record_status_code_9103_com42_77e4](src/shared/queue_record_status_code_9103_com42_77e4.s) |
+| main 68000 | COM_42.P +0x77F2 | 14 | [queue_record_status_code_9203_com42_77f2](src/shared/queue_record_status_code_9203_com42_77f2.s) |
+| main 68000 | COM_43.P +0x77F2 | 14 | [queue_record_status_code_9203_com42_77f2](src/shared/queue_record_status_code_9203_com42_77f2.s) |
+| main 68000 | COM_44.P +0x77F2 | 14 | [queue_record_status_code_9203_com42_77f2](src/shared/queue_record_status_code_9203_com42_77f2.s) |
+| main 68000 | COM_53.P +0x77F2 | 14 | [queue_record_status_code_9203_com42_77f2](src/shared/queue_record_status_code_9203_com42_77f2.s) |
+| main 68000 | COM_54.P +0x77F2 | 14 | [queue_record_status_code_9203_com42_77f2](src/shared/queue_record_status_code_9203_com42_77f2.s) |
+| main 68000 | COM_74.P +0x77F2 | 14 | [queue_record_status_code_9203_com42_77f2](src/shared/queue_record_status_code_9203_com42_77f2.s) |
 | main 68000 | COM_71.P +0xA7BC | 40 | [com_71_sum_record_attribute_table_pair_a7bc](src/units/com_71_sum_record_attribute_table_pair_a7bc.asm) |
 | main 68000 | COM_73.P +0xA946 | 40 | [com_73_sum_record_attribute_table_pair_a946](src/units/com_73_sum_record_attribute_table_pair_a946.asm) |
 | main 68000 | COM_68.P +0x1C04 | 24 | [com_68_select_scene_display_slot_1c04](src/units/com_68_select_scene_display_slot_1c04.asm) |

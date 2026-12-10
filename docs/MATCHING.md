@@ -2364,3 +2364,17 @@ The option preambles tail-branch to matched selected-record option code in every
 - `queue_second_record_option_preamble_com42_6872`: COM_42.P [0x6872,0x687E), COM_43.P [0x6872,0x687E), COM_44.P [0x6872,0x687E), COM_53.P [0x6872,0x687E), COM_54.P [0x6872,0x687E), COM_74.P [0x6872,0x687E); 12 bytes × 6; canonical SHA-256 `a0254632d1d94dfb52faecce8ebf85463e1629a2ac757f60daaa927208a3cecc`. Source `src/shared/queue_second_record_option_preamble_com42_6872.s`.
 
 Record, table and output-buffer bounds remain unproven. Referenced helpers and tables remain separate.
+
+
+## Shared selected-record status codes — 2026-12-10
+
+The 2 bodies have 12 exact occurrences / 168 bytes across 46 inventory-verified executable files. Neither protected vendor module has a hit. No occurrence overlaps an earlier manifest span, another selected body, or a documented unresolved blocker. Each occurrence has a complete decoded CFG, consistent mapped entries and an external mapped direct caller. No unclassified direct-call encoding in an unknown region targets any byte of these bodies. Direct relative control targets resolve to mapped instructions. Selected-record pool, grid and panel data flow supports inferred game authorship. Supplier attribution and runtime remain unverified.
+
+Each unit has one mapped entry and six exact occurrences. In each image, mapped direct callers lie in the mapped +$73B4 game function, which reads the matched selected-record pointer. The queue helper remains separate. Referenced helpers and tables remain outside these spans. Pinned vasm 1.9a (`-Fbin -m68000 -no-opt`) reproduced every occurrence. The static gate verified 6209 spans / 470,490 authored bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt SHA-256 `483785e9860209efb90c3974dc734161e3c9b0977256ad7adcfc3b65dc2d7a0b`. All 12 claims closed MATCH. All six requested gates passed, including 194 tests.
+
+Every selected-record context path was verified for all six images.
+
+- `queue_record_status_code_9103_com42_77e4`: COM_42.P [0x77E4,0x77F2), COM_43.P [0x77E4,0x77F2), COM_44.P [0x77E4,0x77F2), COM_53.P [0x77E4,0x77F2), COM_54.P [0x77E4,0x77F2), COM_74.P [0x77E4,0x77F2); 14 bytes × 6; canonical SHA-256 `146b9308f94bf6e6a3a4232c72596426de591a48b5a438aaad95e4c29507ec05`. Source `src/shared/queue_record_status_code_9103_com42_77e4.s`.
+- `queue_record_status_code_9203_com42_77f2`: COM_42.P [0x77F2,0x7800), COM_43.P [0x77F2,0x7800), COM_44.P [0x77F2,0x7800), COM_53.P [0x77F2,0x7800), COM_54.P [0x77F2,0x7800), COM_74.P [0x77F2,0x7800); 14 bytes × 6; canonical SHA-256 `fb479cd8af574120117e115333b6dec5df9830dee78372cf2f79c96bb167de64`. Source `src/shared/queue_record_status_code_9203_com42_77f2.s`.
+
+Record, table and output-buffer bounds remain unproven. Referenced helpers and tables remain separate.
