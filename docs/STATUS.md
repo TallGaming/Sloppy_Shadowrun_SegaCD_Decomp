@@ -6,12 +6,12 @@ Assembly Matching + Integrated Code Mapping is active. Preserve MSCDM.BIN, MSCDS
 
 - Python 3.12.16, capstone 5.0.7 and pywinpty 3.1.2. Doctor verified the reference inputs and BIOS; pinned Git Perl is missing.
 - The baseline verified four files, 92,983 ISO sectors and 450 trailing zero sectors. Raw-disc provenance is unresolved.
-- The pilot and 3707 assembly units match their reference bytes.
-- The static gate verified 190,429,184 ISO bytes and 190,101,208 non-target bytes. ISO SHA-256: ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2.
-- **3708 total** accepted spans; total authored coverage is 327,976 bytes from 438 source files. The latest cycle added 10 shared routines, 329 spans and 26,714 bytes.
-- The census records 21,479 cataloged entries and 3,320 exact-body groups. The game-authored denominator remains unknown. The full-rebuilt queue has 17,791 entries, 5,157 closed identities and no active claims.
-- Strict mapped game code is 1,603,072 bytes. The 327,862 matched code bytes are 20.45% of that map; typed pilot data is excluded from this ratio.
-- The hash-bound resolver records 1,281 callback targets and 1,318 possible edges. It rejects 83 candidate edges and keeps all 43 scheduler sites unresolved. The map has 24,134 game entry identities.
+- The pilot and 4206 assembly units match their reference bytes.
+- The static gate verified 190,429,184 ISO bytes and 190,079,494 non-target bytes. ISO SHA-256: ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2.
+- **4207 total** accepted spans; total authored coverage is 349,690 bytes from 453 source files. The latest cycle added 15 shared routines, 499 spans and 21,714 bytes.
+- The census records 21,479 cataloged entries and 3,320 exact-body groups. The game-authored denominator remains unknown. The full-rebuilt queue has 17,292 entries, 5,656 closed identities and no active claims.
+- Strict mapped game code is 1,603,072 bytes. The 349,576 matched code bytes are 21.81% of that map; typed pilot data is excluded from this ratio.
+- The hash-bound resolver records 1,281 callback targets and 1,318 possible edges. It rejects 83 candidate edges and keeps all 43 scheduler sites unresolved.
 - All six requested verification gates passed, including 194 tests. The queue was rebuilt in full.
 
 ## Warnings and open work
