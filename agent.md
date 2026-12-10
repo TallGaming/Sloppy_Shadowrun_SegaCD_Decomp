@@ -8,16 +8,37 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-Marathon Cycle 1 of 24: Phase 1 added 8 routines, 103 spans and 45430 bytes. The pilot and 6311 assembly units cover 6312 spans and 515920 bytes from 1206 sources. All six gates passed, including 211 tests. The static ISO SHA-256 is `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Runtime was not run.
+Marathon Cycle 2 of 24: Phase 1 added 10 routines, 21 spans and 10734 bytes. Cycles 1–2 added 18 sources, 124 spans and 56164 bytes. The pilot and 6332 assembly units cover 6333 spans and 526654 bytes from 1216 sources. All six gates and 211 tests passed. Static ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Runtime was not run.
 
-Strict mapped game code is 515806 / 1603072 bytes (32.18%). Cataloged-body overlap is 513110 / 1355508 bytes (37.85%). Unique source coverage is 126202 / 328340 bytes (38.44%).
+Strict mapped game code is 526540 / 1603072 bytes (32.85%). Cataloged-body overlap is 523844 / 1355508 (38.65%). Unique source coverage is 131202 / 328340 bytes (39.96%).
 
-The full queue has 15187 entries, 7760 closed identities and no active claims. Track D has 552 unreviewed instances and 173 instances blocked by enrolled envelopes. Candidate counts do not establish game authorship. Continue Phase 1.
+The full queue has 15166 entries, 7781 closed identities and no active claims. Track D has 531 unreviewed instances and 173 instances blocked by enrolled envelopes. Candidate counts do not establish game authorship. Continue Phase 1.
 
 ## Verified functions since the pilot
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_42.P +0x4F54 | 544 | [run_record_action_sequence_com42](src/shared/run_record_action_sequence_com42.s) |
+| main 68000 | COM_43.P +0x4F54 | 544 | [run_record_action_sequence_com42](src/shared/run_record_action_sequence_com42.s) |
+| main 68000 | COM_44.P +0x4F54 | 544 | [run_record_action_sequence_com42](src/shared/run_record_action_sequence_com42.s) |
+| main 68000 | COM_53.P +0x4F54 | 544 | [run_record_action_sequence_com53](src/shared/run_record_action_sequence_com53.s) |
+| main 68000 | COM_54.P +0x4F54 | 544 | [run_record_action_sequence_com53](src/shared/run_record_action_sequence_com53.s) |
+| main 68000 | COM_74.P +0x4F54 | 544 | [run_record_action_sequence_com53](src/shared/run_record_action_sequence_com53.s) |
+| main 68000 | COM_42.P +0xA95E | 448 | [step_scene_target_fast_com42](src/shared/step_scene_target_fast_com42.s) |
+| main 68000 | COM_43.P +0xA95E | 448 | [step_scene_target_fast_com42](src/shared/step_scene_target_fast_com42.s) |
+| main 68000 | COM_44.P +0xA95E | 448 | [step_scene_target_fast_com42](src/shared/step_scene_target_fast_com42.s) |
+| main 68000 | COM_53.P +0xAACE | 448 | [step_scene_target_fast_com53](src/shared/step_scene_target_fast_com53.s) |
+| main 68000 | COM_54.P +0xAACE | 448 | [step_scene_target_fast_com53](src/shared/step_scene_target_fast_com53.s) |
+| main 68000 | COM_74.P +0xAACE | 448 | [step_scene_target_fast_com53](src/shared/step_scene_target_fast_com53.s) |
+| main 68000 | COM_23.P +0x9744 | 622 | [step_record_grid_task_com23](src/shared/step_record_grid_task_com23.s) |
+| main 68000 | COM_24.P +0x9744 | 622 | [step_record_grid_task_com23](src/shared/step_record_grid_task_com23.s) |
+| main 68000 | COM_23.P +0x4AB8 | 582 | [run_record_action_sequence_com23](src/shared/run_record_action_sequence_com23.s) |
+| main 68000 | COM_24.P +0x4AB8 | 582 | [run_record_action_sequence_com23](src/shared/run_record_action_sequence_com23.s) |
+| main 68000 | COM_23.P +0x9AEA | 562 | [step_scene_target_com23](src/shared/step_scene_target_com23.s) |
+| main 68000 | COM_24.P +0x9AEA | 562 | [step_scene_target_com23](src/shared/step_scene_target_com23.s) |
+| main 68000 | COM_50.P +0x9950 | 482 | [com_50_step_grid_input_9950](src/units/com_50_step_grid_input_9950.asm) |
+| main 68000 | COM_50.P +0x9C8A | 460 | [com_50_step_grid_input_alt_9c8a](src/units/com_50_step_grid_input_alt_9c8a.asm) |
+| main 68000 | COM_50.P +0x44FA | 308 | [com_50_run_record_actions_44fa](src/units/com_50_run_record_actions_44fa.asm) |
 | main 68000 | COM_10.P +0x9900 | 482 | [step_grid_input](src/shared/step_grid_input.s) |
 | main 68000 | COM_11.P +0x9900 | 482 | [step_grid_input](src/shared/step_grid_input.s) |
 | main 68000 | COM_12.P +0x9900 | 482 | [step_grid_input](src/shared/step_grid_input.s) |

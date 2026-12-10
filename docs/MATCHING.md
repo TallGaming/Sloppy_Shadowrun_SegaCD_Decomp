@@ -2395,3 +2395,22 @@ Pinned vasm reproduced every code range. The static whole-disc gate passed, pres
 - `step_scene_target_com53`: COM_53.P [0xA87E,0xAAB0); entries 0xA87E, 0xA88E; 562 bytes × 3; SHA-256 `055db26a9e85c1d038cef59e00d59776a7e9a0f2ea746bc3e0ca1d6e7d06b18c`. Source `src/shared/step_scene_target_com53.s`.
 
 The prior SRUN_A.P +0x5966 blocker is resolved by Track D range and gap verification. All preserved helpers remain outside these sources.
+
+## Track D action and scene controllers — 2026-12-10 11:45 EST
+
+These 10 routines cover 21 image spans and 10734 code bytes. Each mapped entry, complete CFG, cross-range control edge, direct-call target set and canonical occurrence passed review. No vendor hit, protected-family shape, overlap or unclassified direct-call encoding in unknown regions was found. Selected-record action, grid-input and matched helper flows support inferred game authorship; supplier attribution and runtime remain unverified.
+
+Pinned vasm reproduced each span. The static whole-disc gate reproduced ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt SHA-256 `d13a5a6c8d40fac9fe152d466bece09ebfbae486d3721ff8a0aed599e7d5615d`. All 21 claims closed MATCH. GPT-6-based Codex was the session worker; exact model ID and effort were not exposed. Claim-to-close elapsed time was 421–422 seconds. All six gates and 211 tests passed.
+
+- `run_record_action_sequence_com42`: COM_42.P [0x4F54,0x5174); entries 0x4F54, 0x4F5C; 544 bytes × 3; SHA-256 `c30e0e96f5bcd7617bf6078efb493d43118a73afe8e0842d4158224db7272f31`. Source `src/shared/run_record_action_sequence_com42.s`.
+- `run_record_action_sequence_com53`: COM_53.P [0x4F54,0x5174); entries 0x4F54, 0x4F5C; 544 bytes × 3; SHA-256 `f3d5e5800b63739227665e4b2a58494e762a9eeb3b985d87bc33426130ff54c7`. Source `src/shared/run_record_action_sequence_com53.s`.
+- `step_scene_target_fast_com42`: COM_42.P [0xA95E,0xAB1E); entries 0xA95E, 0xA96E; 448 bytes × 3; SHA-256 `e11b3c7e6955b970e0d21a3c9ec9f13e448d92daa0021d4963da48e0c8147f36`. Source `src/shared/step_scene_target_fast_com42.s`.
+- `step_scene_target_fast_com53`: COM_53.P [0xAACE,0xAC8E); entries 0xAACE, 0xAADE; 448 bytes × 3; SHA-256 `4db30da2948c1b4a79cfd1f795b5a31186fa2932a99d424eb04173f253067fc5`. Source `src/shared/step_scene_target_fast_com53.s`.
+- `step_record_grid_task_com23`: COM_23.P [0x9744,0x99B2); entries 0x9744, 0x9754; 622 bytes × 2; SHA-256 `bd4d9009eff91a1cf2b5111d893dca1bf1a2c2e3c19ccd390039f5fbded7de41`. Source `src/shared/step_record_grid_task_com23.s`.
+- `run_record_action_sequence_com23`: COM_23.P [0x4AB8,0x4CFE); entries 0x4AB8, 0x4AC0; 582 bytes × 2; SHA-256 `0e471acaba846a8908c70fd2f3c050e2d8f75b8afbbee0cf7d1ca76c4175c213`. Source `src/shared/run_record_action_sequence_com23.s`.
+- `step_scene_target_com23`: COM_23.P [0x9AEA,0x9D1C); entries 0x9AEA, 0x9AFA; 562 bytes × 2; SHA-256 `3c1a334328ad89bcf3571e9adb628e7b19575817b19cc8627911f64cea460ca6`. Source `src/shared/step_scene_target_com23.s`.
+- `com_50_step_grid_input_9950`: COM_50.P [0x9950,0x9B32); entries 0x9950, 0x9960; 482 bytes × 1; SHA-256 `8efc968057a8b24ec38edf2c990f290278ff93b68e8c1600b71bda20dc7464aa`. Source `src/units/com_50_step_grid_input_9950.asm`.
+- `com_50_step_grid_input_alt_9c8a`: COM_50.P [0x9C8A,0x9E56); entries 0x9C8A, 0x9C9A; 460 bytes × 1; SHA-256 `4306e938b31b69e26a8139ddc62b42a1cb686671be4994ed60a5357d74fcef15`. Source `src/units/com_50_step_grid_input_alt_9c8a.asm`.
+- `com_50_run_record_actions_44fa`: COM_50.P [0x44FA,0x462E); entries 0x44FA, 0x4502, 0x460E; 308 bytes × 1; SHA-256 `5d49a67ec5113e5c488424f96b8b0d3b66eaf49e4a10ebe12f1762d45ffc5bfc`. Source `src/units/com_50_run_record_actions_44fa.asm`.
+
+All referenced helper bodies, data and previously matched assembly remain separate.
