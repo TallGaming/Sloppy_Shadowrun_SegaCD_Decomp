@@ -8,16 +8,25 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-Marathon Cycle 3 of 24: Phase 1 added 10 routines, 93 spans and 10578 bytes. Cycles 1–3 added 28 sources, 217 spans and 66742 bytes, including 7 disjoint-range units. The pilot and 6425 assembly units cover 6426 spans and 537232 bytes from 1226 sources. All six gates and 211 tests passed. Static ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Runtime was not run.
+Marathon Cycle 4 of 24: Phase 1 added 7 routines, 9 spans and 680 bytes. Cycles 1–4 added 35 sources, 226 spans and 67422 bytes, including 9 disjoint-range units. The pilot and 6434 assembly units cover 6435 spans and 537912 bytes from 1233 sources. All six gates and 211 tests passed. Static ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Runtime was not run.
 
-Strict mapped game code is 537118 / 1603072 bytes (33.51%). Cataloged-body overlap is 534422 / 1355508 (39.43%). Unique source coverage is 132688 / 328340 bytes (40.41%).
+Strict mapped game code is 537798 / 1603072 bytes (33.55%). Cataloged-body overlap is 535102 / 1355508 (39.48%). Unique source coverage is 133244 / 328340 bytes (40.58%).
 
-The full queue has 15073 entries, 7874 closed identities and no active claims. Track D has 438 unreviewed instances and 173 instances blocked by enrolled envelopes. Candidate counts do not establish game authorship. Continue Phase 1.
+The full queue has 15064 entries, 7883 closed identities and no active claims. Track D has 429 unreviewed instances and 173 instances blocked by enrolled envelopes. Candidate counts do not establish game authorship. Continue Phase 1.
 
 ## Verified functions since the pilot
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_23.P +0x80CA | 72 | [initialize_scene_history_com23](src/shared/initialize_scene_history_com23.s) |
+| main 68000 | COM_24.P +0x80CA | 72 | [initialize_scene_history_com23](src/shared/initialize_scene_history_com23.s) |
+| main 68000 | COM_50.P +0xA2B6 | 114 | [com_50_setup_record_grid_display_a2b6](src/units/com_50_setup_record_grid_display_a2b6.asm) |
+| main 68000 | COM_50.P +0xA030 | 104 | [com_50_setup_record_grid_display_alt_a030](src/units/com_50_setup_record_grid_display_alt_a030.asm) |
+| main 68000 | COM_23.P +0x742C | 52 | [copy_record_status_entry_com23](src/shared/copy_record_status_entry_com23.s) |
+| main 68000 | COM_24.P +0x742C | 52 | [copy_record_status_entry_com23](src/shared/copy_record_status_entry_com23.s) |
+| main 68000 | COM_50.P +0x4DA8 | 72 | [com_50_advance_record_motion_4da8](src/units/com_50_advance_record_motion_4da8.asm) |
+| main 68000 | COM_68.P +0x506A | 72 | [com_68_advance_record_motion_506a](src/units/com_68_advance_record_motion_506a.asm) |
+| main 68000 | COM_68.P +0x4634 | 70 | [com_68_update_selected_record_cell_4634](src/units/com_68_update_selected_record_cell_4634.asm) |
 | main 68000 | COM_10.P +0xA266 | 114 | [setup_record_grid_display](src/shared/setup_record_grid_display.s) |
 | main 68000 | COM_11.P +0xA266 | 114 | [setup_record_grid_display](src/shared/setup_record_grid_display.s) |
 | main 68000 | COM_12.P +0xA266 | 114 | [setup_record_grid_display](src/shared/setup_record_grid_display.s) |

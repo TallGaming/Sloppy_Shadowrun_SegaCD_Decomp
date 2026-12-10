@@ -44981,6 +44981,69 @@
       "file": "COM_74.P",
       "start": "0x7842",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x8122",
+      "evidence": "src/shared/initialize_scene_history_com23.s",
+      "file": "COM_23.P",
+      "start": "0x80ca",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x8122",
+      "evidence": "src/shared/initialize_scene_history_com23.s",
+      "file": "COM_24.P",
+      "start": "0x80ca",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0xa328",
+      "evidence": "src/units/com_50_setup_record_grid_display_a2b6.asm",
+      "file": "COM_50.P",
+      "start": "0xa2b6",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0xa098",
+      "evidence": "src/units/com_50_setup_record_grid_display_alt_a030.asm",
+      "file": "COM_50.P",
+      "start": "0xa030",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x7460",
+      "evidence": "src/shared/copy_record_status_entry_com23.s",
+      "file": "COM_23.P",
+      "start": "0x742c",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x7460",
+      "evidence": "src/shared/copy_record_status_entry_com23.s",
+      "file": "COM_24.P",
+      "start": "0x742c",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x4df0",
+      "evidence": "src/units/com_50_advance_record_motion_4da8.asm",
+      "file": "COM_50.P",
+      "start": "0x4da8",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x50b2",
+      "evidence": "src/units/com_68_advance_record_motion_506a.asm",
+      "file": "COM_68.P",
+      "start": "0x506a",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x467a",
+      "evidence": "src/units/com_68_update_selected_record_cell_4634.asm",
+      "file": "COM_68.P",
+      "start": "0x4634",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -45544,8 +45607,8 @@
       "files": 44,
       "function_entries": 21479,
       "merged_existing_candidates": 792,
-      "new_queue_candidates": 14116,
-      "skipped_accepted_overlap": 6571
+      "new_queue_candidates": 14107,
+      "skipped_accepted_overlap": 6580
     },
     "indexed_dispatch_sites": [],
     "new_gap_candidates": 9,
@@ -129278,6 +129341,10 @@
             29646
           ],
           [
+            29740,
+            29792
+          ],
+          [
             30280,
             30320
           ],
@@ -133654,84 +133721,6 @@
     },
     {
       "evidence": [
-        "Ghidra function span [0x742C,0x7460); incoming XREFs=2; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "COM_23.P",
-      "first_instruction": "lea.l",
-      "ghidra": {
-        "file_end": "0x7460",
-        "function_name": "FUN_00ff742c",
-        "incoming_xref_count": 2,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0x742C",
-      "ownership": "unknown",
-      "priority": 60,
-      "track_d": {
-        "cross_range_edges": [],
-        "eligibility": "PROVENANCE_REVIEW_REQUIRED",
-        "enrolled_envelope_overlaps": [],
-        "entries": [
-          {
-            "callback_edge_ids": [],
-            "evidence": [
-              "schema-2 Ghidra entry; strict M68000 body decode",
-              "decoded calls at file offsets [30134, 30164]"
-            ],
-            "incoming": [
-              {
-                "kind": "call",
-                "source": 30134
-              },
-              {
-                "kind": "call",
-                "source": 30164
-              }
-            ],
-            "kinds": [
-              "function"
-            ],
-            "offset": 29740,
-            "primary": true
-          },
-          {
-            "callback_edge_ids": [],
-            "evidence": [
-              "decoded branch from other catalog body: [29738]",
-              "decoded incoming branch(es) [29738]",
-              "decoded incoming branch from another unit at file+0x742A"
-            ],
-            "incoming": [
-              {
-                "kind": "branch",
-                "source": 29738
-              }
-            ],
-            "kinds": [
-              "branch_in"
-            ],
-            "offset": 29750,
-            "primary": false
-          }
-        ],
-        "image_sha256": "079c3813e5dd98c6fc132df20857d87b1ccb411629134c730f630bfece94514d",
-        "length": 52,
-        "primary_entry": 29740,
-        "ranges": [
-          {
-            "end_exclusive": 29792,
-            "sha256": "b02766e26abe9a2384f6999dc1a1cd360f52fa0dc7d49e074c79326f25a3d59d",
-            "start": 29740
-          }
-        ],
-        "sha256": "b02766e26abe9a2384f6999dc1a1cd360f52fa0dc7d49e074c79326f25a3d59d",
-        "status": "COMPLETE_STATIC_CFG; provenance requires review"
-      }
-    },
-    {
-      "evidence": [
         "Ghidra function span [0x7488,0x749E); incoming XREFs=1; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
       ],
       "file": "COM_23.P",
@@ -134108,76 +134097,6 @@
           }
         ],
         "sha256": "3f27d0bb7db7be5f8fe7f8ecbe0e0a3dade47ad6218651c086113340471719f8",
-        "status": "COMPLETE_STATIC_CFG; provenance requires review"
-      }
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0x80CA,0x8122); incoming XREFs=2; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "COM_23.P",
-      "first_instruction": "clr.w",
-      "ghidra": {
-        "file_end": "0x8122",
-        "function_name": "FUN_00ff80ca",
-        "incoming_xref_count": 2,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0x80CA",
-      "ownership": "unknown",
-      "priority": 60,
-      "track_d": {
-        "cross_range_edges": [
-          {
-            "kind": "branch",
-            "source": 32988,
-            "target": 33008
-          }
-        ],
-        "eligibility": "PROVENANCE_REVIEW_REQUIRED",
-        "enrolled_envelope_overlaps": [],
-        "entries": [
-          {
-            "callback_edge_ids": [],
-            "evidence": [
-              "schema-2 Ghidra entry; strict M68000 body decode",
-              "decoded calls at file offsets [32236, 32370]"
-            ],
-            "incoming": [
-              {
-                "kind": "call",
-                "source": 32236
-              },
-              {
-                "kind": "call",
-                "source": 32370
-              }
-            ],
-            "kinds": [
-              "function"
-            ],
-            "offset": 32970,
-            "primary": true
-          }
-        ],
-        "image_sha256": "079c3813e5dd98c6fc132df20857d87b1ccb411629134c730f630bfece94514d",
-        "length": 72,
-        "primary_entry": 32970,
-        "ranges": [
-          {
-            "end_exclusive": 32992,
-            "sha256": "1e4ce1c5f207794476fa0eca323ccde7491b1ee54a6a8b9c34e15bdc73539ee1",
-            "start": 32970
-          },
-          {
-            "end_exclusive": 33058,
-            "sha256": "783c2ca79a53a10edfca070047e67609bcde86533424f2976ecc822f09e83e3a",
-            "start": 33008
-          }
-        ],
-        "sha256": "3fc0ba04970f63a3160c8e77008a2a4004c09dfe0b34fd3a698356ede6cf3148",
         "status": "COMPLETE_STATIC_CFG; provenance requires review"
       }
     },
@@ -137317,6 +137236,10 @@
           [
             29596,
             29646
+          ],
+          [
+            29740,
+            29792
           ],
           [
             30280,
@@ -141697,84 +141620,6 @@
     },
     {
       "evidence": [
-        "Ghidra function span [0x742C,0x7460); incoming XREFs=2; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "COM_24.P",
-      "first_instruction": "lea.l",
-      "ghidra": {
-        "file_end": "0x7460",
-        "function_name": "FUN_00ff742c",
-        "incoming_xref_count": 2,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0x742C",
-      "ownership": "unknown",
-      "priority": 60,
-      "track_d": {
-        "cross_range_edges": [],
-        "eligibility": "PROVENANCE_REVIEW_REQUIRED",
-        "enrolled_envelope_overlaps": [],
-        "entries": [
-          {
-            "callback_edge_ids": [],
-            "evidence": [
-              "schema-2 Ghidra entry; strict M68000 body decode",
-              "decoded calls at file offsets [30134, 30164]"
-            ],
-            "incoming": [
-              {
-                "kind": "call",
-                "source": 30134
-              },
-              {
-                "kind": "call",
-                "source": 30164
-              }
-            ],
-            "kinds": [
-              "function"
-            ],
-            "offset": 29740,
-            "primary": true
-          },
-          {
-            "callback_edge_ids": [],
-            "evidence": [
-              "decoded branch from other catalog body: [29738]",
-              "decoded incoming branch(es) [29738]",
-              "decoded incoming branch from another unit at file+0x742A"
-            ],
-            "incoming": [
-              {
-                "kind": "branch",
-                "source": 29738
-              }
-            ],
-            "kinds": [
-              "branch_in"
-            ],
-            "offset": 29750,
-            "primary": false
-          }
-        ],
-        "image_sha256": "079c3813e5dd98c6fc132df20857d87b1ccb411629134c730f630bfece94514d",
-        "length": 52,
-        "primary_entry": 29740,
-        "ranges": [
-          {
-            "end_exclusive": 29792,
-            "sha256": "b02766e26abe9a2384f6999dc1a1cd360f52fa0dc7d49e074c79326f25a3d59d",
-            "start": 29740
-          }
-        ],
-        "sha256": "b02766e26abe9a2384f6999dc1a1cd360f52fa0dc7d49e074c79326f25a3d59d",
-        "status": "COMPLETE_STATIC_CFG; provenance requires review"
-      }
-    },
-    {
-      "evidence": [
         "Ghidra function span [0x7488,0x749E); incoming XREFs=1; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
       ],
       "file": "COM_24.P",
@@ -142157,76 +142002,6 @@
           }
         ],
         "sha256": "3f27d0bb7db7be5f8fe7f8ecbe0e0a3dade47ad6218651c086113340471719f8",
-        "status": "COMPLETE_STATIC_CFG; provenance requires review"
-      }
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0x80CA,0x8122); incoming XREFs=2; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "COM_24.P",
-      "first_instruction": "clr.w",
-      "ghidra": {
-        "file_end": "0x8122",
-        "function_name": "FUN_00ff80ca",
-        "incoming_xref_count": 2,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0x80CA",
-      "ownership": "unknown",
-      "priority": 60,
-      "track_d": {
-        "cross_range_edges": [
-          {
-            "kind": "branch",
-            "source": 32988,
-            "target": 33008
-          }
-        ],
-        "eligibility": "PROVENANCE_REVIEW_REQUIRED",
-        "enrolled_envelope_overlaps": [],
-        "entries": [
-          {
-            "callback_edge_ids": [],
-            "evidence": [
-              "schema-2 Ghidra entry; strict M68000 body decode",
-              "decoded calls at file offsets [32236, 32370]"
-            ],
-            "incoming": [
-              {
-                "kind": "call",
-                "source": 32236
-              },
-              {
-                "kind": "call",
-                "source": 32370
-              }
-            ],
-            "kinds": [
-              "function"
-            ],
-            "offset": 32970,
-            "primary": true
-          }
-        ],
-        "image_sha256": "079c3813e5dd98c6fc132df20857d87b1ccb411629134c730f630bfece94514d",
-        "length": 72,
-        "primary_entry": 32970,
-        "ranges": [
-          {
-            "end_exclusive": 32992,
-            "sha256": "1e4ce1c5f207794476fa0eca323ccde7491b1ee54a6a8b9c34e15bdc73539ee1",
-            "start": 32970
-          },
-          {
-            "end_exclusive": 33058,
-            "sha256": "783c2ca79a53a10edfca070047e67609bcde86533424f2976ecc822f09e83e3a",
-            "start": 33008
-          }
-        ],
-        "sha256": "3fc0ba04970f63a3160c8e77008a2a4004c09dfe0b34fd3a698356ede6cf3148",
         "status": "COMPLETE_STATIC_CFG; provenance requires review"
       }
     },
@@ -247439,6 +247214,10 @@
             19758
           ],
           [
+            19880,
+            19952
+          ],
+          [
             19952,
             20006
           ],
@@ -248000,6 +247779,10 @@
             19758
           ],
           [
+            19880,
+            19952
+          ],
+          [
             19952,
             20006
           ],
@@ -248475,6 +248258,10 @@
           [
             19632,
             19758
+          ],
+          [
+            19880,
+            19952
           ],
           [
             19952,
@@ -249986,79 +249773,6 @@
     },
     {
       "evidence": [
-        "Ghidra function span [0x4DA8,0x4DF0); incoming XREFs=2; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "COM_50.P",
-      "first_instruction": "movem.l",
-      "ghidra": {
-        "file_end": "0x4DF0",
-        "function_name": "FUN_00ff4da8",
-        "incoming_xref_count": 2,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0x4DA8",
-      "ownership": "unknown",
-      "priority": 60,
-      "track_d": {
-        "cross_range_edges": [],
-        "eligibility": "PROVENANCE_REVIEW_REQUIRED",
-        "enrolled_envelope_overlaps": [],
-        "entries": [
-          {
-            "callback_edge_ids": [],
-            "evidence": [
-              "schema-2 Ghidra entry; strict M68000 body decode",
-              "incoming control flow from additional byte-exact maintained code"
-            ],
-            "incoming": [
-              {
-                "kind": "call",
-                "source": 19822
-              },
-              {
-                "kind": "call",
-                "source": 19866
-              }
-            ],
-            "kinds": [
-              "function"
-            ],
-            "offset": 19880,
-            "primary": true
-          },
-          {
-            "callback_edge_ids": [],
-            "evidence": [
-              "literal code-PC store at [19934]; resume role is inference; target is a strict instruction start",
-              "decoded incoming branch(es) [19942]",
-              "code-PC store; coroutine role is inference"
-            ],
-            "incoming": [],
-            "kinds": [
-              "resume_point"
-            ],
-            "offset": 19896,
-            "primary": false
-          }
-        ],
-        "image_sha256": "3831640761cff7e2593992c4d5684bc6b423fdeeb648450f21bbc52b0aa2599b",
-        "length": 72,
-        "primary_entry": 19880,
-        "ranges": [
-          {
-            "end_exclusive": 19952,
-            "sha256": "5761655673623e70f514cd1f7036a09cbda30f9711c2a4670eaf1b4b62342cda",
-            "start": 19880
-          }
-        ],
-        "sha256": "5761655673623e70f514cd1f7036a09cbda30f9711c2a4670eaf1b4b62342cda",
-        "status": "COMPLETE_STATIC_CFG; provenance requires review"
-      }
-    },
-    {
-      "evidence": [
         "Ghidra function span [0x4EA4,0x4EBA); incoming XREFs=6; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
       ],
       "file": "COM_50.P",
@@ -250673,12 +250387,20 @@
             40780
           ],
           [
+            41008,
+            41112
+          ],
+          [
             41112,
             41142
           ],
           [
             41148,
             41176
+          ],
+          [
+            41654,
+            41768
           ],
           [
             41846,
@@ -251120,12 +250842,20 @@
             40780
           ],
           [
+            41008,
+            41112
+          ],
+          [
             41112,
             41142
           ],
           [
             41148,
             41176
+          ],
+          [
+            41654,
+            41768
           ],
           [
             41846,
@@ -253086,80 +252816,6 @@
     },
     {
       "evidence": [
-        "Ghidra function span [0xA030,0xA098); incoming XREFs=2; switch/jump-table reach=yes; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "COM_50.P",
-      "first_instruction": "lea.l",
-      "ghidra": {
-        "file_end": "0xA098",
-        "function_name": "FUN_00ffa030",
-        "incoming_xref_count": 2,
-        "reached_via_switch_or_jump_table": true,
-        "switch_or_jump_table_evidence": [
-          "pointer_table_file_offset=0xA018",
-          "pointer_table_file_offset=0xA020"
-        ]
-      },
-      "kind": "ghidra_function",
-      "offset": "0xA030",
-      "ownership": "unknown",
-      "priority": 60,
-      "track_d": {
-        "cross_range_edges": [],
-        "eligibility": "PROVENANCE_REVIEW_REQUIRED",
-        "enrolled_envelope_overlaps": [],
-        "entries": [
-          {
-            "callback_edge_ids": [],
-            "evidence": [
-              "schema-2 Ghidra entry; strict M68000 body decode",
-              "literal runtime pointer at file+0xA018; consumer not implied",
-              "literal runtime pointer at file+0xA020; consumer not implied",
-              "catalog literal pointer root (consumer still requires review)"
-            ],
-            "incoming": [],
-            "kinds": [
-              "function"
-            ],
-            "offset": 41008,
-            "primary": true
-          },
-          {
-            "callback_edge_ids": [],
-            "evidence": [
-              "decoded branch from other catalog body: [41422]",
-              "decoded incoming branch(es) [41422]",
-              "decoded incoming branch from another unit at file+0xA1CE"
-            ],
-            "incoming": [
-              {
-                "kind": "branch",
-                "source": 41422
-              }
-            ],
-            "kinds": [
-              "branch_in"
-            ],
-            "offset": 41054,
-            "primary": false
-          }
-        ],
-        "image_sha256": "3831640761cff7e2593992c4d5684bc6b423fdeeb648450f21bbc52b0aa2599b",
-        "length": 104,
-        "primary_entry": 41008,
-        "ranges": [
-          {
-            "end_exclusive": 41112,
-            "sha256": "c38a6a41b4f49feb9f0c1ef22e501392199ee3c7fd9e3a342be1c7cb9ead6742",
-            "start": 41008
-          }
-        ],
-        "sha256": "c38a6a41b4f49feb9f0c1ef22e501392199ee3c7fd9e3a342be1c7cb9ead6742",
-        "status": "COMPLETE_STATIC_CFG; provenance requires review"
-      }
-    },
-    {
-      "evidence": [
         "Ghidra function span [0xA1A0,0xA1D2); incoming XREFs=2; switch/jump-table reach=yes; heuristic discovery only, verify CFG boundary and ownership"
       ],
       "file": "COM_50.P",
@@ -253178,78 +252834,6 @@
       "offset": "0xA1A0",
       "ownership": "unknown",
       "priority": 60
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0xA2B6,0xA328); incoming XREFs=1; switch/jump-table reach=yes; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "COM_50.P",
-      "first_instruction": "lea.l",
-      "ghidra": {
-        "file_end": "0xA328",
-        "function_name": "FUN_00ffa2b6",
-        "incoming_xref_count": 1,
-        "reached_via_switch_or_jump_table": true,
-        "switch_or_jump_table_evidence": [
-          "pointer_table_file_offset=0xA028"
-        ]
-      },
-      "kind": "ghidra_function",
-      "offset": "0xA2B6",
-      "ownership": "unknown",
-      "priority": 60,
-      "track_d": {
-        "cross_range_edges": [],
-        "eligibility": "PROVENANCE_REVIEW_REQUIRED",
-        "enrolled_envelope_overlaps": [],
-        "entries": [
-          {
-            "callback_edge_ids": [],
-            "evidence": [
-              "schema-2 Ghidra entry; strict M68000 body decode",
-              "literal runtime pointer at file+0xA028; consumer not implied",
-              "catalog literal pointer root (consumer still requires review)"
-            ],
-            "incoming": [],
-            "kinds": [
-              "function"
-            ],
-            "offset": 41654,
-            "primary": true
-          },
-          {
-            "callback_edge_ids": [],
-            "evidence": [
-              "decoded branch from other catalog body: [41844]",
-              "decoded incoming branch(es) [41844]",
-              "decoded incoming branch from another unit at file+0xA374"
-            ],
-            "incoming": [
-              {
-                "kind": "branch",
-                "source": 41844
-              }
-            ],
-            "kinds": [
-              "branch_in"
-            ],
-            "offset": 41724,
-            "primary": false
-          }
-        ],
-        "image_sha256": "3831640761cff7e2593992c4d5684bc6b423fdeeb648450f21bbc52b0aa2599b",
-        "length": 114,
-        "primary_entry": 41654,
-        "ranges": [
-          {
-            "end_exclusive": 41768,
-            "sha256": "d6513af7d090bb842d6482ac64adb253b65c19a5cbed3277e71eb6d3ce920591",
-            "start": 41654
-          }
-        ],
-        "sha256": "d6513af7d090bb842d6482ac64adb253b65c19a5cbed3277e71eb6d3ce920591",
-        "status": "COMPLETE_STATIC_CFG; provenance requires review"
-      }
     },
     {
       "evidence": [
@@ -369455,6 +369039,10 @@
             17944
           ],
           [
+            17972,
+            18042
+          ],
+          [
             18042,
             18096
           ],
@@ -369477,6 +369065,10 @@
           [
             20214,
             20340
+          ],
+          [
+            20586,
+            20658
           ],
           [
             20658,
@@ -370032,6 +369624,10 @@
             17944
           ],
           [
+            17972,
+            18042
+          ],
+          [
             18042,
             18096
           ],
@@ -370054,6 +369650,10 @@
           [
             20214,
             20340
+          ],
+          [
+            20586,
+            20658
           ],
           [
             20658,
@@ -370517,6 +370117,10 @@
             17944
           ],
           [
+            17972,
+            18042
+          ],
+          [
             18042,
             18096
           ],
@@ -370539,6 +370143,10 @@
           [
             20214,
             20340
+          ],
+          [
+            20586,
+            20658
           ],
           [
             20658,
@@ -371831,113 +371439,6 @@
     },
     {
       "evidence": [
-        "Ghidra function span [0x4634,0x467A); incoming XREFs=0; switch/jump-table reach=yes; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "COM_68.P",
-      "first_instruction": "movem.l",
-      "ghidra": {
-        "file_end": "0x467A",
-        "function_name": "FUN_00ff4634",
-        "incoming_xref_count": 0,
-        "reached_via_switch_or_jump_table": true,
-        "switch_or_jump_table_evidence": [
-          "pointer_table_file_offset=0x44DA"
-        ]
-      },
-      "kind": "ghidra_function",
-      "offset": "0x4634",
-      "ownership": "unknown",
-      "priority": 60,
-      "track_d": {
-        "cross_range_edges": [],
-        "eligibility": "PROVENANCE_REVIEW_REQUIRED",
-        "enrolled_envelope_overlaps": [],
-        "entries": [
-          {
-            "callback_edge_ids": [],
-            "evidence": [
-              "schema-2 Ghidra entry; strict M68000 body decode",
-              "literal runtime pointer at file+0x44DA; consumer not implied",
-              "catalog literal pointer root (consumer still requires review)"
-            ],
-            "incoming": [],
-            "kinds": [
-              "function"
-            ],
-            "offset": 17972,
-            "primary": true
-          },
-          {
-            "callback_edge_ids": [],
-            "evidence": [
-              "decoded branch from other catalog body: [17112, 17124, 17142, 17154, 17200, 17212, 17230, 17242]",
-              "decoded incoming branch(es) [17112, 17124, 17142, 17154, 17200, 17212, 17230, 17242]",
-              "decoded incoming branch from another unit at file+0x42D8",
-              "decoded incoming branch from another unit at file+0x42E4",
-              "decoded incoming branch from another unit at file+0x42F6",
-              "decoded incoming branch from another unit at file+0x4302",
-              "decoded incoming branch from another unit at file+0x4330",
-              "decoded incoming branch from another unit at file+0x433C",
-              "decoded incoming branch from another unit at file+0x434E",
-              "decoded incoming branch from another unit at file+0x435A"
-            ],
-            "incoming": [
-              {
-                "kind": "branch",
-                "source": 17112
-              },
-              {
-                "kind": "branch",
-                "source": 17124
-              },
-              {
-                "kind": "branch",
-                "source": 17142
-              },
-              {
-                "kind": "branch",
-                "source": 17154
-              },
-              {
-                "kind": "branch",
-                "source": 17200
-              },
-              {
-                "kind": "branch",
-                "source": 17212
-              },
-              {
-                "kind": "branch",
-                "source": 17230
-              },
-              {
-                "kind": "branch",
-                "source": 17242
-              }
-            ],
-            "kinds": [
-              "branch_in"
-            ],
-            "offset": 18024,
-            "primary": false
-          }
-        ],
-        "image_sha256": "48e9be82791b0aeb3c4fbacaec57d8bdb09b0d8f6cf6b89d2ce8422559b1b0e0",
-        "length": 70,
-        "primary_entry": 17972,
-        "ranges": [
-          {
-            "end_exclusive": 18042,
-            "sha256": "5f78a34d2f95d09034def86086074a3fcba0c688a0be7a2c2a7644d89ea17bf6",
-            "start": 17972
-          }
-        ],
-        "sha256": "5f78a34d2f95d09034def86086074a3fcba0c688a0be7a2c2a7644d89ea17bf6",
-        "status": "COMPLETE_STATIC_CFG; provenance requires review"
-      }
-    },
-    {
-      "evidence": [
         "Ghidra function span [0x4702,0x474A); incoming XREFs=2; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
       ],
       "file": "COM_68.P",
@@ -372126,79 +371627,6 @@
       "offset": "0x4FF0",
       "ownership": "unknown",
       "priority": 60
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0x506A,0x50B2); incoming XREFs=2; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "COM_68.P",
-      "first_instruction": "movem.l",
-      "ghidra": {
-        "file_end": "0x50B2",
-        "function_name": "FUN_00ff506a",
-        "incoming_xref_count": 2,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0x506A",
-      "ownership": "unknown",
-      "priority": 60,
-      "track_d": {
-        "cross_range_edges": [],
-        "eligibility": "PROVENANCE_REVIEW_REQUIRED",
-        "enrolled_envelope_overlaps": [],
-        "entries": [
-          {
-            "callback_edge_ids": [],
-            "evidence": [
-              "schema-2 Ghidra entry; strict M68000 body decode",
-              "incoming control flow from additional byte-exact maintained code"
-            ],
-            "incoming": [
-              {
-                "kind": "call",
-                "source": 20528
-              },
-              {
-                "kind": "call",
-                "source": 20572
-              }
-            ],
-            "kinds": [
-              "function"
-            ],
-            "offset": 20586,
-            "primary": true
-          },
-          {
-            "callback_edge_ids": [],
-            "evidence": [
-              "literal code-PC store at [20640]; resume role is inference; target is a strict instruction start",
-              "decoded incoming branch(es) [20648]",
-              "code-PC store; coroutine role is inference"
-            ],
-            "incoming": [],
-            "kinds": [
-              "resume_point"
-            ],
-            "offset": 20602,
-            "primary": false
-          }
-        ],
-        "image_sha256": "48e9be82791b0aeb3c4fbacaec57d8bdb09b0d8f6cf6b89d2ce8422559b1b0e0",
-        "length": 72,
-        "primary_entry": 20586,
-        "ranges": [
-          {
-            "end_exclusive": 20658,
-            "sha256": "a6a46874d9c3e9393e15711801e27f41d271d3767ef6d0ae697cc82863b52480",
-            "start": 20586
-          }
-        ],
-        "sha256": "a6a46874d9c3e9393e15711801e27f41d271d3767ef6d0ae697cc82863b52480",
-        "status": "COMPLETE_STATIC_CFG; provenance requires review"
-      }
     },
     {
       "evidence": [

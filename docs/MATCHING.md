@@ -2433,3 +2433,19 @@ Pinned vasm reproduced each span. Six disjoint units in two source groups reserv
 - `copy_record_status_entry_com42`: COM_42.P [0x7842,0x7876); entries 0x7842, 0x784C; 52 bytes × 6; SHA-256 `00bfc9a88bd282d2a9208cdef30d83580f5022c563de7102e22ca5746698398c`. Source `src/shared/copy_record_status_entry_com42.s`.
 
 All referenced helper bodies, data and previously matched assembly remain separate.
+
+## Track D record and history helpers — 2026-12-10 12:24 EST
+
+These 7 routines cover 9 image spans and 680 code bytes. Each mapped entry, complete CFG, cross-range control edge, direct-call target set and canonical occurrence passed review. No vendor hit, protected-family shape, overlap, gap entry or unclassified direct-call encoding in unknown regions was found. Selected-record, grid, status, motion and matched scene-history data flows support inferred game authorship; supplier attribution and runtime remain unverified.
+
+Pinned vasm reproduced each span. Two disjoint history units reserve the 16-byte direction table between their code ranges; the static disc gate preserved that table. The gate reproduced ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt SHA-256 `610eaa8a60f2ee628c6753960746a7e8fec3c7eec671217e9b7cb48d2bb8ebd1`. All 9 claims closed MATCH. GPT-6-based Codex was the session worker; exact model ID and effort were not exposed. Claim-to-close elapsed time was 505–505 seconds. All six gates and 211 tests passed.
+
+- `initialize_scene_history_com23`: COM_23.P [0x80CA,0x80E0), [0x80F0,0x8122); entries 0x80CA; 72 bytes × 2; SHA-256 `3fc0ba04970f63a3160c8e77008a2a4004c09dfe0b34fd3a698356ede6cf3148`. Source `src/shared/initialize_scene_history_com23.s`.
+- `com_50_setup_record_grid_display_a2b6`: COM_50.P [0xA2B6,0xA328); entries 0xA2B6, 0xA2FC; 114 bytes × 1; SHA-256 `d6513af7d090bb842d6482ac64adb253b65c19a5cbed3277e71eb6d3ce920591`. Source `src/units/com_50_setup_record_grid_display_a2b6.asm`.
+- `com_50_setup_record_grid_display_alt_a030`: COM_50.P [0xA030,0xA098); entries 0xA030, 0xA05E; 104 bytes × 1; SHA-256 `c38a6a41b4f49feb9f0c1ef22e501392199ee3c7fd9e3a342be1c7cb9ead6742`. Source `src/units/com_50_setup_record_grid_display_alt_a030.asm`.
+- `copy_record_status_entry_com23`: COM_23.P [0x742C,0x7460); entries 0x742C, 0x7436; 52 bytes × 2; SHA-256 `b02766e26abe9a2384f6999dc1a1cd360f52fa0dc7d49e074c79326f25a3d59d`. Source `src/shared/copy_record_status_entry_com23.s`.
+- `com_50_advance_record_motion_4da8`: COM_50.P [0x4DA8,0x4DF0); entries 0x4DA8, 0x4DB8; 72 bytes × 1; SHA-256 `5761655673623e70f514cd1f7036a09cbda30f9711c2a4670eaf1b4b62342cda`. Source `src/units/com_50_advance_record_motion_4da8.asm`.
+- `com_68_advance_record_motion_506a`: COM_68.P [0x506A,0x50B2); entries 0x506A, 0x507A; 72 bytes × 1; SHA-256 `a6a46874d9c3e9393e15711801e27f41d271d3767ef6d0ae697cc82863b52480`. Source `src/units/com_68_advance_record_motion_506a.asm`.
+- `com_68_update_selected_record_cell_4634`: COM_68.P [0x4634,0x467A); entries 0x4634, 0x4668; 70 bytes × 1; SHA-256 `5f78a34d2f95d09034def86086074a3fcba0c688a0be7a2c2a7644d89ea17bf6`. Source `src/units/com_68_update_selected_record_cell_4634.asm`.
+
+All referenced helper bodies, data and previously matched assembly remain separate.
