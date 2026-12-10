@@ -8,20 +8,66 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-Marathon Cycle 4 of 16, Phase 1: 15 routines in 15 new sources, 84 spans and 2970 bytes. The pilot and 7033 assembly units cover 7034 spans and 571708 bytes from 1303 sources.
+Marathon Cycle 5 of 16, Phase 1: 15 routines in 15 new sources, 46 spans and 2360 bytes. The pilot and 7079 assembly units cover 7080 spans and 574068 bytes from 1318 sources.
 
-Cycles 1–4 added 32 routines, 31 new sources, 196 spans and 10928 bytes.
+Cycles 1–5 added 47 routines, 46 new sources, 242 spans and 13288 bytes.
 
-Strict mapped game code is 571594 / 1603072 bytes (35.66%). Cataloged-body overlap is 568898 / 1355508 (41.97%). Unique source coverage is 137590 / 328340 (41.90%).
+Strict mapped game code is 573954 / 1603072 bytes (35.80%). Cataloged-body overlap is 571258 / 1355508 (42.14%). Unique source coverage is 138270 / 328340 (42.11%).
 
-The full queue has 14465 entries and 8482 closed identities, with no active claims. Track D has 423 unreviewed instances and 173 blocked by enrolled envelopes.
+The full queue has 14419 entries and 8528 closed identities, with no active claims. Track D has 423 unreviewed instances and 173 blocked by enrolled envelopes.
 
-All six gates and 211 tests passed. Static ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt SHA-256 `3752cf3daa39498043c92fab58e4ac8338163f13b716a1c82373d0f4a403b084`. Runtime was not run.
+All six gates and 211 tests passed. Static ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt SHA-256 `6c978d63bd58c96a61b9f10f112bbd1aa5f4e309c859503a29a07e8c597e6cbd`. Runtime was not run.
 
 ## Verified functions since the pilot
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_10.P +0x2970 | 52 | [start_record_panel_task](src/shared/start_record_panel_task.s) |
+| main 68000 | COM_11.P +0x2970 | 52 | [start_record_panel_task](src/shared/start_record_panel_task.s) |
+| main 68000 | COM_12.P +0x2970 | 52 | [start_record_panel_task](src/shared/start_record_panel_task.s) |
+| main 68000 | COM_13.P +0x2970 | 52 | [start_record_panel_task](src/shared/start_record_panel_task.s) |
+| main 68000 | COM_14.P +0x2970 | 52 | [start_record_panel_task](src/shared/start_record_panel_task.s) |
+| main 68000 | COM_20.P +0x2970 | 52 | [start_record_panel_task](src/shared/start_record_panel_task.s) |
+| main 68000 | COM_21.P +0x2970 | 52 | [start_record_panel_task](src/shared/start_record_panel_task.s) |
+| main 68000 | COM_22.P +0x2970 | 52 | [start_record_panel_task](src/shared/start_record_panel_task.s) |
+| main 68000 | COM_30.P +0x2970 | 52 | [start_record_panel_task](src/shared/start_record_panel_task.s) |
+| main 68000 | COM_31.P +0x2970 | 52 | [start_record_panel_task](src/shared/start_record_panel_task.s) |
+| main 68000 | COM_32.P +0x2970 | 52 | [start_record_panel_task](src/shared/start_record_panel_task.s) |
+| main 68000 | COM_33.P +0x2970 | 52 | [start_record_panel_task](src/shared/start_record_panel_task.s) |
+| main 68000 | COM_34.P +0x2970 | 52 | [start_record_panel_task](src/shared/start_record_panel_task.s) |
+| main 68000 | COM_35.P +0x2970 | 52 | [start_record_panel_task](src/shared/start_record_panel_task.s) |
+| main 68000 | COM_40.P +0x2970 | 52 | [start_record_panel_task](src/shared/start_record_panel_task.s) |
+| main 68000 | COM_41.P +0x2970 | 52 | [start_record_panel_task](src/shared/start_record_panel_task.s) |
+| main 68000 | COM_51.P +0x2970 | 52 | [start_record_panel_task](src/shared/start_record_panel_task.s) |
+| main 68000 | COM_52.P +0x2970 | 52 | [start_record_panel_task](src/shared/start_record_panel_task.s) |
+| main 68000 | COM_60.P +0x2970 | 52 | [start_record_panel_task](src/shared/start_record_panel_task.s) |
+| main 68000 | COM_61.P +0x2970 | 52 | [start_record_panel_task](src/shared/start_record_panel_task.s) |
+| main 68000 | COM_62.P +0x2970 | 52 | [start_record_panel_task](src/shared/start_record_panel_task.s) |
+| main 68000 | COM_63.P +0x2970 | 52 | [start_record_panel_task](src/shared/start_record_panel_task.s) |
+| main 68000 | COM_64.P +0x2970 | 52 | [start_record_panel_task](src/shared/start_record_panel_task.s) |
+| main 68000 | COM_65.P +0x2970 | 52 | [start_record_panel_task](src/shared/start_record_panel_task.s) |
+| main 68000 | COM_66.P +0x2970 | 52 | [start_record_panel_task](src/shared/start_record_panel_task.s) |
+| main 68000 | COM_67.P +0x2970 | 52 | [start_record_panel_task](src/shared/start_record_panel_task.s) |
+| main 68000 | COM_70.P +0x2970 | 52 | [start_record_panel_task](src/shared/start_record_panel_task.s) |
+| main 68000 | COM_71.P +0x2970 | 52 | [start_record_panel_task](src/shared/start_record_panel_task.s) |
+| main 68000 | COM_72.P +0x2970 | 52 | [start_record_panel_task](src/shared/start_record_panel_task.s) |
+| main 68000 | COM_73.P +0x2970 | 52 | [start_record_panel_task](src/shared/start_record_panel_task.s) |
+| main 68000 | COM_23.P +0x4958 | 92 | [initialize_scene_record_from_table_com23](src/shared/initialize_scene_record_from_table_com23.s) |
+| main 68000 | COM_24.P +0x4958 | 92 | [initialize_scene_record_from_table_com23](src/shared/initialize_scene_record_from_table_com23.s) |
+| main 68000 | COM_23.P +0x49B4 | 80 | [initialize_scene_record_from_stream_com23](src/shared/initialize_scene_record_from_stream_com23.s) |
+| main 68000 | COM_24.P +0x49B4 | 80 | [initialize_scene_record_from_stream_com23](src/shared/initialize_scene_record_from_stream_com23.s) |
+| main 68000 | COM_21.P +0x67CA | 38 | [com_21_start_record_auxiliary_task_67ca](src/units/com_21_start_record_auxiliary_task_67ca.asm) |
+| main 68000 | COM_22.P +0x67CA | 38 | [com_22_start_record_auxiliary_task_67ca](src/units/com_22_start_record_auxiliary_task_67ca.asm) |
+| main 68000 | COM_31.P +0x67CA | 38 | [com_31_start_record_auxiliary_task_67ca](src/units/com_31_start_record_auxiliary_task_67ca.asm) |
+| main 68000 | COM_32.P +0x67CA | 38 | [com_32_start_record_auxiliary_task_67ca](src/units/com_32_start_record_auxiliary_task_67ca.asm) |
+| main 68000 | COM_33.P +0x67CA | 38 | [com_33_start_record_auxiliary_task_67ca](src/units/com_33_start_record_auxiliary_task_67ca.asm) |
+| main 68000 | COM_34.P +0x67CA | 38 | [com_34_start_record_auxiliary_task_67ca](src/units/com_34_start_record_auxiliary_task_67ca.asm) |
+| main 68000 | COM_35.P +0x67CA | 38 | [com_35_start_record_auxiliary_task_67ca](src/units/com_35_start_record_auxiliary_task_67ca.asm) |
+| main 68000 | COM_40.P +0x67CA | 38 | [com_40_start_record_auxiliary_task_67ca](src/units/com_40_start_record_auxiliary_task_67ca.asm) |
+| main 68000 | COM_41.P +0x67CA | 38 | [com_41_start_record_auxiliary_task_67ca](src/units/com_41_start_record_auxiliary_task_67ca.asm) |
+| main 68000 | COM_51.P +0x67CA | 38 | [com_51_start_record_auxiliary_task_67ca](src/units/com_51_start_record_auxiliary_task_67ca.asm) |
+| main 68000 | COM_52.P +0x67CA | 38 | [com_52_start_record_auxiliary_task_67ca](src/units/com_52_start_record_auxiliary_task_67ca.asm) |
+| main 68000 | COM_61.P +0x67CA | 38 | [com_61_start_record_auxiliary_task_67ca](src/units/com_61_start_record_auxiliary_task_67ca.asm) |
 | main 68000 | COM_10.P +0xA6C0 | 36 | [lookup_record_field_pair](src/shared/lookup_record_field_pair.s) |
 | main 68000 | COM_11.P +0xA7EE | 36 | [lookup_record_field_pair](src/shared/lookup_record_field_pair.s) |
 | main 68000 | COM_12.P +0xA6BC | 36 | [lookup_record_field_pair](src/shared/lookup_record_field_pair.s) |
