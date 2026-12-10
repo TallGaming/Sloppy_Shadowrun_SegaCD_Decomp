@@ -8,16 +8,44 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-6076 accepted spans cover 466,794 bytes from 1107 source files. The latest cycle added 3 game routines, 14 spans and 620 bytes. All six requested gates passed, including 194 tests. The ISO SHA-256 is `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Runtime was not run. Doctor reports missing pinned Git Perl and a Python version warning; see [status](docs/STATUS.md).
+6104 accepted spans cover 467,634 bytes from 1127 source files. The latest cycle added 20 game routines, 28 spans and 840 bytes. All six requested gates passed, including 194 tests. The ISO SHA-256 is `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Runtime was not run. Doctor reports missing pinned Git Perl and a Python version warning; see [status](docs/STATUS.md).
 
-The strict game-code map covers 1,603,072 bytes; 466,680 matched code bytes are 29.11% of that total. The cataloged-body overlap is 463,984 / 1,355,508 bytes. The 119,104 unique source bytes are 36.27% of the reference estimate.
+The strict game-code map covers 1,603,072 bytes; 467,520 matched code bytes are 29.16% of that total. The cataloged-body overlap is 464,824 / 1,355,508 bytes. The 119,728 unique source bytes are 36.46% of the reference estimate.
 
-The full-rebuilt queue has 15,423 entries, 7,525 closed identities and no active claims. Candidate instances do not establish the game-authored denominator. Batch closure checks the current manifest and static receipt before the derived queue is rebuilt.
+The full-rebuilt queue has 15,395 entries, 7,553 closed identities and no active claims. Candidate instances do not establish the game-authored denominator. Batch closure checks the current manifest and static receipt before the derived queue is rebuilt.
 
 ## Verified functions since the pilot
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_12.P +0xA6F4 | 34 | [lookup_record_value_by_state_com_12_a6f4](src/shared/lookup_record_value_by_state_com_12_a6f4.s) |
+| main 68000 | COM_13.P +0xA6F4 | 34 | [lookup_record_value_by_state_com_12_a6f4](src/shared/lookup_record_value_by_state_com_12_a6f4.s) |
+| main 68000 | COM_30.P +0xA834 | 34 | [lookup_record_value_by_state_com_30_a834](src/shared/lookup_record_value_by_state_com_30_a834.s) |
+| main 68000 | COM_72.P +0xA834 | 34 | [lookup_record_value_by_state_com_30_a834](src/shared/lookup_record_value_by_state_com_30_a834.s) |
+| main 68000 | COM_60.P +0xA726 | 34 | [lookup_record_value_by_state_com_60_a726](src/shared/lookup_record_value_by_state_com_60_a726.s) |
+| main 68000 | COM_64.P +0xA726 | 34 | [lookup_record_value_by_state_com_60_a726](src/shared/lookup_record_value_by_state_com_60_a726.s) |
+| main 68000 | COM_62.P +0xA728 | 34 | [lookup_record_value_by_state_com_62_a728](src/shared/lookup_record_value_by_state_com_62_a728.s) |
+| main 68000 | COM_63.P +0xA728 | 34 | [lookup_record_value_by_state_com_62_a728](src/shared/lookup_record_value_by_state_com_62_a728.s) |
+| main 68000 | COM_12.P +0xA6E0 | 20 | [lookup_record_value_by_index_com_12_a6e0](src/shared/lookup_record_value_by_index_com_12_a6e0.s) |
+| main 68000 | COM_13.P +0xA6E0 | 20 | [lookup_record_value_by_index_com_12_a6e0](src/shared/lookup_record_value_by_index_com_12_a6e0.s) |
+| main 68000 | COM_30.P +0xA820 | 20 | [lookup_record_value_by_index_com_30_a820](src/shared/lookup_record_value_by_index_com_30_a820.s) |
+| main 68000 | COM_72.P +0xA820 | 20 | [lookup_record_value_by_index_com_30_a820](src/shared/lookup_record_value_by_index_com_30_a820.s) |
+| main 68000 | COM_60.P +0xA712 | 20 | [lookup_record_value_by_index_com_60_a712](src/shared/lookup_record_value_by_index_com_60_a712.s) |
+| main 68000 | COM_64.P +0xA712 | 20 | [lookup_record_value_by_index_com_60_a712](src/shared/lookup_record_value_by_index_com_60_a712.s) |
+| main 68000 | COM_62.P +0xA714 | 20 | [lookup_record_value_by_index_com_62_a714](src/shared/lookup_record_value_by_index_com_62_a714.s) |
+| main 68000 | COM_63.P +0xA714 | 20 | [lookup_record_value_by_index_com_62_a714](src/shared/lookup_record_value_by_index_com_62_a714.s) |
+| main 68000 | COM_10.P +0xA6F8 | 34 | [com_10_lookup_record_value_by_state_a6f8](src/units/com_10_lookup_record_value_by_state_a6f8.asm) |
+| main 68000 | COM_11.P +0xA826 | 34 | [com_11_lookup_record_value_by_state_a826](src/units/com_11_lookup_record_value_by_state_a826.asm) |
+| main 68000 | COM_14.P +0xAA72 | 34 | [com_14_lookup_record_value_by_state_aa72](src/units/com_14_lookup_record_value_by_state_aa72.asm) |
+| main 68000 | COM_20.P +0xA96A | 34 | [com_20_lookup_record_value_by_state_a96a](src/units/com_20_lookup_record_value_by_state_a96a.asm) |
+| main 68000 | COM_21.P +0xA7A4 | 34 | [com_21_lookup_record_value_by_state_a7a4](src/units/com_21_lookup_record_value_by_state_a7a4.asm) |
+| main 68000 | COM_22.P +0xA930 | 34 | [com_22_lookup_record_value_by_state_a930](src/units/com_22_lookup_record_value_by_state_a930.asm) |
+| main 68000 | COM_31.P +0xA7F8 | 34 | [com_31_lookup_record_value_by_state_a7f8](src/units/com_31_lookup_record_value_by_state_a7f8.asm) |
+| main 68000 | COM_32.P +0xA7B6 | 34 | [com_32_lookup_record_value_by_state_a7b6](src/units/com_32_lookup_record_value_by_state_a7b6.asm) |
+| main 68000 | COM_33.P +0xA856 | 34 | [com_33_lookup_record_value_by_state_a856](src/units/com_33_lookup_record_value_by_state_a856.asm) |
+| main 68000 | COM_34.P +0xA8E0 | 34 | [com_34_lookup_record_value_by_state_a8e0](src/units/com_34_lookup_record_value_by_state_a8e0.asm) |
+| main 68000 | COM_35.P +0xA770 | 34 | [com_35_lookup_record_value_by_state_a770](src/units/com_35_lookup_record_value_by_state_a770.asm) |
+| main 68000 | COM_40.P +0xA772 | 34 | [com_40_lookup_record_value_by_state_a772](src/units/com_40_lookup_record_value_by_state_a772.asm) |
 | main 68000 | COM_42.P +0x2BEE | 28 | [prepare_selected_value_resources_com42_2bee](src/shared/prepare_selected_value_resources_com42_2bee.s) |
 | main 68000 | COM_43.P +0x2BEE | 28 | [prepare_selected_value_resources_com42_2bee](src/shared/prepare_selected_value_resources_com42_2bee.s) |
 | main 68000 | COM_44.P +0x2BEE | 28 | [prepare_selected_value_resources_com42_2bee](src/shared/prepare_selected_value_resources_com42_2bee.s) |
