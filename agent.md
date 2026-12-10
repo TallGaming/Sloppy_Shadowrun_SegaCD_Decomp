@@ -8,16 +8,35 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-5857 accepted spans cover 459,504 bytes from 1005 source files. The latest cycle added 13 unique routines, 13 spans and 1,038 bytes. All six requested gates passed, including 194 tests. The ISO SHA-256 is `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Runtime was not run. Doctor reports missing pinned Git Perl and a Python version warning; see [status](docs/STATUS.md).
+5876 accepted spans cover 461,028 bytes from 1024 source files. The latest cycle added 19 unique routines, 19 spans and 1,524 bytes. All six requested gates passed, including 194 tests. The ISO SHA-256 is `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Runtime was not run. Doctor reports missing pinned Git Perl and a Python version warning; see [status](docs/STATUS.md).
 
-The strict game-code map covers 1,603,072 bytes; 459,390 matched code bytes are 28.66% of that total. The cataloged-body overlap is 456,694 / 1,355,508 bytes. The 115,044 unique source bytes are 35.04% of the reference estimate.
+The strict game-code map covers 1,603,072 bytes; 460,914 matched code bytes are 28.75% of that total. The cataloged-body overlap is 458,218 / 1,355,508 bytes. The 116,568 unique source bytes are 35.50% of the reference estimate.
 
-The full-rebuilt queue has 15,642 entries, 7,306 closed identities and no active claims. Candidate instances do not establish the game-authored denominator. Batch closure checks the current manifest and static receipt before the derived queue is rebuilt.
+The full-rebuilt queue has 15,623 entries, 7,325 closed identities and no active claims. Candidate instances do not establish the game-authored denominator. Batch closure checks the current manifest and static receipt before the derived queue is rebuilt.
 
 ## Verified functions since the pilot
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_50.P +0x5AE4 | 72 | [com_50_run_record_value_panels_5ae4](src/units/com_50_run_record_value_panels_5ae4.asm) |
+| main 68000 | COM_50.P +0x5DDA | 82 | [com_50_draw_record_count_panel_5dda](src/units/com_50_draw_record_count_panel_5dda.asm) |
+| main 68000 | COM_50.P +0x6020 | 98 | [com_50_prepare_paired_record_values_6020](src/units/com_50_prepare_paired_record_values_6020.asm) |
+| main 68000 | COM_50.P +0x6F42 | 54 | [com_50_draw_record_bars_and_value_6f42](src/units/com_50_draw_record_bars_and_value_6f42.asm) |
+| main 68000 | COM_68.P +0x3D74 | 62 | [com_68_initialize_record_pool_3d74](src/units/com_68_initialize_record_pool_3d74.asm) |
+| main 68000 | COM_68.P +0x5AA8 | 56 | [com_68_dispatch_selected_record_mode_5aa8](src/units/com_68_dispatch_selected_record_mode_5aa8.asm) |
+| main 68000 | COM_68.P +0x5C58 | 106 | [com_68_run_record_result_panels_5c58](src/units/com_68_run_record_result_panels_5c58.asm) |
+| main 68000 | COM_68.P +0x5D26 | 102 | [com_68_run_record_result_count_panels_5d26](src/units/com_68_run_record_result_count_panels_5d26.asm) |
+| main 68000 | COM_68.P +0x5D98 | 92 | [com_68_run_record_value_panels_5d98](src/units/com_68_run_record_value_panels_5d98.asm) |
+| main 68000 | COM_68.P +0x5E26 | 82 | [com_68_run_record_summary_panels_5e26](src/units/com_68_run_record_summary_panels_5e26.asm) |
+| main 68000 | COM_68.P +0x608A | 82 | [com_68_draw_record_count_panel_608a](src/units/com_68_draw_record_count_panel_608a.asm) |
+| main 68000 | COM_68.P +0x62D0 | 98 | [com_68_prepare_paired_record_values_62d0](src/units/com_68_prepare_paired_record_values_62d0.asm) |
+| main 68000 | COM_68.P +0x7146 | 54 | [com_68_present_record_common_values_7146](src/units/com_68_present_record_common_values_7146.asm) |
+| main 68000 | COM_68.P +0x718C | 54 | [com_68_present_record_group_three_values_718c](src/units/com_68_present_record_group_three_values_718c.asm) |
+| main 68000 | COM_68.P +0x871C | 62 | [com_68_set_grid_record_velocity_871c](src/units/com_68_set_grid_record_velocity_871c.asm) |
+| main 68000 | COM_68.P +0x875A | 120 | [com_68_update_record_grid_boundary_flag_875a](src/units/com_68_update_record_grid_boundary_flag_875a.asm) |
+| main 68000 | COM_68.P +0x8D04 | 102 | [com_68_test_grid_coordinate_step_8d04](src/units/com_68_test_grid_coordinate_step_8d04.asm) |
+| main 68000 | COM_68.P +0xB032 | 52 | [com_68_prepare_record_work_pointers_b032](src/units/com_68_prepare_record_work_pointers_b032.asm) |
+| main 68000 | COM_68.P +0x1F50 | 94 | [com_68_decode_scene_grid_rectangles_1f50](src/units/com_68_decode_scene_grid_rectangles_1f50.asm) |
 | main 68000 | COM_50.P +0x623C | 98 | [com_50_draw_record_value_digits_623c](src/units/com_50_draw_record_value_digits_623c.asm) |
 | main 68000 | COM_50.P +0x7254 | 92 | [com_50_draw_record_decimal_value_7254](src/units/com_50_draw_record_decimal_value_7254.asm) |
 | main 68000 | COM_50.P +0x7456 | 92 | [com_50_prepare_record_category_options_7456](src/units/com_50_prepare_record_category_options_7456.asm) |
