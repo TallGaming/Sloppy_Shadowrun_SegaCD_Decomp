@@ -8,16 +8,31 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-5560 accepted spans cover 425,486 bytes from 708 source files. The latest cycle added 15 unique routines, 15 spans and 4,660 bytes. All six requested gates passed, including 194 tests. The ISO SHA-256 is `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Runtime was not run. Doctor reports missing pinned Git Perl and a Python version warning; see [status](docs/STATUS.md).
+5575 accepted spans cover 429,466 bytes from 723 source files. The latest cycle added 15 unique routines, 15 spans and 3,980 bytes. All six requested gates passed, including 194 tests. The ISO SHA-256 is `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Runtime was not run. Doctor reports missing pinned Git Perl and a Python version warning; see [status](docs/STATUS.md).
 
-The strict game-code map covers 1,603,072 bytes; 425,372 matched code bytes are 26.53% of that total. The cataloged-body overlap is 422,676 / 1,355,508 bytes. The 81,026 unique source bytes are 24.68% of the reference estimate.
+The strict game-code map covers 1,603,072 bytes; 429,352 matched code bytes are 26.78% of that total. The cataloged-body overlap is 426,656 / 1,355,508 bytes. The 85,006 unique source bytes are 25.89% of the reference estimate.
 
-The full-rebuilt queue has 15,939 entries, 7,009 closed identities and no active claims. Candidate instances do not establish the game-authored denominator. Batch closure checks the current manifest and static receipt before the derived queue is rebuilt.
+The full-rebuilt queue has 15,924 entries, 7,024 closed identities and no active claims. Candidate instances do not establish the game-authored denominator. Batch closure checks the current manifest and static receipt before the derived queue is rebuilt.
 
 ## Verified functions since the pilot
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_40.P +0x782E | 308 | [com_40_record_choice_panel_782e](src/units/com_40_record_choice_panel_782e.asm) |
+| main 68000 | COM_41.P +0x782E | 308 | [com_41_record_choice_panel_782e](src/units/com_41_record_choice_panel_782e.asm) |
+| main 68000 | COM_51.P +0x782E | 308 | [com_51_record_choice_panel_782e](src/units/com_51_record_choice_panel_782e.asm) |
+| main 68000 | COM_52.P +0x782E | 308 | [com_52_record_choice_panel_782e](src/units/com_52_record_choice_panel_782e.asm) |
+| main 68000 | COM_61.P +0x782E | 308 | [com_61_record_choice_panel_782e](src/units/com_61_record_choice_panel_782e.asm) |
+| main 68000 | COM_65.P +0x782E | 308 | [com_65_record_choice_panel_782e](src/units/com_65_record_choice_panel_782e.asm) |
+| main 68000 | COM_66.P +0x782E | 308 | [com_66_record_choice_panel_782e](src/units/com_66_record_choice_panel_782e.asm) |
+| main 68000 | COM_67.P +0x782E | 308 | [com_67_record_choice_panel_782e](src/units/com_67_record_choice_panel_782e.asm) |
+| main 68000 | COM_70.P +0x782E | 308 | [com_70_record_choice_panel_782e](src/units/com_70_record_choice_panel_782e.asm) |
+| main 68000 | COM_71.P +0x782E | 308 | [com_71_record_choice_panel_782e](src/units/com_71_record_choice_panel_782e.asm) |
+| main 68000 | COM_73.P +0x782E | 308 | [com_73_record_choice_panel_782e](src/units/com_73_record_choice_panel_782e.asm) |
+| main 68000 | COM_50.P +0x54D4 | 174 | [com_50_record_display_task_54d4](src/units/com_50_record_display_task_54d4.asm) |
+| main 68000 | COM_50.P +0x60E4 | 140 | [com_50_record_value_panel_60e4](src/units/com_50_record_value_panel_60e4.asm) |
+| main 68000 | COM_68.P +0x6394 | 140 | [com_68_record_value_panel_6394](src/units/com_68_record_value_panel_6394.asm) |
+| main 68000 | COM_50.P +0x5E60 | 138 | [com_50_mode_selected_value_display_5e60](src/units/com_50_mode_selected_value_display_5e60.asm) |
 | main 68000 | COM_70.P +0xAEAC | 318 | [com_70_record_choice_values_aeac](src/units/com_70_record_choice_values_aeac.asm) |
 | main 68000 | COM_71.P +0xAE42 | 318 | [com_71_record_choice_values_ae42](src/units/com_71_record_choice_values_ae42.asm) |
 | main 68000 | COM_72.P +0xAF00 | 318 | [com_72_record_choice_values_af00](src/units/com_72_record_choice_values_af00.asm) |

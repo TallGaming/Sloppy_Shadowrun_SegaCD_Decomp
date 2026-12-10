@@ -1562,3 +1562,28 @@ Each source has one mapped entry in every occurrence. The choice-value variants 
 - `com_35_record_choice_panel_782e`: COM_35.P [0x782E,0x7962), 308 bytes × 1; canonical SHA-256 `974c1d7e8a6bc83103b9550df7b6f86fe307a04128c2270698284c508462893b`. Source `src/units/com_35_record_choice_panel_782e.asm`.
 
 Record, table and output-buffer bounds remain unproven. Referenced helpers and tables remain separate.
+
+
+## Unique record-choice panels and display routines — 2026-12-10
+
+The 15 bodies have 15 exact occurrences / 3,980 bytes across 46 inventory-verified executable files. Neither protected vendor module has a hit. No occurrence overlaps an earlier manifest span, another selected body, or a documented unresolved blocker. Each occurrence has a complete decoded CFG, consistent mapped entries and an external mapped direct caller. No unclassified direct-call encoding in an unknown region targets any byte of these bodies. Direct relative control targets resolve to mapped instructions. Selected-record and choice-state data flow supports inferred game authorship. Supplier attribution and runtime remain unverified.
+
+Each source has one mapped entry in every occurrence. The panel variants preserve the maintained COM_30 panel instruction layout with overlay-specific helper and table addresses. The four display routines have matched direct callers. Referenced helpers, callback targets and tables remain outside these spans. Pinned vasm 1.9a (`-Fbin -m68000 -no-opt`) reproduced every occurrence. The static gate verified 5575 spans / 429,466 authored bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt SHA-256 `540fdd2cd9154b61916b5f725ddac7e59ac6b30c2db98538478a9314a2fc084a`. All 15 claims closed MATCH. All six requested gates passed, including 194 tests.
+
+- `com_40_record_choice_panel_782e`: COM_40.P [0x782E,0x7962), 308 bytes × 1; canonical SHA-256 `a251a0f1e3644467a43f19777eced42c737ec32799a964440b8d7ffe8fc59634`. Source `src/units/com_40_record_choice_panel_782e.asm`.
+- `com_41_record_choice_panel_782e`: COM_41.P [0x782E,0x7962), 308 bytes × 1; canonical SHA-256 `ee695308e579a39276e4d258bfc003fe70ac925185238bd4f8652d17cbd233ae`. Source `src/units/com_41_record_choice_panel_782e.asm`.
+- `com_51_record_choice_panel_782e`: COM_51.P [0x782E,0x7962), 308 bytes × 1; canonical SHA-256 `9c37f4106ba6e08a774747ec1fb1a1ef537a12c9dd31520bf01b57d86c7f6409`. Source `src/units/com_51_record_choice_panel_782e.asm`.
+- `com_52_record_choice_panel_782e`: COM_52.P [0x782E,0x7962), 308 bytes × 1; canonical SHA-256 `d0079c7383202b528e944f335754fadc1fb0a95a8f3ecaecf3ac73c27dc8fa3b`. Source `src/units/com_52_record_choice_panel_782e.asm`.
+- `com_61_record_choice_panel_782e`: COM_61.P [0x782E,0x7962), 308 bytes × 1; canonical SHA-256 `fcae36e7a007e62931c0dfba324010811bed3526937fc2ae7eb545a82c0fff88`. Source `src/units/com_61_record_choice_panel_782e.asm`.
+- `com_65_record_choice_panel_782e`: COM_65.P [0x782E,0x7962), 308 bytes × 1; canonical SHA-256 `d17d51f7693c0572de14a7bee9fd128a0dfa60802abc7bfc2602e4870a1e9eda`. Source `src/units/com_65_record_choice_panel_782e.asm`.
+- `com_66_record_choice_panel_782e`: COM_66.P [0x782E,0x7962), 308 bytes × 1; canonical SHA-256 `56a9f68b0c4046c3b96565648fb4e35ba57a949a6fbbe2075a8e1263132e4a45`. Source `src/units/com_66_record_choice_panel_782e.asm`.
+- `com_67_record_choice_panel_782e`: COM_67.P [0x782E,0x7962), 308 bytes × 1; canonical SHA-256 `d63d1f230e6a07f4ec8c8abae865aef814886f7ad89f5714d7466726f4253a8d`. Source `src/units/com_67_record_choice_panel_782e.asm`.
+- `com_70_record_choice_panel_782e`: COM_70.P [0x782E,0x7962), 308 bytes × 1; canonical SHA-256 `c1bdb6c7e49150008696f7c6c16617b8898bb516fa9026909054431ce38b7d4b`. Source `src/units/com_70_record_choice_panel_782e.asm`.
+- `com_71_record_choice_panel_782e`: COM_71.P [0x782E,0x7962), 308 bytes × 1; canonical SHA-256 `5763df6bdee160bbcc6a78e00bde05409b6e4acdc24eb47a847fe48ed28bf43e`. Source `src/units/com_71_record_choice_panel_782e.asm`.
+- `com_73_record_choice_panel_782e`: COM_73.P [0x782E,0x7962), 308 bytes × 1; canonical SHA-256 `b6ca065ca2b4c78d9b09c608d0b5b55075d147335ebf403b562bfe9861f12424`. Source `src/units/com_73_record_choice_panel_782e.asm`.
+- `com_50_record_display_task_54d4`: COM_50.P [0x54D4,0x5582), 174 bytes × 1; canonical SHA-256 `433abb4e2efa8d949fbbed24f28918286b0f4ddfbee11998438a7db34a79fd4d`. Source `src/units/com_50_record_display_task_54d4.asm`.
+- `com_50_record_value_panel_60e4`: COM_50.P [0x60E4,0x6170), 140 bytes × 1; canonical SHA-256 `2c1d1b98a2a554ff7b67c71f3534ce1623f792141315dd1f1a49e8faec8588a3`. Source `src/units/com_50_record_value_panel_60e4.asm`.
+- `com_68_record_value_panel_6394`: COM_68.P [0x6394,0x6420), 140 bytes × 1; canonical SHA-256 `30dd0aafd51073d7b9157dba490f843312d906c0d40c085738bb266fcea02057`. Source `src/units/com_68_record_value_panel_6394.asm`.
+- `com_50_mode_selected_value_display_5e60`: COM_50.P [0x5E60,0x5EEA), 138 bytes × 1; canonical SHA-256 `127142d55eb00cd5cd7bed511c41c633d1369bc768254c7da7425ad46944eb21`. Source `src/units/com_50_mode_selected_value_display_5e60.asm`.
+
+Record, table and output-buffer bounds remain unproven. Referenced helpers and tables remain separate.
