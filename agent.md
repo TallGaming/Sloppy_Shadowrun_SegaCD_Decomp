@@ -8,16 +8,36 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-5749 accepted spans cover 452,094 bytes from 897 source files. The latest cycle added 20 unique routines, 20 spans and 1,960 bytes. All six requested gates passed, including 194 tests. The ISO SHA-256 is `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Runtime was not run. Doctor reports missing pinned Git Perl and a Python version warning; see [status](docs/STATUS.md).
+5769 accepted spans cover 453,762 bytes from 917 source files. The latest cycle added 20 unique routines, 20 spans and 1,668 bytes. All six requested gates passed, including 194 tests. The ISO SHA-256 is `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Runtime was not run. Doctor reports missing pinned Git Perl and a Python version warning; see [status](docs/STATUS.md).
 
-The strict game-code map covers 1,603,072 bytes; 451,980 matched code bytes are 28.19% of that total. The cataloged-body overlap is 449,284 / 1,355,508 bytes. The 107,634 unique source bytes are 32.78% of the reference estimate.
+The strict game-code map covers 1,603,072 bytes; 453,648 matched code bytes are 28.30% of that total. The cataloged-body overlap is 450,952 / 1,355,508 bytes. The 109,302 unique source bytes are 33.29% of the reference estimate.
 
-The full-rebuilt queue has 15,750 entries, 7,198 closed identities and no active claims. Candidate instances do not establish the game-authored denominator. Batch closure checks the current manifest and static receipt before the derived queue is rebuilt.
+The full-rebuilt queue has 15,730 entries, 7,218 closed identities and no active claims. Candidate instances do not establish the game-authored denominator. Batch closure checks the current manifest and static receipt before the derived queue is rebuilt.
 
 ## Verified functions since the pilot
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_35.P +0x77BE | 96 | [com_35_record_choice_summary_77be](src/units/com_35_record_choice_summary_77be.asm) |
+| main 68000 | COM_40.P +0x77BE | 96 | [com_40_record_choice_summary_77be](src/units/com_40_record_choice_summary_77be.asm) |
+| main 68000 | COM_41.P +0x77BE | 96 | [com_41_record_choice_summary_77be](src/units/com_41_record_choice_summary_77be.asm) |
+| main 68000 | COM_50.P +0x780E | 96 | [com_50_record_choice_summary_780e](src/units/com_50_record_choice_summary_780e.asm) |
+| main 68000 | COM_51.P +0x77BE | 96 | [com_51_record_choice_summary_77be](src/units/com_51_record_choice_summary_77be.asm) |
+| main 68000 | COM_52.P +0x77BE | 96 | [com_52_record_choice_summary_77be](src/units/com_52_record_choice_summary_77be.asm) |
+| main 68000 | COM_61.P +0x77BE | 96 | [com_61_record_choice_summary_77be](src/units/com_61_record_choice_summary_77be.asm) |
+| main 68000 | COM_65.P +0x77BE | 96 | [com_65_record_choice_summary_77be](src/units/com_65_record_choice_summary_77be.asm) |
+| main 68000 | COM_66.P +0x77BE | 96 | [com_66_record_choice_summary_77be](src/units/com_66_record_choice_summary_77be.asm) |
+| main 68000 | COM_67.P +0x77BE | 96 | [com_67_record_choice_summary_77be](src/units/com_67_record_choice_summary_77be.asm) |
+| main 68000 | COM_68.P +0x79FA | 96 | [com_68_record_choice_summary_79fa](src/units/com_68_record_choice_summary_79fa.asm) |
+| main 68000 | COM_70.P +0x77BE | 96 | [com_70_record_choice_summary_77be](src/units/com_70_record_choice_summary_77be.asm) |
+| main 68000 | COM_71.P +0x77BE | 96 | [com_71_record_choice_summary_77be](src/units/com_71_record_choice_summary_77be.asm) |
+| main 68000 | COM_73.P +0x77BE | 96 | [com_73_record_choice_summary_77be](src/units/com_73_record_choice_summary_77be.asm) |
+| main 68000 | COM_10.P +0xAD7C | 54 | [com_10_record_panel_totals_ad7c](src/units/com_10_record_panel_totals_ad7c.asm) |
+| main 68000 | COM_11.P +0xAEAA | 54 | [com_11_record_panel_totals_aeaa](src/units/com_11_record_panel_totals_aeaa.asm) |
+| main 68000 | COM_14.P +0xB0F6 | 54 | [com_14_record_panel_totals_b0f6](src/units/com_14_record_panel_totals_b0f6.asm) |
+| main 68000 | COM_20.P +0xAFEE | 54 | [com_20_record_panel_totals_afee](src/units/com_20_record_panel_totals_afee.asm) |
+| main 68000 | COM_21.P +0xAE28 | 54 | [com_21_record_panel_totals_ae28](src/units/com_21_record_panel_totals_ae28.asm) |
+| main 68000 | COM_22.P +0xAFB4 | 54 | [com_22_record_panel_totals_afb4](src/units/com_22_record_panel_totals_afb4.asm) |
 | main 68000 | COM_35.P +0x4348 | 100 | [com_35_scene_record_init_4348](src/units/com_35_scene_record_init_4348.asm) |
 | main 68000 | COM_40.P +0x4348 | 100 | [com_40_scene_record_init_4348](src/units/com_40_scene_record_init_4348.asm) |
 | main 68000 | COM_41.P +0x4348 | 100 | [com_41_scene_record_init_4348](src/units/com_41_scene_record_init_4348.asm) |
