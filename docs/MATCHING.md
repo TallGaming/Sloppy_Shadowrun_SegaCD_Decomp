@@ -2294,3 +2294,33 @@ The status-table routine has matched record-status caller paths in all six overl
 - `com_73_prepare_record_action_grid_4bca`: COM_73.P [0x4BCA,0x4BE2); 24 bytes × 1; canonical SHA-256 `305b180beca5125204f6d608c08c270e9eab2a88188c6c8062f88ac56711968f`. Source `src/units/com_73_prepare_record_action_grid_4bca.asm`.
 
 Record, table and output-buffer bounds remain unproven. Referenced helpers and tables remain separate.
+
+
+## Small unique record-attribute table lookups — 2026-12-10
+
+The 20 bodies have 20 exact occurrences / 800 bytes across 46 inventory-verified executable files. Neither protected vendor module has a hit. No occurrence overlaps an earlier manifest span, another selected body, or a documented unresolved blocker. Each occurrence has a complete decoded CFG, consistent mapped entries and an external mapped direct caller. No unclassified direct-call encoding in an unknown region targets any byte of these bodies. Direct relative control targets resolve to mapped instructions. Selected-record pool, grid and panel data flow supports inferred game authorship. Supplier attribution and runtime remain unverified.
+
+Each unit has one mapped entry and a direct caller in matched record-pool code. Each sums two table bytes selected by record fields. Tables remain separate. Referenced helpers and tables remain outside these spans. Pinned vasm 1.9a (`-Fbin -m68000 -no-opt`) reproduced every occurrence. The static gate verified 6164 spans / 469,610 authored bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt SHA-256 `f3d23f7baf60b1483e381950ebc528c00f85d48fc77375b8a90037518a3803eb`. All 20 claims closed MATCH. All six requested gates passed, including 194 tests.
+
+- `com_10_sum_record_attribute_table_pair_a73e`: COM_10.P [0xA73E,0xA766); 40 bytes × 1; canonical SHA-256 `03246a5b3a83cc75c128c5c4951b0fc949b09c09d807081f03602d14b471fa2e`. Source `src/units/com_10_sum_record_attribute_table_pair_a73e.asm`.
+- `com_11_sum_record_attribute_table_pair_a86c`: COM_11.P [0xA86C,0xA894); 40 bytes × 1; canonical SHA-256 `13f16b9612cf1f2e77d4067e4e88f6c8654aa7c761f47c69d5fee2e117598c82`. Source `src/units/com_11_sum_record_attribute_table_pair_a86c.asm`.
+- `com_14_sum_record_attribute_table_pair_aab8`: COM_14.P [0xAAB8,0xAAE0); 40 bytes × 1; canonical SHA-256 `f7f12ca7a0bcc39f978b47ac9a03e4d22e3739c2deb0a7ec3e01604674dd5f85`. Source `src/units/com_14_sum_record_attribute_table_pair_aab8.asm`.
+- `com_20_sum_record_attribute_table_pair_a9b0`: COM_20.P [0xA9B0,0xA9D8); 40 bytes × 1; canonical SHA-256 `23c6265d7ab8834df3f3a77a5282fe57ad65662aa4c89f39d8af70acae25feb3`. Source `src/units/com_20_sum_record_attribute_table_pair_a9b0.asm`.
+- `com_21_sum_record_attribute_table_pair_a7ea`: COM_21.P [0xA7EA,0xA812); 40 bytes × 1; canonical SHA-256 `aa6a95d34c63b58bbb0791938811770a8a0d6259214c7a6fb177e5a6031a8363`. Source `src/units/com_21_sum_record_attribute_table_pair_a7ea.asm`.
+- `com_22_sum_record_attribute_table_pair_a976`: COM_22.P [0xA976,0xA99E); 40 bytes × 1; canonical SHA-256 `71457573fb9063bbbcdc96f35f64c637216f026d9de9b6ff9521334ba2508ef6`. Source `src/units/com_22_sum_record_attribute_table_pair_a976.asm`.
+- `com_31_sum_record_attribute_table_pair_a83e`: COM_31.P [0xA83E,0xA866); 40 bytes × 1; canonical SHA-256 `174c0e7d40b4e074a53847aa0121d0a94bcf733be3a3d992eee84bc0131ba931`. Source `src/units/com_31_sum_record_attribute_table_pair_a83e.asm`.
+- `com_32_sum_record_attribute_table_pair_a7fc`: COM_32.P [0xA7FC,0xA824); 40 bytes × 1; canonical SHA-256 `50402264738ca94aee578749e44dbcfd682d41045188a3afbbb1d34757c4878b`. Source `src/units/com_32_sum_record_attribute_table_pair_a7fc.asm`.
+- `com_33_sum_record_attribute_table_pair_a89c`: COM_33.P [0xA89C,0xA8C4); 40 bytes × 1; canonical SHA-256 `5ac69d0e1919d9b28b4eb4158aab82ca8cf2aee8883df4611031bb30dadea18e`. Source `src/units/com_33_sum_record_attribute_table_pair_a89c.asm`.
+- `com_34_sum_record_attribute_table_pair_a926`: COM_34.P [0xA926,0xA94E); 40 bytes × 1; canonical SHA-256 `60a650b60fe927aebd7c34f8fc5eb45449f09ccfd8f11d70b50868301d74f29c`. Source `src/units/com_34_sum_record_attribute_table_pair_a926.asm`.
+- `com_35_sum_record_attribute_table_pair_a7b6`: COM_35.P [0xA7B6,0xA7DE); 40 bytes × 1; canonical SHA-256 `7ae2af003b18bb16cf0e84bc09b8feb6086c544fd146b8f007b97faf778a3088`. Source `src/units/com_35_sum_record_attribute_table_pair_a7b6.asm`.
+- `com_40_sum_record_attribute_table_pair_a7b8`: COM_40.P [0xA7B8,0xA7E0); 40 bytes × 1; canonical SHA-256 `c69581b000dabac26b54385b76130d2ee321fdbc107d362b7ebd5a7789d3768a`. Source `src/units/com_40_sum_record_attribute_table_pair_a7b8.asm`.
+- `com_41_sum_record_attribute_table_pair_a7e4`: COM_41.P [0xA7E4,0xA80C); 40 bytes × 1; canonical SHA-256 `2a7db8fde4b8066bd969a44f4c8d32b11d30b03e1994e2ff232bfe6fcbc51a4e`. Source `src/units/com_41_sum_record_attribute_table_pair_a7e4.asm`.
+- `com_50_sum_record_attribute_table_pair_aad8`: COM_50.P [0xAAD8,0xAB00); 40 bytes × 1; canonical SHA-256 `9fbb7a2689838e238efde29a517ded35ca655bc0903dc958e9fb482acad041dc`. Source `src/units/com_50_sum_record_attribute_table_pair_aad8.asm`.
+- `com_51_sum_record_attribute_table_pair_a7fe`: COM_51.P [0xA7FE,0xA826); 40 bytes × 1; canonical SHA-256 `8ff9f677cd87be0e018fdb8f24e8ff67104c607dcabfd1b407728065400ccf63`. Source `src/units/com_51_sum_record_attribute_table_pair_a7fe.asm`.
+- `com_52_sum_record_attribute_table_pair_a832`: COM_52.P [0xA832,0xA85A); 40 bytes × 1; canonical SHA-256 `35a78745334169e8f6dc3d63855eaaab9cacfb47015b9f076a63dcfa9e6c4366`. Source `src/units/com_52_sum_record_attribute_table_pair_a832.asm`.
+- `com_61_sum_record_attribute_table_pair_a894`: COM_61.P [0xA894,0xA8BC); 40 bytes × 1; canonical SHA-256 `83f10ba269f855799789c49a5a7a5f4db93f43600cca998d43e3edd62c799de8`. Source `src/units/com_61_sum_record_attribute_table_pair_a894.asm`.
+- `com_65_sum_record_attribute_table_pair_a7f6`: COM_65.P [0xA7F6,0xA81E); 40 bytes × 1; canonical SHA-256 `5abdd1beda55ff8b2a0101bd1db7a35bf7168d5ee5703a40e52eebddf18d93c3`. Source `src/units/com_65_sum_record_attribute_table_pair_a7f6.asm`.
+- `com_66_sum_record_attribute_table_pair_a85e`: COM_66.P [0xA85E,0xA886); 40 bytes × 1; canonical SHA-256 `3e78c1a7ed5adf545f4eedd5072ca1264db2200e62d36d5d8fe4d6355380ff22`. Source `src/units/com_66_sum_record_attribute_table_pair_a85e.asm`.
+- `com_70_sum_record_attribute_table_pair_a826`: COM_70.P [0xA826,0xA84E); 40 bytes × 1; canonical SHA-256 `c687e9a000fd95a0265666c33cb8a30219cd9ff550c7ff99872f32931c3a8ea9`. Source `src/units/com_70_sum_record_attribute_table_pair_a826.asm`.
+
+Record, table and output-buffer bounds remain unproven. Referenced helpers and tables remain separate.
