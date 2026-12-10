@@ -6,11 +6,11 @@ Assembly Matching + Integrated Code Mapping is active. Preserve MSCDM.BIN, MSCDS
 
 - Python 3.12.16, capstone 5.0.7 and pywinpty 3.1.2. Doctor verified the reference inputs and BIOS; pinned Git Perl is missing.
 - The baseline verified four files, 92,983 ISO sectors and 450 trailing zero sectors. Raw-disc provenance is unresolved.
-- The pilot and 4627 assembly units match their reference bytes.
-- The static gate verified 190,429,184 ISO bytes and 190,062,770 non-target bytes. ISO SHA-256: ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2.
-- **4628 total** accepted spans; total authored coverage is 366,414 bytes from 483 source files. The latest cycle added 15 shared routines, 179 spans and 8,532 bytes.
-- The census records 21,479 cataloged entries and 3,320 exact-body groups. The game-authored denominator remains unknown. The full-rebuilt queue has 16,871 entries, 6,077 closed identities and no active claims.
-- Strict mapped game code is 1,603,072 bytes. The 366,300 matched code bytes are 22.85% of that map; typed pilot data is excluded from this ratio.
+- The pilot and 4765 assembly units match their reference bytes.
+- The static gate verified 190,429,184 ISO bytes and 190,057,466 non-target bytes. ISO SHA-256: ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2.
+- **4766 total** accepted spans; total authored coverage is 371,718 bytes from 498 source files. The latest cycle added 15 shared routines, 138 spans and 5,304 bytes.
+- The census records 21,479 cataloged entries and 3,320 exact-body groups. The game-authored denominator remains unknown. The full-rebuilt queue has 16,733 entries, 6,215 closed identities and no active claims.
+- Strict mapped game code is 1,603,072 bytes. The 371,604 matched code bytes are 23.18% of that map; typed pilot data is excluded from this ratio.
 - The hash-bound resolver records 1,281 callback targets and 1,318 possible edges. It rejects 83 candidate edges and keeps all 43 scheduler sites unresolved.
 - All six requested verification gates passed, including 194 tests. The queue was rebuilt in full.
 
