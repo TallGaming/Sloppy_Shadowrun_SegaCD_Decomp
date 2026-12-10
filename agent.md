@@ -8,16 +8,29 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-5844 accepted spans cover 458,466 bytes from 992 source files. The latest cycle added 15 unique routines, 15 spans and 1,254 bytes. All six requested gates passed, including 194 tests. The ISO SHA-256 is `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Runtime was not run. Doctor reports missing pinned Git Perl and a Python version warning; see [status](docs/STATUS.md).
+5857 accepted spans cover 459,504 bytes from 1005 source files. The latest cycle added 13 unique routines, 13 spans and 1,038 bytes. All six requested gates passed, including 194 tests. The ISO SHA-256 is `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Runtime was not run. Doctor reports missing pinned Git Perl and a Python version warning; see [status](docs/STATUS.md).
 
-The strict game-code map covers 1,603,072 bytes; 458,352 matched code bytes are 28.59% of that total. The cataloged-body overlap is 455,656 / 1,355,508 bytes. The 114,006 unique source bytes are 34.72% of the reference estimate.
+The strict game-code map covers 1,603,072 bytes; 459,390 matched code bytes are 28.66% of that total. The cataloged-body overlap is 456,694 / 1,355,508 bytes. The 115,044 unique source bytes are 35.04% of the reference estimate.
 
-The full-rebuilt queue has 15,655 entries, 7,293 closed identities and no active claims. Candidate instances do not establish the game-authored denominator. Batch closure checks the current manifest and static receipt before the derived queue is rebuilt.
+The full-rebuilt queue has 15,642 entries, 7,306 closed identities and no active claims. Candidate instances do not establish the game-authored denominator. Batch closure checks the current manifest and static receipt before the derived queue is rebuilt.
 
 ## Verified functions since the pilot
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_50.P +0x623C | 98 | [com_50_draw_record_value_digits_623c](src/units/com_50_draw_record_value_digits_623c.asm) |
+| main 68000 | COM_50.P +0x7254 | 92 | [com_50_draw_record_decimal_value_7254](src/units/com_50_draw_record_decimal_value_7254.asm) |
+| main 68000 | COM_50.P +0x7456 | 92 | [com_50_prepare_record_category_options_7456](src/units/com_50_prepare_record_category_options_7456.asm) |
+| main 68000 | COM_50.P +0x7BAE | 60 | [com_50_draw_panel_tile_pair_7bae](src/units/com_50_draw_panel_tile_pair_7bae.asm) |
+| main 68000 | COM_68.P +0x51FA | 66 | [com_68_test_record_grid_cell_51fa](src/units/com_68_test_record_grid_cell_51fa.asm) |
+| main 68000 | COM_68.P +0x5FC4 | 78 | [com_68_compare_record_panel_positions_5fc4](src/units/com_68_compare_record_panel_positions_5fc4.asm) |
+| main 68000 | COM_68.P +0x6012 | 60 | [com_68_draw_first_record_value_panel_6012](src/units/com_68_draw_first_record_value_panel_6012.asm) |
+| main 68000 | COM_68.P +0x6476 | 86 | [com_68_select_record_panel_base_6476](src/units/com_68_select_record_panel_base_6476.asm) |
+| main 68000 | COM_68.P +0x64EC | 98 | [com_68_draw_record_value_digits_64ec](src/units/com_68_draw_record_value_digits_64ec.asm) |
+| main 68000 | COM_68.P +0x7450 | 92 | [com_68_draw_record_decimal_value_7450](src/units/com_68_draw_record_decimal_value_7450.asm) |
+| main 68000 | COM_68.P +0x7D70 | 60 | [com_68_draw_panel_tile_pair_7d70](src/units/com_68_draw_panel_tile_pair_7d70.asm) |
+| main 68000 | COM_68.P +0x9E42 | 80 | [com_68_resolve_grid_cell_display_9e42](src/units/com_68_resolve_grid_cell_display_9e42.asm) |
+| main 68000 | COM_68.P +0xBBAC | 76 | [com_68_test_record_grid_cell_bbac](src/units/com_68_test_record_grid_cell_bbac.asm) |
 | main 68000 | COM_50.P +0x32C6 | 114 | [com_50_record_slot_resource_setup_32c6](src/units/com_50_record_slot_resource_setup_32c6.asm) |
 | main 68000 | COM_50.P +0x6170 | 86 | [com_50_draw_record_summary_panel_6170](src/units/com_50_draw_record_summary_panel_6170.asm) |
 | main 68000 | COM_50.P +0x6FBE | 72 | [com_50_draw_record_attribute_bar_6fbe](src/units/com_50_draw_record_attribute_bar_6fbe.asm) |
