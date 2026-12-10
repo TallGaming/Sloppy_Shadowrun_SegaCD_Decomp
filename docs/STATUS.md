@@ -5,12 +5,12 @@ Assembly Matching + Integrated Code Mapping is active. Preserve MSCDM.BIN, MSCDS
 ## Verified on this workstation
 
 - The baseline verified four files, 92983 ISO sectors and 450 trailing zero sectors. Raw-disc provenance remains unresolved.
-- Marathon Cycle 5 of 16, Phase 1: 15 routines in 15 new sources, 46 spans and 2360 bytes. The pilot and 7079 assembly units cover 7080 spans and 574068 bytes from 1318 sources.
-- Cycles 1–5 added 47 routines, 46 new sources, 242 spans and 13288 bytes.
-- **7080 total** accepted spans; total authored coverage is 574068 bytes from 1318 source files.
-- Strict mapped game code is 573954 / 1603072 bytes (35.80%). Cataloged-body overlap is 571258 / 1355508 (42.14%). Unique source coverage is 138270 / 328340 (42.11%).
-- The full queue has 14419 entries and 8528 closed identities, with no active claims. Track D has 423 unreviewed instances and 173 blocked by enrolled envelopes.
-- All six gates and 211 tests passed. Static ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt SHA-256 `6c978d63bd58c96a61b9f10f112bbd1aa5f4e309c859503a29a07e8c597e6cbd`. Runtime was not run.
+- Marathon Cycle 6 of 16, Phase 1: 8 routines in 8 new sources, 14 spans and 436 bytes. The pilot and 7093 assembly units cover 7094 spans and 574504 bytes from 1326 sources.
+- Cycles 1–6 added 55 routines, 54 new sources, 256 spans and 13724 bytes.
+- **7094 total** accepted spans; total authored coverage is 574504 bytes from 1326 source files.
+- Strict mapped game code is 574390 / 1603072 bytes (35.83%). Cataloged-body overlap is 571694 / 1355508 (42.18%). Unique source coverage is 138550 / 328340 (42.20%).
+- The full queue has 14405 entries and 8542 closed identities, with no active claims. Track D has 423 unreviewed instances and 173 blocked by enrolled envelopes.
+- All six gates and 211 tests passed. Static ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt SHA-256 `5e0434385946ec2fc049c5df1fb861a1a2a223c4152d30659b7a2ce3868ac086`. Runtime was not run.
 
 ## Warnings and open work
 
