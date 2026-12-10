@@ -8,16 +8,130 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-4974 accepted spans cover 376,810 bytes from 508 source files. The latest cycle added 10 shared routines, 208 spans and 5,092 bytes. All six requested gates passed, including 194 tests. The ISO SHA-256 is `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Runtime was not run. Doctor reports missing pinned Git Perl and a Python version warning; see [status](docs/STATUS.md).
+5088 accepted spans cover 381,866 bytes from 523 source files. The latest cycle added 15 shared routines, 114 spans and 5,056 bytes. All six requested gates passed, including 194 tests. The ISO SHA-256 is `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Runtime was not run. Doctor reports missing pinned Git Perl and a Python version warning; see [status](docs/STATUS.md).
 
-The strict game-code map covers 1,603,072 bytes; 376,696 matched code bytes are 23.50% of that total. The cataloged-body overlap is 374,000 / 1,355,508 bytes. The 52,094 unique source bytes are 15.87% of the reference estimate.
+The strict game-code map covers 1,603,072 bytes; 381,752 matched code bytes are 23.81% of that total. The cataloged-body overlap is 379,056 / 1,355,508 bytes. The 53,394 unique source bytes are 16.26% of the reference estimate.
 
-The full-rebuilt queue has 16,525 entries, 6,423 closed identities and no active claims. Candidate instances do not establish the game-authored denominator. Batch closure checks the current manifest and static receipt before the derived queue is rebuilt.
+The full-rebuilt queue has 16,411 entries, 6,537 closed identities and no active claims. Candidate instances do not establish the game-authored denominator. Batch closure checks the current manifest and static receipt before the derived queue is rebuilt.
 
 ## Verified functions since the pilot
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_10.P +0x294C | 18 | [publish_record_task_action_mode](src/shared/publish_record_task_action_mode.s) |
+| main 68000 | COM_11.P +0x294C | 18 | [publish_record_task_action_mode](src/shared/publish_record_task_action_mode.s) |
+| main 68000 | COM_12.P +0x294C | 18 | [publish_record_task_action_mode](src/shared/publish_record_task_action_mode.s) |
+| main 68000 | COM_13.P +0x294C | 18 | [publish_record_task_action_mode](src/shared/publish_record_task_action_mode.s) |
+| main 68000 | COM_14.P +0x294C | 18 | [publish_record_task_action_mode](src/shared/publish_record_task_action_mode.s) |
+| main 68000 | COM_20.P +0x294C | 18 | [publish_record_task_action_mode](src/shared/publish_record_task_action_mode.s) |
+| main 68000 | COM_21.P +0x294C | 18 | [publish_record_task_action_mode](src/shared/publish_record_task_action_mode.s) |
+| main 68000 | COM_22.P +0x294C | 18 | [publish_record_task_action_mode](src/shared/publish_record_task_action_mode.s) |
+| main 68000 | COM_30.P +0x294C | 18 | [publish_record_task_action_mode](src/shared/publish_record_task_action_mode.s) |
+| main 68000 | COM_31.P +0x294C | 18 | [publish_record_task_action_mode](src/shared/publish_record_task_action_mode.s) |
+| main 68000 | COM_32.P +0x294C | 18 | [publish_record_task_action_mode](src/shared/publish_record_task_action_mode.s) |
+| main 68000 | COM_33.P +0x294C | 18 | [publish_record_task_action_mode](src/shared/publish_record_task_action_mode.s) |
+| main 68000 | COM_34.P +0x294C | 18 | [publish_record_task_action_mode](src/shared/publish_record_task_action_mode.s) |
+| main 68000 | COM_35.P +0x294C | 18 | [publish_record_task_action_mode](src/shared/publish_record_task_action_mode.s) |
+| main 68000 | COM_40.P +0x294C | 18 | [publish_record_task_action_mode](src/shared/publish_record_task_action_mode.s) |
+| main 68000 | COM_41.P +0x294C | 18 | [publish_record_task_action_mode](src/shared/publish_record_task_action_mode.s) |
+| main 68000 | COM_50.P +0x294C | 18 | [publish_record_task_action_mode](src/shared/publish_record_task_action_mode.s) |
+| main 68000 | COM_51.P +0x294C | 18 | [publish_record_task_action_mode](src/shared/publish_record_task_action_mode.s) |
+| main 68000 | COM_52.P +0x294C | 18 | [publish_record_task_action_mode](src/shared/publish_record_task_action_mode.s) |
+| main 68000 | COM_60.P +0x294C | 18 | [publish_record_task_action_mode](src/shared/publish_record_task_action_mode.s) |
+| main 68000 | COM_61.P +0x294C | 18 | [publish_record_task_action_mode](src/shared/publish_record_task_action_mode.s) |
+| main 68000 | COM_62.P +0x294C | 18 | [publish_record_task_action_mode](src/shared/publish_record_task_action_mode.s) |
+| main 68000 | COM_63.P +0x294C | 18 | [publish_record_task_action_mode](src/shared/publish_record_task_action_mode.s) |
+| main 68000 | COM_64.P +0x294C | 18 | [publish_record_task_action_mode](src/shared/publish_record_task_action_mode.s) |
+| main 68000 | COM_65.P +0x294C | 18 | [publish_record_task_action_mode](src/shared/publish_record_task_action_mode.s) |
+| main 68000 | COM_66.P +0x294C | 18 | [publish_record_task_action_mode](src/shared/publish_record_task_action_mode.s) |
+| main 68000 | COM_67.P +0x294C | 18 | [publish_record_task_action_mode](src/shared/publish_record_task_action_mode.s) |
+| main 68000 | COM_70.P +0x294C | 18 | [publish_record_task_action_mode](src/shared/publish_record_task_action_mode.s) |
+| main 68000 | COM_71.P +0x294C | 18 | [publish_record_task_action_mode](src/shared/publish_record_task_action_mode.s) |
+| main 68000 | COM_72.P +0x294C | 18 | [publish_record_task_action_mode](src/shared/publish_record_task_action_mode.s) |
+| main 68000 | COM_73.P +0x294C | 18 | [publish_record_task_action_mode](src/shared/publish_record_task_action_mode.s) |
+| main 68000 | COM_10.P +0xA326 | 18 | [copy_record_grid_coordinates](src/shared/copy_record_grid_coordinates.s) |
+| main 68000 | COM_11.P +0xA326 | 18 | [copy_record_grid_coordinates](src/shared/copy_record_grid_coordinates.s) |
+| main 68000 | COM_12.P +0xA326 | 18 | [copy_record_grid_coordinates](src/shared/copy_record_grid_coordinates.s) |
+| main 68000 | COM_13.P +0xA326 | 18 | [copy_record_grid_coordinates](src/shared/copy_record_grid_coordinates.s) |
+| main 68000 | COM_14.P +0xA326 | 18 | [copy_record_grid_coordinates](src/shared/copy_record_grid_coordinates.s) |
+| main 68000 | COM_20.P +0xA326 | 18 | [copy_record_grid_coordinates](src/shared/copy_record_grid_coordinates.s) |
+| main 68000 | COM_21.P +0xA326 | 18 | [copy_record_grid_coordinates](src/shared/copy_record_grid_coordinates.s) |
+| main 68000 | COM_22.P +0xA326 | 18 | [copy_record_grid_coordinates](src/shared/copy_record_grid_coordinates.s) |
+| main 68000 | COM_30.P +0xA326 | 18 | [copy_record_grid_coordinates](src/shared/copy_record_grid_coordinates.s) |
+| main 68000 | COM_31.P +0xA326 | 18 | [copy_record_grid_coordinates](src/shared/copy_record_grid_coordinates.s) |
+| main 68000 | COM_32.P +0xA326 | 18 | [copy_record_grid_coordinates](src/shared/copy_record_grid_coordinates.s) |
+| main 68000 | COM_33.P +0xA326 | 18 | [copy_record_grid_coordinates](src/shared/copy_record_grid_coordinates.s) |
+| main 68000 | COM_34.P +0xA326 | 18 | [copy_record_grid_coordinates](src/shared/copy_record_grid_coordinates.s) |
+| main 68000 | COM_35.P +0xA326 | 18 | [copy_record_grid_coordinates](src/shared/copy_record_grid_coordinates.s) |
+| main 68000 | COM_40.P +0xA326 | 18 | [copy_record_grid_coordinates](src/shared/copy_record_grid_coordinates.s) |
+| main 68000 | COM_41.P +0xA326 | 18 | [copy_record_grid_coordinates](src/shared/copy_record_grid_coordinates.s) |
+| main 68000 | COM_50.P +0xA376 | 18 | [copy_record_grid_coordinates](src/shared/copy_record_grid_coordinates.s) |
+| main 68000 | COM_51.P +0xA326 | 18 | [copy_record_grid_coordinates](src/shared/copy_record_grid_coordinates.s) |
+| main 68000 | COM_52.P +0xA326 | 18 | [copy_record_grid_coordinates](src/shared/copy_record_grid_coordinates.s) |
+| main 68000 | COM_60.P +0xA326 | 18 | [copy_record_grid_coordinates](src/shared/copy_record_grid_coordinates.s) |
+| main 68000 | COM_61.P +0xA326 | 18 | [copy_record_grid_coordinates](src/shared/copy_record_grid_coordinates.s) |
+| main 68000 | COM_62.P +0xA326 | 18 | [copy_record_grid_coordinates](src/shared/copy_record_grid_coordinates.s) |
+| main 68000 | COM_63.P +0xA326 | 18 | [copy_record_grid_coordinates](src/shared/copy_record_grid_coordinates.s) |
+| main 68000 | COM_64.P +0xA326 | 18 | [copy_record_grid_coordinates](src/shared/copy_record_grid_coordinates.s) |
+| main 68000 | COM_65.P +0xA326 | 18 | [copy_record_grid_coordinates](src/shared/copy_record_grid_coordinates.s) |
+| main 68000 | COM_66.P +0xA326 | 18 | [copy_record_grid_coordinates](src/shared/copy_record_grid_coordinates.s) |
+| main 68000 | COM_67.P +0xA326 | 18 | [copy_record_grid_coordinates](src/shared/copy_record_grid_coordinates.s) |
+| main 68000 | COM_70.P +0xA326 | 18 | [copy_record_grid_coordinates](src/shared/copy_record_grid_coordinates.s) |
+| main 68000 | COM_71.P +0xA326 | 18 | [copy_record_grid_coordinates](src/shared/copy_record_grid_coordinates.s) |
+| main 68000 | COM_72.P +0xA326 | 18 | [copy_record_grid_coordinates](src/shared/copy_record_grid_coordinates.s) |
+| main 68000 | COM_73.P +0xA326 | 18 | [copy_record_grid_coordinates](src/shared/copy_record_grid_coordinates.s) |
+| main 68000 | COM_23.P +0x3A98 | 62 | [combine_record_resource_fields](src/shared/combine_record_resource_fields.s) |
+| main 68000 | COM_24.P +0x3A98 | 62 | [combine_record_resource_fields](src/shared/combine_record_resource_fields.s) |
+| main 68000 | COM_42.P +0x403A | 62 | [combine_record_resource_fields](src/shared/combine_record_resource_fields.s) |
+| main 68000 | COM_43.P +0x403A | 62 | [combine_record_resource_fields](src/shared/combine_record_resource_fields.s) |
+| main 68000 | COM_44.P +0x403A | 62 | [combine_record_resource_fields](src/shared/combine_record_resource_fields.s) |
+| main 68000 | COM_53.P +0x403A | 62 | [combine_record_resource_fields](src/shared/combine_record_resource_fields.s) |
+| main 68000 | COM_54.P +0x403A | 62 | [combine_record_resource_fields](src/shared/combine_record_resource_fields.s) |
+| main 68000 | COM_74.P +0x403A | 62 | [combine_record_resource_fields](src/shared/combine_record_resource_fields.s) |
+| main 68000 | COM_42.P +0x9350 | 82 | [scan_record_search_grid_area](src/shared/scan_record_search_grid_area.s) |
+| main 68000 | COM_43.P +0x9350 | 82 | [scan_record_search_grid_area](src/shared/scan_record_search_grid_area.s) |
+| main 68000 | COM_44.P +0x9350 | 82 | [scan_record_search_grid_area](src/shared/scan_record_search_grid_area.s) |
+| main 68000 | COM_53.P +0x94B8 | 82 | [scan_record_search_grid_area](src/shared/scan_record_search_grid_area.s) |
+| main 68000 | COM_54.P +0x94B8 | 82 | [scan_record_search_grid_area](src/shared/scan_record_search_grid_area.s) |
+| main 68000 | COM_74.P +0x94B8 | 82 | [scan_record_search_grid_area](src/shared/scan_record_search_grid_area.s) |
+| main 68000 | COM_42.P +0x7768 | 74 | [build_record_choice_display_list_com42](src/shared/build_record_choice_display_list_com42.s) |
+| main 68000 | COM_43.P +0x7768 | 74 | [build_record_choice_display_list_com42](src/shared/build_record_choice_display_list_com42.s) |
+| main 68000 | COM_44.P +0x7768 | 74 | [build_record_choice_display_list_com42](src/shared/build_record_choice_display_list_com42.s) |
+| main 68000 | COM_53.P +0x7768 | 74 | [build_record_choice_display_list_com42](src/shared/build_record_choice_display_list_com42.s) |
+| main 68000 | COM_54.P +0x7768 | 74 | [build_record_choice_display_list_com42](src/shared/build_record_choice_display_list_com42.s) |
+| main 68000 | COM_74.P +0x7768 | 74 | [build_record_choice_display_list_com42](src/shared/build_record_choice_display_list_com42.s) |
+| main 68000 | COM_23.P +0x8700 | 206 | [update_record_choice_auxiliary_state_com23](src/shared/update_record_choice_auxiliary_state_com23.s) |
+| main 68000 | COM_24.P +0x8700 | 206 | [update_record_choice_auxiliary_state_com23](src/shared/update_record_choice_auxiliary_state_com23.s) |
+| main 68000 | COM_23.P +0x846A | 174 | [build_record_option_display_com23](src/shared/build_record_option_display_com23.s) |
+| main 68000 | COM_24.P +0x846A | 174 | [build_record_option_display_com23](src/shared/build_record_option_display_com23.s) |
+| main 68000 | COM_23.P +0x839E | 150 | [build_record_bit_option_display_com23](src/shared/build_record_bit_option_display_com23.s) |
+| main 68000 | COM_24.P +0x839E | 150 | [build_record_bit_option_display_com23](src/shared/build_record_bit_option_display_com23.s) |
+| main 68000 | COM_23.P +0x4A04 | 110 | [update_scene_record_rank_com23](src/shared/update_scene_record_rank_com23.s) |
+| main 68000 | COM_24.P +0x4A04 | 110 | [update_scene_record_rank_com23](src/shared/update_scene_record_rank_com23.s) |
+| main 68000 | COM_42.P +0x637A | 36 | [locate_record_search_grid_cell](src/shared/locate_record_search_grid_cell.s) |
+| main 68000 | COM_43.P +0x637A | 36 | [locate_record_search_grid_cell](src/shared/locate_record_search_grid_cell.s) |
+| main 68000 | COM_44.P +0x637A | 36 | [locate_record_search_grid_cell](src/shared/locate_record_search_grid_cell.s) |
+| main 68000 | COM_53.P +0x637A | 36 | [locate_record_search_grid_cell](src/shared/locate_record_search_grid_cell.s) |
+| main 68000 | COM_54.P +0x637A | 36 | [locate_record_search_grid_cell](src/shared/locate_record_search_grid_cell.s) |
+| main 68000 | COM_74.P +0x637A | 36 | [locate_record_search_grid_cell](src/shared/locate_record_search_grid_cell.s) |
+| main 68000 | COM_23.P +0x66B6 | 102 | [step_action_value_task_com23](src/shared/step_action_value_task_com23.s) |
+| main 68000 | COM_24.P +0x66B6 | 102 | [step_action_value_task_com23](src/shared/step_action_value_task_com23.s) |
+| main 68000 | COM_42.P +0x71AE | 34 | [publish_action_record_mode_com42](src/shared/publish_action_record_mode_com42.s) |
+| main 68000 | COM_43.P +0x71AE | 34 | [publish_action_record_mode_com42](src/shared/publish_action_record_mode_com42.s) |
+| main 68000 | COM_44.P +0x71AE | 34 | [publish_action_record_mode_com42](src/shared/publish_action_record_mode_com42.s) |
+| main 68000 | COM_53.P +0x71AE | 34 | [publish_action_record_mode_com42](src/shared/publish_action_record_mode_com42.s) |
+| main 68000 | COM_54.P +0x71AE | 34 | [publish_action_record_mode_com42](src/shared/publish_action_record_mode_com42.s) |
+| main 68000 | COM_74.P +0x71AE | 34 | [publish_action_record_mode_com42](src/shared/publish_action_record_mode_com42.s) |
+| main 68000 | COM_42.P +0x7EA0 | 34 | [process_action_record_table_com42](src/shared/process_action_record_table_com42.s) |
+| main 68000 | COM_43.P +0x7EA0 | 34 | [process_action_record_table_com42](src/shared/process_action_record_table_com42.s) |
+| main 68000 | COM_44.P +0x7EA0 | 34 | [process_action_record_table_com42](src/shared/process_action_record_table_com42.s) |
+| main 68000 | COM_53.P +0x7EA0 | 34 | [process_action_record_table_com42](src/shared/process_action_record_table_com42.s) |
+| main 68000 | COM_54.P +0x7EA0 | 34 | [process_action_record_table_com42](src/shared/process_action_record_table_com42.s) |
+| main 68000 | COM_74.P +0x7EA0 | 34 | [process_action_record_table_com42](src/shared/process_action_record_table_com42.s) |
+| main 68000 | COM_23.P +0x9376 | 100 | [derive_action_display_values_com23](src/shared/derive_action_display_values_com23.s) |
+| main 68000 | COM_24.P +0x9376 | 100 | [derive_action_display_values_com23](src/shared/derive_action_display_values_com23.s) |
+| main 68000 | COM_30.P +0x4348 | 100 | [initialize_scene_record_com30](src/shared/initialize_scene_record_com30.s) |
+| main 68000 | COM_72.P +0x4348 | 100 | [initialize_scene_record_com30](src/shared/initialize_scene_record_com30.s) |
 | main 68000 | COM_10.P +0x6FB6 | 34 | [draw_record_status_bar_segments](src/shared/draw_record_status_bar_segments.s) |
 | main 68000 | COM_11.P +0x6FB6 | 34 | [draw_record_status_bar_segments](src/shared/draw_record_status_bar_segments.s) |
 | main 68000 | COM_12.P +0x6FB6 | 34 | [draw_record_status_bar_segments](src/shared/draw_record_status_bar_segments.s) |
