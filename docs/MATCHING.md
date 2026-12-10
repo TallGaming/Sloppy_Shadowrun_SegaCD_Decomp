@@ -2192,3 +2192,22 @@ The selected-record choice descriptors are byte-identical to the maintained COM_
 - `com_67_prepare_record_action_grid_4bca`: COM_67.P [0x4BCA,0x4BE2); 24 bytes × 1; canonical SHA-256 `0dd96cf9329686c37187e3a13826306f7e0dbc99cbeef227785c09f7c28c6d50`. Source `src/units/com_67_prepare_record_action_grid_4bca.asm`.
 
 Record, table and output-buffer bounds remain unproven. Referenced helpers and tables remain separate.
+
+
+## Record-value, action and selected-value resources — 2026-12-10
+
+The 3 bodies have 14 exact occurrences / 620 bytes across 46 inventory-verified executable files. Neither protected vendor module has a hit. No occurrence overlaps an earlier manifest span, another selected body, or a documented unresolved blocker. Each occurrence has a complete decoded CFG, consistent mapped entries and an external mapped direct caller. No unclassified direct-call encoding in an unknown region targets any byte of these bodies. Direct relative control targets resolve to mapped instructions. Selected-record pool, grid and panel data flow supports inferred game authorship. Supplier attribution and runtime remain unverified.
+
+Each unit has one mapped entry. Shared bodies are identical in every listed occurrence. Matched game-record data and mapped caller paths support the selected routines. Referenced helpers and tables remain separate. Referenced helpers and tables remain outside these spans. Pinned vasm 1.9a (`-Fbin -m68000 -no-opt`) reproduced every occurrence. The static gate verified 6076 spans / 466,794 authored bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt SHA-256 `c9fafa339cadbe400a1fb5713a1a43eb89ff02e5531c138a9f6cece3fbf1df5f`. All 14 claims closed MATCH. All six requested gates passed, including 194 tests.
+
+The 104-byte shared action sum qualifies for Phase 2 after cycle 29 supplied matched game callers.
+
+The six-copy selected-value resource routine qualifies for Phase 2. Its selected-value descriptor matches maintained game data, and the mapped resource helper reads both descriptors as data.
+
+The six-copy selected-record resource routine qualifies for Phase 2. Its callers belong to the mapped selected-record status context, and its resource pointer is used by the matched choice setup.
+
+- `prepare_selected_value_resources_com42_2bee`: COM_42.P [0x2BEE,0x2C0A), COM_43.P [0x2BEE,0x2C0A), COM_44.P [0x2BEE,0x2C0A), COM_53.P [0x2BEE,0x2C0A), COM_54.P [0x2BEE,0x2C0A), COM_74.P [0x2BEE,0x2C0A); 28 bytes × 6; canonical SHA-256 `af40736722e9d7df2ad2a381a56fed798ac31880607f2df7f948e220f8bcb9a7`. Source `src/shared/prepare_selected_value_resources_com42_2bee.s`; provenance `data copied by mapped resource helper`.
+- `prepare_record_resource_choices_com42_7208`: COM_42.P [0x7208,0x7242), COM_43.P [0x7208,0x7242), COM_44.P [0x7208,0x7242), COM_53.P [0x7208,0x7242), COM_54.P [0x7208,0x7242), COM_74.P [0x7208,0x7242); 58 bytes × 6; canonical SHA-256 `c2ec240ad902eaccd57142600ed4af44484498d7aaf5f094e9b4bf966f841536`. Source `src/shared/prepare_record_resource_choices_com42_7208.s`; provenance `selected-record resource pointers`.
+- `sum_acting_record_action_fields_com23_8c72`: COM_23.P [0x8C72,0x8CA6), COM_24.P [0x8C72,0x8CA6); 52 bytes × 2; canonical SHA-256 `d0d1278244ac3c00690b6e772bb972978d153a1a27da7acd1f6e53bde710726e`. Source `src/shared/sum_acting_record_action_fields_com23_8c72.s`; provenance `[['direct', 'calculate_acting_record_action_result_com23_919c'], ['direct', 'calculate_acting_record_action_result_com23_919c']]`.
+
+Record, table and output-buffer bounds remain unproven. Referenced helpers and tables remain separate.

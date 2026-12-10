@@ -8,16 +8,30 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-6062 accepted spans cover 466,174 bytes from 1104 source files. The latest cycle added 20 game routines, 37 spans and 1,344 bytes. All six requested gates passed, including 194 tests. The ISO SHA-256 is `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Runtime was not run. Doctor reports missing pinned Git Perl and a Python version warning; see [status](docs/STATUS.md).
+6076 accepted spans cover 466,794 bytes from 1107 source files. The latest cycle added 3 game routines, 14 spans and 620 bytes. All six requested gates passed, including 194 tests. The ISO SHA-256 is `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Runtime was not run. Doctor reports missing pinned Git Perl and a Python version warning; see [status](docs/STATUS.md).
 
-The strict game-code map covers 1,603,072 bytes; 466,060 matched code bytes are 29.07% of that total. The cataloged-body overlap is 463,364 / 1,355,508 bytes. The 118,966 unique source bytes are 36.23% of the reference estimate.
+The strict game-code map covers 1,603,072 bytes; 466,680 matched code bytes are 29.11% of that total. The cataloged-body overlap is 463,984 / 1,355,508 bytes. The 119,104 unique source bytes are 36.27% of the reference estimate.
 
-The full-rebuilt queue has 15,437 entries, 7,511 closed identities and no active claims. Candidate instances do not establish the game-authored denominator. Batch closure checks the current manifest and static receipt before the derived queue is rebuilt.
+The full-rebuilt queue has 15,423 entries, 7,525 closed identities and no active claims. Candidate instances do not establish the game-authored denominator. Batch closure checks the current manifest and static receipt before the derived queue is rebuilt.
 
 ## Verified functions since the pilot
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_42.P +0x2BEE | 28 | [prepare_selected_value_resources_com42_2bee](src/shared/prepare_selected_value_resources_com42_2bee.s) |
+| main 68000 | COM_43.P +0x2BEE | 28 | [prepare_selected_value_resources_com42_2bee](src/shared/prepare_selected_value_resources_com42_2bee.s) |
+| main 68000 | COM_44.P +0x2BEE | 28 | [prepare_selected_value_resources_com42_2bee](src/shared/prepare_selected_value_resources_com42_2bee.s) |
+| main 68000 | COM_53.P +0x2BEE | 28 | [prepare_selected_value_resources_com42_2bee](src/shared/prepare_selected_value_resources_com42_2bee.s) |
+| main 68000 | COM_54.P +0x2BEE | 28 | [prepare_selected_value_resources_com42_2bee](src/shared/prepare_selected_value_resources_com42_2bee.s) |
+| main 68000 | COM_74.P +0x2BEE | 28 | [prepare_selected_value_resources_com42_2bee](src/shared/prepare_selected_value_resources_com42_2bee.s) |
+| main 68000 | COM_42.P +0x7208 | 58 | [prepare_record_resource_choices_com42_7208](src/shared/prepare_record_resource_choices_com42_7208.s) |
+| main 68000 | COM_43.P +0x7208 | 58 | [prepare_record_resource_choices_com42_7208](src/shared/prepare_record_resource_choices_com42_7208.s) |
+| main 68000 | COM_44.P +0x7208 | 58 | [prepare_record_resource_choices_com42_7208](src/shared/prepare_record_resource_choices_com42_7208.s) |
+| main 68000 | COM_53.P +0x7208 | 58 | [prepare_record_resource_choices_com42_7208](src/shared/prepare_record_resource_choices_com42_7208.s) |
+| main 68000 | COM_54.P +0x7208 | 58 | [prepare_record_resource_choices_com42_7208](src/shared/prepare_record_resource_choices_com42_7208.s) |
+| main 68000 | COM_74.P +0x7208 | 58 | [prepare_record_resource_choices_com42_7208](src/shared/prepare_record_resource_choices_com42_7208.s) |
+| main 68000 | COM_23.P +0x8C72 | 52 | [sum_acting_record_action_fields_com23_8c72](src/shared/sum_acting_record_action_fields_com23_8c72.s) |
+| main 68000 | COM_24.P +0x8C72 | 52 | [sum_acting_record_action_fields_com23_8c72](src/shared/sum_acting_record_action_fields_com23_8c72.s) |
 | main 68000 | COM_23.P +0x9426 | 46 | [calculate_action_display_value_com23_9426](src/shared/calculate_action_display_value_com23_9426.s) |
 | main 68000 | COM_24.P +0x9426 | 46 | [calculate_action_display_value_com23_9426](src/shared/calculate_action_display_value_com23_9426.s) |
 | main 68000 | COM_23.P +0x5522 | 44 | [prepare_selected_record_grid_com23_5522](src/shared/prepare_selected_record_grid_com23_5522.s) |
