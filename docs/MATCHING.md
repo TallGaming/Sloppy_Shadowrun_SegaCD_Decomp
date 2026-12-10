@@ -1420,3 +1420,24 @@ Each source has one mapped entry in every occurrence. The scene-grid row and col
 - `test_record_search_grid_value_com23`: COM_23.P [0x9F74,0x9FB6), 66 bytes × 2; canonical SHA-256 `a715885fac6a66a204fa7f77e363bbf9d063dd0906ac8d82341aec9d65d4f4ba`. Source `src/shared/test_record_search_grid_value_com23.s`.
 
 Record, table and output-buffer bounds remain unproven. Referenced helpers and tables remain separate.
+
+
+## Shared scene-cell and action-task helpers — 2026-12-10
+
+The 11 bodies have 53 exact occurrences / 3,918 bytes across 46 inventory-verified executable files. Neither protected vendor module has a hit. No occurrence overlaps an earlier manifest span, another selected body, or a documented unresolved blocker. Each occurrence has a complete decoded CFG, consistent mapped entries and an external mapped direct caller. No unclassified direct-call encoding in an unknown region targets any byte of these bodies. Direct relative control targets resolve to mapped instructions. Matched record, resource and display callers, and selected-record data flow, support inferred game authorship. Supplier attribution and runtime remain unverified.
+
+Each source has one mapped entry in every occurrence. The scene-cell writers are called by matched scene-grid routines. The scene-record scan uses the game record pool and calls the entry builder; the action-task routines use matched target-record state. Referenced helpers remain separate, including protected frame-transfer helpers. Pinned vasm 1.9a (`-Fbin -m68000 -no-opt`) reproduced every occurrence. The static gate verified 5462 spans / 402,172 authored bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt SHA-256 `a4ee6f524a3e0a6d8d325f4214cdc91f308b6bd057044ec105c5a5c08fd67f21`. All 53 claims closed MATCH. All six requested gates passed, including 194 tests.
+
+- `scan_scene_record_display_list_com42`: COM_42.P [0x442C,0x44A0), 116 bytes × 6; canonical SHA-256 `adcace9c9466104e1315145873a61228dc9c477dddf0c8e258f6cb66efd7fc47`. Source `src/shared/scan_scene_record_display_list_com42.s`.
+- `prepare_scene_record_entries_com42`: COM_42.P [0x44EE,0x45D8), 234 bytes × 6; canonical SHA-256 `70aa4dea801c4489b688bf4d4809e4186c361f7b0c388aacc30aa3fe08c3b80a`. Source `src/shared/prepare_scene_record_entries_com42.s`.
+- `prepare_target_action_task_com42_93f8`: COM_42.P [0x93F8,0x9422), 42 bytes × 3; canonical SHA-256 `f0dd58e72fbcfbea43e40d5bdfb6a60f7c2392bf366e8858f7fe47c9d589ebdf`. Source `src/shared/prepare_target_action_task_com42_93f8.s`.
+- `prepare_target_action_task_com42_ab1e`: COM_42.P [0xAB1E,0xAB48), 42 bytes × 3; canonical SHA-256 `2b0ef1549310a3c8de158785019ebd05fb4919c439ff45a07657b5852d819ac9`. Source `src/shared/prepare_target_action_task_com42_ab1e.s`.
+- `prepare_target_action_task_com53_ac8e`: COM_53.P [0xAC8E,0xACB8), 42 bytes × 3; canonical SHA-256 `532f9970668bcf7633060b1683502a7421f772ccb5fb67c6f084cfd5e3e2eca9`. Source `src/shared/prepare_target_action_task_com53_ac8e.s`.
+- `write_scene_column_cell`: COM_23.P [0x4506,0x4526), 32 bytes × 8; canonical SHA-256 `1ddb537f145560546ec0e86fb210d6213575ebc598a254d3db9ab9220fccd09c`. Source `src/shared/write_scene_column_cell.s`.
+- `write_scene_row_cell`: COM_23.P [0x4600,0x4620), 32 bytes × 8; canonical SHA-256 `fea6bf64f0abec532072941d6280e3c5994d3ffbc2391b2135ad1d1b83b8c743`. Source `src/shared/write_scene_row_cell.s`.
+- `write_modified_scene_column_cell_com23`: COM_23.P [0x4526,0x4560), 58 bytes × 2; canonical SHA-256 `9594ebf49385e06e0a3a460943fdf5d8c13fb0a9843f5175475bfcbe2df9c2e1`. Source `src/shared/write_modified_scene_column_cell_com23.s`.
+- `write_modified_scene_row_cell_com23`: COM_23.P [0x4620,0x465A), 58 bytes × 2; canonical SHA-256 `11780cd91b317ea4edb67f29ffc15880a705f1d38480daa893134e993c5968e3`. Source `src/shared/write_modified_scene_row_cell_com23.s`.
+- `write_modified_scene_column_cell_com42`: COM_42.P [0x4A86,0x4AC0), 58 bytes × 6; canonical SHA-256 `fddb0f2d28fb31637339ccfff85f22ae1259b0304fa0f377d59325a493d9f0a8`. Source `src/shared/write_modified_scene_column_cell_com42.s`.
+- `write_modified_scene_row_cell_com42`: COM_42.P [0x4B80,0x4BBA), 58 bytes × 6; canonical SHA-256 `a808e3f3ac51220b7cf242f35c2bbc73534492daf509fe647aad527afeffa1f6`. Source `src/shared/write_modified_scene_row_cell_com42.s`.
+
+Record, table and output-buffer bounds remain unproven. Referenced helpers and tables remain separate.
