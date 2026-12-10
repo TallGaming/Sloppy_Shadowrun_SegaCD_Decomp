@@ -33582,7 +33582,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x4F86; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: srun-a-p-initialize-record-controller-5966"
           ],
           "file_offset": 22886,
           "in_ghidra": true,
@@ -54011,7 +54012,7 @@
         {
           "end": 23206,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: srun-a-p-initialize-record-controller-5966"
           ],
           "kind": "code",
           "start": 22886
@@ -54029,7 +54030,7 @@
         {
           "end": 23306,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: srun-a-p-initialize-record-controller-5966"
           ],
           "kind": "code",
           "start": 23212
@@ -54047,7 +54048,7 @@
         {
           "end": 23364,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: srun-a-p-initialize-record-controller-5966"
           ],
           "kind": "code",
           "start": 23312
@@ -56698,7 +56699,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x4F86; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: srun-a-p-initialize-record-controller-5966"
               ],
               "incoming": [],
               "kinds": [
@@ -73146,7 +73148,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x4184; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-10-p-run-record-actions-44aa"
           ],
           "file_offset": 17578,
           "in_ghidra": true,
@@ -77209,7 +77212,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-10-p-step-grid-input-9900"
           ],
           "file_offset": 39168,
           "in_ghidra": true,
@@ -77307,7 +77310,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-10-p-step-grid-input-alt-9c3a"
           ],
           "file_offset": 39994,
           "in_ghidra": true,
@@ -95114,12 +95117,28 @@
           "start": 17508
         },
         {
-          "end": 18626,
+          "end": 17578,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 17568
+        },
+        {
+          "end": 17886,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-10-p-run-record-actions-44aa"
+          ],
+          "kind": "code",
+          "start": 17578
+        },
+        {
+          "end": 18626,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 17886
         },
         {
           "end": 18634,
@@ -96884,7 +96903,7 @@
         {
           "end": 39650,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-10-p-step-grid-input-9900"
           ],
           "kind": "code",
           "start": 39168
@@ -96924,7 +96943,7 @@
         {
           "end": 40454,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-10-p-step-grid-input-alt-9c3a"
           ],
           "kind": "code",
           "start": 39994
@@ -98223,7 +98242,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x4184; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-10-p-run-record-actions-44aa"
               ],
               "incoming": [],
               "kinds": [
@@ -98750,7 +98770,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-10-p-step-grid-input-9900"
               ],
               "incoming": [
                 {
@@ -98799,7 +98819,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-10-p-step-grid-input-alt-9c3a"
               ],
               "incoming": [
                 {
@@ -103702,7 +103722,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x4184; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-11-p-run-record-actions-44aa"
           ],
           "file_offset": 17578,
           "in_ghidra": true,
@@ -107860,7 +107881,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-11-p-step-grid-input-9900"
           ],
           "file_offset": 39168,
           "in_ghidra": true,
@@ -107958,7 +107979,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-11-p-step-grid-input-alt-9c3a"
           ],
           "file_offset": 39994,
           "in_ghidra": true,
@@ -126105,12 +126126,28 @@
           "start": 17508
         },
         {
-          "end": 18626,
+          "end": 17578,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 17568
+        },
+        {
+          "end": 17886,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-11-p-run-record-actions-44aa"
+          ],
+          "kind": "code",
+          "start": 17578
+        },
+        {
+          "end": 18626,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 17886
         },
         {
           "end": 18634,
@@ -127837,7 +127874,7 @@
         {
           "end": 39650,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-11-p-step-grid-input-9900"
           ],
           "kind": "code",
           "start": 39168
@@ -127877,7 +127914,7 @@
         {
           "end": 40454,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-11-p-step-grid-input-alt-9c3a"
           ],
           "kind": "code",
           "start": 39994
@@ -129220,7 +129257,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x4184; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-11-p-run-record-actions-44aa"
               ],
               "incoming": [],
               "kinds": [
@@ -129813,7 +129851,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-11-p-step-grid-input-9900"
               ],
               "incoming": [
                 {
@@ -129862,7 +129900,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-11-p-step-grid-input-alt-9c3a"
               ],
               "incoming": [
                 {
@@ -134765,7 +134803,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x4184; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-12-p-run-record-actions-44aa"
           ],
           "file_offset": 17578,
           "in_ghidra": true,
@@ -138828,7 +138867,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-12-p-step-grid-input-9900"
           ],
           "file_offset": 39168,
           "in_ghidra": true,
@@ -138926,7 +138965,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-12-p-step-grid-input-alt-9c3a"
           ],
           "file_offset": 39994,
           "in_ghidra": true,
@@ -156734,12 +156773,28 @@
           "start": 17508
         },
         {
-          "end": 18626,
+          "end": 17578,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 17568
+        },
+        {
+          "end": 17886,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-12-p-run-record-actions-44aa"
+          ],
+          "kind": "code",
+          "start": 17578
+        },
+        {
+          "end": 18626,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 17886
         },
         {
           "end": 18634,
@@ -158504,7 +158559,7 @@
         {
           "end": 39650,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-12-p-step-grid-input-9900"
           ],
           "kind": "code",
           "start": 39168
@@ -158544,7 +158599,7 @@
         {
           "end": 40454,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-12-p-step-grid-input-alt-9c3a"
           ],
           "kind": "code",
           "start": 39994
@@ -159851,7 +159906,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x4184; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-12-p-run-record-actions-44aa"
               ],
               "incoming": [],
               "kinds": [
@@ -160378,7 +160434,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-12-p-step-grid-input-9900"
               ],
               "incoming": [
                 {
@@ -160427,7 +160483,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-12-p-step-grid-input-alt-9c3a"
               ],
               "incoming": [
                 {
@@ -165330,7 +165386,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x4184; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-13-p-run-record-actions-44aa"
           ],
           "file_offset": 17578,
           "in_ghidra": true,
@@ -169393,7 +169450,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-13-p-step-grid-input-9900"
           ],
           "file_offset": 39168,
           "in_ghidra": true,
@@ -169491,7 +169548,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-13-p-step-grid-input-alt-9c3a"
           ],
           "file_offset": 39994,
           "in_ghidra": true,
@@ -187299,12 +187356,28 @@
           "start": 17508
         },
         {
-          "end": 18626,
+          "end": 17578,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 17568
+        },
+        {
+          "end": 17886,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-13-p-run-record-actions-44aa"
+          ],
+          "kind": "code",
+          "start": 17578
+        },
+        {
+          "end": 18626,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 17886
         },
         {
           "end": 18634,
@@ -189069,7 +189142,7 @@
         {
           "end": 39650,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-13-p-step-grid-input-9900"
           ],
           "kind": "code",
           "start": 39168
@@ -189109,7 +189182,7 @@
         {
           "end": 40454,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-13-p-step-grid-input-alt-9c3a"
           ],
           "kind": "code",
           "start": 39994
@@ -190416,7 +190489,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x4184; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-13-p-run-record-actions-44aa"
               ],
               "incoming": [],
               "kinds": [
@@ -190943,7 +191017,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-13-p-step-grid-input-9900"
               ],
               "incoming": [
                 {
@@ -190992,7 +191066,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-13-p-step-grid-input-alt-9c3a"
               ],
               "incoming": [
                 {
@@ -195895,7 +195969,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x4184; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-14-p-run-record-actions-44aa"
           ],
           "file_offset": 17578,
           "in_ghidra": true,
@@ -200053,7 +200128,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-14-p-step-grid-input-9900"
           ],
           "file_offset": 39168,
           "in_ghidra": true,
@@ -200151,7 +200226,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-14-p-step-grid-input-alt-9c3a"
           ],
           "file_offset": 39994,
           "in_ghidra": true,
@@ -218381,12 +218456,28 @@
           "start": 17508
         },
         {
-          "end": 18626,
+          "end": 17578,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 17568
+        },
+        {
+          "end": 17886,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-14-p-run-record-actions-44aa"
+          ],
+          "kind": "code",
+          "start": 17578
+        },
+        {
+          "end": 18626,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 17886
         },
         {
           "end": 18634,
@@ -220113,7 +220204,7 @@
         {
           "end": 39650,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-14-p-step-grid-input-9900"
           ],
           "kind": "code",
           "start": 39168
@@ -220153,7 +220244,7 @@
         {
           "end": 40454,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-14-p-step-grid-input-alt-9c3a"
           ],
           "kind": "code",
           "start": 39994
@@ -221532,7 +221623,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x4184; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-14-p-run-record-actions-44aa"
               ],
               "incoming": [],
               "kinds": [
@@ -222125,7 +222217,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-14-p-step-grid-input-9900"
               ],
               "incoming": [
                 {
@@ -222174,7 +222266,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-14-p-step-grid-input-alt-9c3a"
               ],
               "incoming": [
                 {
@@ -227093,7 +227185,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x4184; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-20-p-run-record-actions-44aa"
           ],
           "file_offset": 17578,
           "in_ghidra": true,
@@ -231270,7 +231363,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-20-p-step-grid-input-9900"
           ],
           "file_offset": 39168,
           "in_ghidra": true,
@@ -231368,7 +231461,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-20-p-step-grid-input-alt-9c3a"
           ],
           "file_offset": 39994,
           "in_ghidra": true,
@@ -249933,12 +250026,28 @@
           "start": 17508
         },
         {
-          "end": 18626,
+          "end": 17578,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 17568
+        },
+        {
+          "end": 17886,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-20-p-run-record-actions-44aa"
+          ],
+          "kind": "code",
+          "start": 17578
+        },
+        {
+          "end": 18626,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 17886
         },
         {
           "end": 18634,
@@ -251665,7 +251774,7 @@
         {
           "end": 39650,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-20-p-step-grid-input-9900"
           ],
           "kind": "code",
           "start": 39168
@@ -251705,7 +251814,7 @@
         {
           "end": 40454,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-20-p-step-grid-input-alt-9c3a"
           ],
           "kind": "code",
           "start": 39994
@@ -253128,7 +253237,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x4184; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-20-p-run-record-actions-44aa"
               ],
               "incoming": [],
               "kinds": [
@@ -253721,7 +253831,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-20-p-step-grid-input-9900"
               ],
               "incoming": [
                 {
@@ -253770,7 +253880,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-20-p-step-grid-input-alt-9c3a"
               ],
               "incoming": [
                 {
@@ -258673,7 +258783,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x4184; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-21-p-run-record-actions-44aa"
           ],
           "file_offset": 17578,
           "in_ghidra": true,
@@ -262764,7 +262875,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-21-p-step-grid-input-9900"
           ],
           "file_offset": 39168,
           "in_ghidra": true,
@@ -262862,7 +262973,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-21-p-step-grid-input-alt-9c3a"
           ],
           "file_offset": 39994,
           "in_ghidra": true,
@@ -280862,12 +280973,28 @@
           "start": 17508
         },
         {
-          "end": 18626,
+          "end": 17578,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 17568
+        },
+        {
+          "end": 17886,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-21-p-run-record-actions-44aa"
+          ],
+          "kind": "code",
+          "start": 17578
+        },
+        {
+          "end": 18626,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 17886
         },
         {
           "end": 18634,
@@ -282596,7 +282723,7 @@
         {
           "end": 39650,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-21-p-step-grid-input-9900"
           ],
           "kind": "code",
           "start": 39168
@@ -282636,7 +282763,7 @@
         {
           "end": 40454,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-21-p-step-grid-input-alt-9c3a"
           ],
           "kind": "code",
           "start": 39994
@@ -283979,7 +284106,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x4184; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-21-p-run-record-actions-44aa"
               ],
               "incoming": [],
               "kinds": [
@@ -284572,7 +284700,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-21-p-step-grid-input-9900"
               ],
               "incoming": [
                 {
@@ -284621,7 +284749,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-21-p-step-grid-input-alt-9c3a"
               ],
               "incoming": [
                 {
@@ -289541,7 +289669,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x4184; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-22-p-run-record-actions-44aa"
           ],
           "file_offset": 17578,
           "in_ghidra": true,
@@ -293623,7 +293752,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-22-p-step-grid-input-9900"
           ],
           "file_offset": 39168,
           "in_ghidra": true,
@@ -293721,7 +293850,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-22-p-step-grid-input-alt-9c3a"
           ],
           "file_offset": 39994,
           "in_ghidra": true,
@@ -312173,12 +312302,28 @@
           "start": 17508
         },
         {
-          "end": 18626,
+          "end": 17578,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 17568
+        },
+        {
+          "end": 17886,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-22-p-run-record-actions-44aa"
+          ],
+          "kind": "code",
+          "start": 17578
+        },
+        {
+          "end": 18626,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 17886
         },
         {
           "end": 18634,
@@ -313943,7 +314088,7 @@
         {
           "end": 39650,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-22-p-step-grid-input-9900"
           ],
           "kind": "code",
           "start": 39168
@@ -313983,7 +314128,7 @@
         {
           "end": 40454,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-22-p-step-grid-input-alt-9c3a"
           ],
           "kind": "code",
           "start": 39994
@@ -315363,7 +315508,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x4184; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-22-p-run-record-actions-44aa"
               ],
               "incoming": [],
               "kinds": [
@@ -315890,7 +316036,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-22-p-step-grid-input-9900"
               ],
               "incoming": [
                 {
@@ -315939,7 +316085,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-22-p-step-grid-input-alt-9c3a"
               ],
               "incoming": [
                 {
@@ -376091,7 +376237,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x4184; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-30-p-run-record-actions-44aa"
           ],
           "file_offset": 17578,
           "in_ghidra": true,
@@ -380173,7 +380320,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-30-p-step-grid-input-9900"
           ],
           "file_offset": 39168,
           "in_ghidra": true,
@@ -380271,7 +380418,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-30-p-step-grid-input-alt-9c3a"
           ],
           "file_offset": 39994,
           "in_ghidra": true,
@@ -399003,12 +399150,28 @@
           "start": 17508
         },
         {
-          "end": 18626,
+          "end": 17578,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 17568
+        },
+        {
+          "end": 17886,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-30-p-run-record-actions-44aa"
+          ],
+          "kind": "code",
+          "start": 17578
+        },
+        {
+          "end": 18626,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 17886
         },
         {
           "end": 18634,
@@ -400773,7 +400936,7 @@
         {
           "end": 39650,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-30-p-step-grid-input-9900"
           ],
           "kind": "code",
           "start": 39168
@@ -400813,7 +400976,7 @@
         {
           "end": 40454,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-30-p-step-grid-input-alt-9c3a"
           ],
           "kind": "code",
           "start": 39994
@@ -402274,7 +402437,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x4184; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-30-p-run-record-actions-44aa"
               ],
               "incoming": [],
               "kinds": [
@@ -402801,7 +402965,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-30-p-step-grid-input-9900"
               ],
               "incoming": [
                 {
@@ -402850,7 +403014,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-30-p-step-grid-input-alt-9c3a"
               ],
               "incoming": [
                 {
@@ -407753,7 +407917,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x4184; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-31-p-run-record-actions-44aa"
           ],
           "file_offset": 17578,
           "in_ghidra": true,
@@ -411835,7 +412000,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-31-p-step-grid-input-9900"
           ],
           "file_offset": 39168,
           "in_ghidra": true,
@@ -411933,7 +412098,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-31-p-step-grid-input-alt-9c3a"
           ],
           "file_offset": 39994,
           "in_ghidra": true,
@@ -429986,12 +430151,28 @@
           "start": 17508
         },
         {
-          "end": 18626,
+          "end": 17578,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 17568
+        },
+        {
+          "end": 17886,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-31-p-run-record-actions-44aa"
+          ],
+          "kind": "code",
+          "start": 17578
+        },
+        {
+          "end": 18626,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 17886
         },
         {
           "end": 18634,
@@ -431756,7 +431937,7 @@
         {
           "end": 39650,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-31-p-step-grid-input-9900"
           ],
           "kind": "code",
           "start": 39168
@@ -431796,7 +431977,7 @@
         {
           "end": 40454,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-31-p-step-grid-input-alt-9c3a"
           ],
           "kind": "code",
           "start": 39994
@@ -433149,7 +433330,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x4184; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-31-p-run-record-actions-44aa"
               ],
               "incoming": [],
               "kinds": [
@@ -433676,7 +433858,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-31-p-step-grid-input-9900"
               ],
               "incoming": [
                 {
@@ -433725,7 +433907,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-31-p-step-grid-input-alt-9c3a"
               ],
               "incoming": [
                 {
@@ -438662,7 +438844,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x4184; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-32-p-run-record-actions-44aa"
           ],
           "file_offset": 17578,
           "in_ghidra": true,
@@ -442839,7 +443022,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-32-p-step-grid-input-9900"
           ],
           "file_offset": 39168,
           "in_ghidra": true,
@@ -442937,7 +443120,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-32-p-step-grid-input-alt-9c3a"
           ],
           "file_offset": 39994,
           "in_ghidra": true,
@@ -461628,12 +461811,28 @@
           "start": 17508
         },
         {
-          "end": 18626,
+          "end": 17578,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 17568
+        },
+        {
+          "end": 17886,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-32-p-run-record-actions-44aa"
+          ],
+          "kind": "code",
+          "start": 17578
+        },
+        {
+          "end": 18626,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 17886
         },
         {
           "end": 18634,
@@ -463360,7 +463559,7 @@
         {
           "end": 39650,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-32-p-step-grid-input-9900"
           ],
           "kind": "code",
           "start": 39168
@@ -463400,7 +463599,7 @@
         {
           "end": 40454,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-32-p-step-grid-input-alt-9c3a"
           ],
           "kind": "code",
           "start": 39994
@@ -464837,7 +465036,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x4184; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-32-p-run-record-actions-44aa"
               ],
               "incoming": [],
               "kinds": [
@@ -465430,7 +465630,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-32-p-step-grid-input-9900"
               ],
               "incoming": [
                 {
@@ -465479,7 +465679,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-32-p-step-grid-input-alt-9c3a"
               ],
               "incoming": [
                 {
@@ -470382,7 +470582,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x4184; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-33-p-run-record-actions-44aa"
           ],
           "file_offset": 17578,
           "in_ghidra": true,
@@ -474464,7 +474665,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-33-p-step-grid-input-9900"
           ],
           "file_offset": 39168,
           "in_ghidra": true,
@@ -474562,7 +474763,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-33-p-step-grid-input-alt-9c3a"
           ],
           "file_offset": 39994,
           "in_ghidra": true,
@@ -492704,12 +492905,28 @@
           "start": 17508
         },
         {
-          "end": 18626,
+          "end": 17578,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 17568
+        },
+        {
+          "end": 17886,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-33-p-run-record-actions-44aa"
+          ],
+          "kind": "code",
+          "start": 17578
+        },
+        {
+          "end": 18626,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 17886
         },
         {
           "end": 18634,
@@ -494474,7 +494691,7 @@
         {
           "end": 39650,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-33-p-step-grid-input-9900"
           ],
           "kind": "code",
           "start": 39168
@@ -494514,7 +494731,7 @@
         {
           "end": 40454,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-33-p-step-grid-input-alt-9c3a"
           ],
           "kind": "code",
           "start": 39994
@@ -495865,7 +496082,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x4184; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-33-p-run-record-actions-44aa"
               ],
               "incoming": [],
               "kinds": [
@@ -496392,7 +496610,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-33-p-step-grid-input-9900"
               ],
               "incoming": [
                 {
@@ -496441,7 +496659,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-33-p-step-grid-input-alt-9c3a"
               ],
               "incoming": [
                 {
@@ -501310,7 +501528,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x4184; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-34-p-run-record-actions-44aa"
           ],
           "file_offset": 17578,
           "in_ghidra": true,
@@ -505422,7 +505641,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-34-p-step-grid-input-9900"
           ],
           "file_offset": 39168,
           "in_ghidra": true,
@@ -505520,7 +505739,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-34-p-step-grid-input-alt-9c3a"
           ],
           "file_offset": 39994,
           "in_ghidra": true,
@@ -523791,12 +524010,28 @@
           "start": 17508
         },
         {
-          "end": 18626,
+          "end": 17578,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 17568
+        },
+        {
+          "end": 17886,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-34-p-run-record-actions-44aa"
+          ],
+          "kind": "code",
+          "start": 17578
+        },
+        {
+          "end": 18626,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 17886
         },
         {
           "end": 18634,
@@ -525499,7 +525734,7 @@
         {
           "end": 39650,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-34-p-step-grid-input-9900"
           ],
           "kind": "code",
           "start": 39168
@@ -525539,7 +525774,7 @@
         {
           "end": 40454,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-34-p-step-grid-input-alt-9c3a"
           ],
           "kind": "code",
           "start": 39994
@@ -527005,7 +527240,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x4184; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-34-p-run-record-actions-44aa"
               ],
               "incoming": [],
               "kinds": [
@@ -527668,7 +527904,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-34-p-step-grid-input-9900"
               ],
               "incoming": [
                 {
@@ -527717,7 +527953,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-34-p-step-grid-input-alt-9c3a"
               ],
               "incoming": [
                 {
@@ -532687,7 +532923,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x4184; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-35-p-run-record-actions-44aa"
           ],
           "file_offset": 17578,
           "in_ghidra": true,
@@ -536769,7 +537006,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-35-p-step-grid-input-9900"
           ],
           "file_offset": 39168,
           "in_ghidra": true,
@@ -536867,7 +537104,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-35-p-step-grid-input-alt-9c3a"
           ],
           "file_offset": 39994,
           "in_ghidra": true,
@@ -555179,12 +555416,28 @@
           "start": 17508
         },
         {
-          "end": 18626,
+          "end": 17578,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 17568
+        },
+        {
+          "end": 17886,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-35-p-run-record-actions-44aa"
+          ],
+          "kind": "code",
+          "start": 17578
+        },
+        {
+          "end": 18626,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 17886
         },
         {
           "end": 18634,
@@ -556949,7 +557202,7 @@
         {
           "end": 39650,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-35-p-step-grid-input-9900"
           ],
           "kind": "code",
           "start": 39168
@@ -556989,7 +557242,7 @@
         {
           "end": 40454,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-35-p-step-grid-input-alt-9c3a"
           ],
           "kind": "code",
           "start": 39994
@@ -558346,7 +558599,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x4184; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-35-p-run-record-actions-44aa"
               ],
               "incoming": [],
               "kinds": [
@@ -558873,7 +559127,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-35-p-step-grid-input-9900"
               ],
               "incoming": [
                 {
@@ -558922,7 +559176,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-35-p-step-grid-input-alt-9c3a"
               ],
               "incoming": [
                 {
@@ -563916,7 +564170,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x4184; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-40-p-run-record-actions-44aa"
           ],
           "file_offset": 17578,
           "in_ghidra": true,
@@ -567998,7 +568253,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-40-p-step-grid-input-9900"
           ],
           "file_offset": 39168,
           "in_ghidra": true,
@@ -568096,7 +568351,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-40-p-step-grid-input-alt-9c3a"
           ],
           "file_offset": 39994,
           "in_ghidra": true,
@@ -586291,12 +586546,28 @@
           "start": 17508
         },
         {
-          "end": 18626,
+          "end": 17578,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 17568
+        },
+        {
+          "end": 17886,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-40-p-run-record-actions-44aa"
+          ],
+          "kind": "code",
+          "start": 17578
+        },
+        {
+          "end": 18626,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 17886
         },
         {
           "end": 18634,
@@ -588061,7 +588332,7 @@
         {
           "end": 39650,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-40-p-step-grid-input-9900"
           ],
           "kind": "code",
           "start": 39168
@@ -588101,7 +588372,7 @@
         {
           "end": 40454,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-40-p-step-grid-input-alt-9c3a"
           ],
           "kind": "code",
           "start": 39994
@@ -589458,7 +589729,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x4184; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-40-p-run-record-actions-44aa"
               ],
               "incoming": [],
               "kinds": [
@@ -589985,7 +590257,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-40-p-step-grid-input-9900"
               ],
               "incoming": [
                 {
@@ -590034,7 +590306,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-40-p-step-grid-input-alt-9c3a"
               ],
               "incoming": [
                 {
@@ -594937,7 +595209,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x4184; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-41-p-run-record-actions-44aa"
           ],
           "file_offset": 17578,
           "in_ghidra": true,
@@ -599019,7 +599292,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-41-p-step-grid-input-9900"
           ],
           "file_offset": 39168,
           "in_ghidra": true,
@@ -599117,7 +599390,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-41-p-step-grid-input-alt-9c3a"
           ],
           "file_offset": 39994,
           "in_ghidra": true,
@@ -617243,12 +617516,28 @@
           "start": 17508
         },
         {
-          "end": 18626,
+          "end": 17578,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 17568
+        },
+        {
+          "end": 17886,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-41-p-run-record-actions-44aa"
+          ],
+          "kind": "code",
+          "start": 17578
+        },
+        {
+          "end": 18626,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 17886
         },
         {
           "end": 18634,
@@ -619013,7 +619302,7 @@
         {
           "end": 39650,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-41-p-step-grid-input-9900"
           ],
           "kind": "code",
           "start": 39168
@@ -619053,7 +619342,7 @@
         {
           "end": 40454,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-41-p-step-grid-input-alt-9c3a"
           ],
           "kind": "code",
           "start": 39994
@@ -620394,7 +620683,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x4184; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-41-p-run-record-actions-44aa"
               ],
               "incoming": [],
               "kinds": [
@@ -620921,7 +621211,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-41-p-step-grid-input-9900"
               ],
               "incoming": [
                 {
@@ -620970,7 +621260,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-41-p-step-grid-input-alt-9c3a"
               ],
               "incoming": [
                 {
@@ -629797,7 +630087,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-42-p-step-record-grid-task-com42-a34a"
           ],
           "file_offset": 41802,
           "in_ghidra": true,
@@ -629860,7 +630150,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-42-p-step-scene-target-com42-a70e"
           ],
           "file_offset": 42766,
           "in_ghidra": true,
@@ -645837,12 +646127,28 @@
           "start": 41258
         },
         {
-          "end": 42506,
+          "end": 41802,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 41632
+        },
+        {
+          "end": 42484,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-42-p-step-record-grid-task-com42-a34a"
+          ],
+          "kind": "code",
+          "start": 41802
+        },
+        {
+          "end": 42506,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 42484
         },
         {
           "end": 42522,
@@ -645891,7 +646197,7 @@
         {
           "end": 43328,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-42-p-step-scene-target-com42-a70e"
           ],
           "kind": "code",
           "start": 42766
@@ -647176,7 +647482,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-42-p-step-record-grid-task-com42-a34a"
               ],
               "incoming": [
                 {
@@ -647281,7 +647587,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-42-p-step-scene-target-com42-a70e"
               ],
               "incoming": [
                 {
@@ -656052,7 +656358,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-43-p-step-record-grid-task-com42-a34a"
           ],
           "file_offset": 41802,
           "in_ghidra": true,
@@ -656115,7 +656421,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-43-p-step-scene-target-com42-a70e"
           ],
           "file_offset": 42766,
           "in_ghidra": true,
@@ -672092,12 +672398,28 @@
           "start": 41258
         },
         {
-          "end": 42506,
+          "end": 41802,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 41632
+        },
+        {
+          "end": 42484,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-43-p-step-record-grid-task-com42-a34a"
+          ],
+          "kind": "code",
+          "start": 41802
+        },
+        {
+          "end": 42506,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 42484
         },
         {
           "end": 42522,
@@ -672146,7 +672468,7 @@
         {
           "end": 43328,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-43-p-step-scene-target-com42-a70e"
           ],
           "kind": "code",
           "start": 42766
@@ -673431,7 +673753,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-43-p-step-record-grid-task-com42-a34a"
               ],
               "incoming": [
                 {
@@ -673536,7 +673858,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-43-p-step-scene-target-com42-a70e"
               ],
               "incoming": [
                 {
@@ -682307,7 +682629,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-44-p-step-record-grid-task-com42-a34a"
           ],
           "file_offset": 41802,
           "in_ghidra": true,
@@ -682370,7 +682692,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-44-p-step-scene-target-com42-a70e"
           ],
           "file_offset": 42766,
           "in_ghidra": true,
@@ -698347,12 +698669,28 @@
           "start": 41258
         },
         {
-          "end": 42506,
+          "end": 41802,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 41632
+        },
+        {
+          "end": 42484,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-44-p-step-record-grid-task-com42-a34a"
+          ],
+          "kind": "code",
+          "start": 41802
+        },
+        {
+          "end": 42506,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 42484
         },
         {
           "end": 42522,
@@ -698401,7 +698739,7 @@
         {
           "end": 43328,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-44-p-step-scene-target-com42-a70e"
           ],
           "kind": "code",
           "start": 42766
@@ -699686,7 +700024,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-44-p-step-record-grid-task-com42-a34a"
               ],
               "incoming": [
                 {
@@ -699791,7 +700129,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-44-p-step-scene-target-com42-a70e"
               ],
               "incoming": [
                 {
@@ -735582,7 +735920,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x4184; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-51-p-run-record-actions-44aa"
           ],
           "file_offset": 17578,
           "in_ghidra": true,
@@ -739664,7 +740003,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-51-p-step-grid-input-9900"
           ],
           "file_offset": 39168,
           "in_ghidra": true,
@@ -739762,7 +740101,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-51-p-step-grid-input-alt-9c3a"
           ],
           "file_offset": 39994,
           "in_ghidra": true,
@@ -757860,12 +758199,28 @@
           "start": 17508
         },
         {
-          "end": 18626,
+          "end": 17578,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 17568
+        },
+        {
+          "end": 17886,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-51-p-run-record-actions-44aa"
+          ],
+          "kind": "code",
+          "start": 17578
+        },
+        {
+          "end": 18626,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 17886
         },
         {
           "end": 18634,
@@ -759630,7 +759985,7 @@
         {
           "end": 39650,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-51-p-step-grid-input-9900"
           ],
           "kind": "code",
           "start": 39168
@@ -759670,7 +760025,7 @@
         {
           "end": 40454,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-51-p-step-grid-input-alt-9c3a"
           ],
           "kind": "code",
           "start": 39994
@@ -761005,7 +761360,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x4184; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-51-p-run-record-actions-44aa"
               ],
               "incoming": [],
               "kinds": [
@@ -761532,7 +761888,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-51-p-step-grid-input-9900"
               ],
               "incoming": [
                 {
@@ -761581,7 +761937,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-51-p-step-grid-input-alt-9c3a"
               ],
               "incoming": [
                 {
@@ -766484,7 +766840,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x4184; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-52-p-run-record-actions-44aa"
           ],
           "file_offset": 17578,
           "in_ghidra": true,
@@ -770547,7 +770904,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-52-p-step-grid-input-9900"
           ],
           "file_offset": 39168,
           "in_ghidra": true,
@@ -770645,7 +771002,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-52-p-step-grid-input-alt-9c3a"
           ],
           "file_offset": 39994,
           "in_ghidra": true,
@@ -788452,12 +788809,28 @@
           "start": 17508
         },
         {
-          "end": 18626,
+          "end": 17578,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 17568
+        },
+        {
+          "end": 17886,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-52-p-run-record-actions-44aa"
+          ],
+          "kind": "code",
+          "start": 17578
+        },
+        {
+          "end": 18626,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 17886
         },
         {
           "end": 18634,
@@ -790222,7 +790595,7 @@
         {
           "end": 39650,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-52-p-step-grid-input-9900"
           ],
           "kind": "code",
           "start": 39168
@@ -790262,7 +790635,7 @@
         {
           "end": 40454,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-52-p-step-grid-input-alt-9c3a"
           ],
           "kind": "code",
           "start": 39994
@@ -791561,7 +791934,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x4184; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-52-p-run-record-actions-44aa"
               ],
               "incoming": [],
               "kinds": [
@@ -792088,7 +792462,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-52-p-step-grid-input-9900"
               ],
               "incoming": [
                 {
@@ -792137,7 +792511,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-52-p-step-grid-input-alt-9c3a"
               ],
               "incoming": [
                 {
@@ -800677,7 +801051,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-53-p-step-record-grid-task-com53-a4ba"
           ],
           "file_offset": 42170,
           "in_ghidra": true,
@@ -800740,7 +801114,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-53-p-step-scene-target-com53-a87e"
           ],
           "file_offset": 43134,
           "in_ghidra": true,
@@ -816282,12 +816656,28 @@
           "start": 41626
         },
         {
-          "end": 42874,
+          "end": 42170,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 42000
+        },
+        {
+          "end": 42852,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-53-p-step-record-grid-task-com53-a4ba"
+          ],
+          "kind": "code",
+          "start": 42170
+        },
+        {
+          "end": 42874,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 42852
         },
         {
           "end": 42890,
@@ -816336,7 +816726,7 @@
         {
           "end": 43696,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-53-p-step-scene-target-com53-a87e"
           ],
           "kind": "code",
           "start": 43134
@@ -817568,7 +817958,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-53-p-step-record-grid-task-com53-a4ba"
               ],
               "incoming": [
                 {
@@ -817673,7 +818063,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-53-p-step-scene-target-com53-a87e"
               ],
               "incoming": [
                 {
@@ -826157,7 +826547,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-54-p-step-record-grid-task-com53-a4ba"
           ],
           "file_offset": 42170,
           "in_ghidra": true,
@@ -826220,7 +826610,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-54-p-step-scene-target-com53-a87e"
           ],
           "file_offset": 43134,
           "in_ghidra": true,
@@ -841762,12 +842152,28 @@
           "start": 41626
         },
         {
-          "end": 42874,
+          "end": 42170,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 42000
+        },
+        {
+          "end": 42852,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-54-p-step-record-grid-task-com53-a4ba"
+          ],
+          "kind": "code",
+          "start": 42170
+        },
+        {
+          "end": 42874,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 42852
         },
         {
           "end": 42890,
@@ -841816,7 +842222,7 @@
         {
           "end": 43696,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-54-p-step-scene-target-com53-a87e"
           ],
           "kind": "code",
           "start": 43134
@@ -843048,7 +843454,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-54-p-step-record-grid-task-com53-a4ba"
               ],
               "incoming": [
                 {
@@ -843153,7 +843559,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-54-p-step-scene-target-com53-a87e"
               ],
               "incoming": [
                 {
@@ -848000,7 +848406,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x4184; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-60-p-run-record-actions-44aa"
           ],
           "file_offset": 17578,
           "in_ghidra": true,
@@ -852063,7 +852470,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-60-p-step-grid-input-9900"
           ],
           "file_offset": 39168,
           "in_ghidra": true,
@@ -852161,7 +852568,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-60-p-step-grid-input-alt-9c3a"
           ],
           "file_offset": 39994,
           "in_ghidra": true,
@@ -869969,12 +870376,28 @@
           "start": 17508
         },
         {
-          "end": 18626,
+          "end": 17578,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 17568
+        },
+        {
+          "end": 17886,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-60-p-run-record-actions-44aa"
+          ],
+          "kind": "code",
+          "start": 17578
+        },
+        {
+          "end": 18626,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 17886
         },
         {
           "end": 18634,
@@ -871739,7 +872162,7 @@
         {
           "end": 39650,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-60-p-step-grid-input-9900"
           ],
           "kind": "code",
           "start": 39168
@@ -871779,7 +872202,7 @@
         {
           "end": 40454,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-60-p-step-grid-input-alt-9c3a"
           ],
           "kind": "code",
           "start": 39994
@@ -873086,7 +873509,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x4184; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-60-p-run-record-actions-44aa"
               ],
               "incoming": [],
               "kinds": [
@@ -873613,7 +874037,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-60-p-step-grid-input-9900"
               ],
               "incoming": [
                 {
@@ -873662,7 +874086,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-60-p-step-grid-input-alt-9c3a"
               ],
               "incoming": [
                 {
@@ -878565,7 +878989,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x4184; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-61-p-run-record-actions-44aa"
           ],
           "file_offset": 17578,
           "in_ghidra": true,
@@ -882647,7 +883072,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-61-p-step-grid-input-9900"
           ],
           "file_offset": 39168,
           "in_ghidra": true,
@@ -882745,7 +883170,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-61-p-step-grid-input-alt-9c3a"
           ],
           "file_offset": 39994,
           "in_ghidra": true,
@@ -901277,12 +901702,28 @@
           "start": 17508
         },
         {
-          "end": 18626,
+          "end": 17578,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 17568
+        },
+        {
+          "end": 17886,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-61-p-run-record-actions-44aa"
+          ],
+          "kind": "code",
+          "start": 17578
+        },
+        {
+          "end": 18626,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 17886
         },
         {
           "end": 18634,
@@ -903047,7 +903488,7 @@
         {
           "end": 39650,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-61-p-step-grid-input-9900"
           ],
           "kind": "code",
           "start": 39168
@@ -903087,7 +903528,7 @@
         {
           "end": 40454,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-61-p-step-grid-input-alt-9c3a"
           ],
           "kind": "code",
           "start": 39994
@@ -904508,7 +904949,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x4184; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-61-p-run-record-actions-44aa"
               ],
               "incoming": [],
               "kinds": [
@@ -905035,7 +905477,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-61-p-step-grid-input-9900"
               ],
               "incoming": [
                 {
@@ -905084,7 +905526,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-61-p-step-grid-input-alt-9c3a"
               ],
               "incoming": [
                 {
@@ -909987,7 +910429,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x4184; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-62-p-run-record-actions-44aa"
           ],
           "file_offset": 17578,
           "in_ghidra": true,
@@ -914050,7 +914493,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-62-p-step-grid-input-9900"
           ],
           "file_offset": 39168,
           "in_ghidra": true,
@@ -914148,7 +914591,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-62-p-step-grid-input-alt-9c3a"
           ],
           "file_offset": 39994,
           "in_ghidra": true,
@@ -932175,12 +932618,28 @@
           "start": 17508
         },
         {
-          "end": 18626,
+          "end": 17578,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 17568
+        },
+        {
+          "end": 17886,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-62-p-run-record-actions-44aa"
+          ],
+          "kind": "code",
+          "start": 17578
+        },
+        {
+          "end": 18626,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 17886
         },
         {
           "end": 18634,
@@ -933945,7 +934404,7 @@
         {
           "end": 39650,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-62-p-step-grid-input-9900"
           ],
           "kind": "code",
           "start": 39168
@@ -933985,7 +934444,7 @@
         {
           "end": 40454,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-62-p-step-grid-input-alt-9c3a"
           ],
           "kind": "code",
           "start": 39994
@@ -935328,7 +935787,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x4184; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-62-p-run-record-actions-44aa"
               ],
               "incoming": [],
               "kinds": [
@@ -935855,7 +936315,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-62-p-step-grid-input-9900"
               ],
               "incoming": [
                 {
@@ -935904,7 +936364,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-62-p-step-grid-input-alt-9c3a"
               ],
               "incoming": [
                 {
@@ -940807,7 +941267,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x4184; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-63-p-run-record-actions-44aa"
           ],
           "file_offset": 17578,
           "in_ghidra": true,
@@ -944870,7 +945331,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-63-p-step-grid-input-9900"
           ],
           "file_offset": 39168,
           "in_ghidra": true,
@@ -944968,7 +945429,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-63-p-step-grid-input-alt-9c3a"
           ],
           "file_offset": 39994,
           "in_ghidra": true,
@@ -962995,12 +963456,28 @@
           "start": 17508
         },
         {
-          "end": 18626,
+          "end": 17578,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 17568
+        },
+        {
+          "end": 17886,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-63-p-run-record-actions-44aa"
+          ],
+          "kind": "code",
+          "start": 17578
+        },
+        {
+          "end": 18626,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 17886
         },
         {
           "end": 18634,
@@ -964765,7 +965242,7 @@
         {
           "end": 39650,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-63-p-step-grid-input-9900"
           ],
           "kind": "code",
           "start": 39168
@@ -964805,7 +965282,7 @@
         {
           "end": 40454,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-63-p-step-grid-input-alt-9c3a"
           ],
           "kind": "code",
           "start": 39994
@@ -966148,7 +966625,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x4184; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-63-p-run-record-actions-44aa"
               ],
               "incoming": [],
               "kinds": [
@@ -966675,7 +967153,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-63-p-step-grid-input-9900"
               ],
               "incoming": [
                 {
@@ -966724,7 +967202,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-63-p-step-grid-input-alt-9c3a"
               ],
               "incoming": [
                 {
@@ -971627,7 +972105,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x4184; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-64-p-run-record-actions-44aa"
           ],
           "file_offset": 17578,
           "in_ghidra": true,
@@ -975690,7 +976169,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-64-p-step-grid-input-9900"
           ],
           "file_offset": 39168,
           "in_ghidra": true,
@@ -975788,7 +976267,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-64-p-step-grid-input-alt-9c3a"
           ],
           "file_offset": 39994,
           "in_ghidra": true,
@@ -993596,12 +994075,28 @@
           "start": 17508
         },
         {
-          "end": 18626,
+          "end": 17578,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 17568
+        },
+        {
+          "end": 17886,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-64-p-run-record-actions-44aa"
+          ],
+          "kind": "code",
+          "start": 17578
+        },
+        {
+          "end": 18626,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 17886
         },
         {
           "end": 18634,
@@ -995366,7 +995861,7 @@
         {
           "end": 39650,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-64-p-step-grid-input-9900"
           ],
           "kind": "code",
           "start": 39168
@@ -995406,7 +995901,7 @@
         {
           "end": 40454,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-64-p-step-grid-input-alt-9c3a"
           ],
           "kind": "code",
           "start": 39994
@@ -996713,7 +997208,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x4184; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-64-p-run-record-actions-44aa"
               ],
               "incoming": [],
               "kinds": [
@@ -997240,7 +997736,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-64-p-step-grid-input-9900"
               ],
               "incoming": [
                 {
@@ -997289,7 +997785,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-64-p-step-grid-input-alt-9c3a"
               ],
               "incoming": [
                 {
@@ -1002192,7 +1002688,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x4184; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-65-p-run-record-actions-44aa"
           ],
           "file_offset": 17578,
           "in_ghidra": true,
@@ -1006274,7 +1006771,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-65-p-step-grid-input-9900"
           ],
           "file_offset": 39168,
           "in_ghidra": true,
@@ -1006372,7 +1006869,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-65-p-step-grid-input-alt-9c3a"
           ],
           "file_offset": 39994,
           "in_ghidra": true,
@@ -1024436,12 +1024933,28 @@
           "start": 17508
         },
         {
-          "end": 18626,
+          "end": 17578,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 17568
+        },
+        {
+          "end": 17886,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-65-p-run-record-actions-44aa"
+          ],
+          "kind": "code",
+          "start": 17578
+        },
+        {
+          "end": 18626,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 17886
         },
         {
           "end": 18634,
@@ -1026206,7 +1026719,7 @@
         {
           "end": 39650,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-65-p-step-grid-input-9900"
           ],
           "kind": "code",
           "start": 39168
@@ -1026246,7 +1026759,7 @@
         {
           "end": 40454,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-65-p-step-grid-input-alt-9c3a"
           ],
           "kind": "code",
           "start": 39994
@@ -1027571,7 +1028084,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x4184; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-65-p-run-record-actions-44aa"
               ],
               "incoming": [],
               "kinds": [
@@ -1028098,7 +1028612,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-65-p-step-grid-input-9900"
               ],
               "incoming": [
                 {
@@ -1028147,7 +1028661,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-65-p-step-grid-input-alt-9c3a"
               ],
               "incoming": [
                 {
@@ -1033050,7 +1033564,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x4184; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-66-p-run-record-actions-44aa"
           ],
           "file_offset": 17578,
           "in_ghidra": true,
@@ -1037132,7 +1037647,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-66-p-step-grid-input-9900"
           ],
           "file_offset": 39168,
           "in_ghidra": true,
@@ -1037230,7 +1037745,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-66-p-step-grid-input-alt-9c3a"
           ],
           "file_offset": 39994,
           "in_ghidra": true,
@@ -1055335,12 +1055850,28 @@
           "start": 17508
         },
         {
-          "end": 18626,
+          "end": 17578,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 17568
+        },
+        {
+          "end": 17886,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-66-p-run-record-actions-44aa"
+          ],
+          "kind": "code",
+          "start": 17578
+        },
+        {
+          "end": 18626,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 17886
         },
         {
           "end": 18634,
@@ -1057105,7 +1057636,7 @@
         {
           "end": 39650,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-66-p-step-grid-input-9900"
           ],
           "kind": "code",
           "start": 39168
@@ -1057145,7 +1057676,7 @@
         {
           "end": 40454,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-66-p-step-grid-input-alt-9c3a"
           ],
           "kind": "code",
           "start": 39994
@@ -1058478,7 +1059009,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x4184; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-66-p-run-record-actions-44aa"
               ],
               "incoming": [],
               "kinds": [
@@ -1059005,7 +1059537,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-66-p-step-grid-input-9900"
               ],
               "incoming": [
                 {
@@ -1059054,7 +1059586,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-66-p-step-grid-input-alt-9c3a"
               ],
               "incoming": [
                 {
@@ -1063957,7 +1064489,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x4184; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-67-p-run-record-actions-44aa"
           ],
           "file_offset": 17578,
           "in_ghidra": true,
@@ -1068039,7 +1068572,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-67-p-step-grid-input-9900"
           ],
           "file_offset": 39168,
           "in_ghidra": true,
@@ -1068137,7 +1068670,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-67-p-step-grid-input-alt-9c3a"
           ],
           "file_offset": 39994,
           "in_ghidra": true,
@@ -1086212,12 +1086745,28 @@
           "start": 17508
         },
         {
-          "end": 18626,
+          "end": 17578,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 17568
+        },
+        {
+          "end": 17886,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-67-p-run-record-actions-44aa"
+          ],
+          "kind": "code",
+          "start": 17578
+        },
+        {
+          "end": 18626,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 17886
         },
         {
           "end": 18634,
@@ -1087982,7 +1088531,7 @@
         {
           "end": 39650,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-67-p-step-grid-input-9900"
           ],
           "kind": "code",
           "start": 39168
@@ -1088022,7 +1088571,7 @@
         {
           "end": 40454,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-67-p-step-grid-input-alt-9c3a"
           ],
           "kind": "code",
           "start": 39994
@@ -1089363,7 +1089912,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x4184; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-67-p-run-record-actions-44aa"
               ],
               "incoming": [],
               "kinds": [
@@ -1089890,7 +1090440,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-67-p-step-grid-input-9900"
               ],
               "incoming": [
                 {
@@ -1089939,7 +1090489,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-67-p-step-grid-input-alt-9c3a"
               ],
               "incoming": [
                 {
@@ -1126922,7 +1127472,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x4184; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-70-p-run-record-actions-44aa"
           ],
           "file_offset": 17578,
           "in_ghidra": true,
@@ -1131035,7 +1131586,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-70-p-step-grid-input-9900"
           ],
           "file_offset": 39168,
           "in_ghidra": true,
@@ -1131133,7 +1131684,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-70-p-step-grid-input-alt-9c3a"
           ],
           "file_offset": 39994,
           "in_ghidra": true,
@@ -1149386,12 +1149937,28 @@
           "start": 17508
         },
         {
-          "end": 18626,
+          "end": 17578,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 17568
+        },
+        {
+          "end": 17886,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-70-p-run-record-actions-44aa"
+          ],
+          "kind": "code",
+          "start": 17578
+        },
+        {
+          "end": 18626,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 17886
         },
         {
           "end": 18634,
@@ -1151138,7 +1151705,7 @@
         {
           "end": 39650,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-70-p-step-grid-input-9900"
           ],
           "kind": "code",
           "start": 39168
@@ -1151178,7 +1151745,7 @@
         {
           "end": 40454,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-70-p-step-grid-input-alt-9c3a"
           ],
           "kind": "code",
           "start": 39994
@@ -1152547,7 +1153114,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x4184; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-70-p-run-record-actions-44aa"
               ],
               "incoming": [],
               "kinds": [
@@ -1153140,7 +1153708,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-70-p-step-grid-input-9900"
               ],
               "incoming": [
                 {
@@ -1153189,7 +1153757,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-70-p-step-grid-input-alt-9c3a"
               ],
               "incoming": [
                 {
@@ -1158094,7 +1158662,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x4184; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-71-p-run-record-actions-44aa"
           ],
           "file_offset": 17578,
           "in_ghidra": true,
@@ -1162158,7 +1162727,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-71-p-step-grid-input-9900"
           ],
           "file_offset": 39168,
           "in_ghidra": true,
@@ -1162256,7 +1162825,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-71-p-step-grid-input-alt-9c3a"
           ],
           "file_offset": 39994,
           "in_ghidra": true,
@@ -1180174,12 +1180743,28 @@
           "start": 17508
         },
         {
-          "end": 18626,
+          "end": 17578,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 17568
+        },
+        {
+          "end": 17886,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-71-p-run-record-actions-44aa"
+          ],
+          "kind": "code",
+          "start": 17578
+        },
+        {
+          "end": 18626,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 17886
         },
         {
           "end": 18634,
@@ -1181944,7 +1182529,7 @@
         {
           "end": 39650,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-71-p-step-grid-input-9900"
           ],
           "kind": "code",
           "start": 39168
@@ -1181984,7 +1182569,7 @@
         {
           "end": 40454,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-71-p-step-grid-input-alt-9c3a"
           ],
           "kind": "code",
           "start": 39994
@@ -1183314,7 +1183899,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x4184; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-71-p-run-record-actions-44aa"
               ],
               "incoming": [],
               "kinds": [
@@ -1183841,7 +1184427,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-71-p-step-grid-input-9900"
               ],
               "incoming": [
                 {
@@ -1183890,7 +1184476,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-71-p-step-grid-input-alt-9c3a"
               ],
               "incoming": [
                 {
@@ -1188793,7 +1189379,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x4184; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-72-p-run-record-actions-44aa"
           ],
           "file_offset": 17578,
           "in_ghidra": true,
@@ -1192923,7 +1193510,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-72-p-step-grid-input-9900"
           ],
           "file_offset": 39168,
           "in_ghidra": true,
@@ -1193021,7 +1193608,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-72-p-step-grid-input-alt-9c3a"
           ],
           "file_offset": 39994,
           "in_ghidra": true,
@@ -1211226,12 +1211813,28 @@
           "start": 17508
         },
         {
-          "end": 18626,
+          "end": 17578,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 17568
+        },
+        {
+          "end": 17886,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-72-p-run-record-actions-44aa"
+          ],
+          "kind": "code",
+          "start": 17578
+        },
+        {
+          "end": 18626,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 17886
         },
         {
           "end": 18634,
@@ -1212978,7 +1213581,7 @@
         {
           "end": 39650,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-72-p-step-grid-input-9900"
           ],
           "kind": "code",
           "start": 39168
@@ -1213018,7 +1213621,7 @@
         {
           "end": 40454,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-72-p-step-grid-input-alt-9c3a"
           ],
           "kind": "code",
           "start": 39994
@@ -1214405,7 +1215008,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x4184; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-72-p-run-record-actions-44aa"
               ],
               "incoming": [],
               "kinds": [
@@ -1214998,7 +1215602,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-72-p-step-grid-input-9900"
               ],
               "incoming": [
                 {
@@ -1215047,7 +1215651,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-72-p-step-grid-input-alt-9c3a"
               ],
               "incoming": [
                 {
@@ -1219950,7 +1220554,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x4184; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-73-p-run-record-actions-44aa"
           ],
           "file_offset": 17578,
           "in_ghidra": true,
@@ -1224032,7 +1224637,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-73-p-step-grid-input-9900"
           ],
           "file_offset": 39168,
           "in_ghidra": true,
@@ -1224130,7 +1224735,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-73-p-step-grid-input-alt-9c3a"
           ],
           "file_offset": 39994,
           "in_ghidra": true,
@@ -1242187,12 +1242792,28 @@
           "start": 17508
         },
         {
-          "end": 18626,
+          "end": 17578,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 17568
+        },
+        {
+          "end": 17886,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-73-p-run-record-actions-44aa"
+          ],
+          "kind": "code",
+          "start": 17578
+        },
+        {
+          "end": 18626,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 17886
         },
         {
           "end": 18634,
@@ -1243957,7 +1244578,7 @@
         {
           "end": 39650,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-73-p-step-grid-input-9900"
           ],
           "kind": "code",
           "start": 39168
@@ -1243997,7 +1244618,7 @@
         {
           "end": 40454,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-73-p-step-grid-input-alt-9c3a"
           ],
           "kind": "code",
           "start": 39994
@@ -1245332,7 +1245953,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x4184; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-73-p-run-record-actions-44aa"
               ],
               "incoming": [],
               "kinds": [
@@ -1245859,7 +1246481,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-73-p-step-grid-input-9900"
               ],
               "incoming": [
                 {
@@ -1245908,7 +1246530,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-73-p-step-grid-input-alt-9c3a"
               ],
               "incoming": [
                 {
@@ -1254448,7 +1255070,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-74-p-step-record-grid-task-com53-a4ba"
           ],
           "file_offset": 42170,
           "in_ghidra": true,
@@ -1254511,7 +1255133,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-74-p-step-scene-target-com53-a87e"
           ],
           "file_offset": 43134,
           "in_ghidra": true,
@@ -1270053,12 +1270675,28 @@
           "start": 41626
         },
         {
-          "end": 42874,
+          "end": 42170,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 42000
+        },
+        {
+          "end": 42852,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-74-p-step-record-grid-task-com53-a4ba"
+          ],
+          "kind": "code",
+          "start": 42170
+        },
+        {
+          "end": 42874,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 42852
         },
         {
           "end": 42890,
@@ -1270107,7 +1270745,7 @@
         {
           "end": 43696,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-74-p-step-scene-target-com53-a87e"
           ],
           "kind": "code",
           "start": 43134
@@ -1271339,7 +1271977,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-74-p-step-record-grid-task-com53-a4ba"
               ],
               "incoming": [
                 {
@@ -1271444,7 +1272082,7 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "incoming control flow from additional byte-exact maintained code"
+                "byte-exact maintained unit entry: com-74-p-step-scene-target-com53-a87e"
               ],
               "incoming": [
                 {
@@ -1272492,11 +1273130,11 @@
     "reference/code_map_bios_vectors.json": "dfecd2974a2caa15a1291d6061590194312ef43a5c57fc1ebd5ff859827644d8",
     "reference/code_map_trace_evidence.json": "6f615fa1b46317bf3d5139e008e73598d813b4b5acee5eb9857509613beb9f3b",
     "reference/code_map_vendor_evidence.json": "8dc757288c41b032457e2d7a5fa2fc1c5a74b306806c2fb2db4a35bf8187e7dc",
-    "reference/function_census.json": "a15214335616ce129de4bee61bcfc7db8a2717d969f0133710836a6b72865fa2",
+    "reference/function_census.json": "d9678e563100bbaf0428db5fb923d2dd68a7e32e8ec037bf3d8e5bb1661c521a",
     "reference/ghidra_function_discovery.json": "cf7275b3567355eae48515b6d560dc1920b045f451ab7a18034df59bddb1e169",
     "reference/ghidra_vendor_comparison.json": "f4245086831ab8e71c96307fda17aef62193105fa0042f96960759ba1ce4cb38",
     "reference/inventory.json": "720dd688f9d5846527bd2c9d2cb06028ee283ab692c65792e48c061d10cfc9ca",
-    "reference/manifest.json": "613b4c2b55a811a66a41833d8da9b5c0091b93aad1e17e3a9f8b063568d228a0",
+    "reference/manifest.json": "3c2f6c8fba90c3046540db51547688b1503a979339fdf18083f5b37f62f6a3e4",
     "reference/static-checkpoints/function-census-reconciliation-2026-12-01/audit.json": "21f55a17e60514908aec65d79a87b91ddaf43d091946bb24d25923e8a8d18b57",
     "src/pilot/srun_a_controller.asm": "e360fffef697a104cafbb1bfea000a234d51606ae4e94e8dcc6bdc017c217419",
     "src/shared/adjust_scene_grid_cell_bytes_com23.s": "61b01bf9a5d6cfc31c9d87d71e535cfef9c8aad3b9ad1aa907f0f1af0f20d4c3",
@@ -1272875,6 +1273513,7 @@
     "src/shared/resolve_grid_cell_display.s": "3f52ba3d9653ac82d7f5d26b6ff51ab2b7d81edda6e02a0380d167726bd06652",
     "src/shared/restore_scene_record_fields.s": "162edccbff3f8b6ac7fd105efd2764d8fcc312fcd63d2d092fed8ff625c8f012",
     "src/shared/resume_record_display.s": "9800b5aa6e22ae9acac0b0a0eba456757233fb2ccd09f51b6ef47a29dfc2f613",
+    "src/shared/run_record_actions.s": "3ca6ee75421caee42820ef61dbf53a0f18761ec56b42de5265523c0fd5f88e58",
     "src/shared/run_record_display_sequence.s": "8549aaea636e1c7721ae874879046bf87f9061f8021b972da2e2873e81a15613",
     "src/shared/run_record_selection_panel_com12.s": "f3138101646652a376841b9c4d22aa123970fbeb4b11a7a30919ab2b6b552b87",
     "src/shared/run_record_selection_panel_com30.s": "0b87a44440ea0c1de052eccf583828bbb92ba6a7414ef79f09cfb9e483f45677",
@@ -1272921,9 +1273560,15 @@
     "src/shared/step_action_value_frames_with_delay.s": "f14d1403ebaee6e07d46c2764fbd867df836a1cd1e10641782fec83f644f3c55",
     "src/shared/step_action_value_task_com23.s": "6d6c7724a76866feecd1d3c30a44ec3369ba976520463b9687af1a970338cc6b",
     "src/shared/step_centering_and_resume.s": "c59949956bed9e1ca299aa6075880bc6807cdbc3d14209c18dc93d362fbfe7ef",
+    "src/shared/step_grid_input.s": "ece3b648fbe5a2815b1f0962fb6872aa293893b5976d410ff0e1cab25b11ebad",
+    "src/shared/step_grid_input_alt.s": "891cc1326deee6d4bbc5a4ce303704aee06f19971e6e65f614e6b3a7883bd075",
+    "src/shared/step_record_grid_task_com42.s": "2595cf8e190fbfeb7dff966bb919ce83fcf2d96b9f8798ef2728fb690cd9312c",
+    "src/shared/step_record_grid_task_com53.s": "a6e4f91259302be00c7ad2bc7a333b25f5436e93f0332f0e549833ecd46da4dd",
     "src/shared/step_record_horizontal.s": "f552b3b5202fc72aa334ded8406f968f9a7e71bdcf9697d76e271b44e6b20dfa",
     "src/shared/step_record_scene_scroll_task_com23.s": "3edca920d7b4c897b6dbc1b7eb8962cb4857c860ecac0838157b4efb1ae5cfc5",
     "src/shared/step_record_vertical.s": "09028da67a9b1e7298f0ccf06b487dc6da19a865673cda750b5f4ad7335df3bb",
+    "src/shared/step_scene_target_com42.s": "e851a26c1efdde220670a2c07c7e8c219feb360f12e3f342cbafaa851afdff39",
+    "src/shared/step_scene_target_com53.s": "5403e2564bcef94e532d20e3040c1517522738b89c1cde28e8d7a92c3871fd2b",
     "src/shared/step_value_frames_with_delay.s": "5902a5e40821ad67c9721510b5f384b0e99db174d3e08aed41660134d81485bb",
     "src/shared/store_action_resource_slot_pointer_com23_3bec.s": "387b49f1bc5aea4fc9930510a31d84807750ffa12346ab84d077594c6b0cca7e",
     "src/shared/store_record_slot_resource_pointer.s": "ce850d9aacede70578d8818ce4d818b73ad469c876d4ef2431a620a64afb71da",
@@ -1273545,6 +1274190,7 @@
     "src/units/srun_a_indexed_two_row_vdp_writer_7400.asm": "49041697ce6ada3e36285e0e94531a521442408d0c6226cc4f89d5491069028a",
     "src/units/srun_a_indexed_vdp_tile_pair_writer_7542.asm": "130ce693f8925bb5a1a355308e7c89da75eb55037b3d94b3a9c273fad357c81a",
     "src/units/srun_a_init_0420.asm": "1e851096698ba6955bf12ee360e74e807bf7f857afd00e2a00ce1955066d64b0",
+    "src/units/srun_a_initialize_record_controller_5966.asm": "791f43f4d2ff9c5a9cfa330f6b0443cb67cdadc7655ad70934c39cc4155b3a1a",
     "src/units/srun_a_input_state_sampler_5b44.asm": "a92652d4d6db798078dbedfade8f14a2f692f5c22a802f9878f349840bfd60f9",
     "src/units/srun_a_input_state_tail_handler_5bda.asm": "f59117c89b3dd58cc619591168127dabf1c763ad89b195d70be5e9c0c1d90c3d",
     "src/units/srun_a_interrupt_guard_032c.asm": "83992e7c8f8a910f716f20ced08223d47070f8452a293371fa63b5fd3cab44df",
@@ -1345212,7 +1345858,7 @@
       "unknown": 491230
     },
     "regions_by_kind": {
-      "code": 12664,
+      "code": 12736,
       "data": 1161,
       "padding": 0,
       "pointer_table": 1,

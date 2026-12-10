@@ -2378,3 +2378,20 @@ Every selected-record context path was verified for all six images.
 - `queue_record_status_code_9203_com42_77f2`: COM_42.P [0x77F2,0x7800), COM_43.P [0x77F2,0x7800), COM_44.P [0x77F2,0x7800), COM_53.P [0x77F2,0x7800), COM_54.P [0x77F2,0x7800), COM_74.P [0x77F2,0x7800); 14 bytes × 6; canonical SHA-256 `fb479cd8af574120117e115333b6dec5df9830dee78372cf2f79c96bb167de64`. Source `src/shared/queue_record_status_code_9203_com42_77f2.s`.
 
 Record, table and output-buffer bounds remain unproven. Referenced helpers and tables remain separate.
+
+## Track D game-state controllers — 2026-12-10 11:25 EST
+
+The 8 routines cover 103 verified image spans and 45430 code bytes. All mapped entries, code ranges, cross-range edges, callers and callback evidence were checked against the hash-bound map. Full-body scans found no protected vendor hit, protected-family shape, unclassified call in an unknown region, or enrolled-envelope overlap. Record, input, grid, selected-action and matched game-code helper flow supports inferred game ownership. Runtime and supplier attribution remain unverified.
+
+Pinned vasm reproduced every code range. The static whole-disc gate passed, preserving all non-target bytes and the two six-byte gaps in SRUN_A.P. ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt SHA-256 `3aa37fc061da704b1cc8583e1f45766f2d41d997869ea7bd99b25fd869f97fed`. All 103 claims closed MATCH. The session worker was GPT-6-based Codex; its exact model ID and effort were not exposed. Claim-to-close elapsed time was 825–826 seconds, including both builds and disc gates. All six requested gates and 211 tests passed. The Track D verifier accepts a pre-rebuild map only when the prior manifest is recovered byte-for-byte by removing newly sourced appended units; changed or reordered old units remain rejected.
+
+- `step_grid_input`: COM_10.P [0x9900,0x9AE2); entries 0x9900, 0x9910; 482 bytes × 30; SHA-256 `67f54c78f14073952b8550ac97bd8c7f3c6c75553badb372b8d9407d22d9ca71`. Source `src/shared/step_grid_input.s`.
+- `step_grid_input_alt`: COM_10.P [0x9C3A,0x9E06); entries 0x9C3A, 0x9C4A; 460 bytes × 30; SHA-256 `2a17b9e68f18040737e4503ea2f7f42b25fb56b90b7ee592931ac0e56e745515`. Source `src/shared/step_grid_input_alt.s`.
+- `run_record_actions`: COM_10.P [0x44AA,0x45DE); entries 0x44AA, 0x44B2, 0x45BE; 308 bytes × 30; SHA-256 `862b57418b681635d7229216608b6b11baadacb5e4d489ec2fcfbdf74362ba67`. Source `src/shared/run_record_actions.s`.
+- `srun_a_initialize_record_controller_5966`: SRUN_A.P [0x5966,0x5AA6), [0x5AAC,0x5B0A), [0x5B10,0x5B44); entries 0x5966, 0x5A54; 466 bytes × 1; SHA-256 `a14067e3c72089db00a1c839f2c843c26ded8961759377b7502a13d19586bab9`. Source `src/units/srun_a_initialize_record_controller_5966.asm`.
+- `step_record_grid_task_com42`: COM_42.P [0xA34A,0xA5F4); entries 0xA34A, 0xA35A; 682 bytes × 3; SHA-256 `f0fd564cd1a61fd5eaf8aeb68e746fc8ba644b765a81433fc02cbb6fd750ad6a`. Source `src/shared/step_record_grid_task_com42.s`.
+- `step_record_grid_task_com53`: COM_53.P [0xA4BA,0xA764); entries 0xA4BA, 0xA4CA; 682 bytes × 3; SHA-256 `ee5020cf393582ba261035a9b78cd50b2ad4bd27b9d3b9d28401fe8cdf9c16a4`. Source `src/shared/step_record_grid_task_com53.s`.
+- `step_scene_target_com42`: COM_42.P [0xA70E,0xA940); entries 0xA70E, 0xA71E; 562 bytes × 3; SHA-256 `0b6d4decd802f73fd1b6490d08dcc54a38b3e7943a7acf3e5281e8262da43cbb`. Source `src/shared/step_scene_target_com42.s`.
+- `step_scene_target_com53`: COM_53.P [0xA87E,0xAAB0); entries 0xA87E, 0xA88E; 562 bytes × 3; SHA-256 `055db26a9e85c1d038cef59e00d59776a7e9a0f2ea746bc3e0ca1d6e7d06b18c`. Source `src/shared/step_scene_target_com53.s`.
+
+The prior SRUN_A.P +0x5966 blocker is resolved by Track D range and gap verification. All preserved helpers remain outside these sources.

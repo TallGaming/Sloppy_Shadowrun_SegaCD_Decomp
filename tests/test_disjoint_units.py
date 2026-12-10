@@ -177,6 +177,25 @@ class TrackDTests(unittest.TestCase):
                  mock.patch.object(build_function_queue, "_check_code_map_bindings", side_effect=ValueError("stale")):
                 self.assertIsNone(build_function_queue._read_incremental_cache(output, cache, root, {}))
 
+    def test_static_gate_accepts_only_an_exact_append_to_mapped_manifest(self):
+        encode = lambda data: (json.dumps(data, indent=2) + "\n").encode("utf-8")
+        current = copy.deepcopy(self.manifest)
+        self.assertTrue(assembly_units._track_d_manifest_binding(encode(current), self.map))
+        current["assembly_units"].append(self.unit())
+        self.assertTrue(assembly_units._track_d_manifest_binding(encode(current), self.map))
+        changed = copy.deepcopy(current)
+        changed["assembly_units"][0]["length"] += 2
+        self.assertFalse(assembly_units._track_d_manifest_binding(encode(changed), self.map))
+        changed = copy.deepcopy(current)
+        changed["assembly_units"].insert(0, changed["assembly_units"].pop())
+        self.assertFalse(assembly_units._track_d_manifest_binding(encode(changed), self.map))
+        changed = copy.deepcopy(current)
+        changed["assembly_units"][-1]["authored_source"] = current["assembly_units"][0]["authored_source"]
+        self.assertFalse(assembly_units._track_d_manifest_binding(encode(changed), self.map))
+        changed = copy.deepcopy(current)
+        changed["title"] += " changed"
+        self.assertFalse(assembly_units._track_d_manifest_binding(encode(changed), self.map))
+
     def test_history_uses_code_ranges_and_match_close_uses_primary_entry(self):
         item = {"file": "SRUN_A.P", "offset": "0x5966", "candidate_length": 466, "track_d": self.body}
         at = datetime.now(timezone.utc)

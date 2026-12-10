@@ -310,6 +310,41 @@ def verify_unit(unit: dict, manifest: dict, iso_path: Path, inventory: dict | No
     return receipt
 
 
+def _track_d_manifest_binding(manifest_bytes: bytes, code_map: dict) -> bool:
+    """Accept the mapped manifest or an exactly proven append-only extension.
+
+    New Track D units must pass the static gate before the census and map can
+    be rebuilt.  The map therefore binds the previous manifest during that
+    gate.  Reconstruct its exact bytes by removing the suffix whose sources
+    were absent from the map.  A changed, removed, reordered or reused old
+    unit cannot pass this hash check.
+    """
+    expected = code_map.get("inputs", {}).get("reference/manifest.json")
+    if sha256_bytes(manifest_bytes) == expected:
+        return True
+    try:
+        current = json.loads(manifest_bytes)
+        if (json.dumps(current, indent=2) + "\n").encode("utf-8") != manifest_bytes:
+            return False
+        units = current["assembly_units"]
+        if not isinstance(units, list):
+            return False
+        cut = len(units)
+        while cut:
+            item = units[cut - 1]
+            if not isinstance(item, dict) or not isinstance(item.get("authored_source"), str):
+                return False
+            if item["authored_source"] in code_map.get("inputs", {}):
+                break
+            cut -= 1
+        if cut == len(units):
+            return False
+        previous = dict(current, assembly_units=units[:cut])
+        return sha256_bytes((json.dumps(previous, indent=2) + "\n").encode("utf-8")) == expected
+    except (KeyError, TypeError, UnicodeDecodeError, ValueError):
+        return False
+
+
 def _verify_disjoint_unit(unit, manifest, iso_path, inventory, built, receipt, receipt_path, disc_offset):
     """Bind a disjoint assembly to the image, strict map, edges and code bytes."""
     track_d.validate_placeholder(unit, built)
@@ -322,10 +357,13 @@ def _verify_disjoint_unit(unit, manifest, iso_path, inventory, built, receipt, r
     ranges = track_d.check_hashes(unit, blob)
     code_map = json.loads((REPO_ROOT / "reference" / "code_map.json").read_text(encoding="utf-8"))
     for relative in ("reference/inventory.json", "reference/ghidra_function_discovery.json",
-                     "reference/function_census.json", "reference/manifest.json",
+                     "reference/function_census.json",
                      "tools/code_map.py", "tools/track_d.py"):
         if code_map.get("inputs", {}).get(relative) != sha256_file(REPO_ROOT / relative):
             raise ValueError(f"{unit['id']}: stale Track D code-map input: {relative}")
+    manifest_bytes = (REPO_ROOT / "reference/manifest.json").read_bytes()
+    if json.loads(manifest_bytes) != manifest or not _track_d_manifest_binding(manifest_bytes, code_map):
+        raise ValueError(f"{unit['id']}: stale Track D code-map input: reference/manifest.json")
     mapped = next((item for item in code_map["images"] if item["file"] == unit["file"]), None)
     if mapped is None or mapped.get("sha256") != unit["image_sha256"]:
         raise ValueError(f"{unit['id']}: Track D code-map image hash mismatch")
