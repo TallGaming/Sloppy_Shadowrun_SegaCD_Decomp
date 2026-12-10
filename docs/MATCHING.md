@@ -2477,3 +2477,27 @@ Pinned vasm reproduced both spans. The static disc gate reproduced ISO SHA-256 `
 - `com_68_clear_selected_record_flag_82dc`: COM_68.P [0x82DC,0x830A); 46 bytes; SHA-256 `7a3ebd5e4db43a573d9b4db04111f5696fe863fead5ef54d7184e8e6200c3d19`. Source `src/units/com_68_clear_selected_record_flag_82dc.asm`.
 
 All referenced helper bodies, data and previously matched assembly remain separate.
+
+## Record values and scene helpers — 2026-12-10 13:32 EST
+
+These 15 routines cover 278 image spans and 14224 code bytes. Each enrolled occurrence has a mapped entry, complete CFG, reviewed game-record or scene provenance and byte-identical body. Other occurrences without the required evidence remain open. Vendor hits, locked shapes, overlaps and unclassified direct-call encodings were excluded. Supplier attribution and runtime remain unverified.
+
+Pinned vasm reproduced every enrolled span. The static gate reproduced ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt SHA-256 `87620e59de774a1ba0a7b7ced4452cf9f2f9995400524fa862dc264df59108f3`. All 278 claims closed MATCH. GPT-6-based Codex was the session worker; exact model ID and effort were not exposed. Claim-to-close elapsed time was 528–530 seconds. All six gates and 211 tests passed.
+
+- `compute_selected_record_metric`: COM_10.P [0xABAA,0xAC0E); 100 bytes × 31; SHA-256 `878581bac7ba708a0741629d36c24cae596fdc161dc391be423adbf5004a4a90`. Source `src/shared/compute_selected_record_metric.s`.
+- `sum_record_entry_values`: COM_10.P [0xA606,0xA63C); 54 bytes × 32; SHA-256 `285a43349e1fe30ff7f74a6f07522dda1ee476d875fc3197a14d556012379da9`. Source `src/shared/sum_record_entry_values.s`.
+- `select_record_auxiliary_buffers`: COM_10.P [0xAFAA,0xAFDE); 52 bytes × 31; SHA-256 `c93d7346551330c6f2ad82d96be49f2674479a38246cc58641cb26de7de527d5`. Source `src/shared/select_record_auxiliary_buffers.s`.
+- `compute_record_mode_minimum`: COM_10.P [0xAD22,0xAD54); 50 bytes × 32; SHA-256 `18ddb5672454711cb3f3f07f7b947e4dd0c9d3fd5c32e10ced69c610fe305a92`. Source `src/shared/compute_record_mode_minimum.s`.
+- `sum_record_choice_values`: COM_10.P [0xAC2C,0xAC5C); 48 bytes × 31; SHA-256 `dcb16168992661259ae23c3606f6feb8fc61e329798d8b83e6f265ce95db1216`. Source `src/shared/sum_record_choice_values.s`.
+- `sum_record_base_values`: COM_10.P [0xAD54,0xAD7C); 40 bytes × 32; SHA-256 `351db22bfdad6e27d181fdfd99aba6d8b14a8b84a36d84b0eb0137a6ff37ca3c`. Source `src/shared/sum_record_base_values.s`.
+- `copy_record_choice_data`: COM_10.P [0xAF88,0xAFAA); 34 bytes × 32; SHA-256 `70c933d1898dcd1c3c9b73e75587780a62b26036bbbbae5ad250906de9dcecbc`. Source `src/shared/copy_record_choice_data.s`.
+- `compute_selected_state_index`: COM_10.P [0xA722,0xA73E); 28 bytes × 32; SHA-256 `10e46beb3db0f5b7582a913ef13151dab73465b541624db43565a29f3a2a8d2c`. Source `src/shared/compute_selected_state_index.s`.
+- `quantize_scene_direction_com42`: COM_42.P [0x3970,0x39BE); 78 bytes × 6; SHA-256 `f05de38e1faf61d24169ef9cdfadcd50d878df8e8feeb2eed309c371202225f6`. Source `src/shared/quantize_scene_direction_com42.s`.
+- `advance_record_animation_com42`: COM_42.P [0x389A,0x38FC); 98 bytes × 3; SHA-256 `29eab43fbd668342bda493486f6c506c0b36f0383043ea3c581bcb68ab40c267`. Source `src/shared/advance_record_animation_com42.s`.
+- `face_record_toward_selected`: COM_11.P [0x4F32,0x4F6E); 60 bytes × 4; SHA-256 `5587aebbaa84174fb4ead361b3729cc5d0a9f41fe159f43fabd87b90a9cbdefd`. Source `src/shared/face_record_toward_selected.s`.
+- `record_to_grid_coordinates`: COM_23.P [0x81BE,0x81E0); 34 bytes × 5; SHA-256 `9b8fb54ccd3f1bdf743549458ce43964811bfa4ce2dceb1a62c29d389b247b17`. Source `src/shared/record_to_grid_coordinates.s`.
+- `set_record_direction_callback`: COM_11.P [0x9422,0x9462); 64 bytes × 2; SHA-256 `982d957c169cfba6c86d240cad2708fb732d18a6a4a5bfc5c26598feebdebebb`. Source `src/shared/set_record_direction_callback.s`.
+- `update_scene_motion_com42`: COM_42.P [0x3708,0x3722); 26 bytes × 4; SHA-256 `42e34f96f6286ecfa6d1eadd445535ed613c12dac8103f74b784b3ec3f39a61e`. Source `src/shared/update_scene_motion_com42.s`.
+- `com_34_set_record_data_pointer_b5dc`: COM_34.P [0xB5DC,0xB5F8); 28 bytes × 1; SHA-256 `78e814cecc5833f451d452f7869ea010b603b29e75823ff8213095ce29bc6abb`. Source `src/units/com_34_set_record_data_pointer_b5dc.asm`.
+
+All referenced helper bodies, data and previously matched assembly remain separate.

@@ -5,11 +5,11 @@ Assembly Matching + Integrated Code Mapping is active. Preserve MSCDM.BIN, MSCDS
 ## Verified on this workstation
 
 - The baseline verified four files, 92983 ISO sectors and 450 trailing zero sectors. Raw-disc provenance remains unresolved.
-- Marathon Cycle 6 of 24 added 2 Phase 3 routines, 2 spans and 140 code bytes. Cycles 1–6 added 45 routines, 271 spans and 69204 bytes, including 9 disjoint-range units with preserved gaps.
-- **6480 total** accepted spans; total authored coverage is 539694 bytes from 1243 source files.
-- Strict mapped game code is 539580 / 1603072 bytes (33.66%). Cataloged-body overlap is 536884 / 1355508 (39.61%). Unique source bytes are 133904 / 328340 (40.78%).
-- The full queue has 15019 entries, 7928 closed identities and no active claims. Track D has 429 unreviewed instances and 173 instances blocked by enrolled envelopes.
-- All six gates and 211 tests passed. Static ISO SHA-256: ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Receipt SHA-256: c57e2b690b5b70d6d7dc12ce31f63a927d4fdbfdf8506bf8d9703149fd9b7ac7.
+- Marathon Cycle 7 of 24 added 15 Phase 3 routines, 278 spans and 14224 code bytes. Cycles 1–7 added 60 routines, 549 spans and 83428 bytes, including 9 disjoint-range units with preserved gaps.
+- **6758 total** accepted spans; total authored coverage is 553918 bytes from 1258 source files.
+- Strict mapped game code is 553804 / 1603072 bytes (34.55%). Cataloged-body overlap is 551108 / 1355508 (40.66%). Unique source coverage is 134698 / 328340 (41.02%).
+- The full queue has 14741 entries and 8206 closed identities, with no active claims. Track D has 429 unreviewed instances and 173 blocked by enrolled envelopes.
+- All six gates and 211 tests passed. Static ISO SHA-256: ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Receipt SHA-256: 87620e59de774a1ba0a7b7ced4452cf9f2f9995400524fa862dc264df59108f3.
 - The hash-bound resolver has 1281 callback targets, 1318 possible edges and 43 unresolved scheduler writer sets. Runtime was not run.
 
 ## Warnings and open work
