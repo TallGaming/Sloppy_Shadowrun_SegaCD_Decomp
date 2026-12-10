@@ -8,16 +8,31 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-5605 accepted spans cover 436,558 bytes from 753 source files. The latest cycle added 15 unique routines, 15 spans and 3,282 bytes. All six requested gates passed, including 194 tests. The ISO SHA-256 is `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Runtime was not run. Doctor reports missing pinned Git Perl and a Python version warning; see [status](docs/STATUS.md).
+5620 accepted spans cover 439,048 bytes from 768 source files. The latest cycle added 15 unique routines, 15 spans and 2,490 bytes. All six requested gates passed, including 194 tests. The ISO SHA-256 is `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Runtime was not run. Doctor reports missing pinned Git Perl and a Python version warning; see [status](docs/STATUS.md).
 
-The strict game-code map covers 1,603,072 bytes; 436,444 matched code bytes are 27.23% of that total. The cataloged-body overlap is 433,748 / 1,355,508 bytes. The 92,098 unique source bytes are 28.05% of the reference estimate.
+The strict game-code map covers 1,603,072 bytes; 438,934 matched code bytes are 27.38% of that total. The cataloged-body overlap is 436,238 / 1,355,508 bytes. The 94,588 unique source bytes are 28.81% of the reference estimate.
 
-The full-rebuilt queue has 15,894 entries, 7,054 closed identities and no active claims. Candidate instances do not establish the game-authored denominator. Batch closure checks the current manifest and static receipt before the derived queue is rebuilt.
+The full-rebuilt queue has 15,879 entries, 7,069 closed identities and no active claims. Candidate instances do not establish the game-authored denominator. Batch closure checks the current manifest and static receipt before the derived queue is rebuilt.
 
 ## Verified functions since the pilot
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_31.P +0x7A8A | 166 | [com_31_record_option_details_7a8a](src/units/com_31_record_option_details_7a8a.asm) |
+| main 68000 | COM_32.P +0x7A8A | 166 | [com_32_record_option_details_7a8a](src/units/com_32_record_option_details_7a8a.asm) |
+| main 68000 | COM_33.P +0x7A8A | 166 | [com_33_record_option_details_7a8a](src/units/com_33_record_option_details_7a8a.asm) |
+| main 68000 | COM_34.P +0x7A8A | 166 | [com_34_record_option_details_7a8a](src/units/com_34_record_option_details_7a8a.asm) |
+| main 68000 | COM_35.P +0x7A8A | 166 | [com_35_record_option_details_7a8a](src/units/com_35_record_option_details_7a8a.asm) |
+| main 68000 | COM_40.P +0x7A8A | 166 | [com_40_record_option_details_7a8a](src/units/com_40_record_option_details_7a8a.asm) |
+| main 68000 | COM_41.P +0x7A8A | 166 | [com_41_record_option_details_7a8a](src/units/com_41_record_option_details_7a8a.asm) |
+| main 68000 | COM_50.P +0x7ADA | 166 | [com_50_record_option_details_7ada](src/units/com_50_record_option_details_7ada.asm) |
+| main 68000 | COM_51.P +0x7A8A | 166 | [com_51_record_option_details_7a8a](src/units/com_51_record_option_details_7a8a.asm) |
+| main 68000 | COM_52.P +0x7A8A | 166 | [com_52_record_option_details_7a8a](src/units/com_52_record_option_details_7a8a.asm) |
+| main 68000 | COM_61.P +0x7A8A | 166 | [com_61_record_option_details_7a8a](src/units/com_61_record_option_details_7a8a.asm) |
+| main 68000 | COM_65.P +0x7A8A | 166 | [com_65_record_option_details_7a8a](src/units/com_65_record_option_details_7a8a.asm) |
+| main 68000 | COM_66.P +0x7A8A | 166 | [com_66_record_option_details_7a8a](src/units/com_66_record_option_details_7a8a.asm) |
+| main 68000 | COM_67.P +0x7A8A | 166 | [com_67_record_option_details_7a8a](src/units/com_67_record_option_details_7a8a.asm) |
+| main 68000 | COM_68.P +0x7C9C | 166 | [com_68_record_option_details_7c9c](src/units/com_68_record_option_details_7c9c.asm) |
 | main 68000 | COM_52.P +0x70EE | 254 | [com_52_selected_record_fields_70ee](src/units/com_52_selected_record_fields_70ee.asm) |
 | main 68000 | COM_61.P +0x70EE | 254 | [com_61_selected_record_fields_70ee](src/units/com_61_selected_record_fields_70ee.asm) |
 | main 68000 | COM_65.P +0x70EE | 254 | [com_65_selected_record_fields_70ee](src/units/com_65_selected_record_fields_70ee.asm) |
