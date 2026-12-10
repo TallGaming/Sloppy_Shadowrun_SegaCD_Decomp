@@ -8,16 +8,31 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-5829 accepted spans cover 457,212 bytes from 977 source files. The latest cycle added 20 unique routines, 20 spans and 1,386 bytes. All six requested gates passed, including 194 tests. The ISO SHA-256 is `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Runtime was not run. Doctor reports missing pinned Git Perl and a Python version warning; see [status](docs/STATUS.md).
+5844 accepted spans cover 458,466 bytes from 992 source files. The latest cycle added 15 unique routines, 15 spans and 1,254 bytes. All six requested gates passed, including 194 tests. The ISO SHA-256 is `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Runtime was not run. Doctor reports missing pinned Git Perl and a Python version warning; see [status](docs/STATUS.md).
 
-The strict game-code map covers 1,603,072 bytes; 457,098 matched code bytes are 28.51% of that total. The cataloged-body overlap is 454,402 / 1,355,508 bytes. The 112,752 unique source bytes are 34.34% of the reference estimate.
+The strict game-code map covers 1,603,072 bytes; 458,352 matched code bytes are 28.59% of that total. The cataloged-body overlap is 455,656 / 1,355,508 bytes. The 114,006 unique source bytes are 34.72% of the reference estimate.
 
-The full-rebuilt queue has 15,670 entries, 7,278 closed identities and no active claims. Candidate instances do not establish the game-authored denominator. Batch closure checks the current manifest and static receipt before the derived queue is rebuilt.
+The full-rebuilt queue has 15,655 entries, 7,293 closed identities and no active claims. Candidate instances do not establish the game-authored denominator. Batch closure checks the current manifest and static receipt before the derived queue is rebuilt.
 
 ## Verified functions since the pilot
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_50.P +0x32C6 | 114 | [com_50_record_slot_resource_setup_32c6](src/units/com_50_record_slot_resource_setup_32c6.asm) |
+| main 68000 | COM_50.P +0x6170 | 86 | [com_50_draw_record_summary_panel_6170](src/units/com_50_draw_record_summary_panel_6170.asm) |
+| main 68000 | COM_50.P +0x6FBE | 72 | [com_50_draw_record_attribute_bar_6fbe](src/units/com_50_draw_record_attribute_bar_6fbe.asm) |
+| main 68000 | COM_50.P +0x72B0 | 60 | [com_50_draw_record_attribute_fill_rows_72b0](src/units/com_50_draw_record_attribute_fill_rows_72b0.asm) |
+| main 68000 | COM_50.P +0x72EC | 92 | [com_50_draw_record_attribute_label_72ec](src/units/com_50_draw_record_attribute_label_72ec.asm) |
+| main 68000 | COM_50.P +0x81CC | 104 | [com_50_prepare_scene_resources_81cc](src/units/com_50_prepare_scene_resources_81cc.asm) |
+| main 68000 | COM_68.P +0x34F8 | 114 | [com_68_record_slot_resource_setup_34f8](src/units/com_68_record_slot_resource_setup_34f8.asm) |
+| main 68000 | COM_68.P +0x59A6 | 88 | [com_68_queue_record_display_frame_59a6](src/units/com_68_queue_record_display_frame_59a6.asm) |
+| main 68000 | COM_68.P +0x6420 | 86 | [com_68_draw_record_summary_panel_6420](src/units/com_68_draw_record_summary_panel_6420.asm) |
+| main 68000 | COM_68.P +0x6738 | 88 | [com_68_prepare_selected_value_display_6738](src/units/com_68_prepare_selected_value_display_6738.asm) |
+| main 68000 | COM_68.P +0x71C2 | 72 | [com_68_draw_record_attribute_bar_71c2](src/units/com_68_draw_record_attribute_bar_71c2.asm) |
+| main 68000 | COM_68.P +0x74AC | 60 | [com_68_draw_record_attribute_fill_rows_74ac](src/units/com_68_draw_record_attribute_fill_rows_74ac.asm) |
+| main 68000 | COM_68.P +0x74E8 | 92 | [com_68_draw_record_attribute_label_74e8](src/units/com_68_draw_record_attribute_label_74e8.asm) |
+| main 68000 | COM_68.P +0x7580 | 74 | [com_68_update_selected_record_option_7580](src/units/com_68_update_selected_record_option_7580.asm) |
+| main 68000 | COM_68.P +0x75CA | 52 | [com_68_exchange_selected_record_slot_75ca](src/units/com_68_exchange_selected_record_slot_75ca.asm) |
 | main 68000 | COM_20.P +0x5C62 | 56 | [com_20_prepare_grid_record_tile_5c62](src/units/com_20_prepare_grid_record_tile_5c62.asm) |
 | main 68000 | COM_21.P +0x5C62 | 56 | [com_21_prepare_grid_record_tile_5c62](src/units/com_21_prepare_grid_record_tile_5c62.asm) |
 | main 68000 | COM_22.P +0x5C62 | 56 | [com_22_prepare_grid_record_tile_5c62](src/units/com_22_prepare_grid_record_tile_5c62.asm) |
