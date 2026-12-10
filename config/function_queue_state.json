@@ -132897,6 +132897,37 @@
       "result": "BLOCKED",
       "toolchain": "python queue metadata; capstone 5.0.7 candidate CFG inventory"
     },
+    "COM_50.P:[0x1472,extent-pending)": {
+      "approach": "mapped CFG, caller, unknown direct-call encoding, overlap, protected-family and game-provenance audit; pinned vasm byte match",
+      "at": "2026-12-10T17:42:47-05:00",
+      "attempt_id": "20261210-marathon-cycle7-com_50-p-1472",
+      "baseline_receipt_sha256": "5e0434385946ec2fc049c5df1fb861a1a2a223c4152d30659b7a2ce3868ac086",
+      "canonical_target_sha256": "10b21ba71c175c3d1067db8ff65362cda79733fce8776f1a27a39d61c604edb9",
+      "claimed_at": "2026-12-10T17:34:20-05:00",
+      "dedup_key": "336a2f7a34b5b31ef23935dafc76dadd1ab043ef5f9f6366ee7f743c15b3abdc",
+      "event": "CLOSE",
+      "evidence": "Complete decoded single-entry CFG [0x1472,0x14a4); mapped direct callers 0x42ec,0x4a46,0x5bda; no unclassified direct-call encoding in unknown regions; matched gameplay callers; canonical SHA-256 10b21ba71c175c3d1067db8ff65362cda79733fce8776f1a27a39d61c604edb9; pinned vasm and static ISO gate; source src/units/com_50_start_action_record_1472.asm",
+      "evidence_digest": "8a58a52cef583780c096464d46e8a8208aab211ef93e94834de3adfa9bc4e548",
+      "function_id": "COM_50.P:[0x1472,extent-pending)",
+      "hypothesis": "com_50_start_action_record_1472 has a complete gameplay body",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex / current session"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "e7bb6cc5b174f31ff36877e012205d9aad86d1a67bdb2361d4dd7e8e51358f08",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-12-10 user-requested local matching marathon"
+    },
     "COM_50.P:[0x157C,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
       "at": "2026-11-29T18:16:31-05:00",
@@ -133278,6 +133309,37 @@
       },
       "toolchain": "pinned vasm m68000 -Fbin -no-opt",
       "worker_authorization": "User authorized this local batch"
+    },
+    "COM_50.P:[0x2970,extent-pending)": {
+      "approach": "mapped CFG, caller, unknown direct-call encoding, overlap, protected-family and game-provenance audit; pinned vasm byte match",
+      "at": "2026-12-10T17:42:47-05:00",
+      "attempt_id": "20261210-marathon-cycle7-com_50-p-2970",
+      "baseline_receipt_sha256": "5e0434385946ec2fc049c5df1fb861a1a2a223c4152d30659b7a2ce3868ac086",
+      "canonical_target_sha256": "31def8e5160640ac96a45c70c91f97508c64b67718af56dcb6427815f705e75b",
+      "claimed_at": "2026-12-10T17:34:20-05:00",
+      "dedup_key": "2f13ec8f5324d81fb5d068d79bfbb98020fa01d04498c575d4f0b63ad963dd90",
+      "event": "CLOSE",
+      "evidence": "Complete decoded single-entry CFG [0x2970,0x29a4); mapped direct callers 0x2740,0x5092; no unclassified direct-call encoding in unknown regions; matched gameplay callers; canonical SHA-256 31def8e5160640ac96a45c70c91f97508c64b67718af56dcb6427815f705e75b; pinned vasm and static ISO gate; source src/units/com_50_start_record_panel_task_2970.asm",
+      "evidence_digest": "1557262f824ea4255e6063871645bdfaeb6509b8a9c17a0d0011c3f41f68fc7d",
+      "function_id": "COM_50.P:[0x2970,extent-pending)",
+      "hypothesis": "com_50_start_record_panel_task_2970 has a complete gameplay body",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex / current session"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "e7bb6cc5b174f31ff36877e012205d9aad86d1a67bdb2361d4dd7e8e51358f08",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-12-10 user-requested local matching marathon"
     },
     "COM_50.P:[0x2C82,extent-pending)": {
       "approach": "Pinned vasm exact byte comparison; inspect all occurrences and unmapped call encodings.",
@@ -218851,6 +218913,37 @@
       "toolchain": "pinned vasm m68000 -Fbin -no-opt",
       "worker_authorization": "User authorized this local batch"
     },
+    "COM_68.P:[0x4FF0,extent-pending)": {
+      "approach": "mapped CFG, caller, unknown direct-call encoding, overlap, protected-family and game-provenance audit; pinned vasm byte match",
+      "at": "2026-12-10T17:42:47-05:00",
+      "attempt_id": "20261210-marathon-cycle7-com_68-p-4ff0",
+      "baseline_receipt_sha256": "5e0434385946ec2fc049c5df1fb861a1a2a223c4152d30659b7a2ce3868ac086",
+      "canonical_target_sha256": "27b688eed871406d79bb8bb23937d4cb6b07861a1f941ea5a5115ae789292d5e",
+      "claimed_at": "2026-12-10T17:34:20-05:00",
+      "dedup_key": "e30e506bef23086da134cfa376d3cb974d3c48ca8cf8b4b6e0d0634420bb0613",
+      "event": "CLOSE",
+      "evidence": "Complete decoded single-entry CFG [0x4ff0,0x5008); mapped direct callers 0x4fd4; no unclassified direct-call encoding in unknown regions; matched gameplay callers; canonical SHA-256 27b688eed871406d79bb8bb23937d4cb6b07861a1f941ea5a5115ae789292d5e; pinned vasm and static ISO gate; source src/units/com_68_begin_scene_view_task_4ff0.asm",
+      "evidence_digest": "b5ca85678ed4b613beba834f8600a31ee67d70f943b18fd4033db84eb21174f6",
+      "function_id": "COM_68.P:[0x4FF0,extent-pending)",
+      "hypothesis": "com_68_begin_scene_view_task_4ff0 has a complete gameplay body",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex / current session"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "e7bb6cc5b174f31ff36877e012205d9aad86d1a67bdb2361d4dd7e8e51358f08",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-12-10 user-requested local matching marathon"
+    },
     "COM_68.P:[0x506A,extent-pending)": {
       "approach": "Strict mapped entries and ranges; named assembly; canonical static gate",
       "at": "2026-12-10T12:22:31-05:00",
@@ -262387,6 +262480,37 @@
       },
       "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
+    },
+    "SRUN_M.PRG:[0x3072,extent-pending)": {
+      "approach": "mapped CFG, caller, unknown direct-call encoding, overlap, protected-family and game-provenance audit; pinned vasm byte match",
+      "at": "2026-12-10T17:42:47-05:00",
+      "attempt_id": "20261210-marathon-cycle7-srun_m-prg-3072",
+      "baseline_receipt_sha256": "5e0434385946ec2fc049c5df1fb861a1a2a223c4152d30659b7a2ce3868ac086",
+      "canonical_target_sha256": "9796bc548bc010e66b8b9485c54ccee43595b15a259af77068c672e687c89e7b",
+      "claimed_at": "2026-12-10T17:34:20-05:00",
+      "dedup_key": "bcea9efc831e9da9ab0b03100169007fa0be082cb1ba11852bf9b44807a5fff8",
+      "event": "CLOSE",
+      "evidence": "Complete decoded single-entry CFG [0x3072,0x30a6); mapped direct callers 0x2e42; no unclassified direct-call encoding in unknown regions; matched gameplay callers; canonical SHA-256 9796bc548bc010e66b8b9485c54ccee43595b15a259af77068c672e687c89e7b; pinned vasm and static ISO gate; source src/units/srun_m_start_record_panel_task_3072.asm",
+      "evidence_digest": "ba3ae0d3b93c0e15380b490dbc45420112ce3b15c7433df570ec5860b9a6c8ed",
+      "function_id": "SRUN_M.PRG:[0x3072,extent-pending)",
+      "hypothesis": "srun_m_start_record_panel_task_3072 has a complete gameplay body",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex / current session"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "e7bb6cc5b174f31ff36877e012205d9aad86d1a67bdb2361d4dd7e8e51358f08",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "2026-12-10 user-requested local matching marathon"
     },
     "SRUN_M.PRG:[0x3384,extent-pending)": {
       "approach": "Pinned vasm exact byte comparison; inspect all occurrences and unmapped call encodings.",

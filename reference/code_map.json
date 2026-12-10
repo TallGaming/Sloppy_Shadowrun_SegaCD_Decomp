@@ -13659,7 +13659,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [11842]"
+            "decoded calls at file offsets [11842]",
+            "byte-exact maintained unit entry: srun_m-prg-srun-m-start-record-panel-task-3072-3072"
           ],
           "file_offset": 12402,
           "in_ghidra": true,
@@ -25817,12 +25818,20 @@
           "start": 11852
         },
         {
-          "end": 12454,
+          "end": 12402,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 12186
+        },
+        {
+          "end": 12454,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: srun_m-prg-srun-m-start-record-panel-task-3072-3072"
+          ],
+          "kind": "code",
+          "start": 12402
         },
         {
           "end": 12538,
@@ -704732,7 +704741,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [17132, 19014, 23514]"
+            "decoded calls at file offsets [17132, 19014, 23514]",
+            "byte-exact maintained unit entry: com_50-p-com-50-start-action-record-1472-1472"
           ],
           "file_offset": 5234,
           "in_ghidra": true,
@@ -706905,7 +706915,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [10048, 20626]"
+            "decoded calls at file offsets [10048, 20626]",
+            "byte-exact maintained unit entry: com_50-p-com-50-start-record-panel-task-2970-2970"
           ],
           "file_offset": 10608,
           "in_ghidra": true,
@@ -729924,12 +729935,20 @@
           "start": 4550
         },
         {
-          "end": 5284,
+          "end": 5234,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 5140
+        },
+        {
+          "end": 5284,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com_50-p-com-50-start-action-record-1472-1472"
+          ],
+          "kind": "code",
+          "start": 5234
         },
         {
           "end": 5316,
@@ -730186,12 +730205,20 @@
           "start": 10572
         },
         {
-          "end": 10660,
+          "end": 10608,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 10590
+        },
+        {
+          "end": 10660,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com_50-p-com-50-start-record-panel-task-2970-2970"
+          ],
+          "kind": "code",
+          "start": 10608
         },
         {
           "end": 10744,
@@ -1100958,7 +1100985,8 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0xA462; consumer not implied",
             "decoded calls at file offsets [20436]",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com_68-p-com-68-begin-scene-view-task-4ff0-4ff0"
           ],
           "file_offset": 20464,
           "in_ghidra": true,
@@ -1123964,12 +1123992,20 @@
           "start": 20214
         },
         {
-          "end": 20488,
+          "end": 20464,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 20340
+        },
+        {
+          "end": 20488,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com_68-p-com-68-begin-scene-view-task-4ff0-4ff0"
+          ],
+          "kind": "code",
+          "start": 20464
         },
         {
           "end": 20586,
@@ -1279317,11 +1279353,11 @@
     "reference/code_map_bios_vectors.json": "dfecd2974a2caa15a1291d6061590194312ef43a5c57fc1ebd5ff859827644d8",
     "reference/code_map_trace_evidence.json": "6f615fa1b46317bf3d5139e008e73598d813b4b5acee5eb9857509613beb9f3b",
     "reference/code_map_vendor_evidence.json": "8dc757288c41b032457e2d7a5fa2fc1c5a74b306806c2fb2db4a35bf8187e7dc",
-    "reference/function_census.json": "f84f0d31cff0c07f4e8eb85f7191a11dc667690ea3bfe957efb03317da47489b",
+    "reference/function_census.json": "990b860f110fdd7054709d84373e9f51d927ae793e99256c7eb1c2d75b32e48b",
     "reference/ghidra_function_discovery.json": "cf7275b3567355eae48515b6d560dc1920b045f451ab7a18034df59bddb1e169",
     "reference/ghidra_vendor_comparison.json": "f4245086831ab8e71c96307fda17aef62193105fa0042f96960759ba1ce4cb38",
     "reference/inventory.json": "720dd688f9d5846527bd2c9d2cb06028ee283ab692c65792e48c061d10cfc9ca",
-    "reference/manifest.json": "b8ca1a6295f9bbb297cfd04b31463094e431c78bb179cedee3ca2f177755b394",
+    "reference/manifest.json": "21a40c93c05abc131157613a64f7bf71185326887ae8e7aac17e24a77839e062",
     "reference/static-checkpoints/function-census-reconciliation-2026-12-01/audit.json": "21f55a17e60514908aec65d79a87b91ddaf43d091946bb24d25923e8a8d18b57",
     "src/pilot/srun_a_controller.asm": "e360fffef697a104cafbb1bfea000a234d51606ae4e94e8dcc6bdc017c217419",
     "src/shared/adjust_scene_grid_cell_bytes_com23.s": "61b01bf9a5d6cfc31c9d87d71e535cfef9c8aad3b9ad1aa907f0f1af0f20d4c3",
@@ -1280169,6 +1280205,8 @@
     "src/units/com_50_selected_record_fields_713e.asm": "58cae5eb634807bb33641cb830e8dd94149ec0c4b2c8197cb2fda5fbbc618def",
     "src/units/com_50_setup_record_grid_display_a2b6.asm": "889124c348f76857383a048f799ea30017d88e8e03623e6e8e51d1db6fae4314",
     "src/units/com_50_setup_record_grid_display_alt_a030.asm": "bdb3b0295489485b4a7989dd04b4a924f5cbc206eff7a0cdbe2054a1c632feed",
+    "src/units/com_50_start_action_record_1472.asm": "03a38852a2d856c4684da82ffb94d7576e3d966fc6adad76dc9a168350c3c9b6",
+    "src/units/com_50_start_record_panel_task_2970.asm": "2d13e99e26e5adf6ea868d1eb4578883497a59b0adb11bde4c6093d697363844",
     "src/units/com_50_step_grid_input_9950.asm": "f6f70fc8c56495266f50ca21acb03a1cf535dc10b9155c65ba4682162421a602",
     "src/units/com_50_step_grid_input_alt_9c8a.asm": "e34c68e5db4f67598fe95bdfa4e8dd1e70c618043e39b1735ebbb7154990a287",
     "src/units/com_50_sum_record_attribute_table_pair_aad8.asm": "baed0468b34a8267414b38296fd432461fe62702a95f242715d7ec150c726dc5",
@@ -1280283,6 +1280321,7 @@
     "src/units/com_68_advance_record_motion_506a.asm": "6cc8615df1115f6b99f450e6c0103c600072a64431d85717489a35b5d07664ec",
     "src/units/com_68_append_selected_record_id_9250.asm": "6fcc5cf487dad698b4c06c201edebb7d532a16b33b37b28adf623b0cf0bf1a66",
     "src/units/com_68_begin_action_task_657a.asm": "8709512f138de87802f96ec01e4a50b15f2a98a0e352af498f4c6c2796d0bd7e",
+    "src/units/com_68_begin_scene_view_task_4ff0.asm": "a182f97cc0a0dce7b2df9d23cb0e7a60649e6c09f5bd9fd52e7de2bcdcf4bec2",
     "src/units/com_68_build_record_result_list_59fe.asm": "0cc9b03e7b2728ed75450d96f16093955ba4a93fd6e507aaa3624b5a692e5c9a",
     "src/units/com_68_clear_matching_record_cells_830a.asm": "144072095bbeef17ef445c5f7689fa7d6ef444a17ea1de8530bdb44a91cac2c9",
     "src/units/com_68_clear_selected_record_flag_82dc.asm": "394f61b7a5206f771854305bd92eda844429805048ef7eec37a9934be2e71006",
@@ -1280587,6 +1280626,7 @@
     "src/units/srun_m_sequence_callback_44c2.asm": "a6e8f1a8afaacbf45522a6a0eddd88805901405c5a4d211d25b7bd9eccd74bdb",
     "src/units/srun_m_sequence_callback_step_470a.asm": "8fab38d746ad53d85d343ca51692875e10442b9c240cef56a849435e371d16d1",
     "src/units/srun_m_start_display_row_rotation_task_8066.asm": "56d411d85605f2263f6a5edac2701ff9a1907eec5aa4345721b786e7f2b05d80",
+    "src/units/srun_m_start_record_panel_task_3072.asm": "82ab2d5720fceae49dde6ede79e0c5cc3401fba7395e69b1c1dc0fee56013832",
     "src/units/srun_m_startup_counters_0436.asm": "7ae65b569c5853e5f0981d15a84b83e2554185dbcfabbff2ab48b083a56e3ae9",
     "src/units/srun_m_startup_data_setup_0348.asm": "38d3b2b020bcff6176979af8bffbe98d9e8369f127fa622b6b1e249abaf211d2",
     "src/units/srun_m_startup_fields_0458.asm": "b25bd84f763e23a2e4b3d72e6c0b3d81747da60793f5d828de687d7b4f911b5b",
@@ -1352165,7 +1352205,7 @@
       "unknown": 491230
     },
     "regions_by_kind": {
-      "code": 13402,
+      "code": 13406,
       "data": 1161,
       "padding": 0,
       "pointer_table": 1,
