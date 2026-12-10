@@ -2536,3 +2536,13 @@ Pinned vasm reproduced every enrolled span. The static gate reproduced ISO SHA-2
 - `test_record_search_cell_threshold_com23`: COM_23.P [0xA808,0xA828); entries 0xA808; 32 bytes × 2; SHA-256 `43d71df7ac0b91283e1d1c42819e02324549ab7e627df1130e8dd621e835ab42`. Source `src/shared/test_record_search_cell_threshold_com23.s`.
 
 All referenced helper bodies, data and previously matched assembly remain separate.
+
+
+## Scene-grid descriptor and linked-record direction — 2026-12-10
+
+These two game routines add 56 spans and 4080 bytes. All enrolled copies have a complete single-entry decoded CFG, mapped direct callers and mapped direct control targets. No selected target has an unclassified possible direct-call encoding in an unknown region. The complete bytes are absent from both vendor modules; protected-family shapes, direct VDP ports, earlier manifest envelopes and documented holds were excluded. Matched scene-descriptor and grid-input callers support game provenance. Runtime behavior and supplier attribution remain unverified.
+
+- `fill_scene_grid_from_descriptor`: COM_10.P [0x1EFA,0x1F4A), 80 bytes in 31 copies; SHA-256 `43261b03f077c1c7c04934493b6a9e361f7949980c4218a0ac2f95ef19286763`. The matched scene loader passes a Word RAM descriptor stream; the routine fills the selected scene grid. Source `src/shared/fill_scene_grid_from_descriptor.s`.
+- `update_linked_record_direction`: COM_10.P [0x4F2E,0x4F6E), 64 bytes in 25 selected copies; the COM_14 copy is held because its additional entry +0x4F32 needs separate review. The matched grid-input tasks call this routine. Source `src/shared/update_linked_record_direction.s`.
+
+Pinned vasm reproduced every enrolled span. The static disc gate reproduced ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt SHA-256 `9fcbf3533698c9ed734bea8f16d73b613bb0836a739312d19003dca2a2bbf5ab`. All 56 claims closed MATCH. All six gates and 211 tests passed. Runtime was not run.

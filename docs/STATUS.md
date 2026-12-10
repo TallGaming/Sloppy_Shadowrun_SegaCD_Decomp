@@ -5,14 +5,15 @@ Assembly Matching + Integrated Code Mapping is active. Preserve MSCDM.BIN, MSCDS
 ## Verified on this workstation
 
 - The baseline verified four files, 92983 ISO sectors and 450 trailing zero sectors. Raw-disc provenance remains unresolved.
-- Marathon Cycle 9 of 24 added 2 Phase 3 routines, 6 spans and 376 code bytes. Cycles 1–9 added 75 routines in 74 sources, 629 spans and 90290 bytes, including 12 disjoint-range units with preserved gaps.
-- **6838 total** accepted spans; total authored coverage is 560780 bytes from 1272 source files.
-- Strict mapped game code is 560666 / 1603072 bytes (34.97%). Cataloged-body overlap is 557970 / 1355508 (41.16%). Unique source coverage is 136056 / 328340 (41.44%).
-- The full queue has 14661 entries and 8286 closed identities, with no active claims. Track D has 423 unreviewed instances and 173 blocked by enrolled envelopes.
-- All six gates and 211 tests passed. Static ISO SHA-256: ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2. Receipt SHA-256: 882f9c351e2f48880280ad81346282c00516eb03008fd54c73c522b1040cc443.
-- The hash-bound resolver has 1281 callback targets, 1318 possible edges and 43 unresolved scheduler writer sets. Runtime was not run.
+- Marathon Cycle 1 of 16, Phase 1: 2 sources, 56 spans and 4080 bytes. The pilot and 6893 assembly units cover 6894 spans and 564860 bytes from 1274 sources.
+- **6894 total** accepted spans; total authored coverage is 564860 bytes from 1274 source files.
+- Strict mapped game code is 564746 / 1603072 bytes (35.23%). Cataloged-body overlap is 562050 / 1355508 (41.46%). Unique source coverage is 136200 / 328340 (41.48%).
+- The full queue has 14605 entries and 8342 closed identities, with no active claims. Track D has 423 unreviewed instances and 173 blocked by enrolled envelopes.
+- All six gates and 211 tests passed. Static ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt SHA-256 `9fcbf3533698c9ed734bea8f16d73b613bb0836a739312d19003dca2a2bbf5ab`. Runtime was not run.
+- The hash-bound resolver has 1281 callback targets, 1318 possible edges and 43 unresolved scheduler writer sets.
 
 ## Warnings and open work
 
 - Doctor reports missing pinned Git Perl and a Python version warning. Neither invalidates the static gate.
-- Preserve the four-word RAM-record test: eight copies have 32 unmapped possible direct-call sites. Supplier attribution and record/resource bounds remain unproven.
+- Preserve the four-word RAM-record test: eight copies have 32 unmapped possible direct-call sites.
+- COM_14.P +0x4F2E has an extra mapped entry at +0x4F32 and was not enrolled in Cycle 1. Its extra entry needs a separate caller audit.
