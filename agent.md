@@ -8,16 +8,31 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-5515 accepted spans cover 411,094 bytes from 663 source files. The latest cycle added 15 unique routines, 15 spans and 5,130 bytes. All six requested gates passed, including 194 tests. The ISO SHA-256 is `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Runtime was not run. Doctor reports missing pinned Git Perl and a Python version warning; see [status](docs/STATUS.md).
+5530 accepted spans cover 416,056 bytes from 678 source files. The latest cycle added 15 unique routines, 15 spans and 4,962 bytes. All six requested gates passed, including 194 tests. The ISO SHA-256 is `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Runtime was not run. Doctor reports missing pinned Git Perl and a Python version warning; see [status](docs/STATUS.md).
 
-The strict game-code map covers 1,603,072 bytes; 410,980 matched code bytes are 25.64% of that total. The cataloged-body overlap is 408,284 / 1,355,508 bytes. The 66,634 unique source bytes are 20.29% of the reference estimate.
+The strict game-code map covers 1,603,072 bytes; 415,942 matched code bytes are 25.95% of that total. The cataloged-body overlap is 413,246 / 1,355,508 bytes. The 71,596 unique source bytes are 21.81% of the reference estimate.
 
-The full-rebuilt queue has 15,984 entries, 6,964 closed identities and no active claims. Candidate instances do not establish the game-authored denominator. Batch closure checks the current manifest and static receipt before the derived queue is rebuilt.
+The full-rebuilt queue has 15,969 entries, 6,979 closed identities and no active claims. Candidate instances do not establish the game-authored denominator. Batch closure checks the current manifest and static receipt before the derived queue is rebuilt.
 
 ## Verified functions since the pilot
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_50.P +0x2148 | 342 | [com_50_scene_state_setup_2148](src/units/com_50_scene_state_setup_2148.asm) |
+| main 68000 | COM_61.P +0x2148 | 342 | [com_61_scene_state_setup_2148](src/units/com_61_scene_state_setup_2148.asm) |
+| main 68000 | COM_65.P +0x2148 | 342 | [com_65_scene_state_setup_2148](src/units/com_65_scene_state_setup_2148.asm) |
+| main 68000 | COM_66.P +0x2148 | 342 | [com_66_scene_state_setup_2148](src/units/com_66_scene_state_setup_2148.asm) |
+| main 68000 | COM_67.P +0x2148 | 342 | [com_67_scene_state_setup_2148](src/units/com_67_scene_state_setup_2148.asm) |
+| main 68000 | COM_70.P +0x2148 | 342 | [com_70_scene_state_setup_2148](src/units/com_70_scene_state_setup_2148.asm) |
+| main 68000 | COM_71.P +0x2148 | 342 | [com_71_scene_state_setup_2148](src/units/com_71_scene_state_setup_2148.asm) |
+| main 68000 | COM_73.P +0x2148 | 342 | [com_73_scene_state_setup_2148](src/units/com_73_scene_state_setup_2148.asm) |
+| main 68000 | COM_10.P +0xADC4 | 318 | [com_10_record_choice_values_adc4](src/units/com_10_record_choice_values_adc4.asm) |
+| main 68000 | COM_11.P +0xAEF2 | 318 | [com_11_record_choice_values_aef2](src/units/com_11_record_choice_values_aef2.asm) |
+| main 68000 | COM_14.P +0xB13E | 318 | [com_14_record_choice_values_b13e](src/units/com_14_record_choice_values_b13e.asm) |
+| main 68000 | COM_20.P +0xB036 | 318 | [com_20_record_choice_values_b036](src/units/com_20_record_choice_values_b036.asm) |
+| main 68000 | COM_21.P +0xAE70 | 318 | [com_21_record_choice_values_ae70](src/units/com_21_record_choice_values_ae70.asm) |
+| main 68000 | COM_22.P +0xAFFC | 318 | [com_22_record_choice_values_affc](src/units/com_22_record_choice_values_affc.asm) |
+| main 68000 | COM_30.P +0xAF00 | 318 | [com_30_record_choice_values_af00](src/units/com_30_record_choice_values_af00.asm) |
 | main 68000 | COM_10.P +0x2148 | 342 | [com_10_scene_state_setup_2148](src/units/com_10_scene_state_setup_2148.asm) |
 | main 68000 | COM_11.P +0x2148 | 342 | [com_11_scene_state_setup_2148](src/units/com_11_scene_state_setup_2148.asm) |
 | main 68000 | COM_14.P +0x2148 | 342 | [com_14_scene_state_setup_2148](src/units/com_14_scene_state_setup_2148.asm) |
