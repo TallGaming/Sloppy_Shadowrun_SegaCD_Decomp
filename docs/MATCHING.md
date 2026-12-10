@@ -1662,3 +1662,24 @@ Each source has one mapped entry in every occurrence. The routines preserve the 
 - `com_68_record_option_details_7c9c`: COM_68.P [0x7C9C,0x7D42), 166 bytes × 1; canonical SHA-256 `5b2bc96722036d89b99721f9151c5b5facd86b7bd5c6d22d0c132d110081b5a2`. Source `src/units/com_68_record_option_details_7c9c.asm`.
 
 Record, table and output-buffer bounds remain unproven. Referenced helpers and tables remain separate.
+
+
+## Unique record-option and state routines — 2026-12-10
+
+The 9 bodies have 9 exact occurrences / 1,598 bytes across 46 inventory-verified executable files. Neither protected vendor module has a hit. No occurrence overlaps an earlier manifest span, another selected body, or a documented unresolved blocker. Each occurrence has a complete decoded CFG, consistent mapped entries and an external mapped direct caller. No unclassified direct-call encoding in an unknown region targets any byte of these bodies. Direct relative control targets resolve to mapped instructions. Selected-record and choice-state data flow supports inferred game authorship. Supplier attribution and runtime remain unverified.
+
+The COM_68 option-list unit has a mapped internal entry at +$40, reached by the mapped branch at +0x56BE. Its source labels that entry and its caller-supplied inputs. All other units have one mapped entry. The overlay variants preserve the relevant maintained instruction layouts; the SRUN_A state-list routine calls the matched +0xA6E0 lookup. Referenced helpers and tables remain outside these spans. Pinned vasm 1.9a (`-Fbin -m68000 -no-opt`) reproduced every occurrence. The static gate verified 5629 spans / 440,646 authored bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt SHA-256 `e236682f7c294e9e7d3d99c8da7dc824eff292dda96a321bbd2a193ecac8cb2e`. All 9 claims closed MATCH. All six requested gates passed, including 194 tests.
+
+- `com_70_record_option_details_7a8a`: COM_70.P [0x7A8A,0x7B30), 166 bytes × 1; canonical SHA-256 `876d99477ec2358acb45681ea26e12f2324c94c6672afe3340c1063f9c468f7d`. Source `src/units/com_70_record_option_details_7a8a.asm`.
+- `com_71_record_option_details_7a8a`: COM_71.P [0x7A8A,0x7B30), 166 bytes × 1; canonical SHA-256 `b174f3cb749af4472278fa494fe1701a145fd72dd96535ca55c0640367d77e0f`. Source `src/units/com_71_record_option_details_7a8a.asm`.
+- `com_73_record_option_details_7a8a`: COM_73.P [0x7A8A,0x7B30), 166 bytes × 1; canonical SHA-256 `52bf3741859c03feb39084921790e2537dd4e711a368154c44a7f5896fe79afc`. Source `src/units/com_73_record_option_details_7a8a.asm`.
+- `com_50_record_choice_panel_787e`: COM_50.P [0x787E,0x79B2), 308 bytes × 1; canonical SHA-256 `6cbadae3c0e62183ccdf3bbf4d31e381746c7d81b4be5d611a311a56400b1b2c`. Source `src/units/com_50_record_choice_panel_787e.asm`.
+- `com_68_selected_record_option_list_55b8`: COM_68.P [0x55B8,0x5656), 158 bytes × 1; canonical SHA-256 `2eaf2e78cc2d36a5385cbecdfd174382965c8be22906760200c25d20d14b644d`. Source `src/units/com_68_selected_record_option_list_55b8.asm`.
+- `com_68_record_bit_option_list_54fa`: COM_68.P [0x54FA,0x558E), 148 bytes × 1; canonical SHA-256 `4695cf3b9ebe986d127ca36ef90cbd59734ef7780aaf526254ae4ff6ec38d230`. Source `src/units/com_68_record_bit_option_list_54fa.asm`.
+- `com_68_record_display_task_578a`: COM_68.P [0x578A,0x5838), 174 bytes × 1; canonical SHA-256 `738ad455402ce33579b98c219b2141174fb12850541e180ddd4c18c912762c88`. Source `src/units/com_68_record_display_task_578a.asm`.
+- `com_68_mode_selected_value_display_6110`: COM_68.P [0x6110,0x619A), 138 bytes × 1; canonical SHA-256 `65e71e2d00fd3babcbf66636e74e22fea7f6e5eef58b889837485458c56f5393`. Source `src/units/com_68_mode_selected_value_display_6110.asm`.
+- `srun_a_state_option_list_a5e4`: SRUN_A.P [0xA5E4,0xA692), 174 bytes × 1; canonical SHA-256 `da8cec38f6d050d68054adedfd933d79254889d4cc71ad560a2a33a5202b286e`. Source `src/units/srun_a_state_option_list_a5e4.asm`.
+
+The register-target BCLR uses the unsuffixed vasm spelling. It reproduces the canonical instruction.
+
+Record, table and output-buffer bounds remain unproven. Referenced helpers and tables remain separate.
