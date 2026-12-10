@@ -8,20 +8,25 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-Marathon Cycle 2 of 16, Phase 1: 10 routines in 9 new sources, 51 spans and 3750 bytes. The pilot and 6944 assembly units cover 6945 spans and 568610 bytes from 1283 sources.
+Marathon Cycle 3 of 16, Phase 1: 5 routines in 5 new sources, 5 spans and 128 bytes. The pilot and 6949 assembly units cover 6950 spans and 568738 bytes from 1288 sources.
 
-Cycles 1–2 added 12 routines, 11 new sources, 107 spans and 7830 bytes.
+Cycles 1–3 added 17 routines, 16 new sources, 112 spans and 7958 bytes.
 
-Strict mapped game code is 568496 / 1603072 bytes (35.46%). Cataloged-body overlap is 565800 / 1355508 (41.74%). Unique source coverage is 136752 / 328340 (41.65%).
+Strict mapped game code is 568624 / 1603072 bytes (35.47%). Cataloged-body overlap is 565928 / 1355508 (41.75%). Unique source coverage is 136880 / 328340 (41.69%).
 
-The full queue has 14554 entries and 8393 closed identities, with no active claims. Track D has 423 unreviewed instances and 173 blocked by enrolled envelopes.
+The full queue has 14549 entries and 8398 closed identities, with no active claims. Track D has 423 unreviewed instances and 173 blocked by enrolled envelopes.
 
-All six gates and 211 tests passed. Static ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt SHA-256 `6063b881a1f668a575f37277104a625cfe140cc48b936acf969bbe4dab8b3a4b`. Runtime was not run.
+All six gates and 211 tests passed. Static ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt SHA-256 `a20f8fd2738aff49a18adc1f2134e7aefb0fe6f9e50ec4e471902695838557ac`. Runtime was not run.
 
 ## Verified functions since the pilot
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_50.P +0x62CA | 26 | [com_50_begin_selection_panel_task_62ca](src/units/com_50_begin_selection_panel_task_62ca.asm) |
+| main 68000 | COM_68.P +0x657A | 26 | [com_68_begin_action_task_657a](src/units/com_68_begin_action_task_657a.asm) |
+| main 68000 | SRUN_A.P +0xAD2A | 26 | [srun_a_begin_callback_task_ad2a](src/units/srun_a_begin_callback_task_ad2a.asm) |
+| main 68000 | SRUN_X.P +0x2148 | 26 | [srun_x_begin_script_task_2148](src/units/srun_x_begin_script_task_2148.asm) |
+| main 68000 | COM_50.P +0x4D2E | 24 | [com_50_begin_record_centering_task_4d2e](src/units/com_50_begin_record_centering_task_4d2e.asm) |
 | main 68000 | COM_10.P +0x3F52 | 78 | [quantize_scene_direction_com42](src/shared/quantize_scene_direction_com42.s) |
 | main 68000 | COM_12.P +0x3F52 | 78 | [quantize_scene_direction_com42](src/shared/quantize_scene_direction_com42.s) |
 | main 68000 | COM_14.P +0x3F52 | 78 | [quantize_scene_direction_com42](src/shared/quantize_scene_direction_com42.s) |

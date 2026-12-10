@@ -2564,3 +2564,16 @@ These 10 routines add 51 spans and 3750 bytes. Each enrolled copy has a complete
 - `com_68_start_action_record_14b0`: COM_68.P [0x14B0,0x14E2), 50 bytes in 1 selected copies; SHA-256 `acb009fb3f99be5557dbe1f8869fcfd34870932bdc021b2d9e3e35f3f166d32f`. Source `src/units/com_68_start_action_record_14b0.asm`.
 
 Pinned vasm reproduced every enrolled span. The static disc gate reproduced ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt SHA-256 `6063b881a1f668a575f37277104a625cfe140cc48b936acf969bbe4dab8b3a4b`. All 51 claims closed MATCH. All six gates and 211 tests passed. Runtime was not run.
+
+
+## Game-record and scene routines — 2026-12-10, Cycle 3
+
+These 5 routines add 5 spans and 128 bytes. Each enrolled copy has a complete single-entry decoded CFG, a mapped direct caller and mapped direct control targets. No selected target has an unclassified possible direct-call encoding in an unknown region. The complete bytes are absent from both vendor modules; protected-family shapes, direct VDP ports, earlier manifest envelopes and documented holds were excluded. Matched scene, record and action-task callers support game provenance. Runtime behavior and supplier attribution remain unverified.
+
+- `com_50_begin_selection_panel_task_62ca`: COM_50.P [0x62CA,0x62E4), 26 bytes in 1 selected copies; SHA-256 `18a16a8f9435768631a5dd2e51aae662541e51d5c0bf5572bf17d68fc1643d44`. Source `src/units/com_50_begin_selection_panel_task_62ca.asm`.
+- `com_68_begin_action_task_657a`: COM_68.P [0x657A,0x6594), 26 bytes in 1 selected copies; SHA-256 `b2d84d656651e21329ab82dad5a5f8008062dc1f888a67677efb8963d5610d63`. Source `src/units/com_68_begin_action_task_657a.asm`.
+- `srun_a_begin_callback_task_ad2a`: SRUN_A.P [0xAD2A,0xAD44), 26 bytes in 1 selected copies; SHA-256 `022dc26e7ab4682f0119b0d86e731b60465c868a846e38f237687fd01c8161f9`. Source `src/units/srun_a_begin_callback_task_ad2a.asm`.
+- `srun_x_begin_script_task_2148`: SRUN_X.P [0x2148,0x2162), 26 bytes in 1 selected copies; SHA-256 `bcc7e56698e833a672600b37ae0e0b27ba7ea20fd514a38ae2750ee9603d01b6`. Source `src/units/srun_x_begin_script_task_2148.asm`.
+- `com_50_begin_record_centering_task_4d2e`: COM_50.P [0x4D2E,0x4D46), 24 bytes in 1 selected copies; SHA-256 `d61184bc015850891d8b3623fd39b2591e82215cfb74ea39c06e1afbbe696567`. Source `src/units/com_50_begin_record_centering_task_4d2e.asm`.
+
+Pinned vasm reproduced every enrolled span. The static disc gate reproduced ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt SHA-256 `a20f8fd2738aff49a18adc1f2134e7aefb0fe6f9e50ec4e471902695838557ac`. All 5 claims closed MATCH. All six gates and 211 tests passed. Runtime was not run.
