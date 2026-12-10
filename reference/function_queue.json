@@ -38499,6 +38499,111 @@
       "file": "COM_71.P",
       "start": "0x122",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x229e",
+      "evidence": "src/units/com_10_scene_state_setup_2148.asm",
+      "file": "COM_10.P",
+      "start": "0x2148",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x229e",
+      "evidence": "src/units/com_11_scene_state_setup_2148.asm",
+      "file": "COM_11.P",
+      "start": "0x2148",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x229e",
+      "evidence": "src/units/com_14_scene_state_setup_2148.asm",
+      "file": "COM_14.P",
+      "start": "0x2148",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x229e",
+      "evidence": "src/units/com_20_scene_state_setup_2148.asm",
+      "file": "COM_20.P",
+      "start": "0x2148",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x229e",
+      "evidence": "src/units/com_21_scene_state_setup_2148.asm",
+      "file": "COM_21.P",
+      "start": "0x2148",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x229e",
+      "evidence": "src/units/com_22_scene_state_setup_2148.asm",
+      "file": "COM_22.P",
+      "start": "0x2148",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x229e",
+      "evidence": "src/units/com_31_scene_state_setup_2148.asm",
+      "file": "COM_31.P",
+      "start": "0x2148",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x229e",
+      "evidence": "src/units/com_32_scene_state_setup_2148.asm",
+      "file": "COM_32.P",
+      "start": "0x2148",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x229e",
+      "evidence": "src/units/com_33_scene_state_setup_2148.asm",
+      "file": "COM_33.P",
+      "start": "0x2148",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x229e",
+      "evidence": "src/units/com_34_scene_state_setup_2148.asm",
+      "file": "COM_34.P",
+      "start": "0x2148",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x229e",
+      "evidence": "src/units/com_35_scene_state_setup_2148.asm",
+      "file": "COM_35.P",
+      "start": "0x2148",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x229e",
+      "evidence": "src/units/com_40_scene_state_setup_2148.asm",
+      "file": "COM_40.P",
+      "start": "0x2148",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x229e",
+      "evidence": "src/units/com_41_scene_state_setup_2148.asm",
+      "file": "COM_41.P",
+      "start": "0x2148",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x229e",
+      "evidence": "src/units/com_51_scene_state_setup_2148.asm",
+      "file": "COM_51.P",
+      "start": "0x2148",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x229e",
+      "evidence": "src/units/com_52_scene_state_setup_2148.asm",
+      "file": "COM_52.P",
+      "start": "0x2148",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -39062,8 +39167,8 @@
       "files": 44,
       "function_entries": 21479,
       "merged_existing_candidates": 793,
-      "new_queue_candidates": 15041,
-      "skipped_accepted_overlap": 5645
+      "new_queue_candidates": 15026,
+      "skipped_accepted_overlap": 5660
     },
     "indexed_dispatch_sites": [],
     "new_gap_candidates": 9,
@@ -41069,7 +41174,7 @@
       }
     ],
     "schema_version": 1,
-    "validated_pointer_targets": 5853
+    "validated_pointer_targets": 5823
   },
   "limitations": [
     "Discovery v6 code-gap candidates require explicit incoming direct-call XREFs or validated pointer/jump-table roots and must not overlap any Ghidra function body",
@@ -43948,29 +44053,6 @@
       },
       "kind": "ghidra_function",
       "offset": "0x2138",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0x2148,0x229E); incoming XREFs=1; switch/jump-table reach=yes; heuristic discovery only, verify CFG boundary and ownership",
-        "validated 32-bit runtime pointer table COM_10.P:[0x15DE,0x17B6) entry 106/118; target CFG [0x2148,0x229E)",
-        "validated 32-bit runtime pointer table COM_10.P:[0x15DE,0x17B6) entry 37/118; target CFG [0x2148,0x229E)"
-      ],
-      "file": "COM_10.P",
-      "first_instruction": "move.w",
-      "ghidra": {
-        "file_end": "0x229E",
-        "function_name": "FUN_00ff2148",
-        "incoming_xref_count": 1,
-        "reached_via_switch_or_jump_table": true,
-        "switch_or_jump_table_evidence": [
-          "pointer_table_file_offset=0x1672",
-          "pointer_table_file_offset=0x1786"
-        ]
-      },
-      "kind": "ghidra_function",
-      "offset": "0x2148",
       "ownership": "unknown",
       "priority": 60
     },
@@ -50920,29 +51002,6 @@
       },
       "kind": "ghidra_function",
       "offset": "0x2138",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0x2148,0x229E); incoming XREFs=1; switch/jump-table reach=yes; heuristic discovery only, verify CFG boundary and ownership",
-        "validated 32-bit runtime pointer table COM_11.P:[0x15DE,0x17B6) entry 106/118; target CFG [0x2148,0x229E)",
-        "validated 32-bit runtime pointer table COM_11.P:[0x15DE,0x17B6) entry 37/118; target CFG [0x2148,0x229E)"
-      ],
-      "file": "COM_11.P",
-      "first_instruction": "move.w",
-      "ghidra": {
-        "file_end": "0x229E",
-        "function_name": "FUN_00ff2148",
-        "incoming_xref_count": 1,
-        "reached_via_switch_or_jump_table": true,
-        "switch_or_jump_table_evidence": [
-          "pointer_table_file_offset=0x1672",
-          "pointer_table_file_offset=0x1786"
-        ]
-      },
-      "kind": "ghidra_function",
-      "offset": "0x2148",
       "ownership": "unknown",
       "priority": 60
     },
@@ -71473,29 +71532,6 @@
     },
     {
       "evidence": [
-        "Ghidra function span [0x2148,0x229E); incoming XREFs=1; switch/jump-table reach=yes; heuristic discovery only, verify CFG boundary and ownership",
-        "validated 32-bit runtime pointer table COM_14.P:[0x15DE,0x17B6) entry 106/118; target CFG [0x2148,0x229E)",
-        "validated 32-bit runtime pointer table COM_14.P:[0x15DE,0x17B6) entry 37/118; target CFG [0x2148,0x229E)"
-      ],
-      "file": "COM_14.P",
-      "first_instruction": "move.w",
-      "ghidra": {
-        "file_end": "0x229E",
-        "function_name": "FUN_00ff2148",
-        "incoming_xref_count": 1,
-        "reached_via_switch_or_jump_table": true,
-        "switch_or_jump_table_evidence": [
-          "pointer_table_file_offset=0x1672",
-          "pointer_table_file_offset=0x1786"
-        ]
-      },
-      "kind": "ghidra_function",
-      "offset": "0x2148",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "Ghidra function span [0x229E,0x22D0); incoming XREFs=0; switch/jump-table reach=yes; heuristic discovery only, verify CFG boundary and ownership",
         "validated 32-bit runtime pointer table COM_14.P:[0x15DE,0x17B6) entry 38/118; target CFG [0x229E,0x22D0)"
       ],
@@ -78584,29 +78620,6 @@
       },
       "kind": "ghidra_function",
       "offset": "0x2138",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0x2148,0x229E); incoming XREFs=1; switch/jump-table reach=yes; heuristic discovery only, verify CFG boundary and ownership",
-        "validated 32-bit runtime pointer table COM_20.P:[0x15DE,0x17B6) entry 106/118; target CFG [0x2148,0x229E)",
-        "validated 32-bit runtime pointer table COM_20.P:[0x15DE,0x17B6) entry 37/118; target CFG [0x2148,0x229E)"
-      ],
-      "file": "COM_20.P",
-      "first_instruction": "move.w",
-      "ghidra": {
-        "file_end": "0x229E",
-        "function_name": "FUN_00ff2148",
-        "incoming_xref_count": 1,
-        "reached_via_switch_or_jump_table": true,
-        "switch_or_jump_table_evidence": [
-          "pointer_table_file_offset=0x1672",
-          "pointer_table_file_offset=0x1786"
-        ]
-      },
-      "kind": "ghidra_function",
-      "offset": "0x2148",
       "ownership": "unknown",
       "priority": 60
     },
@@ -85840,29 +85853,6 @@
     },
     {
       "evidence": [
-        "Ghidra function span [0x2148,0x229E); incoming XREFs=1; switch/jump-table reach=yes; heuristic discovery only, verify CFG boundary and ownership",
-        "validated 32-bit runtime pointer table COM_21.P:[0x15DE,0x17B6) entry 106/118; target CFG [0x2148,0x229E)",
-        "validated 32-bit runtime pointer table COM_21.P:[0x15DE,0x17B6) entry 37/118; target CFG [0x2148,0x229E)"
-      ],
-      "file": "COM_21.P",
-      "first_instruction": "move.w",
-      "ghidra": {
-        "file_end": "0x229E",
-        "function_name": "FUN_00ff2148",
-        "incoming_xref_count": 1,
-        "reached_via_switch_or_jump_table": true,
-        "switch_or_jump_table_evidence": [
-          "pointer_table_file_offset=0x1672",
-          "pointer_table_file_offset=0x1786"
-        ]
-      },
-      "kind": "ghidra_function",
-      "offset": "0x2148",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "Ghidra function span [0x229E,0x22D0); incoming XREFs=0; switch/jump-table reach=yes; heuristic discovery only, verify CFG boundary and ownership",
         "validated 32-bit runtime pointer table COM_21.P:[0x15DE,0x17B6) entry 38/118; target CFG [0x229E,0x22D0)"
       ],
@@ -92861,29 +92851,6 @@
       },
       "kind": "ghidra_function",
       "offset": "0x2138",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0x2148,0x229E); incoming XREFs=1; switch/jump-table reach=yes; heuristic discovery only, verify CFG boundary and ownership",
-        "validated 32-bit runtime pointer table COM_22.P:[0x15DE,0x17B6) entry 106/118; target CFG [0x2148,0x229E)",
-        "validated 32-bit runtime pointer table COM_22.P:[0x15DE,0x17B6) entry 37/118; target CFG [0x2148,0x229E)"
-      ],
-      "file": "COM_22.P",
-      "first_instruction": "move.w",
-      "ghidra": {
-        "file_end": "0x229E",
-        "function_name": "FUN_00ff2148",
-        "incoming_xref_count": 1,
-        "reached_via_switch_or_jump_table": true,
-        "switch_or_jump_table_evidence": [
-          "pointer_table_file_offset=0x1672",
-          "pointer_table_file_offset=0x1786"
-        ]
-      },
-      "kind": "ghidra_function",
-      "offset": "0x2148",
       "ownership": "unknown",
       "priority": 60
     },
@@ -122055,29 +122022,6 @@
     },
     {
       "evidence": [
-        "Ghidra function span [0x2148,0x229E); incoming XREFs=1; switch/jump-table reach=yes; heuristic discovery only, verify CFG boundary and ownership",
-        "validated 32-bit runtime pointer table COM_31.P:[0x15DE,0x17B6) entry 106/118; target CFG [0x2148,0x229E)",
-        "validated 32-bit runtime pointer table COM_31.P:[0x15DE,0x17B6) entry 37/118; target CFG [0x2148,0x229E)"
-      ],
-      "file": "COM_31.P",
-      "first_instruction": "move.w",
-      "ghidra": {
-        "file_end": "0x229E",
-        "function_name": "FUN_00ff2148",
-        "incoming_xref_count": 1,
-        "reached_via_switch_or_jump_table": true,
-        "switch_or_jump_table_evidence": [
-          "pointer_table_file_offset=0x1672",
-          "pointer_table_file_offset=0x1786"
-        ]
-      },
-      "kind": "ghidra_function",
-      "offset": "0x2148",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "Ghidra function span [0x229E,0x22D0); incoming XREFs=0; switch/jump-table reach=yes; heuristic discovery only, verify CFG boundary and ownership",
         "validated 32-bit runtime pointer table COM_31.P:[0x15DE,0x17B6) entry 38/118; target CFG [0x229E,0x22D0)"
       ],
@@ -129093,29 +129037,6 @@
       },
       "kind": "ghidra_function",
       "offset": "0x2138",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0x2148,0x229E); incoming XREFs=1; switch/jump-table reach=yes; heuristic discovery only, verify CFG boundary and ownership",
-        "validated 32-bit runtime pointer table COM_32.P:[0x15DE,0x17B6) entry 106/118; target CFG [0x2148,0x229E)",
-        "validated 32-bit runtime pointer table COM_32.P:[0x15DE,0x17B6) entry 37/118; target CFG [0x2148,0x229E)"
-      ],
-      "file": "COM_32.P",
-      "first_instruction": "move.w",
-      "ghidra": {
-        "file_end": "0x229E",
-        "function_name": "FUN_00ff2148",
-        "incoming_xref_count": 1,
-        "reached_via_switch_or_jump_table": true,
-        "switch_or_jump_table_evidence": [
-          "pointer_table_file_offset=0x1672",
-          "pointer_table_file_offset=0x1786"
-        ]
-      },
-      "kind": "ghidra_function",
-      "offset": "0x2148",
       "ownership": "unknown",
       "priority": 60
     },
@@ -136342,29 +136263,6 @@
     },
     {
       "evidence": [
-        "Ghidra function span [0x2148,0x229E); incoming XREFs=1; switch/jump-table reach=yes; heuristic discovery only, verify CFG boundary and ownership",
-        "validated 32-bit runtime pointer table COM_33.P:[0x15DE,0x17B6) entry 106/118; target CFG [0x2148,0x229E)",
-        "validated 32-bit runtime pointer table COM_33.P:[0x15DE,0x17B6) entry 37/118; target CFG [0x2148,0x229E)"
-      ],
-      "file": "COM_33.P",
-      "first_instruction": "move.w",
-      "ghidra": {
-        "file_end": "0x229E",
-        "function_name": "FUN_00ff2148",
-        "incoming_xref_count": 1,
-        "reached_via_switch_or_jump_table": true,
-        "switch_or_jump_table_evidence": [
-          "pointer_table_file_offset=0x1672",
-          "pointer_table_file_offset=0x1786"
-        ]
-      },
-      "kind": "ghidra_function",
-      "offset": "0x2148",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "Ghidra function span [0x229E,0x22D0); incoming XREFs=0; switch/jump-table reach=yes; heuristic discovery only, verify CFG boundary and ownership",
         "validated 32-bit runtime pointer table COM_33.P:[0x15DE,0x17B6) entry 38/118; target CFG [0x229E,0x22D0)"
       ],
@@ -143362,29 +143260,6 @@
       },
       "kind": "ghidra_function",
       "offset": "0x2138",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0x2148,0x229E); incoming XREFs=1; switch/jump-table reach=yes; heuristic discovery only, verify CFG boundary and ownership",
-        "validated 32-bit runtime pointer table COM_34.P:[0x15DE,0x17B6) entry 106/118; target CFG [0x2148,0x229E)",
-        "validated 32-bit runtime pointer table COM_34.P:[0x15DE,0x17B6) entry 37/118; target CFG [0x2148,0x229E)"
-      ],
-      "file": "COM_34.P",
-      "first_instruction": "move.w",
-      "ghidra": {
-        "file_end": "0x229E",
-        "function_name": "FUN_00ff2148",
-        "incoming_xref_count": 1,
-        "reached_via_switch_or_jump_table": true,
-        "switch_or_jump_table_evidence": [
-          "pointer_table_file_offset=0x1672",
-          "pointer_table_file_offset=0x1786"
-        ]
-      },
-      "kind": "ghidra_function",
-      "offset": "0x2148",
       "ownership": "unknown",
       "priority": 60
     },
@@ -150596,29 +150471,6 @@
     },
     {
       "evidence": [
-        "Ghidra function span [0x2148,0x229E); incoming XREFs=1; switch/jump-table reach=yes; heuristic discovery only, verify CFG boundary and ownership",
-        "validated 32-bit runtime pointer table COM_35.P:[0x15DE,0x17B6) entry 106/118; target CFG [0x2148,0x229E)",
-        "validated 32-bit runtime pointer table COM_35.P:[0x15DE,0x17B6) entry 37/118; target CFG [0x2148,0x229E)"
-      ],
-      "file": "COM_35.P",
-      "first_instruction": "move.w",
-      "ghidra": {
-        "file_end": "0x229E",
-        "function_name": "FUN_00ff2148",
-        "incoming_xref_count": 1,
-        "reached_via_switch_or_jump_table": true,
-        "switch_or_jump_table_evidence": [
-          "pointer_table_file_offset=0x1672",
-          "pointer_table_file_offset=0x1786"
-        ]
-      },
-      "kind": "ghidra_function",
-      "offset": "0x2148",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "Ghidra function span [0x229E,0x22D0); incoming XREFs=0; switch/jump-table reach=yes; heuristic discovery only, verify CFG boundary and ownership",
         "validated 32-bit runtime pointer table COM_35.P:[0x15DE,0x17B6) entry 38/118; target CFG [0x229E,0x22D0)"
       ],
@@ -157822,29 +157674,6 @@
     },
     {
       "evidence": [
-        "Ghidra function span [0x2148,0x229E); incoming XREFs=1; switch/jump-table reach=yes; heuristic discovery only, verify CFG boundary and ownership",
-        "validated 32-bit runtime pointer table COM_40.P:[0x15DE,0x17B6) entry 106/118; target CFG [0x2148,0x229E)",
-        "validated 32-bit runtime pointer table COM_40.P:[0x15DE,0x17B6) entry 37/118; target CFG [0x2148,0x229E)"
-      ],
-      "file": "COM_40.P",
-      "first_instruction": "move.w",
-      "ghidra": {
-        "file_end": "0x229E",
-        "function_name": "FUN_00ff2148",
-        "incoming_xref_count": 1,
-        "reached_via_switch_or_jump_table": true,
-        "switch_or_jump_table_evidence": [
-          "pointer_table_file_offset=0x1672",
-          "pointer_table_file_offset=0x1786"
-        ]
-      },
-      "kind": "ghidra_function",
-      "offset": "0x2148",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "Ghidra function span [0x229E,0x22D0); incoming XREFs=0; switch/jump-table reach=yes; heuristic discovery only, verify CFG boundary and ownership",
         "validated 32-bit runtime pointer table COM_40.P:[0x15DE,0x17B6) entry 38/118; target CFG [0x229E,0x22D0)"
       ],
@@ -164920,29 +164749,6 @@
       },
       "kind": "ghidra_function",
       "offset": "0x2138",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0x2148,0x229E); incoming XREFs=1; switch/jump-table reach=yes; heuristic discovery only, verify CFG boundary and ownership",
-        "validated 32-bit runtime pointer table COM_41.P:[0x15DE,0x17B6) entry 106/118; target CFG [0x2148,0x229E)",
-        "validated 32-bit runtime pointer table COM_41.P:[0x15DE,0x17B6) entry 37/118; target CFG [0x2148,0x229E)"
-      ],
-      "file": "COM_41.P",
-      "first_instruction": "move.w",
-      "ghidra": {
-        "file_end": "0x229E",
-        "function_name": "FUN_00ff2148",
-        "incoming_xref_count": 1,
-        "reached_via_switch_or_jump_table": true,
-        "switch_or_jump_table_evidence": [
-          "pointer_table_file_offset=0x1672",
-          "pointer_table_file_offset=0x1786"
-        ]
-      },
-      "kind": "ghidra_function",
-      "offset": "0x2148",
       "ownership": "unknown",
       "priority": 60
     },
@@ -199215,29 +199021,6 @@
     },
     {
       "evidence": [
-        "Ghidra function span [0x2148,0x229E); incoming XREFs=1; switch/jump-table reach=yes; heuristic discovery only, verify CFG boundary and ownership",
-        "validated 32-bit runtime pointer table COM_51.P:[0x15DE,0x17B6) entry 106/118; target CFG [0x2148,0x229E)",
-        "validated 32-bit runtime pointer table COM_51.P:[0x15DE,0x17B6) entry 37/118; target CFG [0x2148,0x229E)"
-      ],
-      "file": "COM_51.P",
-      "first_instruction": "move.w",
-      "ghidra": {
-        "file_end": "0x229E",
-        "function_name": "FUN_00ff2148",
-        "incoming_xref_count": 1,
-        "reached_via_switch_or_jump_table": true,
-        "switch_or_jump_table_evidence": [
-          "pointer_table_file_offset=0x1672",
-          "pointer_table_file_offset=0x1786"
-        ]
-      },
-      "kind": "ghidra_function",
-      "offset": "0x2148",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "Ghidra function span [0x229E,0x22D0); incoming XREFs=0; switch/jump-table reach=yes; heuristic discovery only, verify CFG boundary and ownership",
         "validated 32-bit runtime pointer table COM_51.P:[0x15DE,0x17B6) entry 38/118; target CFG [0x229E,0x22D0)"
       ],
@@ -206271,29 +206054,6 @@
       },
       "kind": "ghidra_function",
       "offset": "0x2138",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0x2148,0x229E); incoming XREFs=1; switch/jump-table reach=yes; heuristic discovery only, verify CFG boundary and ownership",
-        "validated 32-bit runtime pointer table COM_52.P:[0x15DE,0x17B6) entry 106/118; target CFG [0x2148,0x229E)",
-        "validated 32-bit runtime pointer table COM_52.P:[0x15DE,0x17B6) entry 37/118; target CFG [0x2148,0x229E)"
-      ],
-      "file": "COM_52.P",
-      "first_instruction": "move.w",
-      "ghidra": {
-        "file_end": "0x229E",
-        "function_name": "FUN_00ff2148",
-        "incoming_xref_count": 1,
-        "reached_via_switch_or_jump_table": true,
-        "switch_or_jump_table_evidence": [
-          "pointer_table_file_offset=0x1672",
-          "pointer_table_file_offset=0x1786"
-        ]
-      },
-      "kind": "ghidra_function",
-      "offset": "0x2148",
       "ownership": "unknown",
       "priority": 60
     },

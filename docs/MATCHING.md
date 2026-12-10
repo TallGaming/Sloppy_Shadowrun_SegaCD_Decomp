@@ -1462,3 +1462,28 @@ Each source has one mapped entry in every occurrence. The scene descriptors are 
 - `initialize_record_option_scene_com51`: COM_51.P [0x0122,0x01C0), 158 bytes × 2; canonical SHA-256 `a1a60b12dd663a95edb096e59cd35de4df10474d83216183b88a01accc071790`. Source `src/shared/initialize_record_option_scene_com51.s`.
 
 Record, table and output-buffer bounds remain unproven. Referenced helpers and tables remain separate.
+
+
+## Unique scene-state setup routines — 2026-12-10
+
+The 15 bodies have 15 exact occurrences / 5,130 bytes across 46 inventory-verified executable files. Neither protected vendor module has a hit. No occurrence overlaps an earlier manifest span, another selected body, or a documented unresolved blocker. Each occurrence has a complete decoded CFG, consistent mapped entries and an external mapped direct caller. No unclassified direct-call encoding in an unknown region targets any byte of these bodies. Direct relative control targets resolve to mapped instructions. Matched scene-descriptor callers and scene-grid data flow support inferred game authorship. Supplier attribution and runtime remain unverified.
+
+Each source has one mapped entry in every occurrence. The matched scene-descriptor loader directly calls each unique unit. The overlay helpers and tail targets remain outside these spans. Pinned vasm 1.9a (`-Fbin -m68000 -no-opt`) reproduced every occurrence. The static gate verified 5515 spans / 411,094 authored bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt SHA-256 `0db3342937ff1f6dde455cbab866599e7ede76bf16621387450870ef5e27e774`. All 15 claims closed MATCH. All six requested gates passed, including 194 tests.
+
+- `com_10_scene_state_setup_2148`: COM_10.P [0x2148,0x229E), 342 bytes × 1; canonical SHA-256 `d69a95b221ef5feca58cdeda9638de67d18c8075f27f8647a1b8819045dd5ac2`. Source `src/units/com_10_scene_state_setup_2148.asm`.
+- `com_11_scene_state_setup_2148`: COM_11.P [0x2148,0x229E), 342 bytes × 1; canonical SHA-256 `3afc3e543e397d999936d0c250ee6572b7713eda5391a30b462dab4c01c6ba96`. Source `src/units/com_11_scene_state_setup_2148.asm`.
+- `com_14_scene_state_setup_2148`: COM_14.P [0x2148,0x229E), 342 bytes × 1; canonical SHA-256 `1506041c093a1da4846fed7598aba14acbe4a2e54fd720c820945008dc692646`. Source `src/units/com_14_scene_state_setup_2148.asm`.
+- `com_20_scene_state_setup_2148`: COM_20.P [0x2148,0x229E), 342 bytes × 1; canonical SHA-256 `88fed4f9227f2f44289197eb190642d2d5b36d92f2132b5b6d18c383e323e4ae`. Source `src/units/com_20_scene_state_setup_2148.asm`.
+- `com_21_scene_state_setup_2148`: COM_21.P [0x2148,0x229E), 342 bytes × 1; canonical SHA-256 `8b024a35f731a69dd600d3237ef1907f0a327f9214064b4eb75573d3f14bd513`. Source `src/units/com_21_scene_state_setup_2148.asm`.
+- `com_22_scene_state_setup_2148`: COM_22.P [0x2148,0x229E), 342 bytes × 1; canonical SHA-256 `1b253197acb07c8fd3f55c88c6434ae5ee5bff3dd9fb7ecd9f91fa2c088e51ab`. Source `src/units/com_22_scene_state_setup_2148.asm`.
+- `com_31_scene_state_setup_2148`: COM_31.P [0x2148,0x229E), 342 bytes × 1; canonical SHA-256 `54e0c144a8ed1389ba2c0dbf448aabe1823b074e8d5912fe5434feef8609fea0`. Source `src/units/com_31_scene_state_setup_2148.asm`.
+- `com_32_scene_state_setup_2148`: COM_32.P [0x2148,0x229E), 342 bytes × 1; canonical SHA-256 `5e8a6e71e882f38cc9b1a4d0268e13c3e8ed929f08f01a17f439522325a4be58`. Source `src/units/com_32_scene_state_setup_2148.asm`.
+- `com_33_scene_state_setup_2148`: COM_33.P [0x2148,0x229E), 342 bytes × 1; canonical SHA-256 `d53a9a20728e8960da73b368731cf30f610147fbbf106849226a615af4c68ca8`. Source `src/units/com_33_scene_state_setup_2148.asm`.
+- `com_34_scene_state_setup_2148`: COM_34.P [0x2148,0x229E), 342 bytes × 1; canonical SHA-256 `67968c4cb68b9a6fe6a46efb62f70398bfe3fa3a6a0c3ad6669dc6cefb5370b7`. Source `src/units/com_34_scene_state_setup_2148.asm`.
+- `com_35_scene_state_setup_2148`: COM_35.P [0x2148,0x229E), 342 bytes × 1; canonical SHA-256 `5ad017fa7234db66fba4e2cdb5e22997643e3288171274df43e2815a322b21be`. Source `src/units/com_35_scene_state_setup_2148.asm`.
+- `com_40_scene_state_setup_2148`: COM_40.P [0x2148,0x229E), 342 bytes × 1; canonical SHA-256 `f63fd04ab9317d6a73474ac1cbccbbf1162a3f734d95d9dd5e1672d027313127`. Source `src/units/com_40_scene_state_setup_2148.asm`.
+- `com_41_scene_state_setup_2148`: COM_41.P [0x2148,0x229E), 342 bytes × 1; canonical SHA-256 `f2a264a390de18bc9f6ab1047ac1db126ca1cf08e8a27c7d6ded27e0455bac19`. Source `src/units/com_41_scene_state_setup_2148.asm`.
+- `com_51_scene_state_setup_2148`: COM_51.P [0x2148,0x229E), 342 bytes × 1; canonical SHA-256 `413c1cb7ad8020812f461a57a2f9b6385466fe6f8391dc39e185ba9d4c7d3450`. Source `src/units/com_51_scene_state_setup_2148.asm`.
+- `com_52_scene_state_setup_2148`: COM_52.P [0x2148,0x229E), 342 bytes × 1; canonical SHA-256 `6802120be471b2f2b01dd1c77fe875357ed2458fb79b53b71605abf1af86c684`. Source `src/units/com_52_scene_state_setup_2148.asm`.
+
+Record, table and output-buffer bounds remain unproven. Referenced helpers and tables remain separate.

@@ -246,6 +246,37 @@
       "source_start": 23108,
       "toolchain": "Python hashlib; verified inventory bytes"
     },
+    "COM_10.P:[0x2148,extent-pending)": {
+      "approach": "Verify complete CFG, all exact copies, mapped callers and blockers; compare pinned vasm and static disc",
+      "at": "2026-12-10T01:39:12-05:00",
+      "attempt_id": "20261210-p24c4-com-10-p-2148",
+      "baseline_receipt_sha256": "1edd88265cf72617a8691cffcb09b3471d36e488603a23eefec4f22223f106a9",
+      "canonical_target_sha256": "d69a95b221ef5feca58cdeda9638de67d18c8075f27f8647a1b8819045dd5ac2",
+      "claimed_at": "2026-12-10T01:34:39-05:00",
+      "dedup_key": "1a82c2e69a9be08536dade240e732417d9ef40ab113762b8563a06991a26cb44",
+      "event": "CLOSE",
+      "evidence": "Complete mapped CFG and consistent entries [0]; mapped direct callers [33412]; no unclassified direct calls, vendor hits, prior overlap or unresolved blocker. Game record/display provenance reviewed; pinned vasm and whole-disc static gate match.",
+      "evidence_digest": "1d93e1b92eefd3939fd9cbf1a125aac36acab9b5bb89be674b66f3e4702f5722",
+      "function_id": "COM_10.P:[0x2148,extent-pending)",
+      "hypothesis": "Mapped game-record or display routine matches the canonical bytes",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session-configured",
+        "model": "Codex"
+      },
+      "owner": "Codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "0db3342937ff1f6dde455cbab866599e7ede76bf16621387450870ef5e27e774",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm m68000 -Fbin -no-opt",
+      "worker_authorization": "User authorized this local batch"
+    },
     "COM_10.P:[0x224,extent-pending)": {
       "approach": "no matching analysis: prior cross-module exact-body proof already covers this candidate at +0x224",
       "at": "2026-11-28T15:01:59-05:00",
@@ -5545,6 +5576,37 @@
       "source_result": "BLOCKED",
       "source_start": 23108,
       "toolchain": "Python hashlib; verified inventory bytes"
+    },
+    "COM_11.P:[0x2148,extent-pending)": {
+      "approach": "Verify complete CFG, all exact copies, mapped callers and blockers; compare pinned vasm and static disc",
+      "at": "2026-12-10T01:39:12-05:00",
+      "attempt_id": "20261210-p24c4-com-11-p-2148",
+      "baseline_receipt_sha256": "1edd88265cf72617a8691cffcb09b3471d36e488603a23eefec4f22223f106a9",
+      "canonical_target_sha256": "3afc3e543e397d999936d0c250ee6572b7713eda5391a30b462dab4c01c6ba96",
+      "claimed_at": "2026-12-10T01:34:39-05:00",
+      "dedup_key": "69147b656d27c9d1bc4eb70fb67b806b9d74989b0ddbec51b23578a677dee678",
+      "event": "CLOSE",
+      "evidence": "Complete mapped CFG and consistent entries [0]; mapped direct callers [33412]; no unclassified direct calls, vendor hits, prior overlap or unresolved blocker. Game record/display provenance reviewed; pinned vasm and whole-disc static gate match.",
+      "evidence_digest": "f5b22e0429baea00dc7f364b9ab762d4daf4265b562c7f68822cee03282ba709",
+      "function_id": "COM_11.P:[0x2148,extent-pending)",
+      "hypothesis": "Mapped game-record or display routine matches the canonical bytes",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session-configured",
+        "model": "Codex"
+      },
+      "owner": "Codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "0db3342937ff1f6dde455cbab866599e7ede76bf16621387450870ef5e27e774",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm m68000 -Fbin -no-opt",
+      "worker_authorization": "User authorized this local batch"
     },
     "COM_11.P:[0x224,extent-pending)": {
       "approach": "Verify the confirmed 30-byte boundary against the screened COM_10.P +0x0224 and SRUN_A.P +0x053A identity; decode caller and RTS; do not repeat broad scan.",
@@ -22084,6 +22146,37 @@
       "source_start": 23108,
       "toolchain": "Python hashlib; verified inventory bytes"
     },
+    "COM_14.P:[0x2148,extent-pending)": {
+      "approach": "Verify complete CFG, all exact copies, mapped callers and blockers; compare pinned vasm and static disc",
+      "at": "2026-12-10T01:39:12-05:00",
+      "attempt_id": "20261210-p24c4-com-14-p-2148",
+      "baseline_receipt_sha256": "1edd88265cf72617a8691cffcb09b3471d36e488603a23eefec4f22223f106a9",
+      "canonical_target_sha256": "1506041c093a1da4846fed7598aba14acbe4a2e54fd720c820945008dc692646",
+      "claimed_at": "2026-12-10T01:34:39-05:00",
+      "dedup_key": "8620f4bfc78b4fe98def50a99ea6f0bc74bf5daf279e8958d84043e9b567dcef",
+      "event": "CLOSE",
+      "evidence": "Complete mapped CFG and consistent entries [0]; mapped direct callers [33412]; no unclassified direct calls, vendor hits, prior overlap or unresolved blocker. Game record/display provenance reviewed; pinned vasm and whole-disc static gate match.",
+      "evidence_digest": "4becc2fea495203212480dfbdd6ce457942ab390f0ed88d1ab277c7c69e46696",
+      "function_id": "COM_14.P:[0x2148,extent-pending)",
+      "hypothesis": "Mapped game-record or display routine matches the canonical bytes",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session-configured",
+        "model": "Codex"
+      },
+      "owner": "Codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "0db3342937ff1f6dde455cbab866599e7ede76bf16621387450870ef5e27e774",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm m68000 -Fbin -no-opt",
+      "worker_authorization": "User authorized this local batch"
+    },
     "COM_14.P:[0x224,extent-pending)": {
       "approach": "Verify bounded 30-byte extent [0x0224,0x0242), exact equality to screened COM_10/11/12/13 and SRUN_A.P +0x053A handler, decode all eight callers and BEQ/RTS, and validate six inventories; reuse prior cross-overlay scan",
       "at": "2026-11-28T20:10:03-05:00",
@@ -27329,6 +27422,37 @@
       "source_start": 23108,
       "toolchain": "Python hashlib; verified inventory bytes"
     },
+    "COM_20.P:[0x2148,extent-pending)": {
+      "approach": "Verify complete CFG, all exact copies, mapped callers and blockers; compare pinned vasm and static disc",
+      "at": "2026-12-10T01:39:12-05:00",
+      "attempt_id": "20261210-p24c4-com-20-p-2148",
+      "baseline_receipt_sha256": "1edd88265cf72617a8691cffcb09b3471d36e488603a23eefec4f22223f106a9",
+      "canonical_target_sha256": "88fed4f9227f2f44289197eb190642d2d5b36d92f2132b5b6d18c383e323e4ae",
+      "claimed_at": "2026-12-10T01:34:39-05:00",
+      "dedup_key": "e390c4906f8f9dd7275365d4ba07b927d379fb3de8dee84dde12f3ddf167d63b",
+      "event": "CLOSE",
+      "evidence": "Complete mapped CFG and consistent entries [0]; mapped direct callers [33412]; no unclassified direct calls, vendor hits, prior overlap or unresolved blocker. Game record/display provenance reviewed; pinned vasm and whole-disc static gate match.",
+      "evidence_digest": "522ec593be695ec3219512962dd59cea8d9fa9de9642ad68e552c89cbfcd9a30",
+      "function_id": "COM_20.P:[0x2148,extent-pending)",
+      "hypothesis": "Mapped game-record or display routine matches the canonical bytes",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session-configured",
+        "model": "Codex"
+      },
+      "owner": "Codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "0db3342937ff1f6dde455cbab866599e7ede76bf16621387450870ef5e27e774",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm m68000 -Fbin -no-opt",
+      "worker_authorization": "User authorized this local batch"
+    },
     "COM_20.P:[0x224,extent-pending)": {
       "approach": "Verify provisional window through next listed target, correct the function boundary, compare prior COM alias, caller and inventory; reuse scan",
       "at": "2026-11-28T21:25:06-05:00",
@@ -32542,6 +32666,37 @@
       "source_result": "BLOCKED",
       "source_start": 23108,
       "toolchain": "Python hashlib; verified inventory bytes"
+    },
+    "COM_21.P:[0x2148,extent-pending)": {
+      "approach": "Verify complete CFG, all exact copies, mapped callers and blockers; compare pinned vasm and static disc",
+      "at": "2026-12-10T01:39:12-05:00",
+      "attempt_id": "20261210-p24c4-com-21-p-2148",
+      "baseline_receipt_sha256": "1edd88265cf72617a8691cffcb09b3471d36e488603a23eefec4f22223f106a9",
+      "canonical_target_sha256": "8b024a35f731a69dd600d3237ef1907f0a327f9214064b4eb75573d3f14bd513",
+      "claimed_at": "2026-12-10T01:34:39-05:00",
+      "dedup_key": "2de88a82e9820f7095559e4904701de3158a80dcc7381f18a9c50c3ca6238d18",
+      "event": "CLOSE",
+      "evidence": "Complete mapped CFG and consistent entries [0]; mapped direct callers [33412]; no unclassified direct calls, vendor hits, prior overlap or unresolved blocker. Game record/display provenance reviewed; pinned vasm and whole-disc static gate match.",
+      "evidence_digest": "afa44969eeb79be54cb0ae597ee0935e089457721748c42e89941b26fa98c791",
+      "function_id": "COM_21.P:[0x2148,extent-pending)",
+      "hypothesis": "Mapped game-record or display routine matches the canonical bytes",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session-configured",
+        "model": "Codex"
+      },
+      "owner": "Codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "0db3342937ff1f6dde455cbab866599e7ede76bf16621387450870ef5e27e774",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm m68000 -Fbin -no-opt",
+      "worker_authorization": "User authorized this local batch"
     },
     "COM_21.P:[0x224,extent-pending)": {
       "approach": "Verify known 30-byte extent, exact aliases, eight callers, poll loop, RTS and inventories; reuse prior cross-COM scan",
@@ -37760,6 +37915,37 @@
       "source_result": "BLOCKED",
       "source_start": 23108,
       "toolchain": "Python hashlib; verified inventory bytes"
+    },
+    "COM_22.P:[0x2148,extent-pending)": {
+      "approach": "Verify complete CFG, all exact copies, mapped callers and blockers; compare pinned vasm and static disc",
+      "at": "2026-12-10T01:39:12-05:00",
+      "attempt_id": "20261210-p24c4-com-22-p-2148",
+      "baseline_receipt_sha256": "1edd88265cf72617a8691cffcb09b3471d36e488603a23eefec4f22223f106a9",
+      "canonical_target_sha256": "1b253197acb07c8fd3f55c88c6434ae5ee5bff3dd9fb7ecd9f91fa2c088e51ab",
+      "claimed_at": "2026-12-10T01:34:39-05:00",
+      "dedup_key": "a30a0460e8e2647d91ab8e9e60825922d02d94e5c16df44fd485a5a90221d4da",
+      "event": "CLOSE",
+      "evidence": "Complete mapped CFG and consistent entries [0]; mapped direct callers [33412]; no unclassified direct calls, vendor hits, prior overlap or unresolved blocker. Game record/display provenance reviewed; pinned vasm and whole-disc static gate match.",
+      "evidence_digest": "b0536b816bf34079a38d5300f8584f7dc76de3f9f7e8bd91e0b0e8446f661657",
+      "function_id": "COM_22.P:[0x2148,extent-pending)",
+      "hypothesis": "Mapped game-record or display routine matches the canonical bytes",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session-configured",
+        "model": "Codex"
+      },
+      "owner": "Codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "0db3342937ff1f6dde455cbab866599e7ede76bf16621387450870ef5e27e774",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm m68000 -Fbin -no-opt",
+      "worker_authorization": "User authorized this local batch"
     },
     "COM_22.P:[0x224,extent-pending)": {
       "approach": "Verify the known 30-byte body against COM_21.P +0x0224 and SRUN_A.P +0x053A; confirm caller +0x004C, call sites, RTS and inventories; reuse the prior alias scan",
@@ -56141,6 +56327,37 @@
       "source_start": 23108,
       "toolchain": "Python hashlib; verified inventory bytes"
     },
+    "COM_31.P:[0x2148,extent-pending)": {
+      "approach": "Verify complete CFG, all exact copies, mapped callers and blockers; compare pinned vasm and static disc",
+      "at": "2026-12-10T01:39:12-05:00",
+      "attempt_id": "20261210-p24c4-com-31-p-2148",
+      "baseline_receipt_sha256": "1edd88265cf72617a8691cffcb09b3471d36e488603a23eefec4f22223f106a9",
+      "canonical_target_sha256": "54e0c144a8ed1389ba2c0dbf448aabe1823b074e8d5912fe5434feef8609fea0",
+      "claimed_at": "2026-12-10T01:34:39-05:00",
+      "dedup_key": "6cfc1231c63a5605755657630f9e9611e77a8f543d723fb73eb3396e3c2d1aac",
+      "event": "CLOSE",
+      "evidence": "Complete mapped CFG and consistent entries [0]; mapped direct callers [33412]; no unclassified direct calls, vendor hits, prior overlap or unresolved blocker. Game record/display provenance reviewed; pinned vasm and whole-disc static gate match.",
+      "evidence_digest": "87fe848ddf4b61a5a6c1e92fbc7acd63e4cd4d0f49162cfc264a570654351831",
+      "function_id": "COM_31.P:[0x2148,extent-pending)",
+      "hypothesis": "Mapped game-record or display routine matches the canonical bytes",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session-configured",
+        "model": "Codex"
+      },
+      "owner": "Codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "0db3342937ff1f6dde455cbab866599e7ede76bf16621387450870ef5e27e774",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm m68000 -Fbin -no-opt",
+      "worker_authorization": "User authorized this local batch"
+    },
     "COM_31.P:[0x224,extent-pending)": {
       "approach": "Verify COM_31 body hash, eight callers and inventory against prior COM_30/COM_22/SRUN_A scans; reuse 34-body/signature evidence without broad scan",
       "at": "2026-11-29T03:24:16-05:00",
@@ -61447,6 +61664,37 @@
       "source_result": "BLOCKED",
       "source_start": 23108,
       "toolchain": "Python hashlib; verified inventory bytes"
+    },
+    "COM_32.P:[0x2148,extent-pending)": {
+      "approach": "Verify complete CFG, all exact copies, mapped callers and blockers; compare pinned vasm and static disc",
+      "at": "2026-12-10T01:39:12-05:00",
+      "attempt_id": "20261210-p24c4-com-32-p-2148",
+      "baseline_receipt_sha256": "1edd88265cf72617a8691cffcb09b3471d36e488603a23eefec4f22223f106a9",
+      "canonical_target_sha256": "5e8a6e71e882f38cc9b1a4d0268e13c3e8ed929f08f01a17f439522325a4be58",
+      "claimed_at": "2026-12-10T01:34:39-05:00",
+      "dedup_key": "5baac87f2c183835cfbeca91cecb0580ab5a05e044931024739a95a30161d0fb",
+      "event": "CLOSE",
+      "evidence": "Complete mapped CFG and consistent entries [0]; mapped direct callers [33412]; no unclassified direct calls, vendor hits, prior overlap or unresolved blocker. Game record/display provenance reviewed; pinned vasm and whole-disc static gate match.",
+      "evidence_digest": "ca5722040f8c7bb86dae34fb0a14e2b43428e8382b6fba2cdf5d9f2442338c69",
+      "function_id": "COM_32.P:[0x2148,extent-pending)",
+      "hypothesis": "Mapped game-record or display routine matches the canonical bytes",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session-configured",
+        "model": "Codex"
+      },
+      "owner": "Codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "0db3342937ff1f6dde455cbab866599e7ede76bf16621387450870ef5e27e774",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm m68000 -Fbin -no-opt",
+      "worker_authorization": "User authorized this local batch"
     },
     "COM_32.P:[0x224,extent-pending)": {
       "approach": "Verify corrected 30-byte body/hash, COM_32 callers and inventory against the previously screened shared poll loop; reuse prior 34-location exact/template scan and avoid broad rescan",
@@ -66756,6 +67004,37 @@
       "source_start": 23108,
       "toolchain": "Python hashlib; verified inventory bytes"
     },
+    "COM_33.P:[0x2148,extent-pending)": {
+      "approach": "Verify complete CFG, all exact copies, mapped callers and blockers; compare pinned vasm and static disc",
+      "at": "2026-12-10T01:39:12-05:00",
+      "attempt_id": "20261210-p24c4-com-33-p-2148",
+      "baseline_receipt_sha256": "1edd88265cf72617a8691cffcb09b3471d36e488603a23eefec4f22223f106a9",
+      "canonical_target_sha256": "d53a9a20728e8960da73b368731cf30f610147fbbf106849226a615af4c68ca8",
+      "claimed_at": "2026-12-10T01:34:39-05:00",
+      "dedup_key": "9aad1e8816f636e8db0ab919baad95d231b1aba56ed67df1e8251d6abb5c4127",
+      "event": "CLOSE",
+      "evidence": "Complete mapped CFG and consistent entries [0]; mapped direct callers [33412]; no unclassified direct calls, vendor hits, prior overlap or unresolved blocker. Game record/display provenance reviewed; pinned vasm and whole-disc static gate match.",
+      "evidence_digest": "637d4c8d939579d17d22d91ebfd2162dee3af39999dcb76b5c77d1994ab44289",
+      "function_id": "COM_33.P:[0x2148,extent-pending)",
+      "hypothesis": "Mapped game-record or display routine matches the canonical bytes",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session-configured",
+        "model": "Codex"
+      },
+      "owner": "Codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "0db3342937ff1f6dde455cbab866599e7ede76bf16621387450870ef5e27e774",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm m68000 -Fbin -no-opt",
+      "worker_authorization": "User authorized this local batch"
+    },
     "COM_33.P:[0x224,extent-pending)": {
       "approach": "Verify exact 30-byte body/hash, eight callers, BEQ loop, RTS and inventory against screened COM_30/31; reuse prior 34-location scan",
       "at": "2026-11-29T05:43:22-05:00",
@@ -72031,6 +72310,37 @@
       "source_result": "BLOCKED",
       "source_start": 23108,
       "toolchain": "Python hashlib; verified inventory bytes"
+    },
+    "COM_34.P:[0x2148,extent-pending)": {
+      "approach": "Verify complete CFG, all exact copies, mapped callers and blockers; compare pinned vasm and static disc",
+      "at": "2026-12-10T01:39:12-05:00",
+      "attempt_id": "20261210-p24c4-com-34-p-2148",
+      "baseline_receipt_sha256": "1edd88265cf72617a8691cffcb09b3471d36e488603a23eefec4f22223f106a9",
+      "canonical_target_sha256": "67968c4cb68b9a6fe6a46efb62f70398bfe3fa3a6a0c3ad6669dc6cefb5370b7",
+      "claimed_at": "2026-12-10T01:34:39-05:00",
+      "dedup_key": "e4c43d64205e3850d6873f588af0f5480716fc2e78bb68c14db6fee4266dda98",
+      "event": "CLOSE",
+      "evidence": "Complete mapped CFG and consistent entries [0]; mapped direct callers [33412]; no unclassified direct calls, vendor hits, prior overlap or unresolved blocker. Game record/display provenance reviewed; pinned vasm and whole-disc static gate match.",
+      "evidence_digest": "3ef26c3cc13d8d1c44572aabb27499b66d62a5c6449208871a8a34614344e8a7",
+      "function_id": "COM_34.P:[0x2148,extent-pending)",
+      "hypothesis": "Mapped game-record or display routine matches the canonical bytes",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session-configured",
+        "model": "Codex"
+      },
+      "owner": "Codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "0db3342937ff1f6dde455cbab866599e7ede76bf16621387450870ef5e27e774",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm m68000 -Fbin -no-opt",
+      "worker_authorization": "User authorized this local batch"
     },
     "COM_34.P:[0x224,extent-pending)": {
       "approach": "Verify exact 30-byte body/hash, eight callers, branch and inventory against screened COM_30/31/32/33 and SRUN_A aliases; reuse prior 34-location scan",
@@ -77346,6 +77656,37 @@
       "source_start": 23108,
       "toolchain": "Python hashlib; verified inventory bytes"
     },
+    "COM_35.P:[0x2148,extent-pending)": {
+      "approach": "Verify complete CFG, all exact copies, mapped callers and blockers; compare pinned vasm and static disc",
+      "at": "2026-12-10T01:39:12-05:00",
+      "attempt_id": "20261210-p24c4-com-35-p-2148",
+      "baseline_receipt_sha256": "1edd88265cf72617a8691cffcb09b3471d36e488603a23eefec4f22223f106a9",
+      "canonical_target_sha256": "5ad017fa7234db66fba4e2cdb5e22997643e3288171274df43e2815a322b21be",
+      "claimed_at": "2026-12-10T01:34:39-05:00",
+      "dedup_key": "c48ebca274ec68e032dedecba0b5463c709935e8862a0cf2b433031fe7f714ad",
+      "event": "CLOSE",
+      "evidence": "Complete mapped CFG and consistent entries [0]; mapped direct callers [33412]; no unclassified direct calls, vendor hits, prior overlap or unresolved blocker. Game record/display provenance reviewed; pinned vasm and whole-disc static gate match.",
+      "evidence_digest": "8a673b49faa1d92d6ebcd6e1095a32609e560a76240ca6c4aacbfb51173a0a43",
+      "function_id": "COM_35.P:[0x2148,extent-pending)",
+      "hypothesis": "Mapped game-record or display routine matches the canonical bytes",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session-configured",
+        "model": "Codex"
+      },
+      "owner": "Codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "0db3342937ff1f6dde455cbab866599e7ede76bf16621387450870ef5e27e774",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm m68000 -Fbin -no-opt",
+      "worker_authorization": "User authorized this local batch"
+    },
     "COM_35.P:[0x224,extent-pending)": {
       "approach": "GPT-6 Luna medium verification of the 30-byte body, eight callers and inventory against the prior COM overlay scan",
       "at": "2026-11-29T07:41:16-05:00",
@@ -82588,6 +82929,37 @@
       "source_result": "BLOCKED",
       "source_start": 23108,
       "toolchain": "Python hashlib; verified inventory bytes"
+    },
+    "COM_40.P:[0x2148,extent-pending)": {
+      "approach": "Verify complete CFG, all exact copies, mapped callers and blockers; compare pinned vasm and static disc",
+      "at": "2026-12-10T01:39:12-05:00",
+      "attempt_id": "20261210-p24c4-com-40-p-2148",
+      "baseline_receipt_sha256": "1edd88265cf72617a8691cffcb09b3471d36e488603a23eefec4f22223f106a9",
+      "canonical_target_sha256": "f63fd04ab9317d6a73474ac1cbccbbf1162a3f734d95d9dd5e1672d027313127",
+      "claimed_at": "2026-12-10T01:34:39-05:00",
+      "dedup_key": "81e75cea75f27c2ff6fc8bdbd6aad6e50efe5608d51a71e84347451f611427fb",
+      "event": "CLOSE",
+      "evidence": "Complete mapped CFG and consistent entries [0]; mapped direct callers [33412]; no unclassified direct calls, vendor hits, prior overlap or unresolved blocker. Game record/display provenance reviewed; pinned vasm and whole-disc static gate match.",
+      "evidence_digest": "9345940064dd0ecea2f7e6acf6a356667cf442eadb21e362cfdbcd720b21e0c8",
+      "function_id": "COM_40.P:[0x2148,extent-pending)",
+      "hypothesis": "Mapped game-record or display routine matches the canonical bytes",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session-configured",
+        "model": "Codex"
+      },
+      "owner": "Codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "0db3342937ff1f6dde455cbab866599e7ede76bf16621387450870ef5e27e774",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm m68000 -Fbin -no-opt",
+      "worker_authorization": "User authorized this local batch"
     },
     "COM_40.P:[0x224,extent-pending)": {
       "approach": "GPT-6 Luna medium verification of exact 30-byte body/hash, eight callers, polling branch, RTS and inventory against COM34/prior scan",
@@ -87833,6 +88205,37 @@
       "source_result": "BLOCKED",
       "source_start": 23108,
       "toolchain": "Python hashlib; verified inventory bytes"
+    },
+    "COM_41.P:[0x2148,extent-pending)": {
+      "approach": "Verify complete CFG, all exact copies, mapped callers and blockers; compare pinned vasm and static disc",
+      "at": "2026-12-10T01:39:12-05:00",
+      "attempt_id": "20261210-p24c4-com-41-p-2148",
+      "baseline_receipt_sha256": "1edd88265cf72617a8691cffcb09b3471d36e488603a23eefec4f22223f106a9",
+      "canonical_target_sha256": "f2a264a390de18bc9f6ab1047ac1db126ca1cf08e8a27c7d6ded27e0455bac19",
+      "claimed_at": "2026-12-10T01:34:39-05:00",
+      "dedup_key": "7e884de1aa7e4bd5325fd8af500ac2f52f02b79f910a079b679c44be4b5f8ba2",
+      "event": "CLOSE",
+      "evidence": "Complete mapped CFG and consistent entries [0]; mapped direct callers [33412]; no unclassified direct calls, vendor hits, prior overlap or unresolved blocker. Game record/display provenance reviewed; pinned vasm and whole-disc static gate match.",
+      "evidence_digest": "dae88c0098e43976fd4519f22711cb7a05fed46a7880bc42e5f90dc806cf9f30",
+      "function_id": "COM_41.P:[0x2148,extent-pending)",
+      "hypothesis": "Mapped game-record or display routine matches the canonical bytes",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session-configured",
+        "model": "Codex"
+      },
+      "owner": "Codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "0db3342937ff1f6dde455cbab866599e7ede76bf16621387450870ef5e27e774",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm m68000 -Fbin -no-opt",
+      "worker_authorization": "User authorized this local batch"
     },
     "COM_41.P:[0x224,extent-pending)": {
       "approach": "GPT-6 Luna medium verification of known 30-byte polling helper, eight callers, branch, RTS and inventory; reuse prior COM scan",
@@ -111307,6 +111710,37 @@
       "source_start": 23108,
       "toolchain": "Python hashlib; verified inventory bytes"
     },
+    "COM_51.P:[0x2148,extent-pending)": {
+      "approach": "Verify complete CFG, all exact copies, mapped callers and blockers; compare pinned vasm and static disc",
+      "at": "2026-12-10T01:39:12-05:00",
+      "attempt_id": "20261210-p24c4-com-51-p-2148",
+      "baseline_receipt_sha256": "1edd88265cf72617a8691cffcb09b3471d36e488603a23eefec4f22223f106a9",
+      "canonical_target_sha256": "413c1cb7ad8020812f461a57a2f9b6385466fe6f8391dc39e185ba9d4c7d3450",
+      "claimed_at": "2026-12-10T01:34:39-05:00",
+      "dedup_key": "710471850ad50c9b45eaeea1b1630b842aace01008f1cbe034bfd035fc3f6182",
+      "event": "CLOSE",
+      "evidence": "Complete mapped CFG and consistent entries [0]; mapped direct callers [33412]; no unclassified direct calls, vendor hits, prior overlap or unresolved blocker. Game record/display provenance reviewed; pinned vasm and whole-disc static gate match.",
+      "evidence_digest": "559956372d8ae35d1e9090daf56e8bfd8e76c4749055cffe17c5e9d62a94bc2b",
+      "function_id": "COM_51.P:[0x2148,extent-pending)",
+      "hypothesis": "Mapped game-record or display routine matches the canonical bytes",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session-configured",
+        "model": "Codex"
+      },
+      "owner": "Codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "0db3342937ff1f6dde455cbab866599e7ede76bf16621387450870ef5e27e774",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm m68000 -Fbin -no-opt",
+      "worker_authorization": "User authorized this local batch"
+    },
     "COM_51.P:[0x224,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
       "at": "2026-11-29T18:16:31-05:00",
@@ -116827,6 +117261,37 @@
       "source_result": "BLOCKED",
       "source_start": 23108,
       "toolchain": "Python hashlib; verified inventory bytes"
+    },
+    "COM_52.P:[0x2148,extent-pending)": {
+      "approach": "Verify complete CFG, all exact copies, mapped callers and blockers; compare pinned vasm and static disc",
+      "at": "2026-12-10T01:39:12-05:00",
+      "attempt_id": "20261210-p24c4-com-52-p-2148",
+      "baseline_receipt_sha256": "1edd88265cf72617a8691cffcb09b3471d36e488603a23eefec4f22223f106a9",
+      "canonical_target_sha256": "6802120be471b2f2b01dd1c77fe875357ed2458fb79b53b71605abf1af86c684",
+      "claimed_at": "2026-12-10T01:34:39-05:00",
+      "dedup_key": "edb98b5f46b294e510e7661b7b7bfb600a161ff8ed9cf5ad3afac415c18c2f52",
+      "event": "CLOSE",
+      "evidence": "Complete mapped CFG and consistent entries [0]; mapped direct callers [33412]; no unclassified direct calls, vendor hits, prior overlap or unresolved blocker. Game record/display provenance reviewed; pinned vasm and whole-disc static gate match.",
+      "evidence_digest": "7c83e0bc28fb6355eaaf7eb5ac8199f0ae252f333b7a283c83f8acd76f963638",
+      "function_id": "COM_52.P:[0x2148,extent-pending)",
+      "hypothesis": "Mapped game-record or display routine matches the canonical bytes",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session-configured",
+        "model": "Codex"
+      },
+      "owner": "Codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "0db3342937ff1f6dde455cbab866599e7ede76bf16621387450870ef5e27e774",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm m68000 -Fbin -no-opt",
+      "worker_authorization": "User authorized this local batch"
     },
     "COM_52.P:[0x224,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",

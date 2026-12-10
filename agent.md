@@ -8,16 +8,31 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-5500 accepted spans cover 405,964 bytes from 648 source files. The latest cycle added 11 shared routines, 38 spans and 3,792 bytes. All six requested gates passed, including 194 tests. The ISO SHA-256 is `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Runtime was not run. Doctor reports missing pinned Git Perl and a Python version warning; see [status](docs/STATUS.md).
+5515 accepted spans cover 411,094 bytes from 663 source files. The latest cycle added 15 unique routines, 15 spans and 5,130 bytes. All six requested gates passed, including 194 tests. The ISO SHA-256 is `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Runtime was not run. Doctor reports missing pinned Git Perl and a Python version warning; see [status](docs/STATUS.md).
 
-The strict game-code map covers 1,603,072 bytes; 405,850 matched code bytes are 25.32% of that total. The cataloged-body overlap is 403,154 / 1,355,508 bytes. The 61,504 unique source bytes are 18.73% of the reference estimate.
+The strict game-code map covers 1,603,072 bytes; 410,980 matched code bytes are 25.64% of that total. The cataloged-body overlap is 408,284 / 1,355,508 bytes. The 66,634 unique source bytes are 20.29% of the reference estimate.
 
-The full-rebuilt queue has 15,999 entries, 6,949 closed identities and no active claims. Candidate instances do not establish the game-authored denominator. Batch closure checks the current manifest and static receipt before the derived queue is rebuilt.
+The full-rebuilt queue has 15,984 entries, 6,964 closed identities and no active claims. Candidate instances do not establish the game-authored denominator. Batch closure checks the current manifest and static receipt before the derived queue is rebuilt.
 
 ## Verified functions since the pilot
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_10.P +0x2148 | 342 | [com_10_scene_state_setup_2148](src/units/com_10_scene_state_setup_2148.asm) |
+| main 68000 | COM_11.P +0x2148 | 342 | [com_11_scene_state_setup_2148](src/units/com_11_scene_state_setup_2148.asm) |
+| main 68000 | COM_14.P +0x2148 | 342 | [com_14_scene_state_setup_2148](src/units/com_14_scene_state_setup_2148.asm) |
+| main 68000 | COM_20.P +0x2148 | 342 | [com_20_scene_state_setup_2148](src/units/com_20_scene_state_setup_2148.asm) |
+| main 68000 | COM_21.P +0x2148 | 342 | [com_21_scene_state_setup_2148](src/units/com_21_scene_state_setup_2148.asm) |
+| main 68000 | COM_22.P +0x2148 | 342 | [com_22_scene_state_setup_2148](src/units/com_22_scene_state_setup_2148.asm) |
+| main 68000 | COM_31.P +0x2148 | 342 | [com_31_scene_state_setup_2148](src/units/com_31_scene_state_setup_2148.asm) |
+| main 68000 | COM_32.P +0x2148 | 342 | [com_32_scene_state_setup_2148](src/units/com_32_scene_state_setup_2148.asm) |
+| main 68000 | COM_33.P +0x2148 | 342 | [com_33_scene_state_setup_2148](src/units/com_33_scene_state_setup_2148.asm) |
+| main 68000 | COM_34.P +0x2148 | 342 | [com_34_scene_state_setup_2148](src/units/com_34_scene_state_setup_2148.asm) |
+| main 68000 | COM_35.P +0x2148 | 342 | [com_35_scene_state_setup_2148](src/units/com_35_scene_state_setup_2148.asm) |
+| main 68000 | COM_40.P +0x2148 | 342 | [com_40_scene_state_setup_2148](src/units/com_40_scene_state_setup_2148.asm) |
+| main 68000 | COM_41.P +0x2148 | 342 | [com_41_scene_state_setup_2148](src/units/com_41_scene_state_setup_2148.asm) |
+| main 68000 | COM_51.P +0x2148 | 342 | [com_51_scene_state_setup_2148](src/units/com_51_scene_state_setup_2148.asm) |
+| main 68000 | COM_52.P +0x2148 | 342 | [com_52_scene_state_setup_2148](src/units/com_52_scene_state_setup_2148.asm) |
 | main 68000 | COM_23.P +0x4560 | 122 | [publish_scene_column_descriptor_com23](src/shared/publish_scene_column_descriptor_com23.s) |
 | main 68000 | COM_24.P +0x4560 | 122 | [publish_scene_column_descriptor_com23](src/shared/publish_scene_column_descriptor_com23.s) |
 | main 68000 | COM_23.P +0x465A | 120 | [publish_scene_row_descriptor_com23](src/shared/publish_scene_row_descriptor_com23.s) |
