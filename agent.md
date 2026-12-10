@@ -8,16 +8,37 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-6123 accepted spans cover 468,220 bytes from 1143 source files. The latest cycle added 16 game routines, 19 spans and 586 bytes. All six requested gates passed, including 194 tests. The ISO SHA-256 is `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Runtime was not run. Doctor reports missing pinned Git Perl and a Python version warning; see [status](docs/STATUS.md).
+6144 accepted spans cover 468,810 bytes from 1156 source files. The latest cycle added 13 game routines, 21 spans and 590 bytes. All six requested gates passed, including 194 tests. The ISO SHA-256 is `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Runtime was not run. Doctor reports missing pinned Git Perl and a Python version warning; see [status](docs/STATUS.md).
 
-The strict game-code map covers 1,603,072 bytes; 468,106 matched code bytes are 29.20% of that total. The cataloged-body overlap is 465,410 / 1,355,508 bytes. The 120,232 unique source bytes are 36.62% of the reference estimate.
+The strict game-code map covers 1,603,072 bytes; 468,696 matched code bytes are 29.24% of that total. The cataloged-body overlap is 466,000 / 1,355,508 bytes. The 120,638 unique source bytes are 36.74% of the reference estimate.
 
-The full-rebuilt queue has 15,376 entries, 7,572 closed identities and no active claims. Candidate instances do not establish the game-authored denominator. Batch closure checks the current manifest and static receipt before the derived queue is rebuilt.
+The full-rebuilt queue has 15,355 entries, 7,593 closed identities and no active claims. Candidate instances do not establish the game-authored denominator. Batch closure checks the current manifest and static receipt before the derived queue is rebuilt.
 
 ## Verified functions since the pilot
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_23.P +0x6D20 | 48 | [prepare_target_record_tile_com23_6d20](src/shared/prepare_target_record_tile_com23_6d20.s) |
+| main 68000 | COM_24.P +0x6D20 | 48 | [prepare_target_record_tile_com23_6d20](src/shared/prepare_target_record_tile_com23_6d20.s) |
+| main 68000 | COM_23.P +0x6D50 | 34 | [queue_target_record_action_fields_com23_6d50](src/shared/queue_target_record_action_fields_com23_6d50.s) |
+| main 68000 | COM_24.P +0x6D50 | 34 | [queue_target_record_action_fields_com23_6d50](src/shared/queue_target_record_action_fields_com23_6d50.s) |
+| main 68000 | COM_68.P +0xA2C0 | 42 | [com_68_prepare_linked_record_resource_a2c0](src/units/com_68_prepare_linked_record_resource_a2c0.asm) |
+| main 68000 | COM_68.P +0x77AA | 40 | [com_68_prepare_selected_record_task_77aa](src/units/com_68_prepare_selected_record_task_77aa.asm) |
+| main 68000 | SRUN_M.PRG +0x6A66 | 38 | [srun_m_prepare_record_selection_value_6a66](src/units/srun_m_prepare_record_selection_value_6a66.asm) |
+| main 68000 | COM_50.P +0xA098 | 30 | [com_50_select_record_display_slot_a098](src/units/com_50_select_record_display_slot_a098.asm) |
+| main 68000 | COM_68.P +0x8C0E | 24 | [com_68_test_neighbor_grid_coordinate_8c0e](src/units/com_68_test_neighbor_grid_coordinate_8c0e.asm) |
+| main 68000 | SRUN_A.P +0x7C54 | 24 | [srun_a_publish_record_option_value_7c54](src/units/srun_a_publish_record_option_value_7c54.asm) |
+| main 68000 | COM_23.P +0x6D80 | 42 | [prepare_three_record_choice_resources_com23_6d80](src/shared/prepare_three_record_choice_resources_com23_6d80.s) |
+| main 68000 | COM_24.P +0x6D80 | 42 | [prepare_three_record_choice_resources_com23_6d80](src/shared/prepare_three_record_choice_resources_com23_6d80.s) |
+| main 68000 | COM_42.P +0x7836 | 12 | [prepare_record_status_table_com42_7836](src/shared/prepare_record_status_table_com42_7836.s) |
+| main 68000 | COM_43.P +0x7836 | 12 | [prepare_record_status_table_com42_7836](src/shared/prepare_record_status_table_com42_7836.s) |
+| main 68000 | COM_44.P +0x7836 | 12 | [prepare_record_status_table_com42_7836](src/shared/prepare_record_status_table_com42_7836.s) |
+| main 68000 | COM_53.P +0x7836 | 12 | [prepare_record_status_table_com42_7836](src/shared/prepare_record_status_table_com42_7836.s) |
+| main 68000 | COM_54.P +0x7836 | 12 | [prepare_record_status_table_com42_7836](src/shared/prepare_record_status_table_com42_7836.s) |
+| main 68000 | COM_74.P +0x7836 | 12 | [prepare_record_status_table_com42_7836](src/shared/prepare_record_status_table_com42_7836.s) |
+| main 68000 | COM_70.P +0x4BCA | 24 | [com_70_prepare_record_action_grid_4bca](src/units/com_70_prepare_record_action_grid_4bca.asm) |
+| main 68000 | COM_71.P +0x4BCA | 24 | [com_71_prepare_record_action_grid_4bca](src/units/com_71_prepare_record_action_grid_4bca.asm) |
+| main 68000 | COM_73.P +0x4BCA | 24 | [com_73_prepare_record_action_grid_4bca](src/units/com_73_prepare_record_action_grid_4bca.asm) |
 | main 68000 | COM_41.P +0xA79E | 34 | [com_41_lookup_record_value_by_state_a79e](src/units/com_41_lookup_record_value_by_state_a79e.asm) |
 | main 68000 | COM_50.P +0xAA92 | 34 | [com_50_lookup_record_value_by_state_aa92](src/units/com_50_lookup_record_value_by_state_aa92.asm) |
 | main 68000 | COM_51.P +0xA7B8 | 34 | [com_51_lookup_record_value_by_state_a7b8](src/units/com_51_lookup_record_value_by_state_a7b8.asm) |
