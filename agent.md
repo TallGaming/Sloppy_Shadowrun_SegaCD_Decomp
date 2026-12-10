@@ -8,16 +8,59 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-Marathon Cycle 4 of 24: Phase 1 added 7 routines, 9 spans and 680 bytes. Cycles 1–4 added 35 sources, 226 spans and 67422 bytes, including 9 disjoint-range units. The pilot and 6434 assembly units cover 6435 spans and 537912 bytes from 1233 sources. All six gates and 211 tests passed. Static ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Runtime was not run.
+Marathon Cycle 5 of 24: the final Phase 2 helper and Phase 3 added 8 routines, 43 spans and 1642 bytes. Cycles 1–5 added 43 sources, 269 spans and 69064 bytes, including 9 disjoint-range units. The pilot and 6477 assembly units cover 6478 spans and 539554 bytes from 1241 sources. All six gates and 211 tests passed. Static ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Runtime was not run.
 
-Strict mapped game code is 537798 / 1603072 bytes (33.55%). Cataloged-body overlap is 535102 / 1355508 (39.48%). Unique source coverage is 133244 / 328340 bytes (40.58%).
+Strict mapped game code is 539440 / 1603072 bytes (33.65%). Cataloged-body overlap is 536744 / 1355508 (39.60%). Unique source coverage is 133764 / 328340 bytes (40.74%).
 
-The full queue has 15064 entries, 7883 closed identities and no active claims. Track D has 429 unreviewed instances and 173 instances blocked by enrolled envelopes. Candidate counts do not establish game authorship. Continue Phase 1.
+The full queue has 15021 entries, 7926 closed identities and no active claims. Track D has 429 unreviewed instances and 173 instances blocked by enrolled envelopes. Candidate counts do not establish game authorship. Continue Phase 3.
 
 ## Verified functions since the pilot
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_42.P +0x6402 | 64 | [face_scene_record_toward_target_com42](src/shared/face_scene_record_toward_target_com42.s) |
+| main 68000 | COM_43.P +0x6402 | 64 | [face_scene_record_toward_target_com42](src/shared/face_scene_record_toward_target_com42.s) |
+| main 68000 | COM_44.P +0x6402 | 64 | [face_scene_record_toward_target_com42](src/shared/face_scene_record_toward_target_com42.s) |
+| main 68000 | COM_53.P +0x6402 | 64 | [face_scene_record_toward_target_com42](src/shared/face_scene_record_toward_target_com42.s) |
+| main 68000 | COM_54.P +0x6402 | 64 | [face_scene_record_toward_target_com42](src/shared/face_scene_record_toward_target_com42.s) |
+| main 68000 | COM_74.P +0x6402 | 64 | [face_scene_record_toward_target_com42](src/shared/face_scene_record_toward_target_com42.s) |
+| main 68000 | COM_10.P +0x9548 | 24 | [configure_selected_record_frame](src/shared/configure_selected_record_frame.s) |
+| main 68000 | COM_11.P +0x9548 | 24 | [configure_selected_record_frame](src/shared/configure_selected_record_frame.s) |
+| main 68000 | COM_12.P +0x9548 | 24 | [configure_selected_record_frame](src/shared/configure_selected_record_frame.s) |
+| main 68000 | COM_13.P +0x9548 | 24 | [configure_selected_record_frame](src/shared/configure_selected_record_frame.s) |
+| main 68000 | COM_14.P +0x9548 | 24 | [configure_selected_record_frame](src/shared/configure_selected_record_frame.s) |
+| main 68000 | COM_20.P +0x9548 | 24 | [configure_selected_record_frame](src/shared/configure_selected_record_frame.s) |
+| main 68000 | COM_21.P +0x9548 | 24 | [configure_selected_record_frame](src/shared/configure_selected_record_frame.s) |
+| main 68000 | COM_22.P +0x9548 | 24 | [configure_selected_record_frame](src/shared/configure_selected_record_frame.s) |
+| main 68000 | COM_30.P +0x9548 | 24 | [configure_selected_record_frame](src/shared/configure_selected_record_frame.s) |
+| main 68000 | COM_31.P +0x9548 | 24 | [configure_selected_record_frame](src/shared/configure_selected_record_frame.s) |
+| main 68000 | COM_32.P +0x9548 | 24 | [configure_selected_record_frame](src/shared/configure_selected_record_frame.s) |
+| main 68000 | COM_33.P +0x9548 | 24 | [configure_selected_record_frame](src/shared/configure_selected_record_frame.s) |
+| main 68000 | COM_34.P +0x9548 | 24 | [configure_selected_record_frame](src/shared/configure_selected_record_frame.s) |
+| main 68000 | COM_35.P +0x9548 | 24 | [configure_selected_record_frame](src/shared/configure_selected_record_frame.s) |
+| main 68000 | COM_40.P +0x9548 | 24 | [configure_selected_record_frame](src/shared/configure_selected_record_frame.s) |
+| main 68000 | COM_41.P +0x9548 | 24 | [configure_selected_record_frame](src/shared/configure_selected_record_frame.s) |
+| main 68000 | COM_51.P +0x9548 | 24 | [configure_selected_record_frame](src/shared/configure_selected_record_frame.s) |
+| main 68000 | COM_52.P +0x9548 | 24 | [configure_selected_record_frame](src/shared/configure_selected_record_frame.s) |
+| main 68000 | COM_60.P +0x9548 | 24 | [configure_selected_record_frame](src/shared/configure_selected_record_frame.s) |
+| main 68000 | COM_61.P +0x9548 | 24 | [configure_selected_record_frame](src/shared/configure_selected_record_frame.s) |
+| main 68000 | COM_62.P +0x9548 | 24 | [configure_selected_record_frame](src/shared/configure_selected_record_frame.s) |
+| main 68000 | COM_63.P +0x9548 | 24 | [configure_selected_record_frame](src/shared/configure_selected_record_frame.s) |
+| main 68000 | COM_64.P +0x9548 | 24 | [configure_selected_record_frame](src/shared/configure_selected_record_frame.s) |
+| main 68000 | COM_65.P +0x9548 | 24 | [configure_selected_record_frame](src/shared/configure_selected_record_frame.s) |
+| main 68000 | COM_66.P +0x9548 | 24 | [configure_selected_record_frame](src/shared/configure_selected_record_frame.s) |
+| main 68000 | COM_67.P +0x9548 | 24 | [configure_selected_record_frame](src/shared/configure_selected_record_frame.s) |
+| main 68000 | COM_70.P +0x9548 | 24 | [configure_selected_record_frame](src/shared/configure_selected_record_frame.s) |
+| main 68000 | COM_71.P +0x9548 | 24 | [configure_selected_record_frame](src/shared/configure_selected_record_frame.s) |
+| main 68000 | COM_72.P +0x9548 | 24 | [configure_selected_record_frame](src/shared/configure_selected_record_frame.s) |
+| main 68000 | COM_73.P +0x9548 | 24 | [configure_selected_record_frame](src/shared/configure_selected_record_frame.s) |
+| main 68000 | COM_23.P +0x99F6 | 106 | [start_scene_target_record_com23](src/shared/start_scene_target_record_com23.s) |
+| main 68000 | COM_24.P +0x99F6 | 106 | [start_scene_target_record_com23](src/shared/start_scene_target_record_com23.s) |
+| main 68000 | SRUN_X.P +0x2D80 | 114 | [srun_x_setup_record_slot_resource_2d80](src/units/srun_x_setup_record_slot_resource_2d80.asm) |
+| main 68000 | COM_68.P +0x957A | 80 | [com_68_configure_selected_record_frame_957a](src/units/com_68_configure_selected_record_frame_957a.asm) |
+| main 68000 | COM_68.P +0x830A | 56 | [com_68_clear_matching_record_cells_830a](src/units/com_68_clear_matching_record_cells_830a.asm) |
+| main 68000 | COM_68.P +0xAABA | 52 | [com_68_publish_record_option_selection_aaba](src/units/com_68_publish_record_option_selection_aaba.asm) |
+| main 68000 | COM_50.P +0x9598 | 24 | [com_50_configure_selected_record_frame_9598](src/units/com_50_configure_selected_record_frame_9598.asm) |
 | main 68000 | COM_23.P +0x80CA | 72 | [initialize_scene_history_com23](src/shared/initialize_scene_history_com23.s) |
 | main 68000 | COM_24.P +0x80CA | 72 | [initialize_scene_history_com23](src/shared/initialize_scene_history_com23.s) |
 | main 68000 | COM_50.P +0xA2B6 | 114 | [com_50_setup_record_grid_display_a2b6](src/units/com_50_setup_record_grid_display_a2b6.asm) |

@@ -2449,3 +2449,20 @@ Pinned vasm reproduced each span. Two disjoint history units reserve the 16-byte
 - `com_68_update_selected_record_cell_4634`: COM_68.P [0x4634,0x467A); entries 0x4634, 0x4668; 70 bytes × 1; SHA-256 `5f78a34d2f95d09034def86086074a3fcba0c688a0be7a2c2a7644d89ea17bf6`. Source `src/units/com_68_update_selected_record_cell_4634.asm`.
 
 All referenced helper bodies, data and previously matched assembly remain separate.
+
+## Caller-backed scene and record helpers — 2026-12-10 12:53 EST
+
+These 8 routines cover 43 image spans and 1642 code bytes. The Phase 2 helper has 6 spans / 384 bytes; the Phase 3 routines have 37 spans / 1258 bytes. Each mapped entry, complete CFG, direct-call target set and canonical occurrence passed review. No vendor hit, protected-family shape, overlap or unclassified direct-call encoding in unknown regions was found. Matched callers and selected-record, scene-grid, action and resource flows support inferred game authorship; supplier attribution and runtime remain unverified.
+
+Pinned vasm reproduced each span. The static disc gate reproduced ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt SHA-256 `76e99918f40c92113b2d6722fef239a835b42fe557ea7183f1382448aea9be87`. All 43 claims closed MATCH. GPT-6-based Codex was the session worker; exact model ID and effort were not exposed. Claim-to-close elapsed time was 508–508 seconds. All six gates and 211 tests passed.
+
+- `face_scene_record_toward_target_com42`: COM_42.P [0x6402,0x6442); 64 bytes × 6; SHA-256 `1b5e66b0a4c7f766ce371f6e95e4b267c00c97fb6c0f35ed3d0bb9ab51e45728`. Source `src/shared/face_scene_record_toward_target_com42.s`.
+- `configure_selected_record_frame`: COM_10.P [0x9548,0x9560); 24 bytes × 30; SHA-256 `c043ed8df8a4a449753ca95a54bea562a20b15e6e400718cb04ad203a44eacd3`. Source `src/shared/configure_selected_record_frame.s`.
+- `start_scene_target_record_com23`: COM_23.P [0x99F6,0x9A60); 106 bytes × 2; SHA-256 `741f589dd176798a42e6f3f3998a1963d6ab69619aaf3f611139a1fa0a296a17`. Source `src/shared/start_scene_target_record_com23.s`.
+- `srun_x_setup_record_slot_resource_2d80`: SRUN_X.P [0x2D80,0x2DF2); 114 bytes × 1; SHA-256 `60ee054a375d89c4f82a054975f9b22bb17411fd764e5603e7fffb23f4d4419a`. Source `src/units/srun_x_setup_record_slot_resource_2d80.asm`.
+- `com_68_configure_selected_record_frame_957a`: COM_68.P [0x957A,0x95CA); 80 bytes × 1; SHA-256 `90b7dc8d45130897c5eba7f803dc6665fa9ea5fbf79bf25b2848564cdc87fcf8`. Source `src/units/com_68_configure_selected_record_frame_957a.asm`.
+- `com_68_clear_matching_record_cells_830a`: COM_68.P [0x830A,0x8342); 56 bytes × 1; SHA-256 `f227ed59516a60351f9c366b887ef138bad4334c381c4322a6bddf196913d273`. Source `src/units/com_68_clear_matching_record_cells_830a.asm`.
+- `com_68_publish_record_option_selection_aaba`: COM_68.P [0xAABA,0xAAEE); 52 bytes × 1; SHA-256 `2ebda577d294ebdf41702d1a629e837d2e38893209bc7e7f777358d5f243e2fd`. Source `src/units/com_68_publish_record_option_selection_aaba.asm`.
+- `com_50_configure_selected_record_frame_9598`: COM_50.P [0x9598,0x95B0); 24 bytes × 1; SHA-256 `755dd8de4a4037324a15f63843158aae67ccecd4322eeb4a91010ffd3848d093`. Source `src/units/com_50_configure_selected_record_frame_9598.asm`.
+
+All referenced helper bodies, data and previously matched assembly remain separate.
