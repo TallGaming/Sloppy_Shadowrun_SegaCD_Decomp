@@ -1322,3 +1322,28 @@ Each source has one mapped entry in every occurrence. The four COM_42 scene-scro
 - `draw_action_record_field_com23`: COM_23.P [0x6A86,0x6ACA), 68 bytes × 2; canonical SHA-256 `99efdddff5685bd8e396433ed2e368748953294a5c98c8a6142e0122f5467f09`. Source `src/shared/draw_action_record_field_com23.s`.
 
 Record, table and output-buffer bounds remain unproven. Referenced helpers and tables remain separate.
+
+
+## Shared scene and record-action helpers — 2026-12-09
+
+The 15 bodies have 36 exact occurrences / 1,928 bytes across 46 inventory-verified executable files. Neither protected vendor module has a hit. No occurrence overlaps an earlier manifest span, another selected body, or a documented unresolved blocker. Each occurrence has a complete decoded CFG, consistent mapped entries and an external mapped direct caller. No unclassified direct-call encoding in an unknown region targets any byte of these bodies. Direct relative control targets resolve to mapped instructions. Matched record, resource and display callers, and selected-record data flow, support inferred game authorship. Supplier attribution and runtime remain unverified.
+
+The action-record display helper has a labeled internal entry at +$A. Both copies have mapped incoming branches at -$4A and -$3C; A1 and D0 are caller inputs. Every other source has one mapped entry. Referenced helpers remain separate, including the protected frame-transfer helper. Pinned vasm 1.9a (`-Fbin -m68000 -no-opt`) reproduced every occurrence. The static gate verified 5271 spans / 392,450 authored bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt SHA-256 `addfde6244a09dc70b558adb23734dad8d28b635e03892a71de0419243e73f3b`. All 36 claims closed MATCH. All six requested gates passed, including 194 tests.
+
+- `load_scene_grid_state_com23`: COM_23.P [0x925E,0x92BA), 92 bytes × 2; canonical SHA-256 `a2109c1e7a4203167bb4a8c5500160b25682eb0411cdc708b9173926182828d4`. Source `src/shared/load_scene_grid_state_com23.s`.
+- `draw_action_result_from_table_com23`: COM_23.P [0x6ACA,0x6B0E), 68 bytes × 2; canonical SHA-256 `d8c6997a72a1f97f6bb299b751181d82eed8d44a2904c412598e96a633bcf68c`. Source `src/shared/draw_action_result_from_table_com23.s`.
+- `test_record_search_grid_cell_com23`: COM_23.P [0x5F4E,0x5F90), 66 bytes × 2; canonical SHA-256 `c37b3cce064a67288096d6171aab8c0052bf95a5496ba47723c5dd6837224eba`. Source `src/shared/test_record_search_grid_cell_com23.s`.
+- `prepare_action_record_display_com23`: COM_23.P [0x6916,0x6958), 66 bytes × 2; canonical SHA-256 `65b4e9c17f115056d4b92e9397df378620a35df2665546d55c390d832312f2f5`. Source `src/shared/prepare_action_record_display_com23.s`.
+- `draw_action_decimal_result_com23`: COM_23.P [0x6B4E,0x6B90), 66 bytes × 2; canonical SHA-256 `1c973d98f0468efadf532a76b042837d267779bfdf5e5974860ebac3455a732a`. Source `src/shared/draw_action_decimal_result_com23.s`.
+- `double_record_detail_value`: COM_23.P [0x8DBE,0x8DCE), 16 bytes × 8; canonical SHA-256 `8755c8d4e9237f0a2abd36abc79264016860e2b4fb6c9d049dee5ba34b6e6ac6`. Source `src/shared/double_record_detail_value.s`.
+- `advance_action_value_task_com23`: COM_23.P [0x6678,0x66B6), 62 bytes × 2; canonical SHA-256 `2ebef11f8b339fc725147eff6d64c88d3a69e5cc56384d5df029c0a186649939`. Source `src/shared/advance_action_value_task_com23.s`.
+- `refresh_negative_scene_row_com23`: COM_23.P [0x43CC,0x4408), 60 bytes × 2; canonical SHA-256 `547fce65b8dd4e031abe407c9cfd6093ac05a1b27da6feac008bf18beedfa4b8`. Source `src/shared/refresh_negative_scene_row_com23.s`.
+- `refresh_negative_scene_column_com23`: COM_23.P [0x4450,0x448C), 60 bytes × 2; canonical SHA-256 `32b36ee0c34532dc204e6438d0d664701273b4e4d9578ae5110c4514fafbb0cb`. Source `src/shared/refresh_negative_scene_column_com23.s`.
+- `test_maximum_scene_record_com23`: COM_23.P [0x4A72,0x4AAE), 60 bytes × 2; canonical SHA-256 `db8428ec61e2b1fca9b17927e04906eb343017e24d03a2c7414a1d8730c5b320`. Source `src/shared/test_maximum_scene_record_com23.s`.
+- `select_record_bit_option_com23`: COM_23.P [0x6422,0x645E), 60 bytes × 2; canonical SHA-256 `50a40e7d999b36c61a10701e5276fe1bc33744be2f3337e04a1b9e5fd6234838`. Source `src/shared/select_record_bit_option_com23.s`.
+- `select_record_option_com23`: COM_23.P [0x6482,0x64BE), 60 bytes × 2; canonical SHA-256 `dfbc285f0751cfecf426f6db437df0e744034d3cebc292ee15c8d50947af9c31`. Source `src/shared/select_record_option_com23.s`.
+- `draw_record_detail_tile_strip_com23`: COM_23.P [0x7910,0x794C), 60 bytes × 2; canonical SHA-256 `f7a48171ff9a87c6799aeaa8cb69f30d160fff4d9e3afbb3519e768b282682be`. Source `src/shared/draw_record_detail_tile_strip_com23.s`.
+- `select_displayed_record_option_com23`: COM_23.P [0x856C,0x85A8), 60 bytes × 2; canonical SHA-256 `d52857ca0d6cc4faba2cbc94aecc6ec67af2d86ad23b469d2ba0c6ede39c924a`. Source `src/shared/select_displayed_record_option_com23.s`.
+- `lookup_record_action_value_com23`: COM_23.P [0x8D12,0x8D4E), 60 bytes × 2; canonical SHA-256 `cbef9742ff32d47585312f91d4c979ad78520fd8c26205f9c738123ec7741c94`. Source `src/shared/lookup_record_action_value_com23.s`.
+
+Record, table and output-buffer bounds remain unproven. Referenced helpers and tables remain separate.
