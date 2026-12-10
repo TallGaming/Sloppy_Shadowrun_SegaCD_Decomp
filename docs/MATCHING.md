@@ -2651,3 +2651,17 @@ These 4 routines add 4 spans and 178 bytes. Each enrolled copy has a complete si
 - `com_68_begin_scene_view_task_4ff0`: COM_68.P [0x4FF0,0x5008), 24 bytes in 1 selected copies; SHA-256 `27b688eed871406d79bb8bb23937d4cb6b07861a1f941ea5a5115ae789292d5e`. Source `src/units/com_68_begin_scene_view_task_4ff0.asm`.
 
 Pinned vasm reproduced every enrolled span. The static disc gate reproduced ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt SHA-256 `e7bb6cc5b174f31ff36877e012205d9aad86d1a67bdb2361d4dd7e8e51358f08`. All 4 claims closed MATCH. All six gates and 211 tests passed. Runtime was not run.
+
+
+## Game-record and scene routines — 2026-12-10, Cycle 8
+
+These 6 routines add 12 spans and 1256 bytes. Each enrolled copy has a complete decoded CFG, including its listed Track D entry roots, a mapped direct caller and mapped direct control targets. No selected target has an unclassified possible direct-call encoding in an unknown region. The complete bytes are absent from both vendor modules; protected-family shapes, direct VDP ports, earlier manifest envelopes and documented holds were excluded. Reviewed scene, record and action-task paths support inferred game provenance. Runtime behavior and supplier attribution remain unverified.
+
+- `update_scene_window_and_resume_com42`: COM_42.P [0x6026,0x60A2), 124 bytes in 6 selected copies; SHA-256 `ab0c8a5c1e17f595cec5cb4480eea0b7ddf4fffc1d46a1098546577d1d87229e`. Source `src/shared/update_scene_window_and_resume_com42.s`. The terminal jump uses the saved task continuation.
+- `update_scene_window_and_resume_com23`: COM_23.P [0x5BB4,0x5C30), 124 bytes in 2 selected copies; SHA-256 `7750427e62822a4cb5a90a858846f9bd9d19e30fe9782ab2e10c3443cbf8ca10`. Source `src/shared/update_scene_window_and_resume_com23.s`. The terminal jump uses the saved task continuation.
+- `com_68_update_scene_window_and_resume_4f74`: COM_68.P [0x4F74,0x4FF0), 124 bytes in 1 selected copies; SHA-256 `871507cba85c39c80f85aba69229bdf5d10b74834b1c50ec636fa50ba666c5b9`. Source `src/units/com_68_update_scene_window_and_resume_4f74.asm`. The terminal jump uses the saved task continuation.
+- `com_50_run_record_sequence_and_resume_5bb0`: COM_50.P [0x5BB0,0x5BD2), 34 bytes in 1 selected copies; SHA-256 `eaa6d740fdf57a4616297ccf3666ffc7fc209ba1e56ce4b61d54c92773692272`. Source `src/units/com_50_run_record_sequence_and_resume_5bb0.asm`. The terminal jump uses the saved task continuation.
+- `com_68_run_record_sequence_and_resume_5e78`: COM_68.P [0x5E78,0x5E9A), 34 bytes in 1 selected copies; SHA-256 `7d926a10c279eb0d9f8fd13f380ae7316e5972fa2ad6fc2fc23b0f348a89aee1`. Source `src/units/com_68_run_record_sequence_and_resume_5e78.asm`. The terminal jump uses the saved task continuation.
+- `advance_record_selection_panel`: COM_34.P [0x5A94,0x5ADC), 72 bytes in 1 selected copies; SHA-256 `e9a016c79b4496c5e3f5d441fb13fe6ee7eb22be203389159875d977d2fe18d0`. Source `src/shared/advance_record_selection_panel.s` (reused). Track D entry roots: 0x5A94, 0x5AB0.
+
+Pinned vasm reproduced every enrolled span. The static disc gate reproduced ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt SHA-256 `ee757c159d0fc01b69768fb5bf2fd4797e354a48fdde5484384564550e73aa2e`. All 12 claims closed MATCH. All six gates and 211 tests passed. Runtime was not run.

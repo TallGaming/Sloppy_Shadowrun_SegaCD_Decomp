@@ -8,20 +8,32 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-Marathon Cycle 7 of 16, Phase 1: 4 routines in 4 new sources, 4 spans and 178 bytes. The pilot and 7097 assembly units cover 7098 spans and 574682 bytes from 1330 sources.
+Marathon Cycle 8 of 16, Phase 2: 6 routines in 5 new sources, 12 spans and 1256 bytes. The pilot and 7109 assembly units cover 7110 spans and 575938 bytes from 1335 sources.
 
-Cycles 1–7 added 59 routines, 58 new sources, 260 spans and 13902 bytes.
+Cycles 1–8 added 65 routines, 63 new sources, 272 spans and 15158 bytes.
 
-Strict mapped game code is 574568 / 1603072 bytes (35.84%). Cataloged-body overlap is 571872 / 1355508 (42.19%). Unique source coverage is 138728 / 328340 (42.25%).
+Strict mapped game code is 575824 / 1603072 bytes (35.92%). Cataloged-body overlap is 573128 / 1355508 (42.28%). Unique source coverage is 139168 / 328340 (42.39%).
 
-The full queue has 14401 entries and 8546 closed identities, with no active claims. Track D has 423 unreviewed instances and 173 blocked by enrolled envelopes.
+The full queue has 14389 entries and 8558 closed identities, with no active claims. Track D has 422 unreviewed instances and 173 blocked by enrolled envelopes.
 
-All six gates and 211 tests passed. Static ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt SHA-256 `e7bb6cc5b174f31ff36877e012205d9aad86d1a67bdb2361d4dd7e8e51358f08`. Runtime was not run.
+All six gates and 211 tests passed. Static ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt SHA-256 `ee757c159d0fc01b69768fb5bf2fd4797e354a48fdde5484384564550e73aa2e`. Runtime was not run.
 
 ## Verified functions since the pilot
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_42.P +0x6026 | 124 | [update_scene_window_and_resume_com42](src/shared/update_scene_window_and_resume_com42.s) |
+| main 68000 | COM_43.P +0x6026 | 124 | [update_scene_window_and_resume_com42](src/shared/update_scene_window_and_resume_com42.s) |
+| main 68000 | COM_44.P +0x6026 | 124 | [update_scene_window_and_resume_com42](src/shared/update_scene_window_and_resume_com42.s) |
+| main 68000 | COM_53.P +0x6026 | 124 | [update_scene_window_and_resume_com42](src/shared/update_scene_window_and_resume_com42.s) |
+| main 68000 | COM_54.P +0x6026 | 124 | [update_scene_window_and_resume_com42](src/shared/update_scene_window_and_resume_com42.s) |
+| main 68000 | COM_74.P +0x6026 | 124 | [update_scene_window_and_resume_com42](src/shared/update_scene_window_and_resume_com42.s) |
+| main 68000 | COM_23.P +0x5BB4 | 124 | [update_scene_window_and_resume_com23](src/shared/update_scene_window_and_resume_com23.s) |
+| main 68000 | COM_24.P +0x5BB4 | 124 | [update_scene_window_and_resume_com23](src/shared/update_scene_window_and_resume_com23.s) |
+| main 68000 | COM_68.P +0x4F74 | 124 | [com_68_update_scene_window_and_resume_4f74](src/units/com_68_update_scene_window_and_resume_4f74.asm) |
+| main 68000 | COM_50.P +0x5BB0 | 34 | [com_50_run_record_sequence_and_resume_5bb0](src/units/com_50_run_record_sequence_and_resume_5bb0.asm) |
+| main 68000 | COM_68.P +0x5E78 | 34 | [com_68_run_record_sequence_and_resume_5e78](src/units/com_68_run_record_sequence_and_resume_5e78.asm) |
+| main 68000 | COM_34.P +0x5A94 | 72 | [advance_record_selection_panel](src/shared/advance_record_selection_panel.s) |
 | main 68000 | COM_50.P +0x2970 | 52 | [com_50_start_record_panel_task_2970](src/units/com_50_start_record_panel_task_2970.asm) |
 | main 68000 | SRUN_M.PRG +0x3072 | 52 | [srun_m_start_record_panel_task_3072](src/units/srun_m_start_record_panel_task_3072.asm) |
 | main 68000 | COM_50.P +0x1472 | 50 | [com_50_start_action_record_1472](src/units/com_50_start_action_record_1472.asm) |
