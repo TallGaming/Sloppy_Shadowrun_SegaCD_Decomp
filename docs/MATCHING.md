@@ -1202,3 +1202,23 @@ Three grid-record tile variants have an internal entry at +$A. All 14 occurrence
 - `prepare_grid_record_tile_com52`: COM_52.P [0x5C62,0x5C9A), 56 bytes × 4; canonical SHA-256 `7f22dd966955ca003235f41361301342cf23df613efd959920744df857f6e9bc`. Source `src/shared/prepare_grid_record_tile_com52.s`.
 
 Record, table and output-buffer bounds remain unproven. Referenced helpers and tables remain separate.
+
+
+## Shared record status and grid helpers — 2026-12-09
+
+The 10 bodies have 208 exact occurrences / 5,092 bytes across 46 inventory-verified executable files. Neither protected vendor module has a hit. No occurrence overlaps an earlier manifest span, another selected body, or a documented unresolved blocker. Each occurrence has a complete decoded CFG, consistent mapped entries and an external mapped direct caller. No unclassified direct-call encoding in an unknown region targets any byte of these bodies. Direct relative control targets resolve to mapped instructions. Matched record, resource and display callers, and selected-record data flow, support inferred game authorship. Supplier attribution and runtime remain unverified.
+
+The record-choice result-mode helper has an internal entry at +$4. All 30 occurrences have a mapped incoming branch at -$2; the source label documents the caller-supplied D0 base. Every other source has one mapped entry. Referenced display helpers remain separate. The protected frame-transfer helpers remain unenrolled. Pinned vasm 1.9a (`-Fbin -m68000 -no-opt`) reproduced every occurrence. The static gate verified 4974 spans / 376,810 authored bytes and canonical ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt SHA-256 `9f6621241902fc9fb73ba193e03c2107d7f82e70ba9a0296aa9cf6e697564bc2`. All 208 claims closed MATCH. All six requested gates passed, including 194 tests.
+
+- `draw_record_status_bar_segments`: COM_10.P [0x6FB6,0x6FD8), 34 bytes × 40; canonical SHA-256 `9253bbb208956f0131d359c1dcc7f427ad7a394c6fad3be51a68bd7bee89d39b`. Source `src/shared/draw_record_status_bar_segments.s`.
+- `draw_record_label_line`: COM_10.P [0x799A,0x79B8), 30 bytes × 30; canonical SHA-256 `d28e106c872b2e457cd5bf5b0e615845ea62f11f04ef15fae077f67364768241`. Source `src/shared/draw_record_label_line.s`.
+- `test_adjacent_record_grid_cell`: COM_10.P [0x8C12,0x8C2A), 24 bytes × 30; canonical SHA-256 `c119d099c8e30f9ac77d5bd32906b36b72fd7625b94f09a8efab3def3a87a277`. Source `src/shared/test_adjacent_record_grid_cell.s`.
+- `publish_record_choice_result_mode`: COM_10.P [0x7058,0x7066), 14 bytes × 30; canonical SHA-256 `a596c07acf4a048b8fb44d2e2c9571cea6c4ddc2dd1d9ac6e84ffba8ba47998a`. Source `src/shared/publish_record_choice_result_mode.s`.
+- `queue_record_bit_choice_action`: COM_10.P [0x5288,0x5294), 12 bytes × 30; canonical SHA-256 `c8161adf5d8649e2b3f2095318c24a3a06c8e6f7ac3909e8650feae8b352cd08`. Source `src/shared/queue_record_bit_choice_action.s`.
+- `queue_record_choice_action`: COM_10.P [0x5350,0x535C), 12 bytes × 30; canonical SHA-256 `817beda2ef4576762b19d33eb43ca68824832c6ca8f642a16735331c006e0c97`. Source `src/shared/queue_record_choice_action.s`.
+- `next_action_animation_value_com42`: COM_42.P [0x3F22,0x3F5C), 58 bytes × 6; canonical SHA-256 `9294d08fb4d1107d40bf7d14be14388ef82353713924f43196802c75f5ecfd1b`. Source `src/shared/next_action_animation_value_com42.s`.
+- `prepare_selected_record_grid_cursor`: COM_42.P [0x59FC,0x5A20), 36 bytes × 6; canonical SHA-256 `21b87b79b8c8ce77b41787a05e5a5dda9577973a515591d0566e592098180dd0`. Source `src/shared/prepare_selected_record_grid_cursor.s`.
+- `draw_action_record_field_com42`: COM_42.P [0x6EE4,0x6F28), 68 bytes × 3; canonical SHA-256 `4a7268e1b53a3fcd0ffab6be785228e287114816c82ddcbd63d1abd3fc412bae`. Source `src/shared/draw_action_record_field_com42.s`.
+- `draw_action_record_field_com53`: COM_53.P [0x6EE4,0x6F28), 68 bytes × 3; canonical SHA-256 `1483195832a11c01f8fcceaea493079f2e309afcb9020457f642df9c960f8e42`. Source `src/shared/draw_action_record_field_com53.s`.
+
+Record, table and output-buffer bounds remain unproven. Referenced helpers and tables remain separate.
