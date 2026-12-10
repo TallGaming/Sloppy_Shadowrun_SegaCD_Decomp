@@ -8,11 +8,11 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-6209 accepted spans cover 470,490 bytes from 1198 source files. The latest cycle added 2 game routines, 12 spans and 168 bytes. All six requested gates passed, including 194 tests. The ISO SHA-256 is `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Runtime was not run. Doctor reports missing pinned Git Perl and a Python version warning; see [status](docs/STATUS.md).
+6209 accepted spans cover 470,490 bytes from 1198 source files. Track D added tooling and tests, with no new assembly units. All six gates passed, including 210 tests. The ISO SHA-256 is `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Runtime was not run. Doctor reports missing pinned Git Perl and a Python version warning; see [status](docs/STATUS.md).
 
 The strict game-code map covers 1,603,072 bytes; 470,376 matched code bytes are 29.34% of that total. The cataloged-body overlap is 467,680 / 1,355,508 bytes. The 121,998 unique source bytes are 37.16% of the reference estimate.
 
-The full-rebuilt queue has 15,290 entries, 7,658 closed identities and no active claims. Candidate instances do not establish the game-authored denominator. Batch closure checks the current manifest and static receipt before the derived queue is rebuilt.
+The full-rebuilt queue has 15,290 entries, 7,658 closed identities and no active claims. Track D records 191 bodies across 828 instances, 36,098 unique code bytes and 133,366 mapped bytes. Of these, 655 instances need provenance review and 173 are blocked by enrolled envelopes. Candidate instances do not establish the game-authored denominator. Batch closure checks the current manifest and static receipt before the derived queue is rebuilt.
 
 ## Verified functions since the pilot
 

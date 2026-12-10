@@ -6,6 +6,7 @@ not a synonym for data. Catalog decoding is structural evidence, not reachabilit
 from __future__ import annotations
 
 import argparse
+from bisect import bisect_left
 from collections import Counter, defaultdict
 import hashlib
 import json
@@ -17,6 +18,7 @@ from capstone.m68k import (M68K_OP_IMM, M68K_OP_MEM, M68K_OP_REG,
                           M68K_AM_PCI_INDEX_8_BIT_DISP, M68K_AM_PCI_INDEX_BASE_DISP)
 from .function_census import _canonical_game_bytes, _read_ranges, _strict_decoder
 from .build_function_queue import direct_target
+from .track_d import check_hashes as check_track_d_hashes, digest as track_d_digest, inspect_body, validate_source as validate_track_d_source
 
 ROOT = Path(__file__).resolve().parents[1]
 STAGES = ('baseline', 'a', 'b', 'c', 'd', 'e', 'f')
@@ -465,6 +467,7 @@ def build(root=ROOT, stage='f'):
     audit = read_json(root / INPUTS[4])
     bindings = {p: sha((root / p).read_bytes()) for p in INPUTS}
     bindings['tools/code_map.py'] = sha((root / 'tools/code_map.py').read_bytes())
+    bindings['tools/track_d.py'] = sha((root / 'tools/track_d.py').read_bytes())
     if catalog.get('schema_version') != 2:
         raise ValueError('schema-2 catalog required')
     for name, key in ((INPUTS[0], 'inventory_sha256'), (INPUTS[1], 'ghidra_catalog_sha256'), (INPUTS[3], 'manifest_sha256')):
@@ -634,17 +637,25 @@ def build(root=ROOT, stage='f'):
                 source_text = source.read_text(encoding='utf-8')
                 bindings[unit['authored_source']] = sha(source.read_bytes())
                 source_code = '\n'.join(line.split(';', 1)[0] for line in source_text.splitlines())
-                if re.search(r'(?i)\b(?:dc|dcb|ds)\.[bwl]\b|\b(?:incbin|include|even|cnop|align)\b', source_code):
+                if 'ranges' in unit:
+                    validate_track_d_source(source_text)
+                elif re.search(r'(?i)\b(?:dc|dcb|ds)\.[bwl]\b|\b(?:incbin|include|even|cnop|align)\b', source_code):
                     raise ValueError('maintained unit needs explicit typed spans before mapping: ' + unit['id'])
-                lo, hi = unit['start'], unit['end_exclusive']
-                if sha(blob[lo:hi]) != unit['sha256']:
-                    raise ValueError('maintained canonical range hash mismatch: ' + unit['id'])
-                for insn in strict_block(blob, lo, hi, base, md):
-                    instructions.setdefault(insn.address - base, insn)
-                    owners.setdefault(insn.address - base, lo)
-                for offset in range(lo, hi):
-                    kinds[offset], reasons[offset] = 'code', 'byte-exact maintained instruction-only unit: ' + unit['id']
-                add_entry(lo, 'function', 'byte-exact maintained unit entry: ' + unit['id'])
+                if 'ranges' in unit:
+                    unit_ranges = check_track_d_hashes(unit, blob)
+                    if any(not all(covered[lo:hi]) for lo, hi in unit_ranges):
+                        raise ValueError('Track D range is not independently mapped code: ' + unit['id'])
+                else:
+                    unit_ranges = [(unit['start'], unit['end_exclusive'])]
+                    if sha(blob[unit['start']:unit['end_exclusive']]) != unit['sha256']:
+                        raise ValueError('maintained canonical range hash mismatch: ' + unit['id'])
+                for lo, hi in unit_ranges:
+                    for insn in strict_block(blob, lo, hi, base, md):
+                        instructions.setdefault(insn.address - base, insn)
+                        owners.setdefault(insn.address - base, unit.get('primary_entry', unit['start']))
+                    for offset in range(lo, hi):
+                        kinds[offset], reasons[offset] = 'code', 'byte-exact maintained instruction-only unit: ' + unit['id']
+                add_entry(unit.get('primary_entry', unit['start']), 'function', 'byte-exact maintained unit entry: ' + unit['id'])
             pilot = manifest['pilot']
             if name == pilot['file']:
                 if sha(blob[pilot['start']:pilot['end_exclusive']]) != pilot['sha256']:
@@ -833,6 +844,59 @@ def build(root=ROOT, stage='f'):
                     form=insn.mnemonic + ' ' + insn.op_str, status='UNRESOLVED_EXTERNAL_IMAGE',
                     reason='Direct target is outside this program image; BIOS/boot/other-image association is not implied',
                     retry_trigger='Bind the target CPU/address to an owned BIOS/boot/load image in the recompiler recipe'))
+        # Keep the historical map counters unchanged.  Track D is additional
+        # evidence: exact catalog ranges, mapped entries, and resolved edges.
+        track_d_bodies, track_d_rejected = [], Counter()
+        if level >= 4:
+            mapped_entries = sorted(entries)
+            incoming_targets = sorted(set(direct_calls) | set(branches))
+            known_starts = {offset for offset in instructions if kinds[offset] == 'code'}
+            for function in record['functions']:
+                primary = function['file_start']
+                body_ranges = _read_ranges(function, name, primary, len(blob))
+                inside = []
+                for lo, hi in body_ranges:
+                    inside.extend(mapped_entries[bisect_left(mapped_entries, lo):bisect_left(mapped_entries, hi)])
+                    for target in incoming_targets[bisect_left(incoming_targets, lo):bisect_left(incoming_targets, hi)]:
+                        if target in known_starts and any(
+                                not any(a <= source < b for a, b in body_ranges)
+                                for source in direct_calls.get(target, []) + branches.get(target, [])):
+                            inside.append(target)
+                body_entries = sorted(set(inside) | {primary})
+                if len(body_ranges) == 1 and len(body_entries) == 1:
+                    continue
+                try:
+                    edges = inspect_body(blob, body_ranges, body_entries, base, known_starts,
+                                         instructions=instructions, code_kinds=kinds)
+                except ValueError as exc:
+                    track_d_rejected[str(exc).split(' at 0x')[0].split(' 0x')[0]] += 1
+                    continue
+                entry_evidence = []
+                for target in body_entries:
+                    incoming = []
+                    for role, refs in (('call', direct_calls), ('branch', branches)):
+                        incoming.extend(dict(kind=role, source=source) for source in refs.get(target, [])
+                                        if not any(a <= source < b for a, b in body_ranges))
+                    mapped = entries.get(target, {})
+                    entry_evidence.append(dict(offset=target, primary=target == primary,
+                        kinds=mapped.get('kinds', []), evidence=mapped.get('evidence', []),
+                        incoming=sorted(incoming, key=lambda x: (x['source'], x['kind'])),
+                        callback_edge_ids=mapped.get('record_callback_edge_ids', [])))
+                track_d_bodies.append(dict(primary_entry=primary,
+                    ranges=[dict(start=a, end_exclusive=b, sha256=track_d_digest(blob[a:b])) for a, b in body_ranges],
+                    length=sum(b - a for a, b in body_ranges),
+                    sha256=track_d_digest(b''.join(blob[a:b] for a, b in body_ranges)),
+                    image_sha256=sha(blob), entries=entry_evidence, cross_range_edges=edges,
+                    status='COMPLETE_STATIC_CFG; provenance requires review'))
+            by_primary = {body['primary_entry']: body for body in track_d_bodies}
+            for unit in manifest['assembly_units']:
+                if unit['file'] != name or 'ranges' not in unit:
+                    continue
+                body = by_primary.get(unit['primary_entry'])
+                if (body is None or body['ranges'] != unit['ranges'] or body['sha256'] != unit['sha256'] or
+                        [entry['offset'] for entry in body['entries']] != unit['entries'] or
+                        body['cross_range_edges'] != unit['cross_range_edges']):
+                    raise ValueError('Track D manifest disagrees with independently mapped CFG: ' + unit['id'])
         images.append(dict(file=name, cpu=cpu, load_base=base, sha256=sha(blob), length=len(blob),
             mapping_evidence=['LAYOUT.md: copy stub to FF0000' if base == 0xff0000 else 'LAYOUT.md: Sub-CPU PRG load at 010000'],
             entries=sorted(entries.values(), key=lambda e: e['pc']), regions=regions,
@@ -842,6 +906,7 @@ def build(root=ROOT, stage='f'):
             instruction_starts=sorted(base + o for o in instructions),
             unsupported_entries=sum(e['root_status'] == 'UNSUPPORTED' for e in entries.values()),
             residual_unknown_bytes=kinds.count('unknown'),
+            **({'track_d_bodies': track_d_bodies, 'track_d_rejected': dict(sorted(track_d_rejected.items()))} if level >= 4 else {}),
             **({'record_callback_resolution': record_callbacks} if record_callbacks is not None else {}),
             review_order={'SRUN_X.P': 0, 'SRUN_M.PRG': 1, 'SRUN_A.P': 2, 'SRUN_S.PRG': 3}.get(name, 4)))
     baseline.update(exact_distinct_bodies=len(groups), distinct_instruction_keys=len(instruction_keys), distinct_game_images=len(image_groups))

@@ -354,6 +354,25 @@ def candidate_slices(items, corpus, spans, root: Path | None = None):
     for item in items:
         file_name = item["file"]
         start = int(item["offset"], 16)
+        if "track_d" in item:
+            from .track_d import check_hashes
+            evidence = item["track_d"]
+            if evidence.get("primary_entry") != start or evidence.get("status") != 'COMPLETE_STATIC_CFG; provenance requires review':
+                raise ValueError("invalid Track D queue evidence")
+            unit = {"file": file_name, "start": evidence["ranges"][0]["start"], "primary_entry": start, "ranges": evidence["ranges"],
+                    "end_exclusive": evidence["ranges"][-1]["end_exclusive"],
+                    "length": evidence["length"], "sha256": evidence["sha256"],
+                    "image_sha256": evidence["image_sha256"],
+                    "entries": [entry["offset"] for entry in evidence["entries"]]}
+            ranges = check_hashes(unit, corpus[file_name])
+            if evidence.get("eligibility") == "BLOCKED_ENROLLED_ENVELOPE_OVERLAP":
+                output.append((item, start, None, b"", "track-d-enrolled-envelope-overlap"))
+                continue
+            if evidence.get("eligibility") != "PROVENANCE_REVIEW_REQUIRED":
+                raise ValueError("unknown Track D queue eligibility")
+            body = b"".join(corpus[file_name][lo:hi] for lo, hi in ranges)
+            output.append((item, start, ranges[-1][1], body, "track-d-strict-mapped-cfg"))
+            continue
         extent = decoded_cfg_extent(data=corpus[file_name], start=start,
                                     known_entries=entries.get(file_name, ()))
         if extent is None or not extent.complete:
@@ -469,6 +488,24 @@ def _byte_occurrences(needle: bytes, corpus):
     return count, files
 
 
+def _track_d_occurrences(item, corpus):
+    """Count exact code copies with the same relative range layout; ignore gaps."""
+    source = corpus[item["file"]]
+    ranges = item["track_d"]["ranges"]
+    origin = ranges[0]["start"]
+    pieces = [(r["start"] - origin, source[r["start"]:r["end_exclusive"]]) for r in ranges]
+    occurrences, files = 0, set()
+    for name, data in corpus.items():
+        position = data.find(pieces[0][1])
+        while position >= 0:
+            if not position & 1 and all(data[position + relative:position + relative + len(part)] == part
+                                        for relative, part in pieces):
+                occurrences += 1
+                files.add(name)
+            position = data.find(pieces[0][1], position + 1)
+    return occurrences, len(files)
+
+
 def uniqueness_tier(
     byte_occurrences: int,
     signature_occurrences: int | None,
@@ -548,8 +585,8 @@ def rank_candidates(items, root: Path):
     spans = screened_spans(root, corpus)
     slices = candidate_slices(items, corpus, spans, root)
     signatures = {
-        signature for _, start, _, body, _ in slices
-        if body and (signature := instruction_signature(body, start)) is not None
+        signature for _, start, _, body, basis in slices
+        if body and not basis.startswith("track-d-") and (signature := instruction_signature(body, start)) is not None
     }
     token_ids, token_specs, index = _instruction_index(corpus)
     signature_counts = {
@@ -577,10 +614,14 @@ def rank_candidates(items, root: Path):
             ranked.append(out)
             continue
         body_hash = sha256(body)
-        if body_hash not in byte_counts:
-            byte_counts[body_hash] = _byte_occurrences(body, corpus)
-        byte_occurrences, byte_files = byte_counts[body_hash]
-        signature = instruction_signature(body, start)
+        is_track_d = extent_basis.startswith("track-d-")
+        layout = tuple((r["start"] - start, r["end_exclusive"] - r["start"])
+                       for r in item["track_d"]["ranges"]) if is_track_d else None
+        key = (body_hash, layout)
+        if key not in byte_counts:
+            byte_counts[key] = _track_d_occurrences(item, corpus) if is_track_d else _byte_occurrences(body, corpus)
+        byte_occurrences, byte_files = byte_counts[key]
+        signature = None if is_track_d else instruction_signature(body, start)
         signature_occurrences, signature_files, signature_com_files = signature_counts.get(
             signature, (None, None, None)
         )
@@ -592,7 +633,7 @@ def rank_candidates(items, root: Path):
             "priority": tier,
             "priority_tier": tier,
             "candidate_sha256": body_hash,
-            "candidate_length": end - start,
+            "candidate_length": len(body),
             "byte_occurrences": byte_occurrences,
             "byte_file_count": byte_files,
             "signature_occurrences": signature_occurrences,

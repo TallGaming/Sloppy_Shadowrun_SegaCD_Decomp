@@ -31,6 +31,20 @@ On 2026-12-08, the user approved one canonical ASM unit for a verified multi-ent
 
 Confirm boundaries and references; write readable source/data; build with a pinned command; compare exact bytes; explain mismatches; update status. Use fully named, well-commented, human-readable hand-written M68000 assembly. On MATCH, enroll and continue immediately. On NO_MATCH/PARTIAL, increment the park count, log the next hypothesis, and move to the next eligible function.
 
+### Disjoint and multi-entry units
+
+For a Track D `assembly_units` record, retain the existing `file`, `file_lba`, `start`, `end_exclusive`, `length`, `sha256`, and `authored_source` fields. Add:
+
+- `image_sha256`: the SHA-256 of the complete canonical executable file.
+- `primary_entry`: the file offset of the primary entry. It can follow the first range start.
+- `ranges`: sorted objects `{ "start": integer, "end_exclusive": integer, "sha256": "..." }`, with one hash per code range. The first and last boundaries equal `start` and `end_exclusive`.
+- `entries`: sorted file offsets for the primary entry and every mapped internal entry.
+- `cross_range_edges`: the exact sorted `{ "source": integer, "target": integer, "kind": "branch" | "call" }` records from `code_map.json`.
+
+All offsets are file-relative and end-exclusive. `length` and `sha256` cover the concatenated code ranges only. The map records entry evidence and preserves the image hash. Copy the complete range, entry, and edge evidence from the current strict map; prove game ownership separately. Reserve the full envelope against other manifest units.
+
+Use `org` for the runtime address and `ds.b N` for each N-byte gap. Label all entries and branch targets. For example, the anchor's two gaps each use `ds.b 6`; its `bcc.w` and `bra.w` can target labels after those reservations. The source must contain readable instructions, not binary inclusion or raw data directives. The assembler emits zero placeholders for the gaps. The verifier checks the image and range hashes, all instruction boundaries, the complete CFG and cross-range edges, and every assembled code byte. The patcher checks the placeholders and writes only code ranges. It compares every gap and all other non-target bytes with the original. Vendor images, overlapping envelopes, invalid entries, unresolved edges, and changed gap placeholders fail closed.
+
 ## 4. Reinsertion and exactness
 
 Run `python -m tools.baseline reintegrate` to fresh-build and create the ignored disc set, then `python -m tools.baseline gate --static` to verify component location, all non-target bytes, total length, filesystem geometry, zero tail, companion tracks/CUE, and whole-ISO SHA-256. A static pass is not runtime or milestone completion; plain `gate` also performs a fresh runtime qualification.

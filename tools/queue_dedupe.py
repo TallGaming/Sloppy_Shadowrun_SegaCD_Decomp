@@ -99,6 +99,10 @@ def _batch_candidates(root, items, corpus, spans, state, parks, batch_id, timest
 
     planned = []
     for item in items:
+        # Historical dedup anchors describe contiguous slices only.  They
+        # cannot prove an exact disjoint or multi-entry body identity.
+        if "track_d" in item:
+            continue
         file_name = item["file"]
         start = _offset(item["offset"])
         function_id = queue.fid(item)

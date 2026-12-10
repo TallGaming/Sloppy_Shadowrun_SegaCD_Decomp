@@ -14,9 +14,11 @@ import json
 import re
 import shutil
 import subprocess
+from bisect import bisect_left
 from pathlib import Path
 
 from .inventory import build_inventory
+from . import track_d
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -97,6 +99,7 @@ def load_units(manifest: dict | None = None) -> list[dict]:
         _fail("assembly_units must be a list")
     seen_ids: set[str] = set()
     intervals: dict[int, list[tuple[int, int, str]]] = {}
+    disc_intervals: list[tuple[int, int, str]] = []
     # A manifest which adds units to the established pilot must never silently
     # replace any part of it.  Treat the pilot as a fixed claimed interval.
     pilot = manifest.get("pilot")
@@ -108,6 +111,8 @@ def load_units(manifest: dict | None = None) -> list[dict]:
             _fail("legacy pilot: end_exclusive must follow start")
         _reject_vendor_enrollment("legacy pilot", pilot.get("file"), pilot_lba, pilot_start, pilot_end)
         intervals[pilot_lba] = [(pilot_start, pilot_end, "legacy pilot")]
+        disc_intervals.append((pilot_lba * SECTOR_SIZE + pilot_start,
+                               pilot_lba * SECTOR_SIZE + pilot_end, "legacy pilot"))
     validated: list[dict] = []
     for raw in units:
         if not isinstance(raw, dict):
@@ -121,7 +126,19 @@ def load_units(manifest: dict | None = None) -> list[dict]:
         if end <= start:
             _fail(f"{unit_id}: end_exclusive must follow start")
         length = _integer(unit, "length")
-        if length != end - start:
+        if "ranges" in unit:
+            try:
+                track_d.ranges_from_manifest(unit)
+            except ValueError as exc:
+                _fail(f"{unit_id}: {exc}")
+            edges = unit.get("cross_range_edges")
+            if not isinstance(edges, list) or any(
+                not isinstance(edge, dict) or set(edge) != {"source", "target", "kind"} or
+                type(edge["source"]) is not int or type(edge["target"]) is not int or
+                edge["kind"] not in {"call", "branch"} for edge in edges
+            ):
+                _fail(f"{unit_id}: invalid cross_range_edges")
+        elif length != end - start:
             _fail(f"{unit_id}: length does not equal end_exclusive - start")
         lba = _integer(unit, "file_lba")
         identity = unit.get("file")
@@ -141,6 +158,12 @@ def load_units(manifest: dict | None = None) -> list[dict]:
         for old_start, old_end, old_id in intervals.setdefault(lba, []):
             if start < old_end and old_start < end:
                 _fail(f"{unit_id}: overlaps {old_id} at file LBA {lba}")
+        disc_start, disc_end = lba * SECTOR_SIZE + start, lba * SECTOR_SIZE + end
+        position = bisect_left(disc_intervals, (disc_start,))
+        for neighbor in disc_intervals[max(0, position - 1):position + 1]:
+            if disc_start < neighbor[1] and neighbor[0] < disc_end:
+                _fail(f"{unit_id}: disc envelope overlaps {neighbor[2]}")
+        disc_intervals.insert(position, (disc_start, disc_end, unit_id))
         intervals[lba].append((start, end, unit_id))
         unit["id"] = unit_id
         unit["source_path"] = source_path
@@ -184,6 +207,8 @@ def assemble_unit(unit: dict) -> dict:
     source = unit["source_path"]
     text = source.read_text(encoding="utf-8")
     _reject_shortcuts(text, unit["id"])
+    if "ranges" in unit:
+        track_d.validate_source(text)
     result = subprocess.run(
         [str(_assembler()), *FLAGS, "-L", str(listing), "-o", str(temporary), str(source)],
         cwd=REPO_ROOT, capture_output=True, check=False,
@@ -194,7 +219,13 @@ def assemble_unit(unit: dict) -> dict:
             stale.unlink(missing_ok=True)
         raise ValueError(f"{unit['id']}: vasm failed ({result.returncode}):\n{diagnostics}")
     built = temporary.read_bytes()
-    if len(built) != unit["length"]:
+    if "ranges" in unit:
+        try:
+            track_d.validate_placeholder(unit, built)
+        except ValueError:
+            temporary.unlink(missing_ok=True)
+            raise
+    elif len(built) != unit["length"]:
         temporary.unlink(missing_ok=True)
         raise ValueError(f"{unit['id']}: output length mismatch: expected {unit['length']}, got {len(built)}")
     temporary.replace(output)
@@ -246,7 +277,7 @@ def validate_canonical_identity(unit: dict, manifest: dict, iso_path: Path, inve
     disc_offset = entry["offset"] + unit["start"]
     if disc_offset != unit["file_lba"] * manifest["disc"]["sector_size"] + unit["start"]:
         raise ValueError(f"{unit['id']}: inventory offset disagrees with file_lba")
-    if disc_offset + unit["length"] > iso_path.stat().st_size:
+    if disc_offset + unit["end_exclusive"] - unit["start"] > iso_path.stat().st_size:
         raise ValueError(f"{unit['id']}: range exceeds canonical ISO")
     return disc_offset
 
@@ -262,6 +293,8 @@ def verify_unit(unit: dict, manifest: dict, iso_path: Path, inventory: dict | No
     if receipt.get("source_sha256") != sha256_file(unit["source_path"]) or receipt.get("output_sha256") != sha256_bytes(built):
         raise ValueError(f"{unit['id']}: assembly receipt no longer binds current source/output")
     disc_offset = validate_canonical_identity(unit, manifest, iso_path, inventory)
+    if "ranges" in unit:
+        return _verify_disjoint_unit(unit, manifest, iso_path, inventory, built, receipt, receipt_path, disc_offset)
     with iso_path.open("rb") as stream:
         stream.seek(disc_offset)
         canonical = stream.read(unit["length"])
@@ -273,6 +306,50 @@ def verify_unit(unit: dict, manifest: dict, iso_path: Path, inventory: dict | No
     if sha256_bytes(built) != unit["sha256"] or sha256_bytes(canonical) != unit["sha256"]:
         raise ValueError(f"{unit['id']}: manifest SHA-256 does not bind canonical unit bytes")
     receipt.update({"status": "SOURCE/ASSEMBLY MATCH VERIFIED; runtime behavior pending", "canonical_disc_offset": f"0x{disc_offset:X}"})
+    receipt_path.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+    return receipt
+
+
+def _verify_disjoint_unit(unit, manifest, iso_path, inventory, built, receipt, receipt_path, disc_offset):
+    """Bind a disjoint assembly to the image, strict map, edges and code bytes."""
+    track_d.validate_placeholder(unit, built)
+    if inventory is None:
+        inventory = fresh_canonical_inventory(manifest, iso_path)
+    image = next(item for item in inventory["files"] if item["filename"] == unit["file"])
+    with iso_path.open("rb") as stream:
+        stream.seek(image["offset"])
+        blob = stream.read(image["length"])
+    ranges = track_d.check_hashes(unit, blob)
+    code_map = json.loads((REPO_ROOT / "reference" / "code_map.json").read_text(encoding="utf-8"))
+    for relative in ("reference/inventory.json", "reference/ghidra_function_discovery.json",
+                     "reference/function_census.json", "reference/manifest.json",
+                     "tools/code_map.py", "tools/track_d.py"):
+        if code_map.get("inputs", {}).get(relative) != sha256_file(REPO_ROOT / relative):
+            raise ValueError(f"{unit['id']}: stale Track D code-map input: {relative}")
+    mapped = next((item for item in code_map["images"] if item["file"] == unit["file"]), None)
+    if mapped is None or mapped.get("sha256") != unit["image_sha256"]:
+        raise ValueError(f"{unit['id']}: Track D code-map image hash mismatch")
+    body = next((item for item in mapped.get("track_d_bodies", [])
+                 if item["primary_entry"] == unit["primary_entry"]), None)
+    if (body is None or body["ranges"] != unit["ranges"] or body["sha256"] != unit["sha256"] or
+            [item["offset"] for item in body["entries"]] != unit["entries"] or
+            body["cross_range_edges"] != unit["cross_range_edges"]):
+        raise ValueError(f"{unit['id']}: Track D body differs from strict code map")
+    kinds = [None] * len(blob)
+    for region in mapped["regions"]:
+        kinds[region["start"]:region["end"]] = [region["kind"]] * (region["end"] - region["start"])
+    base = mapped["load_base"]
+    starts = {pc - base for pc in mapped["instruction_starts"]
+              if 0 <= pc - base < len(kinds) and kinds[pc - base] == "code"}
+    edges = track_d.inspect_body(blob, ranges, unit["entries"], base, starts, code_kinds=kinds)
+    if edges != unit["cross_range_edges"]:
+        raise ValueError(f"{unit['id']}: Track D cross-range edges differ")
+    for start, end in ranges:
+        chunk = built[start - unit["start"]:end - unit["start"]]
+        if len(chunk) != end - start or chunk != blob[start:end]:
+            raise ValueError(f"{unit['id']}: Track D canonical range mismatch at 0x{start:X}")
+    receipt.update({"status": "SOURCE/ASSEMBLY MATCH VERIFIED; runtime behavior pending",
+                    "canonical_disc_offset": f"0x{disc_offset:X}", "ranges": unit["ranges"]})
     receipt_path.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
     return receipt
 
@@ -294,9 +371,48 @@ def insert_units(source: Path, destination: Path, units: list[dict]) -> None:
     temporary = destination.with_suffix(destination.suffix + ".tmp")
     temporary.unlink(missing_ok=True)
     destination.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(source, temporary)
-    with temporary.open("r+b") as stream:
-        for unit in units:
-            stream.seek(unit["disc_offset"])
-            stream.write(output_path_for(unit).read_bytes())
-    temporary.replace(destination)
+    # Preflight the entire set before writing.  The envelope is reserved so a
+    # second unit cannot claim one of a disjoint unit's preserved gaps.
+    prepared, envelopes = [], []
+    for unit in units:
+        payload = output_path_for(unit).read_bytes()
+        if "ranges" in unit:
+            ranges = track_d.ranges_from_manifest(unit)
+            track_d.validate_payload(unit, payload)
+            _reject_vendor_enrollment(unit["id"], unit.get("file"), unit["file_lba"], unit["start"], unit["end_exclusive"])
+            if unit["disc_offset"] != unit["file_lba"] * SECTOR_SIZE + unit["start"]:
+                raise ValueError(f"{unit['id']}: insertion offset disagrees with canonical file LBA")
+            chunks = [(unit["disc_offset"] + a - unit["start"], payload[a - unit["start"]:b - unit["start"]]) for a, b in ranges]
+            envelope_end = unit["disc_offset"] + unit["end_exclusive"] - unit["start"]
+        else:
+            if len(payload) != unit["length"]:
+                raise ValueError(f"{unit['id']}: insertion length mismatch")
+            chunks = [(unit["disc_offset"], payload)]
+            envelope_end = unit["disc_offset"] + unit["length"]
+        if unit["disc_offset"] < 0 or envelope_end > source.stat().st_size:
+            raise ValueError(f"{unit['id']}: insertion exceeds source")
+        if any(unit["disc_offset"] < end and start < envelope_end for start, end in envelopes):
+            raise ValueError(f"{unit['id']}: insertion overlaps a unit or preserved gap")
+        envelopes.append((unit["disc_offset"], envelope_end))
+        prepared.extend(chunks)
+    try:
+        shutil.copyfile(source, temporary)
+        with temporary.open("r+b") as stream:
+            for offset, payload in prepared:
+                stream.seek(offset)
+                stream.write(payload)
+        # Verify each reserved gap against the input, before publishing.
+        with source.open("rb") as original, temporary.open("rb") as rebuilt:
+            for unit in units:
+                if "ranges" not in unit:
+                    continue
+                ranges = track_d.ranges_from_manifest(unit)
+                for (_, left), (right, _) in zip(ranges, ranges[1:]):
+                    position = unit["disc_offset"] + left - unit["start"]
+                    original.seek(position)
+                    rebuilt.seek(position)
+                    if original.read(right - left) != rebuilt.read(right - left):
+                        raise ValueError(f"{unit['id']}: preserved gap changed")
+        temporary.replace(destination)
+    finally:
+        temporary.unlink(missing_ok=True)

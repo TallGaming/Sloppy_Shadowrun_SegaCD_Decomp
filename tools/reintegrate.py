@@ -241,22 +241,52 @@ def prepare_manifest_static_disc(manifest: dict, reference_root: Path) -> dict:
 
 def verify_manifest_reintegration(context: dict) -> dict:
     """Verify exact target replacements and every complementary ISO byte."""
-    units = sorted(context["units"], key=lambda unit: unit["disc_offset"])
+    units = context["units"]
+    targets, envelopes = [], []
+    for unit in units:
+        if "ranges" in unit:
+            from .track_d import ranges_from_manifest
+            ranges = ranges_from_manifest(unit)
+            envelope_end = unit["disc_offset"] + unit["end_exclusive"] - unit["start"]
+            for start, end in ranges:
+                targets.append((unit["disc_offset"] + start - unit["start"],
+                                end - start, unit, start - unit["start"]))
+        else:
+            envelope_end = unit["disc_offset"] + unit["length"]
+            targets.append((unit["disc_offset"], unit["length"], unit, 0))
+        envelopes.append((unit["disc_offset"], envelope_end, unit["id"]))
+    envelopes.sort()
+    for previous, current in zip(envelopes, envelopes[1:]):
+        if current[0] < previous[1]:
+            raise ValueError(f"{current[2]}: overlaps a unit or preserved gap")
+    targets.sort(key=lambda target: target[0])
     source, rebuilt = context["source_iso"], context["rebuilt_iso"]
     expected_length = context["iso_entry"]["length"]
     if rebuilt.stat().st_size != expected_length:
         raise ValueError(f"rebuilt ISO length mismatch: expected {expected_length}, got {rebuilt.stat().st_size}")
     cursor = 0
-    for unit in units:
-        start, end = unit["disc_offset"], unit["disc_offset"] + unit["length"]
+    payloads = {}
+    for start, length, unit, payload_offset in targets:
+        unit_id = unit["id"]
+        payload_key = id(unit)
+        end = start + length
+        if start < cursor or end > expected_length:
+            raise ValueError(f"{unit_id}: overlapping or out-of-bounds rebuilt target")
         compare_region(source, rebuilt, cursor, start)
-        payload = output_path_for(unit).read_bytes()
+        if payload_key not in payloads:
+            payloads[payload_key] = output_path_for(unit).read_bytes()
+            if "ranges" in unit:
+                from .track_d import validate_payload
+                validate_payload(unit, payloads[payload_key])
+            elif len(payloads[payload_key]) != unit["length"]:
+                raise ValueError(f"{unit_id}: rebuilt payload length mismatch")
+        payload = payloads[payload_key][payload_offset:payload_offset + length]
         with rebuilt.open("rb") as stream:
             stream.seek(start)
-            inserted = stream.read(unit["length"])
+            inserted = stream.read(len(payload))
         if inserted != payload:
             difference = next((i for i, pair in enumerate(zip(inserted, payload)) if pair[0] != pair[1]), min(len(inserted), len(payload)))
-            raise ValueError(f"{unit['id']}: rebuilt target differs at disc 0x{start + difference:X}")
+            raise ValueError(f"{unit_id}: rebuilt target differs at disc 0x{start + difference:X}")
         cursor = end
     compare_region(source, rebuilt, cursor, expected_length)
     actual_hash = sha256_file(rebuilt)
@@ -345,7 +375,7 @@ def run_reintegration() -> int:
     context = prepare_static_disc()
     if context.get("generic_units"):
         ranges = ",".join(
-            f"{unit['id']}=[0x{unit['disc_offset']:X},0x{unit['disc_offset'] + unit['length']:X})"
+            f"{unit['id']}=[0x{unit['disc_offset']:X},0x{unit['disc_offset'] + unit['end_exclusive'] - unit['start']:X})"
             for unit in context["units"]
         )
         print(f"REINTEGRATION BUILT iso={context['rebuilt_iso']} units={ranges} companions={len(context['companions'])}")

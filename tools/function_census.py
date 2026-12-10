@@ -330,7 +330,16 @@ def build_report(root: Path = ROOT) -> dict:
         sum(len(group) - 1 for group in exact_body_groups.values() if len(group) > 1)
         if actual_body_group_count is not None else None
     )
-    assembly_units = manifest.get("assembly_units", [])
+    # Validate enrolled envelopes and count only declared code bytes.  The
+    # historical catalog measurements above are independent of this schema.
+    from .assembly_units import load_units
+    from .track_d import check_hashes
+    assembly_units = load_units(manifest)
+    for unit in assembly_units:
+        if "ranges" in unit:
+            if unit["file"] not in data:
+                raise ValueError(f"Track D census target is not a game image: {unit['file']}")
+            check_hashes(unit, data[unit["file"]])
     pilot = manifest.get("pilot", {})
     authored_matches = len(assembly_units) + int(bool(pilot))
     authored_bytes = sum(int(unit["length"]) for unit in assembly_units) + int(pilot.get("length", 0))

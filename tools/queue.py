@@ -136,6 +136,7 @@ def candidate_inventory() -> list[dict]:
     for item in raw["queue"]:
         key=(item["file"],integer(item["offset"]))
         if key in claimed or item.get("ownership") == "unknown_shared_helper": continue
+        if "track_d" in item and item["track_d"].get("eligibility") != "PROVENANCE_REVIEW_REQUIRED": continue
         if item["kind"] not in {
             "direct_call_target", "indirect_table_target", "indexed_dispatch_target",
             "unclaimed_code_gap", "post_copy_entry", "entry_root", "ghidra_function",
@@ -285,12 +286,15 @@ def _candidate_outcome(item: dict, outcomes) -> str | None:
     start = int(item["offset"], 16)
     length = item.get("candidate_length")
     end = start + int(length) if length is not None else None
+    ranges = [(part["start"], part["end_exclusive"]) for part in item.get("track_d", {}).get("ranges", [])]
     matches = []
     for file_name, prior_start, prior_end, at, order, result in outcomes:
         if file_name != name:
             continue
         if prior_end is None:
             overlaps = prior_start == start
+        elif ranges:
+            overlaps = any(prior_start < high and low < prior_end for low, high in ranges)
         elif end is None:
             overlaps = prior_start <= start < prior_end
         else:
@@ -411,7 +415,8 @@ def match_evidence(receipt_value):
     if receipt_data.get("status") not in {"STATIC WHOLE-DISC GATE VERIFIED; runtime proof absent", "WHOLE-DISC GATE VERIFIED"}:
         raise ValueError("MATCH requires a verified integrated whole-disc gate receipt")
     manifest=json.loads((ROOT/"reference"/"manifest.json").read_text(encoding="utf-8"))
-    units={(item.get("file"), int(item.get("start",-1))):item for item in manifest.get("assembly_units", [])}
+    units={(item.get("file"), int(item.get("primary_entry", item.get("start",-1)))):item
+           for item in manifest.get("assembly_units", [])}
     # The manifest and gate receipt are current even before the derived queue
     # is rebuilt. Close verified claims against those authoritative inputs.
     enrolled=set(units)

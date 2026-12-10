@@ -119,6 +119,7 @@ def _manifest_snapshot(root: Path) -> list[dict]:
             "id": unit["id"], "file": unit["file"], "start": int(unit["start"]),
             "end_exclusive": int(unit["end_exclusive"]), "sha256": unit["sha256"],
             "authored_source": unit.get("authored_source"),
+            **{key: unit[key] for key in ("file_lba", "length", "ranges", "entries", "primary_entry", "cross_range_edges", "image_sha256") if key in unit},
         }
         for unit in manifest.get("assembly_units", [])
     ]
@@ -165,10 +166,12 @@ def _incremental_context_sha256(root: Path) -> str:
     paths = (
         root / "reference" / "inventory.json",
         root / "reference" / "ghidra_function_discovery.json",
+        root / "reference" / "code_map.json",
         root / "config" / "local.paths.json",
         root / "tools" / "build_function_queue.py",
         root / "tools" / "queue_discovery.py",
         root / "tools" / "queue_priority.py",
+        root / "tools" / "track_d.py",
     )
     digest = hashlib.sha256()
     for path in paths:
@@ -449,6 +452,9 @@ def _read_incremental_cache(output: Path, cache_path: Path, root: Path,
             return None
         if cache.get("context_sha256") != _incremental_context_sha256(root):
             return None
+        code_map_path = root / "reference" / "code_map.json"
+        if code_map_path.is_file():
+            _check_code_map_bindings(root, json.loads(code_map_path.read_text(encoding="utf-8")))
         current_files = fingerprints if fingerprints is not None else _binary_fingerprints(root)
         old_files = cache.get("files", {})
         if set(current_files) != set(old_files):
@@ -592,7 +598,53 @@ def build() -> dict:
         "parked_regions": parked,
     }
     from .queue_discovery import augment_to_fixed_point
-    return augment_to_fixed_point(ROOT, result, corpus=blob)
+    result = augment_to_fixed_point(ROOT, result, corpus=blob)
+    attach_track_d(result, blob, ROOT)
+    return result
+
+
+def attach_track_d(result: dict, corpus: dict[str, bytes], root: Path) -> None:
+    """Add strict map evidence without changing single-range queue identities."""
+    from .track_d import check_hashes
+    code_map = json.loads((root / "reference" / "code_map.json").read_text(encoding="utf-8"))
+    _check_code_map_bindings(root, code_map)
+    indexed = {(item["file"], int(item["offset"], 16)): item for item in result["queue"]}
+    accepted = defaultdict(list)
+    for item in result.get("accepted_coverage", []):
+        if item.get("status", "").startswith(("enrolled", "already_matched")):
+            def offset(value):
+                return int(value, 0) if isinstance(value, str) else int(value)
+            accepted[item["file"]].append((offset(item["start"]), offset(item["end_exclusive"])))
+    for image in code_map["images"]:
+        name = image["file"]
+        if name not in corpus:
+            if image.get("track_d_bodies"):
+                raise ValueError(f"Track D map includes non-game image {name}")
+            continue
+        if sha(corpus[name]) != image["sha256"]:
+            raise ValueError(f"Track D map image hash mismatch: {name}")
+        for body in image.get("track_d_bodies", []):
+            item = indexed.get((name, body["primary_entry"]))
+            if item is None:
+                continue  # Enrolled bodies remain excluded from the queue.
+            unit = {"file": name, "start": body["ranges"][0]["start"], "primary_entry": body["primary_entry"],
+                    "end_exclusive": body["ranges"][-1]["end_exclusive"],
+                    "ranges": body["ranges"], "entries": [e["offset"] for e in body["entries"]],
+                    "image_sha256": body["image_sha256"], "sha256": body["sha256"], "length": body["length"]}
+            check_hashes(unit, corpus[name])
+            overlaps = sorted((a, b) for a, b in accepted[name]
+                              if unit["start"] < b and a < unit["end_exclusive"])
+            item["track_d"] = dict(body, eligibility=("BLOCKED_ENROLLED_ENVELOPE_OVERLAP" if overlaps
+                                                        else "PROVENANCE_REVIEW_REQUIRED"),
+                                   enrolled_envelope_overlaps=[list(pair) for pair in overlaps])
+
+
+def _check_code_map_bindings(root: Path, code_map: dict) -> None:
+    for relative in ("reference/inventory.json", "reference/ghidra_function_discovery.json",
+                     "reference/function_census.json", "reference/manifest.json",
+                     "tools/code_map.py", "tools/track_d.py"):
+        if code_map.get("inputs", {}).get(relative) != sha((root / relative).read_bytes()):
+            raise ValueError(f"stale Track D code-map input: {relative}")
 
 
 def main() -> None:
