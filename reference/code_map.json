@@ -1099686,6 +1099686,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [11092]",
             "decoded incoming branch(es) [11092]",
+            "byte-exact maintained unit entry: com-68-p-mark-selected-record-pool-com68-827e",
             "decoded incoming branch from another unit at file+0x2B54"
           ],
           "file_offset": 33406,
@@ -1099705,6 +1099706,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [11102]",
             "decoded incoming branch(es) [11102]",
+            "byte-exact maintained unit entry: com-68-p-clear-selected-record-flag-com68-82dc",
             "decoded incoming branch from another unit at file+0x2B5E"
           ],
           "file_offset": 33500,
@@ -1120814,12 +1120816,28 @@
           "start": 33234
         },
         {
-          "end": 33546,
+          "end": 33406,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 33336
+        },
+        {
+          "end": 33500,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-68-p-mark-selected-record-pool-com68-827e"
+          ],
+          "kind": "code",
+          "start": 33406
+        },
+        {
+          "end": 33546,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-68-p-clear-selected-record-flag-com68-82dc"
+          ],
+          "kind": "code",
+          "start": 33500
         },
         {
           "end": 33602,
@@ -1274287,11 +1274305,11 @@
     "reference/code_map_bios_vectors.json": "dfecd2974a2caa15a1291d6061590194312ef43a5c57fc1ebd5ff859827644d8",
     "reference/code_map_trace_evidence.json": "6f615fa1b46317bf3d5139e008e73598d813b4b5acee5eb9857509613beb9f3b",
     "reference/code_map_vendor_evidence.json": "8dc757288c41b032457e2d7a5fa2fc1c5a74b306806c2fb2db4a35bf8187e7dc",
-    "reference/function_census.json": "ed41a95f69cec88e8f1dae8908f2ffdb3280b6052e8301faf3e0eb55eee3a900",
+    "reference/function_census.json": "af83eb2c19eca526083f3ff10ae67135ac270b15c1deec19faebf5b27906a0bb",
     "reference/ghidra_function_discovery.json": "cf7275b3567355eae48515b6d560dc1920b045f451ab7a18034df59bddb1e169",
     "reference/ghidra_vendor_comparison.json": "f4245086831ab8e71c96307fda17aef62193105fa0042f96960759ba1ce4cb38",
     "reference/inventory.json": "720dd688f9d5846527bd2c9d2cb06028ee283ab692c65792e48c061d10cfc9ca",
-    "reference/manifest.json": "f467e4e2e6e9f4de3c8ae2225907fbe2a04fd63409529a9ab49bdb15fcf8b18d",
+    "reference/manifest.json": "cf78528f85ff2bc4562a65fd766f39a8111537a46b21ea58934f156461db2d4f",
     "reference/static-checkpoints/function-census-reconciliation-2026-12-01/audit.json": "21f55a17e60514908aec65d79a87b91ddaf43d091946bb24d25923e8a8d18b57",
     "src/pilot/srun_a_controller.asm": "e360fffef697a104cafbb1bfea000a234d51606ae4e94e8dcc6bdc017c217419",
     "src/shared/adjust_scene_grid_cell_bytes_com23.s": "61b01bf9a5d6cfc31c9d87d71e535cfef9c8aad3b9ad1aa907f0f1af0f20d4c3",
@@ -1275182,6 +1275200,7 @@
     "src/units/com_68_append_selected_record_id_9250.asm": "6fcc5cf487dad698b4c06c201edebb7d532a16b33b37b28adf623b0cf0bf1a66",
     "src/units/com_68_build_record_result_list_59fe.asm": "0cc9b03e7b2728ed75450d96f16093955ba4a93fd6e507aaa3624b5a692e5c9a",
     "src/units/com_68_clear_matching_record_cells_830a.asm": "144072095bbeef17ef445c5f7689fa7d6ef444a17ea1de8530bdb44a91cac2c9",
+    "src/units/com_68_clear_selected_record_flag_82dc.asm": "394f61b7a5206f771854305bd92eda844429805048ef7eec37a9934be2e71006",
     "src/units/com_68_compare_record_panel_positions_5fc4.asm": "d584a6e16273efa3d9a3d4ea5b93c057656bad5221140523148f3c9bc304b3d7",
     "src/units/com_68_configure_selected_record_frame_957a.asm": "56edf811452a1f11326f37512fab16d483280a4ffcd745ed2d2d890496a1ea27",
     "src/units/com_68_continue_record_value_panels_6332.asm": "c1f33dc81e274f0327e15ed0c767450a3e09f8ae809c61ef31762dd46acae7c4",
@@ -1275214,6 +1275233,7 @@
     "src/units/com_68_linked_record_init_9fc6.asm": "96db88b9a653fe31e1a96bb1f1c1f18d42b110848a5dd79448812c33d7d577a1",
     "src/units/com_68_lookup_record_field_pair_a74c.asm": "ca98a5807bf136feaba0af6b5f941b252b285200c7798f3518ed122b0509dd46",
     "src/units/com_68_lookup_record_value_by_state_a784.asm": "1e396a42673db1913f815571dd06a5260906a7db249cfb8916c6cc8d954faeda",
+    "src/units/com_68_mark_selected_record_pool_827e.asm": "02fc63b83d93e7c1367cc05d1e70396a59c4edd2a7fcf19fbaa10a10fba5c180",
     "src/units/com_68_mask_grid_rectangles_4ef6.asm": "65246fd1b3d40b2ff100090d8bdec3a35e30a062164f3fd6994885d0b32598dc",
     "src/units/com_68_mode_four_decoded_values_abfe.asm": "19a7d880f24fc3bc9b233d83fdd7456a335c5d7f95d224a7e599e1bb6789abe6",
     "src/units/com_68_mode_four_record_value_ac64.asm": "0d08dfc627625c038efbe0dff375856e26ddf25cda41af84de63ead9294eb9b8",
@@ -1347050,7 +1347070,7 @@
       "unknown": 491230
     },
     "regions_by_kind": {
-      "code": 12851,
+      "code": 12853,
       "data": 1161,
       "padding": 0,
       "pointer_table": 1,

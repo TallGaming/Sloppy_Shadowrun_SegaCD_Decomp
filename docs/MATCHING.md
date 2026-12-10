@@ -2466,3 +2466,14 @@ Pinned vasm reproduced each span. The static disc gate reproduced ISO SHA-256 `c
 - `com_50_configure_selected_record_frame_9598`: COM_50.P [0x9598,0x95B0); 24 bytes × 1; SHA-256 `755dd8de4a4037324a15f63843158aae67ccecd4322eeb4a91010ffd3848d093`. Source `src/units/com_50_configure_selected_record_frame_9598.asm`.
 
 All referenced helper bodies, data and previously matched assembly remain separate.
+
+## Record-pool group flags — 2026-12-10 13:09 EST
+
+These two COM_68 routines cover two image spans and 140 code bytes. Their mapped callers, complete CFGs, canonical ranges and all direct-call target encodings passed review. No vendor hit, protected-family shape, overlap or unclassified direct-call encoding in unknown regions was found. Both use the same record pool and group selector as the matched +0x830A record-cell routine. Supplier attribution and runtime remain unverified.
+
+Pinned vasm reproduced both spans. The static disc gate reproduced ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt SHA-256 `c57e2b690b5b70d6d7dc12ce31f63a927d4fdbfdf8506bf8d9703149fd9b7ac7`. Both claims closed MATCH. GPT-6-based Codex was the session worker; exact model ID and effort were not exposed. Claim-to-close elapsed time was 516–516 seconds. All six gates and 211 tests passed.
+
+- `com_68_mark_selected_record_pool_827e`: COM_68.P [0x827E,0x82DC); 94 bytes; SHA-256 `0e1e13c3db8168cec0821a06e8feac9e1d379c37efc60aecfcba07febba01bb4`. Source `src/units/com_68_mark_selected_record_pool_827e.asm`.
+- `com_68_clear_selected_record_flag_82dc`: COM_68.P [0x82DC,0x830A); 46 bytes; SHA-256 `7a3ebd5e4db43a573d9b4db04111f5696fe863fead5ef54d7184e8e6200c3d19`. Source `src/units/com_68_clear_selected_record_flag_82dc.asm`.
+
+All referenced helper bodies, data and previously matched assembly remain separate.

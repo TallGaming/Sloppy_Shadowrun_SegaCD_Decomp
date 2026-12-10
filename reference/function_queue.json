@@ -45345,6 +45345,20 @@
       "file": "COM_50.P",
       "start": "0x9598",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x82dc",
+      "evidence": "src/units/com_68_mark_selected_record_pool_827e.asm",
+      "file": "COM_68.P",
+      "start": "0x827e",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x830a",
+      "evidence": "src/units/com_68_clear_selected_record_flag_82dc.asm",
+      "file": "COM_68.P",
+      "start": "0x82dc",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -45908,8 +45922,8 @@
       "files": 44,
       "function_entries": 21479,
       "merged_existing_candidates": 792,
-      "new_queue_candidates": 14064,
-      "skipped_accepted_overlap": 6623
+      "new_queue_candidates": 14062,
+      "skipped_accepted_overlap": 6625
     },
     "indexed_dispatch_sites": [],
     "new_gap_candidates": 9,
@@ -369324,6 +369338,14 @@
             32190
           ],
           [
+            33406,
+            33500
+          ],
+          [
+            33500,
+            33546
+          ],
+          [
             33546,
             33602
           ],
@@ -369913,6 +369935,14 @@
             32190
           ],
           [
+            33406,
+            33500
+          ],
+          [
+            33500,
+            33546
+          ],
+          [
             33546,
             33602
           ]
@@ -370408,6 +370438,14 @@
           [
             32172,
             32190
+          ],
+          [
+            33406,
+            33500
+          ],
+          [
+            33500,
+            33546
           ],
           [
             33546,
@@ -372187,6 +372225,14 @@
             32190
           ],
           [
+            33406,
+            33500
+          ],
+          [
+            33500,
+            33546
+          ],
+          [
             33546,
             33602
           ],
@@ -372700,6 +372746,14 @@
           [
             32172,
             32190
+          ],
+          [
+            33406,
+            33500
+          ],
+          [
+            33500,
+            33546
           ],
           [
             33546,
@@ -374151,42 +374205,6 @@
       },
       "kind": "ghidra_function",
       "offset": "0x8238",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0x827E,0x82DC); incoming XREFs=1; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "COM_68.P",
-      "first_instruction": "cmpi.b",
-      "ghidra": {
-        "file_end": "0x82DC",
-        "function_name": "FUN_00ff827e",
-        "incoming_xref_count": 1,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0x827E",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0x82DC,0x830A); incoming XREFs=1; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "COM_68.P",
-      "first_instruction": "lea.l",
-      "ghidra": {
-        "file_end": "0x830A",
-        "function_name": "FUN_00ff82dc",
-        "incoming_xref_count": 1,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0x82DC",
       "ownership": "unknown",
       "priority": 60
     },

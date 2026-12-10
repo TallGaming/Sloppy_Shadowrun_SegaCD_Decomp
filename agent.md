@@ -8,16 +8,18 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-Marathon Cycle 5 of 24: the final Phase 2 helper and Phase 3 added 8 routines, 43 spans and 1642 bytes. Cycles 1–5 added 43 sources, 269 spans and 69064 bytes, including 9 disjoint-range units. The pilot and 6477 assembly units cover 6478 spans and 539554 bytes from 1241 sources. All six gates and 211 tests passed. Static ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Runtime was not run.
+Marathon Cycle 6 of 24: Phase 3 added 2 routines, 2 spans and 140 bytes. Cycles 1–6 added 45 sources, 271 spans and 69204 bytes, including 9 disjoint-range units. The pilot and 6479 assembly units cover 6480 spans and 539694 bytes from 1243 sources. All six gates and 211 tests passed. Static ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`. Runtime was not run.
 
-Strict mapped game code is 539440 / 1603072 bytes (33.65%). Cataloged-body overlap is 536744 / 1355508 (39.60%). Unique source coverage is 133764 / 328340 bytes (40.74%).
+Strict mapped game code is 539580 / 1603072 bytes (33.66%). Cataloged-body overlap is 536884 / 1355508 (39.61%). Unique source coverage is 133904 / 328340 bytes (40.78%).
 
-The full queue has 15021 entries, 7926 closed identities and no active claims. Track D has 429 unreviewed instances and 173 instances blocked by enrolled envelopes. Candidate counts do not establish game authorship. Continue Phase 3.
+The full queue has 15019 entries, 7928 closed identities and no active claims. Track D has 429 unreviewed instances and 173 instances blocked by enrolled envelopes. Candidate counts do not establish game authorship. Continue Phase 3.
 
 ## Verified functions since the pilot
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_68.P +0x827E | 94 | [com_68_mark_selected_record_pool_827e](src/units/com_68_mark_selected_record_pool_827e.asm) |
+| main 68000 | COM_68.P +0x82DC | 46 | [com_68_clear_selected_record_flag_82dc](src/units/com_68_clear_selected_record_flag_82dc.asm) |
 | main 68000 | COM_42.P +0x6402 | 64 | [face_scene_record_toward_target_com42](src/shared/face_scene_record_toward_target_com42.s) |
 | main 68000 | COM_43.P +0x6402 | 64 | [face_scene_record_toward_target_com42](src/shared/face_scene_record_toward_target_com42.s) |
 | main 68000 | COM_44.P +0x6402 | 64 | [face_scene_record_toward_target_com42](src/shared/face_scene_record_toward_target_com42.s) |
