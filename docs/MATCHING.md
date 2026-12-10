@@ -2501,3 +2501,25 @@ Pinned vasm reproduced every enrolled span. The static gate reproduced ISO SHA-2
 - `com_34_set_record_data_pointer_b5dc`: COM_34.P [0xB5DC,0xB5F8); 28 bytes × 1; SHA-256 `78e814cecc5833f451d452f7869ea010b603b29e75823ff8213095ce29bc6abb`. Source `src/units/com_34_set_record_data_pointer_b5dc.asm`.
 
 All referenced helper bodies, data and previously matched assembly remain separate.
+
+## Scene motion, grid and panel routines — 2026-12-10 13:54 EST
+
+These 13 routines cover 74 image spans and 6486 code bytes. Three disjoint units reserve a 16-byte direction table without writing it. Each enrolled occurrence has mapped entries, complete CFG, reviewed game-record or scene provenance and byte-identical code. Other occurrences without required evidence remain open. Vendor hits, locked shapes, overlaps and unclassified direct calls were excluded. Supplier attribution and runtime remain unverified.
+
+Pinned vasm reproduced every enrolled span. The static gate reproduced ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt SHA-256 `f0e7ba9d9cb84961d5065ec1c4a2ea517288b5e346bd72a7850b981211b44a94`. All 74 claims closed MATCH. GPT-6-based Codex was the session worker; exact model ID and effort were not exposed. Claim-to-close elapsed time was 535–535 seconds. All six gates and 211 tests passed.
+
+- `advance_record_selection_panel`: COM_10.P [0x5A94,0x5ADC); entries 0x5A94; 72 bytes × 29; SHA-256 `e9a016c79b4496c5e3f5d441fb13fe6ee7eb22be203389159875d977d2fe18d0`. Source `src/shared/advance_record_selection_panel.s`.
+- `evaluate_scene_grid_cell_com42`: COM_42.P [0x85A2,0x868E); entries 0x85A2; 236 bytes × 3; SHA-256 `96083adf0055dbbdf48a62adef484575c21d3082425af82bcc0eb635dbac90da`. Source `src/shared/evaluate_scene_grid_cell_com42.s`.
+- `advance_record_animation_com23`: COM_23.P [0x329C,0x32F8); entries 0x329C; 92 bytes × 8; SHA-256 `5faef92422bd2ce1cb1d9e59992b4495aee048847f46b7cd4c95e531b8875399`. Source `src/shared/advance_record_animation_com23.s`.
+- `advance_scene_horizontal_motion_com42`: COM_42.P [0x3722,0x3766); entries 0x3722; 68 bytes × 4; SHA-256 `bbf199ef4aed1a638b0b61ad6e97eacb738c6eb68dfd79189520206f443f6f3b`. Source `src/shared/advance_scene_horizontal_motion_com42.s`.
+- `advance_scene_vertical_motion_com42`: COM_42.P [0x3766,0x37AA); entries 0x3766; 68 bytes × 4; SHA-256 `317e56937a4854177c368642e30548bac75cc83c173b7b34402ade8964586645`. Source `src/shared/advance_scene_vertical_motion_com42.s`.
+- `adjust_scene_horizontal_velocity_com42`: COM_42.P [0x37AA,0x37DE); entries 0x37AA; 52 bytes × 4; SHA-256 `60373424346548f050cac48a01e54b35ae8871ff50036576d87f0d58aab193d8`. Source `src/shared/adjust_scene_horizontal_velocity_com42.s`.
+- `adjust_scene_vertical_velocity_com42`: COM_42.P [0x37DE,0x3812); entries 0x37DE; 52 bytes × 3; SHA-256 `ad98fb5a573b1e56371ebfbd90adf0379d064116ac926fbc8e2afad4165f34a1`. Source `src/shared/adjust_scene_vertical_velocity_com42.s`.
+- `srun_a_adjust_scene_vertical_velocity_3340`: SRUN_A.P [0x3340,0x3376); entries 0x3340; 54 bytes × 1; SHA-256 `09036a48078a42e319258564bac1753d00ce5d625d7cc17d64481d03300efedf`. Source `src/units/srun_a_adjust_scene_vertical_velocity_3340.asm`.
+- `test_record_search_grid_cell_com42`: COM_42.P [0x93A2,0x93C2); entries 0x93A2; 32 bytes × 6; SHA-256 `c39362603d7d8470ae3496f13f9d72c179f73937a39b0d422652bfdb9a8d328d`. Source `src/shared/test_record_search_grid_cell_com42.s`.
+- `select_scene_grid_resource_com42`: COM_42.P [0x84F8,0x851A); entries 0x84F8; 34 bytes × 3; SHA-256 `0a57f676a511e6573a00993acb159478e578b2b7f2586074e5172b294366a5b6`. Source `src/shared/select_scene_grid_resource_com42.s`.
+- `dispatch_scene_motion_com42`: COM_42.P [0x473E,0x476E); entries 0x473E; 48 bytes × 3; SHA-256 `bd83dd4ab17ae2d59037b6f8a9310c2e3b6027837de0af0a7dec0336d3b66bc3`. Source `src/shared/dispatch_scene_motion_com42.s`.
+- `update_scene_scroll_com42`: COM_42.P [0x476E,0x492C); entries 0x476E, 0x479C, 0x47F4, 0x486A, 0x48C4; 446 bytes × 3; SHA-256 `3581359777385ef471d80281557cc65dc1ccdf8aab02c7a48f4fdee713a6818e`. Source `src/shared/update_scene_scroll_com42.s`.
+- `initialize_scene_history_com42`: COM_42.P [0x854A,0x8560), [0x8570,0x85A2); entries 0x854A; 72 bytes × 3; SHA-256 `4de40eb327bf0e05f3aa236e25836249851d8f21e75b8db29b456020962d682b`. Source `src/shared/initialize_scene_history_com42.s`.
+
+All referenced helper bodies, data and previously matched assembly remain separate.
