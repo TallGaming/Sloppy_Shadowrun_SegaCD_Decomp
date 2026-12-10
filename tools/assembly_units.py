@@ -15,6 +15,7 @@ import re
 import shutil
 import subprocess
 from bisect import bisect_left
+from functools import lru_cache
 from pathlib import Path
 
 from .inventory import build_inventory
@@ -314,33 +315,50 @@ def _track_d_manifest_binding(manifest_bytes: bytes, code_map: dict) -> bool:
     """Accept the mapped manifest or an exactly proven append-only extension.
 
     New Track D units must pass the static gate before the census and map can
-    be rebuilt.  The map therefore binds the previous manifest during that
-    gate.  Reconstruct its exact bytes by removing the suffix whose sources
-    were absent from the map.  A changed, removed, reordered or reused old
-    unit cannot pass this hash check.
+    be rebuilt, so the map binds the previous manifest during that gate. The
+    extension may reuse an existing shared source. A previous manifest hash
+    must match an exact prefix of the current canonical manifest; changing,
+    removing or reordering a mapped unit cannot pass that proof.
     """
     expected = code_map.get("inputs", {}).get("reference/manifest.json")
     if sha256_bytes(manifest_bytes) == expected:
         return True
+    return _track_d_append_binding(manifest_bytes, expected)
+
+
+@lru_cache(maxsize=2)
+def _track_d_append_binding(manifest_bytes: bytes, expected: str | None) -> bool:
+    """Hash each possible old prefix in one pass over the serialized units."""
     try:
         current = json.loads(manifest_bytes)
         if (json.dumps(current, indent=2) + "\n").encode("utf-8") != manifest_bytes:
             return False
         units = current["assembly_units"]
-        if not isinstance(units, list):
+        if not isinstance(units, list) or not units or any(not isinstance(unit, dict) for unit in units):
             return False
-        cut = len(units)
-        while cut:
-            item = units[cut - 1]
-            if not isinstance(item, dict) or not isinstance(item.get("authored_source"), str):
-                return False
-            if item["authored_source"] in code_map.get("inputs", {}):
+        marker = "__track_d_assembly_units_prefix_marker__"
+        shell = json.dumps(dict(current, assembly_units=marker), indent=2) + "\n"
+        quoted = json.dumps(marker)
+        if shell.count(quoted) != 1:
+            return False
+        left, right = shell.split(quoted)
+        left, right = left.encode("utf-8"), right.encode("utf-8")
+        if sha256_bytes(left + b"[]" + right) == expected:
+            return True
+        digest = hashlib.sha256(left + b"[\n")
+        for index, unit in enumerate(units):
+            if index:
+                digest.update(b",\n")
+            encoded = "    " + json.dumps(unit, indent=2).replace("\n", "\n    ")
+            digest.update(encoded.encode("utf-8"))
+            if index + 1 == len(units):
                 break
-            cut -= 1
-        if cut == len(units):
-            return False
-        previous = dict(current, assembly_units=units[:cut])
-        return sha256_bytes((json.dumps(previous, indent=2) + "\n").encode("utf-8")) == expected
+            prior = digest.copy()
+            prior.update(b"\n  ]")
+            prior.update(right)
+            if prior.hexdigest() == expected:
+                return True
+        return False
     except (KeyError, TypeError, UnicodeDecodeError, ValueError):
         return False
 

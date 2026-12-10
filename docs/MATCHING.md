@@ -2523,3 +2523,16 @@ Pinned vasm reproduced every enrolled span. The static gate reproduced ISO SHA-2
 - `initialize_scene_history_com42`: COM_42.P [0x854A,0x8560), [0x8570,0x85A2); entries 0x854A; 72 bytes × 3; SHA-256 `4de40eb327bf0e05f3aa236e25836249851d8f21e75b8db29b456020962d682b`. Source `src/shared/initialize_scene_history_com42.s`.
 
 All referenced helper bodies, data and previously matched assembly remain separate.
+
+## Scene direction and grid threshold routines — 2026-12-10 14:12 EST
+
+These 2 routines cover 6 image spans and 376 code bytes. One routine reuses an existing shared source. Each enrolled occurrence has mapped entries, complete CFG, reviewed game-record or scene provenance and byte-identical code. Other occurrences without required evidence remain open. Vendor hits, locked shapes, overlaps and unclassified direct calls were excluded. Supplier attribution and runtime remain unverified.
+
+The static-gate manifest binding accepts an exact append-only extension that reuses a mapped source. It rejects altered, removed or reordered mapped units. The focused binding tests passed.
+
+Pinned vasm reproduced every enrolled span. The static gate reproduced ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt SHA-256 `882f9c351e2f48880280ad81346282c00516eb03008fd54c73c522b1040cc443`. All 6 claims closed MATCH. GPT-6-based Codex was the session worker; exact model ID and effort were not exposed. Claim-to-close elapsed time was 478–478 seconds. All six gates and 211 tests passed.
+
+- `quantize_scene_direction_com42`: COM_11.P [0x3F52,0x3FA0); entries 0x3F52; 78 bytes × 4; SHA-256 `f05de38e1faf61d24169ef9cdfadcd50d878df8e8feeb2eed309c371202225f6`. Source `src/shared/quantize_scene_direction_com42.s`.
+- `test_record_search_cell_threshold_com23`: COM_23.P [0xA808,0xA828); entries 0xA808; 32 bytes × 2; SHA-256 `43d71df7ac0b91283e1d1c42819e02324549ab7e627df1130e8dd621e835ab42`. Source `src/shared/test_record_search_cell_threshold_com23.s`.
+
+All referenced helper bodies, data and previously matched assembly remain separate.

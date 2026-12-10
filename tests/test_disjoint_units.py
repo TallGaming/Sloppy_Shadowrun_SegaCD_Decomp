@@ -191,10 +191,15 @@ class TrackDTests(unittest.TestCase):
         self.assertFalse(assembly_units._track_d_manifest_binding(encode(changed), self.map))
         changed = copy.deepcopy(current)
         changed["assembly_units"][-1]["authored_source"] = current["assembly_units"][0]["authored_source"]
+        self.assertTrue(assembly_units._track_d_manifest_binding(encode(changed), self.map))
+        changed["assembly_units"].append(self.unit())
+        self.assertTrue(assembly_units._track_d_manifest_binding(encode(changed), self.map))
+        changed["assembly_units"][0]["authored_source"] += ".changed"
         self.assertFalse(assembly_units._track_d_manifest_binding(encode(changed), self.map))
         changed = copy.deepcopy(current)
         changed["title"] += " changed"
         self.assertFalse(assembly_units._track_d_manifest_binding(encode(changed), self.map))
+        self.assertFalse(assembly_units._track_d_manifest_binding(json.dumps(current).encode("utf-8"), self.map))
 
     def test_history_uses_code_ranges_and_match_close_uses_primary_entry(self):
         item = {"file": "SRUN_A.P", "offset": "0x5966", "candidate_length": 466, "track_d": self.body}

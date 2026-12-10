@@ -8,16 +8,22 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-Marathon Cycle 8 of 24: Phase 3 added 13 routines, 74 spans and 6486 bytes. Cycles 1–8 added 73 sources, 623 spans and 89914 bytes, including 12 disjoint-range units. The pilot and 6831 assembly units cover 6832 spans and 560404 bytes from 1271 sources. All six gates and 211 tests passed. Static ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt SHA-256 `f0e7ba9d9cb84961d5065ec1c4a2ea517288b5e346bd72a7850b981211b44a94`. Runtime was not run.
+Marathon Cycle 9 of 24: Phase 3 added 2 routines, 6 spans and 376 bytes. Cycles 1–9 added 75 routines in 74 sources, 629 spans and 90290 bytes, including 12 disjoint-range units. The pilot and 6837 assembly units cover 6838 spans and 560780 bytes from 1272 sources. All six gates and 211 tests passed. Static ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt SHA-256 `882f9c351e2f48880280ad81346282c00516eb03008fd54c73c522b1040cc443`. Runtime was not run.
 
-Strict mapped game code is 560290 / 1603072 bytes (34.95%). Cataloged-body overlap is 557594 / 1355508 (41.14%). Unique source coverage is 136024 / 328340 (41.43%).
+Strict mapped game code is 560666 / 1603072 bytes (34.97%). Cataloged-body overlap is 557970 / 1355508 (41.16%). Unique source coverage is 136056 / 328340 (41.44%).
 
-The full queue has 14667 entries and 8280 closed identities, with no active claims. Track D has 423 unreviewed instances and 173 blocked by enrolled envelopes. Candidate counts do not establish game authorship. Continue Phase 3.
+The full queue has 14661 entries and 8286 closed identities, with no active claims. Track D has 423 unreviewed instances and 173 blocked by enrolled envelopes. Candidate counts do not establish game authorship. Continue Phase 3.
 
 ## Verified functions since the pilot
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_11.P +0x3F52 | 78 | [quantize_scene_direction_com42](src/shared/quantize_scene_direction_com42.s) |
+| main 68000 | COM_20.P +0x3F52 | 78 | [quantize_scene_direction_com42](src/shared/quantize_scene_direction_com42.s) |
+| main 68000 | COM_32.P +0x3F52 | 78 | [quantize_scene_direction_com42](src/shared/quantize_scene_direction_com42.s) |
+| main 68000 | COM_34.P +0x3F52 | 78 | [quantize_scene_direction_com42](src/shared/quantize_scene_direction_com42.s) |
+| main 68000 | COM_23.P +0xA808 | 32 | [test_record_search_cell_threshold_com23](src/shared/test_record_search_cell_threshold_com23.s) |
+| main 68000 | COM_24.P +0xA808 | 32 | [test_record_search_cell_threshold_com23](src/shared/test_record_search_cell_threshold_com23.s) |
 | main 68000 | COM_10.P +0x5A94 | 72 | [advance_record_selection_panel](src/shared/advance_record_selection_panel.s) |
 | main 68000 | COM_11.P +0x5A94 | 72 | [advance_record_selection_panel](src/shared/advance_record_selection_panel.s) |
 | main 68000 | COM_12.P +0x5A94 | 72 | [advance_record_selection_panel](src/shared/advance_record_selection_panel.s) |
