@@ -38814,6 +38814,111 @@
       "file": "COM_68.P",
       "start": "0xae4e",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0xafea",
+      "evidence": "src/units/com_70_record_choice_values_aeac.asm",
+      "file": "COM_70.P",
+      "start": "0xaeac",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0xaf80",
+      "evidence": "src/units/com_71_record_choice_values_ae42.asm",
+      "file": "COM_71.P",
+      "start": "0xae42",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0xb03e",
+      "evidence": "src/units/com_72_record_choice_values_af00.asm",
+      "file": "COM_72.P",
+      "start": "0xaf00",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0xb10a",
+      "evidence": "src/units/com_73_record_choice_values_afcc.asm",
+      "file": "COM_73.P",
+      "start": "0xafcc",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x7962",
+      "evidence": "src/units/com_10_record_choice_panel_782e.asm",
+      "file": "COM_10.P",
+      "start": "0x782e",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x7962",
+      "evidence": "src/units/com_11_record_choice_panel_782e.asm",
+      "file": "COM_11.P",
+      "start": "0x782e",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x7962",
+      "evidence": "src/units/com_14_record_choice_panel_782e.asm",
+      "file": "COM_14.P",
+      "start": "0x782e",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x7962",
+      "evidence": "src/units/com_20_record_choice_panel_782e.asm",
+      "file": "COM_20.P",
+      "start": "0x782e",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x7962",
+      "evidence": "src/units/com_21_record_choice_panel_782e.asm",
+      "file": "COM_21.P",
+      "start": "0x782e",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x7962",
+      "evidence": "src/units/com_22_record_choice_panel_782e.asm",
+      "file": "COM_22.P",
+      "start": "0x782e",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x7962",
+      "evidence": "src/units/com_31_record_choice_panel_782e.asm",
+      "file": "COM_31.P",
+      "start": "0x782e",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x7962",
+      "evidence": "src/units/com_32_record_choice_panel_782e.asm",
+      "file": "COM_32.P",
+      "start": "0x782e",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x7962",
+      "evidence": "src/units/com_33_record_choice_panel_782e.asm",
+      "file": "COM_33.P",
+      "start": "0x782e",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x7962",
+      "evidence": "src/units/com_34_record_choice_panel_782e.asm",
+      "file": "COM_34.P",
+      "start": "0x782e",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x7962",
+      "evidence": "src/units/com_35_record_choice_panel_782e.asm",
+      "file": "COM_35.P",
+      "start": "0x782e",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -39377,8 +39482,8 @@
       "files": 44,
       "function_entries": 21479,
       "merged_existing_candidates": 793,
-      "new_queue_candidates": 14996,
-      "skipped_accepted_overlap": 5690
+      "new_queue_candidates": 14981,
+      "skipped_accepted_overlap": 5705
     },
     "indexed_dispatch_sites": [],
     "new_gap_candidates": 9,
@@ -46812,24 +46917,6 @@
     },
     {
       "evidence": [
-        "Ghidra function span [0x782E,0x7962); incoming XREFs=4; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "COM_10.P",
-      "first_instruction": "bsr.w",
-      "ghidra": {
-        "file_end": "0x7962",
-        "function_name": "FUN_00ff782e",
-        "incoming_xref_count": 4,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0x782E",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "Ghidra function span [0x79DC,0x7A0E); incoming XREFs=1; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
       ],
       "file": "COM_10.P",
@@ -53810,24 +53897,6 @@
       },
       "kind": "ghidra_function",
       "offset": "0x77BE",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0x782E,0x7962); incoming XREFs=4; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "COM_11.P",
-      "first_instruction": "bsr.w",
-      "ghidra": {
-        "file_end": "0x7962",
-        "function_name": "FUN_00ff782e",
-        "incoming_xref_count": 4,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0x782E",
       "ownership": "unknown",
       "priority": 60
     },
@@ -74322,24 +74391,6 @@
     },
     {
       "evidence": [
-        "Ghidra function span [0x782E,0x7962); incoming XREFs=4; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "COM_14.P",
-      "first_instruction": "bsr.w",
-      "ghidra": {
-        "file_end": "0x7962",
-        "function_name": "FUN_00ff782e",
-        "incoming_xref_count": 4,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0x782E",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "Ghidra function span [0x79DC,0x7A0E); incoming XREFs=1; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
       ],
       "file": "COM_14.P",
@@ -81428,24 +81479,6 @@
       },
       "kind": "ghidra_function",
       "offset": "0x77BE",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0x782E,0x7962); incoming XREFs=4; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "COM_20.P",
-      "first_instruction": "bsr.w",
-      "ghidra": {
-        "file_end": "0x7962",
-        "function_name": "FUN_00ff782e",
-        "incoming_xref_count": 4,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0x782E",
       "ownership": "unknown",
       "priority": 60
     },
@@ -88571,24 +88604,6 @@
     },
     {
       "evidence": [
-        "Ghidra function span [0x782E,0x7962); incoming XREFs=4; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "COM_21.P",
-      "first_instruction": "bsr.w",
-      "ghidra": {
-        "file_end": "0x7962",
-        "function_name": "FUN_00ff782e",
-        "incoming_xref_count": 4,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0x782E",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "Ghidra function span [0x79DC,0x7A0E); incoming XREFs=1; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
       ],
       "file": "COM_21.P",
@@ -95551,24 +95566,6 @@
       },
       "kind": "ghidra_function",
       "offset": "0x77BE",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0x782E,0x7962); incoming XREFs=4; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "COM_22.P",
-      "first_instruction": "bsr.w",
-      "ghidra": {
-        "file_end": "0x7962",
-        "function_name": "FUN_00ff782e",
-        "incoming_xref_count": 4,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0x782E",
       "ownership": "unknown",
       "priority": 60
     },
@@ -124650,24 +124647,6 @@
     },
     {
       "evidence": [
-        "Ghidra function span [0x782E,0x7962); incoming XREFs=4; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "COM_31.P",
-      "first_instruction": "bsr.w",
-      "ghidra": {
-        "file_end": "0x7962",
-        "function_name": "FUN_00ff782e",
-        "incoming_xref_count": 4,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0x782E",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "Ghidra function span [0x79DC,0x7A0E); incoming XREFs=1; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
       ],
       "file": "COM_31.P",
@@ -131760,24 +131739,6 @@
     },
     {
       "evidence": [
-        "Ghidra function span [0x782E,0x7962); incoming XREFs=4; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "COM_32.P",
-      "first_instruction": "bsr.w",
-      "ghidra": {
-        "file_end": "0x7962",
-        "function_name": "FUN_00ff782e",
-        "incoming_xref_count": 4,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0x782E",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "Ghidra function span [0x79DC,0x7A0E); incoming XREFs=1; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
       ],
       "file": "COM_32.P",
@@ -138855,24 +138816,6 @@
     },
     {
       "evidence": [
-        "Ghidra function span [0x782E,0x7962); incoming XREFs=4; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "COM_33.P",
-      "first_instruction": "bsr.w",
-      "ghidra": {
-        "file_end": "0x7962",
-        "function_name": "FUN_00ff782e",
-        "incoming_xref_count": 4,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0x782E",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "Ghidra function span [0x79DC,0x7A0E); incoming XREFs=1; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
       ],
       "file": "COM_33.P",
@@ -145942,24 +145885,6 @@
       },
       "kind": "ghidra_function",
       "offset": "0x77BE",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0x782E,0x7962); incoming XREFs=4; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "COM_34.P",
-      "first_instruction": "bsr.w",
-      "ghidra": {
-        "file_end": "0x7962",
-        "function_name": "FUN_00ff782e",
-        "incoming_xref_count": 4,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0x782E",
       "ownership": "unknown",
       "priority": 60
     },
@@ -153058,24 +152983,6 @@
       },
       "kind": "ghidra_function",
       "offset": "0x77BE",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0x782E,0x7962); incoming XREFs=4; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "COM_35.P",
-      "first_instruction": "bsr.w",
-      "ghidra": {
-        "file_end": "0x7962",
-        "function_name": "FUN_00ff782e",
-        "incoming_xref_count": 4,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0x782E",
       "ownership": "unknown",
       "priority": 60
     },
@@ -292821,24 +292728,6 @@
     },
     {
       "evidence": [
-        "Ghidra function span [0xAEAC,0xAFEA); incoming XREFs=2; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "COM_70.P",
-      "first_instruction": "andi.w",
-      "ghidra": {
-        "file_end": "0xAFEA",
-        "function_name": "FUN_00ffaeac",
-        "incoming_xref_count": 2,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0xAEAC",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "Ghidra function span [0xB006,0xB018); incoming XREFs=2; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
       ],
       "file": "COM_70.P",
@@ -299812,24 +299701,6 @@
     },
     {
       "evidence": [
-        "Ghidra function span [0xAE42,0xAF80); incoming XREFs=2; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "COM_71.P",
-      "first_instruction": "andi.w",
-      "ghidra": {
-        "file_end": "0xAF80",
-        "function_name": "FUN_00ffae42",
-        "incoming_xref_count": 2,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0xAE42",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "Ghidra function span [0xAF9C,0xAFAE); incoming XREFs=2; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
       ],
       "file": "COM_71.P",
@@ -306684,24 +306555,6 @@
       },
       "kind": "ghidra_function",
       "offset": "0xAE90",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0xAF00,0xB03E); incoming XREFs=2; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "COM_72.P",
-      "first_instruction": "andi.w",
-      "ghidra": {
-        "file_end": "0xB03E",
-        "function_name": "FUN_00ffaf00",
-        "incoming_xref_count": 2,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0xAF00",
       "ownership": "unknown",
       "priority": 60
     },
@@ -313741,24 +313594,6 @@
       },
       "kind": "ghidra_function",
       "offset": "0xAF84",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0xAFCC,0xB10A); incoming XREFs=2; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "COM_73.P",
-      "first_instruction": "andi.w",
-      "ghidra": {
-        "file_end": "0xB10A",
-        "function_name": "FUN_00ffafcc",
-        "incoming_xref_count": 2,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0xAFCC",
       "ownership": "unknown",
       "priority": 60
     },
