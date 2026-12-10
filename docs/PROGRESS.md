@@ -1,3 +1,3 @@
-State: 5629 matched spans / 440646 bytes; strict mapped game code 1603072 bytes.
+State: 5649 matched spans / 442286 bytes; strict mapped game code 1603072 bytes.
 Evidence: Six gates and 194 tests passed; 1281 callback targets have possible proven edges. Runtime was not run.
-Next: Audit large unique game routines and unmapped callers. Preserve protected families and both vendor modules.
+Next: Audit medium unique game routines and unmapped callers. Preserve protected families and both vendor modules.
