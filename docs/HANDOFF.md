@@ -2,11 +2,11 @@
 
 Assembly Matching + Integrated Code Mapping is active in this authoritative checkout. Use config/local.paths.json for read-only reference inputs. Preserve MSCDM.BIN, MSCDS.BIN, transfer_vdp_data, the blocked COM_50 and COM_42 renderer families, locked COM_10 families, preserved frame-transfer variants, and generic allocators and mailboxes.
 
-The pilot and 5902 assembly units cover 5903 spans / 462,002 bytes using 1044 sources. The latest cycle added 20 game routines across 27 spans / 974 bytes. See [matching evidence](MATCHING.md).
+The pilot and 5954 assembly units cover 5955 spans / 462,974 bytes using 1064 sources. The latest cycle added 20 game routines across 52 spans / 972 bytes. See [matching evidence](MATCHING.md).
 
-The static gate reproduced the 190,429,184-byte ISO, SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 f27c4e5e98231cded98c2786411d41465584bf1d30e2ea00685947fca011cc61. Runtime was not run. All six requested gates passed, including 194 tests. The full-rebuilt queue has 15,596 entries, 7,352 closed identities and no active claims.
+The static gate reproduced the 190,429,184-byte ISO, SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 04194d9cbceb45410492e2c1c232b9beb9bc211f0941c406bc45dae3dcf0e3bd. Runtime was not run. All six requested gates passed, including 194 tests. The full-rebuilt queue has 15,544 entries, 7,404 closed identities and no active claims.
 
-The strict game-code map covers 1,603,072 bytes. The 461,888 matched code bytes are 28.81% of that mapped code. The resolver binds 1,318 possible edges to 1,281 verified callback targets, rejects 83 candidate edges and leaves all 43 scheduler writer sets unresolved. Provenance is in each image's `record_callback_resolution`.
+The strict game-code map covers 1,603,072 bytes. The 462,860 matched code bytes are 28.87% of that mapped code. The resolver binds 1,318 possible edges to 1,281 verified callback targets, rejects 83 candidate edges and leaves all 43 scheduler writer sets unresolved. Provenance is in each image's `record_callback_resolution`.
 
 The queue supports atomic JSON batch claims and closures; see [workflow](WORKFLOW.md). MATCH closure validates the current manifest and static receipt before the derived queue is rebuilt. Record and resource bounds remain unproven. The display-frame transfer helper and its COM_50 variant remain preserved. COM_42/43/44/53/54/74 [0x6170,0x61EA) is also a protected renderer-family variant.
 
@@ -16,7 +16,7 @@ The configured Python is 3.12.16; the pinned headless BlastEm build requires 3.1
 
 ## Marathon continuation
 
-Prompt #24: cycle 26 of 36 is recorded by this checkpoint. The starting commit was `757e484`. Continue in Phase 5 with cycle 27 after this commit. Do not push.
+Prompt #24: cycle 27 of 36 is recorded by this checkpoint. The starting commit was `757e484`. Continue in Phase 5 with cycle 28 after this commit. Do not push.
 
 ## Next priorities
 
