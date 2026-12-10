@@ -8,18 +8,71 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-Marathon Cycle 1 of 16, Phase 1: 2 sources, 56 spans and 4080 bytes. The pilot and 6893 assembly units cover 6894 spans and 564860 bytes from 1274 sources.
+Marathon Cycle 2 of 16, Phase 1: 10 routines in 9 new sources, 51 spans and 3750 bytes. The pilot and 6944 assembly units cover 6945 spans and 568610 bytes from 1283 sources.
 
-Strict mapped game code is 564746 / 1603072 bytes (35.23%). Cataloged-body overlap is 562050 / 1355508 (41.46%). Unique source coverage is 136200 / 328340 (41.48%).
+Cycles 1–2 added 12 routines, 11 new sources, 107 spans and 7830 bytes.
 
-The full queue has 14605 entries and 8342 closed identities, with no active claims. Track D has 423 unreviewed instances and 173 blocked by enrolled envelopes.
+Strict mapped game code is 568496 / 1603072 bytes (35.46%). Cataloged-body overlap is 565800 / 1355508 (41.74%). Unique source coverage is 136752 / 328340 (41.65%).
 
-All six gates and 211 tests passed. Static ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt SHA-256 `9fcbf3533698c9ed734bea8f16d73b613bb0836a739312d19003dca2a2bbf5ab`. Runtime was not run.
+The full queue has 14554 entries and 8393 closed identities, with no active claims. Track D has 423 unreviewed instances and 173 blocked by enrolled envelopes.
+
+All six gates and 211 tests passed. Static ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt SHA-256 `6063b881a1f668a575f37277104a625cfe140cc48b936acf969bbe4dab8b3a4b`. Runtime was not run.
 
 ## Verified functions since the pilot
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_10.P +0x3F52 | 78 | [quantize_scene_direction_com42](src/shared/quantize_scene_direction_com42.s) |
+| main 68000 | COM_12.P +0x3F52 | 78 | [quantize_scene_direction_com42](src/shared/quantize_scene_direction_com42.s) |
+| main 68000 | COM_14.P +0x3F52 | 78 | [quantize_scene_direction_com42](src/shared/quantize_scene_direction_com42.s) |
+| main 68000 | COM_21.P +0x3F52 | 78 | [quantize_scene_direction_com42](src/shared/quantize_scene_direction_com42.s) |
+| main 68000 | COM_22.P +0x3F52 | 78 | [quantize_scene_direction_com42](src/shared/quantize_scene_direction_com42.s) |
+| main 68000 | COM_23.P +0x33CE | 78 | [quantize_scene_direction_com42](src/shared/quantize_scene_direction_com42.s) |
+| main 68000 | COM_24.P +0x33CE | 78 | [quantize_scene_direction_com42](src/shared/quantize_scene_direction_com42.s) |
+| main 68000 | COM_30.P +0x3F52 | 78 | [quantize_scene_direction_com42](src/shared/quantize_scene_direction_com42.s) |
+| main 68000 | COM_31.P +0x3F52 | 78 | [quantize_scene_direction_com42](src/shared/quantize_scene_direction_com42.s) |
+| main 68000 | COM_33.P +0x3F52 | 78 | [quantize_scene_direction_com42](src/shared/quantize_scene_direction_com42.s) |
+| main 68000 | COM_35.P +0x3F52 | 78 | [quantize_scene_direction_com42](src/shared/quantize_scene_direction_com42.s) |
+| main 68000 | COM_40.P +0x3F52 | 78 | [quantize_scene_direction_com42](src/shared/quantize_scene_direction_com42.s) |
+| main 68000 | COM_41.P +0x3F52 | 78 | [quantize_scene_direction_com42](src/shared/quantize_scene_direction_com42.s) |
+| main 68000 | COM_50.P +0x3FA2 | 78 | [quantize_scene_direction_com42](src/shared/quantize_scene_direction_com42.s) |
+| main 68000 | COM_51.P +0x3F52 | 78 | [quantize_scene_direction_com42](src/shared/quantize_scene_direction_com42.s) |
+| main 68000 | COM_52.P +0x3F52 | 78 | [quantize_scene_direction_com42](src/shared/quantize_scene_direction_com42.s) |
+| main 68000 | COM_60.P +0x3F52 | 78 | [quantize_scene_direction_com42](src/shared/quantize_scene_direction_com42.s) |
+| main 68000 | COM_61.P +0x3F52 | 78 | [quantize_scene_direction_com42](src/shared/quantize_scene_direction_com42.s) |
+| main 68000 | COM_62.P +0x3F52 | 78 | [quantize_scene_direction_com42](src/shared/quantize_scene_direction_com42.s) |
+| main 68000 | COM_63.P +0x3F52 | 78 | [quantize_scene_direction_com42](src/shared/quantize_scene_direction_com42.s) |
+| main 68000 | COM_64.P +0x3F52 | 78 | [quantize_scene_direction_com42](src/shared/quantize_scene_direction_com42.s) |
+| main 68000 | COM_65.P +0x3F52 | 78 | [quantize_scene_direction_com42](src/shared/quantize_scene_direction_com42.s) |
+| main 68000 | COM_66.P +0x3F52 | 78 | [quantize_scene_direction_com42](src/shared/quantize_scene_direction_com42.s) |
+| main 68000 | COM_67.P +0x3F52 | 78 | [quantize_scene_direction_com42](src/shared/quantize_scene_direction_com42.s) |
+| main 68000 | COM_68.P +0x417C | 78 | [quantize_scene_direction_com42](src/shared/quantize_scene_direction_com42.s) |
+| main 68000 | COM_70.P +0x3F52 | 78 | [quantize_scene_direction_com42](src/shared/quantize_scene_direction_com42.s) |
+| main 68000 | COM_71.P +0x3F52 | 78 | [quantize_scene_direction_com42](src/shared/quantize_scene_direction_com42.s) |
+| main 68000 | COM_72.P +0x3F52 | 78 | [quantize_scene_direction_com42](src/shared/quantize_scene_direction_com42.s) |
+| main 68000 | COM_73.P +0x3F52 | 78 | [quantize_scene_direction_com42](src/shared/quantize_scene_direction_com42.s) |
+| main 68000 | COM_20.P +0x43AC | 72 | [initialize_action_record_from_template](src/shared/initialize_action_record_from_template.s) |
+| main 68000 | COM_22.P +0x43AC | 72 | [initialize_action_record_from_template](src/shared/initialize_action_record_from_template.s) |
+| main 68000 | COM_30.P +0x43AC | 72 | [initialize_action_record_from_template](src/shared/initialize_action_record_from_template.s) |
+| main 68000 | COM_32.P +0x43AC | 72 | [initialize_action_record_from_template](src/shared/initialize_action_record_from_template.s) |
+| main 68000 | COM_34.P +0x43AC | 72 | [initialize_action_record_from_template](src/shared/initialize_action_record_from_template.s) |
+| main 68000 | COM_35.P +0x43AC | 72 | [initialize_action_record_from_template](src/shared/initialize_action_record_from_template.s) |
+| main 68000 | COM_40.P +0x43AC | 72 | [initialize_action_record_from_template](src/shared/initialize_action_record_from_template.s) |
+| main 68000 | COM_41.P +0x43AC | 72 | [initialize_action_record_from_template](src/shared/initialize_action_record_from_template.s) |
+| main 68000 | COM_61.P +0x43AC | 72 | [initialize_action_record_from_template](src/shared/initialize_action_record_from_template.s) |
+| main 68000 | COM_65.P +0x43AC | 72 | [initialize_action_record_from_template](src/shared/initialize_action_record_from_template.s) |
+| main 68000 | COM_67.P +0x43AC | 72 | [initialize_action_record_from_template](src/shared/initialize_action_record_from_template.s) |
+| main 68000 | COM_70.P +0x43AC | 72 | [initialize_action_record_from_template](src/shared/initialize_action_record_from_template.s) |
+| main 68000 | COM_72.P +0x43AC | 72 | [initialize_action_record_from_template](src/shared/initialize_action_record_from_template.s) |
+| main 68000 | COM_73.P +0x43AC | 72 | [initialize_action_record_from_template](src/shared/initialize_action_record_from_template.s) |
+| main 68000 | COM_68.P +0x626E | 98 | [com_68_prepare_action_display_626e](src/units/com_68_prepare_action_display_626e.asm) |
+| main 68000 | COM_11.P +0x57A4 | 56 | [com_11_dispatch_selected_record_mode_57a4](src/units/com_11_dispatch_selected_record_mode_57a4.asm) |
+| main 68000 | COM_14.P +0x57A4 | 56 | [com_14_dispatch_selected_record_mode_57a4](src/units/com_14_dispatch_selected_record_mode_57a4.asm) |
+| main 68000 | COM_20.P +0x57A4 | 56 | [com_20_dispatch_selected_record_mode_57a4](src/units/com_20_dispatch_selected_record_mode_57a4.asm) |
+| main 68000 | COM_32.P +0x57A4 | 56 | [com_32_dispatch_selected_record_mode_57a4](src/units/com_32_dispatch_selected_record_mode_57a4.asm) |
+| main 68000 | COM_34.P +0x57A4 | 56 | [com_34_dispatch_selected_record_mode_57a4](src/units/com_34_dispatch_selected_record_mode_57a4.asm) |
+| main 68000 | COM_68.P +0x29CC | 52 | [com_68_start_panel_record_29cc](src/units/com_68_start_panel_record_29cc.asm) |
+| main 68000 | COM_68.P +0x14B0 | 50 | [com_68_start_action_record_14b0](src/units/com_68_start_action_record_14b0.asm) |
 | main 68000 | COM_10.P +0x1EFA | 80 | [fill_scene_grid_from_descriptor](src/shared/fill_scene_grid_from_descriptor.s) |
 | main 68000 | COM_11.P +0x1EFA | 80 | [fill_scene_grid_from_descriptor](src/shared/fill_scene_grid_from_descriptor.s) |
 | main 68000 | COM_12.P +0x1EFA | 80 | [fill_scene_grid_from_descriptor](src/shared/fill_scene_grid_from_descriptor.s) |
