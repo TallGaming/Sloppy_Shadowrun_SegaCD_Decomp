@@ -8,11 +8,11 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-Track C2 cycle 13 added 5 unique routines, 5 spans and 508 bytes. The pilot and 8061 assembly units cover 8062 spans and 666720 bytes from 1443 sources.
+Track C2 cycle 14 added 4 unique routines, 4 spans and 1286 bytes. The pilot and 8065 assembly units cover 8066 spans and 668006 bytes from 1447 sources.
 
-Strict mapped game code is 666606 / 1603072 bytes (41.58%). Cataloged-body overlap is 576870 / 1355508 (42.56%). Unique source coverage is 152286 / 328340 (46.38%).
+Strict mapped game code is 667892 / 1603072 bytes (41.66%). Cataloged-body overlap is 576870 / 1355508 (42.56%). Unique source coverage is 153572 / 328340 (46.77%).
 
-The full queue has 14616 entries and 9510 closed identities, with no active claims. It includes 541 Track C2 callback candidates. Ownership remains open.
+The full queue has 14612 entries and 9514 closed identities, with no active claims. It includes 537 Track C2 callback candidates. Ownership remains open.
 
 The Track E diagnostic did not reach a COM request. The static ISO matches. All six gates and 227 tests passed.
 
@@ -20,6 +20,10 @@ The Track E diagnostic did not reach a COM request. The static ISO matches. All 
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | SRUN_X.P +0x3FF4 | 512 | [srun_x_process_script_stream_task_3ff4](src/units/srun_x_process_script_stream_task_3ff4.asm) |
+| main 68000 | SRUN_X.P +0x1FA0 | 384 | [srun_x_process_script_option_input_1fa0](src/units/srun_x_process_script_option_input_1fa0.asm) |
+| main 68000 | SRUN_A.P +0x8B0A | 234 | [srun_a_copy_selected_record_to_word_ram_8b0a](src/units/srun_a_copy_selected_record_to_word_ram_8b0a.asm) |
+| main 68000 | SRUN_M.PRG +0x683A | 156 | [srun_m_process_record_group_input_684a](src/units/srun_m_process_record_group_input_684a.asm) |
 | main 68000 | SRUN_A.P +0x67A2 | 118 | [srun_a_process_selection_state_task_67a2](src/units/srun_a_process_selection_state_task_67a2.asm) |
 | main 68000 | SRUN_M.PRG +0x6E40 | 112 | [srun_m_process_linked_selection_input_6e40](src/units/srun_m_process_linked_selection_input_6e40.asm) |
 | main 68000 | COM_68.P +0xA0E0 | 100 | [com_68_process_linked_record_display_task_a0e0](src/units/com_68_process_linked_record_display_task_a0e0.asm) |
