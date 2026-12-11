@@ -23,6 +23,12 @@ Seven BTL_11.D vector bodies match 1458 bytes in seven spans. The COM_11 boot re
 | 0x1072–0x1218 | 422 | `src/units/btl_11_apply_grid_camera_motion_1072.asm` |
 
 The static ISO gate receipt SHA-256 is `33c0f7e78efd8e05129fec9db8d70b5080ca68a50ac90812e66c0e19c51c4840`.
+## Track C2 selected-record callback cycle
+
+`COM_23.P` and `COM_24.P` `[0x6BFC,0x6D20)` use the same 292-byte source `src/shared/count_selected_record_action_values_com23.s`. Their mapped callback producers are called by the matched selected-record action sequence. The complete CFGs, byte copies and all raw direct-call encodings were checked; no unclassified calls, vendor matches or protected VDP/renderer signatures were found. The callback was not runtime traced.
+
+The canonical body SHA-256 is `8996b508ff25e544a6f9fb598e5f024ba9d5ced3fee9f20782c22f08d33637e1`. The static ISO gate receipt SHA-256 is `3c9e9fb52825d1069a6c055530d27f2887563a3079025f8864c119f40ed4a065`.
+
 ## Current handoff checkpoint — 2026-12-01
 
 217 matches, 19,480 bytes; current static receipt SHA-256 `2766d3570e519bf10d041f085ac49387c0f4842108e361bdc3d4fc38d30149d7`. Current-session exact ranges are listed below. The dated sections retain historical acceptance counts and receipts. Ownership inferred; runtime unobserved.

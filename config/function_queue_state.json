@@ -63057,6 +63057,37 @@
       "toolchain": "pinned vasm m68000 -Fbin -no-opt",
       "worker_authorization": "User authorized this local batch"
     },
+    "COM_23.P:[0x6BFC,extent-pending)": {
+      "approach": "Handwritten 68000 assembly, canonical byte comparison, and static ISO gate",
+      "at": "2026-12-11T16:28:22-05:00",
+      "attempt_id": "20261211-c2-cycle02-com_23-6bfc-codex-01",
+      "baseline_receipt_sha256": "33c0f7e78efd8e05129fec9db8d70b5080ca68a50ac90812e66c0e19c51c4840",
+      "canonical_target_sha256": "8996b508ff25e544a6f9fb598e5f024ba9d5ced3fee9f20782c22f08d33637e1",
+      "claimed_at": "2026-12-11T16:16:54-05:00",
+      "dedup_key": "3464c73b2dcb9e61b6af9690e37f58cdb0b0ba92165ba25110d78b393e8adb12",
+      "event": "CLOSE",
+      "evidence": "Mapped selected-record callback registration and gameplay caller; complete CFG; no vendor, protected-family, overlap or unclassified direct-call hits; pinned vasm bytes and static ISO match.",
+      "evidence_digest": "2855417ed7192f3e3fb03e4c0a60c1875ce035a8e2849a0b1d49ab1c38acb9a3",
+      "function_id": "COM_23.P:[0x6BFC,extent-pending)",
+      "hypothesis": "Mapped selected-record gameplay callback matches the shared source",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session-configured",
+        "model": "GPT-6 Codex"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "3c9e9fb52825d1069a6c055530d27f2887563a3079025f8864c119f40ed4a065",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized the unattended matching run"
+    },
     "COM_23.P:[0x6D20,extent-pending)": {
       "approach": "Verify complete CFG, all exact copies, mapped callers and blockers; compare pinned vasm and static disc",
       "at": "2026-12-10T06:43:50-05:00",
@@ -69110,6 +69141,37 @@
       },
       "toolchain": "pinned vasm m68000 -Fbin -no-opt",
       "worker_authorization": "User authorized this local batch"
+    },
+    "COM_24.P:[0x6BFC,extent-pending)": {
+      "approach": "Handwritten 68000 assembly, canonical byte comparison, and static ISO gate",
+      "at": "2026-12-11T16:28:22-05:00",
+      "attempt_id": "20261211-c2-cycle02-com_24-6bfc-codex-01",
+      "baseline_receipt_sha256": "33c0f7e78efd8e05129fec9db8d70b5080ca68a50ac90812e66c0e19c51c4840",
+      "canonical_target_sha256": "8996b508ff25e544a6f9fb598e5f024ba9d5ced3fee9f20782c22f08d33637e1",
+      "claimed_at": "2026-12-11T16:16:55-05:00",
+      "dedup_key": "cc7724f75c1682c44ebf086f52ea231ee14e4227560498c9b5f6aa93ec5df034",
+      "event": "CLOSE",
+      "evidence": "Mapped selected-record callback registration and gameplay caller; complete CFG; no vendor, protected-family, overlap or unclassified direct-call hits; pinned vasm bytes and static ISO match.",
+      "evidence_digest": "2855417ed7192f3e3fb03e4c0a60c1875ce035a8e2849a0b1d49ab1c38acb9a3",
+      "function_id": "COM_24.P:[0x6BFC,extent-pending)",
+      "hypothesis": "Mapped selected-record gameplay callback matches the shared source",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session-configured",
+        "model": "GPT-6 Codex"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "3c9e9fb52825d1069a6c055530d27f2887563a3079025f8864c119f40ed4a065",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized the unattended matching run"
     },
     "COM_24.P:[0x6D20,extent-pending)": {
       "approach": "Verify complete CFG, all exact copies, mapped callers and blockers; compare pinned vasm and static disc",

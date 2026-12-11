@@ -8,11 +8,11 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-Track E cycle 1 added 7 battle-grid routines, 7 spans and 1458 bytes. The pilot and 8391 assembly units cover 8392 spans and 696168 bytes from 1519 sources.
+Track E cycle 1 added 7 battle-grid routines, 7 spans and 1458 bytes. Track C2 cycle 2 added one shared callback in two spans and 584 bytes. The pilot and 8393 assembly units cover 8394 spans and 696752 bytes from 1520 sources.
 
-Strict mapped game code is 694700 / 1603072 bytes (43.34%). Cataloged-body overlap is 583568 / 1355508 (43.05%). Unique source coverage is 159640 / 328340 (48.62%). The historical game-code denominator excludes BTL images.
+Strict mapped game code is 695284 / 1603072 bytes (43.37%). Cataloged-body overlap is 584152 / 1355508 (43.09%). Unique source coverage is 159932 / 328340 (48.71%). The historical game-code denominator excludes BTL images.
 
-The full queue has 14294 entries and 9840 closed identities, with no active claims. It includes 301 Track C2 callbacks and 2 remaining conditional BTL_11 vector candidates. Ownership remains open.
+The full queue has 14292 entries and 9842 closed identities, with no active claims. It includes 299 Track C2 callbacks and 2 remaining conditional BTL_11 vector candidates. Ownership remains open.
 
 The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BTL header copy with zero dropped events. Track E records 10 conditional cross-file edges and 1600 bytes of vector CFGs. See [handoff](docs/HANDOFF.md) for the receipt and limits.
 
@@ -20,6 +20,8 @@ The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BT
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_23.P +0x6BFC | 292 | [count_selected_record_action_values_com23](src/shared/count_selected_record_action_values_com23.s) |
+| main 68000 | COM_24.P +0x6BFC | 292 | [count_selected_record_action_values_com23](src/shared/count_selected_record_action_values_com23.s) |
 | main 68000 | BTL_11.D +0x08B8 | 20 | [prepare_alternate_grid_search](src/units/btl_11_prepare_alternate_grid_search_08b8.asm) |
 | main 68000 | BTL_11.D +0x0B20 | 188 | [compute_actor_grid_window](src/units/btl_11_compute_actor_grid_window_0b20.asm) |
 | main 68000 | BTL_11.D +0x0BDC | 468 | [build_actor_range_overlay](src/units/btl_11_build_actor_range_overlay_0bdc.asm) |

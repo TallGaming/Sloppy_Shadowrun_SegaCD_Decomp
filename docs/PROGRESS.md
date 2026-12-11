@@ -1,3 +1,3 @@
-State: 8392 matched spans / 696168 bytes; 301 Track C2 callbacks remain queued.
-Evidence: Seven BTL_11 vector bodies match; the static ISO and zero-drop COM_11 boot trace pass.
-Next: Review the two remaining BTL roots and continue with caller-backed Track C2 callbacks.
+State: 8394 matched spans / 696752 bytes; 299 Track C2 callbacks remain queued.
+Evidence: Seven BTL vectors and a shared selected-record callback match; the static ISO and boot trace pass.
+Next: Audit caller-backed scene routines and the remaining Track C2 callbacks.
