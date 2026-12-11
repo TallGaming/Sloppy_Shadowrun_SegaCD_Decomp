@@ -2733,7 +2733,7 @@ The 3 named routines cover 8 callback spans and 2872 bytes. Each copy has hash-b
 - `process_scene_record_state_task_com53`: COM_53.P +0xA29A; 374 bytes in 3 copies. Source [assembly](../src/shared/process_scene_record_state_task_com53.s).
 - `process_record_option_display_task_com23`: COM_23.P +0x824A; 314 bytes in 2 copies. Source [assembly](../src/shared/process_record_option_display_task_com23.s).
 
-## Track C2 shared callback cycle 5 â€” 2026-12-11
+## Track C2 shared callback cycle 5 - 2026-12-11
 
 The 3 named routines cover 73 callback spans and 4306 bytes. Each copy has hash-bound record-callback evidence and a complete decoded CFG. The 46-image audit found no protected vendor hit, manifest overlap or unclassified direct call to an enrolled entry. Matched display-row and record-resource setup paths support game ownership. Protected helpers and data remain separate. Pinned vasm matched every source. The static ISO gate passed; runtime was not run. All six gates and 227 tests passed.
 
@@ -2741,9 +2741,24 @@ The 3 named routines cover 73 callback spans and 4306 bytes. Each copy has hash-
 - `process_record_slot_resource_task_com10`: COM_10.P +0x3338; 60 bytes in 30 copies. Source [assembly](../src/shared/process_record_slot_resource_task_com10.s).
 - `process_record_slot_resource_task_com42`: COM_42.P +0x3FFE; 60 bytes in 6 copies. Source [assembly](../src/shared/process_record_slot_resource_task_com42.s).
 
-## Track C2 shared callback cycle 6 â€” 2026-12-11
+## Track C2 shared callback cycle 6 - 2026-12-11
 
 The 2 named routines cover 36 callback spans and 2880 bytes. Each copy has hash-bound record-callback evidence and a complete decoded CFG. The 46-image audit found no protected vendor hit, manifest overlap or unclassified direct call to an enrolled entry. Matched record-panel tasks and menu state paths support game ownership. Protected helpers and data remain separate. Pinned vasm matched every source. The static ISO gate passed; runtime was not run. All six gates and 227 tests passed.
 
 - `process_record_panel_word_cycle_task_com10`: COM_10.P +0x707C; 80 bytes in 30 copies. Source [assembly](../src/shared/process_record_panel_word_cycle_task_com10.s).
 - `process_record_panel_word_cycle_task_com42`: COM_42.P +0x78B4; 80 bytes in 6 copies. Source [assembly](../src/shared/process_record_panel_word_cycle_task_com42.s).
+
+## Track C2 unique callback cycle 7 - 2026-12-11
+
+The 10 named routines cover 10 callback spans and 2496 bytes. Each copy has hash-bound record-callback evidence and a complete decoded CFG. The 46-image audit found no protected vendor hit, manifest overlap or unclassified direct call to an enrolled entry. Matched record, grid, script and continuation paths support game ownership. The COM_34 callback uses two code ranges and preserves a 104-byte gap. Protected helpers and data remain separate. Pinned vasm matched every source. The static ISO gate passed; runtime was not run. All six gates and 227 tests passed.
+
+- `com_50_process_record_value_display_task_62e4`: COM_50.P +0x62E4; 430 bytes in 1 copies. Source [assembly](../src/units/com_50_process_record_value_display_task_62e4.asm).
+- `com_68_process_record_value_display_task_6594`: COM_68.P +0x6594; 420 bytes in 1 copies. Source [assembly](../src/units/com_68_process_record_value_display_task_6594.asm).
+- `srun_a_process_script_record_state_a3a6`: SRUN_A.P +0xA3A6; 334 bytes in 1 copies. Source [assembly](../src/units/srun_a_process_script_record_state_a3a6.asm).
+- `com_50_process_record_grid_display_task_a0d8`: COM_50.P +0xA0D8; 200 bytes in 1 copies. Source [assembly](../src/units/com_50_process_record_grid_display_task_a0d8.asm).
+- `com_50_process_record_grid_display_task_a1d2`: COM_50.P +0xA1D2; 200 bytes in 1 copies. Source [assembly](../src/units/com_50_process_record_grid_display_task_a1d2.asm).
+- `com_50_process_selected_value_display_task_558c`: COM_50.P +0x558C; 196 bytes in 1 copies. Source [assembly](../src/units/com_50_process_selected_value_display_task_558c.asm).
+- `com_68_process_selected_value_display_task_5842`: COM_68.P +0x5842; 196 bytes in 1 copies. Source [assembly](../src/units/com_68_process_selected_value_display_task_5842.asm).
+- `srun_m_process_selection_record_input_4e36`: SRUN_M.PRG +0x4E36; 194 bytes in 1 copies. Source [assembly](../src/units/srun_m_process_selection_record_input_4e36.asm).
+- `com_50_process_selected_record_effect_task_8f2c`: COM_50.P +0x8F2C; 184 bytes in 1 copies. Source [assembly](../src/units/com_50_process_selected_record_effect_task_8f2c.asm).
+- `com_34_process_record_continuation_task_a598`: COM_34.P +0xA598; 142 bytes in 1 copies. Source [assembly](../src/units/com_34_process_record_continuation_task_a598.asm).
