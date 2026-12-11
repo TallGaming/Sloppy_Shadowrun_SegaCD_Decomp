@@ -2808,3 +2808,14 @@ The 15 named routines cover 15 callback spans and 1026 bytes. Each copy has hash
 - `com_33_process_flagged_record_task_a512`: COM_33.P +0xA512; 34 bytes in 1 copies. Source [assembly](../src/units/com_33_process_flagged_record_task_a512.asm).
 - `com_68_process_record_display_blink_task_14e2`: COM_68.P +0x14E2; 32 bytes in 1 copies. Source [assembly](../src/units/com_68_process_record_display_blink_task_14e2.asm).
 - `com_50_process_record_display_blink_task_14a4`: COM_50.P +0x14A4; 32 bytes in 1 copies. Source [assembly](../src/units/com_50_process_record_display_blink_task_14a4.asm).
+
+## Track C2 callback cycle 11 - 2026-12-11
+
+The 6 named routines cover 8 callback spans and 1248 bytes. Each copy has hash-bound record-callback evidence and a complete decoded CFG. The 46-image audit found no protected vendor hit, manifest overlap or unclassified direct call to an enrolled entry. Matched scene-grid, selection and record-option paths support game ownership. Protected helpers and data remain separate. Pinned vasm matched every source. The static ISO gate passed; runtime was not run. All six gates and 227 tests passed.
+
+- `process_scene_record_action_trigger_com23_7d16`: COM_23.P +0x7D16; 54 bytes in 2 copies. Source [assembly](../src/shared/process_scene_record_action_trigger_com23_7d16.s).
+- `process_scene_grid_target_task_com23_9acc`: COM_23.P +0x9ACC; 30 bytes in 2 copies. Source [assembly](../src/shared/process_scene_grid_target_task_com23_9acc.s).
+- `com_50_run_record_panel_interaction_task_50a2`: COM_50.P +0x50A2; 388 bytes in 1 copies. Source [assembly](../src/units/com_50_run_record_panel_interaction_task_50a2.asm).
+- `com_68_run_record_panel_interaction_task_5360`: COM_68.P +0x5360; 380 bytes in 1 copies. Source [assembly](../src/units/com_68_run_record_panel_interaction_task_5360.asm).
+- `srun_a_process_compact_selection_task_651a`: SRUN_A.P +0x651A; 184 bytes in 1 copies. Source [assembly](../src/units/srun_a_process_compact_selection_task_651a.asm).
+- `srun_a_process_selected_record_summary_63c0`: SRUN_A.P +0x63C0; 128 bytes in 1 copies. Source [assembly](../src/units/srun_a_process_selected_record_summary_63c0.asm).
