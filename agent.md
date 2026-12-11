@@ -8,11 +8,11 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-Track C2 cycle 7 added 10 unique routines, 10 spans and 2496 bytes. The pilot and 7979 assembly units cover 7980 spans and 660770 bytes from 1387 sources.
+Track C2 cycle 8 added 2 shared routines, 6 spans and 456 bytes. The pilot and 7985 assembly units cover 7986 spans and 661226 bytes from 1389 sources.
 
-Strict mapped game code is 660656 / 1603072 bytes (41.21%). Cataloged-body overlap is 576870 / 1355508 (42.56%). Unique source coverage is 147584 / 328340 (44.95%).
+Strict mapped game code is 661112 / 1603072 bytes (41.24%). Cataloged-body overlap is 576870 / 1355508 (42.56%). Unique source coverage is 147736 / 328340 (44.99%).
 
-The full queue has 14698 entries and 9428 closed identities, with no active claims. It includes 623 Track C2 callback candidates. Ownership remains open.
+The full queue has 14692 entries and 9434 closed identities, with no active claims. It includes 617 Track C2 callback candidates. Ownership remains open.
 
 The Track E diagnostic did not reach a COM request. The static ISO matches. All six gates and 227 tests passed.
 
@@ -20,6 +20,12 @@ The Track E diagnostic did not reach a COM request. The static ISO matches. All 
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_42.P +0x9304 | 76 | [process_target_record_action_task_com42](src/shared/process_target_record_action_task_com42.s) |
+| main 68000 | COM_43.P +0x9304 | 76 | [process_target_record_action_task_com42](src/shared/process_target_record_action_task_com42.s) |
+| main 68000 | COM_44.P +0x9304 | 76 | [process_target_record_action_task_com42](src/shared/process_target_record_action_task_com42.s) |
+| main 68000 | COM_53.P +0x946C | 76 | [process_target_record_action_task_com53](src/shared/process_target_record_action_task_com53.s) |
+| main 68000 | COM_54.P +0x946C | 76 | [process_target_record_action_task_com53](src/shared/process_target_record_action_task_com53.s) |
+| main 68000 | COM_74.P +0x946C | 76 | [process_target_record_action_task_com53](src/shared/process_target_record_action_task_com53.s) |
 | main 68000 | COM_50.P +0x62E4 | 430 | [com_50_process_record_value_display_task_62e4](src/units/com_50_process_record_value_display_task_62e4.asm) |
 | main 68000 | COM_68.P +0x6594 | 420 | [com_68_process_record_value_display_task_6594](src/units/com_68_process_record_value_display_task_6594.asm) |
 | main 68000 | SRUN_A.P +0xA3A6 | 334 | [srun_a_process_script_record_state_a3a6](src/units/srun_a_process_script_record_state_a3a6.asm) |
