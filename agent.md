@@ -8,11 +8,11 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-Track C2 cycle 17 added 3 downstream input routines, 32 spans and 5760 bytes. The pilot and 8183 assembly units cover 8184 spans and 687330 bytes from 1474 sources.
+Track C2 cycle 18 added 3 downstream marker routines, 33 spans and 594 bytes. The pilot and 8216 assembly units cover 8217 spans and 687924 bytes from 1477 sources.
 
-Strict mapped game code is 687216 / 1603072 bytes (42.87%). Cataloged-body overlap is 582974 / 1355508 (43.01%). Unique source coverage is 155780 / 328340 (47.44%).
+Strict mapped game code is 687810 / 1603072 bytes (42.91%). Cataloged-body overlap is 583568 / 1355508 (43.05%). Unique source coverage is 155834 / 328340 (47.46%).
 
-The full queue has 14494 entries and 9632 closed identities, with no active claims. It includes 470 Track C2 callback candidates. Ownership remains open.
+The full queue has 14461 entries and 9665 closed identities, with no active claims. It includes 470 Track C2 callback candidates. Ownership remains open.
 
 The Track E diagnostic did not reach a COM request. The static ISO matches. All six gates and 227 tests passed.
 
@@ -20,6 +20,39 @@ The Track E diagnostic did not reach a COM request. The static ISO matches. All 
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_10.P +0x295E | 18 | [clear_stream_option_marker_com10](src/shared/clear_stream_option_marker_com10.s) |
+| main 68000 | COM_11.P +0x295E | 18 | [clear_stream_option_marker_com10](src/shared/clear_stream_option_marker_com10.s) |
+| main 68000 | COM_12.P +0x295E | 18 | [clear_stream_option_marker_com10](src/shared/clear_stream_option_marker_com10.s) |
+| main 68000 | COM_13.P +0x295E | 18 | [clear_stream_option_marker_com10](src/shared/clear_stream_option_marker_com10.s) |
+| main 68000 | COM_14.P +0x295E | 18 | [clear_stream_option_marker_com10](src/shared/clear_stream_option_marker_com10.s) |
+| main 68000 | COM_20.P +0x295E | 18 | [clear_stream_option_marker_com10](src/shared/clear_stream_option_marker_com10.s) |
+| main 68000 | COM_21.P +0x295E | 18 | [clear_stream_option_marker_com10](src/shared/clear_stream_option_marker_com10.s) |
+| main 68000 | COM_22.P +0x295E | 18 | [clear_stream_option_marker_com10](src/shared/clear_stream_option_marker_com10.s) |
+| main 68000 | COM_30.P +0x295E | 18 | [clear_stream_option_marker_com10](src/shared/clear_stream_option_marker_com10.s) |
+| main 68000 | COM_31.P +0x295E | 18 | [clear_stream_option_marker_com10](src/shared/clear_stream_option_marker_com10.s) |
+| main 68000 | COM_32.P +0x295E | 18 | [clear_stream_option_marker_com10](src/shared/clear_stream_option_marker_com10.s) |
+| main 68000 | COM_33.P +0x295E | 18 | [clear_stream_option_marker_com10](src/shared/clear_stream_option_marker_com10.s) |
+| main 68000 | COM_34.P +0x295E | 18 | [clear_stream_option_marker_com10](src/shared/clear_stream_option_marker_com10.s) |
+| main 68000 | COM_35.P +0x295E | 18 | [clear_stream_option_marker_com10](src/shared/clear_stream_option_marker_com10.s) |
+| main 68000 | COM_40.P +0x295E | 18 | [clear_stream_option_marker_com10](src/shared/clear_stream_option_marker_com10.s) |
+| main 68000 | COM_41.P +0x295E | 18 | [clear_stream_option_marker_com10](src/shared/clear_stream_option_marker_com10.s) |
+| main 68000 | COM_50.P +0x295E | 18 | [clear_stream_option_marker_com10](src/shared/clear_stream_option_marker_com10.s) |
+| main 68000 | COM_51.P +0x295E | 18 | [clear_stream_option_marker_com10](src/shared/clear_stream_option_marker_com10.s) |
+| main 68000 | COM_52.P +0x295E | 18 | [clear_stream_option_marker_com10](src/shared/clear_stream_option_marker_com10.s) |
+| main 68000 | COM_60.P +0x295E | 18 | [clear_stream_option_marker_com10](src/shared/clear_stream_option_marker_com10.s) |
+| main 68000 | COM_61.P +0x295E | 18 | [clear_stream_option_marker_com10](src/shared/clear_stream_option_marker_com10.s) |
+| main 68000 | COM_62.P +0x295E | 18 | [clear_stream_option_marker_com10](src/shared/clear_stream_option_marker_com10.s) |
+| main 68000 | COM_63.P +0x295E | 18 | [clear_stream_option_marker_com10](src/shared/clear_stream_option_marker_com10.s) |
+| main 68000 | COM_64.P +0x295E | 18 | [clear_stream_option_marker_com10](src/shared/clear_stream_option_marker_com10.s) |
+| main 68000 | COM_65.P +0x295E | 18 | [clear_stream_option_marker_com10](src/shared/clear_stream_option_marker_com10.s) |
+| main 68000 | COM_66.P +0x295E | 18 | [clear_stream_option_marker_com10](src/shared/clear_stream_option_marker_com10.s) |
+| main 68000 | COM_67.P +0x295E | 18 | [clear_stream_option_marker_com10](src/shared/clear_stream_option_marker_com10.s) |
+| main 68000 | COM_70.P +0x295E | 18 | [clear_stream_option_marker_com10](src/shared/clear_stream_option_marker_com10.s) |
+| main 68000 | COM_71.P +0x295E | 18 | [clear_stream_option_marker_com10](src/shared/clear_stream_option_marker_com10.s) |
+| main 68000 | COM_72.P +0x295E | 18 | [clear_stream_option_marker_com10](src/shared/clear_stream_option_marker_com10.s) |
+| main 68000 | COM_73.P +0x295E | 18 | [clear_stream_option_marker_com10](src/shared/clear_stream_option_marker_com10.s) |
+| main 68000 | COM_68.P +0x29A8 | 18 | [com_68_show_stream_option_marker_29a8](src/units/com_68_show_stream_option_marker_29a8.asm) |
+| main 68000 | COM_68.P +0x29BA | 18 | [com_68_clear_stream_option_marker_29ba](src/units/com_68_clear_stream_option_marker_29ba.asm) |
 | main 68000 | COM_10.P +0x2898 | 180 | [process_stream_panel_input_com10](src/shared/process_stream_panel_input_com10.s) |
 | main 68000 | COM_11.P +0x2898 | 180 | [process_stream_panel_input_com10](src/shared/process_stream_panel_input_com10.s) |
 | main 68000 | COM_12.P +0x2898 | 180 | [process_stream_panel_input_com10](src/shared/process_stream_panel_input_com10.s) |

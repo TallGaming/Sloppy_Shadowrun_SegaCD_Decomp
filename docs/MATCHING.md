@@ -2899,3 +2899,11 @@ The 3 named routines cover 32 callback spans and 5760 bytes. Each body has a has
 - `process_stream_panel_input_com10`: COM_10.P +0x2898; 180 bytes in 30 copies. Source [assembly](../src/shared/process_stream_panel_input_com10.s).
 - `com_50_process_stream_panel_input_2898`: COM_50.P +0x2898; 180 bytes in 1 copies. Source [assembly](../src/units/com_50_process_stream_panel_input_2898.asm).
 - `com_68_process_stream_panel_input_28f4`: COM_68.P +0x28F4; 180 bytes in 1 copies. Source [assembly](../src/units/com_68_process_stream_panel_input_28f4.asm).
+
+## Track C2 downstream marker cycle 18 - 2026-12-11
+
+The 3 named routines cover 33 callback spans and 594 bytes. Each body has a hash-bound image, a complete CFG and a mapped direct caller. The 46-image audit found no protected vendor hit, manifest overlap or unclassified direct call to an enrolled entry. Matched script, scene and record-selection paths support game ownership. Protected helpers and data remain separate. Pinned vasm matched every source. The static ISO gate passed; runtime was not run. All six gates and 227 tests passed.
+
+- `clear_stream_option_marker_com10`: COM_10.P +0x295E; 18 bytes in 31 copies. Source [assembly](../src/shared/clear_stream_option_marker_com10.s).
+- `com_68_show_stream_option_marker_29a8`: COM_68.P +0x29A8; 18 bytes in 1 copies. Source [assembly](../src/units/com_68_show_stream_option_marker_29a8.asm).
+- `com_68_clear_stream_option_marker_29ba`: COM_68.P +0x29BA; 18 bytes in 1 copies. Source [assembly](../src/units/com_68_clear_stream_option_marker_29ba.asm).
