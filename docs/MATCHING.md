@@ -2707,3 +2707,11 @@ The 15 named routines cover 405 callback spans and 62444 bytes. Each copy has ha
 - `process_selected_record_auxiliary_task`: COM_10.P +0x67B0; 26 bytes in 31 copies. Source [assembly](../src/shared/process_selected_record_auxiliary_task.s).
 - `process_target_action_value_task_com42`: COM_42.P +0x705A; 292 bytes in 6 copies. Source [assembly](../src/shared/process_target_action_value_task_com42.s).
 - `process_scene_view_centering_task_com42`: COM_42.P +0x60BA; 110 bytes in 6 copies. Source [assembly](../src/shared/process_scene_view_centering_task_com42.s).
+
+## Track C2 shared callback cycle 2 — 2026-12-11
+
+The 3 named routines cover 12 callback spans and 4020 bytes. Each copy has hash-bound record-callback evidence and a complete decoded CFG. The 46-image audit found no protected vendor hit, manifest overlap or unclassified direct call to an enrolled entry. Matched action-value and option-list paths support game ownership. Protected helpers and data remain separate. Pinned vasm matched every source. The static ISO gate passed; runtime was not run. All six gates and 227 tests passed.
+
+- `process_action_value_display_task_com42`: COM_42.P +0x69EC; 238 bytes in 6 copies. Source [assembly](../src/shared/process_action_value_display_task_com42.s).
+- `run_action_record_option_task_com42`: COM_42.P +0x6540; 432 bytes in 3 copies. Source [assembly](../src/shared/run_action_record_option_task_com42.s).
+- `run_action_record_option_task_com53`: COM_53.P +0x6540; 432 bytes in 3 copies. Source [assembly](../src/shared/run_action_record_option_task_com53.s).
