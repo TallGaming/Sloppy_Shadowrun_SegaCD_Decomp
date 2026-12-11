@@ -8,11 +8,11 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-Track C2 cycle 14 added 4 unique routines, 4 spans and 1286 bytes. The pilot and 8065 assembly units cover 8066 spans and 668006 bytes from 1447 sources.
+Track C2 cycle 15 added 15 callback and downstream routines, 48 spans and 2738 bytes. The pilot and 8113 assembly units cover 8114 spans and 670744 bytes from 1462 sources.
 
-Strict mapped game code is 667892 / 1603072 bytes (41.66%). Cataloged-body overlap is 576870 / 1355508 (42.56%). Unique source coverage is 153572 / 328340 (46.77%).
+Strict mapped game code is 670630 / 1603072 bytes (41.83%). Cataloged-body overlap is 577058 / 1355508 (42.57%). Unique source coverage is 154100 / 328340 (46.93%).
 
-The full queue has 14612 entries and 9514 closed identities, with no active claims. It includes 537 Track C2 callback candidates. Ownership remains open.
+The full queue has 14564 entries and 9562 closed identities, with no active claims. It includes 502 Track C2 callback candidates. Ownership remains open.
 
 The Track E diagnostic did not reach a COM request. The static ISO matches. All six gates and 227 tests passed.
 
@@ -20,6 +20,54 @@ The Track E diagnostic did not reach a COM request. The static ISO matches. All 
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_10.P +0x2BF0 | 74 | [process_grid_record_update_com10](src/shared/process_grid_record_update_com10.s) |
+| main 68000 | COM_11.P +0x2BF0 | 74 | [process_grid_record_update_com10](src/shared/process_grid_record_update_com10.s) |
+| main 68000 | COM_12.P +0x2BF0 | 74 | [process_grid_record_update_com10](src/shared/process_grid_record_update_com10.s) |
+| main 68000 | COM_13.P +0x2BF0 | 74 | [process_grid_record_update_com10](src/shared/process_grid_record_update_com10.s) |
+| main 68000 | COM_14.P +0x2BF0 | 74 | [process_grid_record_update_com10](src/shared/process_grid_record_update_com10.s) |
+| main 68000 | COM_20.P +0x2BF0 | 74 | [process_grid_record_update_com10](src/shared/process_grid_record_update_com10.s) |
+| main 68000 | COM_21.P +0x2BF0 | 74 | [process_grid_record_update_com10](src/shared/process_grid_record_update_com10.s) |
+| main 68000 | COM_22.P +0x2BF0 | 74 | [process_grid_record_update_com10](src/shared/process_grid_record_update_com10.s) |
+| main 68000 | COM_30.P +0x2BF0 | 74 | [process_grid_record_update_com10](src/shared/process_grid_record_update_com10.s) |
+| main 68000 | COM_31.P +0x2BF0 | 74 | [process_grid_record_update_com10](src/shared/process_grid_record_update_com10.s) |
+| main 68000 | COM_32.P +0x2BF0 | 74 | [process_grid_record_update_com10](src/shared/process_grid_record_update_com10.s) |
+| main 68000 | COM_33.P +0x2BF0 | 74 | [process_grid_record_update_com10](src/shared/process_grid_record_update_com10.s) |
+| main 68000 | COM_34.P +0x2BF0 | 74 | [process_grid_record_update_com10](src/shared/process_grid_record_update_com10.s) |
+| main 68000 | COM_35.P +0x2BF0 | 74 | [process_grid_record_update_com10](src/shared/process_grid_record_update_com10.s) |
+| main 68000 | COM_40.P +0x2BF0 | 74 | [process_grid_record_update_com10](src/shared/process_grid_record_update_com10.s) |
+| main 68000 | COM_41.P +0x2BF0 | 74 | [process_grid_record_update_com10](src/shared/process_grid_record_update_com10.s) |
+| main 68000 | COM_51.P +0x2BF0 | 74 | [process_grid_record_update_com10](src/shared/process_grid_record_update_com10.s) |
+| main 68000 | COM_52.P +0x2BF0 | 74 | [process_grid_record_update_com10](src/shared/process_grid_record_update_com10.s) |
+| main 68000 | COM_60.P +0x2BF0 | 74 | [process_grid_record_update_com10](src/shared/process_grid_record_update_com10.s) |
+| main 68000 | COM_61.P +0x2BF0 | 74 | [process_grid_record_update_com10](src/shared/process_grid_record_update_com10.s) |
+| main 68000 | COM_62.P +0x2BF0 | 74 | [process_grid_record_update_com10](src/shared/process_grid_record_update_com10.s) |
+| main 68000 | COM_63.P +0x2BF0 | 74 | [process_grid_record_update_com10](src/shared/process_grid_record_update_com10.s) |
+| main 68000 | COM_64.P +0x2BF0 | 74 | [process_grid_record_update_com10](src/shared/process_grid_record_update_com10.s) |
+| main 68000 | COM_65.P +0x2BF0 | 74 | [process_grid_record_update_com10](src/shared/process_grid_record_update_com10.s) |
+| main 68000 | COM_66.P +0x2BF0 | 74 | [process_grid_record_update_com10](src/shared/process_grid_record_update_com10.s) |
+| main 68000 | COM_67.P +0x2BF0 | 74 | [process_grid_record_update_com10](src/shared/process_grid_record_update_com10.s) |
+| main 68000 | COM_70.P +0x2BF0 | 74 | [process_grid_record_update_com10](src/shared/process_grid_record_update_com10.s) |
+| main 68000 | COM_71.P +0x2BF0 | 74 | [process_grid_record_update_com10](src/shared/process_grid_record_update_com10.s) |
+| main 68000 | COM_72.P +0x2BF0 | 74 | [process_grid_record_update_com10](src/shared/process_grid_record_update_com10.s) |
+| main 68000 | COM_73.P +0x2BF0 | 74 | [process_grid_record_update_com10](src/shared/process_grid_record_update_com10.s) |
+| main 68000 | COM_68.P +0x2E86 | 74 | [com_68_process_grid_record_update_2e86](src/units/com_68_process_grid_record_update_2e86.asm) |
+| main 68000 | SRUN_X.P +0x37DA | 86 | [srun_x_process_script_choice_input_37da](src/units/srun_x_process_script_choice_input_37da.asm) |
+| main 68000 | SRUN_X.P +0x3938 | 114 | [srun_x_run_script_state_pulse_3938](src/units/srun_x_run_script_state_pulse_3938.asm) |
+| main 68000 | SRUN_A.P +0x60BC | 24 | [srun_a_restore_script_cursor_on_input_60bc](src/units/srun_a_restore_script_cursor_on_input_60bc.asm) |
+| main 68000 | SRUN_X.P +0x4226 | 32 | [srun_x_blink_script_choice_record_4226](src/units/srun_x_blink_script_choice_record_4226.asm) |
+| main 68000 | COM_23.P +0x64E6 | 16 | [queue_first_record_option_code_9101_com23_64e6](src/shared/queue_first_record_option_code_9101_com23_64e6.s) |
+| main 68000 | COM_24.P +0x64E6 | 16 | [queue_first_record_option_code_9101_com23_64e6](src/shared/queue_first_record_option_code_9101_com23_64e6.s) |
+| main 68000 | COM_23.P +0x64F6 | 16 | [queue_first_record_option_code_9201_com23_64f6](src/shared/queue_first_record_option_code_9201_com23_64f6.s) |
+| main 68000 | COM_24.P +0x64F6 | 16 | [queue_first_record_option_code_9201_com23_64f6](src/shared/queue_first_record_option_code_9201_com23_64f6.s) |
+| main 68000 | COM_23.P +0x6506 | 16 | [queue_second_record_option_code_9102_com23_6506](src/shared/queue_second_record_option_code_9102_com23_6506.s) |
+| main 68000 | COM_24.P +0x6506 | 16 | [queue_second_record_option_code_9102_com23_6506](src/shared/queue_second_record_option_code_9102_com23_6506.s) |
+| main 68000 | COM_23.P +0x6516 | 16 | [queue_second_record_option_code_9202_com23_6516](src/shared/queue_second_record_option_code_9202_com23_6516.s) |
+| main 68000 | COM_24.P +0x6516 | 16 | [queue_second_record_option_code_9202_com23_6516](src/shared/queue_second_record_option_code_9202_com23_6516.s) |
+| main 68000 | COM_50.P +0x52D8 | 12 | [com_50_queue_record_bit_choice_action_52d8](src/units/com_50_queue_record_bit_choice_action_52d8.asm) |
+| main 68000 | COM_50.P +0x53A0 | 12 | [com_50_queue_record_choice_action_53a0](src/units/com_50_queue_record_choice_action_53a0.asm) |
+| main 68000 | COM_68.P +0x558E | 12 | [com_68_queue_record_bit_choice_action_558e](src/units/com_68_queue_record_bit_choice_action_558e.asm) |
+| main 68000 | COM_68.P +0x5656 | 12 | [com_68_queue_record_choice_action_5656](src/units/com_68_queue_record_choice_action_5656.asm) |
+| main 68000 | SRUN_A.P +0xA692 | 12 | [srun_a_start_selection_marker_a692](src/units/srun_a_start_selection_marker_a692.asm) |
 | main 68000 | SRUN_X.P +0x3FF4 | 512 | [srun_x_process_script_stream_task_3ff4](src/units/srun_x_process_script_stream_task_3ff4.asm) |
 | main 68000 | SRUN_X.P +0x1FA0 | 384 | [srun_x_process_script_option_input_1fa0](src/units/srun_x_process_script_option_input_1fa0.asm) |
 | main 68000 | SRUN_A.P +0x8B0A | 234 | [srun_a_copy_selected_record_to_word_ram_8b0a](src/units/srun_a_copy_selected_record_to_word_ram_8b0a.asm) |

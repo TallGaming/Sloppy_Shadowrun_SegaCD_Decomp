@@ -2857,3 +2857,23 @@ The 4 named routines cover 4 callback spans and 1286 bytes. Each copy has hash-b
 - `srun_x_process_script_option_input_1fa0`: SRUN_X.P +0x1FA0; 384 bytes in 1 copies. Source [assembly](../src/units/srun_x_process_script_option_input_1fa0.asm).
 - `srun_a_copy_selected_record_to_word_ram_8b0a`: SRUN_A.P +0x8B0A; 234 bytes in 1 copies. Source [assembly](../src/units/srun_a_copy_selected_record_to_word_ram_8b0a.asm).
 - `srun_m_process_record_group_input_684a`: SRUN_M.PRG +0x684A; 156 bytes in 1 copies. Source [assembly](../src/units/srun_m_process_record_group_input_684a.asm).
+
+## Track C2 callback and downstream cycle 15 - 2026-12-11
+
+The 15 named routines cover 48 callback spans and 2738 bytes. Each body has a hash-bound image and a complete CFG; each copy has callback evidence or a mapped direct caller. The 46-image audit found no protected vendor hit, manifest overlap or unclassified direct call to an enrolled entry. Matched script, scene and record-selection paths support game ownership. Protected helpers and data remain separate. Pinned vasm matched every source. The static ISO gate passed; runtime was not run. All six gates and 227 tests passed.
+
+- `process_grid_record_update_com10`: COM_10.P +0x2BF0; 74 bytes in 30 copies. Source [assembly](../src/shared/process_grid_record_update_com10.s).
+- `com_68_process_grid_record_update_2e86`: COM_68.P +0x2E86; 74 bytes in 1 copies. Source [assembly](../src/units/com_68_process_grid_record_update_2e86.asm).
+- `srun_x_process_script_choice_input_37da`: SRUN_X.P +0x37DA; 86 bytes in 1 copies. Source [assembly](../src/units/srun_x_process_script_choice_input_37da.asm).
+- `srun_x_run_script_state_pulse_3938`: SRUN_X.P +0x3938; 114 bytes in 1 copies. Source [assembly](../src/units/srun_x_run_script_state_pulse_3938.asm).
+- `srun_a_restore_script_cursor_on_input_60bc`: SRUN_A.P +0x60BC; 24 bytes in 1 copies. Source [assembly](../src/units/srun_a_restore_script_cursor_on_input_60bc.asm).
+- `srun_x_blink_script_choice_record_4226`: SRUN_X.P +0x4226; 32 bytes in 1 copies. Source [assembly](../src/units/srun_x_blink_script_choice_record_4226.asm).
+- `queue_first_record_option_code_9101_com23_64e6`: COM_23.P +0x64E6; 16 bytes in 2 copies. Source [assembly](../src/shared/queue_first_record_option_code_9101_com23_64e6.s).
+- `queue_first_record_option_code_9201_com23_64f6`: COM_23.P +0x64F6; 16 bytes in 2 copies. Source [assembly](../src/shared/queue_first_record_option_code_9201_com23_64f6.s).
+- `queue_second_record_option_code_9102_com23_6506`: COM_23.P +0x6506; 16 bytes in 2 copies. Source [assembly](../src/shared/queue_second_record_option_code_9102_com23_6506.s).
+- `queue_second_record_option_code_9202_com23_6516`: COM_23.P +0x6516; 16 bytes in 2 copies. Source [assembly](../src/shared/queue_second_record_option_code_9202_com23_6516.s).
+- `com_50_queue_record_bit_choice_action_52d8`: COM_50.P +0x52D8; 12 bytes in 1 copies. Source [assembly](../src/units/com_50_queue_record_bit_choice_action_52d8.asm).
+- `com_50_queue_record_choice_action_53a0`: COM_50.P +0x53A0; 12 bytes in 1 copies. Source [assembly](../src/units/com_50_queue_record_choice_action_53a0.asm).
+- `com_68_queue_record_bit_choice_action_558e`: COM_68.P +0x558E; 12 bytes in 1 copies. Source [assembly](../src/units/com_68_queue_record_bit_choice_action_558e.asm).
+- `com_68_queue_record_choice_action_5656`: COM_68.P +0x5656; 12 bytes in 1 copies. Source [assembly](../src/units/com_68_queue_record_choice_action_5656.asm).
+- `srun_a_start_selection_marker_a692`: SRUN_A.P +0xA692; 12 bytes in 1 copies. Source [assembly](../src/units/srun_a_start_selection_marker_a692.asm).
