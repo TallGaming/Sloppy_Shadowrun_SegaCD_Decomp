@@ -2891,3 +2891,11 @@ The 9 named routines cover 38 callback spans and 10826 bytes. Each body has a ha
 - `srun_m_publish_record_group_state_68d6`: SRUN_M.PRG +0x68D6; 30 bytes in 1 copies. Source [assembly](../src/units/srun_m_publish_record_group_state_68d6.asm).
 - `srun_a_update_selection_marker_a7f2`: SRUN_A.P +0xA7F2; 18 bytes in 1 copies. Source [assembly](../src/units/srun_a_update_selection_marker_a7f2.asm).
 - `srun_a_publish_alternate_selection_marker_a804`: SRUN_A.P +0xA804; 18 bytes in 1 copies. Source [assembly](../src/units/srun_a_publish_alternate_selection_marker_a804.asm).
+
+## Track C2 downstream input cycle 17 - 2026-12-11
+
+The 3 named routines cover 32 callback spans and 5760 bytes. Each body has a hash-bound image, two mapped entries, a complete CFG and a mapped direct caller. The only indirect exits restore the saved task continuation. The 46-image audit found no protected vendor hit, manifest overlap or unclassified direct call to an enrolled entry. Matched script, scene and record-selection paths support game ownership. Protected helpers and data remain separate. Pinned vasm matched every source. The static ISO gate passed; runtime was not run. All six gates and 227 tests passed.
+
+- `process_stream_panel_input_com10`: COM_10.P +0x2898; 180 bytes in 30 copies. Source [assembly](../src/shared/process_stream_panel_input_com10.s).
+- `com_50_process_stream_panel_input_2898`: COM_50.P +0x2898; 180 bytes in 1 copies. Source [assembly](../src/units/com_50_process_stream_panel_input_2898.asm).
+- `com_68_process_stream_panel_input_28f4`: COM_68.P +0x28F4; 180 bytes in 1 copies. Source [assembly](../src/units/com_68_process_stream_panel_input_28f4.asm).
