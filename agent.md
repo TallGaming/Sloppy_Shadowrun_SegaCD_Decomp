@@ -8,11 +8,11 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-Track C2 cycle 15 added 15 callback and downstream routines, 48 spans and 2738 bytes. The pilot and 8113 assembly units cover 8114 spans and 670744 bytes from 1462 sources.
+Track C2 cycle 16 added 9 callback and downstream routines, 38 spans and 10826 bytes. The pilot and 8151 assembly units cover 8152 spans and 681570 bytes from 1471 sources.
 
-Strict mapped game code is 670630 / 1603072 bytes (41.83%). Cataloged-body overlap is 577058 / 1355508 (42.57%). Unique source coverage is 154100 / 328340 (46.93%).
+Strict mapped game code is 681456 / 1603072 bytes (42.51%). Cataloged-body overlap is 577214 / 1355508 (42.58%). Unique source coverage is 155240 / 328340 (47.28%).
 
-The full queue has 14564 entries and 9562 closed identities, with no active claims. It includes 502 Track C2 callback candidates. Ownership remains open.
+The full queue has 14526 entries and 9600 closed identities, with no active claims. It includes 470 Track C2 callback candidates. Ownership remains open.
 
 The Track E diagnostic did not reach a COM request. The static ISO matches. All six gates and 227 tests passed.
 
@@ -20,6 +20,44 @@ The Track E diagnostic did not reach a COM request. The static ISO matches. All 
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_10.P +0x274A | 334 | [process_stream_option_panel_com10](src/shared/process_stream_option_panel_com10.s) |
+| main 68000 | COM_11.P +0x274A | 334 | [process_stream_option_panel_com10](src/shared/process_stream_option_panel_com10.s) |
+| main 68000 | COM_12.P +0x274A | 334 | [process_stream_option_panel_com10](src/shared/process_stream_option_panel_com10.s) |
+| main 68000 | COM_13.P +0x274A | 334 | [process_stream_option_panel_com10](src/shared/process_stream_option_panel_com10.s) |
+| main 68000 | COM_14.P +0x274A | 334 | [process_stream_option_panel_com10](src/shared/process_stream_option_panel_com10.s) |
+| main 68000 | COM_20.P +0x274A | 334 | [process_stream_option_panel_com10](src/shared/process_stream_option_panel_com10.s) |
+| main 68000 | COM_21.P +0x274A | 334 | [process_stream_option_panel_com10](src/shared/process_stream_option_panel_com10.s) |
+| main 68000 | COM_22.P +0x274A | 334 | [process_stream_option_panel_com10](src/shared/process_stream_option_panel_com10.s) |
+| main 68000 | COM_30.P +0x274A | 334 | [process_stream_option_panel_com10](src/shared/process_stream_option_panel_com10.s) |
+| main 68000 | COM_31.P +0x274A | 334 | [process_stream_option_panel_com10](src/shared/process_stream_option_panel_com10.s) |
+| main 68000 | COM_32.P +0x274A | 334 | [process_stream_option_panel_com10](src/shared/process_stream_option_panel_com10.s) |
+| main 68000 | COM_33.P +0x274A | 334 | [process_stream_option_panel_com10](src/shared/process_stream_option_panel_com10.s) |
+| main 68000 | COM_34.P +0x274A | 334 | [process_stream_option_panel_com10](src/shared/process_stream_option_panel_com10.s) |
+| main 68000 | COM_35.P +0x274A | 334 | [process_stream_option_panel_com10](src/shared/process_stream_option_panel_com10.s) |
+| main 68000 | COM_40.P +0x274A | 334 | [process_stream_option_panel_com10](src/shared/process_stream_option_panel_com10.s) |
+| main 68000 | COM_41.P +0x274A | 334 | [process_stream_option_panel_com10](src/shared/process_stream_option_panel_com10.s) |
+| main 68000 | COM_51.P +0x274A | 334 | [process_stream_option_panel_com10](src/shared/process_stream_option_panel_com10.s) |
+| main 68000 | COM_52.P +0x274A | 334 | [process_stream_option_panel_com10](src/shared/process_stream_option_panel_com10.s) |
+| main 68000 | COM_60.P +0x274A | 334 | [process_stream_option_panel_com10](src/shared/process_stream_option_panel_com10.s) |
+| main 68000 | COM_61.P +0x274A | 334 | [process_stream_option_panel_com10](src/shared/process_stream_option_panel_com10.s) |
+| main 68000 | COM_62.P +0x274A | 334 | [process_stream_option_panel_com10](src/shared/process_stream_option_panel_com10.s) |
+| main 68000 | COM_63.P +0x274A | 334 | [process_stream_option_panel_com10](src/shared/process_stream_option_panel_com10.s) |
+| main 68000 | COM_64.P +0x274A | 334 | [process_stream_option_panel_com10](src/shared/process_stream_option_panel_com10.s) |
+| main 68000 | COM_65.P +0x274A | 334 | [process_stream_option_panel_com10](src/shared/process_stream_option_panel_com10.s) |
+| main 68000 | COM_66.P +0x274A | 334 | [process_stream_option_panel_com10](src/shared/process_stream_option_panel_com10.s) |
+| main 68000 | COM_67.P +0x274A | 334 | [process_stream_option_panel_com10](src/shared/process_stream_option_panel_com10.s) |
+| main 68000 | COM_70.P +0x274A | 334 | [process_stream_option_panel_com10](src/shared/process_stream_option_panel_com10.s) |
+| main 68000 | COM_71.P +0x274A | 334 | [process_stream_option_panel_com10](src/shared/process_stream_option_panel_com10.s) |
+| main 68000 | COM_72.P +0x274A | 334 | [process_stream_option_panel_com10](src/shared/process_stream_option_panel_com10.s) |
+| main 68000 | COM_73.P +0x274A | 334 | [process_stream_option_panel_com10](src/shared/process_stream_option_panel_com10.s) |
+| main 68000 | COM_50.P +0x274A | 334 | [com_50_process_stream_option_panel_274a](src/units/com_50_process_stream_option_panel_274a.asm) |
+| main 68000 | COM_68.P +0x27B8 | 316 | [com_68_process_stream_option_panel_27b8](src/units/com_68_process_stream_option_panel_27b8.asm) |
+| main 68000 | SRUN_X.P +0x2120 | 20 | [srun_x_publish_selected_option_marker_2120](src/units/srun_x_publish_selected_option_marker_2120.asm) |
+| main 68000 | SRUN_X.P +0x2134 | 20 | [srun_x_clear_selected_option_marker_2134](src/units/srun_x_clear_selected_option_marker_2134.asm) |
+| main 68000 | SRUN_X.P +0x41F4 | 50 | [srun_x_start_script_choice_blink_41f4](src/units/srun_x_start_script_choice_blink_41f4.asm) |
+| main 68000 | SRUN_M.PRG +0x68D6 | 30 | [srun_m_publish_record_group_state_68d6](src/units/srun_m_publish_record_group_state_68d6.asm) |
+| main 68000 | SRUN_A.P +0xA7F2 | 18 | [srun_a_update_selection_marker_a7f2](src/units/srun_a_update_selection_marker_a7f2.asm) |
+| main 68000 | SRUN_A.P +0xA804 | 18 | [srun_a_publish_alternate_selection_marker_a804](src/units/srun_a_publish_alternate_selection_marker_a804.asm) |
 | main 68000 | COM_10.P +0x2BF0 | 74 | [process_grid_record_update_com10](src/shared/process_grid_record_update_com10.s) |
 | main 68000 | COM_11.P +0x2BF0 | 74 | [process_grid_record_update_com10](src/shared/process_grid_record_update_com10.s) |
 | main 68000 | COM_12.P +0x2BF0 | 74 | [process_grid_record_update_com10](src/shared/process_grid_record_update_com10.s) |

@@ -2877,3 +2877,17 @@ The 15 named routines cover 48 callback spans and 2738 bytes. Each body has a ha
 - `com_68_queue_record_bit_choice_action_558e`: COM_68.P +0x558E; 12 bytes in 1 copies. Source [assembly](../src/units/com_68_queue_record_bit_choice_action_558e.asm).
 - `com_68_queue_record_choice_action_5656`: COM_68.P +0x5656; 12 bytes in 1 copies. Source [assembly](../src/units/com_68_queue_record_choice_action_5656.asm).
 - `srun_a_start_selection_marker_a692`: SRUN_A.P +0xA692; 12 bytes in 1 copies. Source [assembly](../src/units/srun_a_start_selection_marker_a692.asm).
+
+## Track C2 callback and downstream cycle 16 - 2026-12-11
+
+The 9 named routines cover 38 callback spans and 10826 bytes. Each body has a hash-bound image and a complete CFG; each copy has callback evidence or a mapped direct caller. The 46-image audit found no protected vendor hit, manifest overlap or unclassified direct call to an enrolled entry. Matched script, scene and record-selection paths support game ownership. Protected helpers and data remain separate. Pinned vasm matched every source. The static ISO gate passed; runtime was not run. All six gates and 227 tests passed.
+
+- `process_stream_option_panel_com10`: COM_10.P +0x274A; 334 bytes in 30 copies. Source [assembly](../src/shared/process_stream_option_panel_com10.s).
+- `com_50_process_stream_option_panel_274a`: COM_50.P +0x274A; 334 bytes in 1 copies. Source [assembly](../src/units/com_50_process_stream_option_panel_274a.asm).
+- `com_68_process_stream_option_panel_27b8`: COM_68.P +0x27B8; 316 bytes in 1 copies. Source [assembly](../src/units/com_68_process_stream_option_panel_27b8.asm).
+- `srun_x_publish_selected_option_marker_2120`: SRUN_X.P +0x2120; 20 bytes in 1 copies. Source [assembly](../src/units/srun_x_publish_selected_option_marker_2120.asm).
+- `srun_x_clear_selected_option_marker_2134`: SRUN_X.P +0x2134; 20 bytes in 1 copies. Source [assembly](../src/units/srun_x_clear_selected_option_marker_2134.asm).
+- `srun_x_start_script_choice_blink_41f4`: SRUN_X.P +0x41F4; 50 bytes in 1 copies. Source [assembly](../src/units/srun_x_start_script_choice_blink_41f4.asm).
+- `srun_m_publish_record_group_state_68d6`: SRUN_M.PRG +0x68D6; 30 bytes in 1 copies. Source [assembly](../src/units/srun_m_publish_record_group_state_68d6.asm).
+- `srun_a_update_selection_marker_a7f2`: SRUN_A.P +0xA7F2; 18 bytes in 1 copies. Source [assembly](../src/units/srun_a_update_selection_marker_a7f2.asm).
+- `srun_a_publish_alternate_selection_marker_a804`: SRUN_A.P +0xA804; 18 bytes in 1 copies. Source [assembly](../src/units/srun_a_publish_alternate_selection_marker_a804.asm).
