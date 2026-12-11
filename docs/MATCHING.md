@@ -2929,3 +2929,10 @@ The 6 named routines cover 34 callback spans and 884 bytes. Every copy has hash-
 - `srun_a_wait_script_completion_flag_201c`: SRUN_A.P +0x201C; 26 bytes in 1 copies. Source [assembly](../src/units/srun_a_wait_script_completion_flag_201c.asm).
 - `srun_m_wait_script_completion_flag_238a`: SRUN_M.PRG +0x238A; 26 bytes in 1 copies. Source [assembly](../src/units/srun_m_wait_script_completion_flag_238a.asm).
 - `srun_x_wait_script_completion_flag_1c1e`: SRUN_X.P +0x1C1E; 26 bytes in 1 copies. Source [assembly](../src/units/srun_x_wait_script_completion_flag_1c1e.asm).
+
+## Track C2 script input cycle 21 - 2026-12-11
+
+The 2 named routines cover 60 callback spans and 1560 bytes. Each copy has hash-bound callback registration and a complete decoded CFG. The 46-image audit found no protected vendor hit, manifest overlap or unclassified direct call to an enrolled entry. The mapped script opcode producers and matched script and option-panel paths support game ownership. Protected helpers and data remain separate. Pinned vasm matched every source. The static ISO gate passed; runtime was not run. All six gates and 227 tests passed.
+
+- wait_script_selected_input_com10: COM_10.P +0x1820; 26 bytes in 30 copies. Source [assembly](../src/shared/wait_script_selected_input_com10.s); canonical SHA-256 d0b85ab765f9e54866ade712388e1413cc4e4137a5bc45dcfb8223e011292175.
+- wait_script_input_idle_com10: COM_10.P +0x18C6; 26 bytes in 30 copies. Source [assembly](../src/shared/wait_script_input_idle_com10.s); canonical SHA-256 3f3cf51cb2d1aa5a64e67151ddb0cb8b569e53d6aa7afc95fb0fbb85aea33c64.
