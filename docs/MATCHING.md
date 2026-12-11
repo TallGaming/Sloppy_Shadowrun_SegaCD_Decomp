@@ -2819,3 +2819,22 @@ The 6 named routines cover 8 callback spans and 1248 bytes. Each copy has hash-b
 - `com_68_run_record_panel_interaction_task_5360`: COM_68.P +0x5360; 380 bytes in 1 copies. Source [assembly](../src/units/com_68_run_record_panel_interaction_task_5360.asm).
 - `srun_a_process_compact_selection_task_651a`: SRUN_A.P +0x651A; 184 bytes in 1 copies. Source [assembly](../src/units/srun_a_process_compact_selection_task_651a.asm).
 - `srun_a_process_selected_record_summary_63c0`: SRUN_A.P +0x63C0; 128 bytes in 1 copies. Source [assembly](../src/units/srun_a_process_selected_record_summary_63c0.asm).
+
+## Track C2 unique callback cycle 12 - 2026-12-11
+
+The 14 named routines cover 14 callback spans and 732 bytes. Each copy has hash-bound record-callback evidence and a complete decoded CFG. The 46-image audit found no protected vendor hit, manifest overlap or unclassified direct call to an enrolled entry. Matched record, input and selection paths support game ownership. Protected helpers and data remain separate. Pinned vasm matched every source. The static ISO gate passed; runtime was not run. All six gates and 227 tests passed.
+
+- `srun_a_process_selection_summary_task_6a76`: SRUN_A.P +0x6A76; 92 bytes in 1 copies. Source [assembly](../src/units/srun_a_process_selection_summary_task_6a76.asm).
+- `com_50_process_record_panel_word_cycle_task_70cc`: COM_50.P +0x70CC; 80 bytes in 1 copies. Source [assembly](../src/units/com_50_process_record_panel_word_cycle_task_70cc.asm).
+- `com_68_process_record_panel_word_cycle_task_72c8`: COM_68.P +0x72C8; 80 bytes in 1 copies. Source [assembly](../src/units/com_68_process_record_panel_word_cycle_task_72c8.asm).
+- `com_68_process_grid_cursor_task_9c2a`: COM_68.P +0x9C2A; 76 bytes in 1 copies. Source [assembly](../src/units/com_68_process_grid_cursor_task_9c2a.asm).
+- `com_50_process_grid_cursor_task_9c3e`: COM_50.P +0x9C3E; 76 bytes in 1 copies. Source [assembly](../src/units/com_50_process_grid_cursor_task_9c3e.asm).
+- `com_50_process_grid_cursor_exit_task_991a`: COM_50.P +0x991A; 54 bytes in 1 copies. Source [assembly](../src/units/com_50_process_grid_cursor_exit_task_991a.asm).
+- `com_61_process_callback_continuation_a5ec`: COM_61.P +0xA5EC; 50 bytes in 1 copies. Source [assembly](../src/units/com_61_process_callback_continuation_a5ec.asm).
+- `com_22_process_record_mark_task_a510`: COM_22.P +0xA510; 50 bytes in 1 copies. Source [assembly](../src/units/com_22_process_record_mark_task_a510.asm).
+- `com_32_process_periodic_action_task_a53a`: COM_32.P +0xA53A; 30 bytes in 1 copies. Source [assembly](../src/units/com_32_process_periodic_action_task_a53a.asm).
+- `srun_a_process_selection_panel_task_6af2`: SRUN_A.P +0x6AF2; 30 bytes in 1 copies. Source [assembly](../src/units/srun_a_process_selection_panel_task_6af2.asm).
+- `srun_a_process_selected_triplet_task_6b30`: SRUN_A.P +0x6B30; 30 bytes in 1 copies. Source [assembly](../src/units/srun_a_process_selected_triplet_task_6b30.asm).
+- `srun_a_process_selection_slots_task_763c`: SRUN_A.P +0x763C; 30 bytes in 1 copies. Source [assembly](../src/units/srun_a_process_selection_slots_task_763c.asm).
+- `com_68_finish_record_grid_display_task_a1ba`: COM_68.P +0xA1BA; 28 bytes in 1 copies. Source [assembly](../src/units/com_68_finish_record_grid_display_task_a1ba.asm).
+- `com_41_process_flagged_record_task_a548`: COM_41.P +0xA548; 26 bytes in 1 copies. Source [assembly](../src/units/com_41_process_flagged_record_task_a548.asm).
