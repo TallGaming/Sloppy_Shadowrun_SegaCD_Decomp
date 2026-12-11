@@ -2918,3 +2918,14 @@ The 6 named routines cover 35 callback spans and 1890 bytes. Every copy has hash
 - `srun_a_wait_script_input_or_timeout_1bfc`: SRUN_A.P +0x1BFC; 54 bytes in 1 copies. Source [assembly](../src/units/srun_a_wait_script_input_or_timeout_1bfc.asm).
 - `srun_m_wait_script_input_or_timeout_1f6a`: SRUN_M.PRG +0x1F6A; 54 bytes in 1 copies. Source [assembly](../src/units/srun_m_wait_script_input_or_timeout_1f6a.asm).
 - `srun_x_wait_script_input_or_timeout_1890`: SRUN_X.P +0x1890; 54 bytes in 1 copies. Source [assembly](../src/units/srun_x_wait_script_input_or_timeout_1890.asm).
+
+## Track C2 script completion cycle 20 - 2026-12-11
+
+The 6 named routines cover 34 callback spans and 884 bytes. Every copy has hash-bound callback evidence and a complete decoded CFG. The 46-image audit found no protected vendor hit, manifest overlap or unclassified direct call to an enrolled entry. Mapped script-result writers and matched stream paths support game ownership. Protected helpers and data remain separate. Pinned vasm matched every source. The static ISO gate passed; runtime was not run. All six gates and 227 tests passed.
+
+- `wait_script_completion_flag_com10`: COM_10.P +0x1C88; 26 bytes in 29 copies. Source [assembly](../src/shared/wait_script_completion_flag_com10.s).
+- `com_50_wait_script_completion_flag_1c88`: COM_50.P +0x1C88; 26 bytes in 1 copies. Source [assembly](../src/units/com_50_wait_script_completion_flag_1c88.asm).
+- `com_68_wait_script_completion_flag_1cde`: COM_68.P +0x1CDE; 26 bytes in 1 copies. Source [assembly](../src/units/com_68_wait_script_completion_flag_1cde.asm).
+- `srun_a_wait_script_completion_flag_201c`: SRUN_A.P +0x201C; 26 bytes in 1 copies. Source [assembly](../src/units/srun_a_wait_script_completion_flag_201c.asm).
+- `srun_m_wait_script_completion_flag_238a`: SRUN_M.PRG +0x238A; 26 bytes in 1 copies. Source [assembly](../src/units/srun_m_wait_script_completion_flag_238a.asm).
+- `srun_x_wait_script_completion_flag_1c1e`: SRUN_X.P +0x1C1E; 26 bytes in 1 copies. Source [assembly](../src/units/srun_x_wait_script_completion_flag_1c1e.asm).

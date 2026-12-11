@@ -8,11 +8,11 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-Track C2 cycle 19 added 6 script input callbacks, 35 spans and 1890 bytes. The pilot and 8251 assembly units cover 8252 spans and 689814 bytes from 1483 sources.
+Track C2 cycle 20 added 6 script completion callbacks, 34 spans and 884 bytes. The pilot and 8285 assembly units cover 8286 spans and 690698 bytes from 1489 sources.
 
-Strict mapped game code is 689700 / 1603072 bytes (43.02%). Cataloged-body overlap is 583568 / 1355508 (43.05%). Unique source coverage is 156158 / 328340 (47.56%).
+Strict mapped game code is 690584 / 1603072 bytes (43.08%). Cataloged-body overlap is 583568 / 1355508 (43.05%). Unique source coverage is 156314 / 328340 (47.61%).
 
-The full queue has 14426 entries and 9700 closed identities, with no active claims. It includes 435 Track C2 callback candidates. Ownership remains open.
+The full queue has 14392 entries and 9734 closed identities, with no active claims. It includes 401 Track C2 callback candidates. Ownership remains open.
 
 The Track E diagnostic did not reach a COM request. The static ISO matches. All six gates and 227 tests passed.
 
@@ -20,6 +20,40 @@ The Track E diagnostic did not reach a COM request. The static ISO matches. All 
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_10.P +0x1C88 | 26 | [wait_script_completion_flag_com10](src/shared/wait_script_completion_flag_com10.s) |
+| main 68000 | COM_11.P +0x1C88 | 26 | [wait_script_completion_flag_com10](src/shared/wait_script_completion_flag_com10.s) |
+| main 68000 | COM_12.P +0x1C88 | 26 | [wait_script_completion_flag_com10](src/shared/wait_script_completion_flag_com10.s) |
+| main 68000 | COM_13.P +0x1C88 | 26 | [wait_script_completion_flag_com10](src/shared/wait_script_completion_flag_com10.s) |
+| main 68000 | COM_14.P +0x1C88 | 26 | [wait_script_completion_flag_com10](src/shared/wait_script_completion_flag_com10.s) |
+| main 68000 | COM_20.P +0x1C88 | 26 | [wait_script_completion_flag_com10](src/shared/wait_script_completion_flag_com10.s) |
+| main 68000 | COM_21.P +0x1C88 | 26 | [wait_script_completion_flag_com10](src/shared/wait_script_completion_flag_com10.s) |
+| main 68000 | COM_22.P +0x1C88 | 26 | [wait_script_completion_flag_com10](src/shared/wait_script_completion_flag_com10.s) |
+| main 68000 | COM_30.P +0x1C88 | 26 | [wait_script_completion_flag_com10](src/shared/wait_script_completion_flag_com10.s) |
+| main 68000 | COM_31.P +0x1C88 | 26 | [wait_script_completion_flag_com10](src/shared/wait_script_completion_flag_com10.s) |
+| main 68000 | COM_32.P +0x1C88 | 26 | [wait_script_completion_flag_com10](src/shared/wait_script_completion_flag_com10.s) |
+| main 68000 | COM_33.P +0x1C88 | 26 | [wait_script_completion_flag_com10](src/shared/wait_script_completion_flag_com10.s) |
+| main 68000 | COM_35.P +0x1C88 | 26 | [wait_script_completion_flag_com10](src/shared/wait_script_completion_flag_com10.s) |
+| main 68000 | COM_40.P +0x1C88 | 26 | [wait_script_completion_flag_com10](src/shared/wait_script_completion_flag_com10.s) |
+| main 68000 | COM_41.P +0x1C88 | 26 | [wait_script_completion_flag_com10](src/shared/wait_script_completion_flag_com10.s) |
+| main 68000 | COM_51.P +0x1C88 | 26 | [wait_script_completion_flag_com10](src/shared/wait_script_completion_flag_com10.s) |
+| main 68000 | COM_52.P +0x1C88 | 26 | [wait_script_completion_flag_com10](src/shared/wait_script_completion_flag_com10.s) |
+| main 68000 | COM_60.P +0x1C88 | 26 | [wait_script_completion_flag_com10](src/shared/wait_script_completion_flag_com10.s) |
+| main 68000 | COM_61.P +0x1C88 | 26 | [wait_script_completion_flag_com10](src/shared/wait_script_completion_flag_com10.s) |
+| main 68000 | COM_62.P +0x1C88 | 26 | [wait_script_completion_flag_com10](src/shared/wait_script_completion_flag_com10.s) |
+| main 68000 | COM_63.P +0x1C88 | 26 | [wait_script_completion_flag_com10](src/shared/wait_script_completion_flag_com10.s) |
+| main 68000 | COM_64.P +0x1C88 | 26 | [wait_script_completion_flag_com10](src/shared/wait_script_completion_flag_com10.s) |
+| main 68000 | COM_65.P +0x1C88 | 26 | [wait_script_completion_flag_com10](src/shared/wait_script_completion_flag_com10.s) |
+| main 68000 | COM_66.P +0x1C88 | 26 | [wait_script_completion_flag_com10](src/shared/wait_script_completion_flag_com10.s) |
+| main 68000 | COM_67.P +0x1C88 | 26 | [wait_script_completion_flag_com10](src/shared/wait_script_completion_flag_com10.s) |
+| main 68000 | COM_70.P +0x1C88 | 26 | [wait_script_completion_flag_com10](src/shared/wait_script_completion_flag_com10.s) |
+| main 68000 | COM_71.P +0x1C88 | 26 | [wait_script_completion_flag_com10](src/shared/wait_script_completion_flag_com10.s) |
+| main 68000 | COM_72.P +0x1C88 | 26 | [wait_script_completion_flag_com10](src/shared/wait_script_completion_flag_com10.s) |
+| main 68000 | COM_73.P +0x1C88 | 26 | [wait_script_completion_flag_com10](src/shared/wait_script_completion_flag_com10.s) |
+| main 68000 | COM_50.P +0x1C88 | 26 | [com_50_wait_script_completion_flag_1c88](src/units/com_50_wait_script_completion_flag_1c88.asm) |
+| main 68000 | COM_68.P +0x1CDE | 26 | [com_68_wait_script_completion_flag_1cde](src/units/com_68_wait_script_completion_flag_1cde.asm) |
+| main 68000 | SRUN_A.P +0x201C | 26 | [srun_a_wait_script_completion_flag_201c](src/units/srun_a_wait_script_completion_flag_201c.asm) |
+| main 68000 | SRUN_M.PRG +0x238A | 26 | [srun_m_wait_script_completion_flag_238a](src/units/srun_m_wait_script_completion_flag_238a.asm) |
+| main 68000 | SRUN_X.P +0x1C1E | 26 | [srun_x_wait_script_completion_flag_1c1e](src/units/srun_x_wait_script_completion_flag_1c1e.asm) |
 | main 68000 | COM_10.P +0x1868 | 54 | [wait_script_input_or_timeout_com10](src/shared/wait_script_input_or_timeout_com10.s) |
 | main 68000 | COM_11.P +0x1868 | 54 | [wait_script_input_or_timeout_com10](src/shared/wait_script_input_or_timeout_com10.s) |
 | main 68000 | COM_12.P +0x1868 | 54 | [wait_script_input_or_timeout_com10](src/shared/wait_script_input_or_timeout_com10.s) |
