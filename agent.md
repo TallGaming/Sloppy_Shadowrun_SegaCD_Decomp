@@ -8,11 +8,11 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-Track C2 cycle 24 added 6 script callbacks, 6 spans and 976 bytes. The pilot and 8384 assembly units cover 8385 spans and 694710 bytes from 1512 sources.
+Track E cycle 1 added 7 battle-grid routines, 7 spans and 1458 bytes. The pilot and 8391 assembly units cover 8392 spans and 696168 bytes from 1519 sources.
 
-Strict mapped game code is 694700 / 1603072 bytes (43.34%). Cataloged-body overlap is 583568 / 1355508 (43.05%). Unique source coverage is 158182 / 328340 (48.18%).
+Strict mapped game code is 694700 / 1603072 bytes (43.34%). Cataloged-body overlap is 583568 / 1355508 (43.05%). Unique source coverage is 159640 / 328340 (48.62%). The historical game-code denominator excludes BTL images.
 
-The full queue has 14301 entries and 9833 closed identities, with no active claims. It includes 301 Track C2 callbacks and 9 conditional BTL_11 vector candidates. Ownership remains open.
+The full queue has 14294 entries and 9840 closed identities, with no active claims. It includes 301 Track C2 callbacks and 2 remaining conditional BTL_11 vector candidates. Ownership remains open.
 
 The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BTL header copy with zero dropped events. Track E records 10 conditional cross-file edges and 1600 bytes of vector CFGs. See [handoff](docs/HANDOFF.md) for the receipt and limits.
 
@@ -20,6 +20,13 @@ The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BT
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | BTL_11.D +0x08B8 | 20 | [prepare_alternate_grid_search](src/units/btl_11_prepare_alternate_grid_search_08b8.asm) |
+| main 68000 | BTL_11.D +0x0B20 | 188 | [compute_actor_grid_window](src/units/btl_11_compute_actor_grid_window_0b20.asm) |
+| main 68000 | BTL_11.D +0x0BDC | 468 | [build_actor_range_overlay](src/units/btl_11_build_actor_range_overlay_0bdc.asm) |
+| main 68000 | BTL_11.D +0x0E1A | 62 | [clear_actor_grid_flags](src/units/btl_11_clear_actor_grid_flags_0e1a.asm) |
+| main 68000 | BTL_11.D +0x0E58 | 106 | [visit_action_area_points](src/units/btl_11_visit_action_area_points_0e58.asm) |
+| main 68000 | BTL_11.D +0x0F32 | 192 | [evaluate_selected_grid_path](src/units/btl_11_evaluate_selected_grid_path_0f32.asm) |
+| main 68000 | BTL_11.D +0x1072 | 422 | [apply_grid_camera_motion](src/units/btl_11_apply_grid_camera_motion_1072.asm) |
 | main 68000 | SRUN_A.P +0x5CFA | 204 | [srun_a_process_script_record_5cfa](src/units/srun_a_process_script_record_5cfa.asm) |
 | main 68000 | SRUN_A.P +0x5DF4 | 172 | [srun_a_process_script_record_5df4](src/units/srun_a_process_script_record_5df4.asm) |
 | main 68000 | SRUN_A.P +0x5554 | 162 | [srun_a_process_script_record_5554](src/units/srun_a_process_script_record_5554.asm) |

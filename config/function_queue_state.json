@@ -1,6 +1,223 @@
 {
   "claims": {},
   "closed": {
+    "BTL_11.D:[0x1072,extent-pending)": {
+      "approach": "Handwritten 68000 assembly, canonical byte comparison, and static ISO gate",
+      "at": "2026-12-11T16:00:46-05:00",
+      "attempt_id": "20261211-track-e-cycle01-1072-codex-01",
+      "baseline_receipt_sha256": "b1c78e61ca029984db400d3e0fe6493192796277a7330af3949c1fc3c7cb4586",
+      "canonical_target_sha256": "03d8a593a92ab9b1d60fbdcc142694c8b66889472ad78261286e853156fb92ef",
+      "claimed_at": "2026-12-11T15:49:06-05:00",
+      "dedup_key": "20cda15aca9a9672722b4863eb3a879c96ec1dd41bff6622b7d15b3921c234c0",
+      "event": "CLOSE",
+      "evidence": "Hash-bound BTL_11 vector and mapped gameplay callers; complete CFG; no vendor, protected-family, overlap or unclassified direct-call hits; pinned vasm bytes and static ISO match. Residency remains contextual.",
+      "evidence_digest": "4ff3f23c59f707ba5a9734d63eb58cd92f99b69e3bda9e2854729c16f14c1e4c",
+      "function_id": "BTL_11.D:[0x1072,extent-pending)",
+      "hypothesis": "Mapped battle-grid vector is game-authored and matches the named source",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session-configured",
+        "model": "GPT-6 Codex"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "33c0f7e78efd8e05129fec9db8d70b5080ca68a50ac90812e66c0e19c51c4840",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized the unattended matching run"
+    },
+    "BTL_11.D:[0x8B8,extent-pending)": {
+      "approach": "Handwritten 68000 assembly, canonical byte comparison, and static ISO gate",
+      "at": "2026-12-11T16:00:46-05:00",
+      "attempt_id": "20261211-track-e-cycle01-08b8-codex-01",
+      "baseline_receipt_sha256": "b1c78e61ca029984db400d3e0fe6493192796277a7330af3949c1fc3c7cb4586",
+      "canonical_target_sha256": "09df651d679ab3b6ece7ef82a3c9de6221d799dbe722302cdcdcfca3af1589f5",
+      "claimed_at": "2026-12-11T15:49:02-05:00",
+      "dedup_key": "a181d1863df01b3d40be3c569db05a8f6bb0eb600d06ca2cdb72f9fff36be2ad",
+      "event": "CLOSE",
+      "evidence": "Hash-bound BTL_11 vector and mapped gameplay callers; complete CFG; no vendor, protected-family, overlap or unclassified direct-call hits; pinned vasm bytes and static ISO match. Residency remains contextual.",
+      "evidence_digest": "4ff3f23c59f707ba5a9734d63eb58cd92f99b69e3bda9e2854729c16f14c1e4c",
+      "function_id": "BTL_11.D:[0x8B8,extent-pending)",
+      "hypothesis": "Mapped battle-grid vector is game-authored and matches the named source",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session-configured",
+        "model": "GPT-6 Codex"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "33c0f7e78efd8e05129fec9db8d70b5080ca68a50ac90812e66c0e19c51c4840",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized the unattended matching run"
+    },
+    "BTL_11.D:[0xB20,extent-pending)": {
+      "approach": "Handwritten 68000 assembly, canonical byte comparison, and static ISO gate",
+      "at": "2026-12-11T16:00:46-05:00",
+      "attempt_id": "20261211-track-e-cycle01-0b20-codex-01",
+      "baseline_receipt_sha256": "b1c78e61ca029984db400d3e0fe6493192796277a7330af3949c1fc3c7cb4586",
+      "canonical_target_sha256": "65362ed53f9b47b6c5e0c31735b8ddbdfe441e40642bf3654fb0947da99df32b",
+      "claimed_at": "2026-12-11T15:49:03-05:00",
+      "dedup_key": "e4cf3ec82d686d282360badc5664ab615af62a7338e65950d2f74f3c4a2a4717",
+      "event": "CLOSE",
+      "evidence": "Hash-bound BTL_11 vector and mapped gameplay callers; complete CFG; no vendor, protected-family, overlap or unclassified direct-call hits; pinned vasm bytes and static ISO match. Residency remains contextual.",
+      "evidence_digest": "4ff3f23c59f707ba5a9734d63eb58cd92f99b69e3bda9e2854729c16f14c1e4c",
+      "function_id": "BTL_11.D:[0xB20,extent-pending)",
+      "hypothesis": "Mapped battle-grid vector is game-authored and matches the named source",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session-configured",
+        "model": "GPT-6 Codex"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "33c0f7e78efd8e05129fec9db8d70b5080ca68a50ac90812e66c0e19c51c4840",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized the unattended matching run"
+    },
+    "BTL_11.D:[0xBDC,extent-pending)": {
+      "approach": "Handwritten 68000 assembly, canonical byte comparison, and static ISO gate",
+      "at": "2026-12-11T16:00:46-05:00",
+      "attempt_id": "20261211-track-e-cycle01-0bdc-codex-01",
+      "baseline_receipt_sha256": "b1c78e61ca029984db400d3e0fe6493192796277a7330af3949c1fc3c7cb4586",
+      "canonical_target_sha256": "241ad5512389a4154fd25ff3d46823aa68d11ab8b92dcf6d12ff22ffdb9e72e4",
+      "claimed_at": "2026-12-11T15:49:03-05:00",
+      "dedup_key": "9c74460b57dfeb21bcefe2075a1f887a586ef36dd70dc0902dcdec40abc75f30",
+      "event": "CLOSE",
+      "evidence": "Hash-bound BTL_11 vector and mapped gameplay callers; complete CFG; no vendor, protected-family, overlap or unclassified direct-call hits; pinned vasm bytes and static ISO match. Residency remains contextual.",
+      "evidence_digest": "4ff3f23c59f707ba5a9734d63eb58cd92f99b69e3bda9e2854729c16f14c1e4c",
+      "function_id": "BTL_11.D:[0xBDC,extent-pending)",
+      "hypothesis": "Mapped battle-grid vector is game-authored and matches the named source",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session-configured",
+        "model": "GPT-6 Codex"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "33c0f7e78efd8e05129fec9db8d70b5080ca68a50ac90812e66c0e19c51c4840",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized the unattended matching run"
+    },
+    "BTL_11.D:[0xE1A,extent-pending)": {
+      "approach": "Handwritten 68000 assembly, canonical byte comparison, and static ISO gate",
+      "at": "2026-12-11T16:00:46-05:00",
+      "attempt_id": "20261211-track-e-cycle01-0e1a-codex-01",
+      "baseline_receipt_sha256": "b1c78e61ca029984db400d3e0fe6493192796277a7330af3949c1fc3c7cb4586",
+      "canonical_target_sha256": "7ba964aac3507de5710d8b3e7db609d4951703341c843b19dd5bd30e27577da8",
+      "claimed_at": "2026-12-11T15:49:04-05:00",
+      "dedup_key": "9d7f69a06da4713be5ada99da394d2a60cb9c8e5f1a27a2e83d03607022a10b4",
+      "event": "CLOSE",
+      "evidence": "Hash-bound BTL_11 vector and mapped gameplay callers; complete CFG; no vendor, protected-family, overlap or unclassified direct-call hits; pinned vasm bytes and static ISO match. Residency remains contextual.",
+      "evidence_digest": "4ff3f23c59f707ba5a9734d63eb58cd92f99b69e3bda9e2854729c16f14c1e4c",
+      "function_id": "BTL_11.D:[0xE1A,extent-pending)",
+      "hypothesis": "Mapped battle-grid vector is game-authored and matches the named source",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session-configured",
+        "model": "GPT-6 Codex"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "33c0f7e78efd8e05129fec9db8d70b5080ca68a50ac90812e66c0e19c51c4840",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized the unattended matching run"
+    },
+    "BTL_11.D:[0xE58,extent-pending)": {
+      "approach": "Handwritten 68000 assembly, canonical byte comparison, and static ISO gate",
+      "at": "2026-12-11T16:00:46-05:00",
+      "attempt_id": "20261211-track-e-cycle01-0e58-codex-01",
+      "baseline_receipt_sha256": "b1c78e61ca029984db400d3e0fe6493192796277a7330af3949c1fc3c7cb4586",
+      "canonical_target_sha256": "5738834d2e131887daf1291c632f6835f189afdf06b75b61078d06fe02d1d430",
+      "claimed_at": "2026-12-11T15:49:05-05:00",
+      "dedup_key": "63ba1c092d5eaa1f942a3dbd72ff4f46ddfdf916bff08f0be5ef4bac6a511821",
+      "event": "CLOSE",
+      "evidence": "Hash-bound BTL_11 vector and mapped gameplay callers; complete CFG; no vendor, protected-family, overlap or unclassified direct-call hits; pinned vasm bytes and static ISO match. Residency remains contextual.",
+      "evidence_digest": "4ff3f23c59f707ba5a9734d63eb58cd92f99b69e3bda9e2854729c16f14c1e4c",
+      "function_id": "BTL_11.D:[0xE58,extent-pending)",
+      "hypothesis": "Mapped battle-grid vector is game-authored and matches the named source",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session-configured",
+        "model": "GPT-6 Codex"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "33c0f7e78efd8e05129fec9db8d70b5080ca68a50ac90812e66c0e19c51c4840",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized the unattended matching run"
+    },
+    "BTL_11.D:[0xF32,extent-pending)": {
+      "approach": "Handwritten 68000 assembly, canonical byte comparison, and static ISO gate",
+      "at": "2026-12-11T16:00:46-05:00",
+      "attempt_id": "20261211-track-e-cycle01-0f32-codex-01",
+      "baseline_receipt_sha256": "b1c78e61ca029984db400d3e0fe6493192796277a7330af3949c1fc3c7cb4586",
+      "canonical_target_sha256": "e77ca9036bf259e2943b0aa5366900bb6853cfd7941764c05e36d0c7b86018e3",
+      "claimed_at": "2026-12-11T15:49:05-05:00",
+      "dedup_key": "4b6a1916b5079809ea96e9befad98901665c37b72c234e31297718600908b90d",
+      "event": "CLOSE",
+      "evidence": "Hash-bound BTL_11 vector and mapped gameplay callers; complete CFG; no vendor, protected-family, overlap or unclassified direct-call hits; pinned vasm bytes and static ISO match. Residency remains contextual.",
+      "evidence_digest": "4ff3f23c59f707ba5a9734d63eb58cd92f99b69e3bda9e2854729c16f14c1e4c",
+      "function_id": "BTL_11.D:[0xF32,extent-pending)",
+      "hypothesis": "Mapped battle-grid vector is game-authored and matches the named source",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "session-configured",
+        "model": "GPT-6 Codex"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "33c0f7e78efd8e05129fec9db8d70b5080ca68a50ac90812e66c0e19c51c4840",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm 1.9a -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized the unattended matching run"
+    },
     "COM_10.P:[0x102,extent-pending)": {
       "approach": "compare exact confirmed 32-byte body and maximal matching runs against qualified Japanese BIOS; inspect +0x30 caller; do not repeat module-wide overlay scan",
       "at": "2026-11-28T15:10:56-05:00",

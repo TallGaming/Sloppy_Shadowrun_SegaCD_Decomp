@@ -1,12 +1,12 @@
 # Handoff - 2026-12-11
 
-The pilot and 8384 assembly units cover 8385 spans and 694710 bytes from 1512 sources. Track C2 cycle 24 added 6 routines, 6 spans and 976 bytes. Use this checkout and local reference paths. Never modify external files. Preserve both vendor modules and all listed protected families.
+The pilot and 8391 assembly units cover 8392 spans and 696168 bytes from 1519 sources. Track E cycle 1 added 7 routines, 7 spans and 1458 bytes. Use this checkout and local reference paths. Never modify external files. Preserve both vendor modules and all listed protected families.
 
-Strict mapped game code is 694700 / 1603072 bytes (43.34%). Cataloged-body overlap is 583568 / 1355508 (43.05%). Unique source coverage is 158182 / 328340 (48.18%).
+Strict mapped game code is 694700 / 1603072 bytes (43.34%). Cataloged-body overlap is 583568 / 1355508 (43.05%). Unique source coverage is 159640 / 328340 (48.62%). The historical game-code denominator excludes BTL images.
 
-The full queue has 14301 entries and 9833 closed identities, with no active claims. It includes 301 Track C2 callbacks and 9 conditional BTL_11 vector candidates. Ownership remains open.
+The full queue has 14294 entries and 9840 closed identities, with no active claims. It includes 301 Track C2 callbacks and 2 conditional BTL_11 vector candidates. Ownership remains open.
 
-The pilot and static ISO gates passed. All six gates and 239 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 b1c78e61ca029984db400d3e0fe6493192796277a7330af3949c1fc3c7cb4586. Doctor reports missing pinned Git Perl and a Python version warning.
+The pilot and static ISO gates passed. All six gates and 239 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 33c0f7e78efd8e05129fec9db8d70b5080ca68a50ac90812e66c0e19c51c4840. Doctor reports missing pinned Git Perl and a Python version warning.
 
 ## Track F storage and dispatch
 
@@ -22,7 +22,7 @@ The BTL_11.D request occurred at `$01030A` at frame 128563, with destination Sub
 
 At frame 128594 the ten-longword copy reached `$FFCE82` in 2M mode. The saved values were `$FFCEA2 = $0021079A` and `$FFC40C = $00210028`. Both `$0102A8` and `$006072` were observed during the COM interval in 2M mode with register 2 and pending DMNA 1. The hash-bound receipt is `build/runtime/subcpu-trace/run-6_4s64eq/validated-boot-receipt.json`; the input schedule is `build/runtime/subcpu-trace/run-prompt37-clean/guided-inputs.json`. The trace captures writes before CPU access and after device access; unknown mappings fail validation.
 
-Track E freezes the receipt summary in `reference/track_e_evidence.json`. It adds 10 contextual edges from supported COM_11 callers and 9 complete BTL_11 vector CFGs totaling 1600 bytes. The edges require BTL_11 to remain resident and unchanged; they do not resolve all executions of those COM sites. The calls at COM_11 `+0x4BB6` and `+0x4BC6` belong to an unsupported entry and remain excluded. The 30 sibling overlays remain unproved: the common startup loader reads the runtime index `$FFBD08`, while five sibling loader sequences differ. Matching bytes alone do not prove the selected BTL file. COM_68 is excluded. No BTL assembly is enrolled.
+Track E freezes the receipt summary in `reference/track_e_evidence.json`. It adds 10 contextual edges from supported COM_11 callers and 9 complete BTL_11 vector CFGs totaling 1600 bytes; 7 bodies now match. The edges require BTL_11 to remain resident and unchanged; they do not resolve all executions of those COM sites. The calls at COM_11 `+0x4BB6` and `+0x4BC6` belong to an unsupported entry and remain excluded. The 30 sibling overlays remain unproved: the common startup loader reads the runtime index `$FFBD08`, while five sibling loader sequences differ. Matching bytes alone do not prove the selected BTL file. COM_68 is excluded.
 
 ## Next priorities
 

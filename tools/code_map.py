@@ -477,6 +477,25 @@ def build(root=ROOT, stage='f'):
         if audit['inputs'][name] != bindings[name]:
             raise ValueError(f'historical census audit no longer binds {name}')
     md = _strict_decoder()
+    # BTL files are outside the historical executable catalog, so the image
+    # loop below cannot bind their maintained sources. Bind them separately.
+    btl_units = [unit for unit in manifest['assembly_units'] if unit.get('track_e')]
+    if level >= 4 and btl_units:
+        from . import track_e
+        _, btl, _, _ = track_e.load_inputs(root)
+        for unit in btl_units:
+            lo, hi = unit['start'], unit['end_exclusive']
+            if (unit['file'] != track_e.BTL or not 0 <= lo < hi <= len(btl)
+                    or unit['length'] != hi - lo or sha(btl[lo:hi]) != unit['sha256']
+                    or unit['track_e'] != {'primary_entry': lo, 'receipt_sha256': track_e.EVIDENCE_HASH}):
+                raise ValueError('unproved BTL source range: ' + unit['id'])
+            source = root / unit['authored_source']
+            source_bytes = source.read_bytes()
+            source_code = '\n'.join(line.split(';', 1)[0] for line in source_bytes.decode('utf-8').splitlines())
+            if re.search(r'(?i)\b(?:dc|dcb|ds)\.[bwl]\b|\b(?:incbin|include|even|cnop|align)\b', source_code):
+                raise ValueError('maintained unit needs explicit typed spans before mapping: ' + unit['id'])
+            strict_block(btl, lo, hi, track_e.BASE, md)
+            bindings[unit['authored_source']] = sha(source_bytes)
     baseline = Counter()
     groups, instruction_keys, image_groups = set(), set(), defaultdict(list)
     images = []

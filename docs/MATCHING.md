@@ -8,6 +8,21 @@ For current function matching, follow [definitions.md](definitions.md) and use t
 
 For enrollment decisions, compare complete instruction sequences from reviewed function boundaries and record exact-byte and mnemonic/size evidence separately. The queue-ranking discovery scan is broader: it checks every even byte offset across all 46 inventory-verified executable-bearing files and records only Capstone mnemonics and instruction sizes, without operands or reconstructed assembly. That scan can count data as a false template occurrence, so it is a conservative priority screen, not proof of code ownership. Boundary review remains required. Candidate bodies are now trimmed by a reachable 68000 CFG before hashing: conditional branches follow both edges, BSR/JSR resume at fallthrough, and RTS/RTE/JMP or the next known entry ends traversal. Incomplete CFG bodies are not hashed or deduplicated and rank below complete bodies. This static boundary evidence still does not establish authorship.
 
+## Track E battle-grid cycle
+
+Seven BTL_11.D vector bodies match 1458 bytes in seven spans. The COM_11 boot receipt and existing mapped callers support their entries. Complete CFG and direct-call checks found no unclassified calls, vendor matches or protected VDP/renderer signatures. The individual bodies were not runtime traced.
+
+| BTL_11.D range | Bytes | Source |
+|---|---:|---|
+| 0x08B8–0x08CC | 20 | `src/units/btl_11_prepare_alternate_grid_search_08b8.asm` |
+| 0x0B20–0x0BDC | 188 | `src/units/btl_11_compute_actor_grid_window_0b20.asm` |
+| 0x0BDC–0x0DB0 | 468 | `src/units/btl_11_build_actor_range_overlay_0bdc.asm` |
+| 0x0E1A–0x0E58 | 62 | `src/units/btl_11_clear_actor_grid_flags_0e1a.asm` |
+| 0x0E58–0x0EC2 | 106 | `src/units/btl_11_visit_action_area_points_0e58.asm` |
+| 0x0F32–0x0FF2 | 192 | `src/units/btl_11_evaluate_selected_grid_path_0f32.asm` |
+| 0x1072–0x1218 | 422 | `src/units/btl_11_apply_grid_camera_motion_1072.asm` |
+
+The static ISO gate receipt SHA-256 is `33c0f7e78efd8e05129fec9db8d70b5080ca68a50ac90812e66c0e19c51c4840`.
 ## Current handoff checkpoint — 2026-12-01
 
 217 matches, 19,480 bytes; current static receipt SHA-256 `2766d3570e519bf10d041f085ac49387c0f4842108e361bdc3d4fc38d30149d7`. Current-session exact ranges are listed below. The dated sections retain historical acceptance counts and receipts. Ownership inferred; runtime unobserved.
