@@ -2740,3 +2740,10 @@ The 3 named routines cover 73 callback spans and 4306 bytes. Each copy has hash-
 - `process_display_row_rotation_task`: COM_10.P +0x2AB8; 58 bytes in 37 copies. Source [assembly](../src/shared/process_display_row_rotation_task.s).
 - `process_record_slot_resource_task_com10`: COM_10.P +0x3338; 60 bytes in 30 copies. Source [assembly](../src/shared/process_record_slot_resource_task_com10.s).
 - `process_record_slot_resource_task_com42`: COM_42.P +0x3FFE; 60 bytes in 6 copies. Source [assembly](../src/shared/process_record_slot_resource_task_com42.s).
+
+## Track C2 shared callback cycle 6 â€” 2026-12-11
+
+The 2 named routines cover 36 callback spans and 2880 bytes. Each copy has hash-bound record-callback evidence and a complete decoded CFG. The 46-image audit found no protected vendor hit, manifest overlap or unclassified direct call to an enrolled entry. Matched record-panel tasks and menu state paths support game ownership. Protected helpers and data remain separate. Pinned vasm matched every source. The static ISO gate passed; runtime was not run. All six gates and 227 tests passed.
+
+- `process_record_panel_word_cycle_task_com10`: COM_10.P +0x707C; 80 bytes in 30 copies. Source [assembly](../src/shared/process_record_panel_word_cycle_task_com10.s).
+- `process_record_panel_word_cycle_task_com42`: COM_42.P +0x78B4; 80 bytes in 6 copies. Source [assembly](../src/shared/process_record_panel_word_cycle_task_com42.s).

@@ -8,11 +8,11 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-Track C2 cycle 5 added 3 shared routines, 73 spans and 4306 bytes. The pilot and 7933 assembly units cover 7934 spans and 655394 bytes from 1375 sources.
+Track C2 cycle 6 added 2 shared routines, 36 spans and 2880 bytes. The pilot and 7969 assembly units cover 7970 spans and 658274 bytes from 1377 sources.
 
-Strict mapped game code is 655280 / 1603072 bytes (40.88%). Cataloged-body overlap is 576870 / 1355508 (42.56%). Unique source coverage is 144928 / 328340 (44.14%).
+Strict mapped game code is 658160 / 1603072 bytes (41.06%). Cataloged-body overlap is 576870 / 1355508 (42.56%). Unique source coverage is 145088 / 328340 (44.19%).
 
-The full queue has 14745 entries and 9382 closed identities, with no active claims. It includes 670 Track C2 callback candidates. Ownership remains open.
+The full queue has 14709 entries and 9418 closed identities, with no active claims. It includes 634 Track C2 callback candidates. Ownership remains open.
 
 The Track E diagnostic did not reach a COM request. The static ISO matches. All six gates and 227 tests passed.
 
@@ -20,6 +20,42 @@ The Track E diagnostic did not reach a COM request. The static ISO matches. All 
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_10.P +0x707C | 80 | [process_record_panel_word_cycle_task_com10](src/shared/process_record_panel_word_cycle_task_com10.s) |
+| main 68000 | COM_11.P +0x707C | 80 | [process_record_panel_word_cycle_task_com10](src/shared/process_record_panel_word_cycle_task_com10.s) |
+| main 68000 | COM_12.P +0x707C | 80 | [process_record_panel_word_cycle_task_com10](src/shared/process_record_panel_word_cycle_task_com10.s) |
+| main 68000 | COM_13.P +0x707C | 80 | [process_record_panel_word_cycle_task_com10](src/shared/process_record_panel_word_cycle_task_com10.s) |
+| main 68000 | COM_14.P +0x707C | 80 | [process_record_panel_word_cycle_task_com10](src/shared/process_record_panel_word_cycle_task_com10.s) |
+| main 68000 | COM_20.P +0x707C | 80 | [process_record_panel_word_cycle_task_com10](src/shared/process_record_panel_word_cycle_task_com10.s) |
+| main 68000 | COM_21.P +0x707C | 80 | [process_record_panel_word_cycle_task_com10](src/shared/process_record_panel_word_cycle_task_com10.s) |
+| main 68000 | COM_22.P +0x707C | 80 | [process_record_panel_word_cycle_task_com10](src/shared/process_record_panel_word_cycle_task_com10.s) |
+| main 68000 | COM_30.P +0x707C | 80 | [process_record_panel_word_cycle_task_com10](src/shared/process_record_panel_word_cycle_task_com10.s) |
+| main 68000 | COM_31.P +0x707C | 80 | [process_record_panel_word_cycle_task_com10](src/shared/process_record_panel_word_cycle_task_com10.s) |
+| main 68000 | COM_32.P +0x707C | 80 | [process_record_panel_word_cycle_task_com10](src/shared/process_record_panel_word_cycle_task_com10.s) |
+| main 68000 | COM_33.P +0x707C | 80 | [process_record_panel_word_cycle_task_com10](src/shared/process_record_panel_word_cycle_task_com10.s) |
+| main 68000 | COM_34.P +0x707C | 80 | [process_record_panel_word_cycle_task_com10](src/shared/process_record_panel_word_cycle_task_com10.s) |
+| main 68000 | COM_35.P +0x707C | 80 | [process_record_panel_word_cycle_task_com10](src/shared/process_record_panel_word_cycle_task_com10.s) |
+| main 68000 | COM_40.P +0x707C | 80 | [process_record_panel_word_cycle_task_com10](src/shared/process_record_panel_word_cycle_task_com10.s) |
+| main 68000 | COM_41.P +0x707C | 80 | [process_record_panel_word_cycle_task_com10](src/shared/process_record_panel_word_cycle_task_com10.s) |
+| main 68000 | COM_51.P +0x707C | 80 | [process_record_panel_word_cycle_task_com10](src/shared/process_record_panel_word_cycle_task_com10.s) |
+| main 68000 | COM_52.P +0x707C | 80 | [process_record_panel_word_cycle_task_com10](src/shared/process_record_panel_word_cycle_task_com10.s) |
+| main 68000 | COM_60.P +0x707C | 80 | [process_record_panel_word_cycle_task_com10](src/shared/process_record_panel_word_cycle_task_com10.s) |
+| main 68000 | COM_61.P +0x707C | 80 | [process_record_panel_word_cycle_task_com10](src/shared/process_record_panel_word_cycle_task_com10.s) |
+| main 68000 | COM_62.P +0x707C | 80 | [process_record_panel_word_cycle_task_com10](src/shared/process_record_panel_word_cycle_task_com10.s) |
+| main 68000 | COM_63.P +0x707C | 80 | [process_record_panel_word_cycle_task_com10](src/shared/process_record_panel_word_cycle_task_com10.s) |
+| main 68000 | COM_64.P +0x707C | 80 | [process_record_panel_word_cycle_task_com10](src/shared/process_record_panel_word_cycle_task_com10.s) |
+| main 68000 | COM_65.P +0x707C | 80 | [process_record_panel_word_cycle_task_com10](src/shared/process_record_panel_word_cycle_task_com10.s) |
+| main 68000 | COM_66.P +0x707C | 80 | [process_record_panel_word_cycle_task_com10](src/shared/process_record_panel_word_cycle_task_com10.s) |
+| main 68000 | COM_67.P +0x707C | 80 | [process_record_panel_word_cycle_task_com10](src/shared/process_record_panel_word_cycle_task_com10.s) |
+| main 68000 | COM_70.P +0x707C | 80 | [process_record_panel_word_cycle_task_com10](src/shared/process_record_panel_word_cycle_task_com10.s) |
+| main 68000 | COM_71.P +0x707C | 80 | [process_record_panel_word_cycle_task_com10](src/shared/process_record_panel_word_cycle_task_com10.s) |
+| main 68000 | COM_72.P +0x707C | 80 | [process_record_panel_word_cycle_task_com10](src/shared/process_record_panel_word_cycle_task_com10.s) |
+| main 68000 | COM_73.P +0x707C | 80 | [process_record_panel_word_cycle_task_com10](src/shared/process_record_panel_word_cycle_task_com10.s) |
+| main 68000 | COM_42.P +0x78B4 | 80 | [process_record_panel_word_cycle_task_com42](src/shared/process_record_panel_word_cycle_task_com42.s) |
+| main 68000 | COM_43.P +0x78B4 | 80 | [process_record_panel_word_cycle_task_com42](src/shared/process_record_panel_word_cycle_task_com42.s) |
+| main 68000 | COM_44.P +0x78B4 | 80 | [process_record_panel_word_cycle_task_com42](src/shared/process_record_panel_word_cycle_task_com42.s) |
+| main 68000 | COM_53.P +0x78B4 | 80 | [process_record_panel_word_cycle_task_com42](src/shared/process_record_panel_word_cycle_task_com42.s) |
+| main 68000 | COM_54.P +0x78B4 | 80 | [process_record_panel_word_cycle_task_com42](src/shared/process_record_panel_word_cycle_task_com42.s) |
+| main 68000 | COM_74.P +0x78B4 | 80 | [process_record_panel_word_cycle_task_com42](src/shared/process_record_panel_word_cycle_task_com42.s) |
 | main 68000 | COM_10.P +0x2AB8 | 58 | [process_display_row_rotation_task](src/shared/process_display_row_rotation_task.s) |
 | main 68000 | COM_11.P +0x2AB8 | 58 | [process_display_row_rotation_task](src/shared/process_display_row_rotation_task.s) |
 | main 68000 | COM_12.P +0x2AB8 | 58 | [process_display_row_rotation_task](src/shared/process_display_row_rotation_task.s) |
