@@ -955,6 +955,17 @@ def build(root=ROOT, stage='f'):
         result['trace_coverage']['observed_catalog_instruction_keys'] = len(observed & instruction_keys)
         result['trace_coverage']['newly_observed_instruction_keys'] = len(observed - instruction_keys)
         result['trace_coverage']['catalog_key_coverage_fraction'] = len(observed & instruction_keys) / len(instruction_keys)
+        if (root / 'reference/track_e_evidence.json').is_file():
+            from . import track_e
+            com_image = next(image for image in images if image['file'] == track_e.COM)
+            com_catalog = next(record for record in catalog['files'] if record['file'] == track_e.COM)
+            bindings['tools/track_e.py'] = sha((root / 'tools/track_e.py').read_bytes())
+            bindings['tools/verify_boot_trace.py'] = sha((root / 'tools/verify_boot_trace.py').read_bytes())
+            bindings[track_e.EVIDENCE] = sha((root / track_e.EVIDENCE).read_bytes())
+            result['track_e'] = track_e.build_map(root, com_image, com_catalog, manifest)
+            by_site = {site['file_offset']: site for site in com_image['indirect_sites']}
+            for edge in result['track_e']['edges']:
+                by_site[edge['site']].setdefault('track_e_contextual_edges', []).append(edge)
     result['summary'] = summarize(result)
     return result
 

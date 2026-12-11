@@ -173,6 +173,9 @@ def _incremental_context_sha256(root: Path) -> str:
         root / "tools" / "queue_priority.py",
         root / "tools" / "track_d.py",
     )
+    if (root / 'reference/track_e_evidence.json').is_file():
+        paths += (root / 'reference/track_e_evidence.json', root / 'tools/track_e.py', root / 'tools/verify_boot_trace.py',
+                  root / 'extracted/full/files/BTL_11.D')
     digest = hashlib.sha256()
     for path in paths:
         digest.update(path.relative_to(root).as_posix().encode("utf-8"))
@@ -601,6 +604,7 @@ def build() -> dict:
     result = augment_to_fixed_point(ROOT, result, corpus=blob)
     attach_track_d(result, blob, ROOT)
     attach_track_c2(result, blob, ROOT)
+    attach_track_e(result, ROOT)
     return result
 
 
@@ -912,10 +916,43 @@ def attach_track_d(result: dict, corpus: dict[str, bytes], root: Path) -> None:
                                    enrolled_envelope_overlaps=[list(pair) for pair in overlaps])
 
 
+def attach_track_e(result: dict, root: Path) -> None:
+    """Queue supported BTL vector CFGs under the observed resident context."""
+    from . import track_e
+    path = root / 'reference/code_map.json'
+    raw = path.read_bytes()
+    code_map = json.loads(raw)
+    if 'track_e' not in code_map:
+        return
+    _check_code_map_bindings(root, code_map)
+    _, blob, _, _ = track_e.load_inputs(root)
+    existing = {(item['file'], int(item['offset'], 16)) for item in result['queue']}
+    as_offset = lambda value: int(value, 0) if isinstance(value, str) else int(value)
+    accepted = [(as_offset(item['start']), as_offset(item['end_exclusive']))
+                for item in result.get('accepted_coverage', []) if item['file'] == track_e.BTL]
+    for body in code_map['track_e']['bodies']:
+        start, end = body['start'], body['end_exclusive']
+        if (track_e.BTL, start) in existing or any(start < b and a < end for a, b in accepted):
+            continue
+        if sha(blob[start:end]) != body['sha256'] or body['image_sha256'] != track_e.BTL_HASH:
+            raise ValueError('Track E queue body hash mismatch')
+        evidence = dict(body, code_map_sha256=sha(raw))
+        result['queue'].append({'file': track_e.BTL, 'offset': f'0x{start:X}',
+                                'kind': 'track_e_battle_vector', 'ownership': 'unknown', 'priority': 55,
+                                'first_instruction': decode_prefix(blob, start),
+                                'evidence': ['contextual vector CFG; ownership and residency require review'],
+                                'track_e': evidence})
+    result['queue'].sort(key=lambda item: (item['priority'], item['file'], int(item['offset'], 16)))
+    result['method'] += '; Track E adds conditional, hash-bound BTL vectors'
+
+
 def _check_code_map_bindings(root: Path, code_map: dict) -> None:
-    for relative in ("reference/inventory.json", "reference/ghidra_function_discovery.json",
+    paths = ("reference/inventory.json", "reference/ghidra_function_discovery.json",
                      "reference/function_census.json", "reference/manifest.json",
-                     "tools/code_map.py", "tools/track_d.py"):
+                     "tools/code_map.py", "tools/track_d.py")
+    if 'track_e' in code_map:
+        paths += ('tools/track_e.py', 'tools/verify_boot_trace.py', 'reference/track_e_evidence.json')
+    for relative in paths:
         if code_map.get("inputs", {}).get(relative) != sha((root / relative).read_bytes()):
             raise ValueError(f"stale Track D code-map input: {relative}")
 

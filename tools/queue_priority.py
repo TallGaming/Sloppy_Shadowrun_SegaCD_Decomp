@@ -354,6 +354,19 @@ def candidate_slices(items, corpus, spans, root: Path | None = None):
     for item in items:
         file_name = item["file"]
         start = int(item["offset"], 16)
+        if 'track_e' in item:
+            evidence = item['track_e']
+            data = corpus[file_name]
+            end = evidence.get('end_exclusive')
+            if (evidence.get('primary_entry') != start or evidence.get('start') != start or
+                    evidence.get('status') != 'COMPLETE_CONTEXTUAL_CFG; provenance requires review' or
+                    type(end) is not int or not start < end <= len(data) or
+                    sha256(data) != evidence.get('image_sha256') or
+                    end - start != evidence.get('length') or sha256(data[start:end]) != evidence.get('sha256') or
+                    not evidence.get('caller_sites')):
+                raise ValueError('invalid Track E queue evidence')
+            output.append((item, start, end, data[start:end], 'track-e-contextual'))
+            continue
         if "track_c2" in item:
             evidence = item["track_c2"]
             data = corpus[file_name]
@@ -563,6 +576,7 @@ def candidate_sort_key(item):
         "unclaimed_code_gap": 3,
         "post_copy_entry": 4,
         "entry_root": 5,
+        "track_e_battle_vector": 0,
     }
     boundary_order = {
         "decoded-cfg-terminators": 0,
@@ -602,6 +616,10 @@ def candidate_sort_key(item):
 def rank_candidates(items, root: Path):
     """Rank entries by byte and instruction-template uniqueness across 46 files."""
     corpus = load_corpus(root)
+    if any('track_e' in item for item in items):
+        from . import track_e
+        _, btl, _, _ = track_e.load_inputs(root)
+        corpus[track_e.BTL] = btl
     spans = screened_spans(root, corpus)
     slices = candidate_slices(items, corpus, spans, root)
     signatures = {

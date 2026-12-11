@@ -1,3 +1,3 @@
 State: 8385 matched spans / 694710 bytes; 301 Track C2 callbacks remain queued.
-Evidence: The clean boot replay proves COM_11.P and BTL_11.D with zero dropped events and no intervening region writes.
-Next: Implement only hash-bound Track E edges supported by the trace and static evidence.
+Evidence: Track E records 10 conditional COM_11.P to BTL_11.D edges and 9 vector bodies from the zero-drop boot replay.
+Next: Audit BTL vector provenance, callers and residency before enrollment; then continue clean Track C2 work.

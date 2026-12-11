@@ -4,9 +4,9 @@ The pilot and 8384 assembly units cover 8385 spans and 694710 bytes from 1512 so
 
 Strict mapped game code is 694700 / 1603072 bytes (43.34%). Cataloged-body overlap is 583568 / 1355508 (43.05%). Unique source coverage is 158182 / 328340 (48.18%).
 
-The full queue has 14292 entries and 9833 closed identities, with no active claims. It includes 301 Track C2 callback candidates. Ownership remains open.
+The full queue has 14301 entries and 9833 closed identities, with no active claims. It includes 301 Track C2 callbacks and 9 conditional BTL_11 vector candidates. Ownership remains open.
 
-The pilot and static ISO gates passed. All six gates and 233 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 b1c78e61ca029984db400d3e0fe6493192796277a7330af3949c1fc3c7cb4586. Doctor reports missing pinned Git Perl and a Python version warning.
+The pilot and static ISO gates passed. All six gates and 239 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 b1c78e61ca029984db400d3e0fe6493192796277a7330af3949c1fc3c7cb4586. Doctor reports missing pinned Git Perl and a Python version warning.
 
 ## Track F storage and dispatch
 
@@ -22,8 +22,10 @@ The BTL_11.D request occurred at `$01030A` at frame 128563, with destination Sub
 
 At frame 128594 the ten-longword copy reached `$FFCE82` in 2M mode. The saved values were `$FFCEA2 = $0021079A` and `$FFC40C = $00210028`. Both `$0102A8` and `$006072` were observed during the COM interval in 2M mode with register 2 and pending DMNA 1. The hash-bound receipt is `build/runtime/subcpu-trace/run-6_4s64eq/validated-boot-receipt.json`; the input schedule is `build/runtime/subcpu-trace/run-prompt37-clean/guided-inputs.json`. The trace captures writes before CPU access and after device access; unknown mappings fail validation.
 
+Track E freezes the receipt summary in `reference/track_e_evidence.json`. It adds 10 contextual edges from supported COM_11 callers and 9 complete BTL_11 vector CFGs totaling 1600 bytes. The edges require BTL_11 to remain resident and unchanged; they do not resolve all executions of those COM sites. The calls at COM_11 `+0x4BB6` and `+0x4BC6` belong to an unsupported entry and remain excluded. The 30 sibling overlays remain unproved: the common startup loader reads the runtime index `$FFBD08`, while five sibling loader sequences differ. Matching bytes alone do not prove the selected BTL file. COM_68 is excluded. No BTL assembly is enrolled.
+
 ## Next priorities
 
-1. Build Track E only from the proved COM_11.P to BTL_11.D path and any independently equivalent sibling binding.
+1. Audit BTL_11 vector ownership, all callers and residency before claiming a Track E match. Prove each additional COM/BTL binding independently.
 2. Prove each script boundary and cursor transition before promoting Track F opcode edges.
 3. Preserve the four-word RAM-record test until the 32 unmapped possible direct-call sites in eight copies are classified.

@@ -145,6 +145,11 @@ def load_units(manifest: dict | None = None) -> list[dict]:
         identity = unit.get("file")
         if not isinstance(identity, str) or not identity:
             _fail(f"{unit_id}: file is required for canonical identity validation")
+        if identity.upper().startswith('BTL_') or unit.get('track_e') is not None:
+            from .track_e import EVIDENCE_HASH
+            if (identity != 'BTL_11.D' or 'ranges' in unit or
+                    unit.get('track_e') != {'primary_entry': start, 'receipt_sha256': EVIDENCE_HASH}):
+                _fail(f"{unit_id}: unproved or non-contiguous Track E file")
         _reject_vendor_enrollment(unit_id, identity, lba, start, end)
         source = unit.get("authored_source", unit.get("source"))
         if not isinstance(source, str) or not source:
@@ -208,7 +213,7 @@ def assemble_unit(unit: dict) -> dict:
     source = unit["source_path"]
     text = source.read_text(encoding="utf-8")
     _reject_shortcuts(text, unit["id"])
-    if "ranges" in unit or unit.get("track_c2"):
+    if "ranges" in unit or unit.get("track_c2") or unit.get("track_e"):
         track_d.validate_source(text)
     result = subprocess.run(
         [str(_assembler()), *FLAGS, "-L", str(listing), "-o", str(temporary), str(source)],
@@ -308,6 +313,8 @@ def verify_unit(unit: dict, manifest: dict, iso_path: Path, inventory: dict | No
         raise ValueError(f"{unit['id']}: manifest SHA-256 does not bind canonical unit bytes")
     if unit.get("track_c2"):
         _verify_track_c2_evidence(unit, manifest, iso_path, inventory)
+    if unit.get("track_e"):
+        _verify_track_e_evidence(unit, manifest, iso_path, inventory)
     receipt.update({"status": "SOURCE/ASSEMBLY MATCH VERIFIED; runtime behavior pending", "canonical_disc_offset": f"0x{disc_offset:X}"})
     receipt_path.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
     return receipt
@@ -402,6 +409,31 @@ def _verify_track_c2_evidence(unit, manifest, iso_path, inventory):
         raise ValueError(f"{unit['id']}: Track C2 image evidence is missing")
     body = validate_track_c2_unit(unit, TrackC2Image(image, blob, record, manifest))
     return blob, body
+
+
+def _verify_track_e_evidence(unit, manifest, iso_path, inventory):
+    from . import track_e
+    if inventory is None:
+        inventory = fresh_canonical_inventory(manifest, iso_path)
+    image = next(item for item in inventory['files'] if item['filename'] == unit['file'])
+    with iso_path.open('rb') as stream:
+        stream.seek(image['offset'])
+        blob = stream.read(image['length'])
+    code_map = _read_c2_json(REPO_ROOT / 'reference/code_map.json')
+    for relative in ('reference/inventory.json', 'reference/ghidra_function_discovery.json',
+                     'reference/function_census.json', 'tools/code_map.py', 'tools/track_d.py',
+                     'tools/track_e.py', 'tools/verify_boot_trace.py', track_e.EVIDENCE):
+        if code_map.get('inputs', {}).get(relative) != sha256_file(REPO_ROOT / relative):
+            raise ValueError(f"{unit['id']}: stale Track E code-map input: {relative}")
+    manifest_bytes = (REPO_ROOT / 'reference/manifest.json').read_bytes()
+    if json.loads(manifest_bytes) != manifest or not _track_d_manifest_binding(manifest_bytes, code_map):
+        raise ValueError(f"{unit['id']}: stale Track E manifest binding")
+    catalog = _read_c2_json(REPO_ROOT / 'reference/ghidra_function_discovery.json')
+    com_image = next(item for item in code_map['images'] if item['file'] == track_e.COM)
+    com_catalog = next(item for item in catalog['files'] if item['file'] == track_e.COM)
+    if code_map.get('track_e') != track_e.build_map(REPO_ROOT, com_image, com_catalog, manifest):
+        raise ValueError(f"{unit['id']}: Track E vector map does not reproduce")
+    return track_e.validate_unit(unit, code_map, blob)
 
 def _verify_disjoint_unit(unit, manifest, iso_path, inventory, built, receipt, receipt_path, disc_offset):
     """Bind a disjoint assembly to the image, strict map, edges and code bytes."""

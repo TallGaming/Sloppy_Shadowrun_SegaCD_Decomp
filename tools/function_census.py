@@ -357,7 +357,7 @@ def build_report(root: Path = ROOT) -> dict:
     reasons.append("Ghidra language id 68000:BE:32:default maps to its 68040 Sleigh definition; strict M68000 validation is applied separately")
 
     envelope_stats = _legacy_envelope_overlap(list(by_name.values()))
-    return {
+    result = {
         "schema_version": 1,
         "status": census_status,
         "denominator_status": denominator_status,
@@ -408,6 +408,12 @@ def build_report(root: Path = ROOT) -> dict:
         ],
         "per_file": per_file,
     }
+    # Track E is additional evidence. It does not change the historical
+    # executable census or introduce an inferred denominator.
+    if (root / 'reference/track_e_evidence.json').is_file():
+        from .track_e import census_attachment
+        result['track_e'] = census_attachment(root, manifest)
+    return result
 
 
 def _write_report(path: Path, report: dict) -> None:

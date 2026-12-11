@@ -52,6 +52,10 @@ The queue adds record-callback entries from the strict code map when their code 
 
 For an enrolled Track C2 unit, add `primary_entry`, `image_sha256`, and `track_c2` with the exact `callback_edge_ids` from the queue. Use the normal span format for one contiguous entry. Use the disjoint format above for multiple ranges or entries. The source and static gate recheck the callback proof and all code bytes; disjoint gaps remain unpatched. Review protected families, prior holds, callers and ownership before each enrollment.
 
+### Track E BTL vectors
+
+`tools/track_e.py` binds COM_11.P and BTL_11.D to the hash-verified boot receipt. It records conditional `$FFCEA2` vector edges only for supported COM callers and queues complete BTL CFGs. The condition requires the BTL image to remain resident and unchanged. Audit all callers, protected families, ownership and residency before a claim. A contiguous BTL unit must include `track_e` with its `primary_entry` and the receipt SHA-256. Claims and the static gate recheck the binding and canonical bytes. Unrooted dispatch sites, COM_68 and unproved sibling pairs remain excluded.
+
 ## 4. Reinsertion and exactness
 
 Run `python -m tools.baseline reintegrate` to fresh-build and create the ignored disc set, then `python -m tools.baseline gate --static` to verify component location, all non-target bytes, total length, filesystem geometry, zero tail, companion tracks/CUE, and whole-ISO SHA-256. A static pass is not runtime or milestone completion; plain `gate` also performs a fresh runtime qualification.
