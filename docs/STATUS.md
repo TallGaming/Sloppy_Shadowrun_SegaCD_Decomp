@@ -5,12 +5,12 @@ Assembly Matching + Integrated Code Mapping is active. Preserve MSCDM.BIN, MSCDS
 ## Verified on this workstation
 
 - The baseline verified four files, 92983 ISO sectors and 450 trailing zero sectors. Raw-disc provenance remains unresolved.
-- The pilot and 7852 assembly units cover 7853 spans and 648216 bytes from 1369 sources.
-- **7853 total** accepted spans; total authored coverage is 648216 bytes from 1369 source files.
-- Strict mapped game code is 648102 / 1603072 bytes (40.43%). Cataloged-body overlap is 576870 / 1355508 (42.56%). Unique source coverage is 143688 / 328340 (43.76%).
-- The full queue has 14826 entries and 9301 closed identities, with no active claims. It includes 751 Track C2 callback candidates. Ownership remains open.
-- Track C2 cycle 3 added 4 shared routines, 12 spans and 2072 bytes.
-- The pilot and static ISO gates passed. All six gates and 227 tests passed. Static ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt SHA-256 `b4a6f1782206945872807f44ec8356b07bcb4aba21c3a6845224f7c7a76acf3d`.
+- The pilot and 7860 assembly units cover 7861 spans and 651088 bytes from 1372 sources.
+- **7861 total** accepted spans; total authored coverage is 651088 bytes from 1372 source files.
+- Strict mapped game code is 650974 / 1603072 bytes (40.61%). Cataloged-body overlap is 576870 / 1355508 (42.56%). Unique source coverage is 144750 / 328340 (44.09%).
+- The full queue has 14818 entries and 9309 closed identities, with no active claims. It includes 743 Track C2 callback candidates. Ownership remains open.
+- Track C2 cycle 4 added 3 shared routines, 8 spans and 2872 bytes.
+- The pilot and static ISO gates passed. All six gates and 227 tests passed. Static ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt SHA-256 `eb6100c915b68fef96567d4ba0428f61a214912f8fee1cc930cbbd852c6c9e64`.
 - A 40000-frame GX trace observed the SRUN_M to SRUN_A handoff in 2M mode. It did not observe a COM request or COM header copy. The mode at COM entry remains unproved.
 - The COM dispatcher signature occurs in 32 COM images: 31 use 118 slots and COM_68 uses 116. No in-file script producer has been proved. Unmapped and indirect writers remain unresolved.
 

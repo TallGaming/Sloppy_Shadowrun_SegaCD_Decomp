@@ -8,11 +8,11 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-Track C2 cycle 3 added 4 shared routines, 12 spans and 2072 bytes. The pilot and 7852 assembly units cover 7853 spans and 648216 bytes from 1369 sources.
+Track C2 cycle 4 added 3 shared routines, 8 spans and 2872 bytes. The pilot and 7860 assembly units cover 7861 spans and 651088 bytes from 1372 sources.
 
-Strict mapped game code is 648102 / 1603072 bytes (40.43%). Cataloged-body overlap is 576870 / 1355508 (42.56%). Unique source coverage is 143688 / 328340 (43.76%).
+Strict mapped game code is 650974 / 1603072 bytes (40.61%). Cataloged-body overlap is 576870 / 1355508 (42.56%). Unique source coverage is 144750 / 328340 (44.09%).
 
-The full queue has 14826 entries and 9301 closed identities, with no active claims. It includes 751 Track C2 callback candidates. Ownership remains open.
+The full queue has 14818 entries and 9309 closed identities, with no active claims. It includes 743 Track C2 callback candidates. Ownership remains open.
 
 The Track E diagnostic did not reach a COM request. The static ISO matches. All six gates and 227 tests passed.
 
@@ -20,6 +20,14 @@ The Track E diagnostic did not reach a COM request. The static ISO matches. All 
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_42.P +0xA12A | 374 | [process_scene_record_state_task_com42](src/shared/process_scene_record_state_task_com42.s) |
+| main 68000 | COM_43.P +0xA12A | 374 | [process_scene_record_state_task_com42](src/shared/process_scene_record_state_task_com42.s) |
+| main 68000 | COM_44.P +0xA12A | 374 | [process_scene_record_state_task_com42](src/shared/process_scene_record_state_task_com42.s) |
+| main 68000 | COM_53.P +0xA29A | 374 | [process_scene_record_state_task_com53](src/shared/process_scene_record_state_task_com53.s) |
+| main 68000 | COM_54.P +0xA29A | 374 | [process_scene_record_state_task_com53](src/shared/process_scene_record_state_task_com53.s) |
+| main 68000 | COM_74.P +0xA29A | 374 | [process_scene_record_state_task_com53](src/shared/process_scene_record_state_task_com53.s) |
+| main 68000 | COM_23.P +0x8246 | 314 | [process_record_option_display_task_com23](src/shared/process_record_option_display_task_com23.s) |
+| main 68000 | COM_24.P +0x8246 | 314 | [process_record_option_display_task_com23](src/shared/process_record_option_display_task_com23.s) |
 | main 68000 | COM_23.P +0x60CE | 454 | [run_action_record_option_task_com23](src/shared/run_action_record_option_task_com23.s) |
 | main 68000 | COM_24.P +0x60CE | 454 | [run_action_record_option_task_com23](src/shared/run_action_record_option_task_com23.s) |
 | main 68000 | COM_23.P +0x6584 | 238 | [process_action_value_display_task_com23](src/shared/process_action_value_display_task_com23.s) |
