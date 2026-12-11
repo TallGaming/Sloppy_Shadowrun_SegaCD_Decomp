@@ -163,6 +163,37 @@
       "result": "PARTIAL",
       "toolchain": "capstone-5.0.7"
     },
+    "COM_10.P:[0x1868,extent-pending)": {
+      "approach": "strict callback proof, matched game selection and script-state paths, and shared named assembly",
+      "at": "2026-12-11T06:25:36-05:00",
+      "attempt_id": "20261211-c2-com-10-p-wait-script-input-or-timeout-com10-1868",
+      "baseline_receipt_sha256": "8f9bca5b0dcd3b16bb44fab372249f31827a27c80b2b837d07500e74944e7dee",
+      "canonical_target_sha256": "ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1",
+      "claimed_at": "2026-12-11T06:14:29-05:00",
+      "dedup_key": "245641b51f15c4ab87cfa6d010f9c52e9038acad7df4551b8b37c9cd6c74a92c",
+      "event": "CLOSE",
+      "evidence": "Hash-bound Track C2 callback COM_10.P +0x1868, code [0x1868,0x189E), 54 bytes, SHA-256 ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1; complete strict CFG and mapped record-callback producer that reads and updates the game script cursor at $FFC40C. Matched option-selection paths use the same input and result fields. The 46-image audit found no protected vendor hit, unclassified direct call, or manifest overlap. Pinned vasm matched src/shared/wait_script_input_or_timeout_com10.s; integrated static ISO gate passed. Runtime unobserved.",
+      "evidence_digest": "597e8cb385eb0162c4e5c80faf24037fb37f6604815ac8a5325f96c93bbc60ee",
+      "function_id": "COM_10.P:[0x1868,extent-pending)",
+      "hypothesis": "script input-timeout task is game-authored",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex"
+      },
+      "owner": "codex-track-c2",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "388ffe88d9cc1d3074dbe916486de6f0798604e759dddad6fb1f0edf8a770735",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm 1.9a M68000",
+      "worker_authorization": "User authorized this autonomous Track C2 matching run"
+    },
     "COM_10.P:[0x1D56,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
       "at": "2026-11-30T10:18:35-05:00",
@@ -7539,6 +7570,37 @@
       "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7"
+    },
+    "COM_11.P:[0x1868,extent-pending)": {
+      "approach": "strict callback proof, matched game selection and script-state paths, and shared named assembly",
+      "at": "2026-12-11T06:25:36-05:00",
+      "attempt_id": "20261211-c2-com-11-p-wait-script-input-or-timeout-com10-1868",
+      "baseline_receipt_sha256": "8f9bca5b0dcd3b16bb44fab372249f31827a27c80b2b837d07500e74944e7dee",
+      "canonical_target_sha256": "ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1",
+      "claimed_at": "2026-12-11T06:14:30-05:00",
+      "dedup_key": "b4e9e49b0afdc04f20b5199ef989632244fe4f849bcb60c6021e50aea6c2c11d",
+      "event": "CLOSE",
+      "evidence": "Hash-bound Track C2 callback COM_11.P +0x1868, code [0x1868,0x189E), 54 bytes, SHA-256 ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1; complete strict CFG and mapped record-callback producer that reads and updates the game script cursor at $FFC40C. Matched option-selection paths use the same input and result fields. The 46-image audit found no protected vendor hit, unclassified direct call, or manifest overlap. Pinned vasm matched src/shared/wait_script_input_or_timeout_com10.s; integrated static ISO gate passed. Runtime unobserved.",
+      "evidence_digest": "4a90b3a3441b138d63589a56ecbbf0bc1b546759a997766d7a8eeddb5f9f5b22",
+      "function_id": "COM_11.P:[0x1868,extent-pending)",
+      "hypothesis": "script input-timeout task is game-authored",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex"
+      },
+      "owner": "codex-track-c2",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "388ffe88d9cc1d3074dbe916486de6f0798604e759dddad6fb1f0edf8a770735",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm 1.9a M68000",
+      "worker_authorization": "User authorized this autonomous Track C2 matching run"
     },
     "COM_11.P:[0x1D56,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
@@ -14955,6 +15017,37 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7"
     },
+    "COM_12.P:[0x1868,extent-pending)": {
+      "approach": "strict callback proof, matched game selection and script-state paths, and shared named assembly",
+      "at": "2026-12-11T06:25:36-05:00",
+      "attempt_id": "20261211-c2-com-12-p-wait-script-input-or-timeout-com10-1868",
+      "baseline_receipt_sha256": "8f9bca5b0dcd3b16bb44fab372249f31827a27c80b2b837d07500e74944e7dee",
+      "canonical_target_sha256": "ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1",
+      "claimed_at": "2026-12-11T06:14:30-05:00",
+      "dedup_key": "dd95c4ffee8ea022bd997c52bef334eaf46318ed08f88aee066fb567c2102d1d",
+      "event": "CLOSE",
+      "evidence": "Hash-bound Track C2 callback COM_12.P +0x1868, code [0x1868,0x189E), 54 bytes, SHA-256 ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1; complete strict CFG and mapped record-callback producer that reads and updates the game script cursor at $FFC40C. Matched option-selection paths use the same input and result fields. The 46-image audit found no protected vendor hit, unclassified direct call, or manifest overlap. Pinned vasm matched src/shared/wait_script_input_or_timeout_com10.s; integrated static ISO gate passed. Runtime unobserved.",
+      "evidence_digest": "ca170f39744a7f032602f4f255a32678302922781f1d50f836f71dd86ade2c28",
+      "function_id": "COM_12.P:[0x1868,extent-pending)",
+      "hypothesis": "script input-timeout task is game-authored",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex"
+      },
+      "owner": "codex-track-c2",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "388ffe88d9cc1d3074dbe916486de6f0798604e759dddad6fb1f0edf8a770735",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm 1.9a M68000",
+      "worker_authorization": "User authorized this autonomous Track C2 matching run"
+    },
     "COM_12.P:[0x1D56,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
       "at": "2026-11-30T10:18:35-05:00",
@@ -22336,6 +22429,37 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7"
     },
+    "COM_13.P:[0x1868,extent-pending)": {
+      "approach": "strict callback proof, matched game selection and script-state paths, and shared named assembly",
+      "at": "2026-12-11T06:25:36-05:00",
+      "attempt_id": "20261211-c2-com-13-p-wait-script-input-or-timeout-com10-1868",
+      "baseline_receipt_sha256": "8f9bca5b0dcd3b16bb44fab372249f31827a27c80b2b837d07500e74944e7dee",
+      "canonical_target_sha256": "ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1",
+      "claimed_at": "2026-12-11T06:14:31-05:00",
+      "dedup_key": "1fa4a2f3db8361979bd09f4999a9a411b3c9903d16c9267dd30b6834708818ef",
+      "event": "CLOSE",
+      "evidence": "Hash-bound Track C2 callback COM_13.P +0x1868, code [0x1868,0x189E), 54 bytes, SHA-256 ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1; complete strict CFG and mapped record-callback producer that reads and updates the game script cursor at $FFC40C. Matched option-selection paths use the same input and result fields. The 46-image audit found no protected vendor hit, unclassified direct call, or manifest overlap. Pinned vasm matched src/shared/wait_script_input_or_timeout_com10.s; integrated static ISO gate passed. Runtime unobserved.",
+      "evidence_digest": "5c04ce0b567d845e3d9120b191dbe21af18811745d0efd22aa470a3515d62471",
+      "function_id": "COM_13.P:[0x1868,extent-pending)",
+      "hypothesis": "script input-timeout task is game-authored",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex"
+      },
+      "owner": "codex-track-c2",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "388ffe88d9cc1d3074dbe916486de6f0798604e759dddad6fb1f0edf8a770735",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm 1.9a M68000",
+      "worker_authorization": "User authorized this autonomous Track C2 matching run"
+    },
     "COM_13.P:[0x1D56,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
       "at": "2026-11-30T10:18:35-05:00",
@@ -29223,6 +29347,37 @@
       "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
+    "COM_14.P:[0x1868,extent-pending)": {
+      "approach": "strict callback proof, matched game selection and script-state paths, and shared named assembly",
+      "at": "2026-12-11T06:25:36-05:00",
+      "attempt_id": "20261211-c2-com-14-p-wait-script-input-or-timeout-com10-1868",
+      "baseline_receipt_sha256": "8f9bca5b0dcd3b16bb44fab372249f31827a27c80b2b837d07500e74944e7dee",
+      "canonical_target_sha256": "ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1",
+      "claimed_at": "2026-12-11T06:14:31-05:00",
+      "dedup_key": "675bd80f6baf5c378b2266a8e048d1e1ae8a907209dd349f7b918126bfe637f2",
+      "event": "CLOSE",
+      "evidence": "Hash-bound Track C2 callback COM_14.P +0x1868, code [0x1868,0x189E), 54 bytes, SHA-256 ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1; complete strict CFG and mapped record-callback producer that reads and updates the game script cursor at $FFC40C. Matched option-selection paths use the same input and result fields. The 46-image audit found no protected vendor hit, unclassified direct call, or manifest overlap. Pinned vasm matched src/shared/wait_script_input_or_timeout_com10.s; integrated static ISO gate passed. Runtime unobserved.",
+      "evidence_digest": "313869d5b68ea154f843593d06c01c6c6371faa6360fb222f5b6ac812ae5e4c9",
+      "function_id": "COM_14.P:[0x1868,extent-pending)",
+      "hypothesis": "script input-timeout task is game-authored",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex"
+      },
+      "owner": "codex-track-c2",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "388ffe88d9cc1d3074dbe916486de6f0798604e759dddad6fb1f0edf8a770735",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm 1.9a M68000",
+      "worker_authorization": "User authorized this autonomous Track C2 matching run"
     },
     "COM_14.P:[0x1D56,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
@@ -36576,6 +36731,37 @@
       "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
+    "COM_20.P:[0x1868,extent-pending)": {
+      "approach": "strict callback proof, matched game selection and script-state paths, and shared named assembly",
+      "at": "2026-12-11T06:25:36-05:00",
+      "attempt_id": "20261211-c2-com-20-p-wait-script-input-or-timeout-com10-1868",
+      "baseline_receipt_sha256": "8f9bca5b0dcd3b16bb44fab372249f31827a27c80b2b837d07500e74944e7dee",
+      "canonical_target_sha256": "ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1",
+      "claimed_at": "2026-12-11T06:14:32-05:00",
+      "dedup_key": "c26afa704333aadb5b88a926b56206d2acc33f7ec2f78831e671126753cf5702",
+      "event": "CLOSE",
+      "evidence": "Hash-bound Track C2 callback COM_20.P +0x1868, code [0x1868,0x189E), 54 bytes, SHA-256 ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1; complete strict CFG and mapped record-callback producer that reads and updates the game script cursor at $FFC40C. Matched option-selection paths use the same input and result fields. The 46-image audit found no protected vendor hit, unclassified direct call, or manifest overlap. Pinned vasm matched src/shared/wait_script_input_or_timeout_com10.s; integrated static ISO gate passed. Runtime unobserved.",
+      "evidence_digest": "1fa099fa830236b6af0c58f00a5b20ecfbfeb8e3985836eb4b74b9fe5db97394",
+      "function_id": "COM_20.P:[0x1868,extent-pending)",
+      "hypothesis": "script input-timeout task is game-authored",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex"
+      },
+      "owner": "codex-track-c2",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "388ffe88d9cc1d3074dbe916486de6f0798604e759dddad6fb1f0edf8a770735",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm 1.9a M68000",
+      "worker_authorization": "User authorized this autonomous Track C2 matching run"
     },
     "COM_20.P:[0x1D56,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
@@ -43992,6 +44178,37 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_21.P:[0x1868,extent-pending)": {
+      "approach": "strict callback proof, matched game selection and script-state paths, and shared named assembly",
+      "at": "2026-12-11T06:25:36-05:00",
+      "attempt_id": "20261211-c2-com-21-p-wait-script-input-or-timeout-com10-1868",
+      "baseline_receipt_sha256": "8f9bca5b0dcd3b16bb44fab372249f31827a27c80b2b837d07500e74944e7dee",
+      "canonical_target_sha256": "ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1",
+      "claimed_at": "2026-12-11T06:14:32-05:00",
+      "dedup_key": "02ab3a250a31ba9823a6c24a81086bd3369a2f0fcbce7f5fcca4175725caacd4",
+      "event": "CLOSE",
+      "evidence": "Hash-bound Track C2 callback COM_21.P +0x1868, code [0x1868,0x189E), 54 bytes, SHA-256 ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1; complete strict CFG and mapped record-callback producer that reads and updates the game script cursor at $FFC40C. Matched option-selection paths use the same input and result fields. The 46-image audit found no protected vendor hit, unclassified direct call, or manifest overlap. Pinned vasm matched src/shared/wait_script_input_or_timeout_com10.s; integrated static ISO gate passed. Runtime unobserved.",
+      "evidence_digest": "f9507b493eb138c0434c568b2edef2e37f0daeac1c6395693273854422f15556",
+      "function_id": "COM_21.P:[0x1868,extent-pending)",
+      "hypothesis": "script input-timeout task is game-authored",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex"
+      },
+      "owner": "codex-track-c2",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "388ffe88d9cc1d3074dbe916486de6f0798604e759dddad6fb1f0edf8a770735",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm 1.9a M68000",
+      "worker_authorization": "User authorized this autonomous Track C2 matching run"
+    },
     "COM_21.P:[0x1D56,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
       "at": "2026-11-30T10:18:35-05:00",
@@ -51317,6 +51534,37 @@
       "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
+    "COM_22.P:[0x1868,extent-pending)": {
+      "approach": "strict callback proof, matched game selection and script-state paths, and shared named assembly",
+      "at": "2026-12-11T06:25:36-05:00",
+      "attempt_id": "20261211-c2-com-22-p-wait-script-input-or-timeout-com10-1868",
+      "baseline_receipt_sha256": "8f9bca5b0dcd3b16bb44fab372249f31827a27c80b2b837d07500e74944e7dee",
+      "canonical_target_sha256": "ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1",
+      "claimed_at": "2026-12-11T06:14:33-05:00",
+      "dedup_key": "5a24c2802615e53dfb875c75812c8069cce1efd73242a4a55de59b7979c6fe70",
+      "event": "CLOSE",
+      "evidence": "Hash-bound Track C2 callback COM_22.P +0x1868, code [0x1868,0x189E), 54 bytes, SHA-256 ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1; complete strict CFG and mapped record-callback producer that reads and updates the game script cursor at $FFC40C. Matched option-selection paths use the same input and result fields. The 46-image audit found no protected vendor hit, unclassified direct call, or manifest overlap. Pinned vasm matched src/shared/wait_script_input_or_timeout_com10.s; integrated static ISO gate passed. Runtime unobserved.",
+      "evidence_digest": "d908d6da8cac4af7010fe7b7ce4f312d2f0d1e70054af477627f9f20ecfce650",
+      "function_id": "COM_22.P:[0x1868,extent-pending)",
+      "hypothesis": "script input-timeout task is game-authored",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex"
+      },
+      "owner": "codex-track-c2",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "388ffe88d9cc1d3074dbe916486de6f0798604e759dddad6fb1f0edf8a770735",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm 1.9a M68000",
+      "worker_authorization": "User authorized this autonomous Track C2 matching run"
     },
     "COM_22.P:[0x1D56,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
@@ -70746,6 +70994,37 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_30.P:[0x1868,extent-pending)": {
+      "approach": "strict callback proof, matched game selection and script-state paths, and shared named assembly",
+      "at": "2026-12-11T06:25:36-05:00",
+      "attempt_id": "20261211-c2-com-30-p-wait-script-input-or-timeout-com10-1868",
+      "baseline_receipt_sha256": "8f9bca5b0dcd3b16bb44fab372249f31827a27c80b2b837d07500e74944e7dee",
+      "canonical_target_sha256": "ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1",
+      "claimed_at": "2026-12-11T06:14:33-05:00",
+      "dedup_key": "0cd607c2741b115aa0bed0d30f3dcda79652363c79b4882c877bbb98e79559c5",
+      "event": "CLOSE",
+      "evidence": "Hash-bound Track C2 callback COM_30.P +0x1868, code [0x1868,0x189E), 54 bytes, SHA-256 ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1; complete strict CFG and mapped record-callback producer that reads and updates the game script cursor at $FFC40C. Matched option-selection paths use the same input and result fields. The 46-image audit found no protected vendor hit, unclassified direct call, or manifest overlap. Pinned vasm matched src/shared/wait_script_input_or_timeout_com10.s; integrated static ISO gate passed. Runtime unobserved.",
+      "evidence_digest": "644325a3f4552bd73842f501c12d42f3cdd7ce04433841de5c882dc2be2c57d8",
+      "function_id": "COM_30.P:[0x1868,extent-pending)",
+      "hypothesis": "script input-timeout task is game-authored",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex"
+      },
+      "owner": "codex-track-c2",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "388ffe88d9cc1d3074dbe916486de6f0798604e759dddad6fb1f0edf8a770735",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm 1.9a M68000",
+      "worker_authorization": "User authorized this autonomous Track C2 matching run"
+    },
     "COM_30.P:[0x1D56,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
       "at": "2026-11-30T10:18:35-05:00",
@@ -78254,6 +78533,37 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_31.P:[0x1868,extent-pending)": {
+      "approach": "strict callback proof, matched game selection and script-state paths, and shared named assembly",
+      "at": "2026-12-11T06:25:36-05:00",
+      "attempt_id": "20261211-c2-com-31-p-wait-script-input-or-timeout-com10-1868",
+      "baseline_receipt_sha256": "8f9bca5b0dcd3b16bb44fab372249f31827a27c80b2b837d07500e74944e7dee",
+      "canonical_target_sha256": "ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1",
+      "claimed_at": "2026-12-11T06:14:34-05:00",
+      "dedup_key": "bb37d2c9d050cd4489998fd4c4eb9414d8b59fbdad1840cb1486520154ba690a",
+      "event": "CLOSE",
+      "evidence": "Hash-bound Track C2 callback COM_31.P +0x1868, code [0x1868,0x189E), 54 bytes, SHA-256 ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1; complete strict CFG and mapped record-callback producer that reads and updates the game script cursor at $FFC40C. Matched option-selection paths use the same input and result fields. The 46-image audit found no protected vendor hit, unclassified direct call, or manifest overlap. Pinned vasm matched src/shared/wait_script_input_or_timeout_com10.s; integrated static ISO gate passed. Runtime unobserved.",
+      "evidence_digest": "326b8d90c87aeb5af57eae036a183b613915d69192f70cc1d2e7d1b68c47aa23",
+      "function_id": "COM_31.P:[0x1868,extent-pending)",
+      "hypothesis": "script input-timeout task is game-authored",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex"
+      },
+      "owner": "codex-track-c2",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "388ffe88d9cc1d3074dbe916486de6f0798604e759dddad6fb1f0edf8a770735",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm 1.9a M68000",
+      "worker_authorization": "User authorized this autonomous Track C2 matching run"
+    },
     "COM_31.P:[0x1D56,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
       "at": "2026-11-30T10:18:35-05:00",
@@ -85668,6 +85978,37 @@
       "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
+    "COM_32.P:[0x1868,extent-pending)": {
+      "approach": "strict callback proof, matched game selection and script-state paths, and shared named assembly",
+      "at": "2026-12-11T06:25:36-05:00",
+      "attempt_id": "20261211-c2-com-32-p-wait-script-input-or-timeout-com10-1868",
+      "baseline_receipt_sha256": "8f9bca5b0dcd3b16bb44fab372249f31827a27c80b2b837d07500e74944e7dee",
+      "canonical_target_sha256": "ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1",
+      "claimed_at": "2026-12-11T06:14:34-05:00",
+      "dedup_key": "1a25049fb25a37c4da516c55b6876d2899190a6808c7a8bcc4efbd248acbbdcd",
+      "event": "CLOSE",
+      "evidence": "Hash-bound Track C2 callback COM_32.P +0x1868, code [0x1868,0x189E), 54 bytes, SHA-256 ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1; complete strict CFG and mapped record-callback producer that reads and updates the game script cursor at $FFC40C. Matched option-selection paths use the same input and result fields. The 46-image audit found no protected vendor hit, unclassified direct call, or manifest overlap. Pinned vasm matched src/shared/wait_script_input_or_timeout_com10.s; integrated static ISO gate passed. Runtime unobserved.",
+      "evidence_digest": "3b7bc1c2d685905904e67bc2d5c35b09f378fde678ebf189d5b4e87cca1bde1e",
+      "function_id": "COM_32.P:[0x1868,extent-pending)",
+      "hypothesis": "script input-timeout task is game-authored",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex"
+      },
+      "owner": "codex-track-c2",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "388ffe88d9cc1d3074dbe916486de6f0798604e759dddad6fb1f0edf8a770735",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm 1.9a M68000",
+      "worker_authorization": "User authorized this autonomous Track C2 matching run"
     },
     "COM_32.P:[0x1D56,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
@@ -93178,6 +93519,37 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_33.P:[0x1868,extent-pending)": {
+      "approach": "strict callback proof, matched game selection and script-state paths, and shared named assembly",
+      "at": "2026-12-11T06:25:36-05:00",
+      "attempt_id": "20261211-c2-com-33-p-wait-script-input-or-timeout-com10-1868",
+      "baseline_receipt_sha256": "8f9bca5b0dcd3b16bb44fab372249f31827a27c80b2b837d07500e74944e7dee",
+      "canonical_target_sha256": "ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1",
+      "claimed_at": "2026-12-11T06:14:35-05:00",
+      "dedup_key": "5574f19c60f343b4a0ccaeed2aaceafc8a0004199177e8d26f7c86daf70d5d3f",
+      "event": "CLOSE",
+      "evidence": "Hash-bound Track C2 callback COM_33.P +0x1868, code [0x1868,0x189E), 54 bytes, SHA-256 ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1; complete strict CFG and mapped record-callback producer that reads and updates the game script cursor at $FFC40C. Matched option-selection paths use the same input and result fields. The 46-image audit found no protected vendor hit, unclassified direct call, or manifest overlap. Pinned vasm matched src/shared/wait_script_input_or_timeout_com10.s; integrated static ISO gate passed. Runtime unobserved.",
+      "evidence_digest": "090af46b9d52133dafa2f0f915504c6c3dfe1593f923d7ca7ee3baf06e09a6c7",
+      "function_id": "COM_33.P:[0x1868,extent-pending)",
+      "hypothesis": "script input-timeout task is game-authored",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex"
+      },
+      "owner": "codex-track-c2",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "388ffe88d9cc1d3074dbe916486de6f0798604e759dddad6fb1f0edf8a770735",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm 1.9a M68000",
+      "worker_authorization": "User authorized this autonomous Track C2 matching run"
+    },
     "COM_33.P:[0x1D56,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
       "at": "2026-11-30T10:18:35-05:00",
@@ -100592,6 +100964,37 @@
       "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
+    "COM_34.P:[0x1868,extent-pending)": {
+      "approach": "strict callback proof, matched game selection and script-state paths, and shared named assembly",
+      "at": "2026-12-11T06:25:36-05:00",
+      "attempt_id": "20261211-c2-com-34-p-wait-script-input-or-timeout-com10-1868",
+      "baseline_receipt_sha256": "8f9bca5b0dcd3b16bb44fab372249f31827a27c80b2b837d07500e74944e7dee",
+      "canonical_target_sha256": "ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1",
+      "claimed_at": "2026-12-11T06:14:35-05:00",
+      "dedup_key": "7d1a55b5f3a1eff57602a830c1b70fbca66206bd96afb967045b0a3da4a0edad",
+      "event": "CLOSE",
+      "evidence": "Hash-bound Track C2 callback COM_34.P +0x1868, code [0x1868,0x189E), 54 bytes, SHA-256 ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1; complete strict CFG and mapped record-callback producer that reads and updates the game script cursor at $FFC40C. Matched option-selection paths use the same input and result fields. The 46-image audit found no protected vendor hit, unclassified direct call, or manifest overlap. Pinned vasm matched src/shared/wait_script_input_or_timeout_com10.s; integrated static ISO gate passed. Runtime unobserved.",
+      "evidence_digest": "f6b316837461253b8c28d7e8cf8e02333ce0ef6089feec609fee133f7d74bca1",
+      "function_id": "COM_34.P:[0x1868,extent-pending)",
+      "hypothesis": "script input-timeout task is game-authored",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex"
+      },
+      "owner": "codex-track-c2",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "388ffe88d9cc1d3074dbe916486de6f0798604e759dddad6fb1f0edf8a770735",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm 1.9a M68000",
+      "worker_authorization": "User authorized this autonomous Track C2 matching run"
     },
     "COM_34.P:[0x1D56,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
@@ -108201,6 +108604,37 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_35.P:[0x1868,extent-pending)": {
+      "approach": "strict callback proof, matched game selection and script-state paths, and shared named assembly",
+      "at": "2026-12-11T06:25:36-05:00",
+      "attempt_id": "20261211-c2-com-35-p-wait-script-input-or-timeout-com10-1868",
+      "baseline_receipt_sha256": "8f9bca5b0dcd3b16bb44fab372249f31827a27c80b2b837d07500e74944e7dee",
+      "canonical_target_sha256": "ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1",
+      "claimed_at": "2026-12-11T06:14:36-05:00",
+      "dedup_key": "6f269a8985e60d19bac7c246ff0e41bc929a8d548d6381c7b260490b05fa988a",
+      "event": "CLOSE",
+      "evidence": "Hash-bound Track C2 callback COM_35.P +0x1868, code [0x1868,0x189E), 54 bytes, SHA-256 ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1; complete strict CFG and mapped record-callback producer that reads and updates the game script cursor at $FFC40C. Matched option-selection paths use the same input and result fields. The 46-image audit found no protected vendor hit, unclassified direct call, or manifest overlap. Pinned vasm matched src/shared/wait_script_input_or_timeout_com10.s; integrated static ISO gate passed. Runtime unobserved.",
+      "evidence_digest": "cc7816b2e0696bc14d2aa95e8bc78a0fa4b88760bbfec4ddc72ab3f87fd4d3c7",
+      "function_id": "COM_35.P:[0x1868,extent-pending)",
+      "hypothesis": "script input-timeout task is game-authored",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex"
+      },
+      "owner": "codex-track-c2",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "388ffe88d9cc1d3074dbe916486de6f0798604e759dddad6fb1f0edf8a770735",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm 1.9a M68000",
+      "worker_authorization": "User authorized this autonomous Track C2 matching run"
+    },
     "COM_35.P:[0x1D56,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
       "at": "2026-11-30T10:18:35-05:00",
@@ -115614,6 +116048,37 @@
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
     },
+    "COM_40.P:[0x1868,extent-pending)": {
+      "approach": "strict callback proof, matched game selection and script-state paths, and shared named assembly",
+      "at": "2026-12-11T06:25:36-05:00",
+      "attempt_id": "20261211-c2-com-40-p-wait-script-input-or-timeout-com10-1868",
+      "baseline_receipt_sha256": "8f9bca5b0dcd3b16bb44fab372249f31827a27c80b2b837d07500e74944e7dee",
+      "canonical_target_sha256": "ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1",
+      "claimed_at": "2026-12-11T06:14:36-05:00",
+      "dedup_key": "2e8af520b1c6d30ca70e9ad4d378c74ed1a160b57a18bc459bde606752ed7221",
+      "event": "CLOSE",
+      "evidence": "Hash-bound Track C2 callback COM_40.P +0x1868, code [0x1868,0x189E), 54 bytes, SHA-256 ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1; complete strict CFG and mapped record-callback producer that reads and updates the game script cursor at $FFC40C. Matched option-selection paths use the same input and result fields. The 46-image audit found no protected vendor hit, unclassified direct call, or manifest overlap. Pinned vasm matched src/shared/wait_script_input_or_timeout_com10.s; integrated static ISO gate passed. Runtime unobserved.",
+      "evidence_digest": "46f8e7ab275b101af41625b1cdb924c34d9009e3fac2dcf4530cb4e0c015f276",
+      "function_id": "COM_40.P:[0x1868,extent-pending)",
+      "hypothesis": "script input-timeout task is game-authored",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex"
+      },
+      "owner": "codex-track-c2",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "388ffe88d9cc1d3074dbe916486de6f0798604e759dddad6fb1f0edf8a770735",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm 1.9a M68000",
+      "worker_authorization": "User authorized this autonomous Track C2 matching run"
+    },
     "COM_40.P:[0x1D56,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
       "at": "2026-11-30T10:18:35-05:00",
@@ -122997,6 +123462,37 @@
       "receipt_sha256": "0580d55d59e2c419420cdbac776dbf05bbc4d45184aec91da6c67d26ba3d99a1",
       "result": "DEDUP_SKIPPED",
       "toolchain": "capstone-5.0.7-m68k-big-endian-static"
+    },
+    "COM_41.P:[0x1868,extent-pending)": {
+      "approach": "strict callback proof, matched game selection and script-state paths, and shared named assembly",
+      "at": "2026-12-11T06:25:36-05:00",
+      "attempt_id": "20261211-c2-com-41-p-wait-script-input-or-timeout-com10-1868",
+      "baseline_receipt_sha256": "8f9bca5b0dcd3b16bb44fab372249f31827a27c80b2b837d07500e74944e7dee",
+      "canonical_target_sha256": "ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1",
+      "claimed_at": "2026-12-11T06:14:37-05:00",
+      "dedup_key": "8af4d7669497ce8b0c048a03628ec2aea8244cbf47fb20bb99ce7c3b3206286d",
+      "event": "CLOSE",
+      "evidence": "Hash-bound Track C2 callback COM_41.P +0x1868, code [0x1868,0x189E), 54 bytes, SHA-256 ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1; complete strict CFG and mapped record-callback producer that reads and updates the game script cursor at $FFC40C. Matched option-selection paths use the same input and result fields. The 46-image audit found no protected vendor hit, unclassified direct call, or manifest overlap. Pinned vasm matched src/shared/wait_script_input_or_timeout_com10.s; integrated static ISO gate passed. Runtime unobserved.",
+      "evidence_digest": "d9cd9be7af5424e7eb4439e252e38065166f9e9b73ed29a9b1a7901f32911343",
+      "function_id": "COM_41.P:[0x1868,extent-pending)",
+      "hypothesis": "script input-timeout task is game-authored",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex"
+      },
+      "owner": "codex-track-c2",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "388ffe88d9cc1d3074dbe916486de6f0798604e759dddad6fb1f0edf8a770735",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm 1.9a M68000",
+      "worker_authorization": "User authorized this autonomous Track C2 matching run"
     },
     "COM_41.P:[0x1D56,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
@@ -150325,6 +150821,37 @@
       "source_start": 5546,
       "toolchain": "Python hashlib; verified inventory bytes"
     },
+    "COM_50.P:[0x1868,extent-pending)": {
+      "approach": "strict callback proof and named assembly",
+      "at": "2026-12-11T06:25:36-05:00",
+      "attempt_id": "20261211-c2-com-50-p-com-50-wait-script-input-or-timeout-1868-1868",
+      "baseline_receipt_sha256": "8f9bca5b0dcd3b16bb44fab372249f31827a27c80b2b837d07500e74944e7dee",
+      "canonical_target_sha256": "179e5c011d320c7569f5a3e258246ee66dbd0622ac9eccf77b9078f79712ddc6",
+      "claimed_at": "2026-12-11T06:14:44-05:00",
+      "dedup_key": "3d4bb342f68961b9e27b8a27a3883067f83a1ad011e03f24556b54fd8f99c797",
+      "event": "CLOSE",
+      "evidence": "Hash-bound Track C2 callback COM_50.P +0x1868, code [0x1868,0x189E), 54 bytes, SHA-256 179e5c011d320c7569f5a3e258246ee66dbd0622ac9eccf77b9078f79712ddc6; complete strict CFG and mapped record-callback producer that reads and updates the game script cursor at $FFC40C. Matched option-selection paths use the same input and result fields. The 46-image audit found no protected vendor hit, unclassified direct call, or manifest overlap. Pinned vasm matched src/units/com_50_wait_script_input_or_timeout_1868.asm; integrated static ISO gate passed. Runtime unobserved.",
+      "evidence_digest": "219533ab8388c334c075978a94ed3c539db990a85a74975e365749e6431bf86f",
+      "function_id": "COM_50.P:[0x1868,extent-pending)",
+      "hypothesis": "record, scene or input callback is game-authored",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex"
+      },
+      "owner": "codex-track-c2",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "388ffe88d9cc1d3074dbe916486de6f0798604e759dddad6fb1f0edf8a770735",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm 1.9a M68000",
+      "worker_authorization": "User authorized this autonomous Track C2 matching run"
+    },
     "COM_50.P:[0x1D56,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
       "at": "2026-11-30T10:18:35-05:00",
@@ -157537,6 +158064,37 @@
       "source_result": "PARTIAL",
       "source_start": 5546,
       "toolchain": "Python hashlib; verified inventory bytes"
+    },
+    "COM_51.P:[0x1868,extent-pending)": {
+      "approach": "strict callback proof, matched game selection and script-state paths, and shared named assembly",
+      "at": "2026-12-11T06:25:36-05:00",
+      "attempt_id": "20261211-c2-com-51-p-wait-script-input-or-timeout-com10-1868",
+      "baseline_receipt_sha256": "8f9bca5b0dcd3b16bb44fab372249f31827a27c80b2b837d07500e74944e7dee",
+      "canonical_target_sha256": "ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1",
+      "claimed_at": "2026-12-11T06:14:37-05:00",
+      "dedup_key": "136ee0612f1c419b1f0c760e056b8bb3342a5a6b0de1ecf98ebfe78cd07a667e",
+      "event": "CLOSE",
+      "evidence": "Hash-bound Track C2 callback COM_51.P +0x1868, code [0x1868,0x189E), 54 bytes, SHA-256 ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1; complete strict CFG and mapped record-callback producer that reads and updates the game script cursor at $FFC40C. Matched option-selection paths use the same input and result fields. The 46-image audit found no protected vendor hit, unclassified direct call, or manifest overlap. Pinned vasm matched src/shared/wait_script_input_or_timeout_com10.s; integrated static ISO gate passed. Runtime unobserved.",
+      "evidence_digest": "a908d81f9ff2dbc22852b27fb1aa2fab0c22df632562e576ad49a510240f18d9",
+      "function_id": "COM_51.P:[0x1868,extent-pending)",
+      "hypothesis": "script input-timeout task is game-authored",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex"
+      },
+      "owner": "codex-track-c2",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "388ffe88d9cc1d3074dbe916486de6f0798604e759dddad6fb1f0edf8a770735",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm 1.9a M68000",
+      "worker_authorization": "User authorized this autonomous Track C2 matching run"
     },
     "COM_51.P:[0x1D56,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
@@ -165166,6 +165724,37 @@
       "source_result": "PARTIAL",
       "source_start": 5546,
       "toolchain": "Python hashlib; verified inventory bytes"
+    },
+    "COM_52.P:[0x1868,extent-pending)": {
+      "approach": "strict callback proof, matched game selection and script-state paths, and shared named assembly",
+      "at": "2026-12-11T06:25:36-05:00",
+      "attempt_id": "20261211-c2-com-52-p-wait-script-input-or-timeout-com10-1868",
+      "baseline_receipt_sha256": "8f9bca5b0dcd3b16bb44fab372249f31827a27c80b2b837d07500e74944e7dee",
+      "canonical_target_sha256": "ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1",
+      "claimed_at": "2026-12-11T06:14:38-05:00",
+      "dedup_key": "c385a50d3c94d2cd53646f11b4364ee2ac408309a62529ee58abcd45a1842c0d",
+      "event": "CLOSE",
+      "evidence": "Hash-bound Track C2 callback COM_52.P +0x1868, code [0x1868,0x189E), 54 bytes, SHA-256 ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1; complete strict CFG and mapped record-callback producer that reads and updates the game script cursor at $FFC40C. Matched option-selection paths use the same input and result fields. The 46-image audit found no protected vendor hit, unclassified direct call, or manifest overlap. Pinned vasm matched src/shared/wait_script_input_or_timeout_com10.s; integrated static ISO gate passed. Runtime unobserved.",
+      "evidence_digest": "13a1602bce6b47eb643cb5b599a94709b43f94cfbc1d817b32cd6ca0b43790ed",
+      "function_id": "COM_52.P:[0x1868,extent-pending)",
+      "hypothesis": "script input-timeout task is game-authored",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex"
+      },
+      "owner": "codex-track-c2",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "388ffe88d9cc1d3074dbe916486de6f0798604e759dddad6fb1f0edf8a770735",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm 1.9a M68000",
+      "worker_authorization": "User authorized this autonomous Track C2 matching run"
     },
     "COM_52.P:[0x1D56,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
@@ -184903,6 +185492,37 @@
       "source_start": 5546,
       "toolchain": "Python hashlib; verified inventory bytes"
     },
+    "COM_60.P:[0x1868,extent-pending)": {
+      "approach": "strict callback proof, matched game selection and script-state paths, and shared named assembly",
+      "at": "2026-12-11T06:25:36-05:00",
+      "attempt_id": "20261211-c2-com-60-p-wait-script-input-or-timeout-com10-1868",
+      "baseline_receipt_sha256": "8f9bca5b0dcd3b16bb44fab372249f31827a27c80b2b837d07500e74944e7dee",
+      "canonical_target_sha256": "ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1",
+      "claimed_at": "2026-12-11T06:14:38-05:00",
+      "dedup_key": "0b1ef1508926a5e2745d74169312a3959c195cbf3ed4c07744e5753e5b221714",
+      "event": "CLOSE",
+      "evidence": "Hash-bound Track C2 callback COM_60.P +0x1868, code [0x1868,0x189E), 54 bytes, SHA-256 ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1; complete strict CFG and mapped record-callback producer that reads and updates the game script cursor at $FFC40C. Matched option-selection paths use the same input and result fields. The 46-image audit found no protected vendor hit, unclassified direct call, or manifest overlap. Pinned vasm matched src/shared/wait_script_input_or_timeout_com10.s; integrated static ISO gate passed. Runtime unobserved.",
+      "evidence_digest": "c2892a38ce876f2c6fb864e2460cd60826ce5af956125c8c2214e2223d3d7e6c",
+      "function_id": "COM_60.P:[0x1868,extent-pending)",
+      "hypothesis": "script input-timeout task is game-authored",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex"
+      },
+      "owner": "codex-track-c2",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "388ffe88d9cc1d3074dbe916486de6f0798604e759dddad6fb1f0edf8a770735",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm 1.9a M68000",
+      "worker_authorization": "User authorized this autonomous Track C2 matching run"
+    },
     "COM_60.P:[0x1D56,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
       "at": "2026-11-30T10:18:35-05:00",
@@ -192471,6 +193091,37 @@
       "source_result": "PARTIAL",
       "source_start": 5546,
       "toolchain": "Python hashlib; verified inventory bytes"
+    },
+    "COM_61.P:[0x1868,extent-pending)": {
+      "approach": "strict callback proof, matched game selection and script-state paths, and shared named assembly",
+      "at": "2026-12-11T06:25:36-05:00",
+      "attempt_id": "20261211-c2-com-61-p-wait-script-input-or-timeout-com10-1868",
+      "baseline_receipt_sha256": "8f9bca5b0dcd3b16bb44fab372249f31827a27c80b2b837d07500e74944e7dee",
+      "canonical_target_sha256": "ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1",
+      "claimed_at": "2026-12-11T06:14:39-05:00",
+      "dedup_key": "3323fd87f1561954d30bcb883709299ffe168910f384dba40bec83accc059109",
+      "event": "CLOSE",
+      "evidence": "Hash-bound Track C2 callback COM_61.P +0x1868, code [0x1868,0x189E), 54 bytes, SHA-256 ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1; complete strict CFG and mapped record-callback producer that reads and updates the game script cursor at $FFC40C. Matched option-selection paths use the same input and result fields. The 46-image audit found no protected vendor hit, unclassified direct call, or manifest overlap. Pinned vasm matched src/shared/wait_script_input_or_timeout_com10.s; integrated static ISO gate passed. Runtime unobserved.",
+      "evidence_digest": "6f6a88df25f3a002d7455435afa32c644eb047eb0dc94c57f5307bdbb4095777",
+      "function_id": "COM_61.P:[0x1868,extent-pending)",
+      "hypothesis": "script input-timeout task is game-authored",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex"
+      },
+      "owner": "codex-track-c2",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "388ffe88d9cc1d3074dbe916486de6f0798604e759dddad6fb1f0edf8a770735",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm 1.9a M68000",
+      "worker_authorization": "User authorized this autonomous Track C2 matching run"
     },
     "COM_61.P:[0x1D56,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
@@ -200196,6 +200847,37 @@
       "source_start": 5546,
       "toolchain": "Python hashlib; verified inventory bytes"
     },
+    "COM_62.P:[0x1868,extent-pending)": {
+      "approach": "strict callback proof, matched game selection and script-state paths, and shared named assembly",
+      "at": "2026-12-11T06:25:36-05:00",
+      "attempt_id": "20261211-c2-com-62-p-wait-script-input-or-timeout-com10-1868",
+      "baseline_receipt_sha256": "8f9bca5b0dcd3b16bb44fab372249f31827a27c80b2b837d07500e74944e7dee",
+      "canonical_target_sha256": "ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1",
+      "claimed_at": "2026-12-11T06:14:39-05:00",
+      "dedup_key": "afcd74f6ce2afd1acc5ff1db13e46efe063256cc5b9841613b7ebc6d36b7d3f0",
+      "event": "CLOSE",
+      "evidence": "Hash-bound Track C2 callback COM_62.P +0x1868, code [0x1868,0x189E), 54 bytes, SHA-256 ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1; complete strict CFG and mapped record-callback producer that reads and updates the game script cursor at $FFC40C. Matched option-selection paths use the same input and result fields. The 46-image audit found no protected vendor hit, unclassified direct call, or manifest overlap. Pinned vasm matched src/shared/wait_script_input_or_timeout_com10.s; integrated static ISO gate passed. Runtime unobserved.",
+      "evidence_digest": "3d47140cb3291130afe661bcff3b7fcfd2ec0daf673af34d21ab33d602b08b25",
+      "function_id": "COM_62.P:[0x1868,extent-pending)",
+      "hypothesis": "script input-timeout task is game-authored",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex"
+      },
+      "owner": "codex-track-c2",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "388ffe88d9cc1d3074dbe916486de6f0798604e759dddad6fb1f0edf8a770735",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm 1.9a M68000",
+      "worker_authorization": "User authorized this autonomous Track C2 matching run"
+    },
     "COM_62.P:[0x1D56,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
       "at": "2026-11-30T10:18:35-05:00",
@@ -207795,6 +208477,37 @@
       "source_result": "PARTIAL",
       "source_start": 5546,
       "toolchain": "Python hashlib; verified inventory bytes"
+    },
+    "COM_63.P:[0x1868,extent-pending)": {
+      "approach": "strict callback proof, matched game selection and script-state paths, and shared named assembly",
+      "at": "2026-12-11T06:25:36-05:00",
+      "attempt_id": "20261211-c2-com-63-p-wait-script-input-or-timeout-com10-1868",
+      "baseline_receipt_sha256": "8f9bca5b0dcd3b16bb44fab372249f31827a27c80b2b837d07500e74944e7dee",
+      "canonical_target_sha256": "ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1",
+      "claimed_at": "2026-12-11T06:14:40-05:00",
+      "dedup_key": "717491007fe5fb3bfea7d513695129c7af2df1091ec99e4e1cfb0fc31b76a9a4",
+      "event": "CLOSE",
+      "evidence": "Hash-bound Track C2 callback COM_63.P +0x1868, code [0x1868,0x189E), 54 bytes, SHA-256 ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1; complete strict CFG and mapped record-callback producer that reads and updates the game script cursor at $FFC40C. Matched option-selection paths use the same input and result fields. The 46-image audit found no protected vendor hit, unclassified direct call, or manifest overlap. Pinned vasm matched src/shared/wait_script_input_or_timeout_com10.s; integrated static ISO gate passed. Runtime unobserved.",
+      "evidence_digest": "5f913ad5d12a1a2ae7e37c4cfe33133a65580be870dbd94c9b154a6a0151009a",
+      "function_id": "COM_63.P:[0x1868,extent-pending)",
+      "hypothesis": "script input-timeout task is game-authored",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex"
+      },
+      "owner": "codex-track-c2",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "388ffe88d9cc1d3074dbe916486de6f0798604e759dddad6fb1f0edf8a770735",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm 1.9a M68000",
+      "worker_authorization": "User authorized this autonomous Track C2 matching run"
     },
     "COM_63.P:[0x1D56,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
@@ -215396,6 +216109,37 @@
       "source_start": 5546,
       "toolchain": "Python hashlib; verified inventory bytes"
     },
+    "COM_64.P:[0x1868,extent-pending)": {
+      "approach": "strict callback proof, matched game selection and script-state paths, and shared named assembly",
+      "at": "2026-12-11T06:25:36-05:00",
+      "attempt_id": "20261211-c2-com-64-p-wait-script-input-or-timeout-com10-1868",
+      "baseline_receipt_sha256": "8f9bca5b0dcd3b16bb44fab372249f31827a27c80b2b837d07500e74944e7dee",
+      "canonical_target_sha256": "ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1",
+      "claimed_at": "2026-12-11T06:14:40-05:00",
+      "dedup_key": "8429b462f15b2d59554c5f3e1546f374f0cd622afb626a2b4a95073ef11bff9f",
+      "event": "CLOSE",
+      "evidence": "Hash-bound Track C2 callback COM_64.P +0x1868, code [0x1868,0x189E), 54 bytes, SHA-256 ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1; complete strict CFG and mapped record-callback producer that reads and updates the game script cursor at $FFC40C. Matched option-selection paths use the same input and result fields. The 46-image audit found no protected vendor hit, unclassified direct call, or manifest overlap. Pinned vasm matched src/shared/wait_script_input_or_timeout_com10.s; integrated static ISO gate passed. Runtime unobserved.",
+      "evidence_digest": "cf0d49ad4371c480a4d983a7b739e7fd36f57cad6791dc8b4deff5d334e5ea6f",
+      "function_id": "COM_64.P:[0x1868,extent-pending)",
+      "hypothesis": "script input-timeout task is game-authored",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex"
+      },
+      "owner": "codex-track-c2",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "388ffe88d9cc1d3074dbe916486de6f0798604e759dddad6fb1f0edf8a770735",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm 1.9a M68000",
+      "worker_authorization": "User authorized this autonomous Track C2 matching run"
+    },
     "COM_64.P:[0x1D56,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
       "at": "2026-11-30T10:18:35-05:00",
@@ -222964,6 +223708,37 @@
       "source_result": "PARTIAL",
       "source_start": 5546,
       "toolchain": "Python hashlib; verified inventory bytes"
+    },
+    "COM_65.P:[0x1868,extent-pending)": {
+      "approach": "strict callback proof, matched game selection and script-state paths, and shared named assembly",
+      "at": "2026-12-11T06:25:36-05:00",
+      "attempt_id": "20261211-c2-com-65-p-wait-script-input-or-timeout-com10-1868",
+      "baseline_receipt_sha256": "8f9bca5b0dcd3b16bb44fab372249f31827a27c80b2b837d07500e74944e7dee",
+      "canonical_target_sha256": "ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1",
+      "claimed_at": "2026-12-11T06:14:41-05:00",
+      "dedup_key": "e03e4ef559616669d2399d771047e684fb30972c5adf86a91edf5b8a6dc32590",
+      "event": "CLOSE",
+      "evidence": "Hash-bound Track C2 callback COM_65.P +0x1868, code [0x1868,0x189E), 54 bytes, SHA-256 ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1; complete strict CFG and mapped record-callback producer that reads and updates the game script cursor at $FFC40C. Matched option-selection paths use the same input and result fields. The 46-image audit found no protected vendor hit, unclassified direct call, or manifest overlap. Pinned vasm matched src/shared/wait_script_input_or_timeout_com10.s; integrated static ISO gate passed. Runtime unobserved.",
+      "evidence_digest": "995a90e954c66acc5ea43e21b8e0a8cc5cc02486fe13f2159d374585de117c37",
+      "function_id": "COM_65.P:[0x1868,extent-pending)",
+      "hypothesis": "script input-timeout task is game-authored",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex"
+      },
+      "owner": "codex-track-c2",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "388ffe88d9cc1d3074dbe916486de6f0798604e759dddad6fb1f0edf8a770735",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm 1.9a M68000",
+      "worker_authorization": "User authorized this autonomous Track C2 matching run"
     },
     "COM_65.P:[0x1D56,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
@@ -230596,6 +231371,37 @@
       "source_start": 5546,
       "toolchain": "Python hashlib; verified inventory bytes"
     },
+    "COM_66.P:[0x1868,extent-pending)": {
+      "approach": "strict callback proof, matched game selection and script-state paths, and shared named assembly",
+      "at": "2026-12-11T06:25:36-05:00",
+      "attempt_id": "20261211-c2-com-66-p-wait-script-input-or-timeout-com10-1868",
+      "baseline_receipt_sha256": "8f9bca5b0dcd3b16bb44fab372249f31827a27c80b2b837d07500e74944e7dee",
+      "canonical_target_sha256": "ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1",
+      "claimed_at": "2026-12-11T06:14:41-05:00",
+      "dedup_key": "291ecab5d1196d0c6b96acdf7136f5c8b49dfe12723065c80f9b83cd835c3091",
+      "event": "CLOSE",
+      "evidence": "Hash-bound Track C2 callback COM_66.P +0x1868, code [0x1868,0x189E), 54 bytes, SHA-256 ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1; complete strict CFG and mapped record-callback producer that reads and updates the game script cursor at $FFC40C. Matched option-selection paths use the same input and result fields. The 46-image audit found no protected vendor hit, unclassified direct call, or manifest overlap. Pinned vasm matched src/shared/wait_script_input_or_timeout_com10.s; integrated static ISO gate passed. Runtime unobserved.",
+      "evidence_digest": "90659d4e4b45feb8002930a61e1fa4252ccc9569cabbd0dcc12c305981c20acf",
+      "function_id": "COM_66.P:[0x1868,extent-pending)",
+      "hypothesis": "script input-timeout task is game-authored",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex"
+      },
+      "owner": "codex-track-c2",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "388ffe88d9cc1d3074dbe916486de6f0798604e759dddad6fb1f0edf8a770735",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm 1.9a M68000",
+      "worker_authorization": "User authorized this autonomous Track C2 matching run"
+    },
     "COM_66.P:[0x1D56,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
       "at": "2026-11-30T10:18:35-05:00",
@@ -238194,6 +239000,37 @@
       "source_start": 5546,
       "toolchain": "Python hashlib; verified inventory bytes"
     },
+    "COM_67.P:[0x1868,extent-pending)": {
+      "approach": "strict callback proof, matched game selection and script-state paths, and shared named assembly",
+      "at": "2026-12-11T06:25:36-05:00",
+      "attempt_id": "20261211-c2-com-67-p-wait-script-input-or-timeout-com10-1868",
+      "baseline_receipt_sha256": "8f9bca5b0dcd3b16bb44fab372249f31827a27c80b2b837d07500e74944e7dee",
+      "canonical_target_sha256": "ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1",
+      "claimed_at": "2026-12-11T06:14:42-05:00",
+      "dedup_key": "8bbfb83d4b074d8e1b9ca6bcaa01e3555f809be8ed2822f1a6c9a8d7fff2d759",
+      "event": "CLOSE",
+      "evidence": "Hash-bound Track C2 callback COM_67.P +0x1868, code [0x1868,0x189E), 54 bytes, SHA-256 ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1; complete strict CFG and mapped record-callback producer that reads and updates the game script cursor at $FFC40C. Matched option-selection paths use the same input and result fields. The 46-image audit found no protected vendor hit, unclassified direct call, or manifest overlap. Pinned vasm matched src/shared/wait_script_input_or_timeout_com10.s; integrated static ISO gate passed. Runtime unobserved.",
+      "evidence_digest": "5e6eed68ec697a8997fd75d8c509771b7cb98cc746a84f5291d3180615328870",
+      "function_id": "COM_67.P:[0x1868,extent-pending)",
+      "hypothesis": "script input-timeout task is game-authored",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex"
+      },
+      "owner": "codex-track-c2",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "388ffe88d9cc1d3074dbe916486de6f0798604e759dddad6fb1f0edf8a770735",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm 1.9a M68000",
+      "worker_authorization": "User authorized this autonomous Track C2 matching run"
+    },
     "COM_67.P:[0x1D56,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
       "at": "2026-11-30T10:18:35-05:00",
@@ -245783,6 +246620,37 @@
       "source_result": "PARTIAL",
       "source_start": 5546,
       "toolchain": "Python hashlib; verified inventory bytes"
+    },
+    "COM_68.P:[0x18C0,extent-pending)": {
+      "approach": "strict callback proof and named assembly",
+      "at": "2026-12-11T06:25:36-05:00",
+      "attempt_id": "20261211-c2-com-68-p-com-68-wait-script-input-or-timeout-18c0-18c0",
+      "baseline_receipt_sha256": "8f9bca5b0dcd3b16bb44fab372249f31827a27c80b2b837d07500e74944e7dee",
+      "canonical_target_sha256": "4973cafa7703a1ed423856c31e65055ad9d98e39e175a7d7e111a37878d71edb",
+      "claimed_at": "2026-12-11T06:14:44-05:00",
+      "dedup_key": "71284f79a5ac52cab57f6ed4978e6ac1c519303fa2591aff9f22e87b4950469f",
+      "event": "CLOSE",
+      "evidence": "Hash-bound Track C2 callback COM_68.P +0x18C0, code [0x18C0,0x18F6), 54 bytes, SHA-256 4973cafa7703a1ed423856c31e65055ad9d98e39e175a7d7e111a37878d71edb; complete strict CFG and mapped record-callback producer that reads and updates the game script cursor at $FFC40C. Matched option-selection paths use the same input and result fields. The 46-image audit found no protected vendor hit, unclassified direct call, or manifest overlap. Pinned vasm matched src/units/com_68_wait_script_input_or_timeout_18c0.asm; integrated static ISO gate passed. Runtime unobserved.",
+      "evidence_digest": "ebfdafa177cde3c7aaa2a4720e0abe704c75a9a4027fb46ccdd70b1502d38712",
+      "function_id": "COM_68.P:[0x18C0,extent-pending)",
+      "hypothesis": "record, scene or input callback is game-authored",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex"
+      },
+      "owner": "codex-track-c2",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "388ffe88d9cc1d3074dbe916486de6f0798604e759dddad6fb1f0edf8a770735",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm 1.9a M68000",
+      "worker_authorization": "User authorized this autonomous Track C2 matching run"
     },
     "COM_68.P:[0x18F6,extent-pending)": {
       "approach": "Verify the complete CFG, incoming XREFs and caller roots; inspect local state/table/resource flow before inferring ownership; reproduce readable assembly with pinned vasm, verify exact bytes and corpus uniqueness, enroll and pass the canonical static gate.",
@@ -253431,6 +254299,37 @@
       "source_start": 5546,
       "toolchain": "Python hashlib; verified inventory bytes"
     },
+    "COM_70.P:[0x1868,extent-pending)": {
+      "approach": "strict callback proof, matched game selection and script-state paths, and shared named assembly",
+      "at": "2026-12-11T06:25:36-05:00",
+      "attempt_id": "20261211-c2-com-70-p-wait-script-input-or-timeout-com10-1868",
+      "baseline_receipt_sha256": "8f9bca5b0dcd3b16bb44fab372249f31827a27c80b2b837d07500e74944e7dee",
+      "canonical_target_sha256": "ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1",
+      "claimed_at": "2026-12-11T06:14:42-05:00",
+      "dedup_key": "30b17e66cc6bd86f4ae60b349219149d8197adf33f9857a0fa50b107481d896a",
+      "event": "CLOSE",
+      "evidence": "Hash-bound Track C2 callback COM_70.P +0x1868, code [0x1868,0x189E), 54 bytes, SHA-256 ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1; complete strict CFG and mapped record-callback producer that reads and updates the game script cursor at $FFC40C. Matched option-selection paths use the same input and result fields. The 46-image audit found no protected vendor hit, unclassified direct call, or manifest overlap. Pinned vasm matched src/shared/wait_script_input_or_timeout_com10.s; integrated static ISO gate passed. Runtime unobserved.",
+      "evidence_digest": "4becf7f53cccb8e85ff05e0ac4af94e8429ec518f522e153a1017310e7051740",
+      "function_id": "COM_70.P:[0x1868,extent-pending)",
+      "hypothesis": "script input-timeout task is game-authored",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex"
+      },
+      "owner": "codex-track-c2",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "388ffe88d9cc1d3074dbe916486de6f0798604e759dddad6fb1f0edf8a770735",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm 1.9a M68000",
+      "worker_authorization": "User authorized this autonomous Track C2 matching run"
+    },
     "COM_70.P:[0x1D56,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
       "at": "2026-11-30T10:18:35-05:00",
@@ -261056,6 +261955,37 @@
       "source_start": 5546,
       "toolchain": "Python hashlib; verified inventory bytes"
     },
+    "COM_71.P:[0x1868,extent-pending)": {
+      "approach": "strict callback proof, matched game selection and script-state paths, and shared named assembly",
+      "at": "2026-12-11T06:25:36-05:00",
+      "attempt_id": "20261211-c2-com-71-p-wait-script-input-or-timeout-com10-1868",
+      "baseline_receipt_sha256": "8f9bca5b0dcd3b16bb44fab372249f31827a27c80b2b837d07500e74944e7dee",
+      "canonical_target_sha256": "ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1",
+      "claimed_at": "2026-12-11T06:14:43-05:00",
+      "dedup_key": "478099260ab330bbe1e25cb15f39814a0fbe87f2762691413cd2dd565395d2b4",
+      "event": "CLOSE",
+      "evidence": "Hash-bound Track C2 callback COM_71.P +0x1868, code [0x1868,0x189E), 54 bytes, SHA-256 ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1; complete strict CFG and mapped record-callback producer that reads and updates the game script cursor at $FFC40C. Matched option-selection paths use the same input and result fields. The 46-image audit found no protected vendor hit, unclassified direct call, or manifest overlap. Pinned vasm matched src/shared/wait_script_input_or_timeout_com10.s; integrated static ISO gate passed. Runtime unobserved.",
+      "evidence_digest": "3191b9ddd52ab5f751ac7248b2e55267df285c41ad070ee9fc3ded5b80216afb",
+      "function_id": "COM_71.P:[0x1868,extent-pending)",
+      "hypothesis": "script input-timeout task is game-authored",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex"
+      },
+      "owner": "codex-track-c2",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "388ffe88d9cc1d3074dbe916486de6f0798604e759dddad6fb1f0edf8a770735",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm 1.9a M68000",
+      "worker_authorization": "User authorized this autonomous Track C2 matching run"
+    },
     "COM_71.P:[0x1D56,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
       "at": "2026-11-30T10:18:35-05:00",
@@ -268622,6 +269552,37 @@
       "source_result": "PARTIAL",
       "source_start": 5546,
       "toolchain": "Python hashlib; verified inventory bytes"
+    },
+    "COM_72.P:[0x1868,extent-pending)": {
+      "approach": "strict callback proof, matched game selection and script-state paths, and shared named assembly",
+      "at": "2026-12-11T06:25:36-05:00",
+      "attempt_id": "20261211-c2-com-72-p-wait-script-input-or-timeout-com10-1868",
+      "baseline_receipt_sha256": "8f9bca5b0dcd3b16bb44fab372249f31827a27c80b2b837d07500e74944e7dee",
+      "canonical_target_sha256": "ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1",
+      "claimed_at": "2026-12-11T06:14:43-05:00",
+      "dedup_key": "7d4fec263df908e5ef41498ff7c5f348089af5d752ed1f3981d87786ae1a07a9",
+      "event": "CLOSE",
+      "evidence": "Hash-bound Track C2 callback COM_72.P +0x1868, code [0x1868,0x189E), 54 bytes, SHA-256 ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1; complete strict CFG and mapped record-callback producer that reads and updates the game script cursor at $FFC40C. Matched option-selection paths use the same input and result fields. The 46-image audit found no protected vendor hit, unclassified direct call, or manifest overlap. Pinned vasm matched src/shared/wait_script_input_or_timeout_com10.s; integrated static ISO gate passed. Runtime unobserved.",
+      "evidence_digest": "e55670d2ff9f86dc02b755fd2dc7bd36092cd1cb849bb9aa2d86781b2b4e78cc",
+      "function_id": "COM_72.P:[0x1868,extent-pending)",
+      "hypothesis": "script input-timeout task is game-authored",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex"
+      },
+      "owner": "codex-track-c2",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "388ffe88d9cc1d3074dbe916486de6f0798604e759dddad6fb1f0edf8a770735",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm 1.9a M68000",
+      "worker_authorization": "User authorized this autonomous Track C2 matching run"
     },
     "COM_72.P:[0x1D56,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
@@ -276282,6 +277243,37 @@
       "source_result": "PARTIAL",
       "source_start": 5546,
       "toolchain": "Python hashlib; verified inventory bytes"
+    },
+    "COM_73.P:[0x1868,extent-pending)": {
+      "approach": "strict callback proof, matched game selection and script-state paths, and shared named assembly",
+      "at": "2026-12-11T06:25:36-05:00",
+      "attempt_id": "20261211-c2-com-73-p-wait-script-input-or-timeout-com10-1868",
+      "baseline_receipt_sha256": "8f9bca5b0dcd3b16bb44fab372249f31827a27c80b2b837d07500e74944e7dee",
+      "canonical_target_sha256": "ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1",
+      "claimed_at": "2026-12-11T06:14:44-05:00",
+      "dedup_key": "7df2a8d024a23a50c31328dcda83aee30b5aefff6d05e92581fe1765a187ceda",
+      "event": "CLOSE",
+      "evidence": "Hash-bound Track C2 callback COM_73.P +0x1868, code [0x1868,0x189E), 54 bytes, SHA-256 ff77ff4c9b3df4516e8c4534af4048f14ac05836399cc514accf795afc67e7a1; complete strict CFG and mapped record-callback producer that reads and updates the game script cursor at $FFC40C. Matched option-selection paths use the same input and result fields. The 46-image audit found no protected vendor hit, unclassified direct call, or manifest overlap. Pinned vasm matched src/shared/wait_script_input_or_timeout_com10.s; integrated static ISO gate passed. Runtime unobserved.",
+      "evidence_digest": "5f5f44c72a3a659ce0188ee22104b7f27ca98809befc6ded1b64a92b39fbc07a",
+      "function_id": "COM_73.P:[0x1868,extent-pending)",
+      "hypothesis": "script input-timeout task is game-authored",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex"
+      },
+      "owner": "codex-track-c2",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "388ffe88d9cc1d3074dbe916486de6f0798604e759dddad6fb1f0edf8a770735",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm 1.9a M68000",
+      "worker_authorization": "User authorized this autonomous Track C2 matching run"
     },
     "COM_73.P:[0x1D56,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
@@ -290054,6 +291046,37 @@
       "source_result": "PARTIAL",
       "source_start": 5546
     },
+    "SRUN_A.P:[0x1BFC,extent-pending)": {
+      "approach": "strict callback proof and named assembly",
+      "at": "2026-12-11T06:25:36-05:00",
+      "attempt_id": "20261211-c2-srun-a-p-srun-a-wait-script-input-or-timeout-1bfc-1bfc",
+      "baseline_receipt_sha256": "8f9bca5b0dcd3b16bb44fab372249f31827a27c80b2b837d07500e74944e7dee",
+      "canonical_target_sha256": "cbc8c2c4470aa668030b0e6cb2f10eb4417830f6e992f65a45b1848bdd18ba3e",
+      "claimed_at": "2026-12-11T06:14:45-05:00",
+      "dedup_key": "4e248b16e575364bcaafdb4157da018e1fcf598d68bcc97ba2aa064bb9bf5a70",
+      "event": "CLOSE",
+      "evidence": "Hash-bound Track C2 callback SRUN_A.P +0x1BFC, code [0x1BFC,0x1C32), 54 bytes, SHA-256 cbc8c2c4470aa668030b0e6cb2f10eb4417830f6e992f65a45b1848bdd18ba3e; complete strict CFG and mapped record-callback producer that reads and updates the game script cursor at $FFC40C. Matched option-selection paths use the same input and result fields. The 46-image audit found no protected vendor hit, unclassified direct call, or manifest overlap. Pinned vasm matched src/units/srun_a_wait_script_input_or_timeout_1bfc.asm; integrated static ISO gate passed. Runtime unobserved.",
+      "evidence_digest": "209a789645c9419f3bc16fae141e34f73d5f0d35732e283e112e668e070ff786",
+      "function_id": "SRUN_A.P:[0x1BFC,extent-pending)",
+      "hypothesis": "record, scene or input callback is game-authored",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex"
+      },
+      "owner": "codex-track-c2",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "388ffe88d9cc1d3074dbe916486de6f0798604e759dddad6fb1f0edf8a770735",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm 1.9a M68000",
+      "worker_authorization": "User authorized this autonomous Track C2 matching run"
+    },
     "SRUN_A.P:[0x20EA,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
       "at": "2026-11-30T10:18:35-05:00",
@@ -296259,6 +297282,37 @@
       "source_start": 5546,
       "toolchain": "Python hashlib; verified inventory bytes"
     },
+    "SRUN_M.PRG:[0x1F6A,extent-pending)": {
+      "approach": "strict callback proof and named assembly",
+      "at": "2026-12-11T06:25:36-05:00",
+      "attempt_id": "20261211-c2-srun-m-prg-srun-m-wait-script-input-or-timeout-1f6a-1f6a",
+      "baseline_receipt_sha256": "8f9bca5b0dcd3b16bb44fab372249f31827a27c80b2b837d07500e74944e7dee",
+      "canonical_target_sha256": "9bc874f0f4c325cf862e4bc807211438f2703a3ef829b946fb58bec1deb7a30d",
+      "claimed_at": "2026-12-11T06:14:45-05:00",
+      "dedup_key": "99aa9ccfa8601a4d70adffc5169ae66486405323f59a15170335aa875f4e5cc0",
+      "event": "CLOSE",
+      "evidence": "Hash-bound Track C2 callback SRUN_M.PRG +0x1F6A, code [0x1F6A,0x1FA0), 54 bytes, SHA-256 9bc874f0f4c325cf862e4bc807211438f2703a3ef829b946fb58bec1deb7a30d; complete strict CFG and mapped record-callback producer that reads and updates the game script cursor at $FFC40C. Matched option-selection paths use the same input and result fields. The 46-image audit found no protected vendor hit, unclassified direct call, or manifest overlap. Pinned vasm matched src/units/srun_m_wait_script_input_or_timeout_1f6a.asm; integrated static ISO gate passed. Runtime unobserved.",
+      "evidence_digest": "29788943fe450a9e2423c64c8cfe8682f7a3ad79bd522bbe39822f4b19712ad6",
+      "function_id": "SRUN_M.PRG:[0x1F6A,extent-pending)",
+      "hypothesis": "record, scene or input callback is game-authored",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex"
+      },
+      "owner": "codex-track-c2",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "388ffe88d9cc1d3074dbe916486de6f0798604e759dddad6fb1f0edf8a770735",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm 1.9a M68000",
+      "worker_authorization": "User authorized this autonomous Track C2 matching run"
+    },
     "SRUN_M.PRG:[0x220,extent-pending)": {
       "approach": "corrected CFG extent [0x220,0x2D8); exact and 38-instruction sequence unique",
       "at": "2026-11-27T14:46:35-05:00",
@@ -300091,6 +301145,37 @@
       },
       "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
+    },
+    "SRUN_X.P:[0x1890,extent-pending)": {
+      "approach": "strict callback proof and named assembly",
+      "at": "2026-12-11T06:25:36-05:00",
+      "attempt_id": "20261211-c2-srun-x-p-srun-x-wait-script-input-or-timeout-1890-1890",
+      "baseline_receipt_sha256": "8f9bca5b0dcd3b16bb44fab372249f31827a27c80b2b837d07500e74944e7dee",
+      "canonical_target_sha256": "b0fafe02b2e11e6243120c6fe4d06f71b79195d68dc65e6a4351e9a9d7190c7d",
+      "claimed_at": "2026-12-11T06:14:46-05:00",
+      "dedup_key": "3817b6ae9c24a49a0e6617b05a770d8242c5962fd77ade1174cb619f608cccc6",
+      "event": "CLOSE",
+      "evidence": "Hash-bound Track C2 callback SRUN_X.P +0x1890, code [0x1890,0x18C6), 54 bytes, SHA-256 b0fafe02b2e11e6243120c6fe4d06f71b79195d68dc65e6a4351e9a9d7190c7d; complete strict CFG and mapped record-callback producer that reads and updates the game script cursor at $FFC40C. Matched option-selection paths use the same input and result fields. The 46-image audit found no protected vendor hit, unclassified direct call, or manifest overlap. Pinned vasm matched src/units/srun_x_wait_script_input_or_timeout_1890.asm; integrated static ISO gate passed. Runtime unobserved.",
+      "evidence_digest": "82fc066517a99a812a5076120d7ff4ffc83b8d0a5d78df666bcb5eb3138c545f",
+      "function_id": "SRUN_X.P:[0x1890,extent-pending)",
+      "hypothesis": "record, scene or input callback is game-authored",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex"
+      },
+      "owner": "codex-track-c2",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "388ffe88d9cc1d3074dbe916486de6f0798604e759dddad6fb1f0edf8a770735",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm 1.9a M68000",
+      "worker_authorization": "User authorized this autonomous Track C2 matching run"
     },
     "SRUN_X.P:[0x1A6,extent-pending)": {
       "approach": "bounded direct-call boundary, exact and full mnemonic/size sequence scan, readable 68000 assembly",
