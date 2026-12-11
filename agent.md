@@ -8,18 +8,24 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-Track C2 cycle 23 added 9 record callbacks, 9 spans and 628 bytes. The pilot and 8378 assembly units cover 8379 spans and 693734 bytes from 1506 sources.
+Track C2 cycle 24 added 6 script callbacks, 6 spans and 976 bytes. The pilot and 8384 assembly units cover 8385 spans and 694710 bytes from 1512 sources.
 
-Strict mapped game code is 693724 / 1603072 bytes (43.27%). Cataloged-body overlap is 583568 / 1355508 (43.05%). Unique source coverage is 157206 / 328340 (47.88%).
+Strict mapped game code is 694700 / 1603072 bytes (43.34%). Cataloged-body overlap is 583568 / 1355508 (43.05%). Unique source coverage is 158182 / 328340 (48.18%).
 
-The full queue has 14299 entries and 9827 closed identities, with no active claims. It includes 308 Track C2 callback candidates. Ownership remains open.
+The full queue has 14292 entries and 9833 closed identities, with no active claims. It includes 301 Track C2 callback candidates. Ownership remains open.
 
-The normal-input trace sampled COM_11.P at frame 128580 with no dropped events. A later checkpoint header matches BTL_11.D; the request and physical bank writes remain unproved. The static ISO matches. All six gates and 227 tests passed.
+The normal-input trace sampled COM_11.P at frame 128580 with no dropped events. A focused checkpoint replay captured the BTL_11.D request, its direct writes and the header store. The COM request and graphics writes remain unobserved. The static ISO matches. All six gates and 227 tests passed.
 
 ## Verified functions since the pilot
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | SRUN_A.P +0x5CFA | 204 | [srun_a_process_script_record_5cfa](src/units/srun_a_process_script_record_5cfa.asm) |
+| main 68000 | SRUN_A.P +0x5DF4 | 172 | [srun_a_process_script_record_5df4](src/units/srun_a_process_script_record_5df4.asm) |
+| main 68000 | SRUN_A.P +0x5554 | 162 | [srun_a_process_script_record_5554](src/units/srun_a_process_script_record_5554.asm) |
+| main 68000 | SRUN_M.PRG +0x4104 | 128 | [srun_m_process_script_record_4104](src/units/srun_m_process_script_record_4104.asm) |
+| main 68000 | SRUN_A.P +0x61DC | 240 | [srun_a_process_script_record_61dc](src/units/srun_a_process_script_record_61dc.asm) |
+| main 68000 | SRUN_A.P +0x1752 | 70 | [srun_a_process_script_record_1752](src/units/srun_a_process_script_record_1752.asm) |
 | main 68000 | SRUN_A.P +0xACB0 | 68 | [srun_a_update_state_object_acb0](src/units/srun_a_update_state_object_acb0.asm) |
 | main 68000 | SRUN_A.P +0x601A | 100 | [srun_a_advance_script_record_601a](src/units/srun_a_advance_script_record_601a.asm) |
 | main 68000 | SRUN_M.PRG +0x4CE6 | 62 | [srun_m_advance_table_record_4ce6](src/units/srun_m_advance_table_record_4ce6.asm) |

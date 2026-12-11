@@ -5,13 +5,13 @@ Assembly Matching + Integrated Code Mapping is active. Preserve MSCDM.BIN, MSCDS
 ## Verified on this workstation
 
 - The baseline verified four files, 92983 ISO sectors and 450 trailing zero sectors. Raw-disc provenance remains unresolved.
-- The pilot and 8378 assembly units cover 8379 spans and 693734 bytes from 1506 sources.
-- **8379 total** accepted spans; total authored coverage is 693734 bytes from 1506 source files.
-- Strict mapped game code is 693724 / 1603072 bytes (43.27%). Cataloged-body overlap is 583568 / 1355508 (43.05%). Unique source coverage is 157206 / 328340 (47.88%).
-- The full queue has 14299 entries and 9827 closed identities, with no active claims. It includes 308 Track C2 callback candidates. Ownership remains open.
-- Track C2 cycle 23 added 9 record callbacks, 9 spans and 628 bytes.
-- The pilot and static ISO gates passed. All six gates and 227 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 62685e063793745de60e0300380dad02ef98a77aa4209c00388d96b28892244a.
-- A zero-drop normal-input replay sampled COM_11.P at frame 128580. Header setup at frame 128594 was in 2M mode. A later checkpoint header matches BTL_11.D; the request and file-to-bank attribution remain unproved.
+- The pilot and 8384 assembly units cover 8385 spans and 694710 bytes from 1512 sources.
+- **8385 total** accepted spans; total authored coverage is 694710 bytes from 1512 source files.
+- Strict mapped game code is 694700 / 1603072 bytes (43.34%). Cataloged-body overlap is 583568 / 1355508 (43.05%). Unique source coverage is 158182 / 328340 (48.18%).
+- The full queue has 14292 entries and 9833 closed identities, with no active claims. It includes 301 Track C2 callback candidates. Ownership remains open.
+- Track C2 cycle 24 added 6 script callbacks, 6 spans and 976 bytes.
+- The pilot and static ISO gates passed. All six gates and 227 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 b1c78e61ca029984db400d3e0fe6493192796277a7330af3949c1fc3c7cb4586.
+- A zero-drop normal-input replay sampled COM_11.P at frame 128580. A separate zero-drop checkpoint replay captured the BTL_11.D request and header store in 2M mode. The COM request and graphics-write window remain unproved.
 - The COM dispatcher signature occurs in 32 COM images: 31 use 118 slots and COM_68 uses 116. No in-file script producer has been proved. Unmapped and indirect writers remain unresolved.
 
 ## Warnings and open work
