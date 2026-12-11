@@ -2838,3 +2838,13 @@ The 14 named routines cover 14 callback spans and 732 bytes. Each copy has hash-
 - `srun_a_process_selection_slots_task_763c`: SRUN_A.P +0x763C; 30 bytes in 1 copies. Source [assembly](../src/units/srun_a_process_selection_slots_task_763c.asm).
 - `com_68_finish_record_grid_display_task_a1ba`: COM_68.P +0xA1BA; 28 bytes in 1 copies. Source [assembly](../src/units/com_68_finish_record_grid_display_task_a1ba.asm).
 - `com_41_process_flagged_record_task_a548`: COM_41.P +0xA548; 26 bytes in 1 copies. Source [assembly](../src/units/com_41_process_flagged_record_task_a548.asm).
+
+## Track C2 unique callback cycle 13 - 2026-12-11
+
+The 5 named routines cover 5 callback spans and 508 bytes. Each copy has hash-bound record-callback evidence and a complete decoded CFG. The 46-image audit found no protected vendor hit, manifest overlap or unclassified direct call to an enrolled entry. Matched selection, record-display and input paths support game ownership. Protected helpers and data remain separate. Pinned vasm matched every source. The static ISO gate passed; runtime was not run. All six gates and 227 tests passed.
+
+- `srun_a_process_selection_state_task_67a2`: SRUN_A.P +0x67A2; 118 bytes in 1 copies. Source [assembly](../src/units/srun_a_process_selection_state_task_67a2.asm).
+- `srun_m_process_linked_selection_input_6e40`: SRUN_M.PRG +0x6E40; 112 bytes in 1 copies. Source [assembly](../src/units/srun_m_process_linked_selection_input_6e40.asm).
+- `com_68_process_linked_record_display_task_a0e0`: COM_68.P +0xA0E0; 100 bytes in 1 copies. Source [assembly](../src/units/com_68_process_linked_record_display_task_a0e0.asm).
+- `srun_a_process_selection_details_task_6986`: SRUN_A.P +0x6986; 94 bytes in 1 copies. Source [assembly](../src/units/srun_a_process_selection_details_task_6986.asm).
+- `com_30_process_record_display_state_a5ac`: COM_30.P +0xA5AC; 84 bytes in 1 copies. Source [assembly](../src/units/com_30_process_record_display_state_a5ac.asm).

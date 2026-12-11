@@ -8,11 +8,11 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-Track C2 cycle 12 added 14 unique routines, 14 spans and 732 bytes. The pilot and 8056 assembly units cover 8057 spans and 666212 bytes from 1438 sources.
+Track C2 cycle 13 added 5 unique routines, 5 spans and 508 bytes. The pilot and 8061 assembly units cover 8062 spans and 666720 bytes from 1443 sources.
 
-Strict mapped game code is 666098 / 1603072 bytes (41.55%). Cataloged-body overlap is 576870 / 1355508 (42.56%). Unique source coverage is 151778 / 328340 (46.23%).
+Strict mapped game code is 666606 / 1603072 bytes (41.58%). Cataloged-body overlap is 576870 / 1355508 (42.56%). Unique source coverage is 152286 / 328340 (46.38%).
 
-The full queue has 14621 entries and 9505 closed identities, with no active claims. It includes 546 Track C2 callback candidates. Ownership remains open.
+The full queue has 14616 entries and 9510 closed identities, with no active claims. It includes 541 Track C2 callback candidates. Ownership remains open.
 
 The Track E diagnostic did not reach a COM request. The static ISO matches. All six gates and 227 tests passed.
 
@@ -20,6 +20,11 @@ The Track E diagnostic did not reach a COM request. The static ISO matches. All 
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | SRUN_A.P +0x67A2 | 118 | [srun_a_process_selection_state_task_67a2](src/units/srun_a_process_selection_state_task_67a2.asm) |
+| main 68000 | SRUN_M.PRG +0x6E40 | 112 | [srun_m_process_linked_selection_input_6e40](src/units/srun_m_process_linked_selection_input_6e40.asm) |
+| main 68000 | COM_68.P +0xA0E0 | 100 | [com_68_process_linked_record_display_task_a0e0](src/units/com_68_process_linked_record_display_task_a0e0.asm) |
+| main 68000 | SRUN_A.P +0x6986 | 94 | [srun_a_process_selection_details_task_6986](src/units/srun_a_process_selection_details_task_6986.asm) |
+| main 68000 | COM_30.P +0xA5A8 | 84 | [com_30_process_record_display_state_a5ac](src/units/com_30_process_record_display_state_a5ac.asm) |
 | main 68000 | SRUN_A.P +0x6A76 | 92 | [srun_a_process_selection_summary_task_6a76](src/units/srun_a_process_selection_summary_task_6a76.asm) |
 | main 68000 | COM_50.P +0x70CC | 80 | [com_50_process_record_panel_word_cycle_task_70cc](src/units/com_50_process_record_panel_word_cycle_task_70cc.asm) |
 | main 68000 | COM_68.P +0x72C8 | 80 | [com_68_process_record_panel_word_cycle_task_72c8](src/units/com_68_process_record_panel_word_cycle_task_72c8.asm) |
