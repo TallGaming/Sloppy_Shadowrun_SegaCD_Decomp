@@ -23,6 +23,8 @@ import tarfile
 import tempfile
 from pathlib import Path
 
+from tools.verify_boot_trace import verify_boot
+
 ROOT = Path(__file__).resolve().parents[1]
 LOCK = ROOT / 'config/genesis_plus_gx.lock.json'
 MANIFEST = ROOT / 'reference/manifest.json'
@@ -92,7 +94,7 @@ def verify_inputs() -> tuple[dict, dict, Path, Path, bytes]:
     return lock, manifest, cue, bios, canonical
 
 
-def run_trace(max_frames: int) -> dict:
+def run_trace(max_frames: int, schedule: Path | None = None) -> dict:
     lock, manifest, cue, bios, canonical = verify_inputs()
     upstream = ROOT / lock['source_repository']
     actual = subprocess.check_output(['git', '-C', str(upstream), 'rev-parse', 'HEAD'], text=True).strip()
@@ -115,7 +117,7 @@ def run_trace(max_frames: int) -> dict:
                  b'extern void (*cpu_hook)(hook_type_t type, int width, unsigned int address, unsigned int value);')
     replace_once(source / 'core/debug/cpuhook.h',
                  b'  HOOK_VDP_REG  = (1 << 12),\n  HOOK_M68K_REG = (1 << 13),\n',
-                 b'  HOOK_VDP_REG  = (1 << 12),\n  HOOK_M68K_REG = (1 << 13),\n\n  // Diagnostic Sub execution, Sub writes, and CDC Word-RAM writes.\n  HOOK_M68K_SUB_E = (1 << 14),\n  HOOK_M68K_SUB_W = (1 << 15),\n  HOOK_WORDRAM_DMA = (1 << 16),\n')
+                 b'  HOOK_VDP_REG  = (1 << 12),\n  HOOK_M68K_REG = (1 << 13),\n\n  // Diagnostic Sub execution and Word-RAM writes.\n  HOOK_M68K_SUB_E = (1 << 14),\n  HOOK_M68K_SUB_W = (1 << 15),\n  HOOK_WORDRAM_DMA = (1 << 16),\n  HOOK_WORDRAM_GFX = (1 << 17),\n  HOOK_WORDRAM_Z80 = (1 << 18),\n')
     replace_once(source / 'core/debug/cpuhook.c',
                  b'void set_cpu_hook(',
                  b'__declspec(dllexport) void set_cpu_hook(')
@@ -142,6 +144,21 @@ def run_trace(max_frames: int) -> dict:
                + f'    if (cpu_hook) cpu_hook(HOOK_WORDRAM_DMA, {bank}, dst_index, data);'.encode()
                + b'\n#endif')
         replace_once(gfx, old, new)
+    # gfx_render performs one read-modify-write per output pixel. Capture the
+    # completed byte write, including unchanged pixels and address wraparound.
+    old = b'    WRITE_BYTE(scd.word_ram_2M, (bufferIndex >> 1) & 0x3ffff, pixel_out);'
+    new = (old + b'\n#ifdef HOOK_CPU\n'
+           b'    if (cpu_hook) cpu_hook(HOOK_WORDRAM_GFX, 1, (bufferIndex >> 1) & 0x3ffff, pixel_out);'
+           b'\n#endif')
+    replace_once(gfx, old, new)
+    # Z80 banked 68K writes bypass the Main 68000 write hook.
+    z80_memory = source / 'core/memz80.c'
+    old = b'      address = zbank | (address & 0x7FFF);\n      if (zbank_memory_map[address >> 16].write)'
+    new = (b'      address = zbank | (address & 0x7FFF);\n#ifdef HOOK_CPU\n'
+           b'      if (cpu_hook && address >= 0x200000 && address < 0x240000)\n'
+           b'        cpu_hook(HOOK_WORDRAM_Z80, 1, address, data);\n#endif\n'
+           b'      if (zbank_memory_map[address >> 16].write)')
+    replace_once(z80_memory, old, new)
     replace_once(source / 'libretro/link.T',
                  b'global: retro_*;',
                  b'global: retro_*; set_cpu_hook; copy_sub_prg_ram; wordram_trace_mode; wordram_trace_snapshot; wordram_trace_copy_main;')
@@ -163,9 +180,15 @@ def run_trace(max_frames: int) -> dict:
     if digest(run / 'bios_CD_J.bin') != lock['bios_sha256']:
         raise ValueError('copied BIOS hash mismatch')
 
-    runner = subprocess.run([sys.executable, str(RUNNER), str(run), str(cue), str(core),
-                             str(hook), str(bios), str(run), str(max_frames)],
-                            capture_output=True, timeout=1200)
+    runner_args = [sys.executable, str(RUNNER), str(run), str(cue), str(core),
+                   str(hook), str(bios), str(run), str(max_frames)]
+    if schedule is not None:
+        schedule = schedule.resolve()
+        if not schedule.is_relative_to(ROOT):
+            raise ValueError('input schedule must be inside the repository')
+        shutil.copyfile(schedule, run / 'guided-inputs.json')
+        runner_args.append(str(run / 'guided-inputs.json'))
+    runner = subprocess.run(runner_args, capture_output=True, timeout=7200)
     (run / 'runner.log').write_bytes(runner.stdout + runner.stderr)
     if runner.returncode:
         raise ValueError(f'GX Sub-CPU runner failed; see {run / "runner.log"}')
@@ -197,9 +220,11 @@ def run_trace(max_frames: int) -> dict:
     names = trace['hit_names']
     hits = dict(zip(names, trace['hit_counts']))
     frames = dict(zip(names, trace['hit_frames']))
-    expected_inputs = {(frame, button)
-                       for start, button in ((300, 3), (500, 8), (17700, 3), (18600, 1))
-                       for frame in range(start, start + 6)}
+    input_schedule = (json.loads((run / 'guided-inputs.json').read_text(encoding='utf-8'))
+                      if schedule is not None else [[300, 305, 3], [500, 505, 8],
+                                                    [17700, 17705, 3], [18600, 18605, 1]])
+    expected_inputs = {(frame, button) for start, end, button in input_schedule
+                       for frame in range(start, min(end, trace['last_frame']) + 1)}
     observed = {tuple(item) for item in trace['observed_inputs']}
     if observed != expected_inputs:
         raise ValueError('normal controller inputs were not delivered as scheduled')
@@ -208,6 +233,33 @@ def run_trace(max_frames: int) -> dict:
     cold_ok = hits['srun_0113a6'] > 0
     if not base_ok:
         raise ValueError('SRUN_S entry or hot routines were not observed')
+    boot_validation = None
+    if schedule is not None:
+        try:
+            inventory_by_name = {item['filename']: item for item in json.loads(INVENTORY.read_text(encoding='utf-8'))['files']}
+            iso = DISC / next(item['name'] for item in manifest['files'] if item['role'] == 'track_1_data')
+            files = []
+            with iso.open('rb') as stream:
+                for name in ('COM_11.P', 'BTL_11.D'):
+                    item = inventory_by_name[name]
+                    stream.seek(item['lba'] * manifest['disc']['sector_size'])
+                    files.append(stream.read(item['length']))
+            boot_validation = verify_boot(
+                json.loads((run / wordram['events_file']).read_text(encoding='utf-8')),
+                wordram['dropped_events'], *files,
+                (run / 'wordram-btl-request-mainram.bin').read_bytes(),
+                (run / 'wordram-header-mainram.bin').read_bytes(),
+                (run / 'wordram-after-mainram.bin').read_bytes())
+        except (ValueError, OSError, KeyError, StopIteration) as exc:
+            boot_validation = {'status': 'UNIFIED_BOOT_NOT_VERIFIED', 'reason': str(exc)}
+        boot_validation.update(events_sha256=wordram['events_sha256'],
+                               input_schedule_sha256=digest(run / 'guided-inputs.json'),
+                               trace_hook_sha256=digest(HOOK_SOURCE),
+                               trace_core_sha256=digest(WORDRAM_CORE_SOURCE),
+                               validation_source_sha256=digest(ROOT / 'tools/verify_boot_trace.py'),
+                               captures={path.name: digest(path) for path in run.glob('wordram-*mainram.bin')})
+        (run / 'validated-boot-receipt.json').write_text(
+            json.dumps(boot_validation, indent=2, sort_keys=True) + '\n', encoding='utf-8')
     status = ('SUB-CPU SRUN_S TRACE VERIFIED; ALL THREE ROUTINES REACHED'
               if cold_ok else
               'SUB-CPU SRUN_S TRACE VERIFIED; COLD PATH $0113A6 NOT REACHED')
@@ -231,8 +283,8 @@ def run_trace(max_frames: int) -> dict:
         'cold_path_reached': cold_ok,
         'cold_path_frame': frames['srun_0113a6'],
         'cold_path_branch_frame': frames['srun_cold_01138a'],
-        'input_schedule': [[300, 305, 'Start'], [500, 505, 'Genesis C'],
-                           [17700, 17705, 'Start'], [18600, 18605, 'Genesis A']],
+        'input_schedule': input_schedule,
+        'input_schedule_sha256': digest(run / 'guided-inputs.json') if schedule is not None else None,
         'observed_inputs': trace['observed_inputs'],
         'overlay_events': trace['overlay_events'],
         'last_frame': trace['last_frame'],
@@ -248,6 +300,7 @@ def run_trace(max_frames: int) -> dict:
         'wordram_core_source_sha256': digest(WORDRAM_CORE_SOURCE),
         'wordram_report_source_sha256': digest(WORDRAM_REPORT_SOURCE),
         'wordram_trace': trace['wordram_trace'],
+        'unified_boot_validation': boot_validation,
         'tool_sha256': digest(Path(__file__)),
         'static_gate_receipt_sha256': digest(STATIC_RECEIPT),
         'static_gate_assembly_units': json.loads(STATIC_RECEIPT.read_text(encoding='utf-8')).get('assembly_units', []),
@@ -276,8 +329,14 @@ def main() -> int:
     parser.add_argument('--max-frames', type=int, default=40000)
     parser.add_argument('--require-all', action='store_true',
                         help='fail unless the $0113A6 cold path is also observed')
+    parser.add_argument('--schedule', type=Path, help='replay a saved input schedule from this repository')
+    parser.add_argument('--require-unified', action='store_true', help='fail if the unified boot proof is incomplete')
     args = parser.parse_args()
-    receipt = run_trace(args.max_frames)
+    receipt = run_trace(args.max_frames, args.schedule)
+    if args.require_unified and (not receipt['unified_boot_validation'] or
+                                 receipt['unified_boot_validation']['status'] != 'UNIFIED_COM_11_BTL_11_BOOT_VERIFIED'):
+        print('REQUIRED unified boot proof is incomplete', file=sys.stderr)
+        return 4
     if args.require_all and not receipt['cold_path_reached']:
         print('REQUIRED cold path $0113A6 was not reached', file=sys.stderr)
         return 3

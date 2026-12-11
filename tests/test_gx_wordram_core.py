@@ -15,10 +15,18 @@ SHARED = r'''
 typedef struct { unsigned char *base; void (*write8)(unsigned,unsigned); void (*write16)(unsigned,unsigned); } cpu_memory_map;
 typedef struct { cpu_memory_map memory_map[256]; unsigned dar[16], pc; } cpu_core;
 typedef struct { struct { unsigned char l; } byte; } reg_t;
-typedef struct { unsigned char word_ram[2][0x20000], word_ram_2M[0x40000], prg_ram[0x80000]; reg_t regs[256]; unsigned char dmna; } cd_hw_t;
+typedef struct { unsigned short lut_offset[0x8000]; } gfx_t;
+typedef struct { unsigned char word_ram[2][0x20000], word_ram_2M[0x40000], prg_ram[0x80000]; reg_t regs[256]; unsigned char dmna; gfx_t gfx_hw; } cd_hw_t;
 static cpu_core m68k, s68k;
+static struct { void (*write)(unsigned,unsigned); } zbank_memory_map[256];
 static cd_hw_t fixture_cd;
 #define scd fixture_cd
+#define gfx scd.gfx_hw
+#define CALLBACK(name) static void name(unsigned a, unsigned v) { (void)a; (void)v; }
+CALLBACK(dot_ram_0_write8) CALLBACK(dot_ram_1_write8)
+CALLBACK(dot_ram_0_write16) CALLBACK(dot_ram_1_write16)
+CALLBACK(cell_ram_0_write8) CALLBACK(cell_ram_1_write8)
+CALLBACK(cell_ram_0_write16) CALLBACK(cell_ram_1_write16)
 #define READ_BYTE(buf, n) ((buf)[n])
 #define M68K_REG_SR 0
 static unsigned m68k_get_reg(int n) { (void)n; return 0x2700; }
@@ -33,12 +41,21 @@ __declspec(dllexport) void fixture_init(void) {
   memset(&m68k, 0, sizeof(m68k)); memset(&s68k, 0, sizeof(s68k));
   memset(&scd, 0, sizeof(scd));
   m68k.memory_map[0x20].base = scd.word_ram_2M;
+  m68k.memory_map[0x21].base = scd.word_ram_2M + 0x10000;
+  s68k.memory_map[0x09].base = scd.word_ram_2M + 0x10000;
   m68k.memory_map[0xff].base = main_ram;
   s68k.memory_map[0x0c].base = scd.word_ram[0];
   s68k.dar[8] = 0x11b38;
   memcpy(scd.prg_ram + 0x11b38, "COM_10.P", 8);
 }
-__declspec(dllexport) void fixture_1m(void) { scd.regs[1].byte.l = 5; }
+__declspec(dllexport) void fixture_1m(void) {
+  scd.regs[1].byte.l = 5;
+  s68k.memory_map[0x08].write8 = dot_ram_0_write8;
+  s68k.memory_map[0x08].write16 = dot_ram_0_write16;
+  m68k.memory_map[0x22].write8 = cell_ram_1_write8;
+  m68k.memory_map[0x22].write16 = cell_ram_1_write16;
+  gfx.lut_offset[0x1234 >> 2] = 0x4560;
+}
 __declspec(dllexport) void fixture_block(void) { s68k.memory_map[0x0c].write16 = blocked; }
 '''
 
@@ -51,14 +68,26 @@ lib.wordram_trace_snapshot(state, 0, 0x200040, 4)
 assert list(state[39:43]) == [0,0x20,1,0x20]
 assert list(state[37:39]) == [0xffffffff,0xffffffff]
 assert [state[43],state[44]] == [0x434f4d5f,0x31302e50]
+lib.wordram_trace_snapshot(state, 0, 0x210000, 2)
+assert list(state[39:41]) == [0,0x8000]
+lib.wordram_trace_snapshot(state, 1, 0x090000, 2)
+assert list(state[39:41]) == [0,0x8000]
+lib.wordram_trace_snapshot(state, 6, 0x210001, 1)
+assert list(state[39:41]) == [0,0x8001]
 lib.fixture_1m()
 lib.wordram_trace_snapshot(state, 1, 0x0c1234, 2)
 assert list(state[37:41]) == [1,0,0,0x1234]
+lib.wordram_trace_snapshot(state, 1, 0x080046, 2)
+assert list(state[39:41]) == [0,0x23]
+lib.wordram_trace_snapshot(state, 0, 0x221234, 2)
+assert list(state[39:41]) == [1,0x4560]
 lib.fixture_block()
 lib.wordram_trace_snapshot(state, 1, 0x0c1234, 2)
 assert list(state[39:41]) == [0xffffffff,0xffffffff]
 lib.wordram_trace_snapshot(state, 4, 0x42, 2)
 assert list(state[39:41]) == [1,0x20]
+lib.wordram_trace_snapshot(state, 5, 0x10003, 1)
+assert list(state[39:41]) == [1,0x8001]
 '''
 
 

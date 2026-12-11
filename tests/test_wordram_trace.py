@@ -71,6 +71,17 @@ class WordRamTraceTests(unittest.TestCase):
         self.assertEqual(item['physical_words'], [{'bank': 1, 'offset': 0x234}])
         self.assertEqual(item['observation'], 'completed_dma_write')
 
+    def test_graphics_byte_and_linear_2m_offset(self):
+        snapshot = state(mode=0)
+        snapshot[39:41] = [0, 0x8000]
+        row = event(4, 0, snapshot, cpu=5, address=0x10000, value=0x42, width=1)
+        item = decode_events([row], self.inventory, b'', 0)['events'][0]
+        self.assertEqual(item['physical_2m_offsets'], [0x10000])
+        self.assertEqual(item['observation'], 'completed_graphics_write')
+        row['width'] = 2
+        with self.assertRaises(ValueError):
+            decode_events([row], self.inventory, b'', 0)
+
     def test_bad_file_identity_and_duplicate_inventory_fail_closed(self):
         self.assertIsNone(selected_filename(state('NOTFILE!')))
         with self.assertRaises(ValueError):

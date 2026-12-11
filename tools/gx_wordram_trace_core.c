@@ -12,9 +12,9 @@ __declspec(dllexport) unsigned wordram_trace_mode(void)
   return scd.regs[0x02 >> 1].byte.l | ((unsigned)scd.dmna << 8);
 }
 
-/* Resolve only direct CPU writes. Cell/dot mappings and blocked bus accesses
- * use callbacks and are deliberately left unknown. 2M mode interleaves banks
- * by 16-bit word, as word_ram_switch() does in the pinned core.
+/* Resolve direct writes and the pinned core's 1M dot/cell callbacks. 2M mode
+ * interleaves the two 1M banks by 16-bit word in word_ram_switch(). Unknown
+ * callbacks stay unknown: an attempted bus access need not be a RAM write.
  */
 static void trace_physical(unsigned cpu, unsigned address, unsigned width,
                            unsigned *bank, unsigned *offset)
@@ -25,6 +25,25 @@ static void trace_physical(unsigned cpu, unsigned address, unsigned width,
   *bank = *offset = TRACE_UNKNOWN;
   address &= 0xffffff;
   page = &(cpu ? &s68k : &m68k)->memory_map[address >> 16];
+  if ((wordram_trace_mode() & 4) && cpu && address >= 0x080000 && address < 0x0c0000)
+  {
+    if (width == 1 && page->write8 == dot_ram_0_write8) *bank = 0;
+    if (width == 1 && page->write8 == dot_ram_1_write8) *bank = 1;
+    if (width != 1 && page->write16 == dot_ram_0_write16) *bank = 0;
+    if (width != 1 && page->write16 == dot_ram_1_write16) *bank = 1;
+    if (*bank != TRACE_UNKNOWN) *offset = (address >> 1) & 0x1ffff;
+    return;
+  }
+  if ((wordram_trace_mode() & 4) && !cpu && address >= 0x220000 && address < 0x240000)
+  {
+    if (width == 1 && page->write8 == cell_ram_0_write8) *bank = 0;
+    if (width == 1 && page->write8 == cell_ram_1_write8) *bank = 1;
+    if (width != 1 && page->write16 == cell_ram_0_write16) *bank = 0;
+    if (width != 1 && page->write16 == cell_ram_1_write16) *bank = 1;
+    if (*bank != TRACE_UNKNOWN)
+      *offset = gfx.lut_offset[(address >> 2) & 0x7fff] | (address & (width == 1 ? 0x10003 : 0x10002));
+    return;
+  }
   if ((width == 1 ? page->write8 != NULL : page->write16 != NULL) || !page->base)
     return;
   ptr = (uintptr_t)page->base + (address & 0xffff);
@@ -70,11 +89,15 @@ __declspec(dllexport) void wordram_trace_snapshot(unsigned *out, unsigned cpu,
       trace_physical(cpu, address + 2, 2, &out[41], &out[42]);
   }
   else if (cpu == 2 || cpu == 3) { out[39] = cpu - 2; out[40] = address; }
-  else if (cpu == 4)
+  else if (cpu == 4 || cpu == 5)
   {
     out[39] = (address >> 1) & 1;
     out[40] = ((address >> 2) << 1) | (address & 1);
   }
+  else if (cpu == 6 && width == 1 &&
+           zbank_memory_map[(address & 0xffffff) >> 16].write ==
+           m68k.memory_map[(address & 0xffffff) >> 16].write8)
+    trace_physical(0, address, 1, &out[39], &out[40]);
   /* File table names are eight bytes in the resident SRUN_S Program RAM. */
   if (a0 >= 0x10000 && a0 <= 0x7fff8)
     for (i = 0; i < 8; i++)

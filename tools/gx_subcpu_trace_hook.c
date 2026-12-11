@@ -11,6 +11,8 @@
 #define SUB_EXEC_HOOK 0x4000u
 #define SUB_WRITE_HOOK 0x8000u
 #define DMA_WRITE_HOOK 0x10000u
+#define GFX_WRITE_HOOK 0x20000u
+#define Z80_WRITE_HOOK 0x40000u
 #define MAIN_EXEC_HOOK 1u
 #define MAIN_WRITE_HOOK 4u
 #define PC_WINDOW 512u
@@ -37,10 +39,13 @@ static trace_event events[TRACE_EVENTS];
 static trace_event last_124, last_2a8;
 static unsigned have_124, have_2a8, event_count, dropped, frame_number;
 static unsigned main_pc, sub_pc, last_mode = UNKNOWN, request_seen, header_seen;
+static unsigned target_boot, btl_seen, after_seen, after_target;
 static unsigned hits_124, hits_2a8, hits_6072;
 static unsigned main_points_before, main_points_after;
 static unsigned char header_ram[48384];
 static unsigned header_ram_size;
+static unsigned char btl_request_ram[65536], after_ram[65536];
+static unsigned btl_request_ram_size, after_ram_size;
 
 /* Event kinds: 1 request, 2 watched PC, 3 actual mode change,
  * 4 CPU/DMA write attempt, 5 verified header copy, 6 preceding watched PC.
@@ -107,6 +112,7 @@ static int header_instruction_matches(unsigned address)
 
 __declspec(dllexport) void wordram_trace_init(snapshot_fn s, mode_fn m, copy_fn c)
 { snapshot = s; read_mode = m; copy_main = c; }
+__declspec(dllexport) void wordram_trace_target_boot(unsigned enabled) { target_boot = enabled != 0; }
 __declspec(dllexport) void wordram_trace_frame(unsigned frame) { frame_number = frame; }
 __declspec(dllexport) const trace_event *wordram_trace_events(void) { return events; }
 __declspec(dllexport) unsigned wordram_trace_count(void) { return event_count; }
@@ -117,6 +123,10 @@ __declspec(dllexport) unsigned wordram_trace_point_hits(unsigned index)
 { return index == 0 ? hits_124 : index == 1 ? hits_2a8 : index == 2 ? hits_6072 : 0; }
 __declspec(dllexport) const unsigned char *wordram_trace_header_ram(void) { return header_ram; }
 __declspec(dllexport) unsigned wordram_trace_header_size(void) { return header_ram_size; }
+__declspec(dllexport) const unsigned char *wordram_trace_btl_request_ram(void) { return btl_request_ram; }
+__declspec(dllexport) unsigned wordram_trace_btl_request_size(void) { return btl_request_ram_size; }
+__declspec(dllexport) const unsigned char *wordram_trace_after_ram(void) { return after_ram; }
+__declspec(dllexport) unsigned wordram_trace_after_size(void) { return after_ram_size; }
 
 static uint32_t entry_seen;
 static uint32_t entry_count;
@@ -170,11 +180,25 @@ __declspec(dllexport) void hook(int type, int width, unsigned address, unsigned 
             snapshot(state, cpu, 0, 0);
             if (address == 0x010124) { remember(&last_124, cpu, address, state); have_124 = 1; }
             else { remember(&last_2a8, cpu, address, state); have_2a8 = 1; }
-            if (first || (request_seen && !header_seen)) record(2, cpu, address, 0, 0, state);
+            if (first || ((request_seen || (target_boot && btl_seen)) && !header_seen)) record(2, cpu, address, 0, 0, state);
         }
         if (cpu && address == 0x006072 && ++hits_6072 == 1)
         { snapshot(state, cpu, 0, 0); record(2, cpu, address, 0, 0, state); }
-        if (cpu && !request_seen && (address == 0x010158 || address == 0x0102f8 || address == 0x01030a))
+        if (target_boot && cpu && (address == 0x010158 || address == 0x0102f8 ||
+                                   address == 0x01030a || address == 0x006072))
+        {
+            snapshot(state, cpu, 0, 0);
+            record(7, cpu, address, 0, 0, state);
+            if (!request_seen && state[43] == 0x434f4d5fu && state[44] == 0x31312e50u)
+            { request_seen = 1; record(1, cpu, address, 0, 0, state); }
+            if (!btl_seen && address == 0x01030a && state[43] == 0x42544c5fu && state[44] == 0x31312e44u)
+            {
+                btl_seen = 1;
+                if (copy_main) btl_request_ram_size = copy_main(btl_request_ram, sizeof(btl_request_ram));
+                record(8, cpu, address, 0, 0, state);
+            }
+        }
+        if (!target_boot && cpu && !request_seen && (address == 0x010158 || address == 0x0102f8 || address == 0x01030a))
         {
             snapshot(state, cpu, 0, 0);
             if (state[43] == 0x434f4d5fu) /* COM_ */
@@ -185,30 +209,42 @@ __declspec(dllexport) void hook(int type, int width, unsigned address, unsigned 
                 record(1, cpu, address, 0, 0, state);
             }
         }
-        if (request_seen && !header_seen && cpu &&
+        if ((request_seen || (target_boot && btl_seen)) && !header_seen && cpu &&
             (address == 0x006072 || address == 0x010130 || address == 0x0102b8))
         { snapshot(state, cpu, 0, 0); record(2, cpu, address, 0, 0, state); }
         if (!cpu && main_point(address))
         {
             unsigned point = main_point(address);
-            unsigned *seen = request_seen ? &main_points_after : &main_points_before;
+            unsigned *seen = (target_boot ? btl_seen : request_seen) ? &main_points_after : &main_points_before;
             if (!(*seen & point))
             { *seen |= point; snapshot(state, cpu, 0, 0); record(2, cpu, address, 0, 0, state); }
         }
-        if (request_seen && !header_seen && !cpu && watched_header(address) && header_instruction_matches(address))
-        { snapshot(state, cpu, 0, 0); record(5, cpu, address, 0, 0, state); header_seen = 1; }
+        if ((target_boot ? btl_seen : request_seen) && !header_seen && !cpu && watched_header(address) && header_instruction_matches(address))
+        {
+            snapshot(state, cpu, 0, 0); record(5, cpu, address, 0, 0, state); header_seen = 1;
+            if (target_boot) after_target = address + 10;
+        }
+        else if (target_boot && header_seen && !after_seen && !cpu && address == after_target)
+        {
+            after_seen = 1;
+            if (copy_main) after_ram_size = copy_main(after_ram, sizeof(after_ram));
+            snapshot(state, cpu, 0, 0); record(9, cpu, address, 0, 0, state);
+        }
     }
 
-    if (snapshot && request_seen && !header_seen &&
-        (event_type == MAIN_WRITE_HOOK || event_type == SUB_WRITE_HOOK || event_type == DMA_WRITE_HOOK))
+    if (snapshot && (request_seen || (target_boot && btl_seen)) && !header_seen &&
+        (event_type == MAIN_WRITE_HOOK || event_type == SUB_WRITE_HOOK || event_type == DMA_WRITE_HOOK ||
+         event_type == GFX_WRITE_HOOK || event_type == Z80_WRITE_HOOK))
     {
-        unsigned cpu = event_type == DMA_WRITE_HOOK ? (unsigned)width + 2 : (event_type == SUB_WRITE_HOOK);
+        unsigned cpu = event_type == Z80_WRITE_HOOK ? 6 : event_type == GFX_WRITE_HOOK ? 5 :
+                       event_type == DMA_WRITE_HOOK ? (unsigned)width + 2 : (event_type == SUB_WRITE_HOOK);
         unsigned a = address & 0xffffff;
-        if (event_type == DMA_WRITE_HOOK ||
+        if (event_type == DMA_WRITE_HOOK || event_type == GFX_WRITE_HOOK || event_type == Z80_WRITE_HOOK ||
             (cpu == 0 && a >= 0x200000 && a < 0x240000) ||
             (cpu == 1 && a >= 0x080000 && a < 0x0e0000))
         {
-            unsigned bytes = event_type == DMA_WRITE_HOOK ? 2 : (unsigned)width;
+            unsigned bytes = event_type == DMA_WRITE_HOOK ? 2 :
+                             (event_type == GFX_WRITE_HOOK || event_type == Z80_WRITE_HOOK) ? 1 : (unsigned)width;
             snapshot(state, cpu, a, bytes);
             record(4, cpu, a, value, bytes, state);
         }

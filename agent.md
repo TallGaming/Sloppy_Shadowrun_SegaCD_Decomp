@@ -14,7 +14,7 @@ Strict mapped game code is 694700 / 1603072 bytes (43.34%). Cataloged-body overl
 
 The full queue has 14292 entries and 9833 closed identities, with no active claims. It includes 301 Track C2 callback candidates. Ownership remains open.
 
-The normal-input trace sampled COM_11.P at frame 128580 with no dropped events. A focused checkpoint replay captured the BTL_11.D request, its direct writes and the header store. The COM request and graphics writes remain unobserved. The static ISO matches. All six gates and 227 tests passed.
+The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BTL header copy with zero dropped events. CPU, CDC and graphics hooks found no intervening writes to the BTL region. See [handoff](docs/HANDOFF.md) for the receipt and limits.
 
 ## Verified functions since the pilot
 

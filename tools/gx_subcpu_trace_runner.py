@@ -18,6 +18,14 @@ hook_path = Path(sys.argv[4]).resolve()
 bios_path = Path(sys.argv[5]).resolve()
 out = Path(sys.argv[6]).resolve()
 max_frames = int(sys.argv[7]) if len(sys.argv) > 7 else 40000
+schedule_path = Path(sys.argv[8]).resolve() if len(sys.argv) > 8 else None
+schedule = (json.loads(schedule_path.read_text(encoding='utf-8')) if schedule_path else
+            [[300, 305, 3], [500, 505, 8], [17700, 17705, 3], [18600, 18605, 1]])
+if (not isinstance(schedule, list) or any(not isinstance(item, list) or len(item) != 3 or
+        any(type(value) is not int for value in item) or not 0 <= item[0] <= item[1] or
+        not 0 <= item[2] <= 15 for item in schedule)):
+    raise ValueError('invalid input schedule')
+pressed_frames = {(f, button) for start, end, button in schedule for f in range(start, end + 1)}
 out.mkdir(parents=True, exist_ok=True)
 
 core = c.CDLL(str(core_path))
@@ -85,10 +93,7 @@ def poll():
 def input_state(port, device, index, button):
     if port != 0 or device != 1:
         return 0
-    # Normal schedule used by the committed GX qualification.
-    pressed = ((button == 3 and (300 <= frame < 306 or 17700 <= frame < 17706))
-               or (button == 8 and 500 <= frame < 506)
-               or (button == 1 and 18600 <= frame < 18606))
+    pressed = (frame, button) in pressed_frames
     if pressed:
         observed_inputs.add((frame, button))
     return int(pressed)
@@ -116,6 +121,8 @@ tracker.wordram_trace_init.argtypes = [c.c_void_p, c.c_void_p, c.c_void_p]
 tracker.wordram_trace_init(c.cast(core.wordram_trace_snapshot, c.c_void_p),
                           c.cast(core.wordram_trace_mode, c.c_void_p),
                           c.cast(core.wordram_trace_copy_main, c.c_void_p))
+tracker.wordram_trace_target_boot.argtypes = [c.c_uint]
+tracker.wordram_trace_target_boot(bool(schedule_path))
 tracker.wordram_trace_frame.argtypes = [c.c_uint]
 tracker.wordram_trace_events.restype = c.POINTER(TraceEvent)
 tracker.wordram_trace_count.restype = c.c_uint
@@ -126,6 +133,10 @@ tracker.wordram_trace_point_hits.argtypes = [c.c_uint]
 tracker.wordram_trace_point_hits.restype = c.c_uint
 tracker.wordram_trace_header_ram.restype = c.c_void_p
 tracker.wordram_trace_header_size.restype = c.c_uint
+tracker.wordram_trace_btl_request_ram.restype = c.c_void_p
+tracker.wordram_trace_btl_request_size.restype = c.c_uint
+tracker.wordram_trace_after_ram.restype = c.c_void_p
+tracker.wordram_trace_after_size.restype = c.c_uint
 core.copy_sub_prg_ram.argtypes = [c.c_void_p, c.c_uint]
 core.copy_sub_prg_ram.restype = None
 core.retro_get_memory_data.argtypes = [c.c_uint]
@@ -197,7 +208,7 @@ try:
             core.copy_sub_prg_ram(buffer, 0x80000)
             module_subram = buffer.raw
             (out / 'subram-module.bin').write_bytes(module_subram)
-        if (all(hit_frames[i] is not None for i in (5, 6, 7)) and
+        if (not schedule_path and all(hit_frames[i] is not None for i in (5, 6, 7)) and
                 tracker.wordram_trace_request_seen() and tracker.wordram_trace_header_seen()):
             break
 finally:
@@ -215,12 +226,21 @@ for index in range(int(tracker.wordram_trace_count())):
                     'main_exec_pc', 'sub_exec_pc')} | {'state': list(event.state)})
 header_size = int(tracker.wordram_trace_header_size())
 header_raw = c.string_at(tracker.wordram_trace_header_ram(), header_size) if header_size else b''
-wordram = decode_events(events, inventory, header_raw, int(tracker.wordram_trace_dropped()))
+wordram = decode_events(events, inventory, header_raw, int(tracker.wordram_trace_dropped()),
+                        target_boot=bool(schedule_path))
 event_path = out / 'wordram-events.json'
 event_data = (json.dumps(wordram.pop('events'), separators=(',', ':')) + '\n').encode()
 event_path.write_bytes(event_data)
 if header_raw:
     (out / 'wordram-header-mainram.bin').write_bytes(header_raw)
+for label in ('btl_request', 'after'):
+    size = int(getattr(tracker, 'wordram_trace_' + label + '_size')())
+    if size:
+        data = c.string_at(getattr(tracker, 'wordram_trace_' + label + '_ram')(), size)
+        path = out / ('wordram-' + label.replace('_', '-') + '-mainram.bin')
+        path.write_bytes(data)
+        wordram[label + '_mainram_file'] = path.name
+        wordram[label + '_mainram_sha256'] = hashlib.sha256(data).hexdigest()
 wordram.update(events_file=event_path.name, events_sha256=hashlib.sha256(event_data).hexdigest(),
                event_count=len(events), request_seen=bool(tracker.wordram_trace_request_seen()),
                header_seen=bool(tracker.wordram_trace_header_seen()),
