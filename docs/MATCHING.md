@@ -2687,3 +2687,23 @@ Pinned vasm reproduced every selected copy. The static ISO gate verified 7424 sp
 - `prepare_action_record_attribute_row`: COM_24.P [0x7A78,0x7A82), 10 bytes × 7; canonical SHA-256 `0b563c0b4838b677f928c828d11cba1d39bbce30eb05308a39bde112e756a6c5`. Source `src/shared/prepare_action_record_attribute_row.s`.
 
 Record, table and output-buffer bounds remain unproven. Referenced helpers and tables remain separate.
+
+## Track C2 shared callback cycle 1 — 2026-12-11
+
+The 15 named routines cover 405 callback spans and 62444 bytes. Each copy has hash-bound record-callback evidence and a complete decoded CFG. The 46-image audit found no protected vendor hit, manifest overlap or unclassified direct call to an enrolled entry. Matched record, option, grid and scene setup paths support game ownership. Six primary grid-input copies have a labeled alternate entry at +0x98CE. Protected helpers and data remain separate. Pinned vasm matched every source. The static ISO gate passed; runtime was not run. All six gates and 227 tests passed.
+
+- `process_record_value_display_task`: COM_10.P +0x6294; 430 bytes in 30 copies. Source [assembly](../src/shared/process_record_value_display_task.s).
+- `run_record_panel_interaction_task`: COM_10.P +0x5052; 388 bytes in 30 copies. Source [assembly](../src/shared/run_record_panel_interaction_task.s).
+- `process_record_grid_display_task`: COM_10.P +0xA088; 200 bytes in 30 copies. Source [assembly](../src/shared/process_record_grid_display_task.s).
+- `process_record_grid_display_task_alt`: COM_10.P +0xA182; 200 bytes in 30 copies. Source [assembly](../src/shared/process_record_grid_display_task_alt.s).
+- `process_selected_value_display_task`: COM_10.P +0x553C; 196 bytes in 30 copies. Source [assembly](../src/shared/process_selected_value_display_task.s).
+- `process_selected_record_effect_task`: COM_10.P +0x8EDC; 184 bytes in 30 copies. Source [assembly](../src/shared/process_selected_record_effect_task.s).
+- `process_record_centering_task`: COM_10.P +0x4CF6; 98 bytes in 31 copies. Source [assembly](../src/shared/process_record_centering_task.s).
+- `process_record_panel_task`: COM_10.P +0x29A4; 84 bytes in 30 copies. Source [assembly](../src/shared/process_record_panel_task.s).
+- `process_record_grid_input_task_alt`: COM_10.P +0x9BEE; 76 bytes in 30 copies. Source [assembly](../src/shared/process_record_grid_input_task_alt.s).
+- `process_record_grid_input_task`: COM_10.P +0x98CA; 54 bytes in 30 copies. Source [assembly](../src/shared/process_record_grid_input_task.s).
+- `process_record_display_blink_task`: COM_10.P +0x14A4; 32 bytes in 30 copies. Source [assembly](../src/shared/process_record_display_blink_task.s).
+- `finish_record_grid_display_task`: COM_10.P +0xA24A; 28 bytes in 31 copies. Source [assembly](../src/shared/finish_record_grid_display_task.s).
+- `process_selected_record_auxiliary_task`: COM_10.P +0x67B0; 26 bytes in 31 copies. Source [assembly](../src/shared/process_selected_record_auxiliary_task.s).
+- `process_target_action_value_task_com42`: COM_42.P +0x705A; 292 bytes in 6 copies. Source [assembly](../src/shared/process_target_action_value_task_com42.s).
+- `process_scene_view_centering_task_com42`: COM_42.P +0x60BA; 110 bytes in 6 copies. Source [assembly](../src/shared/process_scene_view_centering_task_com42.s).

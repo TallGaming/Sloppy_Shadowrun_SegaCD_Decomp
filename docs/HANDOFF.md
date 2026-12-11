@@ -1,12 +1,12 @@
 # Handoff — 2026-12-11
 
-The pilot and 7423 assembly units cover 7424 spans and 579680 bytes from 1347 sources. The Track E tooling change added no assembly spans. Use this checkout and local reference paths. Never modify external files. Preserve both vendor modules and all listed protected families.
+The pilot and 7828 assembly units cover 7829 spans and 642124 bytes from 1362 sources. Track C2 cycle 1 added 15 routines, 405 spans and 62444 bytes. Use this checkout and local reference paths. Never modify external files. Preserve both vendor modules and all listed protected families.
 
-Strict mapped game code is 579566 / 1603072 bytes (36.15%). Cataloged-body overlap is 576870 / 1355508 (42.56%). Unique source coverage is 139308 / 328340 (42.43%).
+Strict mapped game code is 642010 / 1603072 bytes (40.05%). Cataloged-body overlap is 576870 / 1355508 (42.56%). Unique source coverage is 141706 / 328340 (43.16%).
 
-The full queue has 15255 entries and 8872 closed identities, with no active claims. Track C2 adds 1180 callback identities in 237 distinct bodies. These include 1178 contiguous and two disjoint bodies; 10 are multi-entry. Their ranges cover 146236 distinct image bytes. Check ownership and all holds before enrollment.
+The full queue has 14850 entries and 9277 closed identities, with no active claims. It includes 775 Track C2 callback candidates. Ownership remains open.
 
-All six gates and 227 tests passed. Static ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt SHA-256 `dd71777efe64ac29f64801fd531b986c80a38646c535d49f902a188d7835a8a8`. Doctor reports missing pinned Git Perl and a Python version warning.
+The pilot and static ISO gates passed. All six gates and 227 tests passed. Static ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt SHA-256 `3b3ead89c717efbec85ee1f4ace05bcafc6b90664e4db0f40163b10e000a199c`. Doctor reports missing pinned Git Perl and a Python version warning.
 
 ## Track F storage and dispatch
 
