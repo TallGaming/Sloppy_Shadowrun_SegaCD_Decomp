@@ -97459,6 +97459,37 @@
       "toolchain": "Ghidra 12.2 schema-2; Capstone 5.0.7 strict M68000; pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt",
       "worker_authorization": "2026-11-29 authorized current Codex override because GPT-6 Luna is unavailable; 2026-12-01 user requested continued 24-hour matching; retain scheduled attempt cap"
     },
+    "COM_33.P:[0xA512,extent-pending)": {
+      "approach": "strict callback proof and named assembly",
+      "at": "2026-12-11T03:57:51-05:00",
+      "attempt_id": "20261211-c2-com-33-p-com-33-process-flagged-record-task-a512-a512",
+      "baseline_receipt_sha256": "bb0e367537d1d07885b19031ffdb86efa542a56af8b3f16f31220686360638f5",
+      "canonical_target_sha256": "f739f05748593b30fafe41474d850be75cc20c163df4c394635e67cff0df45b8",
+      "claimed_at": "2026-12-11T03:47:25-05:00",
+      "dedup_key": "63e0c5ffe4b4b6c75196bd5d558f65c93b41b0c68dce5c55af308a7ec96767f5",
+      "event": "CLOSE",
+      "evidence": "Named com_33_process_flagged_record_task_a512; callback registration, complete strict CFG, canonical bytes, pinned vasm and whole-disc static gate.",
+      "evidence_digest": "935aa8174d25b07852be0cad1ea5f399f1e303d10790b8b312af7cb0adcbc2f1",
+      "function_id": "COM_33.P:[0xA512,extent-pending)",
+      "hypothesis": "record, scene or input callback is game-authored",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex"
+      },
+      "owner": "codex-track-c2",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "ac06f480eca5c108fe049f6108af09f8caa7a213b3e1a3f22c3760f2410bd140",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm 1.9a M68000",
+      "worker_authorization": "User authorized this autonomous Track C2 matching run"
+    },
     "COM_33.P:[0xA764,extent-pending)": {
       "approach": "Strict mapped caller and complete CFG; named assembly; canonical static gate",
       "at": "2026-12-10T13:30:19-05:00",
@@ -147715,6 +147746,37 @@
       "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "2026-12-10 user-requested local matching marathon"
     },
+    "COM_50.P:[0x14A4,extent-pending)": {
+      "approach": "strict callback proof and named assembly",
+      "at": "2026-12-11T03:57:51-05:00",
+      "attempt_id": "20261211-c2-com-50-p-com-50-process-record-display-blink-task-14a4-14a4",
+      "baseline_receipt_sha256": "bb0e367537d1d07885b19031ffdb86efa542a56af8b3f16f31220686360638f5",
+      "canonical_target_sha256": "ee9ad1798b4eb96a997789b56b4b9661d0cefe63d5e75422c23c4f4ebb344349",
+      "claimed_at": "2026-12-11T03:47:26-05:00",
+      "dedup_key": "9a8b69bbc6a25b61ffca11e0963352a191fbc429777f69d05dec713d1f75861a",
+      "event": "CLOSE",
+      "evidence": "Named com_50_process_record_display_blink_task_14a4; callback registration, complete strict CFG, canonical bytes, pinned vasm and whole-disc static gate.",
+      "evidence_digest": "31155f32412520018f6b9a0f5135bd6d9929a92d9e0a144725e50b18db711854",
+      "function_id": "COM_50.P:[0x14A4,extent-pending)",
+      "hypothesis": "record, scene or input callback is game-authored",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex"
+      },
+      "owner": "codex-track-c2",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "ac06f480eca5c108fe049f6108af09f8caa7a213b3e1a3f22c3760f2410bd140",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm 1.9a M68000",
+      "worker_authorization": "User authorized this autonomous Track C2 matching run"
+    },
     "COM_50.P:[0x157C,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
       "at": "2026-11-29T18:16:31-05:00",
@@ -148128,6 +148190,37 @@
       "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "2026-12-10 user-requested local matching marathon"
     },
+    "COM_50.P:[0x29A4,extent-pending)": {
+      "approach": "strict callback proof and named assembly",
+      "at": "2026-12-11T03:57:51-05:00",
+      "attempt_id": "20261211-c2-com-50-p-com-50-process-record-panel-task-29a4-29a4",
+      "baseline_receipt_sha256": "bb0e367537d1d07885b19031ffdb86efa542a56af8b3f16f31220686360638f5",
+      "canonical_target_sha256": "e96996b6b10210c344818a45eaddc0cac8328c13d2b31f7d5b87df2d981ceb33",
+      "claimed_at": "2026-12-11T03:47:21-05:00",
+      "dedup_key": "1252ed412604f53afda7cd2ea50680a3312a109cc30dfb2723366a050b0ae904",
+      "event": "CLOSE",
+      "evidence": "Named com_50_process_record_panel_task_29a4; callback registration, complete strict CFG, canonical bytes, pinned vasm and whole-disc static gate.",
+      "evidence_digest": "2a5b63fe3288f1532d04a0c85e585199fd4133cab3c9aeea7bb778e5dbbd5588",
+      "function_id": "COM_50.P:[0x29A4,extent-pending)",
+      "hypothesis": "record, scene or input callback is game-authored",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex"
+      },
+      "owner": "codex-track-c2",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "ac06f480eca5c108fe049f6108af09f8caa7a213b3e1a3f22c3760f2410bd140",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm 1.9a M68000",
+      "worker_authorization": "User authorized this autonomous Track C2 matching run"
+    },
     "COM_50.P:[0x2AB8,extent-pending)": {
       "approach": "strict callback proof and named assembly",
       "at": "2026-12-11T02:34:54-05:00",
@@ -148540,6 +148633,37 @@
       },
       "toolchain": "pinned vasm m68000 -Fbin -no-opt",
       "worker_authorization": "User authorized this local batch"
+    },
+    "COM_50.P:[0x3338,extent-pending)": {
+      "approach": "strict callback proof and named assembly",
+      "at": "2026-12-11T03:57:51-05:00",
+      "attempt_id": "20261211-c2-com-50-p-com-50-process-record-slot-resource-task-3338-3338",
+      "baseline_receipt_sha256": "bb0e367537d1d07885b19031ffdb86efa542a56af8b3f16f31220686360638f5",
+      "canonical_target_sha256": "91e67b0966a5150defff6719ea22ddea32ca97488bb4b250fc4ad4f60fd5d6c4",
+      "claimed_at": "2026-12-11T03:47:25-05:00",
+      "dedup_key": "6c8e1f4329b6d4e2e8c01c100aa381e4c9976bfc3a0a63b7bd0b4c3425442fbe",
+      "event": "CLOSE",
+      "evidence": "Named com_50_process_record_slot_resource_task_3338; callback registration, complete strict CFG, canonical bytes, pinned vasm and whole-disc static gate.",
+      "evidence_digest": "36236a3fbd8e836d87d657619e0275f4451f26293145303533b6fd17f1b68bda",
+      "function_id": "COM_50.P:[0x3338,extent-pending)",
+      "hypothesis": "record, scene or input callback is game-authored",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex"
+      },
+      "owner": "codex-track-c2",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "ac06f480eca5c108fe049f6108af09f8caa7a213b3e1a3f22c3760f2410bd140",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm 1.9a M68000",
+      "worker_authorization": "User authorized this autonomous Track C2 matching run"
     },
     "COM_50.P:[0x3374,extent-pending)": {
       "approach": "Pinned vasm exact byte comparison; inspect all occurrences and unmapped call encodings.",
@@ -241561,6 +241685,37 @@
       "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "2026-12-10 user-requested local matching marathon"
     },
+    "COM_68.P:[0x14E2,extent-pending)": {
+      "approach": "strict callback proof and named assembly",
+      "at": "2026-12-11T03:57:51-05:00",
+      "attempt_id": "20261211-c2-com-68-p-com-68-process-record-display-blink-task-14e2-14e2",
+      "baseline_receipt_sha256": "bb0e367537d1d07885b19031ffdb86efa542a56af8b3f16f31220686360638f5",
+      "canonical_target_sha256": "f4a69f812b2c8b20ea7059c338bb3de0a67a41dac8f0f86da14007c03a6cd325",
+      "claimed_at": "2026-12-11T03:47:26-05:00",
+      "dedup_key": "adf0a39c4799c6a65c07c5a4036d490699d84776149967504e2117cc57cb2a3c",
+      "event": "CLOSE",
+      "evidence": "Named com_68_process_record_display_blink_task_14e2; callback registration, complete strict CFG, canonical bytes, pinned vasm and whole-disc static gate.",
+      "evidence_digest": "4950c12f8ee81957cf928120df4476bb583377c43f20e55ef9e44476d28a12ce",
+      "function_id": "COM_68.P:[0x14E2,extent-pending)",
+      "hypothesis": "record, scene or input callback is game-authored",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex"
+      },
+      "owner": "codex-track-c2",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "ac06f480eca5c108fe049f6108af09f8caa7a213b3e1a3f22c3760f2410bd140",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm 1.9a M68000",
+      "worker_authorization": "User authorized this autonomous Track C2 matching run"
+    },
     "COM_68.P:[0x15EA,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
       "at": "2026-11-29T15:27:40-05:00",
@@ -242140,6 +242295,37 @@
       "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "2026-12-10 user-requested local matching marathon"
     },
+    "COM_68.P:[0x2A00,extent-pending)": {
+      "approach": "strict callback proof and named assembly",
+      "at": "2026-12-11T03:57:51-05:00",
+      "attempt_id": "20261211-c2-com-68-p-com-68-process-record-panel-task-2a00-2a00",
+      "baseline_receipt_sha256": "bb0e367537d1d07885b19031ffdb86efa542a56af8b3f16f31220686360638f5",
+      "canonical_target_sha256": "0cc23f32d5103b47c813c87cf59c20ba41f40777f66033b79c56d5564e2f157a",
+      "claimed_at": "2026-12-11T03:47:21-05:00",
+      "dedup_key": "a77dd31fca7a7db0e0f38ec1ab7ae7604fe2315d21604a03adee48b0675dad69",
+      "event": "CLOSE",
+      "evidence": "Named com_68_process_record_panel_task_2a00; callback registration, complete strict CFG, canonical bytes, pinned vasm and whole-disc static gate.",
+      "evidence_digest": "862cefed72228c5832fb55c6afe5962d3f27120d1aa43335ecc801d30984307c",
+      "function_id": "COM_68.P:[0x2A00,extent-pending)",
+      "hypothesis": "record, scene or input callback is game-authored",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex"
+      },
+      "owner": "codex-track-c2",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "ac06f480eca5c108fe049f6108af09f8caa7a213b3e1a3f22c3760f2410bd140",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm 1.9a M68000",
+      "worker_authorization": "User authorized this autonomous Track C2 matching run"
+    },
     "COM_68.P:[0x2B14,extent-pending)": {
       "approach": "strict callback proof and named assembly",
       "at": "2026-12-11T02:34:54-05:00",
@@ -242506,6 +242692,37 @@
       },
       "toolchain": "pinned vasm m68000 -Fbin -no-opt",
       "worker_authorization": "User authorized this local batch"
+    },
+    "COM_68.P:[0x356A,extent-pending)": {
+      "approach": "strict callback proof and named assembly",
+      "at": "2026-12-11T03:57:51-05:00",
+      "attempt_id": "20261211-c2-com-68-p-com-68-process-record-slot-resource-task-356a-356a",
+      "baseline_receipt_sha256": "bb0e367537d1d07885b19031ffdb86efa542a56af8b3f16f31220686360638f5",
+      "canonical_target_sha256": "47192c020c414a75899b2489c95f7225936697713366e55cf1840d652f25f10d",
+      "claimed_at": "2026-12-11T03:47:24-05:00",
+      "dedup_key": "7a3d97fa0986b05b30e5089970c8005faf8ed2e7f72b87b6eaed3744326073fb",
+      "event": "CLOSE",
+      "evidence": "Named com_68_process_record_slot_resource_task_356a; callback registration, complete strict CFG, canonical bytes, pinned vasm and whole-disc static gate.",
+      "evidence_digest": "fc217795bae1b7aa64bfc3d6863a9bebcc1c3adfb7e53e3189d07a2f71b7b42b",
+      "function_id": "COM_68.P:[0x356A,extent-pending)",
+      "hypothesis": "record, scene or input callback is game-authored",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex"
+      },
+      "owner": "codex-track-c2",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "ac06f480eca5c108fe049f6108af09f8caa7a213b3e1a3f22c3760f2410bd140",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm 1.9a M68000",
+      "worker_authorization": "User authorized this autonomous Track C2 matching run"
     },
     "COM_68.P:[0x35A6,extent-pending)": {
       "approach": "Pinned vasm exact byte comparison; inspect all occurrences and unmapped call encodings.",
@@ -243340,6 +243557,37 @@
       },
       "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "2026-12-10 user-requested local matching marathon"
+    },
+    "COM_68.P:[0x5008,extent-pending)": {
+      "approach": "strict callback proof and named assembly",
+      "at": "2026-12-11T03:57:51-05:00",
+      "attempt_id": "20261211-c2-com-68-p-com-68-process-scene-view-task-5008-5008",
+      "baseline_receipt_sha256": "bb0e367537d1d07885b19031ffdb86efa542a56af8b3f16f31220686360638f5",
+      "canonical_target_sha256": "e17eca6ce2be20ac8f3d214b013d4287b7ad7154a72259407b8d65f30a845af9",
+      "claimed_at": "2026-12-11T03:47:19-05:00",
+      "dedup_key": "72bf5d4d248a0dafbb3daaf94546cd046366112abf9dac11ab9eabce096575d4",
+      "event": "CLOSE",
+      "evidence": "Named com_68_process_scene_view_task_5008; callback registration, complete strict CFG, canonical bytes, pinned vasm and whole-disc static gate.",
+      "evidence_digest": "2ed44d716ead94f211a0fcce35e9eb7889b4a5c83161872ff97f690c75de1079",
+      "function_id": "COM_68.P:[0x5008,extent-pending)",
+      "hypothesis": "record, scene or input callback is game-authored",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex"
+      },
+      "owner": "codex-track-c2",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "ac06f480eca5c108fe049f6108af09f8caa7a213b3e1a3f22c3760f2410bd140",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm 1.9a M68000",
+      "worker_authorization": "User authorized this autonomous Track C2 matching run"
     },
     "COM_68.P:[0x506A,extent-pending)": {
       "approach": "Strict mapped entries and ranges; named assembly; canonical static gate",
@@ -247504,6 +247752,37 @@
       },
       "toolchain": "Ghidra 12.2 schema-2; Capstone 5.0.7 strict M68000; pinned vasm 1.9a/backend 2.5a -Fbin -m68000 -no-opt",
       "worker_authorization": "2026-12-01 user explicitly authorizes current session as gpt-6.1-sol low for autonomous loop to 191 matches; identity supplied by user, not independently exposed; retain scheduled attempt cap"
+    },
+    "COM_68.P:[0xA05C,extent-pending)": {
+      "approach": "strict callback proof and named assembly",
+      "at": "2026-12-11T03:57:51-05:00",
+      "attempt_id": "20261211-c2-com-68-p-com-68-process-linked-record-display-task-a05c-a05c",
+      "baseline_receipt_sha256": "bb0e367537d1d07885b19031ffdb86efa542a56af8b3f16f31220686360638f5",
+      "canonical_target_sha256": "6afa3c5d327a9965dce53aaf11d280c4dce2ca5c7f83297bf3c2c665d9d42df5",
+      "claimed_at": "2026-12-11T03:47:23-05:00",
+      "dedup_key": "19b8bbe33db6bbe5ef278cb616330ca136f11ced503dd2a12ed9c0efe81c3b7b",
+      "event": "CLOSE",
+      "evidence": "Named com_68_process_linked_record_display_task_a05c; callback registration, complete strict CFG, canonical bytes, pinned vasm and whole-disc static gate.",
+      "evidence_digest": "413e611bcbcd7812628171d8c9d7eccbc31334f856f927c19a54de073a88df3d",
+      "function_id": "COM_68.P:[0xA05C,extent-pending)",
+      "hypothesis": "record, scene or input callback is game-authored",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex"
+      },
+      "owner": "codex-track-c2",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "ac06f480eca5c108fe049f6108af09f8caa7a213b3e1a3f22c3760f2410bd140",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm 1.9a M68000",
+      "worker_authorization": "User authorized this autonomous Track C2 matching run"
     },
     "COM_68.P:[0xA144,extent-pending)": {
       "approach": "Review CFG and ownership then exact assembly and static gate",
@@ -285120,6 +285399,37 @@
       "toolchain": "pinned vasm m68000 -Fbin -no-opt",
       "worker_authorization": "User authorized this batch"
     },
+    "SRUN_A.P:[0x2D38,extent-pending)": {
+      "approach": "strict callback proof and named assembly",
+      "at": "2026-12-11T03:57:51-05:00",
+      "attempt_id": "20261211-c2-srun-a-p-srun-a-process-record-panel-task-2d38-2d38",
+      "baseline_receipt_sha256": "bb0e367537d1d07885b19031ffdb86efa542a56af8b3f16f31220686360638f5",
+      "canonical_target_sha256": "58cb744511f06e79ef31cac8770dbaaa47d92c75f8cb4fc3f0a7d4a4d588c297",
+      "claimed_at": "2026-12-11T03:47:20-05:00",
+      "dedup_key": "1f9018723e8680e242278d266575a4efe5a7073cd4bcb7aad729a49c3ceae206",
+      "event": "CLOSE",
+      "evidence": "Named srun_a_process_record_panel_task_2d38; callback registration, complete strict CFG, canonical bytes, pinned vasm and whole-disc static gate.",
+      "evidence_digest": "617d5cc36b2c59f11b8abb340ae9a43e8672b1897e957fd1f0b6f659c30b5beb",
+      "function_id": "SRUN_A.P:[0x2D38,extent-pending)",
+      "hypothesis": "record, scene or input callback is game-authored",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex"
+      },
+      "owner": "codex-track-c2",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "ac06f480eca5c108fe049f6108af09f8caa7a213b3e1a3f22c3760f2410bd140",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm 1.9a M68000",
+      "worker_authorization": "User authorized this autonomous Track C2 matching run"
+    },
     "SRUN_A.P:[0x2E4C,extent-pending)": {
       "approach": "strict callback proof and named assembly",
       "at": "2026-12-11T02:34:54-05:00",
@@ -285920,6 +286230,37 @@
       },
       "toolchain": "pinned vasm m68000 -Fbin -no-opt",
       "worker_authorization": "User authorized this batch"
+    },
+    "SRUN_A.P:[0x4680,extent-pending)": {
+      "approach": "strict callback proof and named assembly",
+      "at": "2026-12-11T03:57:51-05:00",
+      "attempt_id": "20261211-c2-srun-a-p-srun-a-process-record-slot-resource-task-4680-4680",
+      "baseline_receipt_sha256": "bb0e367537d1d07885b19031ffdb86efa542a56af8b3f16f31220686360638f5",
+      "canonical_target_sha256": "d4ff091cf5ad258bce76fd978773b2a1aef690497322272c451130d6df29d876",
+      "claimed_at": "2026-12-11T03:47:24-05:00",
+      "dedup_key": "1bfd4e7fd8dfe6b7e7cf40cd4d076500f75d8a2d190c7f0e0128bd23b21cd916",
+      "event": "CLOSE",
+      "evidence": "Named srun_a_process_record_slot_resource_task_4680; callback registration, complete strict CFG, canonical bytes, pinned vasm and whole-disc static gate.",
+      "evidence_digest": "90e087070e879a01368ad63de74e5f6dfedd13915184a3b13a2035a930f42447",
+      "function_id": "SRUN_A.P:[0x4680,extent-pending)",
+      "hypothesis": "record, scene or input callback is game-authored",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex"
+      },
+      "owner": "codex-track-c2",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "ac06f480eca5c108fe049f6108af09f8caa7a213b3e1a3f22c3760f2410bd140",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm 1.9a M68000",
+      "worker_authorization": "User authorized this autonomous Track C2 matching run"
     },
     "SRUN_A.P:[0x46BC,extent-pending)": {
       "approach": "Pinned vasm exact byte comparison; inspect all occurrences and unmapped call encodings.",
@@ -290908,6 +291249,37 @@
       "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "2026-12-10 user-requested local matching marathon"
     },
+    "SRUN_M.PRG:[0x30A6,extent-pending)": {
+      "approach": "strict callback proof and named assembly",
+      "at": "2026-12-11T03:57:51-05:00",
+      "attempt_id": "20261211-c2-srun-m-prg-srun-m-process-record-panel-task-30a6-30a6",
+      "baseline_receipt_sha256": "bb0e367537d1d07885b19031ffdb86efa542a56af8b3f16f31220686360638f5",
+      "canonical_target_sha256": "4e43c02f03d2053dd6fb9847dc17146f356af1a3ca28bc5a81682ab31324509e",
+      "claimed_at": "2026-12-11T03:47:20-05:00",
+      "dedup_key": "15a1ddefd81e58affb7f06ccc2e77233440ed03569b3066e61dcfb4cad60f622",
+      "event": "CLOSE",
+      "evidence": "Named srun_m_process_record_panel_task_30a6; callback registration, complete strict CFG, canonical bytes, pinned vasm and whole-disc static gate.",
+      "evidence_digest": "1865fd7c75d2e8b7575667bfbe8008f0da16fbe2dd1e4a46f2c96dc1239e8f55",
+      "function_id": "SRUN_M.PRG:[0x30A6,extent-pending)",
+      "hypothesis": "record, scene or input callback is game-authored",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex"
+      },
+      "owner": "codex-track-c2",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "ac06f480eca5c108fe049f6108af09f8caa7a213b3e1a3f22c3760f2410bd140",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm 1.9a M68000",
+      "worker_authorization": "User authorized this autonomous Track C2 matching run"
+    },
     "SRUN_M.PRG:[0x31BA,extent-pending)": {
       "approach": "strict callback proof and named assembly",
       "at": "2026-12-11T02:34:54-05:00",
@@ -291684,6 +292056,37 @@
       "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
     },
+    "SRUN_M.PRG:[0x4D86,extent-pending)": {
+      "approach": "strict callback proof and named assembly",
+      "at": "2026-12-11T03:57:51-05:00",
+      "attempt_id": "20261211-c2-srun-m-prg-srun-m-process-record-value-input-4d86-4d86",
+      "baseline_receipt_sha256": "bb0e367537d1d07885b19031ffdb86efa542a56af8b3f16f31220686360638f5",
+      "canonical_target_sha256": "613db83a2b41e353dc74b410623777dc8f1a188f5e589e2a5c1d26ae5e14f429",
+      "claimed_at": "2026-12-11T03:47:22-05:00",
+      "dedup_key": "905e61943853322d706c06c83a381946cd9736635449483989a2eb5f012f22a7",
+      "event": "CLOSE",
+      "evidence": "Named srun_m_process_record_value_input_4d86; callback registration, complete strict CFG, canonical bytes, pinned vasm and whole-disc static gate.",
+      "evidence_digest": "df3696445cb6df00e1782ff7f53c7b701118d4a310cefe57aacf68cd2109f667",
+      "function_id": "SRUN_M.PRG:[0x4D86,extent-pending)",
+      "hypothesis": "record, scene or input callback is game-authored",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex"
+      },
+      "owner": "codex-track-c2",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "ac06f480eca5c108fe049f6108af09f8caa7a213b3e1a3f22c3760f2410bd140",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm 1.9a M68000",
+      "worker_authorization": "User authorized this autonomous Track C2 matching run"
+    },
     "SRUN_M.PRG:[0x4DD6,extent-pending)": {
       "approach": "Inspect complete CFG, entry/consumer and local state/data flow; reconstruct readable assembly only if game-specific; compare pinned vasm output, enroll and run the canonical static disc gate.",
       "at": "2026-11-30T03:52:54-05:00",
@@ -291838,6 +292241,37 @@
       },
       "toolchain": "Capstone 5.0.7; pinned native vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "2026-11-29 user reply: Use the current Codex model; continued overnight goal; definitions rev6"
+    },
+    "SRUN_M.PRG:[0x5132,extent-pending)": {
+      "approach": "strict callback proof and named assembly",
+      "at": "2026-12-11T03:57:51-05:00",
+      "attempt_id": "20261211-c2-srun-m-prg-srun-m-process-record-status-input-5132-5132",
+      "baseline_receipt_sha256": "bb0e367537d1d07885b19031ffdb86efa542a56af8b3f16f31220686360638f5",
+      "canonical_target_sha256": "ba05e14caced58d534c4e7a2b643a512f1cd1af56aceb21c78c5ab11b6b16b1f",
+      "claimed_at": "2026-12-11T03:47:22-05:00",
+      "dedup_key": "765cf095b88213d148beb0bb99a15eb23ebd27124fab1e2b5050579d87115d80",
+      "event": "CLOSE",
+      "evidence": "Named srun_m_process_record_status_input_5132; callback registration, complete strict CFG, canonical bytes, pinned vasm and whole-disc static gate.",
+      "evidence_digest": "73636fe66cc0915b0580cf1393469510311b313c52317182f78a734c5c8b397d",
+      "function_id": "SRUN_M.PRG:[0x5132,extent-pending)",
+      "hypothesis": "record, scene or input callback is game-authored",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex"
+      },
+      "owner": "codex-track-c2",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "ac06f480eca5c108fe049f6108af09f8caa7a213b3e1a3f22c3760f2410bd140",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm 1.9a M68000",
+      "worker_authorization": "User authorized this autonomous Track C2 matching run"
     },
     "SRUN_M.PRG:[0x5184,extent-pending)": {
       "approach": "deterministic exact SHA-256 slice comparison; no helper call",
@@ -294487,6 +294921,37 @@
       },
       "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "2026-12-10 user-requested local matching marathon"
+    },
+    "SRUN_X.P:[0x2162,extent-pending)": {
+      "approach": "strict callback proof and named assembly",
+      "at": "2026-12-11T03:57:51-05:00",
+      "attempt_id": "20261211-c2-srun-x-p-srun-x-process-scene-record-panel-task-2162-2162",
+      "baseline_receipt_sha256": "bb0e367537d1d07885b19031ffdb86efa542a56af8b3f16f31220686360638f5",
+      "canonical_target_sha256": "f857049fca218b74ac3b1cf4cf9e9594059ce6520942fefd53f6a1f4a05cc073",
+      "claimed_at": "2026-12-11T03:47:23-05:00",
+      "dedup_key": "dec241af509e4138561c536160db621529911376113a6cce763f91695e4d0da5",
+      "event": "CLOSE",
+      "evidence": "Named srun_x_process_scene_record_panel_task_2162; callback registration, complete strict CFG, canonical bytes, pinned vasm and whole-disc static gate.",
+      "evidence_digest": "34e555aa9157a2837e75d14dbbfcee3fa00de1798d29923d39b676711cc0ad0f",
+      "function_id": "SRUN_X.P:[0x2162,extent-pending)",
+      "hypothesis": "record, scene or input callback is game-authored",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "not exposed",
+        "model": "GPT-6-based Codex"
+      },
+      "owner": "codex-track-c2",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "ac06f480eca5c108fe049f6108af09f8caa7a213b3e1a3f22c3760f2410bd140",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "pinned vasm 1.9a M68000",
+      "worker_authorization": "User authorized this autonomous Track C2 matching run"
     },
     "SRUN_X.P:[0x2232,extent-pending)": {
       "approach": "strict callback proof and named assembly",

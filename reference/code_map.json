@@ -2432,12 +2432,14 @@
         },
         {
           "evidence": [
+            "byte-exact maintained unit entry: srun-x-p-srun-x-process-scene-record-panel-task-2162-2162",
             "verified record callback producer: SRUN_X.P:record-pool:2334:2148:2162"
           ],
           "file_offset": 8546,
           "in_ghidra": false,
-          "kind": "indirect_target",
+          "kind": "function",
           "kinds": [
+            "function",
             "indirect_target"
           ],
           "pc": 16720226,
@@ -7641,7 +7643,6 @@
           6894,
           7198,
           8096,
-          8546,
           13612,
           14298,
           14648,
@@ -9138,7 +9139,7 @@
         {
           "end": 8624,
           "evidence": [
-            "strict callback CFG; proven possible registration edge SRUN_X.P:record-pool:2334:2148:2162"
+            "byte-exact maintained instruction-only unit: srun-x-p-srun-x-process-scene-record-panel-task-2162-2162"
           ],
           "kind": "code",
           "start": 8546
@@ -13667,12 +13668,14 @@
         },
         {
           "evidence": [
+            "byte-exact maintained unit entry: srun-m-prg-srun-m-process-record-panel-task-30a6-30a6",
             "verified record callback producer: SRUN_M.PRG:record-pool:51d0:307c:30a6"
           ],
           "file_offset": 12454,
           "in_ghidra": false,
-          "kind": "indirect_target",
+          "kind": "function",
           "kinds": [
+            "function",
             "indirect_target"
           ],
           "pc": 16724134,
@@ -14457,12 +14460,14 @@
         },
         {
           "evidence": [
+            "byte-exact maintained unit entry: srun-m-prg-srun-m-process-record-value-input-4d86-4d86",
             "verified record callback producer: SRUN_M.PRG:record-pool:51d0:4d44:4d86"
           ],
           "file_offset": 19846,
           "in_ghidra": false,
-          "kind": "indirect_target",
+          "kind": "function",
           "kinds": [
+            "function",
             "indirect_target"
           ],
           "pc": 16731526,
@@ -14554,12 +14559,14 @@
         },
         {
           "evidence": [
+            "byte-exact maintained unit entry: srun-m-prg-srun-m-process-record-status-input-5132-5132",
             "verified record callback producer: SRUN_M.PRG:record-pool:51d0:50f4:5132"
           ],
           "file_offset": 20786,
           "in_ghidra": false,
-          "kind": "indirect_target",
+          "kind": "function",
           "kinds": [
+            "function",
             "indirect_target"
           ],
           "pc": 16732466,
@@ -23136,7 +23143,6 @@
           8802,
           9098,
           11852,
-          12454,
           13042,
           14110,
           15672,
@@ -23148,8 +23154,6 @@
           18430,
           19138,
           19686,
-          19846,
-          20786,
           26698,
           28158,
           28224
@@ -24153,15 +24157,6 @@
             "instruction_bytes": "6100061c",
             "site_file_offset": 19734,
             "target_file_offset": 21300
-          },
-          {
-            "callback_edge_ids": [
-              "SRUN_M.PRG:record-pool:51d0:4d44:4d86"
-            ],
-            "callback_file_offset": 19846,
-            "instruction_bytes": "6100157e",
-            "site_file_offset": 19888,
-            "target_file_offset": 25392
           },
           {
             "callback_edge_ids": [
@@ -25770,7 +25765,7 @@
         {
           "end": 12538,
           "evidence": [
-            "strict callback CFG; proven possible registration edge SRUN_M.PRG:record-pool:51d0:307c:30a6"
+            "byte-exact maintained instruction-only unit: srun-m-prg-srun-m-process-record-panel-task-30a6-30a6"
           ],
           "kind": "code",
           "start": 12454
@@ -26180,7 +26175,7 @@
         {
           "end": 19926,
           "evidence": [
-            "strict callback CFG; proven possible registration edge SRUN_M.PRG:record-pool:51d0:4d44:4d86"
+            "byte-exact maintained instruction-only unit: srun-m-prg-srun-m-process-record-value-input-4d86-4d86"
           ],
           "kind": "code",
           "start": 19846
@@ -26238,7 +26233,7 @@
         {
           "end": 20868,
           "evidence": [
-            "strict callback CFG; proven possible registration edge SRUN_M.PRG:record-pool:51d0:50f4:5132"
+            "byte-exact maintained instruction-only unit: srun-m-prg-srun-m-process-record-status-input-5132-5132"
           ],
           "kind": "code",
           "start": 20786
@@ -30960,12 +30955,14 @@
         },
         {
           "evidence": [
+            "byte-exact maintained unit entry: srun-a-p-srun-a-process-record-panel-task-2d38-2d38",
             "verified record callback producer: SRUN_A.P:record-pool:30ec:2d0e:2d38"
           ],
           "file_offset": 11576,
           "in_ghidra": false,
-          "kind": "indirect_target",
+          "kind": "function",
           "kinds": [
+            "function",
             "indirect_target"
           ],
           "pc": 16723256,
@@ -32593,12 +32590,14 @@
         },
         {
           "evidence": [
+            "byte-exact maintained unit entry: srun-a-p-srun-a-process-record-slot-resource-task-4680-4680",
             "verified record callback producer: SRUN_A.P:record-pool:30ec:460e:4680"
           ],
           "file_offset": 18048,
           "in_ghidra": false,
-          "kind": "indirect_target",
+          "kind": "function",
           "kinds": [
+            "function",
             "indirect_target"
           ],
           "pc": 16729728,
@@ -46506,9 +46505,7 @@
           7924,
           8220,
           10974,
-          11576,
           12164,
-          18048,
           20552,
           20758,
           20918,
@@ -47672,15 +47669,6 @@
             "instruction_bytes": "61000054",
             "site_file_offset": 12224,
             "target_file_offset": 12310
-          },
-          {
-            "callback_edge_ids": [
-              "SRUN_A.P:record-pool:30ec:460e:4680"
-            ],
-            "callback_file_offset": 18048,
-            "instruction_bytes": "61000016",
-            "site_file_offset": 18084,
-            "target_file_offset": 18108
           },
           {
             "callback_edge_ids": [
@@ -52599,7 +52587,7 @@
         {
           "end": 11660,
           "evidence": [
-            "strict callback CFG; proven possible registration edge SRUN_A.P:record-pool:30ec:2d0e:2d38"
+            "byte-exact maintained instruction-only unit: srun-a-p-srun-a-process-record-panel-task-2d38-2d38"
           ],
           "kind": "code",
           "start": 11576
@@ -53081,7 +53069,7 @@
         {
           "end": 18108,
           "evidence": [
-            "strict callback CFG; proven possible registration edge SRUN_A.P:record-pool:30ec:460e:4680"
+            "byte-exact maintained instruction-only unit: srun-a-p-srun-a-process-record-slot-resource-task-4680-4680"
           ],
           "kind": "code",
           "start": 18048
@@ -465869,12 +465857,14 @@
         },
         {
           "evidence": [
+            "byte-exact maintained unit entry: com-33-p-com-33-process-flagged-record-task-a512-a512",
             "verified record callback producer: COM_33.P:record-pool:3b86:a4e2:a512"
           ],
           "file_offset": 42258,
           "in_ghidra": false,
-          "kind": "indirect_target",
+          "kind": "function",
           "kinds": [
+            "function",
             "indirect_target"
           ],
           "pc": 16753938,
@@ -478601,7 +478591,6 @@
           26608,
           32176,
           32728,
-          42258,
           42334
         ],
         "newly_mapped_direct_calls": [
@@ -480683,24 +480672,6 @@
             "instruction_bytes": "6100b4be",
             "site_file_offset": 32778,
             "target_file_offset": 13514
-          },
-          {
-            "callback_edge_ids": [
-              "COM_33.P:record-pool:3b86:a4e2:a512"
-            ],
-            "callback_file_offset": 42258,
-            "instruction_bytes": "6100a936",
-            "site_file_offset": 42268,
-            "target_file_offset": 20052
-          },
-          {
-            "callback_edge_ids": [
-              "COM_33.P:record-pool:3b86:a4e2:a512"
-            ],
-            "callback_file_offset": 42258,
-            "instruction_bytes": "6100ecd4",
-            "site_file_offset": 42272,
-            "target_file_offset": 37366
           }
         ],
         "possible_edges": [
@@ -484784,7 +484755,7 @@
         {
           "end": 42292,
           "evidence": [
-            "strict callback CFG; proven possible registration edge COM_33.P:record-pool:3b86:a4e2:a512"
+            "byte-exact maintained instruction-only unit: com-33-p-com-33-process-flagged-record-task-a512-a512"
           ],
           "kind": "code",
           "start": 42258
@@ -686966,12 +686937,14 @@
         },
         {
           "evidence": [
+            "byte-exact maintained unit entry: com-50-p-com-50-process-record-display-blink-task-14a4-14a4",
             "verified record callback producer: COM_50.P:record-pool:3bd6:1472:14a4"
           ],
           "file_offset": 5284,
           "in_ghidra": false,
-          "kind": "indirect_target",
+          "kind": "function",
           "kinds": [
+            "function",
             "indirect_target"
           ],
           "pc": 16716964,
@@ -689140,12 +689113,14 @@
         },
         {
           "evidence": [
+            "byte-exact maintained unit entry: com-50-p-com-50-process-record-panel-task-29a4-29a4",
             "verified record callback producer: COM_50.P:record-pool:3bd6:297a:29a4"
           ],
           "file_offset": 10660,
           "in_ghidra": false,
-          "kind": "indirect_target",
+          "kind": "function",
           "kinds": [
+            "function",
             "indirect_target"
           ],
           "pc": 16722340,
@@ -689673,12 +689648,14 @@
         },
         {
           "evidence": [
+            "byte-exact maintained unit entry: com-50-p-com-50-process-record-slot-resource-task-3338-3338",
             "verified record callback producer: COM_50.P:record-pool:3bd6:32c6:3338"
           ],
           "file_offset": 13112,
           "in_ghidra": false,
-          "kind": "indirect_target",
+          "kind": "function",
           "kinds": [
+            "function",
             "indirect_target"
           ],
           "pc": 16724792,
@@ -707900,7 +707877,6 @@
         ],
         "new_callback_entries": [
           4550,
-          5284,
           6132,
           6176,
           6248,
@@ -707909,9 +707885,7 @@
           7008,
           7304,
           10058,
-          10660,
           11248,
-          13112,
           20642,
           26688,
           28876,
@@ -708298,15 +708272,6 @@
             "instruction_bytes": "61000054",
             "site_file_offset": 11308,
             "target_file_offset": 11394
-          },
-          {
-            "callback_edge_ids": [
-              "COM_50.P:record-pool:3bd6:32c6:3338"
-            ],
-            "callback_file_offset": 13112,
-            "instruction_bytes": "61000016",
-            "site_file_offset": 13148,
-            "target_file_offset": 13172
           },
           {
             "callback_edge_ids": [
@@ -711676,7 +711641,7 @@
         {
           "end": 5316,
           "evidence": [
-            "strict callback CFG; proven possible registration edge COM_50.P:record-pool:3bd6:1472:14a4"
+            "byte-exact maintained instruction-only unit: com-50-p-com-50-process-record-display-blink-task-14a4-14a4"
           ],
           "kind": "code",
           "start": 5284
@@ -711946,7 +711911,7 @@
         {
           "end": 10744,
           "evidence": [
-            "strict callback CFG; proven possible registration edge COM_50.P:record-pool:3bd6:297a:29a4"
+            "byte-exact maintained instruction-only unit: com-50-p-com-50-process-record-panel-task-29a4-29a4"
           ],
           "kind": "code",
           "start": 10660
@@ -712180,7 +712145,7 @@
         {
           "end": 13172,
           "evidence": [
-            "strict callback CFG; proven possible registration edge COM_50.P:record-pool:3bd6:32c6:3338"
+            "byte-exact maintained instruction-only unit: com-50-p-com-50-process-record-slot-resource-task-3338-3338"
           ],
           "kind": "code",
           "start": 13112
@@ -1069074,12 +1069039,14 @@
         },
         {
           "evidence": [
+            "byte-exact maintained unit entry: com-68-p-com-68-process-record-display-blink-task-14e2-14e2",
             "verified record callback producer: COM_68.P:record-pool:3dba:14b0:14e2"
           ],
           "file_offset": 5346,
           "in_ghidra": false,
-          "kind": "indirect_target",
+          "kind": "function",
           "kinds": [
+            "function",
             "indirect_target"
           ],
           "pc": 16717026,
@@ -1071266,12 +1071233,14 @@
         },
         {
           "evidence": [
+            "byte-exact maintained unit entry: com-68-p-com-68-process-record-panel-task-2a00-2a00",
             "verified record callback producer: COM_68.P:record-pool:3dba:29d6:2a00"
           ],
           "file_offset": 10752,
           "in_ghidra": false,
-          "kind": "indirect_target",
+          "kind": "function",
           "kinds": [
+            "function",
             "indirect_target"
           ],
           "pc": 16722432,
@@ -1071826,12 +1071795,14 @@
         },
         {
           "evidence": [
+            "byte-exact maintained unit entry: com-68-p-com-68-process-record-slot-resource-task-356a-356a",
             "verified record callback producer: COM_68.P:record-pool:3dba:34f8:356a"
           ],
           "file_offset": 13674,
           "in_ghidra": false,
-          "kind": "indirect_target",
+          "kind": "function",
           "kinds": [
+            "function",
             "indirect_target"
           ],
           "pc": 16725354,
@@ -1072964,12 +1072935,14 @@
         },
         {
           "evidence": [
+            "byte-exact maintained unit entry: com-68-p-com-68-process-scene-view-task-5008-5008",
             "verified record callback producer: COM_68.P:record-pool:3dba:4ff0:5008"
           ],
           "file_offset": 20488,
           "in_ghidra": false,
-          "kind": "indirect_target",
+          "kind": "function",
           "kinds": [
+            "function",
             "indirect_target"
           ],
           "pc": 16732168,
@@ -1077152,12 +1077125,14 @@
         },
         {
           "evidence": [
+            "byte-exact maintained unit entry: com-68-p-com-68-process-linked-record-display-task-a05c-a05c",
             "verified record callback producer: COM_68.P:record-pool:3dba:9fc6:a05c"
           ],
           "file_offset": 41052,
           "in_ghidra": false,
-          "kind": "indirect_target",
+          "kind": "function",
           "kinds": [
+            "function",
             "indirect_target"
           ],
           "pc": 16752732,
@@ -1091045,7 +1091020,6 @@
         ],
         "new_callback_entries": [
           4600,
-          5346,
           6204,
           6256,
           6336,
@@ -1091054,10 +1091028,7 @@
           7086,
           7390,
           10168,
-          10752,
           11910,
-          13674,
-          20488,
           21344,
           27350,
           29384,
@@ -1091066,7 +1091037,6 @@
           35472,
           39200,
           39978,
-          41052,
           41184,
           41402,
           46736
@@ -1091422,33 +1091392,6 @@
             "instruction_bytes": "61000054",
             "site_file_offset": 11970,
             "target_file_offset": 12056
-          },
-          {
-            "callback_edge_ids": [
-              "COM_68.P:record-pool:3dba:34f8:356a"
-            ],
-            "callback_file_offset": 13674,
-            "instruction_bytes": "61000016",
-            "site_file_offset": 13710,
-            "target_file_offset": 13734
-          },
-          {
-            "callback_edge_ids": [
-              "COM_68.P:record-pool:3dba:4ff0:5008"
-            ],
-            "callback_file_offset": 20488,
-            "instruction_bytes": "61000038",
-            "site_file_offset": 20528,
-            "target_file_offset": 20586
-          },
-          {
-            "callback_edge_ids": [
-              "COM_68.P:record-pool:3dba:4ff0:5008"
-            ],
-            "callback_file_offset": 20488,
-            "instruction_bytes": "6100000c",
-            "site_file_offset": 20572,
-            "target_file_offset": 20586
           },
           {
             "callback_edge_ids": [
@@ -1093531,51 +1093474,6 @@
           },
           {
             "callback_edge_ids": [
-              "COM_68.P:record-pool:3dba:9fc6:a05c"
-            ],
-            "callback_file_offset": 41052,
-            "instruction_bytes": "61009eda",
-            "site_file_offset": 41052,
-            "target_file_offset": 16184
-          },
-          {
-            "callback_edge_ids": [
-              "COM_68.P:record-pool:3dba:9fc6:a05c"
-            ],
-            "callback_file_offset": 41052,
-            "instruction_bytes": "61000288",
-            "site_file_offset": 41056,
-            "target_file_offset": 41706
-          },
-          {
-            "callback_edge_ids": [
-              "COM_68.P:record-pool:3dba:9fc6:a05c"
-            ],
-            "callback_file_offset": 41052,
-            "instruction_bytes": "6100ef3a",
-            "site_file_offset": 41076,
-            "target_file_offset": 36784
-          },
-          {
-            "callback_edge_ids": [
-              "COM_68.P:record-pool:3dba:9fc6:a05c"
-            ],
-            "callback_file_offset": 41052,
-            "instruction_bytes": "61009e96",
-            "site_file_offset": 41094,
-            "target_file_offset": 16158
-          },
-          {
-            "callback_edge_ids": [
-              "COM_68.P:record-pool:3dba:9fc6:a05c"
-            ],
-            "callback_file_offset": 41052,
-            "instruction_bytes": "6100025e",
-            "site_file_offset": 41098,
-            "target_file_offset": 41706
-          },
-          {
-            "callback_edge_ids": [
               "COM_68.P:record-pool:3dba:a0a6:a0e0"
             ],
             "callback_file_offset": 41184,
@@ -1094867,7 +1094765,7 @@
         {
           "end": 5378,
           "evidence": [
-            "strict callback CFG; proven possible registration edge COM_68.P:record-pool:3dba:14b0:14e2"
+            "byte-exact maintained instruction-only unit: com-68-p-com-68-process-record-display-blink-task-14e2-14e2"
           ],
           "kind": "code",
           "start": 5346
@@ -1095169,7 +1095067,7 @@
         {
           "end": 10836,
           "evidence": [
-            "strict callback CFG; proven possible registration edge COM_68.P:record-pool:3dba:29d6:2a00"
+            "byte-exact maintained instruction-only unit: com-68-p-com-68-process-record-panel-task-2a00-2a00"
           ],
           "kind": "code",
           "start": 10752
@@ -1095419,7 +1095317,7 @@
         {
           "end": 13734,
           "evidence": [
-            "strict callback CFG; proven possible registration edge COM_68.P:record-pool:3dba:34f8:356a"
+            "byte-exact maintained instruction-only unit: com-68-p-com-68-process-record-slot-resource-task-356a-356a"
           ],
           "kind": "code",
           "start": 13674
@@ -1095843,7 +1095741,7 @@
         {
           "end": 20586,
           "evidence": [
-            "strict callback CFG; proven possible registration edge COM_68.P:record-pool:3dba:4ff0:5008"
+            "byte-exact maintained instruction-only unit: com-68-p-com-68-process-scene-view-task-5008-5008"
           ],
           "kind": "code",
           "start": 20488
@@ -1097681,7 +1097579,7 @@
         {
           "end": 41126,
           "evidence": [
-            "strict callback CFG; proven possible registration edge COM_68.P:record-pool:3dba:9fc6:a05c"
+            "byte-exact maintained instruction-only unit: com-68-p-com-68-process-linked-record-display-task-a05c-a05c"
           ],
           "kind": "code",
           "start": 41052
@@ -1247133,11 +1247031,11 @@
     "reference/code_map_bios_vectors.json": "dfecd2974a2caa15a1291d6061590194312ef43a5c57fc1ebd5ff859827644d8",
     "reference/code_map_trace_evidence.json": "6f615fa1b46317bf3d5139e008e73598d813b4b5acee5eb9857509613beb9f3b",
     "reference/code_map_vendor_evidence.json": "8dc757288c41b032457e2d7a5fa2fc1c5a74b306806c2fb2db4a35bf8187e7dc",
-    "reference/function_census.json": "97f86dd00d588524c03b44f68553042e39dd7d53a62b953e99c5b67ccb85e3f4",
+    "reference/function_census.json": "d740f4e2647d4281ee96897a96913dcb9b0b69e31bd02e793445743463933768",
     "reference/ghidra_function_discovery.json": "cf7275b3567355eae48515b6d560dc1920b045f451ab7a18034df59bddb1e169",
     "reference/ghidra_vendor_comparison.json": "f4245086831ab8e71c96307fda17aef62193105fa0042f96960759ba1ce4cb38",
     "reference/inventory.json": "720dd688f9d5846527bd2c9d2cb06028ee283ab692c65792e48c061d10cfc9ca",
-    "reference/manifest.json": "4fd303d53134bb1fafe22a5f73f8e3412e114c949ae7d516ca624c8ace7f982a",
+    "reference/manifest.json": "a56d53b083c6a7b1f16563c04aa46d6b3e46bc87718fc9fdaa266afdcb3b4bd7",
     "reference/static-checkpoints/function-census-reconciliation-2026-12-01/audit.json": "21f55a17e60514908aec65d79a87b91ddaf43d091946bb24d25923e8a8d18b57",
     "src/pilot/srun_a_controller.asm": "e360fffef697a104cafbb1bfea000a234d51606ae4e94e8dcc6bdc017c217419",
     "src/shared/adjust_scene_grid_cell_bytes_com23.s": "61b01bf9a5d6cfc31c9d87d71e535cfef9c8aad3b9ad1aa907f0f1af0f20d4c3",
@@ -1247900,6 +1247798,7 @@
     "src/units/com_33_flagged_record_setup_a4e2.asm": "37ad97408acf44c046f8b2c5817aa2874dcc1ed4ed49b4a17eacbb1529b127a8",
     "src/units/com_33_lookup_record_value_by_state_a856.asm": "a32efd532c0fb9ead57cce5ef5cd5f45def9c6f45247d48c123141fd16135788",
     "src/units/com_33_prepare_record_action_grid_4bca.asm": "2671df3007d9bdc228069e3d28be4b6b36693e5dbae9b4d9c0156a02eb7d633d",
+    "src/units/com_33_process_flagged_record_task_a512.asm": "6eb30fcdc8cf9a8b1524293e872c2d7dd09e1d55311997e1424909b6be92f774",
     "src/units/com_33_record_choice_panel_782e.asm": "6a919cb50308052979abbdb77c208326c0a0bfe4b4aae99710b5ff11fa1d8fd4",
     "src/units/com_33_record_choice_panel_setup_79dc.asm": "d9bcb2c9605c23d21028ba2a16f53fcd2cd0230dc1386145f2af76932022d03c",
     "src/units/com_33_record_choice_summary_77be.asm": "cfb84dd0206faabb7250ca82ac5a7df408a7fa56c826bc1a4af700c21dbef0eb",
@@ -1248024,8 +1247923,11 @@
     "src/units/com_50_prepare_record_value_panel_5e2c.asm": "ad16d41fd4a1165a92a66be1c0819edab9c31bd11ab911290c094a23dd4da2fe",
     "src/units/com_50_prepare_scene_resources_81cc.asm": "a88e2c0c91ea417fa620d59584e23a4fd4d6ec1161aa60ae893c440fca13c7db",
     "src/units/com_50_prepare_selected_value_display_6492.asm": "f15cffdc15133e612d44751574bf37feed0b80e5c7036ecf3976ebb492b0165b",
+    "src/units/com_50_process_record_display_blink_task_14a4.asm": "abd298962948dbbd40214e5ae51502dcb8f75299c31de1827a5a7c6e151e1172",
     "src/units/com_50_process_record_grid_display_task_a0d8.asm": "e96d29fe9656920327a90aa5821455d3eeff7dd900127534400695eac2712209",
     "src/units/com_50_process_record_grid_display_task_a1d2.asm": "cd65fafd3d639241acef243441265baa18c4ed6645874bea737e01178a0efd06",
+    "src/units/com_50_process_record_panel_task_29a4.asm": "b0443515e721e2b3e318613ef69f269db9e3a2f6e74314646f723050c79075e4",
+    "src/units/com_50_process_record_slot_resource_task_3338.asm": "fe18944d9036e3be859a82be3569c1760f558c1bc3fde2ae106b7414ad97d09b",
     "src/units/com_50_process_record_value_display_task_62e4.asm": "2aee6e129d53c49b8d13e8c16b4d7721282d9ba90eaedd40f08b5ae1302a9a44",
     "src/units/com_50_process_selected_record_effect_task_8f2c.asm": "d0cc92ae3bcb6a4cc90507f3fd1d223a03559ad1222f858ca0147788dee536f6",
     "src/units/com_50_process_selected_value_display_task_558c.asm": "a568d3b3d8b13df0d051adc672abbb332762dc158adc8ff6d9d4d310495af21f",
@@ -1248223,7 +1248125,12 @@
     "src/units/com_68_prepare_selected_value_display_6738.asm": "21cfb8815576e8707f610efa9dbe609b17a184018a007a339d809d4aa084d63f",
     "src/units/com_68_present_record_common_values_7146.asm": "4b0ccce564ecd37aa079ba365c7a3e9c5c28bd16a727231a0de4705d279231b6",
     "src/units/com_68_present_record_group_three_values_718c.asm": "766377897153d316ef88698a9ce82139ee12edc8453418cfad8d29b1c6324111",
+    "src/units/com_68_process_linked_record_display_task_a05c.asm": "25fa4411b5537aac1a62f884b8dab999dd291c57f67e3c0d3c694a80f0d7c0ae",
+    "src/units/com_68_process_record_display_blink_task_14e2.asm": "8bf9804d1e2192ed82d4973e91766cdb44f382880d09a3d2b84721d65af985f3",
+    "src/units/com_68_process_record_panel_task_2a00.asm": "e34deb49a514045d91058fdbc82155dc8452c21a6bb072dca1faf6e47e52600f",
+    "src/units/com_68_process_record_slot_resource_task_356a.asm": "544fe0d537320370be3d351621b8ac9043194375f91c3fd5f9a99a16dd826ed4",
     "src/units/com_68_process_record_value_display_task_6594.asm": "bf0707d7348cbf11d25acb720a54ec65823ab104ce6dada02b6418895ac4b51d",
+    "src/units/com_68_process_scene_view_task_5008.asm": "79b3d5dc61fca5a482c6445e5c9fc11e38e7c68146beec5c04d591adde901469",
     "src/units/com_68_process_selected_value_display_task_5842.asm": "c7e46d6d7217b3baac2d802562239f37f7bb5340dad0e7ce339df2317660af31",
     "src/units/com_68_publish_record_option_selection_aaba.asm": "d82c238c5d85ccbb8e230ea9a056f8fe2efce3aeb19945b905857d20a48ac647",
     "src/units/com_68_publish_secondary_record_option_5770.asm": "3f2b4eb340260f46cfbbdfc5873db71c9c8d527492af59eba1ec1fbb7cb3ed37",
@@ -1248399,6 +1248306,8 @@
     "src/units/srun_a_pointer_handler_60a8.asm": "39c80498e495a29b52b0d57e54692a00e3ebada8c57ee0adc5d740dc89f43a71",
     "src/units/srun_a_process_local_menu_selection_7864.asm": "6d16ee07df29ef2e7a29ede7176b87da08e876274cd0a92be7eaf71dc5c98b9e",
     "src/units/srun_a_process_record_menu_selection_6c36.asm": "5af07c99979a76c0d1e46fb7b00f18c11b047800f67bfd3e7ba7e343f8bfb17d",
+    "src/units/srun_a_process_record_panel_task_2d38.asm": "bef4c12fbac809867a96a3c0f8d56794a0719ff3171eb560762b8404e5f91925",
+    "src/units/srun_a_process_record_slot_resource_task_4680.asm": "c85db8d0c399ef50761690d1a5526bc61198b477b76b29f4fb9bcce12da49414",
     "src/units/srun_a_process_script_record_state_a3a6.asm": "61f7490261414eac0238f5e66aa67bde137ee9eba2f32a2381571fe6ca375ca6",
     "src/units/srun_a_publish_group_identifier_a6c8.asm": "b0961b193ff1ff7827e5e659d16b2eed8e3d4bf144ce0c966381c41d156c8c82",
     "src/units/srun_a_publish_group_option_value_a716.asm": "cbe9f79a1f1c8701945a972ecc93c54ac7f0c45933c8a6bc17697dce6d51fcc5",
@@ -1248468,6 +1248377,9 @@
     "src/units/srun_m_opposed_word_pattern_fill_4d24.asm": "3e743e5437eaaf100bce31109995d9c05c54c0288043bb1700fced73df4740e5",
     "src/units/srun_m_overlay_state_service_initializer_2d8.asm": "e9120d5ba21dd4fb0f06b894301936573ecc6d84f7bac199b4f0260e1fd56f9a",
     "src/units/srun_m_prepare_record_selection_value_6a66.asm": "6050ea92fb319609b073d48fc0a26f14d82965b8fd1a3d7083a92b87ff2bffc1",
+    "src/units/srun_m_process_record_panel_task_30a6.asm": "94d2db79e1e77a7462391e063081cec99025b6eeffe0772687dd433f442a6fb9",
+    "src/units/srun_m_process_record_status_input_5132.asm": "2810b6b01352395056059ca15cc444a74abb3eff04d48c1d1470f917a1a93810",
+    "src/units/srun_m_process_record_value_input_4d86.asm": "f4bd5e2449779df9d22299762d76530d88347dfae4ccda31f2cd817b479028ee",
     "src/units/srun_m_process_selection_record_input_4e36.asm": "f27a2a87e2dc05f1404fa355aceda08e1eb8910283768f1a72e31a63dd16b90c",
     "src/units/srun_m_ram_clear_0310.asm": "fa14b129217f5e339a7e892ca53c53fe328aa9e939a029cce72dcecf860f4f4f",
     "src/units/srun_m_record_pair_setup_helper_4038.asm": "4d2eddbfdc573053582458a0f5ac40912be9f18c45146b992f9574327011ce3c",
@@ -1248519,6 +1248431,7 @@
     "src/units/srun_s_vector_install_0216.asm": "3c2575adaee03235214371197841d1bd44e2e1154aee53b6e5528f0152416ed2",
     "src/units/srun_x_begin_script_task_2148.asm": "4816d4355a461687e2310a62f366352de41062a7c285b9c17a800d8095484eb8",
     "src/units/srun_x_mailbox_script_command_1a8a.asm": "503bc17dc11d8ea6389f1c77d2aaa737f24f5c610eabb247e12ccb1aafcd7a9f",
+    "src/units/srun_x_process_scene_record_panel_task_2162.asm": "26f8be68a299e7af6d06dc1af635c069b30c51fc0478c60958356f97f0aad947",
     "src/units/srun_x_record_mailbox_pointer_setup_427e.asm": "cde5164115478882988da8d575d31e6f7ad46e375e461dfdd2709a0684aa3b42",
     "src/units/srun_x_scene_buffer_record_transfer_3bfa.asm": "d724a7c0c8f122996c1a00710d90975b60e55e5d3d992efbc5901aa2fc121dd7",
     "src/units/srun_x_scene_record_transfer_modes_3a6e.asm": "21c05f980bf54a71f434785ec1cdb0d034ff01016132137dc3f056829a7add1b",
@@ -1320004,8 +1319917,8 @@
     "distinct_instruction_keys": 72543,
     "entries_by_kind": {
       "branch_in": 1078,
-      "function": 22159,
-      "indirect_target": 678,
+      "function": 22174,
+      "indirect_target": 663,
       "interrupt": 0,
       "overlay_entry": 0,
       "resume_point": 236,
@@ -1320013,7 +1319926,7 @@
     },
     "entry_kind_memberships": {
       "branch_in": 2977,
-      "function": 22159,
+      "function": 22174,
       "indirect_target": 1281,
       "overlay_entry": 44,
       "resume_point": 241
@@ -1320043,8 +1319956,8 @@
     },
     "pointer_targets_unresolved": 1906,
     "record_callbacks": {
-      "new_callback_entries": 678,
-      "newly_mapped_direct_calls": 9006,
+      "new_callback_entries": 663,
+      "newly_mapped_direct_calls": 8993,
       "possible_edges": 1318,
       "promoted_target_identities": 1281,
       "rejected_edges": 83,

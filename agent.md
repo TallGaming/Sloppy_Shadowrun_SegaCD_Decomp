@@ -8,11 +8,11 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-Track C2 cycle 9 added 14 matched routines, 34 spans and 1980 bytes. The pilot and 8019 assembly units cover 8020 spans and 663206 bytes from 1403 sources.
+Track C2 cycle 10 added 15 unique routines, 15 spans and 1026 bytes. The pilot and 8034 assembly units cover 8035 spans and 664232 bytes from 1418 sources.
 
-Strict mapped game code is 663092 / 1603072 bytes (41.36%). Cataloged-body overlap is 576870 / 1355508 (42.56%). Unique source coverage is 148856 / 328340 (45.34%).
+Strict mapped game code is 664118 / 1603072 bytes (41.43%). Cataloged-body overlap is 576870 / 1355508 (42.56%). Unique source coverage is 149882 / 328340 (45.65%).
 
-The full queue has 14658 entries and 9468 closed identities, with no active claims. It includes 583 Track C2 callback candidates. Ownership remains open.
+The full queue has 14643 entries and 9483 closed identities, with no active claims. It includes 568 Track C2 callback candidates. Ownership remains open.
 
 The Track E diagnostic did not reach a COM request. The static ISO matches. All six gates and 227 tests passed.
 
@@ -20,6 +20,21 @@ The Track E diagnostic did not reach a COM request. The static ISO matches. All 
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_68.P +0x5008 | 98 | [com_68_process_scene_view_task_5008](src/units/com_68_process_scene_view_task_5008.asm) |
+| main 68000 | SRUN_M.PRG +0x30A6 | 84 | [srun_m_process_record_panel_task_30a6](src/units/srun_m_process_record_panel_task_30a6.asm) |
+| main 68000 | SRUN_A.P +0x2D38 | 84 | [srun_a_process_record_panel_task_2d38](src/units/srun_a_process_record_panel_task_2d38.asm) |
+| main 68000 | COM_68.P +0x2A00 | 84 | [com_68_process_record_panel_task_2a00](src/units/com_68_process_record_panel_task_2a00.asm) |
+| main 68000 | COM_50.P +0x29A4 | 84 | [com_50_process_record_panel_task_29a4](src/units/com_50_process_record_panel_task_29a4.asm) |
+| main 68000 | SRUN_M.PRG +0x5132 | 82 | [srun_m_process_record_status_input_5132](src/units/srun_m_process_record_status_input_5132.asm) |
+| main 68000 | SRUN_M.PRG +0x4D86 | 80 | [srun_m_process_record_value_input_4d86](src/units/srun_m_process_record_value_input_4d86.asm) |
+| main 68000 | SRUN_X.P +0x2162 | 78 | [srun_x_process_scene_record_panel_task_2162](src/units/srun_x_process_scene_record_panel_task_2162.asm) |
+| main 68000 | COM_68.P +0xA05C | 74 | [com_68_process_linked_record_display_task_a05c](src/units/com_68_process_linked_record_display_task_a05c.asm) |
+| main 68000 | SRUN_A.P +0x4680 | 60 | [srun_a_process_record_slot_resource_task_4680](src/units/srun_a_process_record_slot_resource_task_4680.asm) |
+| main 68000 | COM_68.P +0x356A | 60 | [com_68_process_record_slot_resource_task_356a](src/units/com_68_process_record_slot_resource_task_356a.asm) |
+| main 68000 | COM_50.P +0x3338 | 60 | [com_50_process_record_slot_resource_task_3338](src/units/com_50_process_record_slot_resource_task_3338.asm) |
+| main 68000 | COM_33.P +0xA512 | 34 | [com_33_process_flagged_record_task_a512](src/units/com_33_process_flagged_record_task_a512.asm) |
+| main 68000 | COM_68.P +0x14E2 | 32 | [com_68_process_record_display_blink_task_14e2](src/units/com_68_process_record_display_blink_task_14e2.asm) |
+| main 68000 | COM_50.P +0x14A4 | 32 | [com_50_process_record_display_blink_task_14a4](src/units/com_50_process_record_display_blink_task_14a4.asm) |
 | main 68000 | COM_42.P +0x1748 | 32 | [process_record_display_blink_task_com42](src/shared/process_record_display_blink_task_com42.s) |
 | main 68000 | COM_43.P +0x1748 | 32 | [process_record_display_blink_task_com42](src/shared/process_record_display_blink_task_com42.s) |
 | main 68000 | COM_44.P +0x1748 | 32 | [process_record_display_blink_task_com42](src/shared/process_record_display_blink_task_com42.s) |

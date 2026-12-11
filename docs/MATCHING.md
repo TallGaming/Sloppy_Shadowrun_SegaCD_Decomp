@@ -2788,3 +2788,23 @@ The 14 named routines cover 34 callback spans and 1980 bytes. Each copy has hash
 - `process_record_display_blink_task_com23`: COM_23.P +0x171C; 32 bytes in 2 copies. Source [assembly](../src/shared/process_record_display_blink_task_com23.s).
 - `srun_a_process_record_menu_selection_6c36`: SRUN_A.P +0x6C36; 284 bytes in 1 copies. Source [assembly](../src/units/srun_a_process_record_menu_selection_6c36.asm).
 - `srun_a_process_local_menu_selection_7864`: SRUN_A.P +0x7864; 224 bytes in 1 copies. Source [assembly](../src/units/srun_a_process_local_menu_selection_7864.asm).
+
+## Track C2 unique callback cycle 10 - 2026-12-11
+
+The 15 named routines cover 15 callback spans and 1026 bytes. Each copy has hash-bound record-callback evidence and a complete decoded CFG. The 46-image audit found no protected vendor hit, manifest overlap or unclassified direct call to an enrolled entry. Matched record, input and display setup paths support game ownership. Protected helpers and data remain separate. Pinned vasm matched every source. The static ISO gate passed; runtime was not run. All six gates and 227 tests passed.
+
+- `com_68_process_scene_view_task_5008`: COM_68.P +0x5008; 98 bytes in 1 copies. Source [assembly](../src/units/com_68_process_scene_view_task_5008.asm).
+- `srun_m_process_record_panel_task_30a6`: SRUN_M.PRG +0x30A6; 84 bytes in 1 copies. Source [assembly](../src/units/srun_m_process_record_panel_task_30a6.asm).
+- `srun_a_process_record_panel_task_2d38`: SRUN_A.P +0x2D38; 84 bytes in 1 copies. Source [assembly](../src/units/srun_a_process_record_panel_task_2d38.asm).
+- `com_68_process_record_panel_task_2a00`: COM_68.P +0x2A00; 84 bytes in 1 copies. Source [assembly](../src/units/com_68_process_record_panel_task_2a00.asm).
+- `com_50_process_record_panel_task_29a4`: COM_50.P +0x29A4; 84 bytes in 1 copies. Source [assembly](../src/units/com_50_process_record_panel_task_29a4.asm).
+- `srun_m_process_record_status_input_5132`: SRUN_M.PRG +0x5132; 82 bytes in 1 copies. Source [assembly](../src/units/srun_m_process_record_status_input_5132.asm).
+- `srun_m_process_record_value_input_4d86`: SRUN_M.PRG +0x4D86; 80 bytes in 1 copies. Source [assembly](../src/units/srun_m_process_record_value_input_4d86.asm).
+- `srun_x_process_scene_record_panel_task_2162`: SRUN_X.P +0x2162; 78 bytes in 1 copies. Source [assembly](../src/units/srun_x_process_scene_record_panel_task_2162.asm).
+- `com_68_process_linked_record_display_task_a05c`: COM_68.P +0xA05C; 74 bytes in 1 copies. Source [assembly](../src/units/com_68_process_linked_record_display_task_a05c.asm).
+- `srun_a_process_record_slot_resource_task_4680`: SRUN_A.P +0x4680; 60 bytes in 1 copies. Source [assembly](../src/units/srun_a_process_record_slot_resource_task_4680.asm).
+- `com_68_process_record_slot_resource_task_356a`: COM_68.P +0x356A; 60 bytes in 1 copies. Source [assembly](../src/units/com_68_process_record_slot_resource_task_356a.asm).
+- `com_50_process_record_slot_resource_task_3338`: COM_50.P +0x3338; 60 bytes in 1 copies. Source [assembly](../src/units/com_50_process_record_slot_resource_task_3338.asm).
+- `com_33_process_flagged_record_task_a512`: COM_33.P +0xA512; 34 bytes in 1 copies. Source [assembly](../src/units/com_33_process_flagged_record_task_a512.asm).
+- `com_68_process_record_display_blink_task_14e2`: COM_68.P +0x14E2; 32 bytes in 1 copies. Source [assembly](../src/units/com_68_process_record_display_blink_task_14e2.asm).
+- `com_50_process_record_display_blink_task_14a4`: COM_50.P +0x14A4; 32 bytes in 1 copies. Source [assembly](../src/units/com_50_process_record_display_blink_task_14a4.asm).
