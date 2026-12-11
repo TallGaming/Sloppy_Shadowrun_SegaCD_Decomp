@@ -8,11 +8,11 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-Track C2 cycle 8 added 2 shared routines, 6 spans and 456 bytes. The pilot and 7985 assembly units cover 7986 spans and 661226 bytes from 1389 sources.
+Track C2 cycle 9 added 14 matched routines, 34 spans and 1980 bytes. The pilot and 8019 assembly units cover 8020 spans and 663206 bytes from 1403 sources.
 
-Strict mapped game code is 661112 / 1603072 bytes (41.24%). Cataloged-body overlap is 576870 / 1355508 (42.56%). Unique source coverage is 147736 / 328340 (44.99%).
+Strict mapped game code is 663092 / 1603072 bytes (41.36%). Cataloged-body overlap is 576870 / 1355508 (42.56%). Unique source coverage is 148856 / 328340 (45.34%).
 
-The full queue has 14692 entries and 9434 closed identities, with no active claims. It includes 617 Track C2 callback candidates. Ownership remains open.
+The full queue has 14658 entries and 9468 closed identities, with no active claims. It includes 583 Track C2 callback candidates. Ownership remains open.
 
 The Track E diagnostic did not reach a COM request. The static ISO matches. All six gates and 227 tests passed.
 
@@ -20,6 +20,40 @@ The Track E diagnostic did not reach a COM request. The static ISO matches. All 
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_42.P +0x1748 | 32 | [process_record_display_blink_task_com42](src/shared/process_record_display_blink_task_com42.s) |
+| main 68000 | COM_43.P +0x1748 | 32 | [process_record_display_blink_task_com42](src/shared/process_record_display_blink_task_com42.s) |
+| main 68000 | COM_44.P +0x1748 | 32 | [process_record_display_blink_task_com42](src/shared/process_record_display_blink_task_com42.s) |
+| main 68000 | COM_53.P +0x1748 | 32 | [process_record_display_blink_task_com42](src/shared/process_record_display_blink_task_com42.s) |
+| main 68000 | COM_54.P +0x1748 | 32 | [process_record_display_blink_task_com42](src/shared/process_record_display_blink_task_com42.s) |
+| main 68000 | COM_74.P +0x1748 | 32 | [process_record_display_blink_task_com42](src/shared/process_record_display_blink_task_com42.s) |
+| main 68000 | COM_23.P +0xA75A | 92 | [process_target_record_action_task_com23](src/shared/process_target_record_action_task_com23.s) |
+| main 68000 | COM_24.P +0xA75A | 92 | [process_target_record_action_task_com23](src/shared/process_target_record_action_task_com23.s) |
+| main 68000 | COM_23.P +0x749E | 80 | [process_record_panel_word_cycle_task_com23](src/shared/process_record_panel_word_cycle_task_com23.s) |
+| main 68000 | COM_24.P +0x749E | 80 | [process_record_panel_word_cycle_task_com23](src/shared/process_record_panel_word_cycle_task_com23.s) |
+| main 68000 | COM_23.P +0x2E54 | 78 | [process_scene_record_panel_task_com23](src/shared/process_scene_record_panel_task_com23.s) |
+| main 68000 | COM_24.P +0x2E54 | 78 | [process_scene_record_panel_task_com23](src/shared/process_scene_record_panel_task_com23.s) |
+| main 68000 | COM_23.P +0x3A5C | 60 | [process_record_slot_resource_task_com23](src/shared/process_record_slot_resource_task_com23.s) |
+| main 68000 | COM_24.P +0x3A5C | 60 | [process_record_slot_resource_task_com23](src/shared/process_record_slot_resource_task_com23.s) |
+| main 68000 | SRUN_M.PRG +0x5C8E | 60 | [process_record_slot_resource_task_srun_m_x](src/shared/process_record_slot_resource_task_srun_m_x.s) |
+| main 68000 | SRUN_X.P +0x2DF2 | 60 | [process_record_slot_resource_task_srun_m_x](src/shared/process_record_slot_resource_task_srun_m_x.s) |
+| main 68000 | COM_23.P +0x2F60 | 58 | [process_display_row_rotation_task_com23](src/shared/process_display_row_rotation_task_com23.s) |
+| main 68000 | COM_24.P +0x2F60 | 58 | [process_display_row_rotation_task_com23](src/shared/process_display_row_rotation_task_com23.s) |
+| main 68000 | COM_42.P +0xA6F0 | 30 | [process_scene_grid_target_task_a6f0](src/shared/process_scene_grid_target_task_a6f0.s) |
+| main 68000 | COM_43.P +0xA6F0 | 30 | [process_scene_grid_target_task_a6f0](src/shared/process_scene_grid_target_task_a6f0.s) |
+| main 68000 | COM_44.P +0xA6F0 | 30 | [process_scene_grid_target_task_a6f0](src/shared/process_scene_grid_target_task_a6f0.s) |
+| main 68000 | COM_42.P +0xA940 | 30 | [process_scene_grid_target_task_a940](src/shared/process_scene_grid_target_task_a940.s) |
+| main 68000 | COM_43.P +0xA940 | 30 | [process_scene_grid_target_task_a940](src/shared/process_scene_grid_target_task_a940.s) |
+| main 68000 | COM_44.P +0xA940 | 30 | [process_scene_grid_target_task_a940](src/shared/process_scene_grid_target_task_a940.s) |
+| main 68000 | COM_53.P +0xA860 | 30 | [process_scene_grid_target_task_a860](src/shared/process_scene_grid_target_task_a860.s) |
+| main 68000 | COM_54.P +0xA860 | 30 | [process_scene_grid_target_task_a860](src/shared/process_scene_grid_target_task_a860.s) |
+| main 68000 | COM_74.P +0xA860 | 30 | [process_scene_grid_target_task_a860](src/shared/process_scene_grid_target_task_a860.s) |
+| main 68000 | COM_53.P +0xAAB0 | 30 | [process_scene_grid_target_task_aab0](src/shared/process_scene_grid_target_task_aab0.s) |
+| main 68000 | COM_54.P +0xAAB0 | 30 | [process_scene_grid_target_task_aab0](src/shared/process_scene_grid_target_task_aab0.s) |
+| main 68000 | COM_74.P +0xAAB0 | 30 | [process_scene_grid_target_task_aab0](src/shared/process_scene_grid_target_task_aab0.s) |
+| main 68000 | COM_23.P +0x171C | 32 | [process_record_display_blink_task_com23](src/shared/process_record_display_blink_task_com23.s) |
+| main 68000 | COM_24.P +0x171C | 32 | [process_record_display_blink_task_com23](src/shared/process_record_display_blink_task_com23.s) |
+| main 68000 | SRUN_A.P +0x6C36 | 284 | [srun_a_process_record_menu_selection_6c36](src/units/srun_a_process_record_menu_selection_6c36.asm) |
+| main 68000 | SRUN_A.P +0x7864 | 224 | [srun_a_process_local_menu_selection_7864](src/units/srun_a_process_local_menu_selection_7864.asm) |
 | main 68000 | COM_42.P +0x9304 | 76 | [process_target_record_action_task_com42](src/shared/process_target_record_action_task_com42.s) |
 | main 68000 | COM_43.P +0x9304 | 76 | [process_target_record_action_task_com42](src/shared/process_target_record_action_task_com42.s) |
 | main 68000 | COM_44.P +0x9304 | 76 | [process_target_record_action_task_com42](src/shared/process_target_record_action_task_com42.s) |

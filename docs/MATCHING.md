@@ -2769,3 +2769,22 @@ The 2 named routines cover 6 callback spans and 456 bytes. Each copy has hash-bo
 
 - `process_target_record_action_task_com42`: COM_42.P +0x9304; 76 bytes in 3 copies. Source [assembly](../src/shared/process_target_record_action_task_com42.s).
 - `process_target_record_action_task_com53`: COM_53.P +0x946C; 76 bytes in 3 copies. Source [assembly](../src/shared/process_target_record_action_task_com53.s).
+
+## Track C2 callback cycle 9 - 2026-12-11
+
+The 14 named routines cover 34 callback spans and 1980 bytes. Each copy has hash-bound record-callback evidence and a complete decoded CFG. The 46-image audit found no protected vendor hit, manifest overlap or unclassified direct call to an enrolled entry. Matched record-panel, scene-grid and menu paths support game ownership. Protected helpers and data remain separate. Pinned vasm matched every source. The static ISO gate passed; runtime was not run. All six gates and 227 tests passed.
+
+- `process_record_display_blink_task_com42`: COM_42.P +0x1748; 32 bytes in 6 copies. Source [assembly](../src/shared/process_record_display_blink_task_com42.s).
+- `process_target_record_action_task_com23`: COM_23.P +0xA75A; 92 bytes in 2 copies. Source [assembly](../src/shared/process_target_record_action_task_com23.s).
+- `process_record_panel_word_cycle_task_com23`: COM_23.P +0x749E; 80 bytes in 2 copies. Source [assembly](../src/shared/process_record_panel_word_cycle_task_com23.s).
+- `process_scene_record_panel_task_com23`: COM_23.P +0x2E54; 78 bytes in 2 copies. Source [assembly](../src/shared/process_scene_record_panel_task_com23.s).
+- `process_record_slot_resource_task_com23`: COM_23.P +0x3A5C; 60 bytes in 2 copies. Source [assembly](../src/shared/process_record_slot_resource_task_com23.s).
+- `process_record_slot_resource_task_srun_m_x`: SRUN_M.PRG +0x5C8E; 60 bytes in 2 copies. Source [assembly](../src/shared/process_record_slot_resource_task_srun_m_x.s).
+- `process_display_row_rotation_task_com23`: COM_23.P +0x2F60; 58 bytes in 2 copies. Source [assembly](../src/shared/process_display_row_rotation_task_com23.s).
+- `process_scene_grid_target_task_a6f0`: COM_42.P +0xA6F0; 30 bytes in 3 copies. Source [assembly](../src/shared/process_scene_grid_target_task_a6f0.s).
+- `process_scene_grid_target_task_a940`: COM_42.P +0xA940; 30 bytes in 3 copies. Source [assembly](../src/shared/process_scene_grid_target_task_a940.s).
+- `process_scene_grid_target_task_a860`: COM_53.P +0xA860; 30 bytes in 3 copies. Source [assembly](../src/shared/process_scene_grid_target_task_a860.s).
+- `process_scene_grid_target_task_aab0`: COM_53.P +0xAAB0; 30 bytes in 3 copies. Source [assembly](../src/shared/process_scene_grid_target_task_aab0.s).
+- `process_record_display_blink_task_com23`: COM_23.P +0x171C; 32 bytes in 2 copies. Source [assembly](../src/shared/process_record_display_blink_task_com23.s).
+- `srun_a_process_record_menu_selection_6c36`: SRUN_A.P +0x6C36; 284 bytes in 1 copies. Source [assembly](../src/units/srun_a_process_record_menu_selection_6c36.asm).
+- `srun_a_process_local_menu_selection_7864`: SRUN_A.P +0x7864; 224 bytes in 1 copies. Source [assembly](../src/units/srun_a_process_local_menu_selection_7864.asm).
