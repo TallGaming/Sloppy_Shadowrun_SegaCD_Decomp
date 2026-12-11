@@ -1,30 +1,30 @@
 # Handoff - 2026-12-11
 
-The pilot and 8345 assembly units cover 8346 spans and 692258 bytes from 1491 sources. Track C2 cycle 21 added 2 routines, 60 spans and 1560 bytes. Use this checkout and local reference paths. Never modify external files. Preserve both vendor modules and all listed protected families.
+The pilot and 8369 assembly units cover 8370 spans and 693106 bytes from 1497 sources. Track C2 cycle 22 added 6 routines, 24 spans and 848 bytes. Use this checkout and local reference paths. Never modify external files. Preserve both vendor modules and all listed protected families.
 
-Strict mapped game code is 692144 / 1603072 bytes (43.18%). Cataloged-body overlap is 583568 / 1355508 (43.05%). Unique source coverage is 156366 / 328340 (47.62%).
+Strict mapped game code is 693096 / 1603072 bytes (43.24%). Cataloged-body overlap is 583568 / 1355508 (43.05%). Unique source coverage is 156578 / 328340 (47.69%).
 
-The full queue has 14332 entries and 9794 closed identities, with no active claims. It includes 341 Track C2 callback candidates. Ownership remains open.
+The full queue has 14308 entries and 9818 closed identities, with no active claims. It includes 317 Track C2 callback candidates. Ownership remains open.
 
-The pilot and static ISO gates passed. All six gates and 227 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 39fd791469df10c38c4e7b237a83b74fc4eaee5e9427dc5c05dbb01c2b722087. Doctor reports missing pinned Git Perl and a Python version warning.
+The pilot and static ISO gates passed. All six gates and 227 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 2196dec444094bec0c6d6dd7869ea14aaa9691661b8e285c8316fb398ff4070b. Doctor reports missing pinned Git Perl and a Python version warning.
 
 ## Track F storage and dispatch
 
 The exact opcode-fetch signature occurs in 32 COM images. COM_10 has 118 contiguous table slots at `[0x15DE,0x17B6)`; 31 COM images use that layout. COM_68 has 116 slots at `[0x161E,0x17EE)`. The fetch reads a word opcode and a word argument, stores the advanced cursor, shifts the opcode word left two bits and calls through the table. It has no local bounds check.
 
-COM_10 `+0x157C` copies ten longwords from Word RAM `$210000` to `$FFCE82`; `+0x1592` copies the first longword to `$FFC40C`. Other writers advance or restore a cursor, derive `$210000`-relative pointers, or load mutable RAM. The 44 hash-verified game images contain 4781 literal `$FFC40C` references; 143 occur outside mapped instructions. No in-file script producer or reachable opcode edge was proved. Indirect aliases and unmapped regions remain open. The `$23E700` immediate in the COM_42 family is a separate Word-RAM buffer use and is not evidence for the COM_10 dispatcher.
+COM_10 `+0x157C` copies ten longwords from Word RAM `$210000` to `$FFCE82`; `+0x1592` copies the first longword to `$FFC40C`. The loaded file and copied values remain unknown. Other writers advance or restore a cursor, derive `$210000`-relative pointers, or load mutable RAM. The 44 hash-verified game images contain 4781 literal `$FFC40C` references; 143 occur outside mapped instructions. No in-file script producer or reachable opcode edge was proved.
 
-## Track E mode and trace
+## Track E normal-input trace
 
-SRUN_M `+0x6054` requests and waits for 1M mode; `+0x6070` requests and waits for 2M mode. SRUN_S changes the mode bit at `+0x0078` and `+0x00A0`. SRUN_A `+0x42C4` tests the RET bit; SRUN_M `+0x5748` and SRUN_A `+0x413A` hand off through `$204404`. These paths do not yet prove the mode at a COM entry.
+The clean replay reached frame 130300 and dropped zero events. It first sampled an exact COM_11.P image at frame 128580; the exact load frame is not known. COM_11 SHA-256 is `5baaf2f24d9fa413f04f91ec5424c4aabec320aaed7d48dbc7074675de7b2cbb`. Header setup at `$FF157C` and loop entry `$FF158C` were observed at frame 128594 in 2M mode with mode-register value 1 and pending DMNA 0. The COM request and header-copy event were not captured. The trace saw `$010124` zero times, `$0102A8` 125340 times and `$006072` 95 times; their first sampled executions are not COM-specific.
 
-The bounded 40000-frame GX trace saw SRUN_M hand off to SRUN_A in 2M mode at frame 18793. It saw `$0102A8` 37444 times and `$006072` 63 times, but not `$010124`, a COM request or the COM header copy. No event was dropped. The first actual COM file and its Word-RAM writes remain unobserved. Do not infer COM mode or script bytes from the SRUN_A handoff.
+CDC Word-RAM writes are logged only after a recognized COM request, so this replay has no such write evidence. Graphics-processor writes are not hooked; cell and dot CPU mappings can remain unresolved. In the pinned GX core, VDP DMA reads the 68K bus and writes VDP memory, not Word RAM. No BTL file, physical bank, header longword or `$FFC40C` value is attributed.
 
-The local ignored receipt is `build/runtime/subcpu-trace/run-7mlud17p/receipt.json`, SHA-256 `21cd811532842afaeb6b6670542f1a3927a03e78d4fef72fb091555326e3ca8f`. Its event file SHA-256 is `f7e7625d63f82020009de77f2fd725695e1b4a5bd65bbe4472cab76ec77d5568`.
+The ignored trace receipt is `build/runtime/subcpu-trace/run-prompt37-clean/receipt.json`; the input schedule is `build/runtime/subcpu-trace/run-prompt37-clean/guided-inputs.json`. Exploration checkpoints and screenshots are in `build/runtime/subcpu-trace/run-prompt37-explore/`.
 
 ## Next priorities
 
-1. Review eligible Track C2 callbacks and match only those with established game ownership.
-2. Reach an actual COM request with normal inputs, then inspect the file-hash-bound trace and physical-bank writes through its header copy.
+1. Locate the COM file-request path and record it before any Word RAM transfer.
+2. Instrument CDC and graphics-processor writes plus cell and dot mappings; replay the saved inputs and inspect both physical banks through the header copy.
 3. Bind the loaded script bytes to their disc source and cursor producer before promoting any Track F edge.
 4. Preserve the four-word RAM-record test until the 32 unmapped possible direct-call sites in eight copies are classified.

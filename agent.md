@@ -8,18 +8,42 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-Track C2 cycle 21 added 2 script input callbacks, 60 spans and 1560 bytes. The pilot and 8345 assembly units cover 8346 spans and 692258 bytes from 1491 sources.
+Track C2 cycle 22 added 6 script input and completion callbacks, 24 spans and 848 bytes. The pilot and 8369 assembly units cover 8370 spans and 693106 bytes from 1497 sources.
 
-Strict mapped game code is 692144 / 1603072 bytes (43.18%). Cataloged-body overlap is 583568 / 1355508 (43.05%). Unique source coverage is 156366 / 328340 (47.62%).
+Strict mapped game code is 693096 / 1603072 bytes (43.24%). Cataloged-body overlap is 583568 / 1355508 (43.05%). Unique source coverage is 156578 / 328340 (47.69%).
 
-The full queue has 14332 entries and 9794 closed identities, with no active claims. It includes 341 Track C2 callback candidates. Ownership remains open.
+The full queue has 14308 entries and 9818 closed identities, with no active claims. It includes 317 Track C2 callback candidates. Ownership remains open.
 
-The Track E diagnostic did not reach a COM request. The static ISO matches. All six gates and 227 tests passed.
+The normal-input trace sampled COM_11.P at frame 128580 with no dropped events. The file request, header bytes and physical bank writes remain unproved. The static ISO matches. All six gates and 227 tests passed.
 
 ## Verified functions since the pilot
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_42.P +0x1AE6 | 26 | [wait_script_selected_input_com42](src/shared/wait_script_selected_input_com42.s) |
+| main 68000 | COM_43.P +0x1AE6 | 26 | [wait_script_selected_input_com42](src/shared/wait_script_selected_input_com42.s) |
+| main 68000 | COM_44.P +0x1AE6 | 26 | [wait_script_selected_input_com42](src/shared/wait_script_selected_input_com42.s) |
+| main 68000 | COM_53.P +0x1AE6 | 26 | [wait_script_selected_input_com42](src/shared/wait_script_selected_input_com42.s) |
+| main 68000 | COM_54.P +0x1AE6 | 26 | [wait_script_selected_input_com42](src/shared/wait_script_selected_input_com42.s) |
+| main 68000 | COM_74.P +0x1AE6 | 26 | [wait_script_selected_input_com42](src/shared/wait_script_selected_input_com42.s) |
+| main 68000 | COM_42.P +0x1B36 | 54 | [wait_script_input_or_timeout_com42](src/shared/wait_script_input_or_timeout_com42.s) |
+| main 68000 | COM_43.P +0x1B36 | 54 | [wait_script_input_or_timeout_com42](src/shared/wait_script_input_or_timeout_com42.s) |
+| main 68000 | COM_44.P +0x1B36 | 54 | [wait_script_input_or_timeout_com42](src/shared/wait_script_input_or_timeout_com42.s) |
+| main 68000 | COM_53.P +0x1B36 | 54 | [wait_script_input_or_timeout_com42](src/shared/wait_script_input_or_timeout_com42.s) |
+| main 68000 | COM_54.P +0x1B36 | 54 | [wait_script_input_or_timeout_com42](src/shared/wait_script_input_or_timeout_com42.s) |
+| main 68000 | COM_74.P +0x1B36 | 54 | [wait_script_input_or_timeout_com42](src/shared/wait_script_input_or_timeout_com42.s) |
+| main 68000 | COM_42.P +0x1F2A | 26 | [wait_script_completion_flag_com42](src/shared/wait_script_completion_flag_com42.s) |
+| main 68000 | COM_43.P +0x1F2A | 26 | [wait_script_completion_flag_com42](src/shared/wait_script_completion_flag_com42.s) |
+| main 68000 | COM_44.P +0x1F2A | 26 | [wait_script_completion_flag_com42](src/shared/wait_script_completion_flag_com42.s) |
+| main 68000 | COM_53.P +0x1F2A | 26 | [wait_script_completion_flag_com42](src/shared/wait_script_completion_flag_com42.s) |
+| main 68000 | COM_54.P +0x1F2A | 26 | [wait_script_completion_flag_com42](src/shared/wait_script_completion_flag_com42.s) |
+| main 68000 | COM_74.P +0x1F2A | 26 | [wait_script_completion_flag_com42](src/shared/wait_script_completion_flag_com42.s) |
+| main 68000 | COM_23.P +0x1AEA | 26 | [wait_script_selected_input_com23](src/shared/wait_script_selected_input_com23.s) |
+| main 68000 | COM_24.P +0x1AEA | 26 | [wait_script_selected_input_com23](src/shared/wait_script_selected_input_com23.s) |
+| main 68000 | COM_23.P +0x1B3A | 54 | [wait_script_input_or_timeout_com23](src/shared/wait_script_input_or_timeout_com23.s) |
+| main 68000 | COM_24.P +0x1B3A | 54 | [wait_script_input_or_timeout_com23](src/shared/wait_script_input_or_timeout_com23.s) |
+| main 68000 | COM_23.P +0x1F9E | 26 | [wait_script_completion_flag_com23](src/shared/wait_script_completion_flag_com23.s) |
+| main 68000 | COM_24.P +0x1F9E | 26 | [wait_script_completion_flag_com23](src/shared/wait_script_completion_flag_com23.s) |
 | main 68000 | COM_10.P +0x1820 | 26 | [wait_script_selected_input_com10](src/shared/wait_script_selected_input_com10.s) |
 | main 68000 | COM_11.P +0x1820 | 26 | [wait_script_selected_input_com10](src/shared/wait_script_selected_input_com10.s) |
 | main 68000 | COM_12.P +0x1820 | 26 | [wait_script_selected_input_com10](src/shared/wait_script_selected_input_com10.s) |

@@ -2936,3 +2936,15 @@ The 2 named routines cover 60 callback spans and 1560 bytes. Each copy has hash-
 
 - wait_script_selected_input_com10: COM_10.P +0x1820; 26 bytes in 30 copies. Source [assembly](../src/shared/wait_script_selected_input_com10.s); canonical SHA-256 d0b85ab765f9e54866ade712388e1413cc4e4137a5bc45dcfb8223e011292175.
 - wait_script_input_idle_com10: COM_10.P +0x18C6; 26 bytes in 30 copies. Source [assembly](../src/shared/wait_script_input_idle_com10.s); canonical SHA-256 3f3cf51cb2d1aa5a64e67151ddb0cb8b569e53d6aa7afc95fb0fbb85aea33c64.
+
+
+## Track C2 script callback cycle 22 - 2026-12-11
+
+The 6 named routines cover 24 callback spans and 848 bytes. Each copy has hash-bound callback registration and a complete decoded CFG. The 46-image audit found no protected vendor hit, manifest overlap or unclassified direct-call encoding in an unknown region. Script-selected input and completion producers use the same record and stream paths as the previously matched COM_10 callbacks. Protected helpers and data remain separate. Pinned vasm matched every source. The static ISO gate passed. All six gates and 227 tests passed. The new callbacks were not individually runtime-traced.
+
+- `wait_script_selected_input_com42`: COM_42.P [0x1AE6,0x1B00), 26 bytes in 6 copies; SHA-256 `6cd04dcead780c61320679de7c7cc778f0af77f132b4dec005e7397853bec8a7`. Source [assembly](../src/shared/wait_script_selected_input_com42.s).
+- `wait_script_input_or_timeout_com42`: COM_42.P [0x1B36,0x1B6C), 54 bytes in 6 copies; SHA-256 `5535628414672355398c98b94dad33080e59968b0b5123bbbd80572a03d8233e`. Source [assembly](../src/shared/wait_script_input_or_timeout_com42.s).
+- `wait_script_completion_flag_com42`: COM_42.P [0x1F2A,0x1F44), 26 bytes in 6 copies; SHA-256 `8d0ccb1329c9617d6c254f60ff404f2ef11d490ee1594893366a913b39576812`. Source [assembly](../src/shared/wait_script_completion_flag_com42.s).
+- `wait_script_selected_input_com23`: COM_23.P [0x1AEA,0x1B04), 26 bytes in 2 copies; SHA-256 `c2143551c8f69c7973c90d2c8aff3efee92571ba0696f8583ef08fca281e324a`. Source [assembly](../src/shared/wait_script_selected_input_com23.s).
+- `wait_script_input_or_timeout_com23`: COM_23.P [0x1B3A,0x1B70), 54 bytes in 2 copies; SHA-256 `bc6868a58fcced52cd543282b6f4d22619f32bad165d51a3ca14c3974572ddaf`. Source [assembly](../src/shared/wait_script_input_or_timeout_com23.s).
+- `wait_script_completion_flag_com23`: COM_23.P [0x1F9E,0x1FB8), 26 bytes in 2 copies; SHA-256 `654ee3da8d2ad053b7c10e5bf26df1f8a513fb1024dbbd11e1924dc286c82ea4`. Source [assembly](../src/shared/wait_script_completion_flag_com23.s).
