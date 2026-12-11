@@ -9,6 +9,7 @@ import hashlib
 import json
 import sys
 from pathlib import Path
+from wordram_trace import decode_events
 
 run = Path(sys.argv[1]).resolve()
 cue = Path(sys.argv[2]).resolve()
@@ -39,6 +40,12 @@ INPUT = c.CFUNCTYPE(c.c_int16, c.c_uint, c.c_uint, c.c_uint, c.c_uint)
 class Info(c.Structure):
     _fields_ = [('path', c.c_char_p), ('data', c.c_void_p),
                 ('size', c.c_size_t), ('meta', c.c_char_p)]
+
+
+class TraceEvent(c.Structure):
+    _fields_ = [(name, c.c_uint32) for name in
+                ('kind', 'frame', 'sequence', 'cpu', 'address', 'value', 'width',
+                 'main_exec_pc', 'sub_exec_pc')] + [('state', c.c_uint32 * 45)]
 
 
 @ENV
@@ -105,6 +112,20 @@ tracker.sub_hit.restype = c.c_uint
 tracker.sub_total.restype = c.c_uint
 core.set_cpu_hook.argtypes = [c.c_void_p]
 core.set_cpu_hook(c.cast(tracker.hook, c.c_void_p))
+tracker.wordram_trace_init.argtypes = [c.c_void_p, c.c_void_p, c.c_void_p]
+tracker.wordram_trace_init(c.cast(core.wordram_trace_snapshot, c.c_void_p),
+                          c.cast(core.wordram_trace_mode, c.c_void_p),
+                          c.cast(core.wordram_trace_copy_main, c.c_void_p))
+tracker.wordram_trace_frame.argtypes = [c.c_uint]
+tracker.wordram_trace_events.restype = c.POINTER(TraceEvent)
+tracker.wordram_trace_count.restype = c.c_uint
+tracker.wordram_trace_dropped.restype = c.c_uint
+tracker.wordram_trace_request_seen.restype = c.c_uint
+tracker.wordram_trace_header_seen.restype = c.c_uint
+tracker.wordram_trace_point_hits.argtypes = [c.c_uint]
+tracker.wordram_trace_point_hits.restype = c.c_uint
+tracker.wordram_trace_header_ram.restype = c.c_void_p
+tracker.wordram_trace_header_size.restype = c.c_uint
 core.copy_sub_prg_ram.argtypes = [c.c_void_p, c.c_uint]
 core.copy_sub_prg_ram.restype = None
 core.retro_get_memory_data.argtypes = [c.c_uint]
@@ -124,7 +145,8 @@ if not main_ram or core.retro_get_memory_size(2) != 65536:
 
 repo = Path(__file__).resolve().parents[1]
 overlay_hashes = {}
-for entry in json.loads((repo / 'reference/inventory.json').read_text())['files']:
+inventory = json.loads((repo / 'reference/inventory.json').read_text())['files']
+for entry in inventory:
     if entry['length'] == 48384:
         data = (repo / 'extracted/full/files' / entry['filename']).read_bytes()
         overlay_hashes[hashlib.sha256(data).hexdigest()] = entry['filename']
@@ -145,6 +167,7 @@ last_frame = 0
 
 try:
     for frame in range(max_frames):
+        tracker.wordram_trace_frame(frame)
         core.retro_run()
         last_frame = frame
         if frame in sample_frames:
@@ -174,13 +197,36 @@ try:
             core.copy_sub_prg_ram(buffer, 0x80000)
             module_subram = buffer.raw
             (out / 'subram-module.bin').write_bytes(module_subram)
-        if all(hit_frames[i] is not None for i in (5, 6, 7)):
+        if (all(hit_frames[i] is not None for i in (5, 6, 7)) and
+                tracker.wordram_trace_request_seen() and tracker.wordram_trace_header_seen()):
             break
 finally:
     try:
         core.retro_unload_game()
     finally:
         core.retro_deinit()
+
+raw_events = tracker.wordram_trace_events()
+events = []
+for index in range(int(tracker.wordram_trace_count())):
+    event = raw_events[index]
+    events.append({name: int(getattr(event, name)) for name in
+                   ('kind', 'frame', 'sequence', 'cpu', 'address', 'value', 'width',
+                    'main_exec_pc', 'sub_exec_pc')} | {'state': list(event.state)})
+header_size = int(tracker.wordram_trace_header_size())
+header_raw = c.string_at(tracker.wordram_trace_header_ram(), header_size) if header_size else b''
+wordram = decode_events(events, inventory, header_raw, int(tracker.wordram_trace_dropped()))
+event_path = out / 'wordram-events.json'
+event_data = (json.dumps(wordram.pop('events'), separators=(',', ':')) + '\n').encode()
+event_path.write_bytes(event_data)
+if header_raw:
+    (out / 'wordram-header-mainram.bin').write_bytes(header_raw)
+wordram.update(events_file=event_path.name, events_sha256=hashlib.sha256(event_data).hexdigest(),
+               event_count=len(events), request_seen=bool(tracker.wordram_trace_request_seen()),
+               header_seen=bool(tracker.wordram_trace_header_seen()),
+               watched_point_counts={key: int(tracker.wordram_trace_point_hits(i))
+                                     for i, key in enumerate(('010124', '0102a8', '006072'))},
+               watched_addresses=sorted({event['address'] for event in events if event['kind'] in (2, 5, 6)}))
 
 report = {
     'entry_frame': entry_frame,
@@ -197,6 +243,7 @@ report = {
     'overlay_events': overlay_events,
     'samples': samples,
     'sub_total': int(tracker.sub_total()),
+    'wordram_trace': wordram,
 }
 (out / 'trace.json').write_text(json.dumps(report, indent=2, sort_keys=True) + '\n')
 if module_subram is None:

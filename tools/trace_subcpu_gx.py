@@ -33,6 +33,8 @@ STATIC_RECEIPT = DISC / 'gate_receipt.json'
 EVIDENCE = ROOT / 'build/runtime/subcpu-trace'
 RUNNER = ROOT / 'tools/gx_subcpu_trace_runner.py'
 HOOK_SOURCE = ROOT / 'tools/gx_subcpu_trace_hook.c'
+WORDRAM_CORE_SOURCE = ROOT / 'tools/gx_wordram_trace_core.c'
+WORDRAM_REPORT_SOURCE = ROOT / 'tools/wordram_trace.py'
 
 
 def digest(path: Path) -> str:
@@ -113,7 +115,7 @@ def run_trace(max_frames: int) -> dict:
                  b'extern void (*cpu_hook)(hook_type_t type, int width, unsigned int address, unsigned int value);')
     replace_once(source / 'core/debug/cpuhook.h',
                  b'  HOOK_VDP_REG  = (1 << 12),\n  HOOK_M68K_REG = (1 << 13),\n',
-                 b'  HOOK_VDP_REG  = (1 << 12),\n  HOOK_M68K_REG = (1 << 13),\n\n  // SUB 68K execution\n  HOOK_M68K_SUB_E = (1 << 14),\n')
+                 b'  HOOK_VDP_REG  = (1 << 12),\n  HOOK_M68K_REG = (1 << 13),\n\n  // Diagnostic Sub execution, Sub writes, and CDC Word-RAM writes.\n  HOOK_M68K_SUB_E = (1 << 14),\n  HOOK_M68K_SUB_W = (1 << 15),\n  HOOK_WORDRAM_DMA = (1 << 16),\n')
     replace_once(source / 'core/debug/cpuhook.c',
                  b'void set_cpu_hook(',
                  b'__declspec(dllexport) void set_cpu_hook(')
@@ -122,17 +124,34 @@ def run_trace(max_frames: int) -> dict:
                  b'    /* Save current instruction PC */\n    s68k.prev_pc = REG_PC;\n\n#ifdef HOOK_CPU\n    /* Trigger Sub-CPU execution hook before decode. */\n    if (UNLIKELY(cpu_hook))\n      cpu_hook(HOOK_M68K_SUB_E, 0, REG_PC, 0);\n#endif\n\n    /* Decode next instruction */')
     replace_once(source / 'core/m68k/s68kcpu.c',
                  b'm68ki_cpu_core s68k;\n',
-                 b'm68ki_cpu_core s68k;\n\n/* Diagnostic export: copy the Sub-CPU Program-RAM banks. */\n__declspec(dllexport) void copy_sub_prg_ram(unsigned char *dst, unsigned int length)\n{\n  unsigned int i;\n\n  if (!dst)\n    return;\n\n  for (i = 0; i < length; i++)\n    dst[i] = s68k.memory_map[i >> 16].base[i & 0xffff];\n}\n')
+                 b'm68ki_cpu_core s68k;\n\n#include "gx_wordram_trace_core.inc"\n\n/* Diagnostic export: copy the Sub-CPU Program-RAM banks. */\n__declspec(dllexport) void copy_sub_prg_ram(unsigned char *dst, unsigned int length)\n{\n  unsigned int i;\n\n  if (!dst)\n    return;\n\n  for (i = 0; i < length; i++)\n    dst[i] = s68k.memory_map[i >> 16].base[i & 0xffff];\n}\n')
+    shutil.copyfile(WORDRAM_CORE_SOURCE, source / 'core/m68k/gx_wordram_trace_core.inc')
+    # The shared CPU header otherwise uses the Main hook ID for both CPUs.
+    cpu_header = source / 'core/m68k/m68kcpu.h'
+    for width in (1, 2, 4):
+        old = f'cpu_hook(HOOK_M68K_W, {width}, address, value);'.encode()
+        new = (f'cpu_hook((&m68ki_cpu == &s68k) ? HOOK_M68K_SUB_W : HOOK_M68K_W, '
+               f'{width}, address, value);').encode()
+        replace_once(cpu_header, old, new)
+    # CDC DMA writes do not pass through either CPU's memory hooks.
+    gfx = source / 'core/cd_hw/gfx.c'
+    for bank in (0, 1, 2):
+        target = 'scd.word_ram_2M' if bank == 2 else f'scd.word_ram[{bank}]'
+        old = f'    *(uint16 *)({target} + dst_index) = data ;'.encode()
+        new = (old + b'\n#ifdef HOOK_CPU\n'
+               + f'    if (cpu_hook) cpu_hook(HOOK_WORDRAM_DMA, {bank}, dst_index, data);'.encode()
+               + b'\n#endif')
+        replace_once(gfx, old, new)
     replace_once(source / 'libretro/link.T',
                  b'global: retro_*;',
-                 b'global: retro_*; set_cpu_hook; copy_sub_prg_ram;')
+                 b'global: retro_*; set_cpu_hook; copy_sub_prg_ram; wordram_trace_mode; wordram_trace_snapshot; wordram_trace_copy_main;')
 
     env = os.environ.copy()
     toolroot = ROOT / lock['toolchain_root']
     env['PATH'] = str(toolroot / 'bin') + os.pathsep + env.get('PATH', '')
     build = subprocess.run([str(toolroot / 'bin/mingw32-make.exe'), '-f', 'Makefile.libretro',
                             'platform=win', 'HOOK_CPU=1', 'HAVE_CHD=0', 'GIT_VERSION=2499cd3', '-j4'],
-                           cwd=source, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=240)
+                            cwd=source, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=600)
     (run / 'build.log').write_bytes(build.stdout)
     if build.returncode:
         raise ValueError(f'GX core build failed; see {run / "build.log"}')
@@ -146,11 +165,26 @@ def run_trace(max_frames: int) -> dict:
 
     runner = subprocess.run([sys.executable, str(RUNNER), str(run), str(cue), str(core),
                              str(hook), str(bios), str(run), str(max_frames)],
-                            capture_output=True, timeout=240)
+                            capture_output=True, timeout=1200)
     (run / 'runner.log').write_bytes(runner.stdout + runner.stderr)
     if runner.returncode:
         raise ValueError(f'GX Sub-CPU runner failed; see {run / "runner.log"}')
     trace = json.loads((run / 'trace.json').read_text(encoding='utf-8'))
+    wordram = trace['wordram_trace']
+    if wordram['events_file'] != 'wordram-events.json' or digest(run / wordram['events_file']) != wordram['events_sha256']:
+        raise ValueError('Word-RAM event evidence hash mismatch')
+    if wordram['selected_file']:
+        selected = wordram['selected_file']
+        inventory = json.loads(INVENTORY.read_text(encoding='utf-8'))
+        entry = next(item for item in inventory['files'] if item['filename'] == selected['name'])
+        iso = DISC / next(item['name'] for item in manifest['files'] if item['role'] == 'track_1_data')
+        with iso.open('rb') as stream:
+            stream.seek(entry['lba'] * manifest['disc']['sector_size'])
+            observed_file = stream.read(entry['length'])
+        actual_file_hash = hashlib.sha256(observed_file).hexdigest()
+        if len(observed_file) != entry['length'] or actual_file_hash != selected['sha256']:
+            raise ValueError('requested COM file differs from its inventory hash')
+        selected['canonical_iso_sha256'] = actual_file_hash
     module = (run / 'subram-module.bin').read_bytes()
     if len(module) != 0x80000:
         raise ValueError('Sub Program-RAM capture is truncated')
@@ -211,6 +245,9 @@ def run_trace(max_frames: int) -> dict:
         'bios_sha256': digest(bios),
         'runner_sha256': digest(RUNNER),
         'hook_source_sha256': digest(HOOK_SOURCE),
+        'wordram_core_source_sha256': digest(WORDRAM_CORE_SOURCE),
+        'wordram_report_source_sha256': digest(WORDRAM_REPORT_SOURCE),
+        'wordram_trace': trace['wordram_trace'],
         'tool_sha256': digest(Path(__file__)),
         'static_gate_receipt_sha256': digest(STATIC_RECEIPT),
         'static_gate_assembly_units': json.loads(STATIC_RECEIPT.read_text(encoding='utf-8')).get('assembly_units', []),
@@ -219,8 +256,9 @@ def run_trace(max_frames: int) -> dict:
             'The bounded normal-input run reaches $010000, $010314 and $0112D2. '
             'The $0113A6 tile expander is only called from the record expander cold '
             'path at $01138A; that path is not reached by the fixed schedule and '
-            'remains runtime-unobserved. Static exactness for the $13A6 unit is '
-            'unchanged.'
+            'remains runtime-unobserved. Word-RAM events are bounded and may be '
+            'unobserved; unresolved mappings and dropped events are reported. '
+            'Static exactness for the $13A6 unit is unchanged.'
         ),
     }
     (run / 'receipt.json').write_text(json.dumps(receipt, indent=2, sort_keys=True) + '\n')
