@@ -2948,3 +2948,18 @@ The 6 named routines cover 24 callback spans and 848 bytes. Each copy has hash-b
 - `wait_script_selected_input_com23`: COM_23.P [0x1AEA,0x1B04), 26 bytes in 2 copies; SHA-256 `c2143551c8f69c7973c90d2c8aff3efee92571ba0696f8583ef08fca281e324a`. Source [assembly](../src/shared/wait_script_selected_input_com23.s).
 - `wait_script_input_or_timeout_com23`: COM_23.P [0x1B3A,0x1B70), 54 bytes in 2 copies; SHA-256 `bc6868a58fcced52cd543282b6f4d22619f32bad165d51a3ca14c3974572ddaf`. Source [assembly](../src/shared/wait_script_input_or_timeout_com23.s).
 - `wait_script_completion_flag_com23`: COM_23.P [0x1F9E,0x1FB8), 26 bytes in 2 copies; SHA-256 `654ee3da8d2ad053b7c10e5bf26df1f8a513fb1024dbbd11e1924dc286c82ea4`. Source [assembly](../src/shared/wait_script_completion_flag_com23.s).
+
+
+## Track C2 record callback cycle 23 - 2026-12-11
+
+The 9 routines add 9 spans and 628 bytes. Each copy has hash-bound callback registration and a complete decoded CFG. The 46-image audit found no protected vendor hit, manifest overlap or unclassified direct-call encoding in an unknown region. Matched producer routines and the matched COM_10 grid-record callback support the game-specific record paths. Referenced helpers and tables remain separate. Pinned vasm matched every source. The static ISO gate passed. All six gates and 227 tests passed. The new callbacks were not individually runtime-traced.
+
+- `srun_a_update_state_object_acb0`: SRUN_A.P [0xACB0,0xACF4), 68 bytes; SHA-256 `a6b82e8a714bb8933862c57a7eb473fdf508667ace19e075bd022fc6fe7eb16b`. Source [assembly](../src/units/srun_a_update_state_object_acb0.asm).
+- `srun_a_advance_script_record_601a`: SRUN_A.P [0x601A,0x607E), 100 bytes; SHA-256 `b88c090bf2d97b6ff60420c1f1ab77421c023da90d3bd47c39ebf9cec1ecdd23`. Source [assembly](../src/units/srun_a_advance_script_record_601a.asm).
+- `srun_m_advance_table_record_4ce6`: SRUN_M.PRG [0x4CE6,0x4D24), 62 bytes; SHA-256 `ee4c9276f60fe2132c295b2e6edd71f730c025d9817653b05f46098d6fc4cad0`. Source [assembly](../src/units/srun_m_advance_table_record_4ce6.asm).
+- `com_50_process_grid_record_update_2bf0`: COM_50.P [0x2BF0,0x2C3A), 74 bytes; SHA-256 `397f1c0ebf0e4f44fa369edcb42913b263fb7de064cbeea683f26578033111cd`. Source [assembly](../src/units/com_50_process_grid_record_update_2bf0.asm).
+- `srun_a_process_grid_record_update_2f84`: SRUN_A.P [0x2F84,0x2FCE), 74 bytes; SHA-256 `21640680e2101ac895635a603fc39c8d2a678471b6f01f97add967beae5de104`. Source [assembly](../src/units/srun_a_process_grid_record_update_2f84.asm).
+- `srun_m_process_grid_record_update_32f2`: SRUN_M.PRG [0x32F2,0x333C), 74 bytes; SHA-256 `2e1000ea8246faf3165fbc96d31df9fba17fc42c085560962701ca463f70c1f1`. Source [assembly](../src/units/srun_m_process_grid_record_update_32f2.asm).
+- `srun_a_process_script_record_6104`: SRUN_A.P [0x6104,0x6156), 82 bytes; SHA-256 `f9daa40a7d0bfc9c9f9cf97dcfccfcb6c1af44726f69ee92a453414da2e31bea`. Source [assembly](../src/units/srun_a_process_script_record_6104.asm).
+- `srun_a_update_script_record_5f8e`: SRUN_A.P [0x5F8E,0x5FCE), 64 bytes; SHA-256 `89c031e6a0f800efb190a4ade57488fceefb530d0904e19fe29b148725ef2a5a`. Source [assembly](../src/units/srun_a_update_script_record_5f8e.asm).
+- `srun_a_update_record_callback_51b6`: SRUN_A.P [0x51B6,0x51D4), 30 bytes; SHA-256 `5c3e7af9f9ef353c78a80f947247492882b84f30e181544b807d8275f085c0de`. Source [assembly](../src/units/srun_a_update_record_callback_51b6.asm).

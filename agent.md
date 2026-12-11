@@ -8,18 +8,27 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-Track C2 cycle 22 added 6 script input and completion callbacks, 24 spans and 848 bytes. The pilot and 8369 assembly units cover 8370 spans and 693106 bytes from 1497 sources.
+Track C2 cycle 23 added 9 record callbacks, 9 spans and 628 bytes. The pilot and 8378 assembly units cover 8379 spans and 693734 bytes from 1506 sources.
 
-Strict mapped game code is 693096 / 1603072 bytes (43.24%). Cataloged-body overlap is 583568 / 1355508 (43.05%). Unique source coverage is 156578 / 328340 (47.69%).
+Strict mapped game code is 693724 / 1603072 bytes (43.27%). Cataloged-body overlap is 583568 / 1355508 (43.05%). Unique source coverage is 157206 / 328340 (47.88%).
 
-The full queue has 14308 entries and 9818 closed identities, with no active claims. It includes 317 Track C2 callback candidates. Ownership remains open.
+The full queue has 14299 entries and 9827 closed identities, with no active claims. It includes 308 Track C2 callback candidates. Ownership remains open.
 
-The normal-input trace sampled COM_11.P at frame 128580 with no dropped events. The file request, header bytes and physical bank writes remain unproved. The static ISO matches. All six gates and 227 tests passed.
+The normal-input trace sampled COM_11.P at frame 128580 with no dropped events. A later checkpoint header matches BTL_11.D; the request and physical bank writes remain unproved. The static ISO matches. All six gates and 227 tests passed.
 
 ## Verified functions since the pilot
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | SRUN_A.P +0xACB0 | 68 | [srun_a_update_state_object_acb0](src/units/srun_a_update_state_object_acb0.asm) |
+| main 68000 | SRUN_A.P +0x601A | 100 | [srun_a_advance_script_record_601a](src/units/srun_a_advance_script_record_601a.asm) |
+| main 68000 | SRUN_M.PRG +0x4CE6 | 62 | [srun_m_advance_table_record_4ce6](src/units/srun_m_advance_table_record_4ce6.asm) |
+| main 68000 | COM_50.P +0x2BF0 | 74 | [com_50_process_grid_record_update_2bf0](src/units/com_50_process_grid_record_update_2bf0.asm) |
+| main 68000 | SRUN_A.P +0x2F84 | 74 | [srun_a_process_grid_record_update_2f84](src/units/srun_a_process_grid_record_update_2f84.asm) |
+| main 68000 | SRUN_M.PRG +0x32F2 | 74 | [srun_m_process_grid_record_update_32f2](src/units/srun_m_process_grid_record_update_32f2.asm) |
+| main 68000 | SRUN_A.P +0x6104 | 82 | [srun_a_process_script_record_6104](src/units/srun_a_process_script_record_6104.asm) |
+| main 68000 | SRUN_A.P +0x5F8E | 64 | [srun_a_update_script_record_5f8e](src/units/srun_a_update_script_record_5f8e.asm) |
+| main 68000 | SRUN_A.P +0x51B6 | 30 | [srun_a_update_record_callback_51b6](src/units/srun_a_update_record_callback_51b6.asm) |
 | main 68000 | COM_42.P +0x1AE6 | 26 | [wait_script_selected_input_com42](src/shared/wait_script_selected_input_com42.s) |
 | main 68000 | COM_43.P +0x1AE6 | 26 | [wait_script_selected_input_com42](src/shared/wait_script_selected_input_com42.s) |
 | main 68000 | COM_44.P +0x1AE6 | 26 | [wait_script_selected_input_com42](src/shared/wait_script_selected_input_com42.s) |
