@@ -1,12 +1,12 @@
-# Handoff — 2026-12-10
+# Handoff — 2026-12-11
 
 The pilot and 7423 assembly units cover 7424 spans and 579680 bytes from 1347 sources. The Track E tooling change added no assembly spans. Use this checkout and local reference paths. Never modify external files. Preserve both vendor modules and all listed protected families.
 
 Strict mapped game code is 579566 / 1603072 bytes (36.15%). Cataloged-body overlap is 576870 / 1355508 (42.56%). Unique source coverage is 139308 / 328340 (42.43%).
 
-The full queue has 14075 entries and 8872 closed identities, with no active claims. Track D provenance remains open.
+The full queue has 15255 entries and 8872 closed identities, with no active claims. Track C2 adds 1180 callback identities in 237 distinct bodies. These include 1178 contiguous and two disjoint bodies; 10 are multi-entry. Their ranges cover 146236 distinct image bytes. Check ownership and all holds before enrollment.
 
-All six gates and 221 tests passed. Static ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt SHA-256 `dd71777efe64ac29f64801fd531b986c80a38646c535d49f902a188d7835a8a8`. Doctor reports missing pinned Git Perl and a Python version warning.
+All six gates and 227 tests passed. Static ISO SHA-256 `ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2`; receipt SHA-256 `dd71777efe64ac29f64801fd531b986c80a38646c535d49f902a188d7835a8a8`. Doctor reports missing pinned Git Perl and a Python version warning.
 
 ## Track F storage and dispatch
 
@@ -24,6 +24,7 @@ The local ignored receipt is `build/runtime/subcpu-trace/run-7mlud17p/receipt.js
 
 ## Next priorities
 
-1. Reach an actual COM request with normal inputs, then inspect the file-hash-bound trace and physical-bank writes through its header copy.
-2. Bind the loaded script bytes to their disc source and cursor producer before promoting any Track F edge.
-3. Preserve the four-word RAM-record test until the 32 unmapped possible direct-call sites in eight copies are classified.
+1. Review eligible Track C2 callbacks and match only those with established game ownership.
+2. Reach an actual COM request with normal inputs, then inspect the file-hash-bound trace and physical-bank writes through its header copy.
+3. Bind the loaded script bytes to their disc source and cursor producer before promoting any Track F edge.
+4. Preserve the four-word RAM-record test until the 32 unmapped possible direct-call sites in eight copies are classified.

@@ -139,7 +139,7 @@ def candidate_inventory() -> list[dict]:
         if "track_d" in item and item["track_d"].get("eligibility") != "PROVENANCE_REVIEW_REQUIRED": continue
         if item["kind"] not in {
             "direct_call_target", "indirect_table_target", "indexed_dispatch_target",
-            "unclaimed_code_gap", "post_copy_entry", "entry_root", "ghidra_function",
+            "unclaimed_code_gap", "post_copy_entry", "entry_root", "ghidra_function", "track_c2_callback",
         }: continue
         output.append(item)
     roots = [item for item in output if item["kind"] == "entry_root"]
@@ -286,7 +286,7 @@ def _candidate_outcome(item: dict, outcomes) -> str | None:
     start = int(item["offset"], 16)
     length = item.get("candidate_length")
     end = start + int(length) if length is not None else None
-    ranges = [(part["start"], part["end_exclusive"]) for part in item.get("track_d", {}).get("ranges", [])]
+    ranges = [(part["start"], part["end_exclusive"]) for part in (item.get("track_d") or item.get("track_c2") or {}).get("ranges", [])]
     matches = []
     for file_name, prior_start, prior_end, at, order, result in outcomes:
         if file_name != name:
@@ -316,6 +316,29 @@ def next_item(state: dict) -> dict:
 
 def command_next(args):
     state=load_state(); item=next_item(state); out={"function_id":fid(item),"candidate":item,"parks":historical_parks(fid(item)),"ladder":ladder(historical_parks(fid(item)))}; print(json.dumps(out,indent=2,sort_keys=True))
+
+def validate_track_c2_claim(item, target_hash):
+    """Revalidate map, image, exact ranges, and manifest before a claim."""
+    from .build_function_queue import TrackC2Image, _check_code_map_bindings, sha
+    map_path = ROOT / "reference/code_map.json"
+    raw = map_path.read_bytes()
+    metadata = dict(item.get("track_c2", {}))
+    if metadata.pop("code_map_sha256", None) != sha(raw):
+        raise ValueError("stale Track C2 code-map SHA-256")
+    code_map = json.loads(raw)
+    _check_code_map_bindings(ROOT, code_map)
+    name = item["file"]
+    image = next((row for row in code_map["images"] if row["file"] == name), None)
+    catalog = json.loads((ROOT / "reference/ghidra_function_discovery.json").read_text(encoding="utf-8"))
+    record = next((row for row in catalog["files"] if row["file"] == name), None)
+    if image is None or record is None:
+        raise ValueError("Track C2 image or catalog is missing")
+    blob = (ROOT / "extracted/full/files" / name).read_bytes()
+    manifest = json.loads((ROOT / "reference/manifest.json").read_text(encoding="utf-8"))
+    actual = TrackC2Image(image, blob, record, manifest).body(integer(item["offset"]))
+    if actual != metadata or target_hash != actual["sha256"]:
+        raise ValueError("Track C2 claim does not bind the current callback body")
+
 def claim_transition(args, state, item, journal, ledger_texts=None):
     key=fid(item)
     if key in state["claims"]: raise ValueError(f"already claimed by {state['claims'][key]['owner']}")
@@ -346,6 +369,8 @@ def claim_transition(args, state, item, journal, ledger_texts=None):
     evidence=sha256_argument(args.evidence_digest, "evidence digest")
     receipt=sha256_argument(args.receipt_sha256, "receipt SHA-256")
     target=sha256_argument(args.target_sha256, "canonical target SHA-256")
+    if item.get("kind") == "track_c2_callback":
+        validate_track_c2_claim(item, target)
     ck=digest([key,target,args.hypothesis,args.approach,args.toolchain,evidence])
     if any(e.get("attempt_id") == args.attempt_id for e in journal):
         raise ValueError("duplicate attempt_id")

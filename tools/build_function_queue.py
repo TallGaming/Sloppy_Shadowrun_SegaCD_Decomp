@@ -600,8 +600,281 @@ def build() -> dict:
     from .queue_discovery import augment_to_fixed_point
     result = augment_to_fixed_point(ROOT, result, corpus=blob)
     attach_track_d(result, blob, ROOT)
+    attach_track_c2(result, blob, ROOT)
     return result
 
+
+
+class TrackC2Rejected(ValueError):
+    """A callback cannot be represented as a safe independent queue body."""
+
+
+class TrackC2Image:
+    """Rebuild callback bodies from hash-bound map evidence and canonical bytes.
+
+    A direct branch to a separately established function or callback is a
+    tail exit. Other branch targets stay in the body. An entire disjoint
+    envelope remains reserved, including gaps, as in Track D.
+    """
+
+    def __init__(self, image, blob, catalog_record, manifest):
+        from .function_census import _strict_decoder
+        name = image['file']
+        if name.replace('\\', '/').rsplit('/', 1)[-1].upper() in VENDOR_NAMES:
+            raise ValueError('Track C2 vendor image is protected')
+        if (sha(blob) != image.get('sha256') or catalog_record.get('input_sha256') != image.get('sha256')
+                or int(catalog_record.get('file_length', -1)) != len(blob)):
+            raise ValueError(f'Track C2 image or catalog SHA-256 mismatch: {name}')
+        self.image, self.blob, self.base = image, blob, image['load_base']
+        self.starts = {pc - self.base for pc in image['instruction_starts']}
+        self.entries = {e['file_offset']: e for e in image['entries']}
+        resolution = image.get('record_callback_resolution', {})
+        self.edges = {e['id']: e for e in resolution.get('possible_edges', [])}
+        self.bindings = {b['id']: b for b in resolution.get('bindings', [])}
+        self.functions = {e['file_offset'] for e in image['entries']
+                          if 'function' in e.get('kinds', []) or e.get('record_callback_edge_ids')}
+        self.envelopes = []
+        units = list(manifest.get('assembly_units', []))
+        if manifest.get('pilot'):
+            units.append(manifest['pilot'])
+        for unit in units:
+            if unit.get('file') == name:
+                self.envelopes.append((unit['start'], unit['end_exclusive'], unit.get('id')))
+                self.functions.add(unit.get('primary_entry', unit['start']))
+        self.catalog = bytearray(len(blob))
+        for function in catalog_record.get('functions', []):
+            for part in function.get('body_ranges') or [
+                    {'file_start': function['file_start'], 'file_end': function['file_end']}]:
+                lo, hi = int(part['file_start']), int(part['file_end'])
+                if lo < 0 or hi > len(blob) or lo >= hi:
+                    raise ValueError('invalid Track C2 catalog body')
+                self.catalog[lo:hi] = b'\x01' * (hi - lo)
+        self.kinds = [None] * len(blob)
+        for region in image['regions']:
+            lo, hi = region['start'], region['end']
+            if lo < 0 or hi > len(blob) or lo >= hi or any(x is not None for x in self.kinds[lo:hi]):
+                raise ValueError('invalid Track C2 region partition')
+            self.kinds[lo:hi] = [region['kind']] * (hi - lo)
+        if any(x is None for x in self.kinds):
+            raise ValueError('incomplete Track C2 region partition')
+        self.decoder = _strict_decoder()
+        self.decoded = {}
+        self.checked_bindings = set()
+
+    def _instruction(self, offset):
+        if offset not in self.decoded:
+            window = self.blob[offset:min(offset + 22, len(self.blob))] + bytes(16)
+            self.decoded[offset] = next(self.decoder.disasm(window, self.base + offset, count=1), None)
+        return self.decoded[offset]
+
+    def _check_evidence_bytes(self, offset, encoded):
+        try:
+            raw = bytes.fromhex(encoded)
+        except (TypeError, ValueError) as exc:
+            raise ValueError('invalid Track C2 registration evidence') from exc
+        if type(offset) is not int or not raw or offset < 0 or self.blob[offset:offset + len(raw)] != raw:
+            raise ValueError('Track C2 registration evidence differs from canonical image')
+
+    def body(self, target, *, ignore_unit_id=None):
+        from capstone import m68k_const as m68k
+        from .code_map import RECORD_CALLBACK_LAYOUTS, strict_block
+        from .track_d import _target, inspect_body
+        entry = self.entries.get(target)
+        edge_ids = entry.get('record_callback_edge_ids', []) if entry else []
+        if not edge_ids or target not in self.starts:
+            raise TrackC2Rejected('target lacks mapped callback evidence')
+        evidence_ranges = None
+        for edge_id in edge_ids:
+            edge = self.edges.get(edge_id)
+            binding = self.bindings.get(edge.get('binding_id')) if edge else None
+            if (not edge or not binding or edge.get('target_file_offset') != target
+                    or edge.get('image_sha256') != self.image['sha256']
+                    or binding.get('image_sha256') != self.image['sha256']
+                    or edge.get('status') != 'POSSIBLE_TARGET_CFG_VERIFIED'
+                    or binding.get('status') != 'REGISTRATION_PATHS_VERIFIED'
+                    or not binding.get('primary_verified') or not binding.get('secondary_verified')
+                    or edge.get('helper_file_offset') not in (binding['primary_helper_file_offset'], binding['secondary_helper_file_offset'])
+                    or edge.get('scheduler_call_file_offset') != binding['scheduler_call_file_offset']):
+                raise ValueError('Track C2 callback registration evidence is inconsistent')
+            for offset_key, bytes_key in (('producer_file_offset', 'producer_instruction_bytes'),
+                                          ('call_file_offset', 'call_instruction_bytes')):
+                self._check_evidence_bytes(edge[offset_key], edge[bytes_key])
+                if edge[offset_key] not in self.starts:
+                    raise ValueError('Track C2 registration is not mapped')
+            if binding['id'] not in self.checked_bindings:
+                pool = binding['scheduler_pool_file_offset']
+                layout = next((candidate for candidate in RECORD_CALLBACK_LAYOUTS
+                               if candidate['pool'] == binding.get('pool_address')
+                               and pool + candidate['call_offset'] == binding['scheduler_call_file_offset']
+                               and pool + candidate['primary_offset'] == binding['primary_helper_file_offset']
+                               and pool + candidate['secondary_offset'] == binding['secondary_helper_file_offset']
+                               and candidate['scheduler'].hex() == binding['scheduler_instruction_bytes']
+                               and candidate['primary'].hex() == binding['primary_instruction_bytes']
+                               and candidate['secondary'].hex() == binding['secondary_instruction_bytes']), None)
+                if layout is None:
+                    raise ValueError('Track C2 scheduler or helper layout is not proven')
+                for offset_key, bytes_key in (('scheduler_pool_file_offset', 'scheduler_instruction_bytes'),
+                                              ('primary_helper_file_offset', 'primary_instruction_bytes'),
+                                              ('secondary_helper_file_offset', 'secondary_instruction_bytes')):
+                    start = binding[offset_key]
+                    encoded = binding[bytes_key]
+                    self._check_evidence_bytes(start, encoded)
+                    for insn in strict_block(self.blob, start, start + len(bytes.fromhex(encoded)),
+                                             self.base, self.decoder):
+                        off = insn.address - self.base
+                        if off not in self.starts or any(k != 'code' for k in self.kinds[off:off + insn.size]):
+                            raise ValueError('Track C2 scheduler or helper is not mapped code')
+                self.checked_bindings.add(binding['id'])
+            producer = self._instruction(edge['producer_file_offset'])
+            call = self._instruction(edge['call_file_offset'])
+            if (producer is None or producer.mnemonic != 'lea.l' or producer.size != 6
+                    or producer.operands[0].address_mode != m68k.M68K_AM_ABSOLUTE_DATA_LONG
+                    or producer.op_str.split(',')[-1].strip() != 'a1'
+                    or int(producer.operands[0].imm) - self.base != target
+                    or edge['producer_file_offset'] + producer.size != edge['call_file_offset']
+                    or call is None or call.mnemonic.lower().split('.', 1)[0] not in ('bsr', 'jsr')
+                    or _target(call, self.base) != edge['helper_file_offset']):
+                raise ValueError('Track C2 producer does not register this callback')
+            candidate_ranges = edge.get('cfg_ranges')
+            if not isinstance(candidate_ranges, list) or not candidate_ranges:
+                raise ValueError('Track C2 callback CFG ranges are missing')
+            if evidence_ranges is not None and evidence_ranges != candidate_ranges:
+                raise ValueError('Track C2 callback CFG evidence disagrees')
+            evidence_ranges = candidate_ranges
+        pending, decoded = [target], {}
+        while pending:
+            offset = pending.pop()
+            if offset in decoded:
+                continue
+            if offset < 0 or offset >= len(self.blob) or offset & 1 or offset not in self.starts:
+                raise TrackC2Rejected('control flow is not a mapped instruction boundary')
+            insn = self._instruction(offset)
+            if (insn is None or insn.address != self.base + offset or insn.size <= 0 or insn.size & 1
+                    or insn.mnemonic.lower() in ('dc.w', 'illegal')
+                    or not any(lo <= offset and offset + insn.size <= hi for lo, hi in evidence_ranges)
+                    or any(kind != 'code' for kind in self.kinds[offset:offset + insn.size])):
+                raise TrackC2Rejected('invalid or unmapped callback instruction')
+            decoded[offset] = insn
+            if len(decoded) > 2048:
+                raise TrackC2Rejected('callback exceeds decode limit')
+            mnemonic = insn.mnemonic.lower().split('.', 1)[0]
+            following = offset + insn.size
+            if mnemonic in ('trap', 'trapv', 'stop', 'reset'):
+                raise TrackC2Rejected('unsupported callback control flow')
+            if mnemonic in ('rts', 'rte', 'rtr'):
+                continue
+            dest = _target(insn, self.base)
+            if mnemonic in ('bsr', 'jsr'):
+                if dest is None or dest < 0 or dest >= len(self.blob) or dest & 1:
+                    raise TrackC2Rejected('unresolved callback call')
+                pending.append(following)
+            elif mnemonic in ('bra', 'jmp'):
+                if dest is None:
+                    raise TrackC2Rejected('unresolved callback jump')
+                if dest == target or dest not in self.functions:
+                    pending.append(dest)
+                elif dest not in self.starts or self.kinds[dest] != 'code':
+                    raise TrackC2Rejected('tail exit is not mapped code')
+            else:
+                if insn.operands and insn.operands[-1].type == m68k.M68K_OP_BR_DISP:
+                    if dest is None:
+                        raise TrackC2Rejected('unresolved callback branch')
+                    if dest == target or dest not in self.functions:
+                        pending.append(dest)
+                    elif dest not in self.starts or self.kinds[dest] != 'code':
+                        raise TrackC2Rejected('branch exit is not mapped code')
+                pending.append(following)
+        ranges = []
+        for offset, insn in sorted(decoded.items()):
+            if ranges and ranges[-1][1] == offset:
+                ranges[-1][1] += insn.size
+            else:
+                ranges.append([offset, offset + insn.size])
+        if any(any(self.catalog[lo:hi]) for lo, hi in ranges):
+            raise TrackC2Rejected('callback code overlaps a catalog body')
+        if any(lo < ranges[-1][1] and ranges[0][0] < hi and (ignore_unit_id is None or unit_id != ignore_unit_id)
+               for lo, hi, unit_id in self.envelopes):
+            raise TrackC2Rejected('callback envelope overlaps a manifest unit')
+        entries = sorted({offset for offset in self.entries
+                          if any(lo <= offset < hi for lo, hi in ranges)} | {target})
+        try:
+            cross = inspect_body(self.blob, ranges, entries, self.base, self.starts, code_kinds=self.kinds)
+        except ValueError as exc:
+            raise TrackC2Rejected(str(exc)) from exc
+        pieces = [self.blob[lo:hi] for lo, hi in ranges]
+        return {'status': 'COMPLETE_STATIC_CFG; provenance requires review',
+                'eligibility': 'PROVENANCE_REVIEW_REQUIRED', 'primary_entry': target,
+                'image_sha256': self.image['sha256'], 'callback_edge_ids': sorted(edge_ids),
+                'ranges': [{'start': lo, 'end_exclusive': hi, 'sha256': sha(part)}
+                           for (lo, hi), part in zip(ranges, pieces)],
+                'entries': entries, 'cross_range_edges': cross,
+                'length': sum(map(len, pieces)), 'sha256': sha(b''.join(pieces))}
+
+
+
+def validate_track_c2_unit(unit: dict, context: TrackC2Image) -> dict:
+    """Require the manifest to match current independently proved callback bytes."""
+    evidence = unit.get('track_c2')
+    if not isinstance(evidence, dict) or set(evidence) != {'callback_edge_ids'}:
+        raise ValueError('Track C2 unit requires exact callback edge identities')
+    primary = unit.get('primary_entry')
+    if type(primary) is not int:
+        raise ValueError('Track C2 unit requires a primary entry')
+    body = context.body(primary, ignore_unit_id=unit.get('id'))
+    expected = {'start': body['ranges'][0]['start'],
+                'end_exclusive': body['ranges'][-1]['end_exclusive'],
+                'length': body['length'], 'sha256': body['sha256'],
+                'image_sha256': body['image_sha256'], 'primary_entry': body['primary_entry']}
+    if any(unit.get(key) != value for key, value in expected.items()):
+        raise ValueError('Track C2 unit differs from the proved callback body')
+    if evidence['callback_edge_ids'] != body['callback_edge_ids']:
+        raise ValueError('Track C2 unit differs from callback registration evidence')
+    if len(body['ranges']) > 1 or len(body['entries']) > 1:
+        for key in ('ranges', 'entries', 'cross_range_edges'):
+            if unit.get(key) != body[key]:
+                raise ValueError('Track C2 disjoint or multi-entry evidence differs')
+    elif 'ranges' in unit:
+        raise ValueError('single-entry contiguous Track C2 unit must use a normal span')
+    return body
+
+def attach_track_c2(result: dict, corpus: dict[str, bytes], root: Path) -> None:
+    """Add new callback identities without changing historical queue items."""
+    map_path = root / 'reference' / 'code_map.json'
+    raw_map = map_path.read_bytes()
+    map_sha256 = sha(raw_map)
+    code_map = json.loads(raw_map)
+    _check_code_map_bindings(root, code_map)
+    catalog = json.loads((root / 'reference' / 'ghidra_function_discovery.json').read_text(encoding='utf-8'))
+    manifest = json.loads((root / 'reference' / 'manifest.json').read_text(encoding='utf-8'))
+    by_name = {item['file']: item for item in catalog['files']}
+    present = {(item['file'], int(item['offset'], 16)) for item in result['queue']}
+    added = []
+    for image in code_map['images']:
+        name = image['file']
+        callback_entries = [entry for entry in image.get('entries', []) if entry.get('record_callback_edge_ids')]
+        if not callback_entries:
+            continue
+        if name not in corpus or name not in by_name:
+            raise ValueError(f'Track C2 callback in non-game image: {name}')
+        context = TrackC2Image(image, corpus[name], by_name[name], manifest)
+        for entry in callback_entries:
+            target = entry['file_offset']
+            if (name, target) in present:
+                continue
+            try:
+                body = context.body(target)
+            except TrackC2Rejected:
+                continue
+            body['code_map_sha256'] = map_sha256
+            added.append({'file': name, 'offset': f'0x{target:X}', 'kind': 'track_c2_callback',
+                          'ownership': 'unknown', 'priority': 60,
+                          'first_instruction': context._instruction(target).mnemonic.lower(),
+                          'evidence': ['strict callback registration and CFG; game ownership requires review'],
+                          'track_c2': body})
+            present.add((name, target))
+    result['queue'].extend(added)
+    result['queue'].sort(key=lambda item: (item['priority'], item['file'], int(item['offset'], 16)))
+    result['method'] += '; Track C2 uses hash-bound record-callback evidence with mapped direct tail exits'
 
 def attach_track_d(result: dict, corpus: dict[str, bytes], root: Path) -> None:
     """Add strict map evidence without changing single-range queue identities."""

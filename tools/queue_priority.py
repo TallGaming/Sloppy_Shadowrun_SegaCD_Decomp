@@ -354,6 +354,26 @@ def candidate_slices(items, corpus, spans, root: Path | None = None):
     for item in items:
         file_name = item["file"]
         start = int(item["offset"], 16)
+        if "track_c2" in item:
+            evidence = item["track_c2"]
+            data = corpus[file_name]
+            if (evidence.get("primary_entry") != start or
+                    evidence.get("status") != "COMPLETE_STATIC_CFG; provenance requires review" or
+                    evidence.get("eligibility") != "PROVENANCE_REVIEW_REQUIRED" or
+                    sha256(data) != evidence.get("image_sha256")):
+                raise ValueError("invalid Track C2 queue evidence")
+            ranges = evidence.get("ranges", [])
+            if not ranges or any(part["start"] < 0 or part["end_exclusive"] > len(data)
+                                 or part["start"] >= part["end_exclusive"]
+                                 or sha256(data[part["start"]:part["end_exclusive"]]) != part["sha256"]
+                                 for part in ranges):
+                raise ValueError("invalid Track C2 range hash")
+            body = b"".join(data[part["start"]:part["end_exclusive"]] for part in ranges)
+            if len(body) != evidence["length"] or sha256(body) != evidence["sha256"]:
+                raise ValueError("invalid Track C2 body hash")
+            output.append((item, start, ranges[-1]["end_exclusive"], body,
+                           "track-c2-disjoint" if len(ranges) > 1 else "track-c2-contiguous"))
+            continue
         if "track_d" in item:
             from .track_d import check_hashes
             evidence = item["track_d"]
@@ -488,10 +508,10 @@ def _byte_occurrences(needle: bytes, corpus):
     return count, files
 
 
-def _track_d_occurrences(item, corpus):
+def _track_d_occurrences(item, corpus, evidence_key="track_d"):
     """Count exact code copies with the same relative range layout; ignore gaps."""
     source = corpus[item["file"]]
-    ranges = item["track_d"]["ranges"]
+    ranges = item[evidence_key]["ranges"]
     origin = ranges[0]["start"]
     pieces = [(r["start"] - origin, source[r["start"]:r["end_exclusive"]]) for r in ranges]
     occurrences, files = 0, set()
@@ -586,7 +606,7 @@ def rank_candidates(items, root: Path):
     slices = candidate_slices(items, corpus, spans, root)
     signatures = {
         signature for _, start, _, body, basis in slices
-        if body and not basis.startswith("track-d-") and (signature := instruction_signature(body, start)) is not None
+        if body and not (basis.startswith("track-d-") or basis == "track-c2-disjoint") and (signature := instruction_signature(body, start)) is not None
     }
     token_ids, token_specs, index = _instruction_index(corpus)
     signature_counts = {
@@ -615,13 +635,15 @@ def rank_candidates(items, root: Path):
             continue
         body_hash = sha256(body)
         is_track_d = extent_basis.startswith("track-d-")
+        is_disjoint = is_track_d or extent_basis == "track-c2-disjoint"
+        evidence_key = "track_d" if is_track_d else "track_c2"
         layout = tuple((r["start"] - start, r["end_exclusive"] - r["start"])
-                       for r in item["track_d"]["ranges"]) if is_track_d else None
+                       for r in item[evidence_key]["ranges"]) if is_disjoint else None
         key = (body_hash, layout)
         if key not in byte_counts:
-            byte_counts[key] = _track_d_occurrences(item, corpus) if is_track_d else _byte_occurrences(body, corpus)
+            byte_counts[key] = _track_d_occurrences(item, corpus, evidence_key) if is_disjoint else _byte_occurrences(body, corpus)
         byte_occurrences, byte_files = byte_counts[key]
-        signature = None if is_track_d else instruction_signature(body, start)
+        signature = None if is_disjoint else instruction_signature(body, start)
         signature_occurrences, signature_files, signature_com_files = signature_counts.get(
             signature, (None, None, None)
         )

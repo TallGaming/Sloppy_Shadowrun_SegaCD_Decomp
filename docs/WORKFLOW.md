@@ -45,6 +45,13 @@ All offsets are file-relative and end-exclusive. `length` and `sha256` cover the
 
 Use `org` for the runtime address and `ds.b N` for each N-byte gap. Label all entries and branch targets. For example, the anchor's two gaps each use `ds.b 6`; its `bcc.w` and `bra.w` can target labels after those reservations. The source must contain readable instructions, not binary inclusion or raw data directives. The assembler emits zero placeholders for the gaps. The verifier checks the image and range hashes, all instruction boundaries, the complete CFG and cross-range edges, and every assembled code byte. The patcher checks the placeholders and writes only code ranges. It compares every gap and all other non-target bytes with the original. Vendor images, overlapping envelopes, invalid entries, unresolved edges, and changed gap placeholders fail closed.
 
+
+### Track C2 callback candidates
+
+The queue adds record-callback entries from the strict code map when their code ranges do not overlap a Ghidra body and their full envelopes do not overlap the manifest. A direct branch to a separately mapped function or callback can end the candidate as a tail exit. The queue binds the image hash, code-map hash, registration edges, instruction ranges and range hashes. A claim rechecks that evidence. Unresolved indirect transfers and protected vendor images are rejected. Callback registration establishes a possible target, not game ownership.
+
+For an enrolled Track C2 unit, add `primary_entry`, `image_sha256`, and `track_c2` with the exact `callback_edge_ids` from the queue. Use the normal span format for one contiguous entry. Use the disjoint format above for multiple ranges or entries. The source and static gate recheck the callback proof and all code bytes; disjoint gaps remain unpatched. Review protected families, prior holds, callers and ownership before each enrollment.
+
 ## 4. Reinsertion and exactness
 
 Run `python -m tools.baseline reintegrate` to fresh-build and create the ignored disc set, then `python -m tools.baseline gate --static` to verify component location, all non-target bytes, total length, filesystem geometry, zero tail, companion tracks/CUE, and whole-ISO SHA-256. A static pass is not runtime or milestone completion; plain `gate` also performs a fresh runtime qualification.

@@ -643,7 +643,7 @@ def build(root=ROOT, stage='f'):
                     raise ValueError('maintained unit needs explicit typed spans before mapping: ' + unit['id'])
                 if 'ranges' in unit:
                     unit_ranges = check_track_d_hashes(unit, blob)
-                    if any(not all(covered[lo:hi]) for lo, hi in unit_ranges):
+                    if not unit.get('track_c2') and any(not all(covered[lo:hi]) for lo, hi in unit_ranges):
                         raise ValueError('Track D range is not independently mapped code: ' + unit['id'])
                 else:
                     unit_ranges = [(unit['start'], unit['end_exclusive'])]
@@ -890,14 +890,14 @@ def build(root=ROOT, stage='f'):
                     status='COMPLETE_STATIC_CFG; provenance requires review'))
             by_primary = {body['primary_entry']: body for body in track_d_bodies}
             for unit in manifest['assembly_units']:
-                if unit['file'] != name or 'ranges' not in unit:
+                if unit['file'] != name or 'ranges' not in unit or unit.get('track_c2'):
                     continue
                 body = by_primary.get(unit['primary_entry'])
                 if (body is None or body['ranges'] != unit['ranges'] or body['sha256'] != unit['sha256'] or
                         [entry['offset'] for entry in body['entries']] != unit['entries'] or
                         body['cross_range_edges'] != unit['cross_range_edges']):
                     raise ValueError('Track D manifest disagrees with independently mapped CFG: ' + unit['id'])
-        images.append(dict(file=name, cpu=cpu, load_base=base, sha256=sha(blob), length=len(blob),
+        image = dict(file=name, cpu=cpu, load_base=base, sha256=sha(blob), length=len(blob),
             mapping_evidence=['LAYOUT.md: copy stub to FF0000' if base == 0xff0000 else 'LAYOUT.md: Sub-CPU PRG load at 010000'],
             entries=sorted(entries.values(), key=lambda e: e['pc']), regions=regions,
             catalog_instruction_offsets_reclassified_by_typed_source=conflicts,
@@ -908,7 +908,15 @@ def build(root=ROOT, stage='f'):
             residual_unknown_bytes=kinds.count('unknown'),
             **({'track_d_bodies': track_d_bodies, 'track_d_rejected': dict(sorted(track_d_rejected.items()))} if level >= 4 else {}),
             **({'record_callback_resolution': record_callbacks} if record_callbacks is not None else {}),
-            review_order={'SRUN_X.P': 0, 'SRUN_M.PRG': 1, 'SRUN_A.P': 2, 'SRUN_S.PRG': 3}.get(name, 4)))
+            review_order={'SRUN_X.P': 0, 'SRUN_M.PRG': 1, 'SRUN_A.P': 2, 'SRUN_S.PRG': 3}.get(name, 4))
+        callback_units = [unit for unit in manifest['assembly_units']
+                          if unit['file'] == name and unit.get('track_c2')]
+        if callback_units and level >= 4:
+            from .build_function_queue import TrackC2Image, validate_track_c2_unit
+            callback_context = TrackC2Image(image, blob, record, manifest)
+            for unit in callback_units:
+                validate_track_c2_unit(unit, callback_context)
+        images.append(image)
     baseline.update(exact_distinct_bodies=len(groups), distinct_instruction_keys=len(instruction_keys), distinct_game_images=len(image_groups))
     for key in EXPECTED:
         baseline.setdefault(key, 0)

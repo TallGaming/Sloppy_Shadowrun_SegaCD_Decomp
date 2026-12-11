@@ -208,7 +208,7 @@ def assemble_unit(unit: dict) -> dict:
     source = unit["source_path"]
     text = source.read_text(encoding="utf-8")
     _reject_shortcuts(text, unit["id"])
-    if "ranges" in unit:
+    if "ranges" in unit or unit.get("track_c2"):
         track_d.validate_source(text)
     result = subprocess.run(
         [str(_assembler()), *FLAGS, "-L", str(listing), "-o", str(temporary), str(source)],
@@ -306,6 +306,8 @@ def verify_unit(unit: dict, manifest: dict, iso_path: Path, inventory: dict | No
         raise ValueError(f"{unit['id']}: canonical mismatch at file 0x{unit['start'] + difference:X}, disc 0x{disc_offset + difference:X}: built={actual}, reference={expected}")
     if sha256_bytes(built) != unit["sha256"] or sha256_bytes(canonical) != unit["sha256"]:
         raise ValueError(f"{unit['id']}: manifest SHA-256 does not bind canonical unit bytes")
+    if unit.get("track_c2"):
+        _verify_track_c2_evidence(unit, manifest, iso_path, inventory)
     receipt.update({"status": "SOURCE/ASSEMBLY MATCH VERIFIED; runtime behavior pending", "canonical_disc_offset": f"0x{disc_offset:X}"})
     receipt_path.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
     return receipt
@@ -363,9 +365,58 @@ def _track_d_append_binding(manifest_bytes: bytes, expected: str | None) -> bool
         return False
 
 
+
+@lru_cache(maxsize=4)
+def _cached_c2_json(path: Path, mtime_ns: int, size: int):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _read_c2_json(path: Path):
+    info = path.stat()
+    return _cached_c2_json(path, info.st_mtime_ns, info.st_size)
+
+
+def _verify_track_c2_evidence(unit, manifest, iso_path, inventory):
+    """Rebuild callback evidence from the current map and canonical image."""
+    from .build_function_queue import TrackC2Image, validate_track_c2_unit
+    if inventory is None:
+        inventory = fresh_canonical_inventory(manifest, iso_path)
+    image_info = next(item for item in inventory["files"] if item["filename"] == unit["file"])
+    with iso_path.open("rb") as stream:
+        stream.seek(image_info["offset"])
+        blob = stream.read(image_info["length"])
+    if sha256_bytes(blob) != image_info["sha256"]:
+        raise ValueError(f"{unit['id']}: Track C2 canonical image SHA-256 mismatch")
+    code_map = _read_c2_json(REPO_ROOT / "reference/code_map.json")
+    for relative in ("reference/inventory.json", "reference/ghidra_function_discovery.json",
+                     "reference/function_census.json", "tools/code_map.py", "tools/track_d.py"):
+        if code_map.get("inputs", {}).get(relative) != sha256_file(REPO_ROOT / relative):
+            raise ValueError(f"{unit['id']}: stale Track C2 code-map input: {relative}")
+    manifest_bytes = (REPO_ROOT / "reference/manifest.json").read_bytes()
+    if json.loads(manifest_bytes) != manifest or not _track_d_manifest_binding(manifest_bytes, code_map):
+        raise ValueError(f"{unit['id']}: stale Track C2 manifest binding")
+    image = next((row for row in code_map["images"] if row["file"] == unit["file"]), None)
+    catalog = _read_c2_json(REPO_ROOT / "reference/ghidra_function_discovery.json")
+    record = next((row for row in catalog["files"] if row["file"] == unit["file"]), None)
+    if image is None or record is None:
+        raise ValueError(f"{unit['id']}: Track C2 image evidence is missing")
+    body = validate_track_c2_unit(unit, TrackC2Image(image, blob, record, manifest))
+    return blob, body
+
 def _verify_disjoint_unit(unit, manifest, iso_path, inventory, built, receipt, receipt_path, disc_offset):
     """Bind a disjoint assembly to the image, strict map, edges and code bytes."""
     track_d.validate_placeholder(unit, built)
+    if unit.get("track_c2"):
+        blob, body = _verify_track_c2_evidence(unit, manifest, iso_path, inventory)
+        track_d.validate_payload(unit, built)
+        for part in body["ranges"]:
+            start, end = part["start"], part["end_exclusive"]
+            if built[start - unit["start"]:end - unit["start"]] != blob[start:end]:
+                raise ValueError(f"{unit['id']}: Track C2 canonical range mismatch at 0x{start:X}")
+        receipt.update({"status": "SOURCE/ASSEMBLY MATCH VERIFIED; runtime behavior pending",
+                        "canonical_disc_offset": f"0x{disc_offset:X}", "ranges": unit["ranges"]})
+        receipt_path.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+        return receipt
     if inventory is None:
         inventory = fresh_canonical_inventory(manifest, iso_path)
     image = next(item for item in inventory["files"] if item["filename"] == unit["file"])
