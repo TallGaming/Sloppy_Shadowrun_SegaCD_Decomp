@@ -1,12 +1,12 @@
 # Handoff - 2026-12-12
 
-The pilot and 9217 assembly units cover 9218 spans and 774712 bytes from 1761 sources. Action choice variants added 11 routines, 11 spans and 2684 bytes.
+The pilot and 9235 assembly units cover 9236 spans and 777088 bytes from 1775 sources. Action component sums added 14 routines, 18 spans and 2376 bytes.
 
-Strict mapped game code is 772998 / 1603300 bytes (48.21%). Cataloged-body overlap is 628020 / 1355508 (46.33%). Unique catalog overlap is 161220 / 328340 (49.10%). Unique source length is 194426 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 775374 / 1603300 bytes (48.36%). Cataloged-body overlap is 630396 / 1355508 (46.51%). Unique catalog overlap is 163068 / 328340 (49.66%). Unique source length is 196274 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 13474 entries and 10666 closed identities, with no active claims. It includes 91 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 13456 entries and 10684 closed identities, with no active claims. It includes 91 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
-The pilot and static ISO gates passed. All six gates and 247 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 6dfe33a68b51223bf91c4e8d7fed2734dac8d1179a69afa3222199256d7e34ec. Doctor reports missing pinned Git Perl and a Python version warning.
+The pilot and static ISO gates passed. All six gates and 247 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 ed80ee81ff268ff24f2a09f2d1874777b47fd55c418f857c88b6e9c354a8e58c. Doctor reports missing pinned Git Perl and a Python version warning.
 
 ## Track F storage and dispatch
 
@@ -36,6 +36,6 @@ Both boot replays had zero drops. See `build/runtime/subcpu-trace/run-h_12_lsy/v
 
 ## Next priorities
 
-1. Check the record component sums at +0x5922, +0x5972 and +0x5C26.
+1. Verify the remaining field-table variants.
 2. Verify independent callers for the 29 other +0x8B2E copies.
 3. Preserve the four-word RAM-record test until the 32 unmapped possible direct-call sites in eight copies are classified.
