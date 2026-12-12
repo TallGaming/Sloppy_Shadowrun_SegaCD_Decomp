@@ -1919,7 +1919,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x1726; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: srun-x-p-srun-x-schedule-script-completion-wait-1bf8-1bf8"
           ],
           "file_offset": 7160,
           "in_ghidra": true,
@@ -8651,12 +8652,20 @@
           "start": 6894
         },
         {
-          "end": 7198,
+          "end": 7160,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 6916
+        },
+        {
+          "end": 7198,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: srun-x-p-srun-x-schedule-script-completion-wait-1bf8-1bf8"
+          ],
+          "kind": "code",
+          "start": 7160
         },
         {
           "end": 7224,
@@ -9668,7 +9677,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x1726; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: srun-x-p-srun-x-schedule-script-completion-wait-1bf8-1bf8"
               ],
               "incoming": [],
               "kinds": [
@@ -13243,7 +13253,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: srun-m-prg-srun-m-resume-selection-input-2f9a-2f9a"
           ],
           "file_offset": 12186,
           "in_ghidra": true,
@@ -13290,7 +13300,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [12252, 12286]"
+            "decoded calls at file offsets [12252, 12286]",
+            "byte-exact maintained unit entry: srun-m-prg-srun-m-hide-selection-marker-3060-3060"
           ],
           "file_offset": 12384,
           "in_ghidra": true,
@@ -24594,7 +24605,7 @@
         {
           "end": 12366,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: srun-m-prg-srun-m-resume-selection-input-2f9a-2f9a"
           ],
           "kind": "code",
           "start": 12186
@@ -24610,7 +24621,7 @@
         {
           "end": 12402,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: srun-m-prg-srun-m-hide-selection-marker-3060-3060"
           ],
           "kind": "code",
           "start": 12384
@@ -28812,7 +28823,8 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x1A9A; consumer not implied",
             "decoded calls at file offsets [43302]",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: srun-a-p-srun-a-clear-mode-two-script-flag-21d6-21d6"
           ],
           "file_offset": 8662,
           "in_ghidra": true,
@@ -29765,7 +29777,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: srun-a-p-srun-a-resume-selection-input-2c2c-2c2c"
           ],
           "file_offset": 11308,
           "in_ghidra": true,
@@ -29812,7 +29824,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [11374, 11408]"
+            "decoded calls at file offsets [11374, 11408]",
+            "byte-exact maintained unit entry: srun-a-p-srun-a-hide-selection-marker-2cf2-2cf2"
           ],
           "file_offset": 11506,
           "in_ghidra": true,
@@ -34861,7 +34874,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: srun-a-p-srun-a-resume-selection-input-a73e-a73e"
           ],
           "file_offset": 42814,
           "in_ghidra": true,
@@ -49840,12 +49853,28 @@
           "start": 8220
         },
         {
-          "end": 8678,
+          "end": 8662,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 8246
+        },
+        {
+          "end": 8670,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: srun-a-p-srun-a-clear-mode-two-script-flag-21d6-21d6"
+          ],
+          "kind": "code",
+          "start": 8662
+        },
+        {
+          "end": 8678,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 8670
         },
         {
           "end": 8692,
@@ -49940,7 +49969,7 @@
         {
           "end": 11488,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: srun-a-p-srun-a-resume-selection-input-2c2c-2c2c"
           ],
           "kind": "code",
           "start": 11308
@@ -49956,7 +49985,7 @@
         {
           "end": 11524,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: srun-a-p-srun-a-hide-selection-marker-2cf2-2cf2"
           ],
           "kind": "code",
           "start": 11506
@@ -52308,7 +52337,7 @@
         {
           "end": 42994,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: srun-a-p-srun-a-resume-selection-input-a73e-a73e"
           ],
           "kind": "code",
           "start": 42814
@@ -313508,7 +313537,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-23-p-resume-selection-input-com23-85d0"
           ],
           "file_offset": 34256,
           "in_ghidra": true,
@@ -313541,6 +313570,7 @@
             "decoded branch from other catalog body: [33852, 34080]",
             "decoded calls at file offsets [34344, 34378]",
             "decoded incoming branch(es) [33852, 34080]",
+            "byte-exact maintained unit entry: com-23-p-show-selection-marker-com23-8684",
             "decoded incoming branch from another unit at file+0x843C",
             "decoded incoming branch from another unit at file+0x8520"
           ],
@@ -313559,7 +313589,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [34322, 34356]"
+            "decoded calls at file offsets [34322, 34356]",
+            "byte-exact maintained unit entry: com-23-p-hide-selection-marker-com23-8696"
           ],
           "file_offset": 34454,
           "in_ghidra": true,
@@ -329475,12 +329506,28 @@
           "start": 34216
         },
         {
-          "end": 34472,
+          "end": 34436,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-23-p-resume-selection-input-com23-85d0"
           ],
           "kind": "code",
           "start": 34256
+        },
+        {
+          "end": 34454,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-23-p-show-selection-marker-com23-8684"
+          ],
+          "kind": "code",
+          "start": 34436
+        },
+        {
+          "end": 34472,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-23-p-hide-selection-marker-com23-8696"
+          ],
+          "kind": "code",
+          "start": 34454
         },
         {
           "end": 34560,
@@ -339816,7 +339863,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-24-p-resume-selection-input-com23-85d0"
           ],
           "file_offset": 34256,
           "in_ghidra": true,
@@ -339849,6 +339896,7 @@
             "decoded branch from other catalog body: [33852, 34080]",
             "decoded calls at file offsets [34344, 34378]",
             "decoded incoming branch(es) [33852, 34080]",
+            "byte-exact maintained unit entry: com-24-p-show-selection-marker-com23-8684",
             "decoded incoming branch from another unit at file+0x843C",
             "decoded incoming branch from another unit at file+0x8520"
           ],
@@ -339867,7 +339915,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [34322, 34356]"
+            "decoded calls at file offsets [34322, 34356]",
+            "byte-exact maintained unit entry: com-24-p-hide-selection-marker-com23-8696"
           ],
           "file_offset": 34454,
           "in_ghidra": true,
@@ -355783,12 +355832,28 @@
           "start": 34216
         },
         {
-          "end": 34472,
+          "end": 34436,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-24-p-resume-selection-input-com23-85d0"
           ],
           "kind": "code",
           "start": 34256
+        },
+        {
+          "end": 34454,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-24-p-show-selection-marker-com23-8684"
+          ],
+          "kind": "code",
+          "start": 34436
+        },
+        {
+          "end": 34472,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-24-p-hide-selection-marker-com23-8696"
+          ],
+          "kind": "code",
+          "start": 34454
         },
         {
           "end": 34560,
@@ -681067,7 +681132,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [18796]"
+            "decoded calls at file offsets [18796]",
+            "byte-exact maintained unit entry: com-50-p-com-50-resume-record-display-5bd2-5bd2"
           ],
           "file_offset": 23506,
           "in_ghidra": true,
@@ -681495,6 +681561,7 @@
             "decoded branch from other catalog body: [24766]",
             "decoded calls at file offsets [24722]",
             "decoded incoming branch(es) [24766]",
+            "byte-exact maintained unit entry: com-50-p-select-paired-record-values-com50-60a0",
             "decoded incoming branch from another unit at file+0x60BE"
           ],
           "file_offset": 24736,
@@ -701606,7 +701673,7 @@
         {
           "end": 23576,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-50-p-com-50-resume-record-display-5bd2-5bd2"
           ],
           "kind": "code",
           "start": 23506
@@ -701772,12 +701839,20 @@
           "start": 24706
         },
         {
+          "end": 24744,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-50-p-select-paired-record-values-com50-60a0"
+          ],
+          "kind": "code",
+          "start": 24736
+        },
+        {
           "end": 24752,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
-          "start": 24736
+          "start": 24744
         },
         {
           "end": 24804,
@@ -1058598,6 +1058673,7 @@
             "decoded branch from other catalog body: [25454]",
             "decoded calls at file offsets [25410]",
             "decoded incoming branch(es) [25454]",
+            "byte-exact maintained unit entry: com-68-p-select-paired-record-values-com50-6350",
             "decoded incoming branch from another unit at file+0x636E"
           ],
           "file_offset": 25424,
@@ -1079771,12 +1079847,20 @@
           "start": 25394
         },
         {
+          "end": 25432,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-68-p-select-paired-record-values-com50-6350"
+          ],
+          "kind": "code",
+          "start": 25424
+        },
+        {
           "end": 25440,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
-          "start": 25424
+          "start": 25432
         },
         {
           "end": 25492,
@@ -1228657,11 +1228741,11 @@
     "reference/code_map_bios_vectors.json": "dfecd2974a2caa15a1291d6061590194312ef43a5c57fc1ebd5ff859827644d8",
     "reference/code_map_trace_evidence.json": "6f615fa1b46317bf3d5139e008e73598d813b4b5acee5eb9857509613beb9f3b",
     "reference/code_map_vendor_evidence.json": "8dc757288c41b032457e2d7a5fa2fc1c5a74b306806c2fb2db4a35bf8187e7dc",
-    "reference/function_census.json": "2f1e6fe180696b63875935db50be77c4b2afecb935d71ec703ece99674af3dcc",
+    "reference/function_census.json": "fadf68b5ce9878ff735359a6ac48b153075e1796abdb326e7f875067ee30d368",
     "reference/ghidra_function_discovery.json": "cf7275b3567355eae48515b6d560dc1920b045f451ab7a18034df59bddb1e169",
     "reference/ghidra_vendor_comparison.json": "f4245086831ab8e71c96307fda17aef62193105fa0042f96960759ba1ce4cb38",
     "reference/inventory.json": "720dd688f9d5846527bd2c9d2cb06028ee283ab692c65792e48c061d10cfc9ca",
-    "reference/manifest.json": "7c694a14d0bb911b33ba5b8763abf11dfb82cb2c6459c6c9850be0008a244ae5",
+    "reference/manifest.json": "392d718c4026ef723441d96d2520252fb927b1641a86eefb63d9cea6d314088d",
     "reference/static-checkpoints/function-census-reconciliation-2026-12-01/audit.json": "21f55a17e60514908aec65d79a87b91ddaf43d091946bb24d25923e8a8d18b57",
     "reference/track_e_evidence.json": "5e580b03a2aa582dd8f875a701f71968d8709d669dd6c2e49e2126db4d6a88a7",
     "src/pilot/srun_a_controller.asm": "e360fffef697a104cafbb1bfea000a234d51606ae4e94e8dcc6bdc017c217419",
@@ -1228898,6 +1228982,7 @@
     "src/shared/grid_cell_address_from_record.s": "9cb24eb42f4ea46fb338b5374774428b318c5e835b2101ab509273aad1ba497c",
     "src/shared/hide_record_row_cursor_com42.s": "1e5cd09196f0c531be1176d4919b7d97c5e3085f2dcaa8cc39982c7efed42319",
     "src/shared/hide_script_selection_cursor_com42.s": "589056dd8acc6f27095e5b7a8124df4cd278ccc2967512d7f9b847676aba1f69",
+    "src/shared/hide_selection_marker_com23.s": "94e72eb1a2651e5ee59101c9756797810f002ba58afdbc18bd18238bb8ce21f5",
     "src/shared/init_display_row_rotation_record.s": "4b4782225d1915f94855d413103af361a719f12b0b3dcf7da3357e5de4c3a2a8",
     "src/shared/initialize_action_record_from_template.s": "df6de6157edc4d47fc9878cce645633652d1c546a3581f395693480400083ca3",
     "src/shared/initialize_action_task_com23_9f24.s": "1cbb01459f4a61fd319a8abab5e394ef27e36dcab61157fe7f742fa678bdacba",
@@ -1229162,6 +1229247,7 @@
     "src/shared/resume_script_after_delay_com10.s": "c87a9a7409c260cf34713eec4d21b6050922f02817c93d422b1998feab2a809b",
     "src/shared/resume_script_after_delay_com23.s": "63ae681b01243450cc71c36a886f116de5efea17f4528f4bbf197986119a7edf",
     "src/shared/resume_script_after_delay_com42.s": "be17c473e501683dc09ff1d75dd6e73f64dfe9400b9face69f0ada1537f183bb",
+    "src/shared/resume_selection_input_com23.s": "83c581e978ba77e685d394bc3f61b1c6c372bea866cac2223024c26769fc4e18",
     "src/shared/run_action_record_option_task_com23.s": "bfd3c88622dd034d28eb77c480acfd035f84e13e662427305d63c5b90c9a6b65",
     "src/shared/run_action_record_option_task_com42.s": "b43af1e032f4c9029b5130feed2b011152c955f3764280a24e548c355e90c583",
     "src/shared/run_action_record_option_task_com53.s": "8f93a1b9e23c431cb2d7abc15b376025bdad8d46ce0342df8998a35503c41f9a",
@@ -1229209,6 +1229295,7 @@
     "src/shared/select_mode_display_slot.s": "70d94323291e3b3082297e4ca8ed601fd89806c8e382274cb4767cb034f78295",
     "src/shared/select_nearest_record_grid_cell.s": "14f00272397ed20ef73e972115f202080faa320bb2708399004a6de92ec52959",
     "src/shared/select_nearest_record_grid_position_com23.s": "06752cd7491cbacf013ace74cf47aeb756aacce0bbbe77209e872e87cf0348c3",
+    "src/shared/select_paired_record_values_com50.s": "38d9f2122aa68298d3b5a703cba66899556ca0994f666096a6951e29a5686e63",
     "src/shared/select_record_auxiliary_buffers.s": "90a8e4273e072758a51930ebbdc09f17f07251a2151c8096585df15ed8e04254",
     "src/shared/select_record_bit_option_com23.s": "0aa22824bbdfa45cf715792e4cd52c3c085f6b9dee4cbb5d1935f182f015a343",
     "src/shared/select_record_by_field.s": "77980712c02c5d6ca3e778c2eb4bec5e081075d60eabf38d176e8d2db2bfc4a5",
@@ -1229239,6 +1229326,7 @@
     "src/shared/setup_selected_value_display.s": "99e82491661bf21bdd887ab6248235efd29e1208772673a814392ef06a7ce226",
     "src/shared/show_record_row_cursor_com42.s": "27289418c819c43edd551128f908920cb0e6d3769b223c876d900f1c51513b51",
     "src/shared/show_script_selection_cursor_com42.s": "f1a3905759421f91df74c73e55168738a4e517d311cd796e238627ac02a2dc2b",
+    "src/shared/show_selection_marker_com23.s": "58aad3ba79d56f62a65d6264c99518e619964bc2645df30d0cc58bee9138127c",
     "src/shared/snapshot_record_slots.s": "28c165340f7ec7811186a9a57cd8f12f5000c8edd084d38df3cd627a4392735b",
     "src/shared/stage_scene_slot_value_com10.s": "bcee12e8461666173c0fab79593b7d77aea3ff0d2d396275eeef5734077a2d65",
     "src/shared/stage_scene_slot_value_com23.s": "e17b84a468b0a64a646debc7afbfd763536247b555e77d3728a79d7322e15bf9",
@@ -1229706,6 +1229794,7 @@
     "src/units/com_50_record_selection_panel_5b5e.asm": "bfb447d5f6d66c2047038632250779702aaa5cb561c8dc543adf849b548a6f8b",
     "src/units/com_50_record_slot_resource_setup_32c6.asm": "676ed37e21bd3828495171cafaf56d6df1d1c2b6fdb73dc52ca31f6936820792",
     "src/units/com_50_record_value_panel_60e4.asm": "ce32fc6833d8728adf728bfc85584521be47a9828bf0673ee6456fe28c2d0314",
+    "src/units/com_50_resume_record_display_5bd2.asm": "960a7775c427043c149b38a9458734a743de784eaedc9b88791d459a66ffe1bf",
     "src/units/com_50_resume_script_after_delay_17f4.asm": "2b643ce0cd27aec68cca91b6b6e53d01551e7ac218a154bc9aa6b042ef030ad1",
     "src/units/com_50_run_record_actions_44fa.asm": "3ed0923db6d8f7b9f44be4751ebb6f5bcca60363cbca6d50a7d9d54f375e3a89",
     "src/units/com_50_run_record_panel_interaction_task_50a2.asm": "dc36aa705a853e5464de2fe89fd62fe96c555032ebc77f1140e988a4f091d4ab",
@@ -1230092,6 +1230181,7 @@
     "src/units/srun_a_build_script_record_assets_a512.asm": "46f55e0783e967c2ed3e3df21cebc922621ca4115d667bae9aced35194a36d88",
     "src/units/srun_a_byte_indexed_vdp_tile_pair_writer_7e62.asm": "c8349d92cb35b447f4b55920b1aab59408e32a2c78c4fcf7149997944d9649de",
     "src/units/srun_a_callback_continuation_advance_ad04.asm": "3294363ac16af66dd0d5d7ef140f7f9b089996baeee3c15dea51456cb26a2d9c",
+    "src/units/srun_a_clear_mode_two_script_flag_21d6.asm": "42c838efcf6fc295d3c4e158d34471225261a1c5c37ad71e2a5f64765fcbbc84",
     "src/units/srun_a_compact_selection_index_resolver_7c6c.asm": "e8be9addcdd28a1c6dd8073922a1a2dae187dd6450c510f63792b76533aca0cb",
     "src/units/srun_a_compact_selection_marker_setup_7d7e.asm": "93acf352daa11367eff70cb6e2919a9669633e70f8f065e2167d39e9dddac552",
     "src/units/srun_a_compact_state_list_builder_6680.asm": "c393d34d7f4568bb12c76aff06c558961b282b3f0abadee8b269bc3e32381a3a",
@@ -1230113,6 +1230203,7 @@
     "src/units/srun_a_global_value_compare_carry_7d98.asm": "50118bffe7fdb5d559aab21e197e5bab13b201895db8fb3af1be8f050d34e1da",
     "src/units/srun_a_glyph_and_decimal_stager_7a2e.asm": "f21126922a328c7bbd70ae12711e846b2fb736e95b7ddd8537127a6788924fd7",
     "src/units/srun_a_hide_selection_cursor_7c42.asm": "5baaa7718e3db73748edde69a0b39002892e64bcee59086ef80e563ae6de5238",
+    "src/units/srun_a_hide_selection_marker_2cf2.asm": "4b0ecd0d03572f6f29798fd9db383aa65dae70c6647626a9efd17e8359434913",
     "src/units/srun_a_high_byte_table_index_lookup_132a.asm": "55797fd7ad5d4999179ea267dba273ce819082011e5dd439c23e30d0cb1214fb",
     "src/units/srun_a_indexed_asset_transfer_continuation_5ea0.asm": "d8098b19caf8b2704b0f886a2b25655b673c7cf9dcb6c7e7eb980c43ade96399",
     "src/units/srun_a_indexed_dispatch_4fde.asm": "52432c7327e161d897472ba334ad8ed62f1064c42acf83b4fee74f392f437662",
@@ -1230177,6 +1230268,8 @@
     "src/units/srun_a_restore_script_cursor_on_input_60bc.asm": "d70a67a39bec0102a0ab6bad1f4503fe1653f8324b45b299782993c517d0f00f",
     "src/units/srun_a_resume_script_after_delay_1b88.asm": "2a474d70084862321577e284f986c701cb5a9a38849d8e60df72fcfd0ba5c7bb",
     "src/units/srun_a_resume_script_after_ten_ticks_6176.asm": "46d2ed6a8283817693682f341c537e1f02cd53b2e74d4f37b71346af5e910e97",
+    "src/units/srun_a_resume_selection_input_2c2c.asm": "e5611504ad7e76897074c8ef1714ecd4c4998ce4e15468af53134ee049718d60",
+    "src/units/srun_a_resume_selection_input_a73e.asm": "b8ab0edf7c04a204c88621c3443061ba8a2a6e9e8e65605cebdc6279f88d83ed",
     "src/units/srun_a_scene_initializer_034a.asm": "0662b94807ffb7b41efe31c2c66783c1606cf95eb17bf10b0750a04cc9c48d09",
     "src/units/srun_a_schedule_script_completion_wait_1ffe.asm": "9c9935dd133d4cdc89aabd1739cdcb5809ef38fa712a16394c90bbeef9cb2b8d",
     "src/units/srun_a_script_operand_18c4.asm": "4d4a519f66bb53fb3008f336e1354045fd61fa37469dfd37908126d0d6dd8ea6",
@@ -1230241,6 +1230334,7 @@
     "src/units/srun_m_clear_sequence_record_wait_4ac2.asm": "650a03a9ceaca2f08166a5ab44ed4ecd2168d1716024bdd132bd2b7e14af0caf",
     "src/units/srun_m_finish_linked_record_pair_408e.asm": "8303a48b57f833a3169a087ca9fad10cd62795b3f245aef086b7264f8287df9b",
     "src/units/srun_m_four_entry_callback_setup_4a5c.asm": "26390510e73d10fba6fda9519e93e80699dd64da29b81dd107e2c3d04230a761",
+    "src/units/srun_m_hide_selection_marker_3060.asm": "24677c38075a229cbb8e5b1dd7c1dc8f96d3f375e4e6ad233d85dd4edef62624",
     "src/units/srun_m_indexed_word_marker_4ef8.asm": "7cbebd59083f769c031f338a42e92bdda7dbd0889542d9668b8c752596f1637a",
     "src/units/srun_m_interpret_dialogue_words_18c8.asm": "d275f61dc89c7d956474254900acdeff741d50ceba2d8184d0ae52b117a2c965",
     "src/units/srun_m_local_command_interpreter_495e.asm": "5c138127ec4270e28835a77af862314ecdd5fb66d1334798265104aced8e3e59",
@@ -1230265,6 +1230359,7 @@
     "src/units/srun_m_resource_sequence_callback_41d6.asm": "a23632caa8f74701004e62b288be7d6e0df433a56dd6fa20060cc00b3482a575",
     "src/units/srun_m_resource_sequence_record_setup_4470.asm": "0dd37c7c51586051b5892cac2c776f7fcb606b50c31868df8623f1e4f899d4bf",
     "src/units/srun_m_resume_script_after_delay_1ef6.asm": "5c37b6d7a09a466992ab258a10cd3cbd14919a1c3c0fa336232d09a5244ce27f",
+    "src/units/srun_m_resume_selection_input_2f9a.asm": "2d0593fcc8feb7de88e163414918c42feebe60b6be495452ffd2c1f056c6c940",
     "src/units/srun_m_schedule_script_completion_wait_236c.asm": "1f0d149f753982c54cca8811e171059951ff993ad035e89613a0f65372b64b8a",
     "src/units/srun_m_select_scene_parameters_371e.asm": "bb7faae5e8f77c8f96337095f1c4b9fcf9d22d0d23fbe8b91ab8256c680b8091",
     "src/units/srun_m_selection_record_state_handler_4dd6.asm": "f8ff9e27c0bd8419ea1aacc2649fa1ae4943ec00e9e97e7d28e9f48e6e02990c",
@@ -1230334,6 +1230429,7 @@
     "src/units/srun_x_scene_buffer_record_transfer_3bfa.asm": "d724a7c0c8f122996c1a00710d90975b60e55e5d3d992efbc5901aa2fc121dd7",
     "src/units/srun_x_scene_record_transfer_modes_3a6e.asm": "21c05f980bf54a71f434785ec1cdb0d034ff01016132137dc3f056829a7add1b",
     "src/units/srun_x_scene_snapshot_dispatch_39aa.asm": "8852bcd72e8037ce4da349a91ce90936f70e157145d3ff329523ea9f6aeeb8aa",
+    "src/units/srun_x_schedule_script_completion_wait_1bf8.asm": "f97f4ebebe0c0711c62b7393fcc6faea984f8305f2974d84b0301cfb3caaef76",
     "src/units/srun_x_script_backstep_service_1efa.asm": "628d8b400fa130ce575b8f5e3c1668fa2aa28026f60af6698514be31d3709327",
     "src/units/srun_x_script_cursor_replace_374e.asm": "7586ee8d22625d4c0c618975b06115cc35b138e77ec80e7207eea086a6604951",
     "src/units/srun_x_script_queue_record_378c.asm": "79ce665acb5793cc5355d04ddb08e8c00e36a37a144f91d529d2c89710db9e1b",
@@ -1301876,7 +1301972,7 @@
       "unknown": 491230
     },
     "regions_by_kind": {
-      "code": 14265,
+      "code": 14274,
       "data": 1161,
       "padding": 0,
       "pointer_table": 1,

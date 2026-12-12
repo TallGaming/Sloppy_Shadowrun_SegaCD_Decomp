@@ -8,6 +8,16 @@ For current function matching, follow [definitions.md](definitions.md) and use t
 
 For enrollment decisions, compare complete instruction sequences from reviewed function boundaries and record exact-byte and mnemonic/size evidence separately. The queue-ranking discovery scan is broader: it checks every even byte offset across all 46 inventory-verified executable-bearing files and records only Capstone mnemonics and instruction sizes, without operands or reconstructed assembly. That scan can count data as a false template occurrence, so it is a conservative priority screen, not proof of code ownership. Boundary review remains required. Candidate bodies are now trimmed by a reachable 68000 CFG before hashing: conditional branches follow both edges, BSR/JSR resume at fallthrough, and RTS/RTE/JMP or the next known entry ends traversal. Incomplete CFG bodies are not hashed or deduplicated and rank below complete bodies. This static boundary evidence still does not establish authorship.
 
+## Selection input and saved continuations
+
+COM_23 and COM_24 at +0x85D0, SRUN_A at +0x2C2C and +0xA73E, and SRUN_M at +0x2F9A save the BSR return PC at +0x38 in the task record. Each stores its polling entry at +2. Both the confirmation and cancellation paths move the saved PC to A2, restore field +2 and jump to A2. The linked cursor paths use the row at +0x40 and the window word at +0x44.
+
+COM_50 +0x5BD2 uses the saved display continuation. The branch entry at +0x5BDA retains the earlier return PC. SRUN_X slot 25 at +0x1726 points to +0x1BF8. The mapped branch at +0x1C5C enters at +0x1BFE. The separate branch encoding at +0x1C4E remains outside the unit in an unrooted block. There are no unclassified direct call encodings to either entry.
+
+COM_50 and COM_68 select the $180 pointer offset for paired record values. The SRUN_A state pointer resolver at +0xA926 uses +0x21D6 to clear a bit at $FFBD96. Its branch joins the mapped alternate entry at +0x21EC. The short-body threshold uses existing mapped copies. Only copies with verified gameplay callers are enrolled.
+
+12 sources cover 16 mapped copies and 1140 bytes. Pinned vasm reproduced all code ranges. The static ISO matches. Runtime behavior remains unverified.
+
 ## Shared script and record helpers
 
 The script bit handler has a table entry and a second entry that keeps A2. The matched record field lookups normalize byte $11 to zero. Three COM_13 field tails enter +0xA6B2. The navigation paths pass modes one, two and three. The linked scene task selects slot three and the action calculation doubles its factor. COM_23 uses the existing grid attribute and action row sources. These two helpers only change register values and pass control to game code.

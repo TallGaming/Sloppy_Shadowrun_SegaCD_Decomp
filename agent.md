@@ -8,11 +8,11 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-The pilot and 9128 assembly units cover 9129 spans and 754230 bytes from 1694 sources. Shared script and record helpers added 12 routines, 116 spans and 1254 bytes.
+The pilot and 9144 assembly units cover 9145 spans and 755370 bytes from 1706 sources. Selection input and saved continuations added 12 routines, 16 spans and 1140 bytes.
 
-Strict mapped game code is 752516 / 1603072 bytes (46.94%). Cataloged-body overlap is 607538 / 1355508 (44.82%). Unique source coverage is 176988 / 328340 (53.90%). The historical game-code denominator excludes BTL images.
+Strict mapped game code is 753656 / 1603072 bytes (47.01%). Cataloged-body overlap is 608678 / 1355508 (44.90%). Unique source coverage is 177904 / 328340 (54.18%). The historical game-code denominator excludes BTL images.
 
-The full queue has 13551 entries and 10577 closed identities, with no active claims. It includes 89 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 13535 entries and 10593 closed identities, with no active claims. It includes 89 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
 The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BTL header copy with zero dropped events. Track E records 10 conditional cross-file edges and 1600 bytes of vector CFGs. See [handoff](docs/HANDOFF.md) for the receipt and limits.
 
@@ -20,6 +20,22 @@ The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BT
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_23.P +0x85D0 | 180 | [resume_selection_input_com23](src/shared/resume_selection_input_com23.s) |
+| main 68000 | COM_24.P +0x85D0 | 180 | [resume_selection_input_com23](src/shared/resume_selection_input_com23.s) |
+| main 68000 | SRUN_A.P +0x2C2C | 180 | [srun_a_resume_selection_input_2c2c](src/units/srun_a_resume_selection_input_2c2c.asm) |
+| main 68000 | SRUN_A.P +0xA73E | 180 | [srun_a_resume_selection_input_a73e](src/units/srun_a_resume_selection_input_a73e.asm) |
+| main 68000 | SRUN_M.PRG +0x2F9A | 180 | [srun_m_resume_selection_input_2f9a](src/units/srun_m_resume_selection_input_2f9a.asm) |
+| main 68000 | COM_50.P +0x5BD2 | 70 | [com_50_resume_record_display_5bd2](src/units/com_50_resume_record_display_5bd2.asm) |
+| main 68000 | COM_23.P +0x8684 | 18 | [show_selection_marker_com23](src/shared/show_selection_marker_com23.s) |
+| main 68000 | COM_24.P +0x8684 | 18 | [show_selection_marker_com23](src/shared/show_selection_marker_com23.s) |
+| main 68000 | COM_23.P +0x8696 | 18 | [hide_selection_marker_com23](src/shared/hide_selection_marker_com23.s) |
+| main 68000 | COM_24.P +0x8696 | 18 | [hide_selection_marker_com23](src/shared/hide_selection_marker_com23.s) |
+| main 68000 | SRUN_A.P +0x2CF2 | 18 | [srun_a_hide_selection_marker_2cf2](src/units/srun_a_hide_selection_marker_2cf2.asm) |
+| main 68000 | SRUN_M.PRG +0x3060 | 18 | [srun_m_hide_selection_marker_3060](src/units/srun_m_hide_selection_marker_3060.asm) |
+| main 68000 | SRUN_X.P +0x1BF8 | 38 | [srun_x_schedule_script_completion_wait_1bf8](src/units/srun_x_schedule_script_completion_wait_1bf8.asm) |
+| main 68000 | COM_50.P +0x60A0 | 8 | [select_paired_record_values_com50](src/shared/select_paired_record_values_com50.s) |
+| main 68000 | COM_68.P +0x6350 | 8 | [select_paired_record_values_com50](src/shared/select_paired_record_values_com50.s) |
+| main 68000 | SRUN_A.P +0x21D6 | 8 | [srun_a_clear_mode_two_script_flag_21d6](src/units/srun_a_clear_mode_two_script_flag_21d6.asm) |
 | main 68000 | COM_13.P +0xA680 | 10 | [prepare_record_field_5c_lookup](src/shared/prepare_record_field_5c_lookup.s) |
 | main 68000 | COM_13.P +0xA694 | 10 | [prepare_record_field_60_lookup](src/shared/prepare_record_field_60_lookup.s) |
 | main 68000 | COM_13.P +0xA69E | 10 | [prepare_record_field_5e_lookup](src/shared/prepare_record_field_5e_lookup.s) |
