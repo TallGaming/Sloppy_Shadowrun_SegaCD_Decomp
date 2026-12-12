@@ -1,3 +1,3 @@
-State: 9000 matched spans / 752748 bytes. 89 Track C2 callbacks remain queued.
-Evidence: Record metrics and option tables added 15 routines, 15 spans and 302 bytes. The static ISO matches.
-Next: Review selection command pairs and linked record data.
+State: 9013 matched spans / 752976 bytes. 89 Track C2 callbacks remain queued.
+Evidence: Record tables and selection commands added 13 routines, 13 spans and 228 bytes. The static ISO matches.
+Next: Review short shared helpers and outstanding provenance holds.

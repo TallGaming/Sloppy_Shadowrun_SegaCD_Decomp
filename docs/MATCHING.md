@@ -8,6 +8,14 @@ For current function matching, follow [definitions.md](definitions.md) and use t
 
 For enrollment decisions, compare complete instruction sequences from reviewed function boundaries and record exact-byte and mnemonic/size evidence separately. The queue-ranking discovery scan is broader: it checks every even byte offset across all 46 inventory-verified executable-bearing files and records only Capstone mnemonics and instruction sizes, without operands or reconstructed assembly. That scan can count data as a false template occurrence, so it is a conservative priority screen, not proof of code ownership. Boundary review remains required. Candidate bodies are now trimmed by a reachable 68000 CFG before hashing: conditional branches follow both edges, BSR/JSR resume at fallthrough, and RTS/RTE/JMP or the next known entry ends traversal. Incomplete CFG bodies are not hashed or deduplicated and rank below complete bodies. This static boundary evidence still does not establish authorship.
 
+## Record tables and selection commands
+
+The COM_50 and COM_68 list handlers double the selection index and add the task command base. The second word adds one. The SRUN_A and SRUN_M cursor paths combine the shifted row with the window word.
+
+COM_68 prepares four pairs of table arguments for the record data copier. The script state task also calls the active asset builder through +0xA512.
+
+13 sources cover 13 mapped copies and 228 bytes. Pinned vasm reproduced all code ranges. The static ISO matches. Runtime behavior remains unverified.
+
 ## Record metrics and option tables
 
 Ten more overlays use the word at $21AC1A to select a byte for the record metric. COM_13 reuses the primary choice and option detail table sources. The linked record initializers in COM_68 copy the grid bytes at $21AB9F and $21ABA1 to record offsets +0x41 and +0x42. The value sequence selects the internal grid tile entry. COM_61 reuses the COM_34 record data pointer routine.
