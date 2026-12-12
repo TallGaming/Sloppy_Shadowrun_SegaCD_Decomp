@@ -8,11 +8,11 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-The pilot and 9411 assembly units cover 9412 spans and 784294 bytes from 1826 sources. Choice commands and grid state added 15 routines, 61 spans and 730 bytes.
+The pilot and 9545 assembly units cover 9546 spans and 789486 bytes from 1836 sources. Actor modes and script blocks added 10 routines, 134 spans and 5192 bytes.
 
-Strict mapped game code is 782580 / 1603300 bytes (48.81%). Cataloged-body overlap is 637160 / 1355508 (47.01%). Unique catalog overlap is 166412 / 328340 (50.68%). Unique source length is 200060 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 787772 / 1603300 bytes (49.13%). Cataloged-body overlap is 642352 / 1355508 (47.39%). Unique catalog overlap is 166714 / 328340 (50.77%). Unique source length is 200362 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 13280 entries and 10860 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 13146 entries and 10994 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
 The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BTL header copy with zero dropped events. Track E records 10 conditional cross-file edges and 1600 bytes of vector CFGs. See [handoff](docs/HANDOFF.md) for the receipt and limits.
 
@@ -20,6 +20,140 @@ The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BT
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_10.P +0x80CE | 46 | [clear_actor_mode_flag](src/shared/clear_actor_mode_flag.s) |
+| main 68000 | COM_11.P +0x80CE | 46 | [clear_actor_mode_flag](src/shared/clear_actor_mode_flag.s) |
+| main 68000 | COM_12.P +0x80CE | 46 | [clear_actor_mode_flag](src/shared/clear_actor_mode_flag.s) |
+| main 68000 | COM_13.P +0x80CE | 46 | [clear_actor_mode_flag](src/shared/clear_actor_mode_flag.s) |
+| main 68000 | COM_14.P +0x80CE | 46 | [clear_actor_mode_flag](src/shared/clear_actor_mode_flag.s) |
+| main 68000 | COM_20.P +0x80CE | 46 | [clear_actor_mode_flag](src/shared/clear_actor_mode_flag.s) |
+| main 68000 | COM_21.P +0x80CE | 46 | [clear_actor_mode_flag](src/shared/clear_actor_mode_flag.s) |
+| main 68000 | COM_22.P +0x80CE | 46 | [clear_actor_mode_flag](src/shared/clear_actor_mode_flag.s) |
+| main 68000 | COM_30.P +0x80CE | 46 | [clear_actor_mode_flag](src/shared/clear_actor_mode_flag.s) |
+| main 68000 | COM_31.P +0x80CE | 46 | [clear_actor_mode_flag](src/shared/clear_actor_mode_flag.s) |
+| main 68000 | COM_32.P +0x80CE | 46 | [clear_actor_mode_flag](src/shared/clear_actor_mode_flag.s) |
+| main 68000 | COM_33.P +0x80CE | 46 | [clear_actor_mode_flag](src/shared/clear_actor_mode_flag.s) |
+| main 68000 | COM_34.P +0x80CE | 46 | [clear_actor_mode_flag](src/shared/clear_actor_mode_flag.s) |
+| main 68000 | COM_35.P +0x80CE | 46 | [clear_actor_mode_flag](src/shared/clear_actor_mode_flag.s) |
+| main 68000 | COM_40.P +0x80CE | 46 | [clear_actor_mode_flag](src/shared/clear_actor_mode_flag.s) |
+| main 68000 | COM_41.P +0x80CE | 46 | [clear_actor_mode_flag](src/shared/clear_actor_mode_flag.s) |
+| main 68000 | COM_50.P +0x811E | 46 | [clear_actor_mode_flag](src/shared/clear_actor_mode_flag.s) |
+| main 68000 | COM_51.P +0x80CE | 46 | [clear_actor_mode_flag](src/shared/clear_actor_mode_flag.s) |
+| main 68000 | COM_52.P +0x80CE | 46 | [clear_actor_mode_flag](src/shared/clear_actor_mode_flag.s) |
+| main 68000 | COM_60.P +0x80CE | 46 | [clear_actor_mode_flag](src/shared/clear_actor_mode_flag.s) |
+| main 68000 | COM_61.P +0x80CE | 46 | [clear_actor_mode_flag](src/shared/clear_actor_mode_flag.s) |
+| main 68000 | COM_62.P +0x80CE | 46 | [clear_actor_mode_flag](src/shared/clear_actor_mode_flag.s) |
+| main 68000 | COM_63.P +0x80CE | 46 | [clear_actor_mode_flag](src/shared/clear_actor_mode_flag.s) |
+| main 68000 | COM_64.P +0x80CE | 46 | [clear_actor_mode_flag](src/shared/clear_actor_mode_flag.s) |
+| main 68000 | COM_65.P +0x80CE | 46 | [clear_actor_mode_flag](src/shared/clear_actor_mode_flag.s) |
+| main 68000 | COM_66.P +0x80CE | 46 | [clear_actor_mode_flag](src/shared/clear_actor_mode_flag.s) |
+| main 68000 | COM_67.P +0x80CE | 46 | [clear_actor_mode_flag](src/shared/clear_actor_mode_flag.s) |
+| main 68000 | COM_70.P +0x80CE | 46 | [clear_actor_mode_flag](src/shared/clear_actor_mode_flag.s) |
+| main 68000 | COM_71.P +0x80CE | 46 | [clear_actor_mode_flag](src/shared/clear_actor_mode_flag.s) |
+| main 68000 | COM_72.P +0x80CE | 46 | [clear_actor_mode_flag](src/shared/clear_actor_mode_flag.s) |
+| main 68000 | COM_73.P +0x80CE | 46 | [clear_actor_mode_flag](src/shared/clear_actor_mode_flag.s) |
+| main 68000 | COM_10.P +0x80FC | 56 | [remove_selected_mode_actors](src/shared/remove_selected_mode_actors.s) |
+| main 68000 | COM_11.P +0x80FC | 56 | [remove_selected_mode_actors](src/shared/remove_selected_mode_actors.s) |
+| main 68000 | COM_12.P +0x80FC | 56 | [remove_selected_mode_actors](src/shared/remove_selected_mode_actors.s) |
+| main 68000 | COM_13.P +0x80FC | 56 | [remove_selected_mode_actors](src/shared/remove_selected_mode_actors.s) |
+| main 68000 | COM_14.P +0x80FC | 56 | [remove_selected_mode_actors](src/shared/remove_selected_mode_actors.s) |
+| main 68000 | COM_20.P +0x80FC | 56 | [remove_selected_mode_actors](src/shared/remove_selected_mode_actors.s) |
+| main 68000 | COM_21.P +0x80FC | 56 | [remove_selected_mode_actors](src/shared/remove_selected_mode_actors.s) |
+| main 68000 | COM_22.P +0x80FC | 56 | [remove_selected_mode_actors](src/shared/remove_selected_mode_actors.s) |
+| main 68000 | COM_30.P +0x80FC | 56 | [remove_selected_mode_actors](src/shared/remove_selected_mode_actors.s) |
+| main 68000 | COM_31.P +0x80FC | 56 | [remove_selected_mode_actors](src/shared/remove_selected_mode_actors.s) |
+| main 68000 | COM_32.P +0x80FC | 56 | [remove_selected_mode_actors](src/shared/remove_selected_mode_actors.s) |
+| main 68000 | COM_33.P +0x80FC | 56 | [remove_selected_mode_actors](src/shared/remove_selected_mode_actors.s) |
+| main 68000 | COM_34.P +0x80FC | 56 | [remove_selected_mode_actors](src/shared/remove_selected_mode_actors.s) |
+| main 68000 | COM_35.P +0x80FC | 56 | [remove_selected_mode_actors](src/shared/remove_selected_mode_actors.s) |
+| main 68000 | COM_40.P +0x80FC | 56 | [remove_selected_mode_actors](src/shared/remove_selected_mode_actors.s) |
+| main 68000 | COM_41.P +0x80FC | 56 | [remove_selected_mode_actors](src/shared/remove_selected_mode_actors.s) |
+| main 68000 | COM_50.P +0x814C | 56 | [remove_selected_mode_actors](src/shared/remove_selected_mode_actors.s) |
+| main 68000 | COM_51.P +0x80FC | 56 | [remove_selected_mode_actors](src/shared/remove_selected_mode_actors.s) |
+| main 68000 | COM_52.P +0x80FC | 56 | [remove_selected_mode_actors](src/shared/remove_selected_mode_actors.s) |
+| main 68000 | COM_60.P +0x80FC | 56 | [remove_selected_mode_actors](src/shared/remove_selected_mode_actors.s) |
+| main 68000 | COM_61.P +0x80FC | 56 | [remove_selected_mode_actors](src/shared/remove_selected_mode_actors.s) |
+| main 68000 | COM_62.P +0x80FC | 56 | [remove_selected_mode_actors](src/shared/remove_selected_mode_actors.s) |
+| main 68000 | COM_63.P +0x80FC | 56 | [remove_selected_mode_actors](src/shared/remove_selected_mode_actors.s) |
+| main 68000 | COM_64.P +0x80FC | 56 | [remove_selected_mode_actors](src/shared/remove_selected_mode_actors.s) |
+| main 68000 | COM_65.P +0x80FC | 56 | [remove_selected_mode_actors](src/shared/remove_selected_mode_actors.s) |
+| main 68000 | COM_66.P +0x80FC | 56 | [remove_selected_mode_actors](src/shared/remove_selected_mode_actors.s) |
+| main 68000 | COM_67.P +0x80FC | 56 | [remove_selected_mode_actors](src/shared/remove_selected_mode_actors.s) |
+| main 68000 | COM_70.P +0x80FC | 56 | [remove_selected_mode_actors](src/shared/remove_selected_mode_actors.s) |
+| main 68000 | COM_71.P +0x80FC | 56 | [remove_selected_mode_actors](src/shared/remove_selected_mode_actors.s) |
+| main 68000 | COM_72.P +0x80FC | 56 | [remove_selected_mode_actors](src/shared/remove_selected_mode_actors.s) |
+| main 68000 | COM_73.P +0x80FC | 56 | [remove_selected_mode_actors](src/shared/remove_selected_mode_actors.s) |
+| main 68000 | SRUN_M.PRG +0x2478 | 26 | [read_script_word_block](src/shared/read_script_word_block.s) |
+| main 68000 | SRUN_A.P +0x210A | 26 | [read_script_word_block](src/shared/read_script_word_block.s) |
+| main 68000 | COM_10.P +0x1D76 | 26 | [read_script_word_block](src/shared/read_script_word_block.s) |
+| main 68000 | COM_11.P +0x1D76 | 26 | [read_script_word_block](src/shared/read_script_word_block.s) |
+| main 68000 | COM_12.P +0x1D76 | 26 | [read_script_word_block](src/shared/read_script_word_block.s) |
+| main 68000 | COM_13.P +0x1D76 | 26 | [read_script_word_block](src/shared/read_script_word_block.s) |
+| main 68000 | COM_14.P +0x1D76 | 26 | [read_script_word_block](src/shared/read_script_word_block.s) |
+| main 68000 | COM_20.P +0x1D76 | 26 | [read_script_word_block](src/shared/read_script_word_block.s) |
+| main 68000 | COM_21.P +0x1D76 | 26 | [read_script_word_block](src/shared/read_script_word_block.s) |
+| main 68000 | COM_22.P +0x1D76 | 26 | [read_script_word_block](src/shared/read_script_word_block.s) |
+| main 68000 | COM_30.P +0x1D76 | 26 | [read_script_word_block](src/shared/read_script_word_block.s) |
+| main 68000 | COM_31.P +0x1D76 | 26 | [read_script_word_block](src/shared/read_script_word_block.s) |
+| main 68000 | COM_32.P +0x1D76 | 26 | [read_script_word_block](src/shared/read_script_word_block.s) |
+| main 68000 | COM_33.P +0x1D76 | 26 | [read_script_word_block](src/shared/read_script_word_block.s) |
+| main 68000 | COM_34.P +0x1D76 | 26 | [read_script_word_block](src/shared/read_script_word_block.s) |
+| main 68000 | COM_35.P +0x1D76 | 26 | [read_script_word_block](src/shared/read_script_word_block.s) |
+| main 68000 | COM_40.P +0x1D76 | 26 | [read_script_word_block](src/shared/read_script_word_block.s) |
+| main 68000 | COM_41.P +0x1D76 | 26 | [read_script_word_block](src/shared/read_script_word_block.s) |
+| main 68000 | COM_50.P +0x1D76 | 26 | [read_script_word_block](src/shared/read_script_word_block.s) |
+| main 68000 | COM_51.P +0x1D76 | 26 | [read_script_word_block](src/shared/read_script_word_block.s) |
+| main 68000 | COM_52.P +0x1D76 | 26 | [read_script_word_block](src/shared/read_script_word_block.s) |
+| main 68000 | COM_60.P +0x1D76 | 26 | [read_script_word_block](src/shared/read_script_word_block.s) |
+| main 68000 | COM_61.P +0x1D76 | 26 | [read_script_word_block](src/shared/read_script_word_block.s) |
+| main 68000 | COM_62.P +0x1D76 | 26 | [read_script_word_block](src/shared/read_script_word_block.s) |
+| main 68000 | COM_63.P +0x1D76 | 26 | [read_script_word_block](src/shared/read_script_word_block.s) |
+| main 68000 | COM_64.P +0x1D76 | 26 | [read_script_word_block](src/shared/read_script_word_block.s) |
+| main 68000 | COM_65.P +0x1D76 | 26 | [read_script_word_block](src/shared/read_script_word_block.s) |
+| main 68000 | COM_66.P +0x1D76 | 26 | [read_script_word_block](src/shared/read_script_word_block.s) |
+| main 68000 | COM_67.P +0x1D76 | 26 | [read_script_word_block](src/shared/read_script_word_block.s) |
+| main 68000 | COM_68.P +0x1DCC | 26 | [read_script_word_block](src/shared/read_script_word_block.s) |
+| main 68000 | COM_70.P +0x1D76 | 26 | [read_script_word_block](src/shared/read_script_word_block.s) |
+| main 68000 | COM_71.P +0x1D76 | 26 | [read_script_word_block](src/shared/read_script_word_block.s) |
+| main 68000 | COM_72.P +0x1D76 | 26 | [read_script_word_block](src/shared/read_script_word_block.s) |
+| main 68000 | COM_73.P +0x1D76 | 26 | [read_script_word_block](src/shared/read_script_word_block.s) |
+| main 68000 | COM_10.P +0x9F96 | 30 | [publish_turn_option](src/shared/publish_turn_option.s) |
+| main 68000 | COM_11.P +0x9F96 | 30 | [publish_turn_option](src/shared/publish_turn_option.s) |
+| main 68000 | COM_12.P +0x9F96 | 30 | [publish_turn_option](src/shared/publish_turn_option.s) |
+| main 68000 | COM_13.P +0x9F96 | 30 | [publish_turn_option](src/shared/publish_turn_option.s) |
+| main 68000 | COM_14.P +0x9F96 | 30 | [publish_turn_option](src/shared/publish_turn_option.s) |
+| main 68000 | COM_20.P +0x9F96 | 30 | [publish_turn_option](src/shared/publish_turn_option.s) |
+| main 68000 | COM_21.P +0x9F96 | 30 | [publish_turn_option](src/shared/publish_turn_option.s) |
+| main 68000 | COM_22.P +0x9F96 | 30 | [publish_turn_option](src/shared/publish_turn_option.s) |
+| main 68000 | COM_30.P +0x9F96 | 30 | [publish_turn_option](src/shared/publish_turn_option.s) |
+| main 68000 | COM_31.P +0x9F96 | 30 | [publish_turn_option](src/shared/publish_turn_option.s) |
+| main 68000 | COM_32.P +0x9F96 | 30 | [publish_turn_option](src/shared/publish_turn_option.s) |
+| main 68000 | COM_33.P +0x9F96 | 30 | [publish_turn_option](src/shared/publish_turn_option.s) |
+| main 68000 | COM_34.P +0x9F96 | 30 | [publish_turn_option](src/shared/publish_turn_option.s) |
+| main 68000 | COM_35.P +0x9F96 | 30 | [publish_turn_option](src/shared/publish_turn_option.s) |
+| main 68000 | COM_40.P +0x9F96 | 30 | [publish_turn_option](src/shared/publish_turn_option.s) |
+| main 68000 | COM_41.P +0x9F96 | 30 | [publish_turn_option](src/shared/publish_turn_option.s) |
+| main 68000 | COM_50.P +0x9FE6 | 30 | [publish_turn_option](src/shared/publish_turn_option.s) |
+| main 68000 | COM_51.P +0x9F96 | 30 | [publish_turn_option](src/shared/publish_turn_option.s) |
+| main 68000 | COM_52.P +0x9F96 | 30 | [publish_turn_option](src/shared/publish_turn_option.s) |
+| main 68000 | COM_60.P +0x9F96 | 30 | [publish_turn_option](src/shared/publish_turn_option.s) |
+| main 68000 | COM_61.P +0x9F96 | 30 | [publish_turn_option](src/shared/publish_turn_option.s) |
+| main 68000 | COM_62.P +0x9F96 | 30 | [publish_turn_option](src/shared/publish_turn_option.s) |
+| main 68000 | COM_63.P +0x9F96 | 30 | [publish_turn_option](src/shared/publish_turn_option.s) |
+| main 68000 | COM_64.P +0x9F96 | 30 | [publish_turn_option](src/shared/publish_turn_option.s) |
+| main 68000 | COM_65.P +0x9F96 | 30 | [publish_turn_option](src/shared/publish_turn_option.s) |
+| main 68000 | COM_66.P +0x9F96 | 30 | [publish_turn_option](src/shared/publish_turn_option.s) |
+| main 68000 | COM_67.P +0x9F96 | 30 | [publish_turn_option](src/shared/publish_turn_option.s) |
+| main 68000 | COM_70.P +0x9F96 | 30 | [publish_turn_option](src/shared/publish_turn_option.s) |
+| main 68000 | COM_71.P +0x9F96 | 30 | [publish_turn_option](src/shared/publish_turn_option.s) |
+| main 68000 | COM_72.P +0x9F96 | 30 | [publish_turn_option](src/shared/publish_turn_option.s) |
+| main 68000 | COM_73.P +0x9F96 | 30 | [publish_turn_option](src/shared/publish_turn_option.s) |
+| main 68000 | COM_23.P +0x6018 | 72 | [set_scene_action_mode_com23](src/shared/set_scene_action_mode_com23.s) |
+| main 68000 | COM_24.P +0x6018 | 72 | [set_scene_action_mode_com23](src/shared/set_scene_action_mode_com23.s) |
+| main 68000 | SRUN_A.P +0xA5AE | 12 | [srun_a_queue_selection_marker_a5ae](src/units/srun_a_queue_selection_marker_a5ae.asm) |
+| main 68000 | COM_50.P +0x723C | 20 | [com_50_format_record_choice_723c](src/units/com_50_format_record_choice_723c.asm) |
+| main 68000 | COM_68.P +0x7438 | 20 | [com_68_format_record_choice_7438](src/units/com_68_format_record_choice_7438.asm) |
+| main 68000 | COM_68.P +0x7D42 | 10 | [com_68_format_choice_byte_7d42](src/units/com_68_format_choice_byte_7d42.asm) |
+| main 68000 | COM_11.P +0x1D62 | 10 | [select_script_block_com11](src/shared/select_script_block_com11.s) |
 | main 68000 | COM_23.P +0x6342 | 12 | [queue_first_action_option_com23](src/shared/queue_first_action_option_com23.s) |
 | main 68000 | COM_24.P +0x6342 | 12 | [queue_first_action_option_com23](src/shared/queue_first_action_option_com23.s) |
 | main 68000 | COM_23.P +0x6416 | 12 | [queue_second_action_option_com23](src/shared/queue_second_action_option_com23.s) |

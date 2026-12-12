@@ -1,12 +1,12 @@
 # Handoff - 2026-12-12
 
-The pilot and 9411 assembly units cover 9412 spans and 784294 bytes from 1826 sources. Choice commands and grid state added 15 routines, 61 spans and 730 bytes.
+The pilot and 9545 assembly units cover 9546 spans and 789486 bytes from 1836 sources. Actor modes and script blocks added 10 routines, 134 spans and 5192 bytes.
 
-Strict mapped game code is 782580 / 1603300 bytes (48.81%). Cataloged-body overlap is 637160 / 1355508 (47.01%). Unique catalog overlap is 166412 / 328340 (50.68%). Unique source length is 200060 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 787772 / 1603300 bytes (49.13%). Cataloged-body overlap is 642352 / 1355508 (47.39%). Unique catalog overlap is 166714 / 328340 (50.77%). Unique source length is 200362 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 13280 entries and 10860 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 13146 entries and 10994 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
-The pilot and static ISO gates passed. All six gates and 248 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 dc0c2e410b4cdd21137b930a87dc01623e33492253ee62d00ec869ddc5134b1b. Doctor reports missing pinned Git Perl and a Python version warning.
+The pilot and static ISO gates passed. All six gates and 248 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 92c1619f9d508116808061854643565214f4230c811db41ca8c0a577d8934e45. Doctor reports missing pinned Git Perl and a Python version warning.
 
 ## Track F storage and dispatch
 
@@ -36,6 +36,6 @@ Both boot replays had zero drops. See `build/runtime/subcpu-trace/run-h_12_lsy/v
 
 ## Next priorities
 
-1. Verify the mode scans and script word-block readers.
+1. Check the observed COM_11 script handlers against BTL_11 operands.
 2. Verify independent callers for the 29 other +0x8B2E copies.
 3. Preserve the four-word RAM-record test until the 32 unmapped possible direct-call sites in eight copies are classified.
