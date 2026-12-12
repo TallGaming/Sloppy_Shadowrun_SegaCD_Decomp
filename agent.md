@@ -8,11 +8,11 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-The pilot and 9177 assembly units cover 9178 spans and 762998 bytes from 1725 sources. Grid movement and action results added 15 routines, 19 spans and 7206 bytes.
+The pilot and 9191 assembly units cover 9192 spans and 768368 bytes from 1739 sources. Action result variants added 14 routines, 14 spans and 5370 bytes.
 
-Strict mapped game code is 761284 / 1603300 bytes (47.48%). Cataloged-body overlap is 616306 / 1355508 (45.47%). Unique catalog overlap is 150482 / 328340 (45.83%). Unique source length is 183688 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 766654 / 1603300 bytes (47.82%). Cataloged-body overlap is 621676 / 1355508 (45.86%). Unique catalog overlap is 155852 / 328340 (47.47%). Unique source length is 189058 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 13514 entries and 10626 closed identities, with no active claims. It includes 91 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 13500 entries and 10640 closed identities, with no active claims. It includes 91 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
 The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BTL header copy with zero dropped events. Track E records 10 conditional cross-file edges and 1600 bytes of vector CFGs. See [handoff](docs/HANDOFF.md) for the receipt and limits.
 
@@ -20,6 +20,20 @@ The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BT
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_35.P +0x5ADC | 384 | [com_35_select_action_result_5adc](src/units/com_35_select_action_result_5adc.asm) |
+| main 68000 | COM_40.P +0x5ADC | 384 | [com_40_select_action_result_5adc](src/units/com_40_select_action_result_5adc.asm) |
+| main 68000 | COM_41.P +0x5ADC | 384 | [com_41_select_action_result_5adc](src/units/com_41_select_action_result_5adc.asm) |
+| main 68000 | COM_50.P +0x5B2C | 384 | [com_50_select_action_result_5b2c](src/units/com_50_select_action_result_5b2c.asm) |
+| main 68000 | COM_51.P +0x5ADC | 384 | [com_51_select_action_result_5adc](src/units/com_51_select_action_result_5adc.asm) |
+| main 68000 | COM_52.P +0x5ADC | 384 | [com_52_select_action_result_5adc](src/units/com_52_select_action_result_5adc.asm) |
+| main 68000 | COM_61.P +0x5ADC | 384 | [com_61_select_action_result_5adc](src/units/com_61_select_action_result_5adc.asm) |
+| main 68000 | COM_65.P +0x5ADC | 384 | [com_65_select_action_result_5adc](src/units/com_65_select_action_result_5adc.asm) |
+| main 68000 | COM_66.P +0x5ADC | 384 | [com_66_select_action_result_5adc](src/units/com_66_select_action_result_5adc.asm) |
+| main 68000 | COM_67.P +0x5ADC | 384 | [com_67_select_action_result_5adc](src/units/com_67_select_action_result_5adc.asm) |
+| main 68000 | COM_70.P +0x5ADC | 384 | [com_70_select_action_result_5adc](src/units/com_70_select_action_result_5adc.asm) |
+| main 68000 | COM_71.P +0x5ADC | 384 | [com_71_select_action_result_5adc](src/units/com_71_select_action_result_5adc.asm) |
+| main 68000 | COM_73.P +0x5ADC | 384 | [com_73_select_action_result_5adc](src/units/com_73_select_action_result_5adc.asm) |
+| main 68000 | COM_68.P +0x5DF4 | 378 | [com_68_select_action_result_5df4](src/units/com_68_select_action_result_5df4.asm) |
 | main 68000 | COM_11.P +0x8B2E | 294 | [com_11_choose_grid_step_8b2e](src/units/com_11_choose_grid_step_8b2e.asm) |
 | main 68000 | COM_12.P +0x5ADC | 384 | [select_action_result_com_12](src/shared/select_action_result_com_12.s) |
 | main 68000 | COM_13.P +0x5ADC | 384 | [select_action_result_com_12](src/shared/select_action_result_com_12.s) |
