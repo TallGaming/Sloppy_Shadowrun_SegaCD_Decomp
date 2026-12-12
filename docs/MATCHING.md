@@ -8,6 +8,14 @@ For current function matching, follow [definitions.md](definitions.md) and use t
 
 For enrollment decisions, compare complete instruction sequences from reviewed function boundaries and record exact-byte and mnemonic/size evidence separately. The queue-ranking discovery scan is broader: it checks every even byte offset across all 46 inventory-verified executable-bearing files and records only Capstone mnemonics and instruction sizes, without operands or reconstructed assembly. That scan can count data as a false template occurrence, so it is a conservative priority screen, not proof of code ownership. Boundary review remains required. Candidate bodies are now trimmed by a reachable 68000 CFG before hashing: conditional branches follow both edges, BSR/JSR resume at fallthrough, and RTS/RTE/JMP or the next known entry ends traversal. Incomplete CFG bodies are not hashed or deduplicated and rank below complete bodies. This static boundary evidence still does not establish authorship.
 
+## Grid row and record phase updates
+
+Fourteen overlay variants receive row and column counts from the matched grid update at +0x2C08. Each restores the row pointer when a $FFFF word ends the copy. The two-byte gaps and external renderer routines remain unchanged.
+
+The COM_50 phase task calls +0x807A twice. The helper writes 112 pairs using the record step at +0x26 and advances the starting phase.
+
+15 sources cover 15 mapped copies and 1050 bytes. Pinned vasm reproduced all code ranges. The static ISO matches. Runtime behavior remains unverified.
+
 ## Selection cursors and grid updates
 
 The six COM_42 selection overlays combine the current row with the task window at +8. The two cursor commands use $9100 and $9200. Three overlays also use the alternate phase path from the window task.
