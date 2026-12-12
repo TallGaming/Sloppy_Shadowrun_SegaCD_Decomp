@@ -8,6 +8,14 @@ For current function matching, follow [definitions.md](definitions.md) and use t
 
 For enrollment decisions, compare complete instruction sequences from reviewed function boundaries and record exact-byte and mnemonic/size evidence separately. The queue-ranking discovery scan is broader: it checks every even byte offset across all 46 inventory-verified executable-bearing files and records only Capstone mnemonics and instruction sizes, without operands or reconstructed assembly. That scan can count data as a false template occurrence, so it is a conservative priority screen, not proof of code ownership. Boundary review remains required. Candidate bodies are now trimmed by a reachable 68000 CFG before hashing: conditional branches follow both edges, BSR/JSR resume at fallthrough, and RTS/RTE/JMP or the next known entry ends traversal. Incomplete CFG bodies are not hashed or deduplicated and rank below complete bodies. This static boundary evidence still does not establish authorship.
 
+## Selection and scene updates
+
+The scene search callback at COM_53 +0x8DDC restores record state through the setup path and finds the nearest active record. COM_42 +0x6514 links the child to the parent. The completion command at +0x1F04 and branch entry at +0x1F0A share the task setup. The selection controller calls the two row cursor commands. The window task applies a different mask on each tick.
+
+The COM_23 transition setup and slot update correspond to the COM_42 scene paths. COM_23 and COM_53 build 112 phase pairs. Eight grid writers copy rows until the count expires or a $FFFF word stops the copy. Each skips two original bytes. The called renderers remain outside these ranges.
+
+15 sources cover 53 mapped copies and 2658 bytes. Pinned vasm reproduced all code ranges. The static ISO matches. Runtime behavior remains unverified.
+
 ## Grid, scene and script controllers
 
 COM_68 +0x9920 completes a grid cursor task. The second entry at +0x9924 retains the input byte. SRUN_A +0x6176 resumes a script after ten ticks. COM_34 +0x1C88 reuses the existing completion callback without a source change.
