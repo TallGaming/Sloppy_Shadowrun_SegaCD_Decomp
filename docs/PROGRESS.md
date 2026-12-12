@@ -1,3 +1,3 @@
-State: 9351 matched spans / 783564 bytes. 89 Track C2 callbacks remain queued.
-Evidence: Scene actions and record state added 11 routines, 81 spans and 2962 bytes. The static ISO matches.
-Next: Review the COM_68 grid callback and choice commands.
+State: 9412 matched spans / 784294 bytes. 88 Track C2 callbacks remain queued.
+Evidence: Choice commands and grid state added 15 routines, 61 spans and 730 bytes. The static ISO matches.
+Next: Verify the mode scans and script word-block readers.

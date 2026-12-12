@@ -314736,7 +314736,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-23-p-queue-first-action-option-com23-6342"
           ],
           "file_offset": 25410,
           "in_ghidra": true,
@@ -314784,7 +314784,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-23-p-queue-second-action-option-com23-6416"
           ],
           "file_offset": 25622,
           "in_ghidra": true,
@@ -315627,7 +315627,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [29248, 29388, 29414, 29444, 29476]"
+            "decoded calls at file offsets [29248, 29388, 29414, 29444, 29476]",
+            "byte-exact maintained unit entry: com-23-p-queue-record-status-code-9103-com23-73ce"
           ],
           "file_offset": 29646,
           "in_ghidra": true,
@@ -315643,7 +315644,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [29380, 29436]"
+            "decoded calls at file offsets [29380, 29436]",
+            "byte-exact maintained unit entry: com-23-p-queue-record-status-code-9203-com23-73dc"
           ],
           "file_offset": 29660,
           "in_ghidra": true,
@@ -315662,6 +315664,7 @@
             "decoded branch from other catalog body: [28772, 28798]",
             "decoded calls at file offsets [28502]",
             "decoded incoming branch(es) [28772, 28798]",
+            "byte-exact maintained unit entry: com-23-p-select-choice-command-28-0-73ea",
             "decoded incoming branch from another unit at file+0x7064",
             "decoded incoming branch from another unit at file+0x707E"
           ],
@@ -315680,7 +315683,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [28752, 28776]"
+            "decoded calls at file offsets [28752, 28776]",
+            "byte-exact maintained unit entry: com-23-p-select-choice-command-28-1-73ee"
           ],
           "file_offset": 29678,
           "in_ghidra": true,
@@ -315699,6 +315703,7 @@
             "decoded branch from other catalog body: [28976, 28998]",
             "decoded calls at file offsets [28850]",
             "decoded incoming branch(es) [28976, 28998]",
+            "byte-exact maintained unit entry: com-23-p-select-choice-command-29-0-73f4",
             "decoded incoming branch from another unit at file+0x7130",
             "decoded incoming branch from another unit at file+0x7146"
           ],
@@ -315717,7 +315722,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [28958, 28980]"
+            "decoded calls at file offsets [28958, 28980]",
+            "byte-exact maintained unit entry: com-23-p-select-choice-command-29-1-73f8"
           ],
           "file_offset": 29688,
           "in_ghidra": true,
@@ -315735,6 +315741,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [29676, 29682]",
             "decoded incoming branch(es) [29676, 29682]",
+            "byte-exact maintained unit entry: com-23-p-queue-choice-field-28-com23-73fe",
             "decoded incoming branch from another unit at file+0x73EC",
             "decoded incoming branch from another unit at file+0x73F2"
           ],
@@ -315755,6 +315762,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [29686, 29692]",
             "decoded incoming branch(es) [29686, 29692]",
+            "byte-exact maintained unit entry: com-23-p-queue-choice-field-29-com23-740e",
             "decoded incoming branch from another unit at file+0x73F6",
             "decoded incoming branch from another unit at file+0x73FC"
           ],
@@ -316616,7 +316624,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-23-p-queue-initial-option-display-com23-8434"
           ],
           "file_offset": 33844,
           "in_ghidra": true,
@@ -316664,7 +316672,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-23-p-queue-alternate-option-display-com23-8518"
           ],
           "file_offset": 34072,
           "in_ghidra": true,
@@ -331850,7 +331858,7 @@
         {
           "end": 25422,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-23-p-queue-first-action-option-com23-6342"
           ],
           "kind": "code",
           "start": 25410
@@ -331884,7 +331892,7 @@
         {
           "end": 25634,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-23-p-queue-second-action-option-com23-6416"
           ],
           "kind": "code",
           "start": 25622
@@ -332242,12 +332250,76 @@
           "start": 29596
         },
         {
+          "end": 29660,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-23-p-queue-record-status-code-9103-com23-73ce"
+          ],
+          "kind": "code",
+          "start": 29646
+        },
+        {
+          "end": 29674,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-23-p-queue-record-status-code-9203-com23-73dc"
+          ],
+          "kind": "code",
+          "start": 29660
+        },
+        {
+          "end": 29678,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-23-p-select-choice-command-28-0-73ea"
+          ],
+          "kind": "code",
+          "start": 29674
+        },
+        {
+          "end": 29684,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-23-p-select-choice-command-28-1-73ee"
+          ],
+          "kind": "code",
+          "start": 29678
+        },
+        {
+          "end": 29688,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-23-p-select-choice-command-29-0-73f4"
+          ],
+          "kind": "code",
+          "start": 29684
+        },
+        {
+          "end": 29694,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-23-p-select-choice-command-29-1-73f8"
+          ],
+          "kind": "code",
+          "start": 29688
+        },
+        {
+          "end": 29710,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-23-p-queue-choice-field-28-com23-73fe"
+          ],
+          "kind": "code",
+          "start": 29694
+        },
+        {
+          "end": 29728,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-23-p-queue-choice-field-29-com23-740e"
+          ],
+          "kind": "code",
+          "start": 29710
+        },
+        {
           "end": 29740,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
-          "start": 29646
+          "start": 29728
         },
         {
           "end": 29792,
@@ -332700,12 +332772,20 @@
           "start": 33694
         },
         {
+          "end": 33856,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-23-p-queue-initial-option-display-com23-8434"
+          ],
+          "kind": "code",
+          "start": 33844
+        },
+        {
           "end": 33898,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
-          "start": 33844
+          "start": 33856
         },
         {
           "end": 34072,
@@ -332718,7 +332798,7 @@
         {
           "end": 34084,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-23-p-queue-alternate-option-display-com23-8518"
           ],
           "kind": "code",
           "start": 34072
@@ -335027,7 +335107,8 @@
         }
       ],
       "track_d_rejected": {
-        "Track D call lands in a gap or instruction": 2,
+        "Track D branch lands in a gap or instruction": 1,
+        "Track D call lands in a gap or instruction": 1,
         "unresolved Track D jmp": 1
       },
       "unresolved_direct_targets": [],
@@ -341115,7 +341196,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-24-p-queue-first-action-option-com23-6342"
           ],
           "file_offset": 25410,
           "in_ghidra": true,
@@ -341163,7 +341244,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-24-p-queue-second-action-option-com23-6416"
           ],
           "file_offset": 25622,
           "in_ghidra": true,
@@ -342006,7 +342087,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [29248, 29388, 29414, 29444, 29476]"
+            "decoded calls at file offsets [29248, 29388, 29414, 29444, 29476]",
+            "byte-exact maintained unit entry: com-24-p-queue-record-status-code-9103-com23-73ce"
           ],
           "file_offset": 29646,
           "in_ghidra": true,
@@ -342022,7 +342104,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [29380, 29436]"
+            "decoded calls at file offsets [29380, 29436]",
+            "byte-exact maintained unit entry: com-24-p-queue-record-status-code-9203-com23-73dc"
           ],
           "file_offset": 29660,
           "in_ghidra": true,
@@ -342041,6 +342124,7 @@
             "decoded branch from other catalog body: [28772, 28798]",
             "decoded calls at file offsets [28502]",
             "decoded incoming branch(es) [28772, 28798]",
+            "byte-exact maintained unit entry: com-24-p-select-choice-command-28-0-73ea",
             "decoded incoming branch from another unit at file+0x7064",
             "decoded incoming branch from another unit at file+0x707E"
           ],
@@ -342059,7 +342143,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [28752, 28776]"
+            "decoded calls at file offsets [28752, 28776]",
+            "byte-exact maintained unit entry: com-24-p-select-choice-command-28-1-73ee"
           ],
           "file_offset": 29678,
           "in_ghidra": true,
@@ -342078,6 +342163,7 @@
             "decoded branch from other catalog body: [28976, 28998]",
             "decoded calls at file offsets [28850]",
             "decoded incoming branch(es) [28976, 28998]",
+            "byte-exact maintained unit entry: com-24-p-select-choice-command-29-0-73f4",
             "decoded incoming branch from another unit at file+0x7130",
             "decoded incoming branch from another unit at file+0x7146"
           ],
@@ -342096,7 +342182,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [28958, 28980]"
+            "decoded calls at file offsets [28958, 28980]",
+            "byte-exact maintained unit entry: com-24-p-select-choice-command-29-1-73f8"
           ],
           "file_offset": 29688,
           "in_ghidra": true,
@@ -342114,6 +342201,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [29676, 29682]",
             "decoded incoming branch(es) [29676, 29682]",
+            "byte-exact maintained unit entry: com-24-p-queue-choice-field-28-com23-73fe",
             "decoded incoming branch from another unit at file+0x73EC",
             "decoded incoming branch from another unit at file+0x73F2"
           ],
@@ -342134,6 +342222,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [29686, 29692]",
             "decoded incoming branch(es) [29686, 29692]",
+            "byte-exact maintained unit entry: com-24-p-queue-choice-field-29-com23-740e",
             "decoded incoming branch from another unit at file+0x73F6",
             "decoded incoming branch from another unit at file+0x73FC"
           ],
@@ -342995,7 +343084,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-24-p-queue-initial-option-display-com23-8434"
           ],
           "file_offset": 33844,
           "in_ghidra": true,
@@ -343043,7 +343132,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-24-p-queue-alternate-option-display-com23-8518"
           ],
           "file_offset": 34072,
           "in_ghidra": true,
@@ -358229,7 +358318,7 @@
         {
           "end": 25422,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-24-p-queue-first-action-option-com23-6342"
           ],
           "kind": "code",
           "start": 25410
@@ -358263,7 +358352,7 @@
         {
           "end": 25634,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-24-p-queue-second-action-option-com23-6416"
           ],
           "kind": "code",
           "start": 25622
@@ -358621,12 +358710,76 @@
           "start": 29596
         },
         {
+          "end": 29660,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-24-p-queue-record-status-code-9103-com23-73ce"
+          ],
+          "kind": "code",
+          "start": 29646
+        },
+        {
+          "end": 29674,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-24-p-queue-record-status-code-9203-com23-73dc"
+          ],
+          "kind": "code",
+          "start": 29660
+        },
+        {
+          "end": 29678,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-24-p-select-choice-command-28-0-73ea"
+          ],
+          "kind": "code",
+          "start": 29674
+        },
+        {
+          "end": 29684,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-24-p-select-choice-command-28-1-73ee"
+          ],
+          "kind": "code",
+          "start": 29678
+        },
+        {
+          "end": 29688,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-24-p-select-choice-command-29-0-73f4"
+          ],
+          "kind": "code",
+          "start": 29684
+        },
+        {
+          "end": 29694,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-24-p-select-choice-command-29-1-73f8"
+          ],
+          "kind": "code",
+          "start": 29688
+        },
+        {
+          "end": 29710,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-24-p-queue-choice-field-28-com23-73fe"
+          ],
+          "kind": "code",
+          "start": 29694
+        },
+        {
+          "end": 29728,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-24-p-queue-choice-field-29-com23-740e"
+          ],
+          "kind": "code",
+          "start": 29710
+        },
+        {
           "end": 29740,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
-          "start": 29646
+          "start": 29728
         },
         {
           "end": 29792,
@@ -359079,12 +359232,20 @@
           "start": 33694
         },
         {
+          "end": 33856,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-24-p-queue-initial-option-display-com23-8434"
+          ],
+          "kind": "code",
+          "start": 33844
+        },
+        {
           "end": 33898,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
-          "start": 33844
+          "start": 33856
         },
         {
           "end": 34072,
@@ -359097,7 +359258,7 @@
         {
           "end": 34084,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-24-p-queue-alternate-option-display-com23-8518"
           ],
           "kind": "code",
           "start": 34072
@@ -361406,7 +361567,8 @@
         }
       ],
       "track_d_rejected": {
-        "Track D call lands in a gap or instruction": 2,
+        "Track D branch lands in a gap or instruction": 1,
+        "Track D call lands in a gap or instruction": 1,
         "unresolved Track D jmp": 1
       },
       "unresolved_direct_targets": [],
@@ -612853,6 +613015,7 @@
             "decoded branch from other catalog body: [29824, 29850]",
             "decoded calls at file offsets [29620]",
             "decoded incoming branch(es) [29824, 29850]",
+            "byte-exact maintained unit entry: com-42-p-select-choice-command-28-0-7800",
             "decoded incoming branch from another unit at file+0x7480",
             "decoded incoming branch from another unit at file+0x749A"
           ],
@@ -612871,7 +613034,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [29804, 29828]"
+            "decoded calls at file offsets [29804, 29828]",
+            "byte-exact maintained unit entry: com-42-p-select-choice-command-28-1-7804"
           ],
           "file_offset": 30724,
           "in_ghidra": true,
@@ -612890,6 +613054,7 @@
             "decoded branch from other catalog body: [30022, 30044]",
             "decoded calls at file offsets [29902]",
             "decoded incoming branch(es) [30022, 30044]",
+            "byte-exact maintained unit entry: com-42-p-select-choice-command-29-0-780a",
             "decoded incoming branch from another unit at file+0x7546",
             "decoded incoming branch from another unit at file+0x755C"
           ],
@@ -612908,7 +613073,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [30004, 30026]"
+            "decoded calls at file offsets [30004, 30026]",
+            "byte-exact maintained unit entry: com-42-p-select-choice-command-29-1-780e"
           ],
           "file_offset": 30734,
           "in_ghidra": true,
@@ -612926,6 +613092,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [30722, 30728]",
             "decoded incoming branch(es) [30722, 30728]",
+            "byte-exact maintained unit entry: com-42-p-queue-choice-field-28-com42-7814",
             "decoded incoming branch from another unit at file+0x7802",
             "decoded incoming branch from another unit at file+0x7808"
           ],
@@ -612946,6 +613113,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [30732, 30738]",
             "decoded incoming branch(es) [30732, 30738]",
+            "byte-exact maintained unit entry: com-42-p-queue-choice-field-29-com42-7824",
             "decoded incoming branch from another unit at file+0x780C",
             "decoded incoming branch from another unit at file+0x7812"
           ],
@@ -628652,12 +628820,52 @@
           "start": 30706
         },
         {
-          "end": 30774,
+          "end": 30724,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-42-p-select-choice-command-28-0-7800"
           ],
           "kind": "code",
           "start": 30720
+        },
+        {
+          "end": 30730,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-42-p-select-choice-command-28-1-7804"
+          ],
+          "kind": "code",
+          "start": 30724
+        },
+        {
+          "end": 30734,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-42-p-select-choice-command-29-0-780a"
+          ],
+          "kind": "code",
+          "start": 30730
+        },
+        {
+          "end": 30740,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-42-p-select-choice-command-29-1-780e"
+          ],
+          "kind": "code",
+          "start": 30734
+        },
+        {
+          "end": 30756,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-42-p-queue-choice-field-28-com42-7814"
+          ],
+          "kind": "code",
+          "start": 30740
+        },
+        {
+          "end": 30774,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-42-p-queue-choice-field-29-com42-7824"
+          ],
+          "kind": "code",
+          "start": 30756
         },
         {
           "end": 30786,
@@ -631168,7 +631376,8 @@
         }
       ],
       "track_d_rejected": {
-        "Track D call lands in a gap or instruction": 2
+        "Track D branch lands in a gap or instruction": 1,
+        "Track D call lands in a gap or instruction": 1
       },
       "unresolved_direct_targets": [],
       "unsupported_entries": 10
@@ -637871,6 +638080,7 @@
             "decoded branch from other catalog body: [29824, 29850]",
             "decoded calls at file offsets [29620]",
             "decoded incoming branch(es) [29824, 29850]",
+            "byte-exact maintained unit entry: com-43-p-select-choice-command-28-0-7800",
             "decoded incoming branch from another unit at file+0x7480",
             "decoded incoming branch from another unit at file+0x749A"
           ],
@@ -637889,7 +638099,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [29804, 29828]"
+            "decoded calls at file offsets [29804, 29828]",
+            "byte-exact maintained unit entry: com-43-p-select-choice-command-28-1-7804"
           ],
           "file_offset": 30724,
           "in_ghidra": true,
@@ -637908,6 +638119,7 @@
             "decoded branch from other catalog body: [30022, 30044]",
             "decoded calls at file offsets [29902]",
             "decoded incoming branch(es) [30022, 30044]",
+            "byte-exact maintained unit entry: com-43-p-select-choice-command-29-0-780a",
             "decoded incoming branch from another unit at file+0x7546",
             "decoded incoming branch from another unit at file+0x755C"
           ],
@@ -637926,7 +638138,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [30004, 30026]"
+            "decoded calls at file offsets [30004, 30026]",
+            "byte-exact maintained unit entry: com-43-p-select-choice-command-29-1-780e"
           ],
           "file_offset": 30734,
           "in_ghidra": true,
@@ -637944,6 +638157,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [30722, 30728]",
             "decoded incoming branch(es) [30722, 30728]",
+            "byte-exact maintained unit entry: com-43-p-queue-choice-field-28-com42-7814",
             "decoded incoming branch from another unit at file+0x7802",
             "decoded incoming branch from another unit at file+0x7808"
           ],
@@ -637964,6 +638178,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [30732, 30738]",
             "decoded incoming branch(es) [30732, 30738]",
+            "byte-exact maintained unit entry: com-43-p-queue-choice-field-29-com42-7824",
             "decoded incoming branch from another unit at file+0x780C",
             "decoded incoming branch from another unit at file+0x7812"
           ],
@@ -653670,12 +653885,52 @@
           "start": 30706
         },
         {
-          "end": 30774,
+          "end": 30724,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-43-p-select-choice-command-28-0-7800"
           ],
           "kind": "code",
           "start": 30720
+        },
+        {
+          "end": 30730,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-43-p-select-choice-command-28-1-7804"
+          ],
+          "kind": "code",
+          "start": 30724
+        },
+        {
+          "end": 30734,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-43-p-select-choice-command-29-0-780a"
+          ],
+          "kind": "code",
+          "start": 30730
+        },
+        {
+          "end": 30740,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-43-p-select-choice-command-29-1-780e"
+          ],
+          "kind": "code",
+          "start": 30734
+        },
+        {
+          "end": 30756,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-43-p-queue-choice-field-28-com42-7814"
+          ],
+          "kind": "code",
+          "start": 30740
+        },
+        {
+          "end": 30774,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-43-p-queue-choice-field-29-com42-7824"
+          ],
+          "kind": "code",
+          "start": 30756
         },
         {
           "end": 30786,
@@ -656186,7 +656441,8 @@
         }
       ],
       "track_d_rejected": {
-        "Track D call lands in a gap or instruction": 2
+        "Track D branch lands in a gap or instruction": 1,
+        "Track D call lands in a gap or instruction": 1
       },
       "unresolved_direct_targets": [],
       "unsupported_entries": 10
@@ -662889,6 +663145,7 @@
             "decoded branch from other catalog body: [29824, 29850]",
             "decoded calls at file offsets [29620]",
             "decoded incoming branch(es) [29824, 29850]",
+            "byte-exact maintained unit entry: com-44-p-select-choice-command-28-0-7800",
             "decoded incoming branch from another unit at file+0x7480",
             "decoded incoming branch from another unit at file+0x749A"
           ],
@@ -662907,7 +663164,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [29804, 29828]"
+            "decoded calls at file offsets [29804, 29828]",
+            "byte-exact maintained unit entry: com-44-p-select-choice-command-28-1-7804"
           ],
           "file_offset": 30724,
           "in_ghidra": true,
@@ -662926,6 +663184,7 @@
             "decoded branch from other catalog body: [30022, 30044]",
             "decoded calls at file offsets [29902]",
             "decoded incoming branch(es) [30022, 30044]",
+            "byte-exact maintained unit entry: com-44-p-select-choice-command-29-0-780a",
             "decoded incoming branch from another unit at file+0x7546",
             "decoded incoming branch from another unit at file+0x755C"
           ],
@@ -662944,7 +663203,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [30004, 30026]"
+            "decoded calls at file offsets [30004, 30026]",
+            "byte-exact maintained unit entry: com-44-p-select-choice-command-29-1-780e"
           ],
           "file_offset": 30734,
           "in_ghidra": true,
@@ -662962,6 +663222,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [30722, 30728]",
             "decoded incoming branch(es) [30722, 30728]",
+            "byte-exact maintained unit entry: com-44-p-queue-choice-field-28-com42-7814",
             "decoded incoming branch from another unit at file+0x7802",
             "decoded incoming branch from another unit at file+0x7808"
           ],
@@ -662982,6 +663243,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [30732, 30738]",
             "decoded incoming branch(es) [30732, 30738]",
+            "byte-exact maintained unit entry: com-44-p-queue-choice-field-29-com42-7824",
             "decoded incoming branch from another unit at file+0x780C",
             "decoded incoming branch from another unit at file+0x7812"
           ],
@@ -678688,12 +678950,52 @@
           "start": 30706
         },
         {
-          "end": 30774,
+          "end": 30724,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-44-p-select-choice-command-28-0-7800"
           ],
           "kind": "code",
           "start": 30720
+        },
+        {
+          "end": 30730,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-44-p-select-choice-command-28-1-7804"
+          ],
+          "kind": "code",
+          "start": 30724
+        },
+        {
+          "end": 30734,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-44-p-select-choice-command-29-0-780a"
+          ],
+          "kind": "code",
+          "start": 30730
+        },
+        {
+          "end": 30740,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-44-p-select-choice-command-29-1-780e"
+          ],
+          "kind": "code",
+          "start": 30734
+        },
+        {
+          "end": 30756,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-44-p-queue-choice-field-28-com42-7814"
+          ],
+          "kind": "code",
+          "start": 30740
+        },
+        {
+          "end": 30774,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-44-p-queue-choice-field-29-com42-7824"
+          ],
+          "kind": "code",
+          "start": 30756
         },
         {
           "end": 30786,
@@ -681204,7 +681506,8 @@
         }
       ],
       "track_d_rejected": {
-        "Track D call lands in a gap or instruction": 2
+        "Track D branch lands in a gap or instruction": 1,
+        "Track D call lands in a gap or instruction": 1
       },
       "unresolved_direct_targets": [],
       "unsupported_entries": 10
@@ -778325,6 +778628,7 @@
             "decoded branch from other catalog body: [29824, 29850]",
             "decoded calls at file offsets [29620]",
             "decoded incoming branch(es) [29824, 29850]",
+            "byte-exact maintained unit entry: com-53-p-select-choice-command-28-0-7800",
             "decoded incoming branch from another unit at file+0x7480",
             "decoded incoming branch from another unit at file+0x749A"
           ],
@@ -778343,7 +778647,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [29804, 29828]"
+            "decoded calls at file offsets [29804, 29828]",
+            "byte-exact maintained unit entry: com-53-p-select-choice-command-28-1-7804"
           ],
           "file_offset": 30724,
           "in_ghidra": true,
@@ -778362,6 +778667,7 @@
             "decoded branch from other catalog body: [30022, 30044]",
             "decoded calls at file offsets [29902]",
             "decoded incoming branch(es) [30022, 30044]",
+            "byte-exact maintained unit entry: com-53-p-select-choice-command-29-0-780a",
             "decoded incoming branch from another unit at file+0x7546",
             "decoded incoming branch from another unit at file+0x755C"
           ],
@@ -778380,7 +778686,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [30004, 30026]"
+            "decoded calls at file offsets [30004, 30026]",
+            "byte-exact maintained unit entry: com-53-p-select-choice-command-29-1-780e"
           ],
           "file_offset": 30734,
           "in_ghidra": true,
@@ -778398,6 +778705,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [30722, 30728]",
             "decoded incoming branch(es) [30722, 30728]",
+            "byte-exact maintained unit entry: com-53-p-queue-choice-field-28-com42-7814",
             "decoded incoming branch from another unit at file+0x7802",
             "decoded incoming branch from another unit at file+0x7808"
           ],
@@ -778418,6 +778726,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [30732, 30738]",
             "decoded incoming branch(es) [30732, 30738]",
+            "byte-exact maintained unit entry: com-53-p-queue-choice-field-29-com42-7824",
             "decoded incoming branch from another unit at file+0x780C",
             "decoded incoming branch from another unit at file+0x7812"
           ],
@@ -793533,12 +793842,52 @@
           "start": 30706
         },
         {
-          "end": 30774,
+          "end": 30724,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-53-p-select-choice-command-28-0-7800"
           ],
           "kind": "code",
           "start": 30720
+        },
+        {
+          "end": 30730,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-53-p-select-choice-command-28-1-7804"
+          ],
+          "kind": "code",
+          "start": 30724
+        },
+        {
+          "end": 30734,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-53-p-select-choice-command-29-0-780a"
+          ],
+          "kind": "code",
+          "start": 30730
+        },
+        {
+          "end": 30740,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-53-p-select-choice-command-29-1-780e"
+          ],
+          "kind": "code",
+          "start": 30734
+        },
+        {
+          "end": 30756,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-53-p-queue-choice-field-28-com42-7814"
+          ],
+          "kind": "code",
+          "start": 30740
+        },
+        {
+          "end": 30774,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-53-p-queue-choice-field-29-com42-7824"
+          ],
+          "kind": "code",
+          "start": 30756
         },
         {
           "end": 30786,
@@ -795912,7 +796261,8 @@
         }
       ],
       "track_d_rejected": {
-        "Track D call lands in a gap or instruction": 2
+        "Track D branch lands in a gap or instruction": 1,
+        "Track D call lands in a gap or instruction": 1
       },
       "unresolved_direct_targets": [],
       "unsupported_entries": 11
@@ -802512,6 +802862,7 @@
             "decoded branch from other catalog body: [29824, 29850]",
             "decoded calls at file offsets [29620]",
             "decoded incoming branch(es) [29824, 29850]",
+            "byte-exact maintained unit entry: com-54-p-select-choice-command-28-0-7800",
             "decoded incoming branch from another unit at file+0x7480",
             "decoded incoming branch from another unit at file+0x749A"
           ],
@@ -802530,7 +802881,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [29804, 29828]"
+            "decoded calls at file offsets [29804, 29828]",
+            "byte-exact maintained unit entry: com-54-p-select-choice-command-28-1-7804"
           ],
           "file_offset": 30724,
           "in_ghidra": true,
@@ -802549,6 +802901,7 @@
             "decoded branch from other catalog body: [30022, 30044]",
             "decoded calls at file offsets [29902]",
             "decoded incoming branch(es) [30022, 30044]",
+            "byte-exact maintained unit entry: com-54-p-select-choice-command-29-0-780a",
             "decoded incoming branch from another unit at file+0x7546",
             "decoded incoming branch from another unit at file+0x755C"
           ],
@@ -802567,7 +802920,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [30004, 30026]"
+            "decoded calls at file offsets [30004, 30026]",
+            "byte-exact maintained unit entry: com-54-p-select-choice-command-29-1-780e"
           ],
           "file_offset": 30734,
           "in_ghidra": true,
@@ -802585,6 +802939,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [30722, 30728]",
             "decoded incoming branch(es) [30722, 30728]",
+            "byte-exact maintained unit entry: com-54-p-queue-choice-field-28-com42-7814",
             "decoded incoming branch from another unit at file+0x7802",
             "decoded incoming branch from another unit at file+0x7808"
           ],
@@ -802605,6 +802960,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [30732, 30738]",
             "decoded incoming branch(es) [30732, 30738]",
+            "byte-exact maintained unit entry: com-54-p-queue-choice-field-29-com42-7824",
             "decoded incoming branch from another unit at file+0x780C",
             "decoded incoming branch from another unit at file+0x7812"
           ],
@@ -817720,12 +818076,52 @@
           "start": 30706
         },
         {
-          "end": 30774,
+          "end": 30724,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-54-p-select-choice-command-28-0-7800"
           ],
           "kind": "code",
           "start": 30720
+        },
+        {
+          "end": 30730,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-54-p-select-choice-command-28-1-7804"
+          ],
+          "kind": "code",
+          "start": 30724
+        },
+        {
+          "end": 30734,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-54-p-select-choice-command-29-0-780a"
+          ],
+          "kind": "code",
+          "start": 30730
+        },
+        {
+          "end": 30740,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-54-p-select-choice-command-29-1-780e"
+          ],
+          "kind": "code",
+          "start": 30734
+        },
+        {
+          "end": 30756,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-54-p-queue-choice-field-28-com42-7814"
+          ],
+          "kind": "code",
+          "start": 30740
+        },
+        {
+          "end": 30774,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-54-p-queue-choice-field-29-com42-7824"
+          ],
+          "kind": "code",
+          "start": 30756
         },
         {
           "end": 30786,
@@ -820099,7 +820495,8 @@
         }
       ],
       "track_d_rejected": {
-        "Track D call lands in a gap or instruction": 2
+        "Track D branch lands in a gap or instruction": 1,
+        "Track D call lands in a gap or instruction": 1
       },
       "unresolved_direct_targets": [],
       "unsupported_entries": 11
@@ -1070071,13 +1070468,15 @@
         },
         {
           "evidence": [
+            "byte-exact maintained unit entry: com-68-p-com-68-update-grid-task-8a90-8a90",
             "verified record callback producer: COM_68.P:record-pool:3dba:8a48:8a90",
             "verified record callback producer: COM_68.P:record-pool:3dba:a4d4:8a90"
           ],
           "file_offset": 35472,
           "in_ghidra": false,
-          "kind": "indirect_target",
+          "kind": "function",
           "kinds": [
+            "function",
             "indirect_target"
           ],
           "pc": 16747152,
@@ -1084874,7 +1085273,6 @@
           6430,
           7086,
           27350,
-          35472,
           46736
         ],
         "newly_mapped_direct_calls": [
@@ -1086380,96 +1086778,6 @@
             "instruction_bytes": "6100c004",
             "site_file_offset": 32536,
             "target_file_offset": 16158
-          },
-          {
-            "callback_edge_ids": [
-              "COM_68.P:record-pool:3dba:8a48:8a90",
-              "COM_68.P:record-pool:3dba:a4d4:8a90"
-            ],
-            "callback_file_offset": 35472,
-            "instruction_bytes": "6100b490",
-            "site_file_offset": 35468,
-            "target_file_offset": 16158
-          },
-          {
-            "callback_edge_ids": [
-              "COM_68.P:record-pool:3dba:8a48:8a90",
-              "COM_68.P:record-pool:3dba:a4d4:8a90"
-            ],
-            "callback_file_offset": 35472,
-            "instruction_bytes": "610000bc",
-            "site_file_offset": 35506,
-            "target_file_offset": 35696
-          },
-          {
-            "callback_edge_ids": [
-              "COM_68.P:record-pool:3dba:8a48:8a90",
-              "COM_68.P:record-pool:3dba:a4d4:8a90"
-            ],
-            "callback_file_offset": 35472,
-            "instruction_bytes": "6100003a",
-            "site_file_offset": 35512,
-            "target_file_offset": 35572
-          },
-          {
-            "callback_edge_ids": [
-              "COM_68.P:record-pool:3dba:8a48:8a90",
-              "COM_68.P:record-pool:3dba:a4d4:8a90"
-            ],
-            "callback_file_offset": 35472,
-            "instruction_bytes": "6100c706",
-            "site_file_offset": 35536,
-            "target_file_offset": 20952
-          },
-          {
-            "callback_edge_ids": [
-              "COM_68.P:record-pool:3dba:8a48:8a90",
-              "COM_68.P:record-pool:3dba:a4d4:8a90"
-            ],
-            "callback_file_offset": 35472,
-            "instruction_bytes": "6100b440",
-            "site_file_offset": 35548,
-            "target_file_offset": 16158
-          },
-          {
-            "callback_edge_ids": [
-              "COM_68.P:record-pool:3dba:8a48:8a90",
-              "COM_68.P:record-pool:3dba:a4d4:8a90"
-            ],
-            "callback_file_offset": 35472,
-            "instruction_bytes": "6100008e",
-            "site_file_offset": 35552,
-            "target_file_offset": 35696
-          },
-          {
-            "callback_edge_ids": [
-              "COM_68.P:record-pool:3dba:8a48:8a90",
-              "COM_68.P:record-pool:3dba:a4d4:8a90"
-            ],
-            "callback_file_offset": 35472,
-            "instruction_bytes": "6100b406",
-            "site_file_offset": 35606,
-            "target_file_offset": 16158
-          },
-          {
-            "callback_edge_ids": [
-              "COM_68.P:record-pool:3dba:8a48:8a90",
-              "COM_68.P:record-pool:3dba:a4d4:8a90"
-            ],
-            "callback_file_offset": 35472,
-            "instruction_bytes": "61000054",
-            "site_file_offset": 35610,
-            "target_file_offset": 35696
-          },
-          {
-            "callback_edge_ids": [
-              "COM_68.P:record-pool:3dba:8a48:8a90",
-              "COM_68.P:record-pool:3dba:a4d4:8a90"
-            ],
-            "callback_file_offset": 35472,
-            "instruction_bytes": "6100c64e",
-            "site_file_offset": 35628,
-            "target_file_offset": 20860
           }
         ],
         "possible_edges": [
@@ -1090293,7 +1090601,7 @@
         {
           "end": 35572,
           "evidence": [
-            "strict callback CFG; proven possible registration edge COM_68.P:record-pool:3dba:8a48:8a90"
+            "byte-exact maintained instruction-only unit: com-68-p-com-68-update-grid-task-8a90-8a90"
           ],
           "kind": "code",
           "start": 35468
@@ -1090309,7 +1090617,7 @@
         {
           "end": 35642,
           "evidence": [
-            "strict callback CFG; proven possible registration edge COM_68.P:record-pool:3dba:8a48:8a90"
+            "byte-exact maintained instruction-only unit: com-68-p-com-68-update-grid-task-8a90-8a90"
           ],
           "kind": "code",
           "start": 35600
@@ -1221068,6 +1221376,7 @@
             "decoded branch from other catalog body: [29824, 29850]",
             "decoded calls at file offsets [29620]",
             "decoded incoming branch(es) [29824, 29850]",
+            "byte-exact maintained unit entry: com-74-p-select-choice-command-28-0-7800",
             "decoded incoming branch from another unit at file+0x7480",
             "decoded incoming branch from another unit at file+0x749A"
           ],
@@ -1221086,7 +1221395,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [29804, 29828]"
+            "decoded calls at file offsets [29804, 29828]",
+            "byte-exact maintained unit entry: com-74-p-select-choice-command-28-1-7804"
           ],
           "file_offset": 30724,
           "in_ghidra": true,
@@ -1221105,6 +1221415,7 @@
             "decoded branch from other catalog body: [30022, 30044]",
             "decoded calls at file offsets [29902]",
             "decoded incoming branch(es) [30022, 30044]",
+            "byte-exact maintained unit entry: com-74-p-select-choice-command-29-0-780a",
             "decoded incoming branch from another unit at file+0x7546",
             "decoded incoming branch from another unit at file+0x755C"
           ],
@@ -1221123,7 +1221434,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [30004, 30026]"
+            "decoded calls at file offsets [30004, 30026]",
+            "byte-exact maintained unit entry: com-74-p-select-choice-command-29-1-780e"
           ],
           "file_offset": 30734,
           "in_ghidra": true,
@@ -1221141,6 +1221453,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [30722, 30728]",
             "decoded incoming branch(es) [30722, 30728]",
+            "byte-exact maintained unit entry: com-74-p-queue-choice-field-28-com42-7814",
             "decoded incoming branch from another unit at file+0x7802",
             "decoded incoming branch from another unit at file+0x7808"
           ],
@@ -1221161,6 +1221474,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [30732, 30738]",
             "decoded incoming branch(es) [30732, 30738]",
+            "byte-exact maintained unit entry: com-74-p-queue-choice-field-29-com42-7824",
             "decoded incoming branch from another unit at file+0x780C",
             "decoded incoming branch from another unit at file+0x7812"
           ],
@@ -1236276,12 +1236590,52 @@
           "start": 30706
         },
         {
-          "end": 30774,
+          "end": 30724,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-74-p-select-choice-command-28-0-7800"
           ],
           "kind": "code",
           "start": 30720
+        },
+        {
+          "end": 30730,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-74-p-select-choice-command-28-1-7804"
+          ],
+          "kind": "code",
+          "start": 30724
+        },
+        {
+          "end": 30734,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-74-p-select-choice-command-29-0-780a"
+          ],
+          "kind": "code",
+          "start": 30730
+        },
+        {
+          "end": 30740,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-74-p-select-choice-command-29-1-780e"
+          ],
+          "kind": "code",
+          "start": 30734
+        },
+        {
+          "end": 30756,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-74-p-queue-choice-field-28-com42-7814"
+          ],
+          "kind": "code",
+          "start": 30740
+        },
+        {
+          "end": 30774,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-74-p-queue-choice-field-29-com42-7824"
+          ],
+          "kind": "code",
+          "start": 30756
         },
         {
           "end": 30786,
@@ -1238655,7 +1239009,8 @@
         }
       ],
       "track_d_rejected": {
-        "Track D call lands in a gap or instruction": 2
+        "Track D branch lands in a gap or instruction": 1,
+        "Track D call lands in a gap or instruction": 1
       },
       "unresolved_direct_targets": [],
       "unsupported_entries": 11
@@ -1239610,11 +1239965,11 @@
     "reference/code_map_bios_vectors.json": "dfecd2974a2caa15a1291d6061590194312ef43a5c57fc1ebd5ff859827644d8",
     "reference/code_map_trace_evidence.json": "6f615fa1b46317bf3d5139e008e73598d813b4b5acee5eb9857509613beb9f3b",
     "reference/code_map_vendor_evidence.json": "8dc757288c41b032457e2d7a5fa2fc1c5a74b306806c2fb2db4a35bf8187e7dc",
-    "reference/function_census.json": "56499393c62f7095309fdfc01f616860a6adab1e26739376600af1ee970735a2",
+    "reference/function_census.json": "af1d74fb68bafee02c1f7e8c28f9ca4ad00615714032b58e41f91ee2a5b759cb",
     "reference/ghidra_function_discovery.json": "cf7275b3567355eae48515b6d560dc1920b045f451ab7a18034df59bddb1e169",
     "reference/ghidra_vendor_comparison.json": "f4245086831ab8e71c96307fda17aef62193105fa0042f96960759ba1ce4cb38",
     "reference/inventory.json": "720dd688f9d5846527bd2c9d2cb06028ee283ab692c65792e48c061d10cfc9ca",
-    "reference/manifest.json": "b52b5c37922c0a3867991899976ed35e272c5c98d58e5bb4e6be1870a521c6f5",
+    "reference/manifest.json": "9e991311260d8834c6067b263a959d3ecb8d5b6649e0c63d677e25360064865b",
     "reference/static-checkpoints/function-census-reconciliation-2026-12-01/audit.json": "21f55a17e60514908aec65d79a87b91ddaf43d091946bb24d25923e8a8d18b57",
     "reference/track_e_evidence.json": "5e580b03a2aa582dd8f875a701f71968d8709d669dd6c2e49e2126db4d6a88a7",
     "reference/track_f_evidence.json": "c4441770d040e98fa78565bb01ff2188308bf372acc58c9e0031481c6cae98b9",
@@ -1240086,19 +1240441,29 @@
     "src/shared/publish_selected_record_value.s": "a30b434d67069918e21ee166bdab0c031e9b7e75d3e938ca08010beadd942472",
     "src/shared/quantize_scene_direction_com42.s": "07cce7f19c499143caa8d11548bd83adc7ab4b76500ae7ec15bdca87e70fa696",
     "src/shared/queue_action_display_frame.s": "3d8771def3a182448e5de4d4fe45f9b130187de3c76a85aa3efe835c06330c7e",
+    "src/shared/queue_alternate_option_display_com23.s": "eafecc7671da6cf0328f366b91f8a7d28eda0d1c2684a4be45f6e1bce4c5d24e",
+    "src/shared/queue_choice_field_28_com23.s": "3b63190f76addde8a293357a9870a041c6ba0f1fe641172eca398e0c30304a55",
+    "src/shared/queue_choice_field_28_com42.s": "ecf898c2d6f5e95a5a6ff6c0d88e176dc189752dc07bd662473348ccd7c288bf",
+    "src/shared/queue_choice_field_29_com23.s": "74350d433893b58904d35e79d0d232d4c8e1fb922d083400d419e811dd2499b2",
+    "src/shared/queue_choice_field_29_com42.s": "49bd9d7f4105fa8f9abbf3d8cbef9c75a499c34548a37406f69e84359dd71c27",
+    "src/shared/queue_first_action_option_com23.s": "74271ef2e91907acccfde2520c3872584a7fd0e84930f70f746672f34fdb8f70",
     "src/shared/queue_first_record_option_code_9101_com23_64e6.s": "5e6288510107dc53d559690420566172356dca7e460d5528279ee850e01c5721",
     "src/shared/queue_first_record_option_code_9101_com42_6944.s": "0a3ded4af5a2d69a955530cdc3eda19e2ebedb16f0e9e0548c6d958494f5624b",
     "src/shared/queue_first_record_option_code_9201_com23_64f6.s": "db0c18aebde481ef585a4112b846573bfdd7e13f42072d6e39ca4ce9f07204c5",
     "src/shared/queue_first_record_option_code_9201_com42_6954.s": "289df56afc74a13d6e14f19fe40cd8b0d3b22c545c80c9cd838fb92b172d2676",
     "src/shared/queue_first_record_option_preamble_com42_679e.s": "b61128e4a184881ef2baa467c7fc3841a63dc73892a0a641079b237f132abc30",
+    "src/shared/queue_initial_option_display_com23.s": "35f020d31b021c6a0ea1ead6cfbc92b834ea21be3e3d4ae7c5869e6d70df59ef",
     "src/shared/queue_record_bit_choice_action.s": "3f3fcc93099f2c1a9c84ebadd39794d6c073a7e72fef62468884bfed67205706",
     "src/shared/queue_record_choice_action.s": "950b89bf33f5be7b78548022d281010f9001d328c041a747246fdc2cfd8fb948",
     "src/shared/queue_record_display_frame.s": "d37cc481126c515afed7600b4f693408ac236547c4e65f0416306b67485af4bc",
     "src/shared/queue_record_option_code_9100_com23_2e12.s": "fe1d8fa8a147218b786e1fbe64555593610eb0d73f3113c570f1d8ffb7fd9d27",
     "src/shared/queue_record_option_code_9200_com23_2e26.s": "7245b38844e7aa31fb7acea8e2ccc1aec743681f594d14af3d715156adbc2e03",
     "src/shared/queue_record_selection_mode.s": "669325af65c6cf99528fd8a1a661490c27db1c7686fc5366078a3f0f8a574c6c",
+    "src/shared/queue_record_status_code_9103_com23.s": "b2690b9ae54907451b607abda9f79d4cf45e2acb671bf965c17c0ac799b8ceed",
     "src/shared/queue_record_status_code_9103_com42_77e4.s": "8424b0f5d34a562b367533e6226c63d71df4d21aa16e5572f0df0b539bbfc776",
+    "src/shared/queue_record_status_code_9203_com23.s": "de4dcf0ac5b111750e1c75e6c8711787f57b8a65c1063222a1000a338b0b555c",
     "src/shared/queue_record_status_code_9203_com42_77f2.s": "e24a759671d5045e287b41a5c3e66cf86e09af9326c62edbcb180ed568ce41e9",
+    "src/shared/queue_second_action_option_com23.s": "76f0b0d963b973b08660d28dcd957e4ea33f98db3f884188b7ac227ecd0c0581",
     "src/shared/queue_second_record_option_code_9102_com23_6506.s": "03013d2c60ac42b0f37fdade2c257346f6cc1c60f0029132fa592b3f1f06d7f0",
     "src/shared/queue_second_record_option_code_9102_com42_6964.s": "c47c6143a475fb17b32c5a4af1589417a0c4e73ee9c3be9afb57b577482325cf",
     "src/shared/queue_second_record_option_code_9202_com23_6516.s": "6cc2c52ab9364b7be5687822b970fde716abc12a1d216d3bc1963a204812a762",
@@ -1240177,6 +1240542,10 @@
     "src/shared/select_action_result_com_60.s": "59ce1d34bacd5cfdcb7fe3fc46efd0e15d2f532927e54f0c45aab4727eb1867a",
     "src/shared/select_action_result_com_62.s": "5b25e5228d2121c1092d72eefef330c4a981577483ae08f5d1140237fd15b551",
     "src/shared/select_actor_scan_com11.s": "700a462410d082f2ff5f98dcd873f345ba95b68465a6cc5eba352d4ae69426eb",
+    "src/shared/select_choice_command_28_0.s": "b6444abc07403277350a78b590f3384a30497eb2aca2f1b0ca98b8afc253d2f4",
+    "src/shared/select_choice_command_28_1.s": "2c8865a7690ef1abb7521f61173382491098ec58db0f0c7088f55be252f09ea8",
+    "src/shared/select_choice_command_29_0.s": "6c0fc9ab3b1158d16adc077dfcf3c59931288813171a8acc21055405134297c2",
+    "src/shared/select_choice_command_29_1.s": "62ec1e0d4ad5230729147efb752cd72893188fffa43143e58e3128e9db18283b",
     "src/shared/select_displayed_record_option_com23.s": "0d21dd3fb9b15e348e8827c4dfbda5b9ad31174a5a149f333aaf525c50bc3591",
     "src/shared/select_grid_record.s": "e00d43a7e103c20194af6a515baffd8a5a4bd89958676aa531d2df45a32844d3",
     "src/shared/select_mode_display_slot.s": "70d94323291e3b3082297e4ca8ed601fd89806c8e382274cb4767cb034f78295",
@@ -1241069,6 +1241438,7 @@
     "src/units/com_68_test_neighbor_grid_y_8c26.asm": "eeab529ceca24fd41245db09b4d72a5154ddd7cc95ceeb0f77341546f9ef131a",
     "src/units/com_68_test_record_grid_cell_51fa.asm": "0d0c44d467426dcd743bd3dfc7b2c2abbab4a3add450dc3974798d84257d3b9c",
     "src/units/com_68_test_record_grid_cell_bbac.asm": "12c1ff20db48fabc8bf5913705245ae001e224ecbf9bf53b96fbe1961ab2ea93",
+    "src/units/com_68_update_grid_task_8a90.asm": "ec10ce9bf379da0109f76b42ad5c5be6198e9a1d40b6c19db59ab2cec62f5c1e",
     "src/units/com_68_update_record_grid_boundary_flag_875a.asm": "d14419e4482f271a855f38a5abcb28226a8c3dd2f97fa451418f042e9aa2720f",
     "src/units/com_68_update_scene_window_and_resume_4f74.asm": "2df4e19b6131922c631bab84ba3f84809a5115a76edafbd296f07205e5910549",
     "src/units/com_68_update_selected_record_cell_4634.asm": "c52b85d07b87cd63b240c36a9285d7296796fffecb82220cbb365f0223ee4fdd",
@@ -1312894,8 +1313264,8 @@
     "distinct_instruction_keys": 72543,
     "entries_by_kind": {
       "branch_in": 1078,
-      "function": 22658,
-      "indirect_target": 186,
+      "function": 22659,
+      "indirect_target": 185,
       "interrupt": 0,
       "overlay_entry": 0,
       "resume_point": 236,
@@ -1312903,7 +1313273,7 @@
     },
     "entry_kind_memberships": {
       "branch_in": 2979,
-      "function": 22658,
+      "function": 22659,
       "indirect_target": 1308,
       "overlay_entry": 44,
       "resume_point": 241
@@ -1312933,8 +1313303,8 @@
     },
     "pointer_targets_unresolved": 1906,
     "record_callbacks": {
-      "new_callback_entries": 184,
-      "newly_mapped_direct_calls": 6344,
+      "new_callback_entries": 183,
+      "newly_mapped_direct_calls": 6335,
       "possible_edges": 1319,
       "promoted_target_identities": 1282,
       "rejected_edges": 85,
@@ -1312948,7 +1313318,7 @@
       "unknown": 491002
     },
     "regions_by_kind": {
-      "code": 14777,
+      "code": 14825,
       "data": 1161,
       "padding": 0,
       "pointer_table": 1,
