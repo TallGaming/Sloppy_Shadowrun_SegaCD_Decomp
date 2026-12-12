@@ -1,12 +1,12 @@
 # Handoff - 2026-12-12
 
-The pilot and 8984 assembly units cover 8985 spans and 752446 bytes from 1664 sources. Selected record calculations added 13 routines, 13 spans and 260 bytes. Check the next metric tables and record option handlers.
+The pilot and 8999 assembly units cover 9000 spans and 752748 bytes from 1676 sources. Record metrics and option tables added 15 routines, 15 spans and 302 bytes. Review selection command pairs and linked record data.
 
-Strict mapped game code is 750732 / 1603072 bytes (46.83%). Cataloged-body overlap is 605754 / 1355508 (44.69%). Unique source coverage is 176466 / 328340 (53.74%). The historical game-code denominator excludes BTL images.
+Strict mapped game code is 751034 / 1603072 bytes (46.85%). Cataloged-body overlap is 606056 / 1355508 (44.71%). Unique source coverage is 176704 / 328340 (53.82%). The historical game-code denominator excludes BTL images.
 
-The full queue has 13695 entries and 10433 closed identities, with no active claims. It includes 89 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 13680 entries and 10448 closed identities, with no active claims. It includes 89 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
-The pilot and static ISO gates passed. All six gates and 239 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 2c31f389729b536374d653d4482862af0af95a5a923c1288103dbf40c498b526. Doctor reports missing pinned Git Perl and a Python version warning.
+The pilot and static ISO gates passed. All six gates and 239 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 378423445c0ca9ee298befaa31d638acc9b013d80565241fa06c27e73b9351e8. Doctor reports missing pinned Git Perl and a Python version warning.
 
 ## Track F storage and dispatch
 
