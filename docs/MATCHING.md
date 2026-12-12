@@ -8,6 +8,14 @@ For current function matching, follow [definitions.md](definitions.md) and use t
 
 For enrollment decisions, compare complete instruction sequences from reviewed function boundaries and record exact-byte and mnemonic/size evidence separately. The queue-ranking discovery scan is broader: it checks every even byte offset across all 46 inventory-verified executable-bearing files and records only Capstone mnemonics and instruction sizes, without operands or reconstructed assembly. That scan can count data as a false template occurrence, so it is a conservative priority screen, not proof of code ownership. Boundary review remains required. Candidate bodies are now trimmed by a reachable 68000 CFG before hashing: conditional branches follow both edges, BSR/JSR resume at fallthrough, and RTS/RTE/JMP or the next known entry ends traversal. Incomplete CFG bodies are not hashed or deduplicated and rank below complete bodies. This static boundary evidence still does not establish authorship.
 
+## Battle-grid and indexed state callbacks
+
+BTL_11.D +0x07C6 and +0x0DB0 use slots 8 and 4 from COM_11 +0x4B38 and +0x4B28. They prepare the actor search and mark grid obstacles. Both edges require the verified Word RAM image to remain resident and unchanged.
+
+The 308-byte callbacks at COM_10 +0x7DB0 (29 supported copies), COM_50 +0x7E00 and COM_68 +0x7FAA process marks 2 to 5 in $FFC8A0. The producer at entry minus $48 registers the task and initializes the slot. COM_34 lacks a proved root. The external transfer and task helpers remain separate.
+
+Two battle vectors and three indexed state callbacks added 33 spans and 9690 bytes. All copies passed CFG, caller, overlap and protected-family checks. Runtime execution was not tested. Static receipt SHA-256 `ae5e54d46d5ab4c3438d1701e0240631208a88fd48674b6ceba0312eab98b3c3`.
+
 ## Track E battle-grid cycle
 
 Seven BTL_11.D vector bodies match 1458 bytes in seven spans. The COM_11 boot receipt and existing mapped callers support their entries. Complete CFG and direct-call checks found no unclassified calls, vendor matches or protected VDP/renderer signatures. The individual bodies were not runtime traced.

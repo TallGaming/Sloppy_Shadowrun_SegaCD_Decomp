@@ -1,3 +1,3 @@
-State: 8406 matched spans / 697772 bytes; 299 Track C2 callbacks remain queued.
-Evidence: Four scene-state routines added 12 spans and 1020 bytes. The static ISO matches.
-Next: Audit caller-backed scene routines and the remaining Track C2 callbacks.
+State: 8439 matched spans / 707462 bytes. 268 Track C2 callbacks remain queued.
+Evidence: Two battle vectors and three indexed state callbacks added 33 spans and 9690 bytes. The static ISO matches.
+Next: Audit remaining game-specific callbacks and prove script cursor transitions.
