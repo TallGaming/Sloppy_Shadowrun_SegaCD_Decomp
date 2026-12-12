@@ -8,6 +8,14 @@ For current function matching, follow [definitions.md](definitions.md) and use t
 
 For enrollment decisions, compare complete instruction sequences from reviewed function boundaries and record exact-byte and mnemonic/size evidence separately. The queue-ranking discovery scan is broader: it checks every even byte offset across all 46 inventory-verified executable-bearing files and records only Capstone mnemonics and instruction sizes, without operands or reconstructed assembly. That scan can count data as a false template occurrence, so it is a conservative priority screen, not proof of code ownership. Boundary review remains required. Candidate bodies are now trimmed by a reachable 68000 CFG before hashing: conditional branches follow both edges, BSR/JSR resume at fallthrough, and RTS/RTE/JMP or the next known entry ends traversal. Incomplete CFG bodies are not hashed or deduplicated and rank below complete bodies. This static boundary evidence still does not establish authorship.
 
+## Selection cursors and grid updates
+
+The six COM_42 selection overlays combine the current row with the task window at +8. The two cursor commands use $9100 and $9200. Three overlays also use the alternate phase path from the window task.
+
+COM_23 and COM_24 write indexed script flags, schedule a completion wait and signal active dialogue slots. Nine grid writers use a mapped call at +0x2C08. Each skips [0x2C54,0x2C56) and leaves the renderer outside the source.
+
+15 sources cover 30 mapped copies and 1322 bytes. Pinned vasm reproduced all code ranges. The static ISO matches. Runtime behavior remains unverified.
+
 ## Selection and scene updates
 
 The scene search callback at COM_53 +0x8DDC restores record state through the setup path and finds the nearest active record. COM_42 +0x6514 links the child to the parent. The completion command at +0x1F04 and branch entry at +0x1F0A share the task setup. The selection controller calls the two row cursor commands. The window task applies a different mask on each tick.

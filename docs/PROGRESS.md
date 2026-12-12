@@ -1,3 +1,3 @@
-State: 8911 matched spans / 748990 bytes. 89 Track C2 callbacks remain queued.
-Evidence: Selection and scene updates added 15 routines, 53 spans and 2658 bytes. The static ISO matches.
-Next: Continue the Track D grid writers and selection callbacks.
+State: 8941 matched spans / 750312 bytes. 89 Track C2 callbacks remain queued.
+Evidence: Selection cursors and grid updates added 15 routines, 30 spans and 1322 bytes. The static ISO matches.
+Next: Finish the remaining verified row writers and script phase callbacks.
