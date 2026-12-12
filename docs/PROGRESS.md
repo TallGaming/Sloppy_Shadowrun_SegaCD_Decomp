@@ -1,3 +1,3 @@
-State: 8956 matched spans / 751362 bytes. 89 Track C2 callbacks remain queued.
-Evidence: Grid row and record phase updates added 15 routines, 15 spans and 1050 bytes. The static ISO matches.
-Next: Review remaining script commands and record metric lookups.
+State: 8972 matched spans / 752186 bytes. 89 Track C2 callbacks remain queued.
+Evidence: Record tasks and completion handlers added 14 routines, 16 spans and 824 bytes. The static ISO matches.
+Next: Match the indexed metric lookups called by the selected record calculation.

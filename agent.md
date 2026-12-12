@@ -8,11 +8,11 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-The pilot and 8955 assembly units cover 8956 spans and 751362 bytes from 1640 sources. Grid row and record phase updates added 15 routines, 15 spans and 1050 bytes.
+The pilot and 8971 assembly units cover 8972 spans and 752186 bytes from 1652 sources. Record tasks and completion handlers added 14 routines, 16 spans and 824 bytes.
 
-Strict mapped game code is 749648 / 1603072 bytes (46.76%). Cataloged-body overlap is 604670 / 1355508 (44.61%). Unique source coverage is 175642 / 328340 (53.49%). The historical game-code denominator excludes BTL images.
+Strict mapped game code is 750472 / 1603072 bytes (46.81%). Cataloged-body overlap is 605494 / 1355508 (44.67%). Unique source coverage is 176226 / 328340 (53.67%). The historical game-code denominator excludes BTL images.
 
-The full queue has 13724 entries and 10404 closed identities, with no active claims. It includes 89 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 13708 entries and 10420 closed identities, with no active claims. It includes 89 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
 The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BTL header copy with zero dropped events. Track E records 10 conditional cross-file edges and 1600 bytes of vector CFGs. See [handoff](docs/HANDOFF.md) for the receipt and limits.
 
@@ -20,6 +20,22 @@ The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BT
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_68.P +0x2ED0 | 70 | [com_68_write_record_grid_rows_2ed0](src/units/com_68_write_record_grid_rows_2ed0.asm) |
+| main 68000 | SRUN_A.P +0x2FCE | 70 | [srun_a_write_record_grid_rows_2fce](src/units/srun_a_write_record_grid_rows_2fce.asm) |
+| main 68000 | SRUN_M.PRG +0x333C | 70 | [srun_m_write_record_grid_rows_333c](src/units/srun_m_write_record_grid_rows_333c.asm) |
+| main 68000 | COM_68.P +0x8238 | 70 | [com_68_fill_script_phase_pairs_8238](src/units/com_68_fill_script_phase_pairs_8238.asm) |
+| main 68000 | SRUN_A.P +0x1798 | 70 | [srun_a_fill_script_phase_pairs_1798](src/units/srun_a_fill_script_phase_pairs_1798.asm) |
+| main 68000 | SRUN_M.PRG +0x1B74 | 50 | [srun_m_start_dialogue_prompt_1b74](src/units/srun_m_start_dialogue_prompt_1b74.asm) |
+| main 68000 | COM_13.P +0x67CA | 38 | [com_12_start_record_auxiliary_task_67ca](src/units/com_12_start_record_auxiliary_task_67ca.asm) |
+| main 68000 | COM_50.P +0x681A | 38 | [com_50_start_selected_record_child_681a](src/units/com_50_start_selected_record_child_681a.asm) |
+| main 68000 | COM_68.P +0x1CB8 | 38 | [com_68_schedule_script_completion_wait_1cb8](src/units/com_68_schedule_script_completion_wait_1cb8.asm) |
+| main 68000 | COM_50.P +0x1C6A | 30 | [com_50_schedule_script_completion_wait_1c6a](src/units/com_50_schedule_script_completion_wait_1c6a.asm) |
+| main 68000 | SRUN_A.P +0x1FFE | 30 | [srun_a_schedule_script_completion_wait_1ffe](src/units/srun_a_schedule_script_completion_wait_1ffe.asm) |
+| main 68000 | SRUN_M.PRG +0x236C | 30 | [srun_m_schedule_script_completion_wait_236c](src/units/srun_m_schedule_script_completion_wait_236c.asm) |
+| main 68000 | COM_23.P +0x235A | 18 | [clear_indexed_script_flag_com23](src/shared/clear_indexed_script_flag_com23.s) |
+| main 68000 | COM_24.P +0x235A | 18 | [clear_indexed_script_flag_com23](src/shared/clear_indexed_script_flag_com23.s) |
+| main 68000 | COM_30.P +0x3E3C | 92 | [advance_record_animation_com23](src/shared/advance_record_animation_com23.s) |
+| main 68000 | SRUN_X.P +0x25EA | 92 | [advance_record_animation_com23](src/shared/advance_record_animation_com23.s) |
 | main 68000 | COM_34.P +0x2C3A | 70 | [com_34_write_record_grid_rows_2c3a](src/units/com_34_write_record_grid_rows_2c3a.asm) |
 | main 68000 | COM_35.P +0x2C3A | 70 | [com_35_write_record_grid_rows_2c3a](src/units/com_35_write_record_grid_rows_2c3a.asm) |
 | main 68000 | COM_40.P +0x2C3A | 70 | [com_40_write_record_grid_rows_2c3a](src/units/com_40_write_record_grid_rows_2c3a.asm) |

@@ -8,6 +8,14 @@ For current function matching, follow [definitions.md](definitions.md) and use t
 
 For enrollment decisions, compare complete instruction sequences from reviewed function boundaries and record exact-byte and mnemonic/size evidence separately. The queue-ranking discovery scan is broader: it checks every even byte offset across all 46 inventory-verified executable-bearing files and records only Capstone mnemonics and instruction sizes, without operands or reconstructed assembly. That scan can count data as a false template occurrence, so it is a conservative priority screen, not proof of code ownership. Boundary review remains required. Candidate bodies are now trimmed by a reachable 68000 CFG before hashing: conditional branches follow both edges, BSR/JSR resume at fallthrough, and RTS/RTE/JMP or the next known entry ends traversal. Incomplete CFG bodies are not hashed or deduplicated and rank below complete bodies. This static boundary evidence still does not establish authorship.
 
+## Record tasks and completion handlers
+
+The grid writers in COM_68, SRUN_A and SRUN_M leave one intervening word unchanged. COM_68 and SRUN_A also build paired samples for their script tasks. The SRUN_M page handler starts the linked dialogue prompt. COM_13 and COM_50 start child tasks for selected records. COM_13 reuses the COM_12 source.
+
+COM_30 and SRUN_X use the existing record animation decoder. The separate frame transfer helper stays outside the source. Four command handlers register completion callbacks. COM_23 and COM_24 clear an indexed script bit through one of two entries.
+
+14 sources cover 16 mapped copies and 824 bytes. Pinned vasm reproduced all code ranges. The static ISO matches. Runtime behavior remains unverified.
+
 ## Grid row and record phase updates
 
 Fourteen overlay variants receive row and column counts from the matched grid update at +0x2C08. Each restores the row pointer when a $FFFF word ends the copy. The two-byte gaps and external renderer routines remain unchanged.
