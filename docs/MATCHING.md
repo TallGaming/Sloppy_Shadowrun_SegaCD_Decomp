@@ -8,6 +8,14 @@ For current function matching, follow [definitions.md](definitions.md) and use t
 
 For enrollment decisions, compare complete instruction sequences from reviewed function boundaries and record exact-byte and mnemonic/size evidence separately. The queue-ranking discovery scan is broader: it checks every even byte offset across all 46 inventory-verified executable-bearing files and records only Capstone mnemonics and instruction sizes, without operands or reconstructed assembly. That scan can count data as a false template occurrence, so it is a conservative priority screen, not proof of code ownership. Boundary review remains required. Candidate bodies are now trimmed by a reachable 68000 CFG before hashing: conditional branches follow both edges, BSR/JSR resume at fallthrough, and RTS/RTE/JMP or the next known entry ends traversal. Incomplete CFG bodies are not hashed or deduplicated and rank below complete bodies. This static boundary evidence still does not establish authorship.
 
+## Script delays and record waits
+
+Eight script callbacks test the four record words through an external helper. Their producers back up the script cursor by two bytes and set the wait flags. The callbacks release the script only when carry clears. The test helper stays outside all ranges. Its eight unrooted caller blocks remain unresolved.
+
+Five more overlays release the script after the task countdown. SRUN_M +0x4AC2 clears $FFCEB0 when the record test passes. The callback at +0x3D38 waits for this byte to clear.
+
+15 sources cover 50 mapped copies and 960 bytes. Pinned vasm reproduced all code ranges. The static ISO matches. Runtime behavior remains unverified.
+
 ## Script waits and dialogue prompts
 
 The script delay handlers store the argument at +$24 and set the script wait byte. The three delay callbacks release the script after the countdown. Five input callbacks mask the button edges with the low argument byte at +$2D. Three release callbacks clear the wait byte and the latch at $FFCE74.

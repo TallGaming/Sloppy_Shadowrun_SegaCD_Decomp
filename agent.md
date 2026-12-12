@@ -8,11 +8,11 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-The pilot and 8564 assembly units cover 8565 spans and 730218 bytes from 1566 sources. Script waits and dialogue prompts added 14 routines, 49 spans and 818 bytes.
+The pilot and 8614 assembly units cover 8615 spans and 731178 bytes from 1581 sources. Script delays and record waits added 15 routines, 50 spans and 960 bytes.
 
-Strict mapped game code is 728504 / 1603072 bytes (45.44%). Cataloged-body overlap is 584588 / 1355508 (43.13%). Unique source coverage is 170530 / 328340 (51.94%). The historical game-code denominator excludes BTL images.
+Strict mapped game code is 729464 / 1603072 bytes (45.50%). Cataloged-body overlap is 584588 / 1355508 (43.13%). Unique source coverage is 170790 / 328340 (52.02%). The historical game-code denominator excludes BTL images.
 
-The full queue has 14121 entries and 10013 closed identities, with no active claims. It includes 142 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 14071 entries and 10063 closed identities, with no active claims. It includes 92 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
 The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BTL header copy with zero dropped events. Track E records 10 conditional cross-file edges and 1600 bytes of vector CFGs. See [handoff](docs/HANDOFF.md) for the receipt and limits.
 
@@ -20,6 +20,56 @@ The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BT
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_10.P +0x1906 | 20 | [wait_script_record_words_com10](src/shared/wait_script_record_words_com10.s) |
+| main 68000 | COM_11.P +0x1906 | 20 | [wait_script_record_words_com10](src/shared/wait_script_record_words_com10.s) |
+| main 68000 | COM_12.P +0x1906 | 20 | [wait_script_record_words_com10](src/shared/wait_script_record_words_com10.s) |
+| main 68000 | COM_13.P +0x1906 | 20 | [wait_script_record_words_com10](src/shared/wait_script_record_words_com10.s) |
+| main 68000 | COM_14.P +0x1906 | 20 | [wait_script_record_words_com10](src/shared/wait_script_record_words_com10.s) |
+| main 68000 | COM_20.P +0x1906 | 20 | [wait_script_record_words_com10](src/shared/wait_script_record_words_com10.s) |
+| main 68000 | COM_21.P +0x1906 | 20 | [wait_script_record_words_com10](src/shared/wait_script_record_words_com10.s) |
+| main 68000 | COM_22.P +0x1906 | 20 | [wait_script_record_words_com10](src/shared/wait_script_record_words_com10.s) |
+| main 68000 | COM_30.P +0x1906 | 20 | [wait_script_record_words_com10](src/shared/wait_script_record_words_com10.s) |
+| main 68000 | COM_31.P +0x1906 | 20 | [wait_script_record_words_com10](src/shared/wait_script_record_words_com10.s) |
+| main 68000 | COM_32.P +0x1906 | 20 | [wait_script_record_words_com10](src/shared/wait_script_record_words_com10.s) |
+| main 68000 | COM_33.P +0x1906 | 20 | [wait_script_record_words_com10](src/shared/wait_script_record_words_com10.s) |
+| main 68000 | COM_34.P +0x1906 | 20 | [wait_script_record_words_com10](src/shared/wait_script_record_words_com10.s) |
+| main 68000 | COM_35.P +0x1906 | 20 | [wait_script_record_words_com10](src/shared/wait_script_record_words_com10.s) |
+| main 68000 | COM_40.P +0x1906 | 20 | [wait_script_record_words_com10](src/shared/wait_script_record_words_com10.s) |
+| main 68000 | COM_41.P +0x1906 | 20 | [wait_script_record_words_com10](src/shared/wait_script_record_words_com10.s) |
+| main 68000 | COM_51.P +0x1906 | 20 | [wait_script_record_words_com10](src/shared/wait_script_record_words_com10.s) |
+| main 68000 | COM_52.P +0x1906 | 20 | [wait_script_record_words_com10](src/shared/wait_script_record_words_com10.s) |
+| main 68000 | COM_60.P +0x1906 | 20 | [wait_script_record_words_com10](src/shared/wait_script_record_words_com10.s) |
+| main 68000 | COM_61.P +0x1906 | 20 | [wait_script_record_words_com10](src/shared/wait_script_record_words_com10.s) |
+| main 68000 | COM_62.P +0x1906 | 20 | [wait_script_record_words_com10](src/shared/wait_script_record_words_com10.s) |
+| main 68000 | COM_63.P +0x1906 | 20 | [wait_script_record_words_com10](src/shared/wait_script_record_words_com10.s) |
+| main 68000 | COM_64.P +0x1906 | 20 | [wait_script_record_words_com10](src/shared/wait_script_record_words_com10.s) |
+| main 68000 | COM_65.P +0x1906 | 20 | [wait_script_record_words_com10](src/shared/wait_script_record_words_com10.s) |
+| main 68000 | COM_66.P +0x1906 | 20 | [wait_script_record_words_com10](src/shared/wait_script_record_words_com10.s) |
+| main 68000 | COM_67.P +0x1906 | 20 | [wait_script_record_words_com10](src/shared/wait_script_record_words_com10.s) |
+| main 68000 | COM_70.P +0x1906 | 20 | [wait_script_record_words_com10](src/shared/wait_script_record_words_com10.s) |
+| main 68000 | COM_71.P +0x1906 | 20 | [wait_script_record_words_com10](src/shared/wait_script_record_words_com10.s) |
+| main 68000 | COM_72.P +0x1906 | 20 | [wait_script_record_words_com10](src/shared/wait_script_record_words_com10.s) |
+| main 68000 | COM_73.P +0x1906 | 20 | [wait_script_record_words_com10](src/shared/wait_script_record_words_com10.s) |
+| main 68000 | COM_42.P +0x1B92 | 20 | [wait_script_record_words_com42](src/shared/wait_script_record_words_com42.s) |
+| main 68000 | COM_43.P +0x1B92 | 20 | [wait_script_record_words_com42](src/shared/wait_script_record_words_com42.s) |
+| main 68000 | COM_44.P +0x1B92 | 20 | [wait_script_record_words_com42](src/shared/wait_script_record_words_com42.s) |
+| main 68000 | COM_53.P +0x1B92 | 20 | [wait_script_record_words_com42](src/shared/wait_script_record_words_com42.s) |
+| main 68000 | COM_54.P +0x1B92 | 20 | [wait_script_record_words_com42](src/shared/wait_script_record_words_com42.s) |
+| main 68000 | COM_74.P +0x1B92 | 20 | [wait_script_record_words_com42](src/shared/wait_script_record_words_com42.s) |
+| main 68000 | COM_23.P +0x1B96 | 20 | [wait_script_record_words_com23](src/shared/wait_script_record_words_com23.s) |
+| main 68000 | COM_24.P +0x1B96 | 20 | [wait_script_record_words_com23](src/shared/wait_script_record_words_com23.s) |
+| main 68000 | COM_50.P +0x1906 | 20 | [com_50_wait_script_record_words_1906](src/units/com_50_wait_script_record_words_1906.asm) |
+| main 68000 | COM_68.P +0x1958 | 20 | [com_68_wait_script_record_words_1958](src/units/com_68_wait_script_record_words_1958.asm) |
+| main 68000 | SRUN_A.P +0x1C9A | 20 | [srun_a_wait_script_record_words_1c9a](src/units/srun_a_wait_script_record_words_1c9a.asm) |
+| main 68000 | SRUN_M.PRG +0x2008 | 20 | [srun_m_wait_script_record_words_2008](src/units/srun_m_wait_script_record_words_2008.asm) |
+| main 68000 | SRUN_X.P +0x18EC | 20 | [srun_x_wait_script_record_words_18ec](src/units/srun_x_wait_script_record_words_18ec.asm) |
+| main 68000 | COM_50.P +0x17F4 | 14 | [com_50_resume_script_after_delay_17f4](src/units/com_50_resume_script_after_delay_17f4.asm) |
+| main 68000 | COM_68.P +0x183C | 14 | [com_68_resume_script_after_delay_183c](src/units/com_68_resume_script_after_delay_183c.asm) |
+| main 68000 | SRUN_A.P +0x1B88 | 14 | [srun_a_resume_script_after_delay_1b88](src/units/srun_a_resume_script_after_delay_1b88.asm) |
+| main 68000 | SRUN_M.PRG +0x1EF6 | 14 | [srun_m_resume_script_after_delay_1ef6](src/units/srun_m_resume_script_after_delay_1ef6.asm) |
+| main 68000 | SRUN_X.P +0x180C | 14 | [srun_x_resume_script_after_delay_180c](src/units/srun_x_resume_script_after_delay_180c.asm) |
+| main 68000 | SRUN_M.PRG +0x4AC2 | 18 | [srun_m_clear_sequence_record_wait_4ac2](src/units/srun_m_clear_sequence_record_wait_4ac2.asm) |
+| main 68000 | SRUN_M.PRG +0x3D38 | 12 | [srun_m_wait_sequence_record_release_3d38](src/units/srun_m_wait_sequence_record_release_3d38.asm) |
 | main 68000 | COM_10.P +0x17F4 | 14 | [resume_script_after_delay_com10](src/shared/resume_script_after_delay_com10.s) |
 | main 68000 | COM_11.P +0x17F4 | 14 | [resume_script_after_delay_com10](src/shared/resume_script_after_delay_com10.s) |
 | main 68000 | COM_12.P +0x17F4 | 14 | [resume_script_after_delay_com10](src/shared/resume_script_after_delay_com10.s) |
