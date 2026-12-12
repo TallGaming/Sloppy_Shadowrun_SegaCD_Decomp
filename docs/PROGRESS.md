@@ -1,3 +1,3 @@
-State: 8972 matched spans / 752186 bytes. 89 Track C2 callbacks remain queued.
-Evidence: Record tasks and completion handlers added 14 routines, 16 spans and 824 bytes. The static ISO matches.
-Next: Match the indexed metric lookups called by the selected record calculation.
+State: 8985 matched spans / 752446 bytes. 89 Track C2 callbacks remain queued.
+Evidence: Selected record calculations added 13 routines, 13 spans and 260 bytes. The static ISO matches.
+Next: Check the next metric tables and record option handlers.

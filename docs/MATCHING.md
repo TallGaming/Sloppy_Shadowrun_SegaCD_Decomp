@@ -8,6 +8,12 @@ For current function matching, follow [definitions.md](definitions.md) and use t
 
 For enrollment decisions, compare complete instruction sequences from reviewed function boundaries and record exact-byte and mnemonic/size evidence separately. The queue-ranking discovery scan is broader: it checks every even byte offset across all 46 inventory-verified executable-bearing files and records only Capstone mnemonics and instruction sizes, without operands or reconstructed assembly. That scan can count data as a false template occurrence, so it is a conservative priority screen, not proof of code ownership. Boundary review remains required. Candidate bodies are now trimmed by a reachable 68000 CFG before hashing: conditional branches follow both edges, BSR/JSR resume at fallthrough, and RTS/RTE/JMP or the next known entry ends traversal. Incomplete CFG bodies are not hashed or deduplicated and rank below complete bodies. This static boundary evidence still does not establish authorship.
 
+## Selected record calculations
+
+Twelve variants load the word at $21AC1A and index a local byte table. The matched metric routine adds the result in D1. The table address differs between overlays. COM_13 also reuses the matched conditional bonus source. The choice calculation adds two only when the record byte equals two and the condition byte is set.
+
+13 sources cover 13 mapped copies and 260 bytes. Pinned vasm reproduced all code ranges. The static ISO matches. Runtime behavior remains unverified.
+
 ## Record tasks and completion handlers
 
 The grid writers in COM_68, SRUN_A and SRUN_M leave one intervening word unchanged. COM_68 and SRUN_A also build paired samples for their script tasks. The SRUN_M page handler starts the linked dialogue prompt. COM_13 and COM_50 start child tasks for selected records. COM_13 reuses the COM_12 source.
