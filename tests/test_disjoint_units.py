@@ -145,15 +145,18 @@ class TrackDTests(unittest.TestCase):
         self.assertEqual((466, CODE_HASH, 1),
                          (ranked["candidate_length"], ranked["candidate_sha256"], ranked["byte_occurrences"]))
 
-    def test_queue_blocks_a_body_whose_gap_contains_an_enrolled_span(self):
+    def test_queue_blocks_only_declared_range_overlap(self):
         item = {"file": "SRUN_A.P", "offset": "0x5966", "kind": "ghidra_function"}
         result = {"queue": [item], "accepted_coverage": [{"file": "SRUN_A.P", "start": "0x5AA6",
                   "end_exclusive": "0x5AAC", "status": "enrolled_exclude_from_assignment"}]}
         build_function_queue.attach_track_d(result, self.blobs, ROOT)
-        self.assertEqual("BLOCKED_ENROLLED_ENVELOPE_OVERLAP", item["track_d"]["eligibility"])
+        self.assertEqual("PROVENANCE_REVIEW_REQUIRED", item["track_d"]["eligibility"])
+        result["accepted_coverage"][0]["start"] = "0x5AA4"
+        build_function_queue.attach_track_d(result, self.blobs, ROOT)
+        self.assertEqual("BLOCKED_ENROLLED_RANGE_OVERLAP", item["track_d"]["eligibility"])
         sliced = queue_priority.candidate_slices([item], self.blobs, [], ROOT)[0]
         self.assertIsNone(sliced[2])
-        self.assertEqual("track-d-enrolled-envelope-overlap", sliced[4])
+        self.assertEqual("track-d-enrolled-range-overlap", sliced[4])
         with tempfile.TemporaryDirectory(dir=self.scratch) as name:
             path = Path(name) / "queue.json"
             path.write_text(json.dumps(result), encoding="utf-8")
@@ -269,7 +272,7 @@ class TrackDTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unresolved Track D branch target"):
             track_d.inspect_body(data, RANGES, [0x5966, 0x5A54], self.image["load_base"], self.starts)
 
-    def test_overlapping_unsorted_empty_and_existing_envelopes_are_rejected(self):
+    def test_overlapping_unsorted_empty_and_existing_ranges_are_rejected(self):
         for mode in ("overlap", "unsorted", "empty"):
             unit = self.unit()
             if mode == "overlap": unit["ranges"][1]["start"] = 0x5AA4
@@ -281,8 +284,50 @@ class TrackDTests(unittest.TestCase):
         other = {"id": "other", "file": unit["file"], "file_lba": unit["file_lba"],
                  "start": 0x5AA6, "end_exclusive": 0x5AAC, "length": 6,
                  "sha256": "0" * 64, "authored_source": "src/other.asm"}
+        self.assertEqual(len(assembly_units.load_units({"assembly_units": [unit, other]})), 2)
+        other.update(start=0x5AA4, length=8)
         with self.assertRaisesRegex(ValueError, "overlaps track-d-anchor"):
             assembly_units.load_units({"assembly_units": [unit, other]})
+
+    def test_nested_patch_order_and_gap_identity(self):
+        with tempfile.TemporaryDirectory(dir=self.scratch) as name:
+            folder = Path(name)
+            source, output = folder / "original", folder / "patched"
+            source.write_bytes(self.blob)
+            outer = dict(self.unit(), file_lba=0, disc_offset=0x5966, output_path=folder / "outer")
+            built = bytearray(outer["end_exclusive"] - outer["start"])
+            for a, b in RANGES:
+                built[a-outer["start"]:b-outer["start"]] = self.blob[a:b]
+            outer["output_path"].write_bytes(built)
+            inner = dict(id="helper", disc_offset=0x5AA6, length=6, output_path=folder / "helper")
+            inner["output_path"].write_bytes(self.blob[0x5AA6:0x5AAC])
+            for units in ([inner, outer], [outer, inner]):
+                assembly_units.insert_units(source, output, units)
+                self.assertEqual(output.read_bytes(), self.blob)
+                context = dict(source_iso=source, rebuilt_iso=output, units=units,
+                               iso_entry=dict(length=len(self.blob), sha256=IMAGE_HASH))
+                result = reintegrate.verify_manifest_reintegration(context)
+                self.assertEqual(result["authored_rebuilt_iso_bytes"], 472)
+            with self.assertRaisesRegex(ValueError, "overlaps"):
+                assembly_units.insert_units(source, output, [outer, dict(inner, disc_offset=0x5AA4)])
+            inner["output_path"].write_bytes(bytes(6))
+            with self.assertRaisesRegex(ValueError, "preserved gap changed"):
+                assembly_units.insert_units(source, output, [outer, inner])
+            self.assertEqual(output.read_bytes(), self.blob)
+            changed = bytearray(self.blob)
+            changed[0x5AA6:0x5AAC] = bytes(6)
+            output.write_bytes(changed)
+            with self.assertRaisesRegex(ValueError, "non-target byte differs"):
+                reintegrate.verify_manifest_reintegration(context)
+
+    def test_gap_call_requires_a_mapped_matched_entry(self):
+        blob = bytes.fromhex("610460044e714e754e75")
+        ranges = [(0, 4), (8, 10)]
+        for mapped, enrolled in [({6}, set()), (set(), {6}), ({6}, {4})]:
+            with self.assertRaisesRegex(ValueError, "gap or instruction"):
+                track_d.inspect_body(blob, ranges, [0], 0, mapped, gap_entries=enrolled)
+        self.assertEqual([dict(source=2, target=8, kind="branch")],
+                         track_d.inspect_body(blob, ranges, [0], 0, {6}, gap_entries={6}))
 
     def test_bad_image_range_and_combined_hashes_are_rejected(self):
         for field in ("image", "range", "combined"):

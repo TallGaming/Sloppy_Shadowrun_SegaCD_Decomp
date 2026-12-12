@@ -398,8 +398,8 @@ def candidate_slices(items, corpus, spans, root: Path | None = None):
                     "image_sha256": evidence["image_sha256"],
                     "entries": [entry["offset"] for entry in evidence["entries"]]}
             ranges = check_hashes(unit, corpus[file_name])
-            if evidence.get("eligibility") == "BLOCKED_ENROLLED_ENVELOPE_OVERLAP":
-                output.append((item, start, None, b"", "track-d-enrolled-envelope-overlap"))
+            if evidence.get("eligibility") == "BLOCKED_ENROLLED_RANGE_OVERLAP":
+                output.append((item, start, None, b"", "track-d-enrolled-range-overlap"))
                 continue
             if evidence.get("eligibility") != "PROVENANCE_REVIEW_REQUIRED":
                 raise ValueError("unknown Track D queue eligibility")

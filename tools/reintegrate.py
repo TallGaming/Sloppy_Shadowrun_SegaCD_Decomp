@@ -242,23 +242,19 @@ def prepare_manifest_static_disc(manifest: dict, reference_root: Path) -> dict:
 def verify_manifest_reintegration(context: dict) -> dict:
     """Verify exact target replacements and every complementary ISO byte."""
     units = context["units"]
-    targets, envelopes = [], []
+    targets = []
     for unit in units:
         if "ranges" in unit:
             from .track_d import ranges_from_manifest
             ranges = ranges_from_manifest(unit)
-            envelope_end = unit["disc_offset"] + unit["end_exclusive"] - unit["start"]
+            for (_, left), (right, _) in zip(ranges, ranges[1:]):
+                base = unit["disc_offset"] - unit["start"]
+                compare_region(context["source_iso"], context["rebuilt_iso"], base + left, base + right)
             for start, end in ranges:
                 targets.append((unit["disc_offset"] + start - unit["start"],
                                 end - start, unit, start - unit["start"]))
         else:
-            envelope_end = unit["disc_offset"] + unit["length"]
             targets.append((unit["disc_offset"], unit["length"], unit, 0))
-        envelopes.append((unit["disc_offset"], envelope_end, unit["id"]))
-    envelopes.sort()
-    for previous, current in zip(envelopes, envelopes[1:]):
-        if current[0] < previous[1]:
-            raise ValueError(f"{current[2]}: overlaps a unit or preserved gap")
     targets.sort(key=lambda target: target[0])
     source, rebuilt = context["source_iso"], context["rebuilt_iso"]
     expected_length = context["iso_entry"]["length"]

@@ -1,0 +1,61 @@
+"""Context and fail-closed checks for COM_11 observed dispatches."""
+import copy
+import json
+import unittest
+from pathlib import Path
+
+from tools import track_f as f
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class TraceEdges(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.com, cls.btl, _, _ = f.load_inputs(ROOT)
+        cls.proof = json.loads((ROOT / f.EVIDENCE).read_bytes())
+
+    def test_observed_targets(self):
+        edges = f.resolve(f.COM, self.com, self.btl, self.proof)
+        self.assertEqual(len(edges), 29)
+        self.assertEqual({e["target"] for e in edges if e["site"] == 0x3bb6},
+                         {0x927e, 0x95c6, 0x9338, 0x8ad2})
+        self.assertEqual({e["target"] for e in edges if e["site"] == 0x8a78},
+                         {0x8a8c, 0xa4d2, 0xa5e8})
+        self.assertIn(dict(site=0x15d2, target=0x2102, selector=33), edges)
+
+    def test_boot_context(self):
+        for name, com, btl in [("COM_10.P", self.com, self.btl),
+                               (f.COM, self.com[:-1], self.btl),
+                               (f.COM, self.com, self.btl[:-1])]:
+            with self.assertRaises(ValueError):
+                f.resolve(name, com, btl, self.proof)
+        for key in ("dropped_events", "events_sha256", "core_sha256", "input_schedule_sha256"):
+            proof = copy.deepcopy(self.proof)
+            proof["boot"][key] = 1
+            with self.assertRaises(ValueError):
+                f.resolve(f.COM, self.com, self.btl, proof)
+
+    def test_missing_or_mutated_fetch_selector_and_record(self):
+        for section in ("scripts", "selectors"):
+            for index in range(4):
+                proof = copy.deepcopy(self.proof)
+                proof[section][0][index] ^= 1
+                with self.assertRaises(ValueError):
+                    f.resolve(f.COM, self.com, self.btl, proof)
+            proof = copy.deepcopy(self.proof)
+            proof[section].pop()
+            with self.assertRaises(ValueError):
+                f.resolve(f.COM, self.com, self.btl, proof)
+        for field in self.proof["scheduler"]:
+            proof = copy.deepcopy(self.proof)
+            proof["scheduler"][field] += 1
+            with self.assertRaises(ValueError):
+                f.resolve(f.COM, self.com, self.btl, proof)
+
+    def test_missing_or_wrong_handler(self):
+        for events in ([{}], [{}, dict(kind="handler_entry", address=2)]):
+            with self.assertRaises(ValueError):
+                f.check_entry(events, dict(sequence=0), 1, 1)
+        with self.assertRaises(ValueError):
+            f.check_record([])

@@ -41,9 +41,9 @@ For a Track D `assembly_units` record, retain the existing `file`, `file_lba`, `
 - `entries`: sorted file offsets for the primary entry and every mapped internal entry.
 - `cross_range_edges`: the exact sorted `{ "source": integer, "target": integer, "kind": "branch" | "call" }` records from `code_map.json`.
 
-All offsets are file-relative and end-exclusive. `length` and `sha256` cover the concatenated code ranges only. The map records entry evidence and preserves the image hash. Copy the complete range, entry, and edge evidence from the current strict map; prove game ownership separately. Reserve the full envelope against other manifest units.
+All offsets are file-relative and end-exclusive. `length` and `sha256` cover the concatenated code ranges only. The map records entry evidence and preserves the image hash. Copy the complete range, entry, and edge evidence from the current strict map; prove game ownership separately. Track D2 reserves only declared code ranges. A gap can contain another matched unit. Calls into a gap require a mapped entry of that separate unit. Reject branches into gaps. Sort writes by disc offset and reject any overlap before insertion. Compare every gap with the canonical ISO, including nested targets.
 
-Use `org` for the runtime address and `ds.b N` for each N-byte gap. Label all entries and branch targets. For example, the anchor's two gaps each use `ds.b 6`; its `bcc.w` and `bra.w` can target labels after those reservations. The source must contain readable instructions, not binary inclusion or raw data directives. The assembler emits zero placeholders for the gaps. The verifier checks the image and range hashes, all instruction boundaries, the complete CFG and cross-range edges, and every assembled code byte. The patcher checks the placeholders and writes only code ranges. It compares every gap and all other non-target bytes with the original. Vendor images, overlapping envelopes, invalid entries, unresolved edges, and changed gap placeholders fail closed.
+Use `org` for the runtime address and `ds.b N` for each N-byte gap. Label all entries and branch targets. For example, the anchor's two gaps each use `ds.b 6`; its `bcc.w` and `bra.w` can target labels after those reservations. The source must contain readable instructions, not binary inclusion or raw data directives. The assembler emits zero placeholders for the gaps. The verifier checks the image and range hashes, all instruction boundaries, the complete CFG and cross-range edges, and every assembled code byte. The patcher checks the placeholders and writes only code ranges. It compares every gap and all other non-target bytes with the original. Vendor images, overlapping code ranges, invalid entries, unresolved edges, and changed gap placeholders fail closed.
 
 
 ### Track C2 callback candidates
@@ -55,6 +55,10 @@ For an enrolled Track C2 unit, add `primary_entry`, `image_sha256`, and `track_c
 ### Track E BTL vectors
 
 `tools/track_e.py` binds COM_11.P and BTL_11.D to the hash-verified boot receipt. It records conditional `$FFCEA2` vector edges only for supported COM callers and queues complete BTL CFGs. The condition requires the BTL image to remain resident and unchanged. Audit all callers, protected families, ownership and residency before a claim. A contiguous BTL unit must include `track_e` with its `primary_entry` and the receipt SHA-256. Claims and the static gate recheck the binding and canonical bytes. Unrooted dispatch sites, COM_68 and unproved sibling pairs remain excluded.
+
+### Track F observed dispatch
+
+Use only the pinned COM_11.P and BTL_11.D replay. Reproduce the summary with `tools.track_f.extract(root, run)`. Check every fetch, cursor update, index, table target and actual handler entry. Match scheduler calls to the same record through save, yield, restore and re-entry. Keep other selectors, invocations and sibling overlays unresolved. A trace entry alone does not prove a complete function.
 
 ## 4. Reinsertion and exactness
 

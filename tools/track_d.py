@@ -22,8 +22,26 @@ def validate_source(text: str) -> None:
         raise ValueError("Track D source contains a data, binary, include, or alignment directive")
 
 
+def code_ranges(unit: dict) -> list[tuple[int, int]]:
+    return ranges_from_manifest(unit) if "ranges" in unit else [(unit["start"], unit["end_exclusive"])]
+
+
+def matched_entries(manifest: dict, name: str) -> set[int]:
+    """Only a separately enrolled entry may receive a call inside a gap."""
+    entries = set()
+    for unit in [*manifest.get("assembly_units", []), manifest.get("pilot", {})]:
+        if unit.get("file") != name:
+            continue
+        if "ranges" in unit:
+            ranges_from_manifest(unit)
+            entries.update(unit["entries"])
+        else:
+            entries.add(unit["start"])
+    return entries
+
+
 def ranges_from_manifest(unit: dict) -> list[tuple[int, int]]:
-    """Validate exact ranges; the envelope reserves all intervening bytes."""
+    """Validate exact ranges; intervening gaps contribute no authored bytes."""
     raw = unit.get("ranges")
     if not isinstance(raw, list) or not raw:
         raise ValueError("Track D ranges must be a nonempty list")
@@ -88,11 +106,11 @@ def _target(insn, base: int) -> int | None:
 
 def inspect_body(blob: bytes, ranges: list[tuple[int, int]], entries: list[int],
                  base: int, known_starts: set[int], *, instructions=None,
-                 code_kinds=None) -> list[dict]:
+                 code_kinds=None, gap_entries=frozenset()) -> list[dict]:
     """Decode every byte and prove all reachable edges and entries are bounded.
 
     A branch outside the envelope must land at an independently mapped start.
-    Calls may leave the body; a call into its own gap is never permitted.
+    A call into a gap requires a separately matched, mapped entry.
     """
     from .function_census import _strict_decoder
     md = _strict_decoder()
@@ -155,11 +173,13 @@ def inspect_body(blob: bytes, ranges: list[tuple[int, int]], entries: list[int],
             if target is None:
                 raise ValueError(f"unresolved Track D call at 0x{offset:X}")
             if target is not None and envelope_start <= target < envelope_end:
-                if target not in decoded:
+                if target in decoded:
+                    if owner[offset] != owner[target]:
+                        edges.append({"source": offset, "target": target, "kind": "call"})
+                    pending.append(target)
+                elif (target not in gap_entries or target not in known_starts or
+                      any(a <= target < b for a, b in ranges)):
                     raise ValueError("Track D call lands in a gap or instruction")
-                if owner[offset] != owner[target]:
-                    edges.append({"source": offset, "target": target, "kind": "call"})
-                pending.append(target)
             pending.append(following)
             continue
         if mnemonic in {"bra", "jmp"}:

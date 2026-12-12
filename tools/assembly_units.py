@@ -161,16 +161,17 @@ def load_units(manifest: dict | None = None) -> list[dict]:
         expected_hash = unit.get("sha256")
         if not isinstance(expected_hash, str) or not re.fullmatch(r"[0-9a-f]{64}", expected_hash):
             _fail(f"{unit_id}: sha256 must be a lowercase SHA-256")
-        for old_start, old_end, old_id in intervals.setdefault(lba, []):
-            if start < old_end and old_start < end:
-                _fail(f"{unit_id}: overlaps {old_id} at file LBA {lba}")
-        disc_start, disc_end = lba * SECTOR_SIZE + start, lba * SECTOR_SIZE + end
-        position = bisect_left(disc_intervals, (disc_start,))
-        for neighbor in disc_intervals[max(0, position - 1):position + 1]:
-            if disc_start < neighbor[1] and neighbor[0] < disc_end:
-                _fail(f"{unit_id}: disc envelope overlaps {neighbor[2]}")
-        disc_intervals.insert(position, (disc_start, disc_end, unit_id))
-        intervals[lba].append((start, end, unit_id))
+        for start, end in track_d.code_ranges(unit):
+            for old_start, old_end, old_id in intervals.setdefault(lba, []):
+                if start < old_end and old_start < end:
+                    _fail(f"{unit_id}: overlaps {old_id} at file LBA {lba}")
+            disc_start, disc_end = lba * SECTOR_SIZE + start, lba * SECTOR_SIZE + end
+            position = bisect_left(disc_intervals, (disc_start,))
+            for neighbor in disc_intervals[max(0, position - 1):position + 1]:
+                if disc_start < neighbor[1] and neighbor[0] < disc_end:
+                    _fail(f"{unit_id}: disc range overlaps {neighbor[2]}")
+            disc_intervals.insert(position, (disc_start, disc_end, unit_id))
+            intervals[lba].append((start, end, unit_id))
         unit["id"] = unit_id
         unit["source_path"] = source_path
         validated.append(unit)
@@ -456,7 +457,7 @@ def _verify_disjoint_unit(unit, manifest, iso_path, inventory, built, receipt, r
         stream.seek(image["offset"])
         blob = stream.read(image["length"])
     ranges = track_d.check_hashes(unit, blob)
-    code_map = json.loads((REPO_ROOT / "reference" / "code_map.json").read_text(encoding="utf-8"))
+    code_map = _read_c2_json(REPO_ROOT / "reference/code_map.json")
     for relative in ("reference/inventory.json", "reference/ghidra_function_discovery.json",
                      "reference/function_census.json",
                      "tools/code_map.py", "tools/track_d.py"):
@@ -480,7 +481,8 @@ def _verify_disjoint_unit(unit, manifest, iso_path, inventory, built, receipt, r
     base = mapped["load_base"]
     starts = {pc - base for pc in mapped["instruction_starts"]
               if 0 <= pc - base < len(kinds) and kinds[pc - base] == "code"}
-    edges = track_d.inspect_body(blob, ranges, unit["entries"], base, starts, code_kinds=kinds)
+    edges = track_d.inspect_body(blob, ranges, unit["entries"], base, starts, code_kinds=kinds,
+                                 gap_entries=track_d.matched_entries(manifest, unit["file"]))
     if edges != unit["cross_range_edges"]:
         raise ValueError(f"{unit['id']}: Track D cross-range edges differ")
     for start, end in ranges:
@@ -510,9 +512,8 @@ def insert_units(source: Path, destination: Path, units: list[dict]) -> None:
     temporary = destination.with_suffix(destination.suffix + ".tmp")
     temporary.unlink(missing_ok=True)
     destination.parent.mkdir(parents=True, exist_ok=True)
-    # Preflight the entire set before writing.  The envelope is reserved so a
-    # second unit cannot claim one of a disjoint unit's preserved gaps.
-    prepared, envelopes = [], []
+    # Sorting the actual writes makes the patch plan independent of input order.
+    prepared = []
     for unit in units:
         payload = output_path_for(unit).read_bytes()
         if "ranges" in unit:
@@ -530,10 +531,11 @@ def insert_units(source: Path, destination: Path, units: list[dict]) -> None:
             envelope_end = unit["disc_offset"] + unit["length"]
         if unit["disc_offset"] < 0 or envelope_end > source.stat().st_size:
             raise ValueError(f"{unit['id']}: insertion exceeds source")
-        if any(unit["disc_offset"] < end and start < envelope_end for start, end in envelopes):
-            raise ValueError(f"{unit['id']}: insertion overlaps a unit or preserved gap")
-        envelopes.append((unit["disc_offset"], envelope_end))
         prepared.extend(chunks)
+    prepared.sort(key=lambda part: part[0])
+    for (offset, part), (following, _) in zip(prepared, prepared[1:]):
+        if offset + len(part) > following:
+            raise ValueError("insertion overlaps a declared range")
     try:
         shutil.copyfile(source, temporary)
         with temporary.open("r+b") as stream:

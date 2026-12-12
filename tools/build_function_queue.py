@@ -19,6 +19,7 @@ from pathlib import Path
 
 from .function_census import callback_provenance
 from .inventory import read_extent
+from .track_d import code_ranges, matched_entries
 from .iso9660 import parse_iso
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -336,13 +337,13 @@ def _apply_manifest_additions(result: dict, additions: list[dict], root: Path | 
     ranges: dict[str, list[tuple[int, int]]] = defaultdict(list)
     accepted = result.setdefault("accepted_coverage", [])
     for unit in additions:
-        start, end = unit["start"], unit["end_exclusive"]
-        ranges[unit["file"]].append((start, end))
-        accepted.append({
-            "file": unit["file"], "start": hex(start), "end_exclusive": hex(end),
-            "status": "enrolled_exclude_from_assignment",
-            "evidence": unit.get("authored_source", f"src manifest: {unit['id']}"),
-        })
+        for start, end in code_ranges(unit):
+            ranges[unit["file"]].append((start, end))
+            accepted.append({
+                "file": unit["file"], "start": hex(start), "end_exclusive": hex(end),
+                "status": "enrolled_exclude_from_assignment",
+                "evidence": unit.get("authored_source", f"src manifest: {unit['id']}"),
+            })
     ghidra_spans: dict[tuple[str, int], list[tuple[int, int]]] = {}
     metadata_path = root / "reference" / "ghidra_function_discovery.json"
     if metadata_path.is_file():
@@ -579,16 +580,17 @@ def build() -> dict:
         "file": "MSCDS.BIN", "classification": "suspected_vendor_unknown",
         "reason": "excluded from the 44 game-executable queue; preserve pending provenance and boundary evidence",
     }]
-    # Enrollment reserves the entire byte range; an interior label cannot
+    # Enrollment reserves each declared code range; an interior label cannot
     # become another unit. Gate receipts carry the separate proof of matching.
     for unit in manifest.get("assembly_units", []):
-        entries = [e for e in entries if not (
-            e["file"] == unit["file"] and unit["start"] <= int(e["offset"], 16) < unit["end_exclusive"]
-        )]
-        accepted_coverage.append({
-            "file": unit["file"], "start": hex(unit["start"]), "end_exclusive": hex(unit["end_exclusive"]),
-            "status": "enrolled_exclude_from_assignment", "evidence": unit["authored_source"],
-        })
+        for start, end in code_ranges(unit):
+            entries = [e for e in entries if not (
+                e["file"] == unit["file"] and start <= int(e["offset"], 16) < end
+            )]
+            accepted_coverage.append({
+                "file": unit["file"], "start": hex(start), "end_exclusive": hex(end),
+                "status": "enrolled_exclude_from_assignment", "evidence": unit["authored_source"],
+            })
     entries.sort(key=lambda e: (e["priority"], e["file"], int(e["offset"], 16)))
     result = {
         "schema_version": 1,
@@ -618,7 +620,7 @@ class TrackC2Image:
 
     A direct branch to a separately established function or callback is a
     tail exit. Other branch targets stay in the body. An entire disjoint
-    envelope remains reserved, including gaps, as in Track D.
+    code alone is reserved, as in Track D2.
     """
 
     def __init__(self, image, blob, catalog_record, manifest):
@@ -637,13 +639,14 @@ class TrackC2Image:
         self.bindings = {b['id']: b for b in resolution.get('bindings', [])}
         self.functions = {e['file_offset'] for e in image['entries']
                           if 'function' in e.get('kinds', []) or e.get('record_callback_edge_ids')}
-        self.envelopes = []
+        self.claimed_ranges = []
+        self.gap_entries = matched_entries(manifest, name)
         units = list(manifest.get('assembly_units', []))
         if manifest.get('pilot'):
             units.append(manifest['pilot'])
         for unit in units:
             if unit.get('file') == name:
-                self.envelopes.append((unit['start'], unit['end_exclusive'], unit.get('id')))
+                self.claimed_ranges.extend((a, b, unit.get('id')) for a, b in code_ranges(unit))
                 self.functions.add(unit.get('primary_entry', unit['start']))
         self.catalog = bytearray(len(blob))
         for function in catalog_record.get('functions', []):
@@ -796,13 +799,14 @@ class TrackC2Image:
                 ranges.append([offset, offset + insn.size])
         if any(any(self.catalog[lo:hi]) for lo, hi in ranges):
             raise TrackC2Rejected('callback code overlaps a catalog body')
-        if any(lo < ranges[-1][1] and ranges[0][0] < hi and (ignore_unit_id is None or unit_id != ignore_unit_id)
-               for lo, hi, unit_id in self.envelopes):
-            raise TrackC2Rejected('callback envelope overlaps a manifest unit')
+        if any(lo < b and a < hi and (ignore_unit_id is None or unit_id != ignore_unit_id)
+               for lo, hi, unit_id in self.claimed_ranges for a, b in ranges):
+            raise TrackC2Rejected('callback code overlaps a manifest unit')
         entries = sorted({offset for offset in self.entries
                           if any(lo <= offset < hi for lo, hi in ranges)} | {target})
         try:
-            cross = inspect_body(self.blob, ranges, entries, self.base, self.starts, code_kinds=self.kinds)
+            cross = inspect_body(self.blob, ranges, entries, self.base, self.starts, code_kinds=self.kinds,
+                                 gap_entries=self.gap_entries)
         except ValueError as exc:
             raise TrackC2Rejected(str(exc)) from exc
         pieces = [self.blob[lo:hi] for lo, hi in ranges]
@@ -908,12 +912,12 @@ def attach_track_d(result: dict, corpus: dict[str, bytes], root: Path) -> None:
                     "end_exclusive": body["ranges"][-1]["end_exclusive"],
                     "ranges": body["ranges"], "entries": [e["offset"] for e in body["entries"]],
                     "image_sha256": body["image_sha256"], "sha256": body["sha256"], "length": body["length"]}
-            check_hashes(unit, corpus[name])
+            declared = check_hashes(unit, corpus[name])
             overlaps = sorted((a, b) for a, b in accepted[name]
-                              if unit["start"] < b and a < unit["end_exclusive"])
-            item["track_d"] = dict(body, eligibility=("BLOCKED_ENROLLED_ENVELOPE_OVERLAP" if overlaps
+                              if any(lo < b and a < hi for lo, hi in declared))
+            item["track_d"] = dict(body, eligibility=("BLOCKED_ENROLLED_RANGE_OVERLAP" if overlaps
                                                         else "PROVENANCE_REVIEW_REQUIRED"),
-                                   enrolled_envelope_overlaps=[list(pair) for pair in overlaps])
+                                   enrolled_range_overlaps=[list(pair) for pair in overlaps])
 
 
 def attach_track_e(result: dict, root: Path) -> None:
@@ -925,7 +929,21 @@ def attach_track_e(result: dict, root: Path) -> None:
     if 'track_e' not in code_map:
         return
     _check_code_map_bindings(root, code_map)
-    _, blob, _, _ = track_e.load_inputs(root)
+    com, blob, _, _ = track_e.load_inputs(root)
+    if 'track_f' in code_map:
+        from . import track_f
+        present = {int(e['offset'], 16) for e in result['queue'] if e['file'] == track_e.COM}
+        spans = [(int(e['start'], 0), int(e['end_exclusive'], 0))
+                 for e in result['accepted_coverage'] if e['file'] == track_e.COM]
+        for start, end in track_f.BODIES.items():
+            if start in present or any(start < b and a < end for a, b in spans):
+                continue
+            if start not in code_map['track_f']['targets']:
+                raise ValueError('missing Track F root')
+            result['queue'].append(dict(file=track_e.COM, offset=f'0x{start:X}',
+                kind='track_f_handler', priority=55, ownership='unknown',
+                first_instruction=decode_prefix(com, start),
+                evidence=['COM_11 trace-bound handler ' + track_f.BOOT_HASH]))
     existing = {(item['file'], int(item['offset'], 16)) for item in result['queue']}
     as_offset = lambda value: int(value, 0) if isinstance(value, str) else int(value)
     accepted = [(as_offset(item['start']), as_offset(item['end_exclusive']))
@@ -950,6 +968,8 @@ def _check_code_map_bindings(root: Path, code_map: dict) -> None:
     paths = ("reference/inventory.json", "reference/ghidra_function_discovery.json",
                      "reference/function_census.json", "reference/manifest.json",
                      "tools/code_map.py", "tools/track_d.py")
+    if 'track_f' in code_map:
+        paths += ('tools/track_f.py', 'reference/track_f_evidence.json')
     if 'track_e' in code_map:
         paths += ('tools/track_e.py', 'tools/verify_boot_trace.py', 'reference/track_e_evidence.json')
     for relative in paths:

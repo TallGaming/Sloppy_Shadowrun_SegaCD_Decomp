@@ -791,6 +791,9 @@ def build(root=ROOT, stage='f'):
                 if site['status'] == 'RESOLVED':
                     for target in targets:
                         add_entry(target - base, 'indirect_target', f'bounded static target from {insn.address:#x}')
+            if level >= 6 and name == 'COM_11.P' and (root / 'reference/track_f_evidence.json').is_file():
+                from . import track_f
+                track_f.map_entries(root, blob, instructions, kinds, reasons, owners, add_entry, md)
             record_callbacks = resolve_record_callbacks(
                 name, blob, record['input_sha256'], base, instructions, owners,
                 kinds, reasons, entries, indirect, md, add_entry)
@@ -867,6 +870,8 @@ def build(root=ROOT, stage='f'):
         # evidence: exact catalog ranges, mapped entries, and resolved edges.
         track_d_bodies, track_d_rejected = [], Counter()
         if level >= 4:
+            from .track_d import matched_entries
+            gap_entries = matched_entries(manifest, name)
             mapped_entries = sorted(entries)
             incoming_targets = sorted(set(direct_calls) | set(branches))
             known_starts = {offset for offset in instructions if kinds[offset] == 'code'}
@@ -886,7 +891,7 @@ def build(root=ROOT, stage='f'):
                     continue
                 try:
                     edges = inspect_body(blob, body_ranges, body_entries, base, known_starts,
-                                         instructions=instructions, code_kinds=kinds)
+                                         instructions=instructions, code_kinds=kinds, gap_entries=gap_entries)
                 except ValueError as exc:
                     track_d_rejected[str(exc).split(' at 0x')[0].split(' 0x')[0]] += 1
                     continue
@@ -982,7 +987,13 @@ def build(root=ROOT, stage='f'):
             bindings['tools/verify_boot_trace.py'] = sha((root / 'tools/verify_boot_trace.py').read_bytes())
             bindings[track_e.EVIDENCE] = sha((root / track_e.EVIDENCE).read_bytes())
             result['track_e'] = track_e.build_map(root, com_image, com_catalog, manifest)
+            from . import track_f
+            for path in ('tools/track_f.py', track_f.EVIDENCE):
+                bindings[path] = sha((root / path).read_bytes())
+            result['track_f'] = track_f.build_map(root, com_image, com_catalog)
             by_site = {site['file_offset']: site for site in com_image['indirect_sites']}
+            for edge in result['track_f']['edges']:
+                by_site[edge['site']].setdefault('track_f_contextual_edges', []).append(edge)
             for edge in result['track_e']['edges']:
                 by_site[edge['site']].setdefault('track_e_contextual_edges', []).append(edge)
     result['summary'] = summarize(result)

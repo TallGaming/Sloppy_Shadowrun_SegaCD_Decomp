@@ -213,7 +213,12 @@ class TrackC2QueueTests(unittest.TestCase):
         with self.assertRaises(build_function_queue.TrackC2Rejected):
             self.context(image=image).body(0x20)
         manifest = {'assembly_units': [dict(id='prior', file='TEST.P', start=0x46, end_exclusive=0x48)]}
-        with self.assertRaisesRegex(build_function_queue.TrackC2Rejected, 'envelope'):
+        # The helper fits in the reservation. Moving it onto the entry
+        # instruction must still fail before enrollment.
+        body = self.context(manifest=manifest).body(0x40)
+        self.assertEqual(body['primary_entry'], 0x40)
+        manifest['assembly_units'][0].update(start=0x40, end_exclusive=0x42)
+        with self.assertRaisesRegex(build_function_queue.TrackC2Rejected, 'overlaps'):
             self.context(manifest=manifest).body(0x40)
 
     def test_stale_map_hash_and_bad_producer_are_rejected(self):

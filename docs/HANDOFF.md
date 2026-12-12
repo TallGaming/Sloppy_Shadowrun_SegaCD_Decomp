@@ -1,12 +1,12 @@
 # Handoff - 2026-12-12
 
-The pilot and 9158 assembly units cover 9159 spans and 755792 bytes from 1710 sources. Dialogue slots and record selection added 4 routines, 14 spans and 422 bytes. The eligibility scan found no further clean batch. Check the unrooted callers at COM_23 +0x5402 and COM_42 +0x8F20 before widening coverage.
+The pilot and 9158 assembly units cover 9159 spans and 755792 bytes from 1710 sources. Track D2 opened 261 candidates covering 38942 bytes for review. Track F added 29 contextual edges and 228 mapped bytes in COM_11. Review the selected-record routines and the COM_11 grid movement caller.
 
-Strict mapped game code is 754078 / 1603072 bytes (47.04%). Cataloged-body overlap is 609100 / 1355508 (44.94%). Unique source coverage is 178018 / 328340 (54.22%). The historical game-code denominator excludes BTL images.
+Strict mapped game code is 754078 / 1603300 bytes (47.03%). Cataloged-body overlap is 609100 / 1355508 (44.94%). Unique catalog overlap is 144812 / 328340 (44.10%). Unique source length is 178018 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 13521 entries and 10607 closed identities, with no active claims. It includes 89 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 13533 entries and 10607 closed identities, with no active claims. It includes 91 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
-The pilot and static ISO gates passed. All six gates and 239 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 a17b63442734412d15c2973b313639b516c35334b5a7351016b92ecb3456151a. Doctor reports missing pinned Git Perl and a Python version warning.
+The pilot and static ISO gates passed. All six gates and 247 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 a17b63442734412d15c2973b313639b516c35334b5a7351016b92ecb3456151a. Doctor reports missing pinned Git Perl and a Python version warning.
 
 ## Track F storage and dispatch
 
@@ -26,12 +26,16 @@ Track E freezes the receipt summary in `reference/track_e_evidence.json`. It add
 
 ## Static proof limits
 
-SRUN_A +0x17E uses $FFBD22 and $FFBD08 to select a COM file. The startup loader uses the index at $FFBD08 again for BTL. Script handlers can set that index independently of the requested COM ID. Require bounded script operands and an unchanged selector, or collect a paired trace. BTL_11 +0x28 starts with words $0021, $0021, $0290. An unchanged cursor at COM_11 +0x15D2 would select +0x2102. Execution of that path is unproved.
+SRUN_A +0x17E uses $FFBD22 and $FFBD08 to select a COM file. The startup loader uses the index at $FFBD08 again for BTL. Script handlers can set that index independently of the requested COM ID. Require bounded script operands and an unchanged selector, or collect a paired trace. BTL_11 +0x28 starts with words $0021, $0021, $0290. An unchanged cursor at COM_11 +0x15D2 would select +0x2102. The COM_11 replay confirmed that path.
 
 The 32 call encodings belong to eight unrooted blocks. COM_23/24 +0x5E24 and COM_42/43/44/53/54/74 +0x6296 follow unconditional branches. Internal callbacks cannot prove initial entry.
 
+## Track F and Track D2
+
+Both boot replays had zero drops. See `build/runtime/subcpu-trace/run-h_12_lsy/validated-boot-receipt.json` and `run-abjefsx8` under the same parent. The first run proves 2047 dispatches across 19 opcodes. Selectors 0 through 5 at +0x8A78 reached three handlers. The scheduler called +0x8AD2 and resumed record $FFD080 through +0x927E, +0x95C6 and +0x9338. These observations apply only to COM_11. The 29 edges have 26 distinct targets.
+
 ## Next priorities
 
-1. Review the COM_11 callers of the nine matched vectors. Prove each additional COM/BTL binding independently.
-2. Prove each script boundary and cursor transition before promoting Track F opcode edges.
+1. Review +0x5ADC, +0x57A4 and +0x5922 by exact code ranges.
+2. Verify independent callers for the 29 other +0x8B2E copies.
 3. Preserve the four-word RAM-record test until the 32 unmapped possible direct-call sites in eight copies are classified.
