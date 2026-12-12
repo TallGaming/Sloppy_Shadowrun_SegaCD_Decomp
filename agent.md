@@ -8,11 +8,11 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-The pilot and 8438 assembly units cover 8439 spans and 707462 bytes from 1529 sources. Two battle vectors and three indexed state callbacks added 33 spans and 9690 bytes.
+The pilot and 8448 assembly units cover 8449 spans and 716406 bytes from 1533 sources. Dialogue and slot callbacks added 10 spans and 8944 bytes.
 
-Strict mapped game code is 705748 / 1603072 bytes (44.02%). Cataloged-body overlap is 584588 / 1355508 (43.13%). Unique source coverage is 161338 / 328340 (49.14%). The historical game-code denominator excludes BTL images.
+Strict mapped game code is 714692 / 1603072 bytes (44.58%). Cataloged-body overlap is 584588 / 1355508 (43.13%). Unique source coverage is 164742 / 328340 (50.17%). The historical game-code denominator excludes BTL images.
 
-The full queue has 14247 entries and 9887 closed identities, with no active claims. It includes 268 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 14237 entries and 9897 closed identities, with no active claims. It includes 258 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
 The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BTL header copy with zero dropped events. Track E records 10 conditional cross-file edges and 1600 bytes of vector CFGs. See [handoff](docs/HANDOFF.md) for the receipt and limits.
 
@@ -67,6 +67,16 @@ The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BT
 | main 68000 | COM_71.P +0x7DB0 | 308 | [run_scene_transition_com10](src/shared/run_scene_transition_com10.s) |
 | main 68000 | COM_72.P +0x7DB0 | 308 | [run_scene_transition_com10](src/shared/run_scene_transition_com10.s) |
 | main 68000 | COM_73.P +0x7DB0 | 308 | [run_scene_transition_com10](src/shared/run_scene_transition_com10.s) |
+| main 68000 | COM_23.P +0x10B4 | 960 | [run_dialogue_task_com23](src/shared/run_dialogue_task_com23.s) |
+| main 68000 | COM_23.P +0x14DE | 308 | [run_scene_transition_com23](src/shared/run_scene_transition_com23.s) |
+| main 68000 | COM_24.P +0x10B4 | 960 | [run_dialogue_task_com23](src/shared/run_dialogue_task_com23.s) |
+| main 68000 | COM_24.P +0x14DE | 308 | [run_scene_transition_com23](src/shared/run_scene_transition_com23.s) |
+| main 68000 | COM_42.P +0x1092 | 1068 | [run_dialogue_task_com42](src/shared/run_dialogue_task_com42.s) |
+| main 68000 | COM_43.P +0x1092 | 1068 | [run_dialogue_task_com42](src/shared/run_dialogue_task_com42.s) |
+| main 68000 | COM_44.P +0x1092 | 1068 | [run_dialogue_task_com42](src/shared/run_dialogue_task_com42.s) |
+| main 68000 | COM_53.P +0x1092 | 1068 | [run_dialogue_task_com53](src/shared/run_dialogue_task_com53.s) |
+| main 68000 | COM_54.P +0x1092 | 1068 | [run_dialogue_task_com53](src/shared/run_dialogue_task_com53.s) |
+| main 68000 | COM_74.P +0x1092 | 1068 | [run_dialogue_task_com53](src/shared/run_dialogue_task_com53.s) |
 | main 68000 | BTL_11.D +0x08B8 | 20 | [prepare_alternate_grid_search](src/units/btl_11_prepare_alternate_grid_search_08b8.asm) |
 | main 68000 | BTL_11.D +0x0B20 | 188 | [compute_actor_grid_window](src/units/btl_11_compute_actor_grid_window_0b20.asm) |
 | main 68000 | BTL_11.D +0x0BDC | 468 | [build_actor_range_overlay](src/units/btl_11_build_actor_range_overlay_0bdc.asm) |
