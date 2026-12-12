@@ -8,11 +8,11 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-The pilot and 9158 assembly units cover 9159 spans and 755792 bytes from 1710 sources. Track D2 opened 261 candidates covering 38942 bytes for review. Track F added 29 contextual edges and 228 mapped bytes in COM_11.
+The pilot and 9177 assembly units cover 9178 spans and 762998 bytes from 1725 sources. Grid movement and action results added 15 routines, 19 spans and 7206 bytes.
 
-Strict mapped game code is 754078 / 1603300 bytes (47.03%). Cataloged-body overlap is 609100 / 1355508 (44.94%). Unique catalog overlap is 144812 / 328340 (44.10%). Unique source length is 178018 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 761284 / 1603300 bytes (47.48%). Cataloged-body overlap is 616306 / 1355508 (45.47%). Unique catalog overlap is 150482 / 328340 (45.83%). Unique source length is 183688 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 13533 entries and 10607 closed identities, with no active claims. It includes 91 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 13514 entries and 10626 closed identities, with no active claims. It includes 91 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
 The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BTL header copy with zero dropped events. Track E records 10 conditional cross-file edges and 1600 bytes of vector CFGs. See [handoff](docs/HANDOFF.md) for the receipt and limits.
 
@@ -20,6 +20,25 @@ The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BT
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_11.P +0x8B2E | 294 | [com_11_choose_grid_step_8b2e](src/units/com_11_choose_grid_step_8b2e.asm) |
+| main 68000 | COM_12.P +0x5ADC | 384 | [select_action_result_com_12](src/shared/select_action_result_com_12.s) |
+| main 68000 | COM_13.P +0x5ADC | 384 | [select_action_result_com_12](src/shared/select_action_result_com_12.s) |
+| main 68000 | COM_30.P +0x5ADC | 384 | [select_action_result_com_30](src/shared/select_action_result_com_30.s) |
+| main 68000 | COM_72.P +0x5ADC | 384 | [select_action_result_com_30](src/shared/select_action_result_com_30.s) |
+| main 68000 | COM_60.P +0x5ADC | 384 | [select_action_result_com_60](src/shared/select_action_result_com_60.s) |
+| main 68000 | COM_64.P +0x5ADC | 384 | [select_action_result_com_60](src/shared/select_action_result_com_60.s) |
+| main 68000 | COM_62.P +0x5ADC | 384 | [select_action_result_com_62](src/shared/select_action_result_com_62.s) |
+| main 68000 | COM_63.P +0x5ADC | 384 | [select_action_result_com_62](src/shared/select_action_result_com_62.s) |
+| main 68000 | COM_10.P +0x5ADC | 384 | [com_10_select_action_result_5adc](src/units/com_10_select_action_result_5adc.asm) |
+| main 68000 | COM_11.P +0x5ADC | 384 | [com_11_select_action_result_5adc](src/units/com_11_select_action_result_5adc.asm) |
+| main 68000 | COM_14.P +0x5ADC | 384 | [com_14_select_action_result_5adc](src/units/com_14_select_action_result_5adc.asm) |
+| main 68000 | COM_20.P +0x5ADC | 384 | [com_20_select_action_result_5adc](src/units/com_20_select_action_result_5adc.asm) |
+| main 68000 | COM_21.P +0x5ADC | 384 | [com_21_select_action_result_5adc](src/units/com_21_select_action_result_5adc.asm) |
+| main 68000 | COM_22.P +0x5ADC | 384 | [com_22_select_action_result_5adc](src/units/com_22_select_action_result_5adc.asm) |
+| main 68000 | COM_31.P +0x5ADC | 384 | [com_31_select_action_result_5adc](src/units/com_31_select_action_result_5adc.asm) |
+| main 68000 | COM_32.P +0x5ADC | 384 | [com_32_select_action_result_5adc](src/units/com_32_select_action_result_5adc.asm) |
+| main 68000 | COM_33.P +0x5ADC | 384 | [com_33_select_action_result_5adc](src/units/com_33_select_action_result_5adc.asm) |
+| main 68000 | COM_34.P +0x5ADC | 384 | [com_34_select_action_result_5adc](src/units/com_34_select_action_result_5adc.asm) |
 | main 68000 | COM_42.P +0x14BE | 34 | [stage_dialogue_slot_com42](src/shared/stage_dialogue_slot_com42.s) |
 | main 68000 | COM_43.P +0x14BE | 34 | [stage_dialogue_slot_com42](src/shared/stage_dialogue_slot_com42.s) |
 | main 68000 | COM_44.P +0x14BE | 34 | [stage_dialogue_slot_com42](src/shared/stage_dialogue_slot_com42.s) |

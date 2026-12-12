@@ -1,3 +1,3 @@
-State: 9159 matched spans / 755792 bytes. 91 Track C2 callbacks remain queued.
-Evidence: Track D2 opened 261 candidates. The COM_11 boot trace verified 29 contextual edges.
-Next: Review selected-record routines and COM_11 grid movement.
+State: 9178 matched spans / 762998 bytes. 91 Track C2 callbacks remain queued.
+Evidence: Grid movement and action results added 15 routines, 19 spans and 7206 bytes. The static ISO matches.
+Next: Review the remaining action result variants.

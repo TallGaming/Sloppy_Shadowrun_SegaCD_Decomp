@@ -3437,6 +3437,37 @@
       "toolchain": "Pinned vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "Current unattended matching request authorizes the session worker."
     },
+    "COM_10.P:[0x5ADC,extent-pending)": {
+      "approach": "Check each declared range and nested gap with pinned vasm and the canonical ISO",
+      "at": "2026-12-12T16:25:08-05:00",
+      "attempt_id": "20261212-d2-com_10-5adc-codex-01",
+      "baseline_receipt_sha256": "a17b63442734412d15c2973b313639b516c35334b5a7351016b92ecb3456151a",
+      "canonical_target_sha256": "3c17f4b266c0e519857acb40e20c847890926ea20b31cf3b2b1f8fda291e36f0",
+      "claimed_at": "2026-12-12T16:14:05-05:00",
+      "dedup_key": "c4c8674e05332483e00be893450ba4302ad21c945e5121ca445695db90d89e44",
+      "event": "CLOSE",
+      "evidence": "Select a result word for the active record and action mode. Mapped caller, strict CFG, disjoint ranges and canonical gap comparison verified.",
+      "evidence_digest": "bbea6bce0615589bcafa5e0ba7aaff45ace373fbe7c207a1034a08ac442dab9d",
+      "function_id": "COM_10.P:[0x5ADC,extent-pending)",
+      "hypothesis": "Select a result word for the active record and action mode.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "b5f299593cc56c99706d8edbb8f6dc54d2948b6adfc2bed5635fcefd20e83970",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
     "COM_10.P:[0x5B0E,extent-pending)": {
       "approach": "Verify complete CFG, all exact copies, mapped callers and blockers; compare pinned vasm and static disc",
       "at": "2026-12-10T03:17:11-05:00",
@@ -11445,6 +11476,37 @@
       "toolchain": "Pinned vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "Current unattended matching request authorizes the session worker."
     },
+    "COM_11.P:[0x5ADC,extent-pending)": {
+      "approach": "Check each declared range and nested gap with pinned vasm and the canonical ISO",
+      "at": "2026-12-12T16:25:08-05:00",
+      "attempt_id": "20261212-d2-com_11-5adc-codex-01",
+      "baseline_receipt_sha256": "a17b63442734412d15c2973b313639b516c35334b5a7351016b92ecb3456151a",
+      "canonical_target_sha256": "6a22d9a96109352c181ce6ce14dd2fac4945ff31e8806210f955e4bc8ef765d0",
+      "claimed_at": "2026-12-12T16:14:05-05:00",
+      "dedup_key": "a2a7dbc69432f49dec5813e2714c7c3bf3f67498aae616338a2ffd13fdc91507",
+      "event": "CLOSE",
+      "evidence": "Select a result word for the active record and action mode. Mapped caller, strict CFG, disjoint ranges and canonical gap comparison verified.",
+      "evidence_digest": "7f4722a2e028e4e3bd137eb36bec11713093bc096f7edbdd72c1479ba852bb43",
+      "function_id": "COM_11.P:[0x5ADC,extent-pending)",
+      "hypothesis": "Select a result word for the active record and action mode.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "b5f299593cc56c99706d8edbb8f6dc54d2948b6adfc2bed5635fcefd20e83970",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
     "COM_11.P:[0x5B0E,extent-pending)": {
       "approach": "Verify complete CFG, all exact copies, mapped callers and blockers; compare pinned vasm and static disc",
       "at": "2026-12-10T03:17:11-05:00",
@@ -14055,6 +14117,37 @@
       },
       "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "2026-12-09 user requested this matching task in the current session"
+    },
+    "COM_11.P:[0x8B2E,extent-pending)": {
+      "approach": "Check each declared range and nested gap with pinned vasm and the canonical ISO",
+      "at": "2026-12-12T16:25:08-05:00",
+      "attempt_id": "20261212-d2-com_11-8b2e-codex-01",
+      "baseline_receipt_sha256": "a17b63442734412d15c2973b313639b516c35334b5a7351016b92ecb3456151a",
+      "canonical_target_sha256": "d2cd20fecd193373a2c8a3591acdb29dcbf9a9a30b6b4cfb741eb27f10b0f7fa",
+      "claimed_at": "2026-12-12T16:14:05-05:00",
+      "dedup_key": "2e18692d9e6b2023febe262d6443c08aa3af458b4b96874ff712d12a0dbeb2b2",
+      "event": "CLOSE",
+      "evidence": "COM_11 grid step called by the observed task at +0x8AD2. Two matched neighbor tests occupy the gap. Mapped caller, strict CFG, disjoint ranges and canonical gap comparison verified.",
+      "evidence_digest": "099687a0b352eb61b6d7b48e14e5bc85b394c9e079b420d5b05355f71b7baa23",
+      "function_id": "COM_11.P:[0x8B2E,extent-pending)",
+      "hypothesis": "COM_11 grid step called by the observed task at +0x8AD2. Two matched neighbor tests occupy the gap.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "b5f299593cc56c99706d8edbb8f6dc54d2948b6adfc2bed5635fcefd20e83970",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
     },
     "COM_11.P:[0x8BFA,extent-pending)": {
       "approach": "single-entry CFG, mapped caller, target, provenance and blocker audit; pinned vasm byte match",
@@ -19453,6 +19546,37 @@
       },
       "toolchain": "Pinned vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "Current unattended matching request authorizes the session worker."
+    },
+    "COM_12.P:[0x5ADC,extent-pending)": {
+      "approach": "Check each declared range and nested gap with pinned vasm and the canonical ISO",
+      "at": "2026-12-12T16:25:08-05:00",
+      "attempt_id": "20261212-d2-com_12-5adc-codex-01",
+      "baseline_receipt_sha256": "a17b63442734412d15c2973b313639b516c35334b5a7351016b92ecb3456151a",
+      "canonical_target_sha256": "81122a27acf9c90a1e20c6f869fd6f906ed823c82a2f9fbdb2747c994f57446a",
+      "claimed_at": "2026-12-12T16:14:05-05:00",
+      "dedup_key": "c919c469f80ef78ec95f7f95e5d4dddc83dd38688ab3dd54648c12fb9ce3cdac",
+      "event": "CLOSE",
+      "evidence": "Select a result word for the active record and action mode. Mapped caller, strict CFG, disjoint ranges and canonical gap comparison verified.",
+      "evidence_digest": "9e363266a94d72ac163a7fb38708c3a7cd6a88e42c584c8251db988859a2ebbe",
+      "function_id": "COM_12.P:[0x5ADC,extent-pending)",
+      "hypothesis": "Select a result word for the active record and action mode.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "b5f299593cc56c99706d8edbb8f6dc54d2948b6adfc2bed5635fcefd20e83970",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
     },
     "COM_12.P:[0x5B0E,extent-pending)": {
       "approach": "Verify complete CFG, all exact copies, mapped callers and blockers; compare pinned vasm and static disc",
@@ -27334,6 +27458,37 @@
       "toolchain": "Pinned vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "Current unattended matching request authorizes the session worker."
     },
+    "COM_13.P:[0x5ADC,extent-pending)": {
+      "approach": "Check each declared range and nested gap with pinned vasm and the canonical ISO",
+      "at": "2026-12-12T16:25:08-05:00",
+      "attempt_id": "20261212-d2-com_13-5adc-codex-01",
+      "baseline_receipt_sha256": "a17b63442734412d15c2973b313639b516c35334b5a7351016b92ecb3456151a",
+      "canonical_target_sha256": "81122a27acf9c90a1e20c6f869fd6f906ed823c82a2f9fbdb2747c994f57446a",
+      "claimed_at": "2026-12-12T16:14:05-05:00",
+      "dedup_key": "a8d0d980cb477e3897cc5bf58f730f2bbd0b8c50b1fdc59d27695937edc015c2",
+      "event": "CLOSE",
+      "evidence": "Select a result word for the active record and action mode. Mapped caller, strict CFG, disjoint ranges and canonical gap comparison verified.",
+      "evidence_digest": "da90f05712268cab07cea34d2d997b584021917d09a6d7bfb0d856e2af6a7d3d",
+      "function_id": "COM_13.P:[0x5ADC,extent-pending)",
+      "hypothesis": "Select a result word for the active record and action mode.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "b5f299593cc56c99706d8edbb8f6dc54d2948b6adfc2bed5635fcefd20e83970",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
     "COM_13.P:[0x5B0E,extent-pending)": {
       "approach": "Verify complete CFG, all exact copies, mapped callers and blockers; compare pinned vasm and static disc",
       "at": "2026-12-09T22:18:35-05:00",
@@ -35151,6 +35306,37 @@
       },
       "toolchain": "Pinned vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "Current unattended matching request authorizes the session worker."
+    },
+    "COM_14.P:[0x5ADC,extent-pending)": {
+      "approach": "Check each declared range and nested gap with pinned vasm and the canonical ISO",
+      "at": "2026-12-12T16:25:08-05:00",
+      "attempt_id": "20261212-d2-com_14-5adc-codex-01",
+      "baseline_receipt_sha256": "a17b63442734412d15c2973b313639b516c35334b5a7351016b92ecb3456151a",
+      "canonical_target_sha256": "be95123954ffc0d9b7036e5e3e0133b401af64f1556e6d6a48a10145b8b58cbe",
+      "claimed_at": "2026-12-12T16:14:05-05:00",
+      "dedup_key": "812dc7f399ca3d877fb1cc7931f63ba07effd8c2e1cde640c847e762d3bcac47",
+      "event": "CLOSE",
+      "evidence": "Select a result word for the active record and action mode. Mapped caller, strict CFG, disjoint ranges and canonical gap comparison verified.",
+      "evidence_digest": "e68c21db0234d96e03fa4de1fc79adff451531651cce68656113769f6104055a",
+      "function_id": "COM_14.P:[0x5ADC,extent-pending)",
+      "hypothesis": "Select a result word for the active record and action mode.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "b5f299593cc56c99706d8edbb8f6dc54d2948b6adfc2bed5635fcefd20e83970",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
     },
     "COM_14.P:[0x5B0E,extent-pending)": {
       "approach": "Verify complete CFG, all exact copies, mapped callers and blockers; compare pinned vasm and static disc",
@@ -43218,6 +43404,37 @@
       "toolchain": "Pinned vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "Current unattended matching request authorizes the session worker."
     },
+    "COM_20.P:[0x5ADC,extent-pending)": {
+      "approach": "Check each declared range and nested gap with pinned vasm and the canonical ISO",
+      "at": "2026-12-12T16:25:08-05:00",
+      "attempt_id": "20261212-d2-com_20-5adc-codex-01",
+      "baseline_receipt_sha256": "a17b63442734412d15c2973b313639b516c35334b5a7351016b92ecb3456151a",
+      "canonical_target_sha256": "734c20a5e344cc0ad1242fb3dc958c8b1854783df4cafa4da79e100cf9e4e555",
+      "claimed_at": "2026-12-12T16:14:05-05:00",
+      "dedup_key": "10e8e538c2cb68069ace20db0ae91a921843f9b8861654d87f2011d189ab2c25",
+      "event": "CLOSE",
+      "evidence": "Select a result word for the active record and action mode. Mapped caller, strict CFG, disjoint ranges and canonical gap comparison verified.",
+      "evidence_digest": "64c0441e818447bfc53fa0443c8de23d18f9a321f2d7282017dd3a675b993c52",
+      "function_id": "COM_20.P:[0x5ADC,extent-pending)",
+      "hypothesis": "Select a result word for the active record and action mode.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "b5f299593cc56c99706d8edbb8f6dc54d2948b6adfc2bed5635fcefd20e83970",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
     "COM_20.P:[0x5B0E,extent-pending)": {
       "approach": "Verify complete CFG, all exact copies, mapped callers and blockers; compare pinned vasm and static disc",
       "at": "2026-12-10T03:17:11-05:00",
@@ -51159,6 +51376,37 @@
       },
       "toolchain": "Pinned vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "Current unattended matching request authorizes the session worker."
+    },
+    "COM_21.P:[0x5ADC,extent-pending)": {
+      "approach": "Check each declared range and nested gap with pinned vasm and the canonical ISO",
+      "at": "2026-12-12T16:25:08-05:00",
+      "attempt_id": "20261212-d2-com_21-5adc-codex-01",
+      "baseline_receipt_sha256": "a17b63442734412d15c2973b313639b516c35334b5a7351016b92ecb3456151a",
+      "canonical_target_sha256": "1fc4425134d84acf5623dd967f4895e6f66d65b921f93eeb0d948b9c1eb3c6f8",
+      "claimed_at": "2026-12-12T16:14:05-05:00",
+      "dedup_key": "5aea295ac147230eed700d87f12094732acea75c507b0d5b66b77a135db8a938",
+      "event": "CLOSE",
+      "evidence": "Select a result word for the active record and action mode. Mapped caller, strict CFG, disjoint ranges and canonical gap comparison verified.",
+      "evidence_digest": "643156dd106699cc500a0a96597da00ab36faf4fe2194858639c9346d2c8d9d3",
+      "function_id": "COM_21.P:[0x5ADC,extent-pending)",
+      "hypothesis": "Select a result word for the active record and action mode.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "b5f299593cc56c99706d8edbb8f6dc54d2948b6adfc2bed5635fcefd20e83970",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
     },
     "COM_21.P:[0x5B0E,extent-pending)": {
       "approach": "Verify complete CFG, all exact copies, mapped callers and blockers; compare pinned vasm and static disc",
@@ -59167,6 +59415,37 @@
       },
       "toolchain": "Pinned vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "Current unattended matching request authorizes the session worker."
+    },
+    "COM_22.P:[0x5ADC,extent-pending)": {
+      "approach": "Check each declared range and nested gap with pinned vasm and the canonical ISO",
+      "at": "2026-12-12T16:25:08-05:00",
+      "attempt_id": "20261212-d2-com_22-5adc-codex-01",
+      "baseline_receipt_sha256": "a17b63442734412d15c2973b313639b516c35334b5a7351016b92ecb3456151a",
+      "canonical_target_sha256": "5b70ab8d95a8edd4682128cbd0f1a9d0ae61e553464be6124479665a5227c3c6",
+      "claimed_at": "2026-12-12T16:14:05-05:00",
+      "dedup_key": "28e7eb85227c4f874b6a337052430e3962cebe08746b8452e43b1ac6ec549aff",
+      "event": "CLOSE",
+      "evidence": "Select a result word for the active record and action mode. Mapped caller, strict CFG, disjoint ranges and canonical gap comparison verified.",
+      "evidence_digest": "77b730cfbbb8a5dd253af4f1297b3f3356b8d9a3a66c233fafab07ec69079c21",
+      "function_id": "COM_22.P:[0x5ADC,extent-pending)",
+      "hypothesis": "Select a result word for the active record and action mode.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "b5f299593cc56c99706d8edbb8f6dc54d2948b6adfc2bed5635fcefd20e83970",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
     },
     "COM_22.P:[0x5B0E,extent-pending)": {
       "approach": "Verify complete CFG, all exact copies, mapped callers and blockers; compare pinned vasm and static disc",
@@ -80673,6 +80952,37 @@
       "toolchain": "Pinned vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "Current unattended matching request authorizes the session worker."
     },
+    "COM_30.P:[0x5ADC,extent-pending)": {
+      "approach": "Check each declared range and nested gap with pinned vasm and the canonical ISO",
+      "at": "2026-12-12T16:25:08-05:00",
+      "attempt_id": "20261212-d2-com_30-5adc-codex-01",
+      "baseline_receipt_sha256": "a17b63442734412d15c2973b313639b516c35334b5a7351016b92ecb3456151a",
+      "canonical_target_sha256": "6f69b88ffd5695e7254cfb2937b3fe2ee88c425b54038845782d395743c4896c",
+      "claimed_at": "2026-12-12T16:14:05-05:00",
+      "dedup_key": "3587c44ad95a288da58ff0aa26d0ba3463b2bed08710c701a84e92be945bfdc3",
+      "event": "CLOSE",
+      "evidence": "Select a result word for the active record and action mode. Mapped caller, strict CFG, disjoint ranges and canonical gap comparison verified.",
+      "evidence_digest": "7aac4a3e6c191bedb0a489a7d3c88e1bee94787bb85c013d6cddcf9d714e0d6c",
+      "function_id": "COM_30.P:[0x5ADC,extent-pending)",
+      "hypothesis": "Select a result word for the active record and action mode.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "b5f299593cc56c99706d8edbb8f6dc54d2948b6adfc2bed5635fcefd20e83970",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
     "COM_30.P:[0x5B0E,extent-pending)": {
       "approach": "Verify complete CFG, all exact copies, mapped callers and blockers; compare pinned vasm and static disc",
       "at": "2026-12-09T22:18:35-05:00",
@@ -88738,6 +89048,37 @@
       },
       "toolchain": "Pinned vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "Current unattended matching request authorizes the session worker."
+    },
+    "COM_31.P:[0x5ADC,extent-pending)": {
+      "approach": "Check each declared range and nested gap with pinned vasm and the canonical ISO",
+      "at": "2026-12-12T16:25:08-05:00",
+      "attempt_id": "20261212-d2-com_31-5adc-codex-01",
+      "baseline_receipt_sha256": "a17b63442734412d15c2973b313639b516c35334b5a7351016b92ecb3456151a",
+      "canonical_target_sha256": "60aa712fa09a14676c8560b32c95f88c3ddc63667bf2abbba443fed359de6c55",
+      "claimed_at": "2026-12-12T16:14:05-05:00",
+      "dedup_key": "87d0d03d6b198f38def5ffa36c2536a9fa4a7042327f5a51473f5f76f39d7c2b",
+      "event": "CLOSE",
+      "evidence": "Select a result word for the active record and action mode. Mapped caller, strict CFG, disjoint ranges and canonical gap comparison verified.",
+      "evidence_digest": "cfd3991c017fd1d2aca72a6313f444868b02612c34188790eda089b5b0547f7f",
+      "function_id": "COM_31.P:[0x5ADC,extent-pending)",
+      "hypothesis": "Select a result word for the active record and action mode.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "b5f299593cc56c99706d8edbb8f6dc54d2948b6adfc2bed5635fcefd20e83970",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
     },
     "COM_31.P:[0x5B0E,extent-pending)": {
       "approach": "Verify complete CFG, all exact copies, mapped callers and blockers; compare pinned vasm and static disc",
@@ -96836,6 +97177,37 @@
       "toolchain": "Pinned vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "Current unattended matching request authorizes the session worker."
     },
+    "COM_32.P:[0x5ADC,extent-pending)": {
+      "approach": "Check each declared range and nested gap with pinned vasm and the canonical ISO",
+      "at": "2026-12-12T16:25:08-05:00",
+      "attempt_id": "20261212-d2-com_32-5adc-codex-01",
+      "baseline_receipt_sha256": "a17b63442734412d15c2973b313639b516c35334b5a7351016b92ecb3456151a",
+      "canonical_target_sha256": "d6b1d86377b8b589ab342b3fedbebed1d94ab96e974af483a12d83e79062295a",
+      "claimed_at": "2026-12-12T16:14:05-05:00",
+      "dedup_key": "bc84cd038c003095bf59aedbccb8a5177420cf8d95beaff4bac637e0c2a2adc4",
+      "event": "CLOSE",
+      "evidence": "Select a result word for the active record and action mode. Mapped caller, strict CFG, disjoint ranges and canonical gap comparison verified.",
+      "evidence_digest": "037e35fedcd0d49ac1003ff832d2e3567c26f45857a64b3b648533934f16c638",
+      "function_id": "COM_32.P:[0x5ADC,extent-pending)",
+      "hypothesis": "Select a result word for the active record and action mode.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "b5f299593cc56c99706d8edbb8f6dc54d2948b6adfc2bed5635fcefd20e83970",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
     "COM_32.P:[0x5B0E,extent-pending)": {
       "approach": "Verify complete CFG, all exact copies, mapped callers and blockers; compare pinned vasm and static disc",
       "at": "2026-12-10T03:17:11-05:00",
@@ -104902,6 +105274,37 @@
       },
       "toolchain": "Pinned vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "Current unattended matching request authorizes the session worker."
+    },
+    "COM_33.P:[0x5ADC,extent-pending)": {
+      "approach": "Check each declared range and nested gap with pinned vasm and the canonical ISO",
+      "at": "2026-12-12T16:25:08-05:00",
+      "attempt_id": "20261212-d2-com_33-5adc-codex-01",
+      "baseline_receipt_sha256": "a17b63442734412d15c2973b313639b516c35334b5a7351016b92ecb3456151a",
+      "canonical_target_sha256": "d5d25b6380623531423cf9657a7bd975aef9f90723b7966faabe6d36120a142c",
+      "claimed_at": "2026-12-12T16:14:05-05:00",
+      "dedup_key": "796a53266e389f6876dc70656189de98a3b6da7d10c6905bf074c1c19128c0ad",
+      "event": "CLOSE",
+      "evidence": "Select a result word for the active record and action mode. Mapped caller, strict CFG, disjoint ranges and canonical gap comparison verified.",
+      "evidence_digest": "cbc3a1bf1a4cae490a97825c310d3a75bf11b5c61a0e9d1a2fa764f9149d2fc0",
+      "function_id": "COM_33.P:[0x5ADC,extent-pending)",
+      "hypothesis": "Select a result word for the active record and action mode.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "b5f299593cc56c99706d8edbb8f6dc54d2948b6adfc2bed5635fcefd20e83970",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
     },
     "COM_33.P:[0x5B0E,extent-pending)": {
       "approach": "Verify complete CFG, all exact copies, mapped callers and blockers; compare pinned vasm and static disc",
@@ -113030,6 +113433,37 @@
       },
       "toolchain": "vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "2026-12-10 user-requested local matching marathon"
+    },
+    "COM_34.P:[0x5ADC,extent-pending)": {
+      "approach": "Check each declared range and nested gap with pinned vasm and the canonical ISO",
+      "at": "2026-12-12T16:25:08-05:00",
+      "attempt_id": "20261212-d2-com_34-5adc-codex-01",
+      "baseline_receipt_sha256": "a17b63442734412d15c2973b313639b516c35334b5a7351016b92ecb3456151a",
+      "canonical_target_sha256": "9693863b757385b99cac2a4c90d3b2246cee9c87bb31b6b315848466119ff0f2",
+      "claimed_at": "2026-12-12T16:14:05-05:00",
+      "dedup_key": "0fd01ec16a7ca43c9ac222336feadfee3b7e9375740b8afd1d36582622fbcc31",
+      "event": "CLOSE",
+      "evidence": "Select a result word for the active record and action mode. Mapped caller, strict CFG, disjoint ranges and canonical gap comparison verified.",
+      "evidence_digest": "6532f561b8ef8ef835b638897702da5b69f1d33ee5beea92d09f7a173669c641",
+      "function_id": "COM_34.P:[0x5ADC,extent-pending)",
+      "hypothesis": "Select a result word for the active record and action mode.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "b5f299593cc56c99706d8edbb8f6dc54d2948b6adfc2bed5635fcefd20e83970",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
     },
     "COM_34.P:[0x5B0E,extent-pending)": {
       "approach": "Verify complete CFG, all exact copies, mapped callers and blockers; compare pinned vasm and static disc",
@@ -205997,6 +206431,37 @@
       "toolchain": "Pinned vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "Current unattended matching request authorizes the session worker."
     },
+    "COM_60.P:[0x5ADC,extent-pending)": {
+      "approach": "Check each declared range and nested gap with pinned vasm and the canonical ISO",
+      "at": "2026-12-12T16:25:08-05:00",
+      "attempt_id": "20261212-d2-com_60-5adc-codex-01",
+      "baseline_receipt_sha256": "a17b63442734412d15c2973b313639b516c35334b5a7351016b92ecb3456151a",
+      "canonical_target_sha256": "da7f3fe1eab47c854e88a04d99b7eea53beb4cc5e487a8ca2db5663c4bbbd44d",
+      "claimed_at": "2026-12-12T16:14:05-05:00",
+      "dedup_key": "5bc95685a95c2d6579f46d24c507b56ff2a650c04eb81eed1508814170735562",
+      "event": "CLOSE",
+      "evidence": "Select a result word for the active record and action mode. Mapped caller, strict CFG, disjoint ranges and canonical gap comparison verified.",
+      "evidence_digest": "4216bf9e72ac2e8ec2ebdf18e5b4a3d5fcfa719ddaa5b36164bcbd965e91c0ab",
+      "function_id": "COM_60.P:[0x5ADC,extent-pending)",
+      "hypothesis": "Select a result word for the active record and action mode.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "b5f299593cc56c99706d8edbb8f6dc54d2948b6adfc2bed5635fcefd20e83970",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
     "COM_60.P:[0x5B0E,extent-pending)": {
       "approach": "Verify complete CFG, all exact copies, mapped callers and blockers; compare pinned vasm and static disc",
       "at": "2026-12-09T22:28:19-05:00",
@@ -222561,6 +223026,37 @@
       "toolchain": "Pinned vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "Current unattended matching request authorizes the session worker."
     },
+    "COM_62.P:[0x5ADC,extent-pending)": {
+      "approach": "Check each declared range and nested gap with pinned vasm and the canonical ISO",
+      "at": "2026-12-12T16:25:08-05:00",
+      "attempt_id": "20261212-d2-com_62-5adc-codex-01",
+      "baseline_receipt_sha256": "a17b63442734412d15c2973b313639b516c35334b5a7351016b92ecb3456151a",
+      "canonical_target_sha256": "bef20c4c716beeb127d6833847618c827c903864b1e555ba62977bfa63eae0d2",
+      "claimed_at": "2026-12-12T16:14:05-05:00",
+      "dedup_key": "64cce6cba6d490f412edff3fdb9091e371881bd23b6921588d33d2d82502f9a8",
+      "event": "CLOSE",
+      "evidence": "Select a result word for the active record and action mode. Mapped caller, strict CFG, disjoint ranges and canonical gap comparison verified.",
+      "evidence_digest": "18d1e04967f5e55d11eda5125a279f42ba80f55be8739676d7bc325555924ae4",
+      "function_id": "COM_62.P:[0x5ADC,extent-pending)",
+      "hypothesis": "Select a result word for the active record and action mode.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "b5f299593cc56c99706d8edbb8f6dc54d2948b6adfc2bed5635fcefd20e83970",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
     "COM_62.P:[0x5B0E,extent-pending)": {
       "approach": "Verify complete CFG, all exact copies, mapped callers and blockers; compare pinned vasm and static disc",
       "at": "2026-12-09T22:28:19-05:00",
@@ -230750,6 +231246,37 @@
       "toolchain": "Pinned vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "Current unattended matching request authorizes the session worker."
     },
+    "COM_63.P:[0x5ADC,extent-pending)": {
+      "approach": "Check each declared range and nested gap with pinned vasm and the canonical ISO",
+      "at": "2026-12-12T16:25:08-05:00",
+      "attempt_id": "20261212-d2-com_63-5adc-codex-01",
+      "baseline_receipt_sha256": "a17b63442734412d15c2973b313639b516c35334b5a7351016b92ecb3456151a",
+      "canonical_target_sha256": "bef20c4c716beeb127d6833847618c827c903864b1e555ba62977bfa63eae0d2",
+      "claimed_at": "2026-12-12T16:14:05-05:00",
+      "dedup_key": "0d3ca8c1db0625ccf0737ef182e73d7c6b21249ba82f3d5de70f327577525bc2",
+      "event": "CLOSE",
+      "evidence": "Select a result word for the active record and action mode. Mapped caller, strict CFG, disjoint ranges and canonical gap comparison verified.",
+      "evidence_digest": "1a5216f1a3dbe8bc3aceddc9f8b0e3401870d09759df6f4317e71eb978c4f46b",
+      "function_id": "COM_63.P:[0x5ADC,extent-pending)",
+      "hypothesis": "Select a result word for the active record and action mode.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "b5f299593cc56c99706d8edbb8f6dc54d2948b6adfc2bed5635fcefd20e83970",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
     "COM_63.P:[0x5B0E,extent-pending)": {
       "approach": "Verify complete CFG, all exact copies, mapped callers and blockers; compare pinned vasm and static disc",
       "at": "2026-12-09T22:28:19-05:00",
@@ -238938,6 +239465,37 @@
       },
       "toolchain": "Pinned vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "Current unattended matching request authorizes the session worker."
+    },
+    "COM_64.P:[0x5ADC,extent-pending)": {
+      "approach": "Check each declared range and nested gap with pinned vasm and the canonical ISO",
+      "at": "2026-12-12T16:25:08-05:00",
+      "attempt_id": "20261212-d2-com_64-5adc-codex-01",
+      "baseline_receipt_sha256": "a17b63442734412d15c2973b313639b516c35334b5a7351016b92ecb3456151a",
+      "canonical_target_sha256": "da7f3fe1eab47c854e88a04d99b7eea53beb4cc5e487a8ca2db5663c4bbbd44d",
+      "claimed_at": "2026-12-12T16:14:05-05:00",
+      "dedup_key": "c5e693a78a277a6fbf9ce5bbc067d3c84994a766c3e29c62cc7224f472b17090",
+      "event": "CLOSE",
+      "evidence": "Select a result word for the active record and action mode. Mapped caller, strict CFG, disjoint ranges and canonical gap comparison verified.",
+      "evidence_digest": "cb986ac4909006ccdf6e8f1f30cf9e6203ef6d537fe5b2241c01e21409795edd",
+      "function_id": "COM_64.P:[0x5ADC,extent-pending)",
+      "hypothesis": "Select a result word for the active record and action mode.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "b5f299593cc56c99706d8edbb8f6dc54d2948b6adfc2bed5635fcefd20e83970",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
     },
     "COM_64.P:[0x5B0E,extent-pending)": {
       "approach": "Verify complete CFG, all exact copies, mapped callers and blockers; compare pinned vasm and static disc",
@@ -296753,6 +297311,37 @@
       },
       "toolchain": "Pinned vasm 1.9a -Fbin -m68000 -no-opt",
       "worker_authorization": "Current unattended matching request authorizes the session worker."
+    },
+    "COM_72.P:[0x5ADC,extent-pending)": {
+      "approach": "Check each declared range and nested gap with pinned vasm and the canonical ISO",
+      "at": "2026-12-12T16:25:08-05:00",
+      "attempt_id": "20261212-d2-com_72-5adc-codex-01",
+      "baseline_receipt_sha256": "a17b63442734412d15c2973b313639b516c35334b5a7351016b92ecb3456151a",
+      "canonical_target_sha256": "6f69b88ffd5695e7254cfb2937b3fe2ee88c425b54038845782d395743c4896c",
+      "claimed_at": "2026-12-12T16:14:05-05:00",
+      "dedup_key": "df9cc1fcf81462e809edb1ce63e970e2a990a65878cd038fe09e6371c7d31508",
+      "event": "CLOSE",
+      "evidence": "Select a result word for the active record and action mode. Mapped caller, strict CFG, disjoint ranges and canonical gap comparison verified.",
+      "evidence_digest": "aa3561eefe3acb21eb952dd770cb499eb2c303880bca7a0c1a20a0cad7008ac1",
+      "function_id": "COM_72.P:[0x5ADC,extent-pending)",
+      "hypothesis": "Select a result word for the active record and action mode.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "b5f299593cc56c99706d8edbb8f6dc54d2948b6adfc2bed5635fcefd20e83970",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
     },
     "COM_72.P:[0x5B0E,extent-pending)": {
       "approach": "Verify complete CFG, all exact copies, mapped callers and blockers; compare pinned vasm and static disc",

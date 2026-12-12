@@ -1,12 +1,12 @@
 # Handoff - 2026-12-12
 
-The pilot and 9158 assembly units cover 9159 spans and 755792 bytes from 1710 sources. Track D2 opened 261 candidates covering 38942 bytes for review. Track F added 29 contextual edges and 228 mapped bytes in COM_11. Review the selected-record routines and the COM_11 grid movement caller.
+The pilot and 9177 assembly units cover 9178 spans and 762998 bytes from 1725 sources. Grid movement and action results added 15 routines, 19 spans and 7206 bytes.
 
-Strict mapped game code is 754078 / 1603300 bytes (47.03%). Cataloged-body overlap is 609100 / 1355508 (44.94%). Unique catalog overlap is 144812 / 328340 (44.10%). Unique source length is 178018 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 761284 / 1603300 bytes (47.48%). Cataloged-body overlap is 616306 / 1355508 (45.47%). Unique catalog overlap is 150482 / 328340 (45.83%). Unique source length is 183688 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 13533 entries and 10607 closed identities, with no active claims. It includes 91 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 13514 entries and 10626 closed identities, with no active claims. It includes 91 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
-The pilot and static ISO gates passed. All six gates and 247 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 a17b63442734412d15c2973b313639b516c35334b5a7351016b92ecb3456151a. Doctor reports missing pinned Git Perl and a Python version warning.
+The pilot and static ISO gates passed. All six gates and 247 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 b5f299593cc56c99706d8edbb8f6dc54d2948b6adfc2bed5635fcefd20e83970. Doctor reports missing pinned Git Perl and a Python version warning.
 
 ## Track F storage and dispatch
 
@@ -36,6 +36,6 @@ Both boot replays had zero drops. See `build/runtime/subcpu-trace/run-h_12_lsy/v
 
 ## Next priorities
 
-1. Review +0x5ADC, +0x57A4 and +0x5922 by exact code ranges.
+1. Review the remaining action result variants.
 2. Verify independent callers for the 29 other +0x8B2E copies.
 3. Preserve the four-word RAM-record test until the 32 unmapped possible direct-call sites in eight copies are classified.
