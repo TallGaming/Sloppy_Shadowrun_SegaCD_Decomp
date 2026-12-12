@@ -8,6 +8,14 @@ For current function matching, follow [definitions.md](definitions.md) and use t
 
 For enrollment decisions, compare complete instruction sequences from reviewed function boundaries and record exact-byte and mnemonic/size evidence separately. The queue-ranking discovery scan is broader: it checks every even byte offset across all 46 inventory-verified executable-bearing files and records only Capstone mnemonics and instruction sizes, without operands or reconstructed assembly. That scan can count data as a false template occurrence, so it is a conservative priority screen, not proof of code ownership. Boundary review remains required. Candidate bodies are now trimmed by a reachable 68000 CFG before hashing: conditional branches follow both edges, BSR/JSR resume at fallthrough, and RTS/RTE/JMP or the next known entry ends traversal. Incomplete CFG bodies are not hashed or deduplicated and rank below complete bodies. This static boundary evidence still does not establish authorship.
 
+## Script waits and dialogue prompts
+
+The script delay handlers store the argument at +$24 and set the script wait byte. The three delay callbacks release the script after the countdown. Five input callbacks mask the button edges with the low argument byte at +$2D. Three release callbacks clear the wait byte and the latch at $FFCE74.
+
+The dialogue parents in SRUN_A and SRUN_M control the prompt through byte +$2D. The child toggles bit 7 every eight ticks. The two children created by SRUN_M +0x4038 use a separate callback at +0x408E to test linked byte +$2C.
+
+14 sources cover 49 mapped copies and 818 bytes. Pinned vasm reproduced all code ranges. The static ISO matches. Runtime behavior remains unverified.
+
 ## Scene and script callbacks
 
 Six COM overlays use the indexed command byte at $FFBEA0. Commands 2 and 3 share the reverse loop. The record phase callbacks clear the script wait flag and reset the index. Their mapped producers set up the phase and record fields.
