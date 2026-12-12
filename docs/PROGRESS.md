@@ -1,3 +1,3 @@
-State: 9192 matched spans / 768368 bytes. 91 Track C2 callbacks remain queued.
-Evidence: Action result variants added 14 routines, 14 spans and 5370 bytes. The static ISO matches.
-Next: Review action choice setup at +0x57A4 and +0x57F4.
+State: 9207 matched spans / 772028 bytes. 91 Track C2 callbacks remain queued.
+Evidence: Action choice setup added 11 routines, 15 spans and 3660 bytes. The static ISO matches.
+Next: Check the remaining action choice variants.

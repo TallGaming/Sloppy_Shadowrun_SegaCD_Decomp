@@ -1,12 +1,12 @@
 # Handoff - 2026-12-12
 
-The pilot and 9191 assembly units cover 9192 spans and 768368 bytes from 1739 sources. Action result variants added 14 routines, 14 spans and 5370 bytes.
+The pilot and 9206 assembly units cover 9207 spans and 772028 bytes from 1750 sources. Action choice setup added 11 routines, 15 spans and 3660 bytes.
 
-Strict mapped game code is 766654 / 1603300 bytes (47.82%). Cataloged-body overlap is 621676 / 1355508 (45.86%). Unique catalog overlap is 155852 / 328340 (47.47%). Unique source length is 189058 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 770314 / 1603300 bytes (48.05%). Cataloged-body overlap is 625336 / 1355508 (46.13%). Unique catalog overlap is 158536 / 328340 (48.28%). Unique source length is 191742 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 13500 entries and 10640 closed identities, with no active claims. It includes 91 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 13485 entries and 10655 closed identities, with no active claims. It includes 91 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
-The pilot and static ISO gates passed. All six gates and 247 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 6c4a5211b2155a0cf99db06651086f24398c3afa40cdf2bd0753f988a14d6d40. Doctor reports missing pinned Git Perl and a Python version warning.
+The pilot and static ISO gates passed. All six gates and 247 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 f1ee2d8196ef8618ef712de77353bfa3151c3e77f00d1e642b1eaa423fecd34b. Doctor reports missing pinned Git Perl and a Python version warning.
 
 ## Track F storage and dispatch
 
@@ -36,6 +36,6 @@ Both boot replays had zero drops. See `build/runtime/subcpu-trace/run-h_12_lsy/v
 
 ## Next priorities
 
-1. Review action choice setup at +0x57A4 and +0x57F4.
+1. Check the remaining action choice variants.
 2. Verify independent callers for the 29 other +0x8B2E copies.
 3. Preserve the four-word RAM-record test until the 32 unmapped possible direct-call sites in eight copies are classified.
