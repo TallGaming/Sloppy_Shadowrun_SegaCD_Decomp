@@ -1,3 +1,3 @@
-State: 9013 matched spans / 752976 bytes. 89 Track C2 callbacks remain queued.
-Evidence: Record tables and selection commands added 13 routines, 13 spans and 228 bytes. The static ISO matches.
-Next: Review short shared helpers and outstanding provenance holds.
+State: 9129 matched spans / 754230 bytes. 89 Track C2 callbacks remain queued.
+Evidence: Shared script and record helpers added 12 routines, 116 spans and 1254 bytes. The static ISO matches.
+Next: Resolve the outstanding ownership and entry holds before matching more routines.

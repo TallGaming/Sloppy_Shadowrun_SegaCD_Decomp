@@ -12324,7 +12324,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x1E0C; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: srun-m-prg-clear-script-word-bit-com10-2554"
           ],
           "file_offset": 9556,
           "in_ghidra": true,
@@ -24493,12 +24494,28 @@
           "start": 9098
         },
         {
-          "end": 9584,
+          "end": 9556,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 9124
+        },
+        {
+          "end": 9570,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: srun-m-prg-clear-script-word-bit-com10-2554"
+          ],
+          "kind": "code",
+          "start": 9556
+        },
+        {
+          "end": 9584,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 9570
         },
         {
           "end": 9632,
@@ -26218,7 +26235,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x1E0C; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: srun-m-prg-clear-script-word-bit-com10-2554"
               ],
               "incoming": [],
               "kinds": [
@@ -28828,7 +28846,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x1A9E; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: srun-a-p-clear-script-word-bit-com10-21e6"
           ],
           "file_offset": 8678,
           "in_ghidra": true,
@@ -49821,12 +49840,28 @@
           "start": 8220
         },
         {
-          "end": 8706,
+          "end": 8678,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 8246
+        },
+        {
+          "end": 8692,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: srun-a-p-clear-script-word-bit-com10-21e6"
+          ],
+          "kind": "code",
+          "start": 8678
+        },
+        {
+          "end": 8706,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 8692
         },
         {
           "end": 8754,
@@ -52585,7 +52620,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x1A9E; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: srun-a-p-clear-script-word-bit-com10-21e6"
               ],
               "incoming": [],
               "kinds": [
@@ -67559,7 +67595,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x170A; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-10-p-clear-script-word-bit-com10-1e52"
           ],
           "file_offset": 7762,
           "in_ghidra": true,
@@ -73123,6 +73160,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [29958, 29990, 30236, 30270]",
             "decoded incoming branch(es) [29958, 29990, 30236, 30270]",
+            "byte-exact maintained unit entry: com-10-p-select-record-navigation-mode-one-com10-7bb4",
             "decoded incoming branch from another unit at file+0x6E36",
             "decoded incoming branch from another unit at file+0x6E58",
             "decoded incoming branch from another unit at file+0x700E",
@@ -74835,6 +74873,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [42634, 42644, 42654, 42664, 42674]",
             "decoded incoming branch(es) [42634, 42644, 42654, 42664, 42674]",
+            "byte-exact maintained unit entry: com-10-p-normalize-record-lookup-state-com10-a6b6",
             "decoded incoming branch from another unit at file+0xA68A",
             "decoded incoming branch from another unit at file+0xA694",
             "decoded incoming branch from another unit at file+0xA69E",
@@ -90063,12 +90102,28 @@
           "start": 7304
         },
         {
-          "end": 7790,
+          "end": 7762,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7776,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-10-p-clear-script-word-bit-com10-1e52"
+          ],
+          "kind": "code",
+          "start": 7762
+        },
+        {
+          "end": 7790,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7776
         },
         {
           "end": 7838,
@@ -92135,7 +92190,7 @@
         {
           "end": 31676,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-10-p-select-record-navigation-mode-one-com10-7bb4"
           ],
           "kind": "code",
           "start": 31668
@@ -92925,12 +92980,20 @@
           "start": 42658
         },
         {
-          "end": 42688,
+          "end": 42678,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 42668
+        },
+        {
+          "end": 42688,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-10-p-normalize-record-lookup-state-com10-a6b6"
+          ],
+          "kind": "code",
+          "start": 42678
         },
         {
           "end": 42724,
@@ -93446,7 +93509,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x170A; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-10-p-clear-script-word-bit-com10-1e52"
               ],
               "incoming": [],
               "kinds": [
@@ -97118,7 +97182,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x170A; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-11-p-clear-script-word-bit-com10-1e52"
           ],
           "file_offset": 7762,
           "in_ghidra": true,
@@ -102765,6 +102830,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [29958, 29990, 30236, 30270]",
             "decoded incoming branch(es) [29958, 29990, 30236, 30270]",
+            "byte-exact maintained unit entry: com-11-p-select-record-navigation-mode-one-com10-7bb4",
             "decoded incoming branch from another unit at file+0x6E36",
             "decoded incoming branch from another unit at file+0x6E58",
             "decoded incoming branch from another unit at file+0x700E",
@@ -104491,6 +104557,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [42936, 42946, 42956, 42966, 42976]",
             "decoded incoming branch(es) [42936, 42946, 42956, 42966, 42976]",
+            "byte-exact maintained unit entry: com-11-p-normalize-record-lookup-state-com10-a7e4",
             "decoded incoming branch from another unit at file+0xA7B8",
             "decoded incoming branch from another unit at file+0xA7C2",
             "decoded incoming branch from another unit at file+0xA7CC",
@@ -120199,12 +120266,28 @@
           "start": 7304
         },
         {
-          "end": 7790,
+          "end": 7762,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7776,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-11-p-clear-script-word-bit-com10-1e52"
+          ],
+          "kind": "code",
+          "start": 7762
+        },
+        {
+          "end": 7790,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7776
         },
         {
           "end": 7838,
@@ -122249,7 +122332,7 @@
         {
           "end": 31676,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-11-p-select-record-navigation-mode-one-com10-7bb4"
           ],
           "kind": "code",
           "start": 31668
@@ -123047,12 +123130,20 @@
           "start": 42960
         },
         {
-          "end": 42990,
+          "end": 42980,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 42970
+        },
+        {
+          "end": 42990,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-11-p-normalize-record-lookup-state-com10-a7e4"
+          ],
+          "kind": "code",
+          "start": 42980
         },
         {
           "end": 43026,
@@ -123612,7 +123703,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x170A; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-11-p-clear-script-word-bit-com10-1e52"
               ],
               "incoming": [],
               "kinds": [
@@ -127350,7 +127442,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x170A; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-12-p-clear-script-word-bit-com10-1e52"
           ],
           "file_offset": 7762,
           "in_ghidra": true,
@@ -132914,6 +133007,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [29958, 29990, 30236, 30270]",
             "decoded incoming branch(es) [29958, 29990, 30236, 30270]",
+            "byte-exact maintained unit entry: com-12-p-select-record-navigation-mode-one-com10-7bb4",
             "decoded incoming branch from another unit at file+0x6E36",
             "decoded incoming branch from another unit at file+0x6E58",
             "decoded incoming branch from another unit at file+0x700E",
@@ -134626,6 +134720,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [42630, 42640, 42650, 42660, 42670]",
             "decoded incoming branch(es) [42630, 42640, 42650, 42660, 42670]",
+            "byte-exact maintained unit entry: com-12-p-normalize-record-lookup-state-com10-a6b2",
             "decoded incoming branch from another unit at file+0xA686",
             "decoded incoming branch from another unit at file+0xA690",
             "decoded incoming branch from another unit at file+0xA69A",
@@ -149854,12 +149949,28 @@
           "start": 7304
         },
         {
-          "end": 7790,
+          "end": 7762,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7776,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-12-p-clear-script-word-bit-com10-1e52"
+          ],
+          "kind": "code",
+          "start": 7762
+        },
+        {
+          "end": 7790,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7776
         },
         {
           "end": 7838,
@@ -151926,7 +152037,7 @@
         {
           "end": 31676,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-12-p-select-record-navigation-mode-one-com10-7bb4"
           ],
           "kind": "code",
           "start": 31668
@@ -152716,12 +152827,20 @@
           "start": 42654
         },
         {
-          "end": 42684,
+          "end": 42674,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 42664
+        },
+        {
+          "end": 42684,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-12-p-normalize-record-lookup-state-com10-a6b2"
+          ],
+          "kind": "code",
+          "start": 42674
         },
         {
           "end": 42720,
@@ -153237,7 +153356,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x170A; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-12-p-clear-script-word-bit-com10-1e52"
               ],
               "incoming": [],
               "kinds": [
@@ -156909,7 +157029,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x170A; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-13-p-clear-script-word-bit-com10-1e52"
           ],
           "file_offset": 7762,
           "in_ghidra": true,
@@ -162450,7 +162571,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [29994]"
+            "decoded calls at file offsets [29994]",
+            "byte-exact maintained unit entry: com-13-p-select-record-navigation-mode-three-7bac"
           ],
           "file_offset": 31660,
           "in_ghidra": true,
@@ -162468,6 +162590,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [29958, 29990, 30236, 30270]",
             "decoded incoming branch(es) [29958, 29990, 30236, 30270]",
+            "byte-exact maintained unit entry: com-13-p-select-record-navigation-mode-one-com10-7bb4",
             "decoded incoming branch from another unit at file+0x6E36",
             "decoded incoming branch from another unit at file+0x6E58",
             "decoded incoming branch from another unit at file+0x700E",
@@ -162492,7 +162615,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [30008]"
+            "decoded calls at file offsets [30008]",
+            "byte-exact maintained unit entry: com-13-p-select-record-navigation-mode-two-7bbc"
           ],
           "file_offset": 31676,
           "in_ghidra": true,
@@ -164085,7 +164209,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [42740]"
+            "decoded calls at file offsets [42740]",
+            "byte-exact maintained unit entry: com-13-p-prepare-record-field-5c-lookup-a680"
           ],
           "file_offset": 42624,
           "in_ghidra": true,
@@ -164120,6 +164245,7 @@
             "decoded branch from other catalog body: [42854, 42858]",
             "decoded calls at file offsets [30730]",
             "decoded incoming branch(es) [42854, 42858]",
+            "byte-exact maintained unit entry: com-13-p-prepare-record-field-60-lookup-a694",
             "decoded incoming branch from another unit at file+0xA766",
             "decoded incoming branch from another unit at file+0xA76A"
           ],
@@ -164138,7 +164264,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [17432, 17452, 29030]"
+            "decoded calls at file offsets [17432, 17452, 29030]",
+            "byte-exact maintained unit entry: com-13-p-prepare-record-field-5e-lookup-a69e"
           ],
           "file_offset": 42654,
           "in_ghidra": true,
@@ -164175,6 +164302,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [42630, 42640, 42650, 42660, 42670]",
             "decoded incoming branch(es) [42630, 42640, 42650, 42660, 42670]",
+            "byte-exact maintained unit entry: com-13-p-normalize-record-lookup-state-com10-a6b2",
             "decoded incoming branch from another unit at file+0xA686",
             "decoded incoming branch from another unit at file+0xA690",
             "decoded incoming branch from another unit at file+0xA69A",
@@ -179402,12 +179530,28 @@
           "start": 7304
         },
         {
-          "end": 7790,
+          "end": 7762,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7776,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-13-p-clear-script-word-bit-com10-1e52"
+          ],
+          "kind": "code",
+          "start": 7762
+        },
+        {
+          "end": 7790,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7776
         },
         {
           "end": 7838,
@@ -181440,12 +181584,28 @@
           "start": 31642
         },
         {
-          "end": 31684,
+          "end": 31668,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-13-p-select-record-navigation-mode-three-7bac"
           ],
           "kind": "code",
           "start": 31660
+        },
+        {
+          "end": 31676,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-13-p-select-record-navigation-mode-one-com10-7bb4"
+          ],
+          "kind": "code",
+          "start": 31668
+        },
+        {
+          "end": 31684,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-13-p-select-record-navigation-mode-two-7bbc"
+          ],
+          "kind": "code",
+          "start": 31676
         },
         {
           "end": 32070,
@@ -182192,12 +182352,60 @@
           "start": 42582
         },
         {
+          "end": 42634,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-13-p-prepare-record-field-5c-lookup-a680"
+          ],
+          "kind": "code",
+          "start": 42624
+        },
+        {
+          "end": 42644,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 42634
+        },
+        {
+          "end": 42654,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-13-p-prepare-record-field-60-lookup-a694"
+          ],
+          "kind": "code",
+          "start": 42644
+        },
+        {
+          "end": 42664,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-13-p-prepare-record-field-5e-lookup-a69e"
+          ],
+          "kind": "code",
+          "start": 42654
+        },
+        {
+          "end": 42674,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 42664
+        },
+        {
+          "end": 42684,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-13-p-normalize-record-lookup-state-com10-a6b2"
+          ],
+          "kind": "code",
+          "start": 42674
+        },
+        {
           "end": 42720,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
-          "start": 42624
+          "start": 42684
         },
         {
           "end": 42740,
@@ -182705,7 +182913,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x170A; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-13-p-clear-script-word-bit-com10-1e52"
               ],
               "incoming": [],
               "kinds": [
@@ -186377,7 +186586,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x170A; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-14-p-clear-script-word-bit-com10-1e52"
           ],
           "file_offset": 7762,
           "in_ghidra": true,
@@ -192023,6 +192233,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [29958, 29990, 30236, 30270]",
             "decoded incoming branch(es) [29958, 29990, 30236, 30270]",
+            "byte-exact maintained unit entry: com-14-p-select-record-navigation-mode-one-com10-7bb4",
             "decoded incoming branch from another unit at file+0x6E36",
             "decoded incoming branch from another unit at file+0x6E58",
             "decoded incoming branch from another unit at file+0x700E",
@@ -193783,6 +193994,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [43524, 43534, 43544, 43554, 43564]",
             "decoded incoming branch(es) [43524, 43534, 43544, 43554, 43564]",
+            "byte-exact maintained unit entry: com-14-p-normalize-record-lookup-state-com10-aa30",
             "decoded incoming branch from another unit at file+0xAA04",
             "decoded incoming branch from another unit at file+0xAA0E",
             "decoded incoming branch from another unit at file+0xAA18",
@@ -209400,12 +209612,28 @@
           "start": 7304
         },
         {
-          "end": 7790,
+          "end": 7762,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7776,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-14-p-clear-script-word-bit-com10-1e52"
+          ],
+          "kind": "code",
+          "start": 7762
+        },
+        {
+          "end": 7790,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7776
         },
         {
           "end": 7838,
@@ -211434,7 +211662,7 @@
         {
           "end": 31676,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-14-p-select-record-navigation-mode-one-com10-7bb4"
           ],
           "kind": "code",
           "start": 31668
@@ -212268,12 +212496,20 @@
           "start": 43548
         },
         {
-          "end": 43578,
+          "end": 43568,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 43558
+        },
+        {
+          "end": 43578,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-14-p-normalize-record-lookup-state-com10-aa30"
+          ],
+          "kind": "code",
+          "start": 43568
         },
         {
           "end": 43614,
@@ -212833,7 +213069,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x170A; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-14-p-clear-script-word-bit-com10-1e52"
               ],
               "incoming": [],
               "kinds": [
@@ -216571,7 +216808,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x170A; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-20-p-clear-script-word-bit-com10-1e52"
           ],
           "file_offset": 7762,
           "in_ghidra": true,
@@ -222235,6 +222473,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [29958, 29990, 30236, 30270]",
             "decoded incoming branch(es) [29958, 29990, 30236, 30270]",
+            "byte-exact maintained unit entry: com-20-p-select-record-navigation-mode-one-com10-7bb4",
             "decoded incoming branch from another unit at file+0x6E36",
             "decoded incoming branch from another unit at file+0x6E58",
             "decoded incoming branch from another unit at file+0x700E",
@@ -224046,6 +224285,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [43260, 43270, 43280, 43290, 43300]",
             "decoded incoming branch(es) [43260, 43270, 43280, 43290, 43300]",
+            "byte-exact maintained unit entry: com-20-p-normalize-record-lookup-state-com10-a928",
             "decoded incoming branch from another unit at file+0xA8FC",
             "decoded incoming branch from another unit at file+0xA906",
             "decoded incoming branch from another unit at file+0xA910",
@@ -239949,12 +240189,28 @@
           "start": 7304
         },
         {
-          "end": 7790,
+          "end": 7762,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7776,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-20-p-clear-script-word-bit-com10-1e52"
+          ],
+          "kind": "code",
+          "start": 7762
+        },
+        {
+          "end": 7790,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7776
         },
         {
           "end": 7838,
@@ -242015,7 +242271,7 @@
         {
           "end": 31676,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-20-p-select-record-navigation-mode-one-com10-7bb4"
           ],
           "kind": "code",
           "start": 31668
@@ -242867,12 +243123,20 @@
           "start": 43284
         },
         {
-          "end": 43314,
+          "end": 43304,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 43294
+        },
+        {
+          "end": 43314,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-20-p-normalize-record-lookup-state-com10-a928"
+          ],
+          "kind": "code",
+          "start": 43304
         },
         {
           "end": 43350,
@@ -243450,7 +243714,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x170A; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-20-p-clear-script-word-bit-com10-1e52"
               ],
               "incoming": [],
               "kinds": [
@@ -247188,7 +247453,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x170A; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-21-p-clear-script-word-bit-com10-1e52"
           ],
           "file_offset": 7762,
           "in_ghidra": true,
@@ -252784,6 +253050,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [29958, 29990, 30236, 30270]",
             "decoded incoming branch(es) [29958, 29990, 30236, 30270]",
+            "byte-exact maintained unit entry: com-21-p-select-record-navigation-mode-one-com10-7bb4",
             "decoded incoming branch from another unit at file+0x6E36",
             "decoded incoming branch from another unit at file+0x6E58",
             "decoded incoming branch from another unit at file+0x700E",
@@ -254492,6 +254759,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [42806, 42816, 42826, 42836, 42846]",
             "decoded incoming branch(es) [42806, 42816, 42826, 42836, 42846]",
+            "byte-exact maintained unit entry: com-21-p-normalize-record-lookup-state-com10-a762",
             "decoded incoming branch from another unit at file+0xA736",
             "decoded incoming branch from another unit at file+0xA740",
             "decoded incoming branch from another unit at file+0xA74A",
@@ -269913,12 +270181,28 @@
           "start": 7304
         },
         {
-          "end": 7790,
+          "end": 7762,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7776,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-21-p-clear-script-word-bit-com10-1e52"
+          ],
+          "kind": "code",
+          "start": 7762
+        },
+        {
+          "end": 7790,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7776
         },
         {
           "end": 7838,
@@ -271975,7 +272259,7 @@
         {
           "end": 31676,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-21-p-select-record-navigation-mode-one-com10-7bb4"
           ],
           "kind": "code",
           "start": 31668
@@ -272747,12 +273031,20 @@
           "start": 42830
         },
         {
-          "end": 42860,
+          "end": 42850,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 42840
+        },
+        {
+          "end": 42860,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-21-p-normalize-record-lookup-state-com10-a762"
+          ],
+          "kind": "code",
+          "start": 42850
         },
         {
           "end": 42896,
@@ -273312,7 +273604,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x170A; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-21-p-clear-script-word-bit-com10-1e52"
               ],
               "incoming": [],
               "kinds": [
@@ -277050,7 +277343,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x170A; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-22-p-clear-script-word-bit-com10-1e52"
           ],
           "file_offset": 7762,
           "in_ghidra": true,
@@ -282632,6 +282926,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [29958, 29990, 30236, 30270]",
             "decoded incoming branch(es) [29958, 29990, 30236, 30270]",
+            "byte-exact maintained unit entry: com-22-p-select-record-navigation-mode-one-com10-7bb4",
             "decoded incoming branch from another unit at file+0x6E36",
             "decoded incoming branch from another unit at file+0x6E58",
             "decoded incoming branch from another unit at file+0x700E",
@@ -284482,6 +284777,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [43202, 43212, 43222, 43232, 43242]",
             "decoded incoming branch(es) [43202, 43212, 43222, 43232, 43242]",
+            "byte-exact maintained unit entry: com-22-p-normalize-record-lookup-state-com10-a8ee",
             "decoded incoming branch from another unit at file+0xA8C2",
             "decoded incoming branch from another unit at file+0xA8CC",
             "decoded incoming branch from another unit at file+0xA8D6",
@@ -300167,12 +300463,28 @@
           "start": 7304
         },
         {
-          "end": 7790,
+          "end": 7762,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7776,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-22-p-clear-script-word-bit-com10-1e52"
+          ],
+          "kind": "code",
+          "start": 7762
+        },
+        {
+          "end": 7790,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7776
         },
         {
           "end": 7838,
@@ -302255,7 +302567,7 @@
         {
           "end": 31676,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-22-p-select-record-navigation-mode-one-com10-7bb4"
           ],
           "kind": "code",
           "start": 31668
@@ -303121,12 +303433,20 @@
           "start": 43226
         },
         {
-          "end": 43256,
+          "end": 43246,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 43236
+        },
+        {
+          "end": 43256,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-22-p-normalize-record-lookup-state-com10-a8ee"
+          ],
+          "kind": "code",
+          "start": 43246
         },
         {
           "end": 43292,
@@ -303642,7 +303962,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x170A; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-22-p-clear-script-word-bit-com10-1e52"
               ],
               "incoming": [],
               "kinds": [
@@ -310867,7 +311188,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [17714, 17726, 17738, 17750, 17964, 17976, 17988, 18000, 23972, 23984, 23996, 24008]"
+            "decoded calls at file offsets [17714, 17726, 17738, 17750, 17964, 17976, 17988, 18000, 23972, 23984, 23996, 24008]",
+            "byte-exact maintained unit entry: com-23-p-set-scene-grid-cell-attributes-5dd2"
           ],
           "file_offset": 24018,
           "in_ghidra": true,
@@ -312580,7 +312902,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [31270]"
+            "decoded calls at file offsets [31270]",
+            "byte-exact maintained unit entry: com-23-p-prepare-action-record-attribute-row-7a78"
           ],
           "file_offset": 31352,
           "in_ghidra": true,
@@ -328154,12 +328477,28 @@
           "start": 23734
         },
         {
-          "end": 24048,
+          "end": 24018,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 23806
+        },
+        {
+          "end": 24028,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-23-p-set-scene-grid-cell-attributes-5dd2"
+          ],
+          "kind": "code",
+          "start": 24018
+        },
+        {
+          "end": 24048,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 24028
         },
         {
           "end": 24238,
@@ -328846,12 +329185,20 @@
           "start": 31340
         },
         {
+          "end": 31362,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-23-p-prepare-action-record-attribute-row-7a78"
+          ],
+          "kind": "code",
+          "start": 31352
+        },
+        {
           "end": 31370,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
-          "start": 31352
+          "start": 31362
         },
         {
           "end": 31404,
@@ -359984,7 +360331,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x170A; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-30-p-clear-script-word-bit-com10-1e52"
           ],
           "file_offset": 7762,
           "in_ghidra": true,
@@ -365581,6 +365929,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [29958, 29990, 30236, 30270]",
             "decoded incoming branch(es) [29958, 29990, 30236, 30270]",
+            "byte-exact maintained unit entry: com-30-p-select-record-navigation-mode-one-com10-7bb4",
             "decoded incoming branch from another unit at file+0x6E36",
             "decoded incoming branch from another unit at file+0x6E58",
             "decoded incoming branch from another unit at file+0x700E",
@@ -367500,6 +367849,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [42950, 42960, 42970, 42980, 42990]",
             "decoded incoming branch(es) [42950, 42960, 42970, 42980, 42990]",
+            "byte-exact maintained unit entry: com-30-p-normalize-record-lookup-state-com10-a7f2",
             "decoded incoming branch from another unit at file+0xA7C6",
             "decoded incoming branch from another unit at file+0xA7D0",
             "decoded incoming branch from another unit at file+0xA7DA",
@@ -383413,12 +383763,28 @@
           "start": 7304
         },
         {
-          "end": 7790,
+          "end": 7762,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7776,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-30-p-clear-script-word-bit-com10-1e52"
+          ],
+          "kind": "code",
+          "start": 7762
+        },
+        {
+          "end": 7790,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7776
         },
         {
           "end": 7838,
@@ -385499,7 +385865,7 @@
         {
           "end": 31676,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-30-p-select-record-navigation-mode-one-com10-7bb4"
           ],
           "kind": "code",
           "start": 31668
@@ -386389,12 +386755,20 @@
           "start": 42974
         },
         {
-          "end": 43004,
+          "end": 42994,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 42984
+        },
+        {
+          "end": 43004,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-30-p-normalize-record-lookup-state-com10-a7f2"
+          ],
+          "kind": "code",
+          "start": 42994
         },
         {
           "end": 43040,
@@ -386964,7 +387338,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x170A; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-30-p-clear-script-word-bit-com10-1e52"
               ],
               "incoming": [],
               "kinds": [
@@ -390636,7 +391011,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x170A; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-31-p-clear-script-word-bit-com10-1e52"
           ],
           "file_offset": 7762,
           "in_ghidra": true,
@@ -396200,6 +396576,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [29958, 29990, 30236, 30270]",
             "decoded incoming branch(es) [29958, 29990, 30236, 30270]",
+            "byte-exact maintained unit entry: com-31-p-select-record-navigation-mode-one-com10-7bb4",
             "decoded incoming branch from another unit at file+0x6E36",
             "decoded incoming branch from another unit at file+0x6E58",
             "decoded incoming branch from another unit at file+0x700E",
@@ -397982,6 +398359,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [42890, 42900, 42910, 42920, 42930]",
             "decoded incoming branch(es) [42890, 42900, 42910, 42920, 42930]",
+            "byte-exact maintained unit entry: com-31-p-normalize-record-lookup-state-com10-a7b6",
             "decoded incoming branch from another unit at file+0xA78A",
             "decoded incoming branch from another unit at file+0xA794",
             "decoded incoming branch from another unit at file+0xA79E",
@@ -413389,12 +413767,28 @@
           "start": 7304
         },
         {
-          "end": 7790,
+          "end": 7762,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7776,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-31-p-clear-script-word-bit-com10-1e52"
+          ],
+          "kind": "code",
+          "start": 7762
+        },
+        {
+          "end": 7790,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7776
         },
         {
           "end": 7838,
@@ -415477,7 +415871,7 @@
         {
           "end": 31676,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-31-p-select-record-navigation-mode-one-com10-7bb4"
           ],
           "kind": "code",
           "start": 31668
@@ -416321,12 +416715,20 @@
           "start": 42914
         },
         {
-          "end": 42944,
+          "end": 42934,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 42924
+        },
+        {
+          "end": 42944,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-31-p-normalize-record-lookup-state-com10-a7b6"
+          ],
+          "kind": "code",
+          "start": 42934
         },
         {
           "end": 42980,
@@ -416842,7 +417244,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x170A; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-31-p-clear-script-word-bit-com10-1e52"
               ],
               "incoming": [],
               "kinds": [
@@ -420514,7 +420917,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x170A; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-32-p-clear-script-word-bit-com10-1e52"
           ],
           "file_offset": 7762,
           "in_ghidra": true,
@@ -426196,6 +426600,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [29958, 29990, 30236, 30270]",
             "decoded incoming branch(es) [29958, 29990, 30236, 30270]",
+            "byte-exact maintained unit entry: com-32-p-select-record-navigation-mode-one-com10-7bb4",
             "decoded incoming branch from another unit at file+0x6E36",
             "decoded incoming branch from another unit at file+0x6E58",
             "decoded incoming branch from another unit at file+0x700E",
@@ -428060,6 +428465,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [42824, 42834, 42844, 42854, 42864]",
             "decoded incoming branch(es) [42824, 42834, 42844, 42854, 42864]",
+            "byte-exact maintained unit entry: com-32-p-normalize-record-lookup-state-com10-a774",
             "decoded incoming branch from another unit at file+0xA748",
             "decoded incoming branch from another unit at file+0xA752",
             "decoded incoming branch from another unit at file+0xA75C",
@@ -444046,12 +444452,28 @@
           "start": 7304
         },
         {
-          "end": 7790,
+          "end": 7762,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7776,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-32-p-clear-script-word-bit-com10-1e52"
+          ],
+          "kind": "code",
+          "start": 7762
+        },
+        {
+          "end": 7790,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7776
         },
         {
           "end": 7838,
@@ -446094,7 +446516,7 @@
         {
           "end": 31676,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-32-p-select-record-navigation-mode-one-com10-7bb4"
           ],
           "kind": "code",
           "start": 31668
@@ -446942,12 +447364,20 @@
           "start": 42848
         },
         {
-          "end": 42878,
+          "end": 42868,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 42858
+        },
+        {
+          "end": 42878,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-32-p-normalize-record-lookup-state-com10-a774"
+          ],
+          "kind": "code",
+          "start": 42868
         },
         {
           "end": 42914,
@@ -447543,7 +447973,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x170A; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-32-p-clear-script-word-bit-com10-1e52"
               ],
               "incoming": [],
               "kinds": [
@@ -451281,7 +451712,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x170A; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-33-p-clear-script-word-bit-com10-1e52"
           ],
           "file_offset": 7762,
           "in_ghidra": true,
@@ -456845,6 +457277,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [29958, 29990, 30236, 30270]",
             "decoded incoming branch(es) [29958, 29990, 30236, 30270]",
+            "byte-exact maintained unit entry: com-33-p-select-record-navigation-mode-one-com10-7bb4",
             "decoded incoming branch from another unit at file+0x6E36",
             "decoded incoming branch from another unit at file+0x6E58",
             "decoded incoming branch from another unit at file+0x700E",
@@ -458645,6 +459078,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [42984, 42994, 43004, 43014, 43024]",
             "decoded incoming branch(es) [42984, 42994, 43004, 43014, 43024]",
+            "byte-exact maintained unit entry: com-33-p-normalize-record-lookup-state-com10-a814",
             "decoded incoming branch from another unit at file+0xA7E8",
             "decoded incoming branch from another unit at file+0xA7F2",
             "decoded incoming branch from another unit at file+0xA7FC",
@@ -474106,12 +474540,28 @@
           "start": 7304
         },
         {
-          "end": 7790,
+          "end": 7762,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7776,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-33-p-clear-script-word-bit-com10-1e52"
+          ],
+          "kind": "code",
+          "start": 7762
+        },
+        {
+          "end": 7790,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7776
         },
         {
           "end": 7838,
@@ -476194,7 +476644,7 @@
         {
           "end": 31676,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-33-p-select-record-navigation-mode-one-com10-7bb4"
           ],
           "kind": "code",
           "start": 31668
@@ -477036,12 +477486,20 @@
           "start": 43008
         },
         {
-          "end": 43038,
+          "end": 43028,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 43018
+        },
+        {
+          "end": 43038,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-33-p-normalize-record-lookup-state-com10-a814"
+          ],
+          "kind": "code",
+          "start": 43028
         },
         {
           "end": 43074,
@@ -477557,7 +478015,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x170A; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-33-p-clear-script-word-bit-com10-1e52"
               ],
               "incoming": [],
               "kinds": [
@@ -481197,7 +481656,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x170A; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-34-p-clear-script-word-bit-com10-1e52"
           ],
           "file_offset": 7762,
           "in_ghidra": true,
@@ -486874,6 +487334,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [29958, 29990, 30236, 30270]",
             "decoded incoming branch(es) [29958, 29990, 30236, 30270]",
+            "byte-exact maintained unit entry: com-34-p-select-record-navigation-mode-one-com10-7bb4",
             "decoded incoming branch from another unit at file+0x6E36",
             "decoded incoming branch from another unit at file+0x6E58",
             "decoded incoming branch from another unit at file+0x700E",
@@ -488650,6 +489111,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [43122, 43132, 43142, 43152, 43162]",
             "decoded incoming branch(es) [43122, 43132, 43142, 43152, 43162]",
+            "byte-exact maintained unit entry: com-34-p-normalize-record-lookup-state-com10-a89e",
             "decoded incoming branch from another unit at file+0xA872",
             "decoded incoming branch from another unit at file+0xA87C",
             "decoded incoming branch from another unit at file+0xA886",
@@ -504298,12 +504760,28 @@
           "start": 7304
         },
         {
-          "end": 7790,
+          "end": 7762,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7776,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-34-p-clear-script-word-bit-com10-1e52"
+          ],
+          "kind": "code",
+          "start": 7762
+        },
+        {
+          "end": 7790,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7776
         },
         {
           "end": 7838,
@@ -506362,7 +506840,7 @@
         {
           "end": 31676,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-34-p-select-record-navigation-mode-one-com10-7bb4"
           ],
           "kind": "code",
           "start": 31668
@@ -507180,12 +507658,20 @@
           "start": 43146
         },
         {
-          "end": 43176,
+          "end": 43166,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 43156
+        },
+        {
+          "end": 43176,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-34-p-normalize-record-lookup-state-com10-a89e"
+          ],
+          "kind": "code",
+          "start": 43166
         },
         {
           "end": 43212,
@@ -507823,7 +508309,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x170A; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-34-p-clear-script-word-bit-com10-1e52"
               ],
               "incoming": [],
               "kinds": [
@@ -511678,7 +512165,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x170A; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-35-p-clear-script-word-bit-com10-1e52"
           ],
           "file_offset": 7762,
           "in_ghidra": true,
@@ -517259,6 +517747,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [29958, 29990, 30236, 30270]",
             "decoded incoming branch(es) [29958, 29990, 30236, 30270]",
+            "byte-exact maintained unit entry: com-35-p-select-record-navigation-mode-one-com10-7bb4",
             "decoded incoming branch from another unit at file+0x6E36",
             "decoded incoming branch from another unit at file+0x6E58",
             "decoded incoming branch from another unit at file+0x700E",
@@ -519089,6 +519578,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [42754, 42764, 42774, 42784, 42794]",
             "decoded incoming branch(es) [42754, 42764, 42774, 42784, 42794]",
+            "byte-exact maintained unit entry: com-35-p-normalize-record-lookup-state-com10-a72e",
             "decoded incoming branch from another unit at file+0xA702",
             "decoded incoming branch from another unit at file+0xA70C",
             "decoded incoming branch from another unit at file+0xA716",
@@ -534707,12 +535197,28 @@
           "start": 7304
         },
         {
-          "end": 7790,
+          "end": 7762,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7776,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-35-p-clear-script-word-bit-com10-1e52"
+          ],
+          "kind": "code",
+          "start": 7762
+        },
+        {
+          "end": 7790,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7776
         },
         {
           "end": 7838,
@@ -536795,7 +537301,7 @@
         {
           "end": 31676,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-35-p-select-record-navigation-mode-one-com10-7bb4"
           ],
           "kind": "code",
           "start": 31668
@@ -537643,12 +538149,20 @@
           "start": 42778
         },
         {
-          "end": 42808,
+          "end": 42798,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 42788
+        },
+        {
+          "end": 42808,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-35-p-normalize-record-lookup-state-com10-a72e"
+          ],
+          "kind": "code",
+          "start": 42798
         },
         {
           "end": 42844,
@@ -538164,7 +538678,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x170A; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-35-p-clear-script-word-bit-com10-1e52"
               ],
               "incoming": [],
               "kinds": [
@@ -541911,7 +542426,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x170A; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-40-p-clear-script-word-bit-com10-1e52"
           ],
           "file_offset": 7762,
           "in_ghidra": true,
@@ -547492,6 +548008,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [29958, 29990, 30236, 30270]",
             "decoded incoming branch(es) [29958, 29990, 30236, 30270]",
+            "byte-exact maintained unit entry: com-40-p-select-record-navigation-mode-one-com10-7bb4",
             "decoded incoming branch from another unit at file+0x6E36",
             "decoded incoming branch from another unit at file+0x6E58",
             "decoded incoming branch from another unit at file+0x700E",
@@ -549322,6 +549839,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [42756, 42766, 42776, 42786, 42796]",
             "decoded incoming branch(es) [42756, 42766, 42776, 42786, 42796]",
+            "byte-exact maintained unit entry: com-40-p-normalize-record-lookup-state-com10-a730",
             "decoded incoming branch from another unit at file+0xA704",
             "decoded incoming branch from another unit at file+0xA70E",
             "decoded incoming branch from another unit at file+0xA718",
@@ -564823,12 +565341,28 @@
           "start": 7304
         },
         {
-          "end": 7790,
+          "end": 7762,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7776,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-40-p-clear-script-word-bit-com10-1e52"
+          ],
+          "kind": "code",
+          "start": 7762
+        },
+        {
+          "end": 7790,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7776
         },
         {
           "end": 7838,
@@ -566911,7 +567445,7 @@
         {
           "end": 31676,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-40-p-select-record-navigation-mode-one-com10-7bb4"
           ],
           "kind": "code",
           "start": 31668
@@ -567759,12 +568293,20 @@
           "start": 42780
         },
         {
-          "end": 42810,
+          "end": 42800,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 42790
+        },
+        {
+          "end": 42810,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-40-p-normalize-record-lookup-state-com10-a730"
+          ],
+          "kind": "code",
+          "start": 42800
         },
         {
           "end": 42846,
@@ -568280,7 +568822,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x170A; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-40-p-clear-script-word-bit-com10-1e52"
               ],
               "incoming": [],
               "kinds": [
@@ -571952,7 +572495,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x170A; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-41-p-clear-script-word-bit-com10-1e52"
           ],
           "file_offset": 7762,
           "in_ghidra": true,
@@ -577517,6 +578061,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [29958, 29990, 30236, 30270]",
             "decoded incoming branch(es) [29958, 29990, 30236, 30270]",
+            "byte-exact maintained unit entry: com-41-p-select-record-navigation-mode-one-com10-7bb4",
             "decoded incoming branch from another unit at file+0x6E36",
             "decoded incoming branch from another unit at file+0x6E58",
             "decoded incoming branch from another unit at file+0x700E",
@@ -579317,6 +579862,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [42800, 42810, 42820, 42830, 42840]",
             "decoded incoming branch(es) [42800, 42810, 42820, 42830, 42840]",
+            "byte-exact maintained unit entry: com-41-p-normalize-record-lookup-state-com10-a75c",
             "decoded incoming branch from another unit at file+0xA730",
             "decoded incoming branch from another unit at file+0xA73A",
             "decoded incoming branch from another unit at file+0xA744",
@@ -594780,12 +595326,28 @@
           "start": 7304
         },
         {
-          "end": 7790,
+          "end": 7762,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7776,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-41-p-clear-script-word-bit-com10-1e52"
+          ],
+          "kind": "code",
+          "start": 7762
+        },
+        {
+          "end": 7790,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7776
         },
         {
           "end": 7838,
@@ -596868,7 +597430,7 @@
         {
           "end": 31676,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-41-p-select-record-navigation-mode-one-com10-7bb4"
           ],
           "kind": "code",
           "start": 31668
@@ -597700,12 +598262,20 @@
           "start": 42824
         },
         {
-          "end": 42854,
+          "end": 42844,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 42834
+        },
+        {
+          "end": 42854,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-41-p-normalize-record-lookup-state-com10-a75c"
+          ],
+          "kind": "code",
+          "start": 42844
         },
         {
           "end": 42890,
@@ -598221,7 +598791,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x170A; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-41-p-clear-script-word-bit-com10-1e52"
               ],
               "incoming": [],
               "kinds": [
@@ -606047,7 +606618,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [25900, 27736]"
+            "decoded calls at file offsets [25900, 27736]",
+            "byte-exact maintained unit entry: com-42-p-prepare-linked-scene-slot-com42-71d0"
           ],
           "file_offset": 29136,
           "in_ghidra": true,
@@ -607779,7 +608351,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [40034, 40454]"
+            "decoded calls at file offsets [40034, 40454]",
+            "byte-exact maintained unit entry: com-42-p-double-record-action-factor-com42-9a0a"
           ],
           "file_offset": 39434,
           "in_ghidra": true,
@@ -622005,7 +622578,7 @@
         {
           "end": 29150,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-42-p-prepare-linked-scene-slot-com42-71d0"
           ],
           "kind": "code",
           "start": 29136
@@ -622791,7 +623364,7 @@
         {
           "end": 39444,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-42-p-double-record-action-factor-com42-9a0a"
           ],
           "kind": "code",
           "start": 39434
@@ -631054,7 +631627,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [25900, 27736]"
+            "decoded calls at file offsets [25900, 27736]",
+            "byte-exact maintained unit entry: com-43-p-prepare-linked-scene-slot-com42-71d0"
           ],
           "file_offset": 29136,
           "in_ghidra": true,
@@ -632786,7 +633360,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [40034, 40454]"
+            "decoded calls at file offsets [40034, 40454]",
+            "byte-exact maintained unit entry: com-43-p-double-record-action-factor-com42-9a0a"
           ],
           "file_offset": 39434,
           "in_ghidra": true,
@@ -647012,7 +647587,7 @@
         {
           "end": 29150,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-43-p-prepare-linked-scene-slot-com42-71d0"
           ],
           "kind": "code",
           "start": 29136
@@ -647798,7 +648373,7 @@
         {
           "end": 39444,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-43-p-double-record-action-factor-com42-9a0a"
           ],
           "kind": "code",
           "start": 39434
@@ -656061,7 +656636,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [25900, 27736]"
+            "decoded calls at file offsets [25900, 27736]",
+            "byte-exact maintained unit entry: com-44-p-prepare-linked-scene-slot-com42-71d0"
           ],
           "file_offset": 29136,
           "in_ghidra": true,
@@ -657793,7 +658369,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [40034, 40454]"
+            "decoded calls at file offsets [40034, 40454]",
+            "byte-exact maintained unit entry: com-44-p-double-record-action-factor-com42-9a0a"
           ],
           "file_offset": 39434,
           "in_ghidra": true,
@@ -672019,7 +672596,7 @@
         {
           "end": 29150,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-44-p-prepare-linked-scene-slot-com42-71d0"
           ],
           "kind": "code",
           "start": 29136
@@ -672805,7 +673382,7 @@
         {
           "end": 39444,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-44-p-double-record-action-factor-com42-9a0a"
           ],
           "kind": "code",
           "start": 39434
@@ -676914,7 +677491,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x170A; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-50-p-clear-script-word-bit-com10-1e52"
           ],
           "file_offset": 7762,
           "in_ghidra": true,
@@ -682459,6 +683037,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [30038, 30070, 30316, 30350]",
             "decoded incoming branch(es) [30038, 30070, 30316, 30350]",
+            "byte-exact maintained unit entry: com-50-p-select-record-navigation-mode-one-com10-7c04",
             "decoded incoming branch from another unit at file+0x6E86",
             "decoded incoming branch from another unit at file+0x6EA8",
             "decoded incoming branch from another unit at file+0x705E",
@@ -684251,6 +684830,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [43556, 43566, 43576, 43586, 43596]",
             "decoded incoming branch(es) [43556, 43566, 43576, 43586, 43596]",
+            "byte-exact maintained unit entry: com-50-p-normalize-record-lookup-state-com10-aa50",
             "decoded incoming branch from another unit at file+0xAA24",
             "decoded incoming branch from another unit at file+0xAA2E",
             "decoded incoming branch from another unit at file+0xAA38",
@@ -699780,12 +700360,28 @@
           "start": 7304
         },
         {
-          "end": 7790,
+          "end": 7762,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7776,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-50-p-clear-script-word-bit-com10-1e52"
+          ],
+          "kind": "code",
+          "start": 7762
+        },
+        {
+          "end": 7790,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7776
         },
         {
           "end": 7838,
@@ -701842,12 +702438,28 @@
           "start": 31722
         },
         {
-          "end": 31764,
+          "end": 31748,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 31740
+        },
+        {
+          "end": 31756,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-50-p-select-record-navigation-mode-one-com10-7c04"
+          ],
+          "kind": "code",
+          "start": 31748
+        },
+        {
+          "end": 31764,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 31756
         },
         {
           "end": 32150,
@@ -702654,12 +703266,20 @@
           "start": 43580
         },
         {
-          "end": 43610,
+          "end": 43600,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 43590
+        },
+        {
+          "end": 43610,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-50-p-normalize-record-lookup-state-com10-aa50"
+          ],
+          "kind": "code",
+          "start": 43600
         },
         {
           "end": 43646,
@@ -703175,7 +703795,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x170A; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-50-p-clear-script-word-bit-com10-1e52"
               ],
               "incoming": [],
               "kinds": [
@@ -706906,7 +707527,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x170A; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-51-p-clear-script-word-bit-com10-1e52"
           ],
           "file_offset": 7762,
           "in_ghidra": true,
@@ -712471,6 +713093,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [29958, 29990, 30236, 30270]",
             "decoded incoming branch(es) [29958, 29990, 30236, 30270]",
+            "byte-exact maintained unit entry: com-51-p-select-record-navigation-mode-one-com10-7bb4",
             "decoded incoming branch from another unit at file+0x6E36",
             "decoded incoming branch from another unit at file+0x6E58",
             "decoded incoming branch from another unit at file+0x700E",
@@ -714254,6 +714877,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [42826, 42836, 42846, 42856, 42866]",
             "decoded incoming branch(es) [42826, 42836, 42846, 42856, 42866]",
+            "byte-exact maintained unit entry: com-51-p-normalize-record-lookup-state-com10-a776",
             "decoded incoming branch from another unit at file+0xA74A",
             "decoded incoming branch from another unit at file+0xA754",
             "decoded incoming branch from another unit at file+0xA75E",
@@ -729705,12 +730329,28 @@
           "start": 7304
         },
         {
-          "end": 7790,
+          "end": 7762,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7776,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-51-p-clear-script-word-bit-com10-1e52"
+          ],
+          "kind": "code",
+          "start": 7762
+        },
+        {
+          "end": 7790,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7776
         },
         {
           "end": 7838,
@@ -731793,7 +732433,7 @@
         {
           "end": 31676,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-51-p-select-record-navigation-mode-one-com10-7bb4"
           ],
           "kind": "code",
           "start": 31668
@@ -732619,12 +733259,20 @@
           "start": 42850
         },
         {
-          "end": 42880,
+          "end": 42870,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 42860
+        },
+        {
+          "end": 42880,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-51-p-normalize-record-lookup-state-com10-a776"
+          ],
+          "kind": "code",
+          "start": 42870
         },
         {
           "end": 42916,
@@ -733140,7 +733788,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x170A; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-51-p-clear-script-word-bit-com10-1e52"
               ],
               "incoming": [],
               "kinds": [
@@ -736812,7 +737461,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x170A; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-52-p-clear-script-word-bit-com10-1e52"
           ],
           "file_offset": 7762,
           "in_ghidra": true,
@@ -742376,6 +743026,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [29958, 29990, 30236, 30270]",
             "decoded incoming branch(es) [29958, 29990, 30236, 30270]",
+            "byte-exact maintained unit entry: com-52-p-select-record-navigation-mode-one-com10-7bb4",
             "decoded incoming branch from another unit at file+0x6E36",
             "decoded incoming branch from another unit at file+0x6E58",
             "decoded incoming branch from another unit at file+0x700E",
@@ -744088,6 +744739,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [42878, 42888, 42898, 42908, 42918]",
             "decoded incoming branch(es) [42878, 42888, 42898, 42908, 42918]",
+            "byte-exact maintained unit entry: com-52-p-normalize-record-lookup-state-com10-a7aa",
             "decoded incoming branch from another unit at file+0xA77E",
             "decoded incoming branch from another unit at file+0xA788",
             "decoded incoming branch from another unit at file+0xA792",
@@ -759316,12 +759968,28 @@
           "start": 7304
         },
         {
-          "end": 7790,
+          "end": 7762,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7776,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-52-p-clear-script-word-bit-com10-1e52"
+          ],
+          "kind": "code",
+          "start": 7762
+        },
+        {
+          "end": 7790,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7776
         },
         {
           "end": 7838,
@@ -761388,7 +762056,7 @@
         {
           "end": 31676,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-52-p-select-record-navigation-mode-one-com10-7bb4"
           ],
           "kind": "code",
           "start": 31668
@@ -762178,12 +762846,20 @@
           "start": 42902
         },
         {
-          "end": 42932,
+          "end": 42922,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 42912
+        },
+        {
+          "end": 42932,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-52-p-normalize-record-lookup-state-com10-a7aa"
+          ],
+          "kind": "code",
+          "start": 42922
         },
         {
           "end": 42968,
@@ -762699,7 +763375,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x170A; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-52-p-clear-script-word-bit-com10-1e52"
               ],
               "incoming": [],
               "kinds": [
@@ -770423,7 +771100,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [25900, 27736]"
+            "decoded calls at file offsets [25900, 27736]",
+            "byte-exact maintained unit entry: com-53-p-prepare-linked-scene-slot-com42-71d0"
           ],
           "file_offset": 29136,
           "in_ghidra": true,
@@ -771960,7 +772638,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [40402, 40822]"
+            "decoded calls at file offsets [40402, 40822]",
+            "byte-exact maintained unit entry: com-53-p-double-record-action-factor-com42-9b7a"
           ],
           "file_offset": 39802,
           "in_ghidra": true,
@@ -785789,7 +786468,7 @@
         {
           "end": 29150,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-53-p-prepare-linked-scene-slot-com42-71d0"
           ],
           "kind": "code",
           "start": 29136
@@ -786491,7 +787170,7 @@
         {
           "end": 39812,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-53-p-double-record-action-factor-com42-9b7a"
           ],
           "kind": "code",
           "start": 39802
@@ -794599,7 +795278,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [25900, 27736]"
+            "decoded calls at file offsets [25900, 27736]",
+            "byte-exact maintained unit entry: com-54-p-prepare-linked-scene-slot-com42-71d0"
           ],
           "file_offset": 29136,
           "in_ghidra": true,
@@ -796136,7 +796816,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [40402, 40822]"
+            "decoded calls at file offsets [40402, 40822]",
+            "byte-exact maintained unit entry: com-54-p-double-record-action-factor-com42-9b7a"
           ],
           "file_offset": 39802,
           "in_ghidra": true,
@@ -809965,7 +810646,7 @@
         {
           "end": 29150,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-54-p-prepare-linked-scene-slot-com42-71d0"
           ],
           "kind": "code",
           "start": 29136
@@ -810667,7 +811348,7 @@
         {
           "end": 39812,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-54-p-double-record-action-factor-com42-9b7a"
           ],
           "kind": "code",
           "start": 39802
@@ -814723,7 +815404,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x170A; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-60-p-clear-script-word-bit-com10-1e52"
           ],
           "file_offset": 7762,
           "in_ghidra": true,
@@ -820287,6 +820969,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [29958, 29990, 30236, 30270]",
             "decoded incoming branch(es) [29958, 29990, 30236, 30270]",
+            "byte-exact maintained unit entry: com-60-p-select-record-navigation-mode-one-com10-7bb4",
             "decoded incoming branch from another unit at file+0x6E36",
             "decoded incoming branch from another unit at file+0x6E58",
             "decoded incoming branch from another unit at file+0x700E",
@@ -821999,6 +822682,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [42680, 42690, 42700, 42710, 42720]",
             "decoded incoming branch(es) [42680, 42690, 42700, 42710, 42720]",
+            "byte-exact maintained unit entry: com-60-p-normalize-record-lookup-state-com10-a6e4",
             "decoded incoming branch from another unit at file+0xA6B8",
             "decoded incoming branch from another unit at file+0xA6C2",
             "decoded incoming branch from another unit at file+0xA6CC",
@@ -837227,12 +837911,28 @@
           "start": 7304
         },
         {
-          "end": 7790,
+          "end": 7762,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7776,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-60-p-clear-script-word-bit-com10-1e52"
+          ],
+          "kind": "code",
+          "start": 7762
+        },
+        {
+          "end": 7790,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7776
         },
         {
           "end": 7838,
@@ -839299,7 +839999,7 @@
         {
           "end": 31676,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-60-p-select-record-navigation-mode-one-com10-7bb4"
           ],
           "kind": "code",
           "start": 31668
@@ -840089,12 +840789,20 @@
           "start": 42704
         },
         {
-          "end": 42734,
+          "end": 42724,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 42714
+        },
+        {
+          "end": 42734,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-60-p-normalize-record-lookup-state-com10-a6e4"
+          ],
+          "kind": "code",
+          "start": 42724
         },
         {
           "end": 42770,
@@ -840610,7 +841318,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x170A; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-60-p-clear-script-word-bit-com10-1e52"
               ],
               "incoming": [],
               "kinds": [
@@ -844282,7 +844991,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x170A; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-61-p-clear-script-word-bit-com10-1e52"
           ],
           "file_offset": 7762,
           "in_ghidra": true,
@@ -849847,6 +850557,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [29958, 29990, 30236, 30270]",
             "decoded incoming branch(es) [29958, 29990, 30236, 30270]",
+            "byte-exact maintained unit entry: com-61-p-select-record-navigation-mode-one-com10-7bb4",
             "decoded incoming branch from another unit at file+0x6E36",
             "decoded incoming branch from another unit at file+0x6E58",
             "decoded incoming branch from another unit at file+0x700E",
@@ -851683,6 +852394,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [42976, 42986, 42996, 43006, 43016]",
             "decoded incoming branch(es) [42976, 42986, 42996, 43006, 43016]",
+            "byte-exact maintained unit entry: com-61-p-normalize-record-lookup-state-com10-a80c",
             "decoded incoming branch from another unit at file+0xA7E0",
             "decoded incoming branch from another unit at file+0xA7EA",
             "decoded incoming branch from another unit at file+0xA7F4",
@@ -867499,12 +868211,28 @@
           "start": 7304
         },
         {
-          "end": 7790,
+          "end": 7762,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7776,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-61-p-clear-script-word-bit-com10-1e52"
+          ],
+          "kind": "code",
+          "start": 7762
+        },
+        {
+          "end": 7790,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7776
         },
         {
           "end": 7838,
@@ -869587,7 +870315,7 @@
         {
           "end": 31676,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-61-p-select-record-navigation-mode-one-com10-7bb4"
           ],
           "kind": "code",
           "start": 31668
@@ -870445,12 +871173,20 @@
           "start": 43000
         },
         {
-          "end": 43030,
+          "end": 43020,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 43010
+        },
+        {
+          "end": 43030,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-61-p-normalize-record-lookup-state-com10-a80c"
+          ],
+          "kind": "code",
+          "start": 43020
         },
         {
           "end": 43066,
@@ -871028,7 +871764,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x170A; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-61-p-clear-script-word-bit-com10-1e52"
               ],
               "incoming": [],
               "kinds": [
@@ -874700,7 +875437,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x170A; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-62-p-clear-script-word-bit-com10-1e52"
           ],
           "file_offset": 7762,
           "in_ghidra": true,
@@ -880264,6 +881002,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [29958, 29990, 30236, 30270]",
             "decoded incoming branch(es) [29958, 29990, 30236, 30270]",
+            "byte-exact maintained unit entry: com-62-p-select-record-navigation-mode-one-com10-7bb4",
             "decoded incoming branch from another unit at file+0x6E36",
             "decoded incoming branch from another unit at file+0x6E58",
             "decoded incoming branch from another unit at file+0x700E",
@@ -881976,6 +882715,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [42682, 42692, 42702, 42712, 42722]",
             "decoded incoming branch(es) [42682, 42692, 42702, 42712, 42722]",
+            "byte-exact maintained unit entry: com-62-p-normalize-record-lookup-state-com10-a6e6",
             "decoded incoming branch from another unit at file+0xA6BA",
             "decoded incoming branch from another unit at file+0xA6C4",
             "decoded incoming branch from another unit at file+0xA6CE",
@@ -897423,12 +898163,28 @@
           "start": 7304
         },
         {
-          "end": 7790,
+          "end": 7762,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7776,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-62-p-clear-script-word-bit-com10-1e52"
+          ],
+          "kind": "code",
+          "start": 7762
+        },
+        {
+          "end": 7790,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7776
         },
         {
           "end": 7838,
@@ -899495,7 +900251,7 @@
         {
           "end": 31676,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-62-p-select-record-navigation-mode-one-com10-7bb4"
           ],
           "kind": "code",
           "start": 31668
@@ -900285,12 +901041,20 @@
           "start": 42706
         },
         {
-          "end": 42736,
+          "end": 42726,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 42716
+        },
+        {
+          "end": 42736,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-62-p-normalize-record-lookup-state-com10-a6e6"
+          ],
+          "kind": "code",
+          "start": 42726
         },
         {
           "end": 42772,
@@ -900842,7 +901606,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x170A; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-62-p-clear-script-word-bit-com10-1e52"
               ],
               "incoming": [],
               "kinds": [
@@ -904514,7 +905279,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x170A; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-63-p-clear-script-word-bit-com10-1e52"
           ],
           "file_offset": 7762,
           "in_ghidra": true,
@@ -910078,6 +910844,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [29958, 29990, 30236, 30270]",
             "decoded incoming branch(es) [29958, 29990, 30236, 30270]",
+            "byte-exact maintained unit entry: com-63-p-select-record-navigation-mode-one-com10-7bb4",
             "decoded incoming branch from another unit at file+0x6E36",
             "decoded incoming branch from another unit at file+0x6E58",
             "decoded incoming branch from another unit at file+0x700E",
@@ -911790,6 +912557,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [42682, 42692, 42702, 42712, 42722]",
             "decoded incoming branch(es) [42682, 42692, 42702, 42712, 42722]",
+            "byte-exact maintained unit entry: com-63-p-normalize-record-lookup-state-com10-a6e6",
             "decoded incoming branch from another unit at file+0xA6BA",
             "decoded incoming branch from another unit at file+0xA6C4",
             "decoded incoming branch from another unit at file+0xA6CE",
@@ -927237,12 +928005,28 @@
           "start": 7304
         },
         {
-          "end": 7790,
+          "end": 7762,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7776,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-63-p-clear-script-word-bit-com10-1e52"
+          ],
+          "kind": "code",
+          "start": 7762
+        },
+        {
+          "end": 7790,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7776
         },
         {
           "end": 7838,
@@ -929309,7 +930093,7 @@
         {
           "end": 31676,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-63-p-select-record-navigation-mode-one-com10-7bb4"
           ],
           "kind": "code",
           "start": 31668
@@ -930099,12 +930883,20 @@
           "start": 42706
         },
         {
-          "end": 42736,
+          "end": 42726,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 42716
+        },
+        {
+          "end": 42736,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-63-p-normalize-record-lookup-state-com10-a6e6"
+          ],
+          "kind": "code",
+          "start": 42726
         },
         {
           "end": 42772,
@@ -930656,7 +931448,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x170A; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-63-p-clear-script-word-bit-com10-1e52"
               ],
               "incoming": [],
               "kinds": [
@@ -934328,7 +935121,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x170A; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-64-p-clear-script-word-bit-com10-1e52"
           ],
           "file_offset": 7762,
           "in_ghidra": true,
@@ -939892,6 +940686,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [29958, 29990, 30236, 30270]",
             "decoded incoming branch(es) [29958, 29990, 30236, 30270]",
+            "byte-exact maintained unit entry: com-64-p-select-record-navigation-mode-one-com10-7bb4",
             "decoded incoming branch from another unit at file+0x6E36",
             "decoded incoming branch from another unit at file+0x6E58",
             "decoded incoming branch from another unit at file+0x700E",
@@ -941604,6 +942399,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [42680, 42690, 42700, 42710, 42720]",
             "decoded incoming branch(es) [42680, 42690, 42700, 42710, 42720]",
+            "byte-exact maintained unit entry: com-64-p-normalize-record-lookup-state-com10-a6e4",
             "decoded incoming branch from another unit at file+0xA6B8",
             "decoded incoming branch from another unit at file+0xA6C2",
             "decoded incoming branch from another unit at file+0xA6CC",
@@ -956832,12 +957628,28 @@
           "start": 7304
         },
         {
-          "end": 7790,
+          "end": 7762,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7776,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-64-p-clear-script-word-bit-com10-1e52"
+          ],
+          "kind": "code",
+          "start": 7762
+        },
+        {
+          "end": 7790,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7776
         },
         {
           "end": 7838,
@@ -958904,7 +959716,7 @@
         {
           "end": 31676,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-64-p-select-record-navigation-mode-one-com10-7bb4"
           ],
           "kind": "code",
           "start": 31668
@@ -959694,12 +960506,20 @@
           "start": 42704
         },
         {
-          "end": 42734,
+          "end": 42724,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 42714
+        },
+        {
+          "end": 42734,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-64-p-normalize-record-lookup-state-com10-a6e4"
+          ],
+          "kind": "code",
+          "start": 42724
         },
         {
           "end": 42770,
@@ -960215,7 +961035,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x170A; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-64-p-clear-script-word-bit-com10-1e52"
               ],
               "incoming": [],
               "kinds": [
@@ -963887,7 +964708,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x170A; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-65-p-clear-script-word-bit-com10-1e52"
           ],
           "file_offset": 7762,
           "in_ghidra": true,
@@ -969452,6 +970274,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [29958, 29990, 30236, 30270]",
             "decoded incoming branch(es) [29958, 29990, 30236, 30270]",
+            "byte-exact maintained unit entry: com-65-p-select-record-navigation-mode-one-com10-7bb4",
             "decoded incoming branch from another unit at file+0x6E36",
             "decoded incoming branch from another unit at file+0x6E58",
             "decoded incoming branch from another unit at file+0x700E",
@@ -971219,6 +972042,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [42818, 42828, 42838, 42848, 42858]",
             "decoded incoming branch(es) [42818, 42828, 42838, 42848, 42858]",
+            "byte-exact maintained unit entry: com-65-p-normalize-record-lookup-state-com10-a76e",
             "decoded incoming branch from another unit at file+0xA742",
             "decoded incoming branch from another unit at file+0xA74C",
             "decoded incoming branch from another unit at file+0xA756",
@@ -986652,12 +987476,28 @@
           "start": 7304
         },
         {
-          "end": 7790,
+          "end": 7762,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7776,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-65-p-clear-script-word-bit-com10-1e52"
+          ],
+          "kind": "code",
+          "start": 7762
+        },
+        {
+          "end": 7790,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7776
         },
         {
           "end": 7838,
@@ -988740,7 +989580,7 @@
         {
           "end": 31676,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-65-p-select-record-navigation-mode-one-com10-7bb4"
           ],
           "kind": "code",
           "start": 31668
@@ -989556,12 +990396,20 @@
           "start": 42842
         },
         {
-          "end": 42872,
+          "end": 42862,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 42852
+        },
+        {
+          "end": 42872,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-65-p-normalize-record-lookup-state-com10-a76e"
+          ],
+          "kind": "code",
+          "start": 42862
         },
         {
           "end": 42908,
@@ -990077,7 +990925,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x170A; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-65-p-clear-script-word-bit-com10-1e52"
               ],
               "incoming": [],
               "kinds": [
@@ -993749,7 +994598,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x170A; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-66-p-clear-script-word-bit-com10-1e52"
           ],
           "file_offset": 7762,
           "in_ghidra": true,
@@ -999313,6 +1000163,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [29958, 29990, 30236, 30270]",
             "decoded incoming branch(es) [29958, 29990, 30236, 30270]",
+            "byte-exact maintained unit entry: com-66-p-select-record-navigation-mode-one-com10-7bb4",
             "decoded incoming branch from another unit at file+0x6E36",
             "decoded incoming branch from another unit at file+0x6E58",
             "decoded incoming branch from another unit at file+0x700E",
@@ -1001094,6 +1001945,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [42922, 42932, 42942, 42952, 42962]",
             "decoded incoming branch(es) [42922, 42932, 42942, 42952, 42962]",
+            "byte-exact maintained unit entry: com-66-p-normalize-record-lookup-state-com10-a7d6",
             "decoded incoming branch from another unit at file+0xA7AA",
             "decoded incoming branch from another unit at file+0xA7B4",
             "decoded incoming branch from another unit at file+0xA7BE",
@@ -1016554,12 +1017406,28 @@
           "start": 7304
         },
         {
-          "end": 7790,
+          "end": 7762,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7776,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-66-p-clear-script-word-bit-com10-1e52"
+          ],
+          "kind": "code",
+          "start": 7762
+        },
+        {
+          "end": 7790,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7776
         },
         {
           "end": 7838,
@@ -1018642,7 +1019510,7 @@
         {
           "end": 31676,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-66-p-select-record-navigation-mode-one-com10-7bb4"
           ],
           "kind": "code",
           "start": 31668
@@ -1019466,12 +1020334,20 @@
           "start": 42946
         },
         {
-          "end": 42976,
+          "end": 42966,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 42956
+        },
+        {
+          "end": 42976,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-66-p-normalize-record-lookup-state-com10-a7d6"
+          ],
+          "kind": "code",
+          "start": 42966
         },
         {
           "end": 43012,
@@ -1019987,7 +1020863,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x170A; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-66-p-clear-script-word-bit-com10-1e52"
               ],
               "incoming": [],
               "kinds": [
@@ -1023659,7 +1024536,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x170A; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-67-p-clear-script-word-bit-com10-1e52"
           ],
           "file_offset": 7762,
           "in_ghidra": true,
@@ -1029224,6 +1030102,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [29958, 29990, 30236, 30270]",
             "decoded incoming branch(es) [29958, 29990, 30236, 30270]",
+            "byte-exact maintained unit entry: com-67-p-select-record-navigation-mode-one-com10-7bb4",
             "decoded incoming branch from another unit at file+0x6E36",
             "decoded incoming branch from another unit at file+0x6E58",
             "decoded incoming branch from another unit at file+0x700E",
@@ -1031006,6 +1031885,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [42762, 42772, 42782, 42792, 42802]",
             "decoded incoming branch(es) [42762, 42772, 42782, 42792, 42802]",
+            "byte-exact maintained unit entry: com-67-p-normalize-record-lookup-state-com10-a736",
             "decoded incoming branch from another unit at file+0xA70A",
             "decoded incoming branch from another unit at file+0xA714",
             "decoded incoming branch from another unit at file+0xA71E",
@@ -1046434,12 +1047314,28 @@
           "start": 7304
         },
         {
-          "end": 7790,
+          "end": 7762,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7776,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-67-p-clear-script-word-bit-com10-1e52"
+          ],
+          "kind": "code",
+          "start": 7762
+        },
+        {
+          "end": 7790,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7776
         },
         {
           "end": 7838,
@@ -1048522,7 +1049418,7 @@
         {
           "end": 31676,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-67-p-select-record-navigation-mode-one-com10-7bb4"
           ],
           "kind": "code",
           "start": 31668
@@ -1049346,12 +1050242,20 @@
           "start": 42786
         },
         {
-          "end": 42816,
+          "end": 42806,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 42796
+        },
+        {
+          "end": 42816,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-67-p-normalize-record-lookup-state-com10-a736"
+          ],
+          "kind": "code",
+          "start": 42806
         },
         {
           "end": 42852,
@@ -1049867,7 +1050771,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x170A; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-67-p-clear-script-word-bit-com10-1e52"
               ],
               "incoming": [],
               "kinds": [
@@ -1053558,7 +1054463,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x174A; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-68-p-clear-script-word-bit-com10-1ea8"
           ],
           "file_offset": 7848,
           "in_ghidra": true,
@@ -1060952,6 +1061858,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [42774, 42784, 42794, 42804, 42814]",
             "decoded incoming branch(es) [42774, 42784, 42794, 42804, 42814]",
+            "byte-exact maintained unit entry: com-68-p-normalize-record-lookup-state-com10-a742",
             "decoded incoming branch from another unit at file+0xA716",
             "decoded incoming branch from another unit at file+0xA720",
             "decoded incoming branch from another unit at file+0xA72A",
@@ -1077410,12 +1078317,28 @@
           "start": 7390
         },
         {
-          "end": 7876,
+          "end": 7848,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7416
+        },
+        {
+          "end": 7862,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-68-p-clear-script-word-bit-com10-1ea8"
+          ],
+          "kind": "code",
+          "start": 7848
+        },
+        {
+          "end": 7876,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7862
         },
         {
           "end": 7924,
@@ -1080306,12 +1081229,20 @@
           "start": 42768
         },
         {
-          "end": 42828,
+          "end": 42818,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 42778
+        },
+        {
+          "end": 42828,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-68-p-normalize-record-lookup-state-com10-a742"
+          ],
+          "kind": "code",
+          "start": 42818
         },
         {
           "end": 42864,
@@ -1080964,7 +1081895,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x174A; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-68-p-clear-script-word-bit-com10-1ea8"
               ],
               "incoming": [],
               "kinds": [
@@ -1084870,7 +1085802,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x170A; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-70-p-clear-script-word-bit-com10-1e52"
           ],
           "file_offset": 7762,
           "in_ghidra": true,
@@ -1090466,6 +1091399,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [29958, 29990, 30236, 30270]",
             "decoded incoming branch(es) [29958, 29990, 30236, 30270]",
+            "byte-exact maintained unit entry: com-70-p-select-record-navigation-mode-one-com10-7bb4",
             "decoded incoming branch from another unit at file+0x6E36",
             "decoded incoming branch from another unit at file+0x6E58",
             "decoded incoming branch from another unit at file+0x700E",
@@ -1092297,6 +1093231,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [42866, 42876, 42886, 42896, 42906]",
             "decoded incoming branch(es) [42866, 42876, 42886, 42896, 42906]",
+            "byte-exact maintained unit entry: com-70-p-normalize-record-lookup-state-com10-a79e",
             "decoded incoming branch from another unit at file+0xA772",
             "decoded incoming branch from another unit at file+0xA77C",
             "decoded incoming branch from another unit at file+0xA786",
@@ -1107855,12 +1108790,28 @@
           "start": 7304
         },
         {
-          "end": 7790,
+          "end": 7762,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7776,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-70-p-clear-script-word-bit-com10-1e52"
+          ],
+          "kind": "code",
+          "start": 7762
+        },
+        {
+          "end": 7790,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7776
         },
         {
           "end": 7838,
@@ -1109933,7 +1110884,7 @@
         {
           "end": 31676,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-70-p-select-record-navigation-mode-one-com10-7bb4"
           ],
           "kind": "code",
           "start": 31668
@@ -1110793,12 +1111744,20 @@
           "start": 42890
         },
         {
-          "end": 42920,
+          "end": 42910,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 42900
+        },
+        {
+          "end": 42920,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-70-p-normalize-record-lookup-state-com10-a79e"
+          ],
+          "kind": "code",
+          "start": 42910
         },
         {
           "end": 42956,
@@ -1111314,7 +1112273,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x170A; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-70-p-clear-script-word-bit-com10-1e52"
               ],
               "incoming": [],
               "kinds": [
@@ -1115053,7 +1116013,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x170A; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-71-p-clear-script-word-bit-com10-1e52"
           ],
           "file_offset": 7762,
           "in_ghidra": true,
@@ -1120618,6 +1121579,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [29958, 29990, 30236, 30270]",
             "decoded incoming branch(es) [29958, 29990, 30236, 30270]",
+            "byte-exact maintained unit entry: com-71-p-select-record-navigation-mode-one-com10-7bb4",
             "decoded incoming branch from another unit at file+0x6E36",
             "decoded incoming branch from another unit at file+0x6E58",
             "decoded incoming branch from another unit at file+0x700E",
@@ -1122364,6 +1123326,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [42760, 42770, 42780, 42790, 42800]",
             "decoded incoming branch(es) [42760, 42770, 42780, 42790, 42800]",
+            "byte-exact maintained unit entry: com-71-p-normalize-record-lookup-state-com10-a734",
             "decoded incoming branch from another unit at file+0xA708",
             "decoded incoming branch from another unit at file+0xA712",
             "decoded incoming branch from another unit at file+0xA71C",
@@ -1137670,12 +1138633,28 @@
           "start": 7304
         },
         {
-          "end": 7790,
+          "end": 7762,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7776,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-71-p-clear-script-word-bit-com10-1e52"
+          ],
+          "kind": "code",
+          "start": 7762
+        },
+        {
+          "end": 7790,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7776
         },
         {
           "end": 7838,
@@ -1139742,7 +1140721,7 @@
         {
           "end": 31676,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-71-p-select-record-navigation-mode-one-com10-7bb4"
           ],
           "kind": "code",
           "start": 31668
@@ -1140558,12 +1141537,20 @@
           "start": 42784
         },
         {
-          "end": 42814,
+          "end": 42804,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 42794
+        },
+        {
+          "end": 42814,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-71-p-normalize-record-lookup-state-com10-a734"
+          ],
+          "kind": "code",
+          "start": 42804
         },
         {
           "end": 42850,
@@ -1141079,7 +1142066,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x170A; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-71-p-clear-script-word-bit-com10-1e52"
               ],
               "incoming": [],
               "kinds": [
@@ -1144756,7 +1145744,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x170A; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-72-p-clear-script-word-bit-com10-1e52"
           ],
           "file_offset": 7762,
           "in_ghidra": true,
@@ -1150352,6 +1151341,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [29958, 29990, 30236, 30270]",
             "decoded incoming branch(es) [29958, 29990, 30236, 30270]",
+            "byte-exact maintained unit entry: com-72-p-select-record-navigation-mode-one-com10-7bb4",
             "decoded incoming branch from another unit at file+0x6E36",
             "decoded incoming branch from another unit at file+0x6E58",
             "decoded incoming branch from another unit at file+0x700E",
@@ -1152167,6 +1153157,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [42950, 42960, 42970, 42980, 42990]",
             "decoded incoming branch(es) [42950, 42960, 42970, 42980, 42990]",
+            "byte-exact maintained unit entry: com-72-p-normalize-record-lookup-state-com10-a7f2",
             "decoded incoming branch from another unit at file+0xA7C6",
             "decoded incoming branch from another unit at file+0xA7D0",
             "decoded incoming branch from another unit at file+0xA7DA",
@@ -1167709,12 +1168700,28 @@
           "start": 7304
         },
         {
-          "end": 7790,
+          "end": 7762,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7776,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-72-p-clear-script-word-bit-com10-1e52"
+          ],
+          "kind": "code",
+          "start": 7762
+        },
+        {
+          "end": 7790,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7776
         },
         {
           "end": 7838,
@@ -1169787,7 +1170794,7 @@
         {
           "end": 31676,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-72-p-select-record-navigation-mode-one-com10-7bb4"
           ],
           "kind": "code",
           "start": 31668
@@ -1170639,12 +1171646,20 @@
           "start": 42974
         },
         {
-          "end": 43004,
+          "end": 42994,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 42984
+        },
+        {
+          "end": 43004,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-72-p-normalize-record-lookup-state-com10-a7f2"
+          ],
+          "kind": "code",
+          "start": 42994
         },
         {
           "end": 43040,
@@ -1171178,7 +1172193,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x170A; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-72-p-clear-script-word-bit-com10-1e52"
               ],
               "incoming": [],
               "kinds": [
@@ -1174916,7 +1175932,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x170A; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-73-p-clear-script-word-bit-com10-1e52"
           ],
           "file_offset": 7762,
           "in_ghidra": true,
@@ -1180481,6 +1181498,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [29958, 29990, 30236, 30270]",
             "decoded incoming branch(es) [29958, 29990, 30236, 30270]",
+            "byte-exact maintained unit entry: com-73-p-select-record-navigation-mode-one-com10-7bb4",
             "decoded incoming branch from another unit at file+0x6E36",
             "decoded incoming branch from another unit at file+0x6E58",
             "decoded incoming branch from another unit at file+0x700E",
@@ -1182246,6 +1183264,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [43154, 43164, 43174, 43184, 43194]",
             "decoded incoming branch(es) [43154, 43164, 43174, 43184, 43194]",
+            "byte-exact maintained unit entry: com-73-p-normalize-record-lookup-state-com10-a8be",
             "decoded incoming branch from another unit at file+0xA892",
             "decoded incoming branch from another unit at file+0xA89C",
             "decoded incoming branch from another unit at file+0xA8A6",
@@ -1197674,12 +1198693,28 @@
           "start": 7304
         },
         {
-          "end": 7790,
+          "end": 7762,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7776,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-73-p-clear-script-word-bit-com10-1e52"
+          ],
+          "kind": "code",
+          "start": 7762
+        },
+        {
+          "end": 7790,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7776
         },
         {
           "end": 7838,
@@ -1199762,7 +1200797,7 @@
         {
           "end": 31676,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-73-p-select-record-navigation-mode-one-com10-7bb4"
           ],
           "kind": "code",
           "start": 31668
@@ -1200588,12 +1201623,20 @@
           "start": 43178
         },
         {
-          "end": 43208,
+          "end": 43198,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 43188
+        },
+        {
+          "end": 43208,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-73-p-normalize-record-lookup-state-com10-a8be"
+          ],
+          "kind": "code",
+          "start": 43198
         },
         {
           "end": 43244,
@@ -1201109,7 +1202152,8 @@
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
                 "literal runtime pointer at file+0x170A; consumer not implied",
-                "catalog literal pointer root (consumer still requires review)"
+                "catalog literal pointer root (consumer still requires review)",
+                "byte-exact maintained unit entry: com-73-p-clear-script-word-bit-com10-1e52"
               ],
               "incoming": [],
               "kinds": [
@@ -1208833,7 +1209877,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [25900, 27736]"
+            "decoded calls at file offsets [25900, 27736]",
+            "byte-exact maintained unit entry: com-74-p-prepare-linked-scene-slot-com42-71d0"
           ],
           "file_offset": 29136,
           "in_ghidra": true,
@@ -1210370,7 +1211415,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [40402, 40822]"
+            "decoded calls at file offsets [40402, 40822]",
+            "byte-exact maintained unit entry: com-74-p-double-record-action-factor-com42-9b7a"
           ],
           "file_offset": 39802,
           "in_ghidra": true,
@@ -1224199,7 +1225245,7 @@
         {
           "end": 29150,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-74-p-prepare-linked-scene-slot-com42-71d0"
           ],
           "kind": "code",
           "start": 29136
@@ -1224901,7 +1225947,7 @@
         {
           "end": 39812,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-74-p-double-record-action-factor-com42-9b7a"
           ],
           "kind": "code",
           "start": 39802
@@ -1227611,11 +1228657,11 @@
     "reference/code_map_bios_vectors.json": "dfecd2974a2caa15a1291d6061590194312ef43a5c57fc1ebd5ff859827644d8",
     "reference/code_map_trace_evidence.json": "6f615fa1b46317bf3d5139e008e73598d813b4b5acee5eb9857509613beb9f3b",
     "reference/code_map_vendor_evidence.json": "8dc757288c41b032457e2d7a5fa2fc1c5a74b306806c2fb2db4a35bf8187e7dc",
-    "reference/function_census.json": "8060ba133d723cbe70a63e7c857d712b846e9147839c3a17be59d8a7f6b3759f",
+    "reference/function_census.json": "2f1e6fe180696b63875935db50be77c4b2afecb935d71ec703ece99674af3dcc",
     "reference/ghidra_function_discovery.json": "cf7275b3567355eae48515b6d560dc1920b045f451ab7a18034df59bddb1e169",
     "reference/ghidra_vendor_comparison.json": "f4245086831ab8e71c96307fda17aef62193105fa0042f96960759ba1ce4cb38",
     "reference/inventory.json": "720dd688f9d5846527bd2c9d2cb06028ee283ab692c65792e48c061d10cfc9ca",
-    "reference/manifest.json": "38b79387caeda170069e88d9d241ef87133f629bcc40c46fbcd945b6147d8507",
+    "reference/manifest.json": "7c694a14d0bb911b33ba5b8763abf11dfb82cb2c6459c6c9850be0008a244ae5",
     "reference/static-checkpoints/function-census-reconciliation-2026-12-01/audit.json": "21f55a17e60514908aec65d79a87b91ddaf43d091946bb24d25923e8a8d18b57",
     "reference/track_e_evidence.json": "5e580b03a2aa582dd8f875a701f71968d8709d669dd6c2e49e2126db4d6a88a7",
     "src/pilot/srun_a_controller.asm": "e360fffef697a104cafbb1bfea000a234d51606ae4e94e8dcc6bdc017c217419",
@@ -1227689,6 +1228735,7 @@
     "src/shared/classify_scene_grid_record_cells.s": "0282d74d9d9fb86fc380b643aaeaa0d7ddc71db268b5a9baaa78e4b28a06c220",
     "src/shared/clear_indexed_script_flag_com10.s": "0a93349dc7f804386149929aa900c5bf971fd695f406d2110e33e2deaa2fdace",
     "src/shared/clear_indexed_script_flag_com23.s": "8d1f2fe010ba26aac3d8103c591d304c39fbbf9373cb9d0fa07b7291e17491b6",
+    "src/shared/clear_script_word_bit_com10.s": "a03da18f6def2e52d151ec3093a496b6d263bef7ec75e363b91df8fae083ffb9",
     "src/shared/clear_stream_option_marker_com10.s": "b9d137db690ad1d7183138307a8543f6a2484b1a9761d61274aa91a177b96bc2",
     "src/shared/clear_value_buffer_and_stage_transfers.s": "a46ea729424b6fe76742b9ed6fc854d554b6244eeb5aec6469a383fb570ab0e2",
     "src/shared/collect_record_action_options.s": "443fd4286679862105325dadd47a60806c800b566f2ee80b0ab3c2967db101ed",
@@ -1227740,6 +1228787,7 @@
     "src/shared/derive_selected_record_frame.s": "3f6f5f6a1e62650f0f3f602ef2e8f648dbfdf13bfbd806ac14d78fe22530e70a",
     "src/shared/dispatch_scene_display_descriptor.s": "b52a58572c21e36f467b97649a9004178928094fcd01e75133277306b4e3b1b3",
     "src/shared/dispatch_scene_motion_com42.s": "366845dad9eca8df72b75f2ad561ccb85b6e1297e27eba56c4bd9f1faed871eb",
+    "src/shared/double_record_action_factor_com42.s": "0881eb143471f96c4ec423ca41c3b627d136f4f72766a26d48a76d8af3db7fbc",
     "src/shared/double_record_detail_value.s": "e820e3881b7844f2832c0dffca3cc3b8be6d6580894de9138a932b7d0a3c7c65",
     "src/shared/draw_action_decimal_result_com23.s": "fc67d0877c23540077f3e8abe4c4d6d936e9cede0dc6fc607bd7d1c739f712cc",
     "src/shared/draw_action_decimal_result_com42.s": "250f00ddf36ebc28324f5c0efac7b1162588af0da5eee1cf6298c08dc5a051ca",
@@ -1227908,6 +1228956,7 @@
     "src/shared/navigate_record_selection_and_resume.s": "71a6d6af5cfb93651a7bd784cef5a8747e4dbf180da6b1635146afb2b8f1a1c2",
     "src/shared/navigate_record_task_selection.s": "2ed4d9006eb11c7b8c085982b96a391cd9c96c9e88976a2c962c22386f2af672",
     "src/shared/next_action_animation_value_com42.s": "0ba5b77c22cc54f2ceaa2ad592a29100323e82f226b7c7fdb06546b93f884151",
+    "src/shared/normalize_record_lookup_state_com10.s": "7c3a69da30441a0fc4bf34fcb1ad285c5b8c84063fb31e25731fba721c690076",
     "src/shared/order_scene_record_entries_com42.s": "7eff22196b496099030d3f297fbeadff22e5b9f1a0931bcf00181383c01a57dd",
     "src/shared/pack_resource_field_triplets.s": "63e2e04980fc90991c6530cde5a2e6d9d95bb8d9ec8abd909485b10d6b301970",
     "src/shared/position_display_from_selected_record.s": "5cdcee5fb13b6f46896b29735a6fb46a37061cf2be3aa16c03df353ccf270723",
@@ -1227931,6 +1228980,7 @@
     "src/shared/prepare_indexed_action_fields_com42.s": "08afe727e35faf133b1e5fea41f0137f1b35c74b8c3746cc3af1c1bb6b25b90d",
     "src/shared/prepare_indexed_action_fields_com53.s": "67d1fc264e9c524499e3aa46cd87d9e65f3e677457eaa9c1646f11106f864a0e",
     "src/shared/prepare_indexed_record_action_counts.s": "ea948aaee4a63ca4e8e71e5b319536c091a6272c687de42b3ea20d7990de1485",
+    "src/shared/prepare_linked_scene_slot_com42.s": "cb56021ee876aa7a1684224c85914ffff760b76843816af2c5ff9b8245591123",
     "src/shared/prepare_record_action_counts.s": "7492187c98bf8b1f98c4c1fc76896d5a85191b49cfebed56a1020f7cc99fb3f9",
     "src/shared/prepare_record_action_counts_com23_91c4.s": "f54cc9fe3fa42d5291fea269deede3e29508155e8879e2f426de570d94ef8922",
     "src/shared/prepare_record_action_grid_com_12_4bca.s": "2470c4ecc9fb032bddf2532006d4c621c1677a4a26f1aeba60220fedd87ddb1f",
@@ -1228165,6 +1229215,7 @@
     "src/shared/select_record_display_by_state.s": "5977b62ea15478e2226e4ef3882984968f5907c42866c52483263ec02b9cbf68",
     "src/shared/select_record_list_position_a.s": "2cb342aa0940cd8cad80d0221a0f27a319d8f42a49f2d471cab262e58a7f513e",
     "src/shared/select_record_list_position_b.s": "940de8e83794ed5202176023487bed15801d3cf3df0cbf0ee7b078abef94fbea",
+    "src/shared/select_record_navigation_mode_one_com10.s": "5a072ede0d3b9547019684b57c08544e02ef83189aeec0ab4f91e0fff8d234a2",
     "src/shared/select_record_navigation_mode_three.s": "e2c3e94efaf48c53a5637d5d773324c24d035c41ef53e7ee53647266805c6f70",
     "src/shared/select_record_navigation_mode_two.s": "6e0ebe52202e999f489095334a25b68605b4b7af11ab997129f38519c012d487",
     "src/shared/select_record_option_com23.s": "2366dfc5323bf7302065c47e67405316a65c954bf5dbb7a17835ba71794e9e52",
@@ -1300825,7 +1301876,7 @@
       "unknown": 491230
     },
     "regions_by_kind": {
-      "code": 14153,
+      "code": 14265,
       "data": 1161,
       "padding": 0,
       "pointer_table": 1,

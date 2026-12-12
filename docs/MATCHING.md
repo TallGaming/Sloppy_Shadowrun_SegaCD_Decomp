@@ -8,6 +8,16 @@ For current function matching, follow [definitions.md](definitions.md) and use t
 
 For enrollment decisions, compare complete instruction sequences from reviewed function boundaries and record exact-byte and mnemonic/size evidence separately. The queue-ranking discovery scan is broader: it checks every even byte offset across all 46 inventory-verified executable-bearing files and records only Capstone mnemonics and instruction sizes, without operands or reconstructed assembly. That scan can count data as a false template occurrence, so it is a conservative priority screen, not proof of code ownership. Boundary review remains required. Candidate bodies are now trimmed by a reachable 68000 CFG before hashing: conditional branches follow both edges, BSR/JSR resume at fallthrough, and RTS/RTE/JMP or the next known entry ends traversal. Incomplete CFG bodies are not hashed or deduplicated and rank below complete bodies. This static boundary evidence still does not establish authorship.
 
+## Shared script and record helpers
+
+The script bit handler has a table entry and a second entry that keeps A2. The matched record field lookups normalize byte $11 to zero. Three COM_13 field tails enter +0xA6B2. The navigation paths pass modes one, two and three. The linked scene task selects slot three and the action calculation doubles its factor. COM_23 uses the existing grid attribute and action row sources. These two helpers only change register values and pass control to game code.
+
+Five new sources and seven unchanged sources cover the selected copies. The mapped byte threshold includes previously enrolled copies. No additional SRUN_A record lookup aliases have been established.
+
+Keep the COM_10 holds. The task scan at +0x3784 lacks ownership evidence. The tail at +0x3BC6 updates $FFCE3A modulo six. The selected record paths at +0x4E1C, +0x5484 and +0x56F8 reference the same array. Check the relocated arrays at $FFC71C in COM_23 and $FFC7B6 in COM_42 before assigning ownership. The callback call at +0x3BB6 and dispatcher call at +0x15D2 lack complete target sets. The Z80 upload at +0x906A, vector setup at +0x2E54 and startup wrapper at +0x0102 lack game-specific ownership evidence.
+
+12 sources cover 116 mapped copies and 1254 bytes. Pinned vasm reproduced all code ranges. The static ISO matches. Runtime behavior remains unverified.
+
 ## Record tables and selection commands
 
 The COM_50 and COM_68 list handlers double the selection index and add the task command base. The second word adds one. The SRUN_A and SRUN_M cursor paths combine the shifted row with the window word.
