@@ -8,6 +8,14 @@ For current function matching, follow [definitions.md](definitions.md) and use t
 
 For enrollment decisions, compare complete instruction sequences from reviewed function boundaries and record exact-byte and mnemonic/size evidence separately. The queue-ranking discovery scan is broader: it checks every even byte offset across all 46 inventory-verified executable-bearing files and records only Capstone mnemonics and instruction sizes, without operands or reconstructed assembly. That scan can count data as a false template occurrence, so it is a conservative priority screen, not proof of code ownership. Boundary review remains required. Candidate bodies are now trimmed by a reachable 68000 CFG before hashing: conditional branches follow both edges, BSR/JSR resume at fallthrough, and RTS/RTE/JMP or the next known entry ends traversal. Incomplete CFG bodies are not hashed or deduplicated and rank below complete bodies. This static boundary evidence still does not establish authorship.
 
+## Scene and script callbacks
+
+Six COM overlays use the indexed command byte at $FFBEA0. Commands 2 and 3 share the reverse loop. The record phase callbacks clear the script wait flag and reset the index. Their mapped producers set up the phase and record fields.
+
+SRUN_M +0x371E selects one of three fields. The code skips the 96-byte selection table at [0x39DE,0x3A3E). The original table stays in the ISO. The dialogue task at +0x18C8 reads control words and glyph runs. The sequence task at +0x47FE uses the high word to select control operations. SRUN_A +0x7342 draws paired rows. The task at +0x74D8 uses record byte +0x39 to count meter steps.
+
+12 sources cover 51 mapped copies and 7086 bytes. Pinned vasm reproduced all code ranges. The static ISO matches. Runtime behavior remains unverified.
+
 ## Script selection callbacks
 
 COM_23 and COM_24 use +0x2C9A. COM_42, COM_43, COM_44, COM_53, COM_54 and COM_74 use +0x2C96. The task reads a selection pointer at +0x3C. A value of -1 skips selection. A null pointer suppresses result storage. The six latter overlays also use +0x29EE to select one of three record rows.
