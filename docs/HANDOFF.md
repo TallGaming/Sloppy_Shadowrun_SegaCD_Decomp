@@ -1,12 +1,12 @@
 # Handoff - 2026-12-12
 
-The pilot and 8448 assembly units cover 8449 spans and 716406 bytes from 1533 sources. Dialogue and slot callbacks added 10 spans and 8944 bytes. Use this checkout and local reference paths. Never modify external files. Preserve both vendor modules and all listed protected families.
+The pilot and 8464 assembly units cover 8465 spans and 722314 bytes from 1540 sources. Selection callbacks added 16 spans and 5908 bytes. Use this checkout and local reference paths. Never modify external files. Preserve both vendor modules and all listed protected families.
 
-Strict mapped game code is 714692 / 1603072 bytes (44.58%). Cataloged-body overlap is 584588 / 1355508 (43.13%). Unique source coverage is 164742 / 328340 (50.17%). The historical game-code denominator excludes BTL images.
+Strict mapped game code is 720600 / 1603072 bytes (44.95%). Cataloged-body overlap is 584588 / 1355508 (43.13%). Unique source coverage is 167282 / 328340 (50.95%). The historical game-code denominator excludes BTL images.
 
-The full queue has 14237 entries and 9897 closed identities, with no active claims. It includes 258 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 14221 entries and 9913 closed identities, with no active claims. It includes 242 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
-The pilot and static ISO gates passed. All six gates and 239 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 d12efa190ea96bec05b61a212945f1fe905cc86e6bb7bc2293f13b3482a0f3f4. Doctor reports missing pinned Git Perl and a Python version warning.
+The pilot and static ISO gates passed. All six gates and 239 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 04ed5021dfd1482b6b0f66ec89d3746908d67c656e77971446ca897d0dc63023. Doctor reports missing pinned Git Perl and a Python version warning.
 
 ## Track F storage and dispatch
 

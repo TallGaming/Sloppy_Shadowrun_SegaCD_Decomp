@@ -8,6 +8,14 @@ For current function matching, follow [definitions.md](definitions.md) and use t
 
 For enrollment decisions, compare complete instruction sequences from reviewed function boundaries and record exact-byte and mnemonic/size evidence separately. The queue-ranking discovery scan is broader: it checks every even byte offset across all 46 inventory-verified executable-bearing files and records only Capstone mnemonics and instruction sizes, without operands or reconstructed assembly. That scan can count data as a false template occurrence, so it is a conservative priority screen, not proof of code ownership. Boundary review remains required. Candidate bodies are now trimmed by a reachable 68000 CFG before hashing: conditional branches follow both edges, BSR/JSR resume at fallthrough, and RTS/RTE/JMP or the next known entry ends traversal. Incomplete CFG bodies are not hashed or deduplicated and rank below complete bodies. This static boundary evidence still does not establish authorship.
 
+## Script selection callbacks
+
+COM_23 and COM_24 use +0x2C9A. COM_42, COM_43, COM_44, COM_53, COM_54 and COM_74 use +0x2C96. The task reads a selection pointer at +0x3C. A value of -1 skips selection. A null pointer suppresses result storage. The six latter overlays also use +0x29EE to select one of three record rows.
+
+SRUN_A +0x2ADE and SRUN_M +0x2E4C test the enable word at +0x50 and validate the initial row. Only the normal path writes the result through +0x52. Mapped producers register these callbacks. Script execution remains unverified.
+
+Selection callbacks added 16 spans and 5908 bytes. All copies passed CFG, caller, overlap and protected-family checks. Runtime execution was not tested. Static receipt SHA-256 `04ed5021dfd1482b6b0f66ec89d3746908d67c656e77971446ca897d0dc63023`.
+
 ## Dialogue and slot callbacks
 
 The dialogue tasks read words from the producer's Word RAM cursor at record +0x30. They group glyphs, process page input and coordinate two indexed slots. COM_42 and COM_53 have different external mode branches. COM_23 and COM_24 share a separate dialogue layout and slot callback. External transfer and scheduler helpers remain separate.
