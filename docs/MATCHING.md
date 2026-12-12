@@ -8,6 +8,16 @@ For current function matching, follow [definitions.md](definitions.md) and use t
 
 For enrollment decisions, compare complete instruction sequences from reviewed function boundaries and record exact-byte and mnemonic/size evidence separately. The queue-ranking discovery scan is broader: it checks every even byte offset across all 46 inventory-verified executable-bearing files and records only Capstone mnemonics and instruction sizes, without operands or reconstructed assembly. That scan can count data as a false template occurrence, so it is a conservative priority screen, not proof of code ownership. Boundary review remains required. Candidate bodies are now trimmed by a reachable 68000 CFG before hashing: conditional branches follow both edges, BSR/JSR resume at fallthrough, and RTS/RTE/JMP or the next known entry ends traversal. Incomplete CFG bodies are not hashed or deduplicated and rank below complete bodies. This static boundary evidence still does not establish authorship.
 
+## Grid, scene and script controllers
+
+COM_68 +0x9920 completes a grid cursor task. The second entry at +0x9924 retains the input byte. SRUN_A +0x6176 resumes a script after ten ticks. COM_34 +0x1C88 reuses the existing completion callback without a source change.
+
+The matched grid display tasks call the frame decoder and bank selector. The transition tasks select one of two slots and publish a phase. The dialogue handler in COM_42 starts the indexed transition at +0x1528. The script table handlers set and clear indexed group flags and register completion waits.
+
+COM_53 +0x473E updates one scroll axis and calls the four mapped edge refresh handlers. COM_50 +0x47A2 uses the selected record and result list to drive the action panels. COM_23 +0x481C updates turn state and initializes four records. Track D reservations preserve all intervening bytes.
+
+15 sources cover 243 mapped copies and 15154 bytes. Pinned vasm reproduced all code ranges. The static ISO matches. Runtime behavior remains unverified.
+
 ## Script delays and record waits
 
 Eight script callbacks test the four record words through an external helper. Their producers back up the script cursor by two bytes and set the wait flags. The callbacks release the script only when carry clears. The test helper stays outside all ranges. Its eight unrooted caller blocks remain unresolved.
