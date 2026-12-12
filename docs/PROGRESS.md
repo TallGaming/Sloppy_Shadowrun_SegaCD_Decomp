@@ -1,3 +1,3 @@
-State: 9270 matched spans / 780602 bytes. 90 Track C2 callbacks remain queued.
-Evidence: Scene history and traced actor tasks added 11 routines, 20 spans and 1666 bytes. The static ISO matches.
-Next: Review the newly supported grid actor setup and the saved scene continuations.
+State: 9351 matched spans / 783564 bytes. 89 Track C2 callbacks remain queued.
+Evidence: Scene actions and record state added 11 routines, 81 spans and 2962 bytes. The static ISO matches.
+Next: Review the COM_68 grid callback and choice commands.

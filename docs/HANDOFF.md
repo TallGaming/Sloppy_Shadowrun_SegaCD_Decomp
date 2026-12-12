@@ -1,12 +1,12 @@
 # Handoff - 2026-12-12
 
-The pilot and 9269 assembly units cover 9270 spans and 780602 bytes from 1800 sources. Scene history and traced actor tasks added 11 routines, 20 spans and 1666 bytes.
+The pilot and 9350 assembly units cover 9351 spans and 783564 bytes from 1811 sources. Scene actions and record state added 11 routines, 81 spans and 2962 bytes.
 
-Strict mapped game code is 778888 / 1603300 bytes (48.58%). Cataloged-body overlap is 633694 / 1355508 (46.75%). Unique catalog overlap is 165632 / 328340 (50.45%). Unique source length is 199054 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 781850 / 1603300 bytes (48.77%). Cataloged-body overlap is 636576 / 1355508 (46.96%). Unique catalog overlap is 166248 / 328340 (50.63%). Unique source length is 199750 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 13422 entries and 10718 closed identities, with no active claims. It includes 90 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 13341 entries and 10799 closed identities, with no active claims. It includes 89 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
-The pilot and static ISO gates passed. All six gates and 248 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 7e09a08c72ab1eaaf5f5df48ae798493d66914a3b1bfa8ed4e8bbc63932bb846. Doctor reports missing pinned Git Perl and a Python version warning.
+The pilot and static ISO gates passed. All six gates and 248 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 e0ed5e773628604b25165ab83c2f730e44befbbe8ec2606a4ca0b7b6def579ac. Doctor reports missing pinned Git Perl and a Python version warning.
 
 ## Track F storage and dispatch
 
@@ -36,6 +36,6 @@ Both boot replays had zero drops. See `build/runtime/subcpu-trace/run-h_12_lsy/v
 
 ## Next priorities
 
-1. Review the newly supported grid actor setup and the saved scene continuations.
+1. Review the COM_68 grid callback and choice commands.
 2. Verify independent callers for the 29 other +0x8B2E copies.
 3. Preserve the four-word RAM-record test until the 32 unmapped possible direct-call sites in eight copies are classified.

@@ -12282,6 +12282,7 @@
             "decoded branch from other catalog body: [9454]",
             "decoded calls at file offsets [9422, 9472]",
             "decoded incoming branch(es) [9454]",
+            "byte-exact maintained unit entry: srun-m-prg-mark-script-record-field-252a",
             "decoded incoming branch from another unit at file+0x24EE"
           ],
           "file_offset": 9514,
@@ -12830,7 +12831,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [10674]"
+            "decoded calls at file offsets [10674]",
+            "byte-exact maintained unit entry: srun-m-prg-reset-script-transition-records-29d2"
           ],
           "file_offset": 10706,
           "in_ghidra": true,
@@ -24505,12 +24507,28 @@
           "start": 9098
         },
         {
-          "end": 9556,
+          "end": 9514,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 9124
+        },
+        {
+          "end": 9540,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: srun-m-prg-mark-script-record-field-252a"
+          ],
+          "kind": "code",
+          "start": 9514
+        },
+        {
+          "end": 9556,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 9540
         },
         {
           "end": 9570,
@@ -24553,12 +24571,28 @@
           "start": 9640
         },
         {
-          "end": 10946,
+          "end": 10706,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 9658
+        },
+        {
+          "end": 10738,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: srun-m-prg-reset-script-transition-records-29d2"
+          ],
+          "kind": "code",
+          "start": 10706
+        },
+        {
+          "end": 10946,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 10738
         },
         {
           "end": 11032,
@@ -28804,6 +28838,7 @@
             "decoded branch from other catalog body: [8576]",
             "decoded calls at file offsets [8544, 8594]",
             "decoded incoming branch(es) [8576]",
+            "byte-exact maintained unit entry: srun-a-p-mark-script-record-field-21bc",
             "decoded incoming branch from another unit at file+0x2180"
           ],
           "file_offset": 8636,
@@ -29354,7 +29389,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [9796]"
+            "decoded calls at file offsets [9796]",
+            "byte-exact maintained unit entry: srun-a-p-reset-script-transition-records-2664"
           ],
           "file_offset": 9828,
           "in_ghidra": true,
@@ -32968,12 +33004,14 @@
         },
         {
           "evidence": [
+            "byte-exact maintained unit entry: srun-a-p-srun-a-advance-script-motion-630e-630e",
             "verified record callback producer: SRUN_A.P:record-pool:30ec:62cc:630e"
           ],
           "file_offset": 25358,
           "in_ghidra": false,
-          "kind": "indirect_target",
+          "kind": "function",
           "kinds": [
+            "function",
             "indirect_target"
           ],
           "pc": 16737038,
@@ -45458,7 +45496,6 @@
           22380,
           22654,
           23124,
-          25358,
           32506,
           32920,
           43624,
@@ -47119,69 +47156,6 @@
             "callback_file_offset": 22654,
             "instruction_bytes": "6100d906",
             "site_file_offset": 22856,
-            "target_file_offset": 12880
-          },
-          {
-            "callback_edge_ids": [
-              "SRUN_A.P:record-pool:30ec:62cc:630e"
-            ],
-            "callback_file_offset": 25358,
-            "instruction_bytes": "6100cf5a",
-            "site_file_offset": 25358,
-            "target_file_offset": 12906
-          },
-          {
-            "callback_edge_ids": [
-              "SRUN_A.P:record-pool:30ec:62cc:630e"
-            ],
-            "callback_file_offset": 25358,
-            "instruction_bytes": "6100dfb4",
-            "site_file_offset": 25382,
-            "target_file_offset": 17116
-          },
-          {
-            "callback_edge_ids": [
-              "SRUN_A.P:record-pool:30ec:62cc:630e"
-            ],
-            "callback_file_offset": 25358,
-            "instruction_bytes": "6100cf16",
-            "site_file_offset": 25390,
-            "target_file_offset": 12870
-          },
-          {
-            "callback_edge_ids": [
-              "SRUN_A.P:record-pool:30ec:62cc:630e"
-            ],
-            "callback_file_offset": 25358,
-            "instruction_bytes": "6100cf36",
-            "site_file_offset": 25394,
-            "target_file_offset": 12906
-          },
-          {
-            "callback_edge_ids": [
-              "SRUN_A.P:record-pool:30ec:62cc:630e"
-            ],
-            "callback_file_offset": 25358,
-            "instruction_bytes": "6100cf10",
-            "site_file_offset": 25406,
-            "target_file_offset": 12880
-          },
-          {
-            "callback_edge_ids": [
-              "SRUN_A.P:record-pool:30ec:62cc:630e"
-            ],
-            "callback_file_offset": 25358,
-            "instruction_bytes": "6100df94",
-            "site_file_offset": 25414,
-            "target_file_offset": 17116
-          },
-          {
-            "callback_edge_ids": [
-              "SRUN_A.P:record-pool:30ec:62cc:630e"
-            ],
-            "callback_file_offset": 25358,
-            "instruction_bytes": "6100cefe",
-            "site_file_offset": 25424,
             "target_file_offset": 12880
           },
           {
@@ -49854,12 +49828,20 @@
           "start": 8220
         },
         {
-          "end": 8662,
+          "end": 8636,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 8246
+        },
+        {
+          "end": 8662,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: srun-a-p-mark-script-record-field-21bc"
+          ],
+          "kind": "code",
+          "start": 8636
         },
         {
           "end": 8670,
@@ -49918,12 +49900,28 @@
           "start": 8762
         },
         {
-          "end": 10068,
+          "end": 9828,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 8780
+        },
+        {
+          "end": 9860,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: srun-a-p-reset-script-transition-records-2664"
+          ],
+          "kind": "code",
+          "start": 9828
+        },
+        {
+          "end": 10068,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 9860
         },
         {
           "end": 10154,
@@ -51186,7 +51184,7 @@
         {
           "end": 25438,
           "evidence": [
-            "strict callback CFG; proven possible registration edge SRUN_A.P:record-pool:30ec:62cc:630e"
+            "byte-exact maintained instruction-only unit: srun-a-p-srun-a-advance-script-motion-630e-630e"
           ],
           "kind": "code",
           "start": 25358
@@ -67581,6 +67579,7 @@
             "decoded branch from other catalog body: [7660]",
             "decoded calls at file offsets [7628, 7678]",
             "decoded incoming branch(es) [7660]",
+            "byte-exact maintained unit entry: com-10-p-mark-script-record-field-1e28",
             "decoded incoming branch from another unit at file+0x1DEC"
           ],
           "file_offset": 7720,
@@ -68150,7 +68149,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [8880]"
+            "decoded calls at file offsets [8880]",
+            "byte-exact maintained unit entry: com-10-p-reset-script-transition-records-22d0"
           ],
           "file_offset": 8912,
           "in_ghidra": true,
@@ -90143,12 +90143,28 @@
           "start": 7304
         },
         {
-          "end": 7762,
+          "end": 7720,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7746,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-10-p-mark-script-record-field-1e28"
+          ],
+          "kind": "code",
+          "start": 7720
+        },
+        {
+          "end": 7762,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7746
         },
         {
           "end": 7776,
@@ -90223,12 +90239,28 @@
           "start": 8520
         },
         {
-          "end": 9152,
+          "end": 8912,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 8862
+        },
+        {
+          "end": 8944,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-10-p-reset-script-transition-records-22d0"
+          ],
+          "kind": "code",
+          "start": 8912
+        },
+        {
+          "end": 9152,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 8944
         },
         {
           "end": 9238,
@@ -97479,6 +97511,7 @@
             "decoded branch from other catalog body: [7660]",
             "decoded calls at file offsets [7628, 7678]",
             "decoded incoming branch(es) [7660]",
+            "byte-exact maintained unit entry: com-11-p-mark-script-record-field-1e28",
             "decoded incoming branch from another unit at file+0x1DEC"
           ],
           "file_offset": 7720,
@@ -98054,7 +98087,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [8880]"
+            "decoded calls at file offsets [8880]",
+            "byte-exact maintained unit entry: com-11-p-reset-script-transition-records-22d0"
           ],
           "file_offset": 8912,
           "in_ghidra": true,
@@ -99947,7 +99981,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [9306]"
+            "decoded calls at file offsets [9306]",
+            "byte-exact maintained unit entry: com-11-p-com-11-load-grid-actor-4348-4348"
           ],
           "file_offset": 17224,
           "in_ghidra": true,
@@ -103389,6 +103424,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [11000]",
             "decoded incoming branch(es) [11000]",
+            "byte-exact maintained unit entry: com-11-p-com-11-scan-actor-mode-8070-8070",
             "decoded incoming branch from another unit at file+0x2AF8"
           ],
           "file_offset": 32880,
@@ -121003,12 +121039,28 @@
           "start": 7304
         },
         {
-          "end": 7762,
+          "end": 7720,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7746,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-11-p-mark-script-record-field-1e28"
+          ],
+          "kind": "code",
+          "start": 7720
+        },
+        {
+          "end": 7762,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7746
         },
         {
           "end": 7776,
@@ -121083,12 +121135,28 @@
           "start": 8520
         },
         {
-          "end": 9152,
+          "end": 8912,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 8862
+        },
+        {
+          "end": 8944,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-11-p-reset-script-transition-records-22d0"
+          ],
+          "kind": "code",
+          "start": 8912
+        },
+        {
+          "end": 9152,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 8944
         },
         {
           "end": 9238,
@@ -121693,12 +121761,28 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 17396,
+          "end": 17224,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 16796
+        },
+        {
+          "end": 17324,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-11-p-com-11-load-grid-actor-4348-4348"
+          ],
+          "kind": "code",
+          "start": 17224
+        },
+        {
+          "end": 17396,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 17324
         },
         {
           "end": 17508,
@@ -123171,12 +123255,20 @@
           "start": 32810
         },
         {
+          "end": 32974,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-11-p-com-11-scan-actor-mode-8070-8070"
+          ],
+          "kind": "code",
+          "start": 32880
+        },
+        {
           "end": 33136,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
-          "start": 32880
+          "start": 32974
         },
         {
           "end": 33148,
@@ -128561,6 +128653,7 @@
             "decoded branch from other catalog body: [7660]",
             "decoded calls at file offsets [7628, 7678]",
             "decoded incoming branch(es) [7660]",
+            "byte-exact maintained unit entry: com-12-p-mark-script-record-field-1e28",
             "decoded incoming branch from another unit at file+0x1DEC"
           ],
           "file_offset": 7720,
@@ -129130,7 +129223,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [8880]"
+            "decoded calls at file offsets [8880]",
+            "byte-exact maintained unit entry: com-12-p-reset-script-transition-records-22d0"
           ],
           "file_offset": 8912,
           "in_ghidra": true,
@@ -151123,12 +151217,28 @@
           "start": 7304
         },
         {
-          "end": 7762,
+          "end": 7720,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7746,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-12-p-mark-script-record-field-1e28"
+          ],
+          "kind": "code",
+          "start": 7720
+        },
+        {
+          "end": 7762,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7746
         },
         {
           "end": 7776,
@@ -151203,12 +151313,28 @@
           "start": 8520
         },
         {
-          "end": 9152,
+          "end": 8912,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 8862
+        },
+        {
+          "end": 8944,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-12-p-reset-script-transition-records-22d0"
+          ],
+          "kind": "code",
+          "start": 8912
+        },
+        {
+          "end": 9152,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 8944
         },
         {
           "end": 9238,
@@ -158432,6 +158558,7 @@
             "decoded branch from other catalog body: [7660]",
             "decoded calls at file offsets [7628, 7678]",
             "decoded incoming branch(es) [7660]",
+            "byte-exact maintained unit entry: com-13-p-mark-script-record-field-1e28",
             "decoded incoming branch from another unit at file+0x1DEC"
           ],
           "file_offset": 7720,
@@ -159001,7 +159128,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [8880]"
+            "decoded calls at file offsets [8880]",
+            "byte-exact maintained unit entry: com-13-p-reset-script-transition-records-22d0"
           ],
           "file_offset": 8912,
           "in_ghidra": true,
@@ -180988,12 +181116,28 @@
           "start": 7304
         },
         {
-          "end": 7762,
+          "end": 7720,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7746,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-13-p-mark-script-record-field-1e28"
+          ],
+          "kind": "code",
+          "start": 7720
+        },
+        {
+          "end": 7762,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7746
         },
         {
           "end": 7776,
@@ -181068,12 +181212,28 @@
           "start": 8520
         },
         {
-          "end": 9152,
+          "end": 8912,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 8862
+        },
+        {
+          "end": 8944,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-13-p-reset-script-transition-records-22d0"
+          ],
+          "kind": "code",
+          "start": 8912
+        },
+        {
+          "end": 9152,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 8944
         },
         {
           "end": 9238,
@@ -188273,6 +188433,7 @@
             "decoded branch from other catalog body: [7660]",
             "decoded calls at file offsets [7628, 7678]",
             "decoded incoming branch(es) [7660]",
+            "byte-exact maintained unit entry: com-14-p-mark-script-record-field-1e28",
             "decoded incoming branch from another unit at file+0x1DEC"
           ],
           "file_offset": 7720,
@@ -188842,7 +189003,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [8880]"
+            "decoded calls at file offsets [8880]",
+            "byte-exact maintained unit entry: com-14-p-reset-script-transition-records-22d0"
           ],
           "file_offset": 8912,
           "in_ghidra": true,
@@ -211353,12 +211515,28 @@
           "start": 7304
         },
         {
-          "end": 7762,
+          "end": 7720,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7746,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-14-p-mark-script-record-field-1e28"
+          ],
+          "kind": "code",
+          "start": 7720
+        },
+        {
+          "end": 7762,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7746
         },
         {
           "end": 7776,
@@ -211433,12 +211611,28 @@
           "start": 8520
         },
         {
-          "end": 9152,
+          "end": 8912,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 8862
+        },
+        {
+          "end": 8944,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-14-p-reset-script-transition-records-22d0"
+          ],
+          "kind": "code",
+          "start": 8912
+        },
+        {
+          "end": 9152,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 8944
         },
         {
           "end": 9238,
@@ -218811,6 +219005,7 @@
             "decoded branch from other catalog body: [7660]",
             "decoded calls at file offsets [7628, 7678]",
             "decoded incoming branch(es) [7660]",
+            "byte-exact maintained unit entry: com-20-p-mark-script-record-field-1e28",
             "decoded incoming branch from another unit at file+0x1DEC"
           ],
           "file_offset": 7720,
@@ -219380,7 +219575,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [8880]"
+            "decoded calls at file offsets [8880]",
+            "byte-exact maintained unit entry: com-20-p-reset-script-transition-records-22d0"
           ],
           "file_offset": 8912,
           "in_ghidra": true,
@@ -242246,12 +242442,28 @@
           "start": 7304
         },
         {
-          "end": 7762,
+          "end": 7720,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7746,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-20-p-mark-script-record-field-1e28"
+          ],
+          "kind": "code",
+          "start": 7720
+        },
+        {
+          "end": 7762,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7746
         },
         {
           "end": 7776,
@@ -242326,12 +242538,28 @@
           "start": 8520
         },
         {
-          "end": 9152,
+          "end": 8912,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 8862
+        },
+        {
+          "end": 8944,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-20-p-reset-script-transition-records-22d0"
+          ],
+          "kind": "code",
+          "start": 8912
+        },
+        {
+          "end": 9152,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 8944
         },
         {
           "end": 9238,
@@ -249772,6 +250000,7 @@
             "decoded branch from other catalog body: [7660]",
             "decoded calls at file offsets [7628, 7678]",
             "decoded incoming branch(es) [7660]",
+            "byte-exact maintained unit entry: com-21-p-mark-script-record-field-1e28",
             "decoded incoming branch from another unit at file+0x1DEC"
           ],
           "file_offset": 7720,
@@ -250341,7 +250570,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [8880]"
+            "decoded calls at file offsets [8880]",
+            "byte-exact maintained unit entry: com-21-p-reset-script-transition-records-22d0"
           ],
           "file_offset": 8912,
           "in_ghidra": true,
@@ -272555,12 +272785,28 @@
           "start": 7304
         },
         {
-          "end": 7762,
+          "end": 7720,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7746,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-21-p-mark-script-record-field-1e28"
+          ],
+          "kind": "code",
+          "start": 7720
+        },
+        {
+          "end": 7762,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7746
         },
         {
           "end": 7776,
@@ -272635,12 +272881,28 @@
           "start": 8520
         },
         {
-          "end": 9152,
+          "end": 8912,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 8862
+        },
+        {
+          "end": 8944,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-21-p-reset-script-transition-records-22d0"
+          ],
+          "kind": "code",
+          "start": 8912
+        },
+        {
+          "end": 9152,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 8944
         },
         {
           "end": 9238,
@@ -279946,6 +280208,7 @@
             "decoded branch from other catalog body: [7660]",
             "decoded calls at file offsets [7628, 7678]",
             "decoded incoming branch(es) [7660]",
+            "byte-exact maintained unit entry: com-22-p-mark-script-record-field-1e28",
             "decoded incoming branch from another unit at file+0x1DEC"
           ],
           "file_offset": 7720,
@@ -280515,7 +280778,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [8880]"
+            "decoded calls at file offsets [8880]",
+            "byte-exact maintained unit entry: com-22-p-reset-script-transition-records-22d0"
           ],
           "file_offset": 8912,
           "in_ghidra": true,
@@ -303121,12 +303385,28 @@
           "start": 7304
         },
         {
-          "end": 7762,
+          "end": 7720,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7746,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-22-p-mark-script-record-field-1e28"
+          ],
+          "kind": "code",
+          "start": 7720
+        },
+        {
+          "end": 7762,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7746
         },
         {
           "end": 7776,
@@ -303201,12 +303481,28 @@
           "start": 8520
         },
         {
-          "end": 9152,
+          "end": 8912,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 8862
+        },
+        {
+          "end": 8944,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-22-p-reset-script-transition-records-22d0"
+          ],
+          "kind": "code",
+          "start": 8912
+        },
+        {
+          "end": 9152,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 8944
         },
         {
           "end": 9238,
@@ -310732,6 +311028,7 @@
             "decoded branch from other catalog body: [8910]",
             "decoded calls at file offsets [8878]",
             "decoded incoming branch(es) [8910]",
+            "byte-exact maintained unit entry: com-23-p-mark-script-record-field-22dc",
             "decoded incoming branch from another unit at file+0x22CE"
           ],
           "file_offset": 8924,
@@ -317364,7 +317661,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-23-p-play-scene-action-four-962c"
           ],
           "file_offset": 38444,
           "in_ghidra": true,
@@ -317380,7 +317677,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-23-p-play-scene-action-five-9686"
           ],
           "file_offset": 38534,
           "in_ghidra": true,
@@ -317579,7 +317876,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-23-p-wait-scene-action-seven-a022"
           ],
           "file_offset": 40994,
           "in_ghidra": true,
@@ -330447,12 +330744,28 @@
           "start": 8094
         },
         {
-          "end": 8994,
+          "end": 8924,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 8120
+        },
+        {
+          "end": 8950,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-23-p-mark-script-record-field-22dc"
+          ],
+          "kind": "code",
+          "start": 8924
+        },
+        {
+          "end": 8994,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 8950
         },
         {
           "end": 9042,
@@ -332873,12 +333186,20 @@
           "start": 38062
         },
         {
-          "end": 38712,
+          "end": 38534,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-23-p-play-scene-action-four-962c"
           ],
           "kind": "code",
           "start": 38444
+        },
+        {
+          "end": 38712,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-23-p-play-scene-action-five-9686"
+          ],
+          "kind": "code",
+          "start": 38534
         },
         {
           "end": 38724,
@@ -333015,7 +333336,7 @@
         {
           "end": 41058,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-23-p-wait-scene-action-seven-a022"
           ],
           "kind": "code",
           "start": 40994
@@ -337086,6 +337407,7 @@
             "decoded branch from other catalog body: [8910]",
             "decoded calls at file offsets [8878]",
             "decoded incoming branch(es) [8910]",
+            "byte-exact maintained unit entry: com-24-p-mark-script-record-field-22dc",
             "decoded incoming branch from another unit at file+0x22CE"
           ],
           "file_offset": 8924,
@@ -343718,7 +344040,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-24-p-play-scene-action-four-962c"
           ],
           "file_offset": 38444,
           "in_ghidra": true,
@@ -343734,7 +344056,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-24-p-play-scene-action-five-9686"
           ],
           "file_offset": 38534,
           "in_ghidra": true,
@@ -343933,7 +344255,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-24-p-wait-scene-action-seven-a022"
           ],
           "file_offset": 40994,
           "in_ghidra": true,
@@ -356801,12 +357123,28 @@
           "start": 8094
         },
         {
-          "end": 8994,
+          "end": 8924,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 8120
+        },
+        {
+          "end": 8950,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-24-p-mark-script-record-field-22dc"
+          ],
+          "kind": "code",
+          "start": 8924
+        },
+        {
+          "end": 8994,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 8950
         },
         {
           "end": 9042,
@@ -359227,12 +359565,20 @@
           "start": 38062
         },
         {
-          "end": 38712,
+          "end": 38534,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-24-p-play-scene-action-four-962c"
           ],
           "kind": "code",
           "start": 38444
+        },
+        {
+          "end": 38712,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-24-p-play-scene-action-five-9686"
+          ],
+          "kind": "code",
+          "start": 38534
         },
         {
           "end": 38724,
@@ -359369,7 +359715,7 @@
         {
           "end": 41058,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-24-p-wait-scene-action-seven-a022"
           ],
           "kind": "code",
           "start": 40994
@@ -363310,6 +363656,7 @@
             "decoded branch from other catalog body: [7660]",
             "decoded calls at file offsets [7628, 7678]",
             "decoded incoming branch(es) [7660]",
+            "byte-exact maintained unit entry: com-30-p-mark-script-record-field-1e28",
             "decoded incoming branch from another unit at file+0x1DEC"
           ],
           "file_offset": 7720,
@@ -363879,7 +364226,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [8880]"
+            "decoded calls at file offsets [8880]",
+            "byte-exact maintained unit entry: com-30-p-reset-script-transition-records-22d0"
           ],
           "file_offset": 8912,
           "in_ghidra": true,
@@ -386797,12 +387145,28 @@
           "start": 7304
         },
         {
-          "end": 7762,
+          "end": 7720,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7746,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-30-p-mark-script-record-field-1e28"
+          ],
+          "kind": "code",
+          "start": 7720
+        },
+        {
+          "end": 7762,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7746
         },
         {
           "end": 7776,
@@ -386877,12 +387241,28 @@
           "start": 8520
         },
         {
-          "end": 9152,
+          "end": 8912,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 8862
+        },
+        {
+          "end": 8944,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-30-p-reset-script-transition-records-22d0"
+          ],
+          "kind": "code",
+          "start": 8912
+        },
+        {
+          "end": 9152,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 8944
         },
         {
           "end": 9238,
@@ -394274,6 +394654,7 @@
             "decoded branch from other catalog body: [7660]",
             "decoded calls at file offsets [7628, 7678]",
             "decoded incoming branch(es) [7660]",
+            "byte-exact maintained unit entry: com-31-p-mark-script-record-field-1e28",
             "decoded incoming branch from another unit at file+0x1DEC"
           ],
           "file_offset": 7720,
@@ -394843,7 +395224,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [8880]"
+            "decoded calls at file offsets [8880]",
+            "byte-exact maintained unit entry: com-31-p-reset-script-transition-records-22d0"
           ],
           "file_offset": 8912,
           "in_ghidra": true,
@@ -417085,12 +417467,28 @@
           "start": 7304
         },
         {
-          "end": 7762,
+          "end": 7720,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7746,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-31-p-mark-script-record-field-1e28"
+          ],
+          "kind": "code",
+          "start": 7720
+        },
+        {
+          "end": 7762,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7746
         },
         {
           "end": 7776,
@@ -417165,12 +417563,28 @@
           "start": 8520
         },
         {
-          "end": 9152,
+          "end": 8912,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 8862
+        },
+        {
+          "end": 8944,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-31-p-reset-script-transition-records-22d0"
+          ],
+          "kind": "code",
+          "start": 8912
+        },
+        {
+          "end": 9152,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 8944
         },
         {
           "end": 9238,
@@ -424464,6 +424878,7 @@
             "decoded branch from other catalog body: [7660]",
             "decoded calls at file offsets [7628, 7678]",
             "decoded incoming branch(es) [7660]",
+            "byte-exact maintained unit entry: com-32-p-mark-script-record-field-1e28",
             "decoded incoming branch from another unit at file+0x1DEC"
           ],
           "file_offset": 7720,
@@ -425033,7 +425448,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [8880]"
+            "decoded calls at file offsets [8880]",
+            "byte-exact maintained unit entry: com-32-p-reset-script-transition-records-22d0"
           ],
           "file_offset": 8912,
           "in_ghidra": true,
@@ -448053,12 +448469,28 @@
           "start": 7304
         },
         {
-          "end": 7762,
+          "end": 7720,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7746,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-32-p-mark-script-record-field-1e28"
+          ],
+          "kind": "code",
+          "start": 7720
+        },
+        {
+          "end": 7762,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7746
         },
         {
           "end": 7776,
@@ -448133,12 +448565,28 @@
           "start": 8520
         },
         {
-          "end": 9152,
+          "end": 8912,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 8862
+        },
+        {
+          "end": 8944,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-32-p-reset-script-transition-records-22d0"
+          ],
+          "kind": "code",
+          "start": 8912
+        },
+        {
+          "end": 9152,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 8944
         },
         {
           "end": 9238,
@@ -455575,6 +456023,7 @@
             "decoded branch from other catalog body: [7660]",
             "decoded calls at file offsets [7628, 7678]",
             "decoded incoming branch(es) [7660]",
+            "byte-exact maintained unit entry: com-33-p-mark-script-record-field-1e28",
             "decoded incoming branch from another unit at file+0x1DEC"
           ],
           "file_offset": 7720,
@@ -456144,7 +456593,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [8880]"
+            "decoded calls at file offsets [8880]",
+            "byte-exact maintained unit entry: com-33-p-reset-script-transition-records-22d0"
           ],
           "file_offset": 8912,
           "in_ghidra": true,
@@ -478459,12 +478909,28 @@
           "start": 7304
         },
         {
-          "end": 7762,
+          "end": 7720,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7746,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-33-p-mark-script-record-field-1e28"
+          ],
+          "kind": "code",
+          "start": 7720
+        },
+        {
+          "end": 7762,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7746
         },
         {
           "end": 7776,
@@ -478539,12 +479005,28 @@
           "start": 8520
         },
         {
-          "end": 9152,
+          "end": 8912,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 8862
+        },
+        {
+          "end": 8944,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-33-p-reset-script-transition-records-22d0"
+          ],
+          "kind": "code",
+          "start": 8912
+        },
+        {
+          "end": 9152,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 8944
         },
         {
           "end": 9238,
@@ -485804,6 +486286,7 @@
             "decoded branch from other catalog body: [7660]",
             "decoded calls at file offsets [7628, 7678]",
             "decoded incoming branch(es) [7660]",
+            "byte-exact maintained unit entry: com-34-p-mark-script-record-field-1e28",
             "decoded incoming branch from another unit at file+0x1DEC"
           ],
           "file_offset": 7720,
@@ -486373,7 +486856,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [8880]"
+            "decoded calls at file offsets [8880]",
+            "byte-exact maintained unit entry: com-34-p-reset-script-transition-records-22d0"
           ],
           "file_offset": 8912,
           "in_ghidra": true,
@@ -508962,12 +509446,28 @@
           "start": 7304
         },
         {
-          "end": 7762,
+          "end": 7720,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7746,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-34-p-mark-script-record-field-1e28"
+          ],
+          "kind": "code",
+          "start": 7720
+        },
+        {
+          "end": 7762,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7746
         },
         {
           "end": 7776,
@@ -509042,12 +509542,28 @@
           "start": 8520
         },
         {
-          "end": 9152,
+          "end": 8912,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 8862
+        },
+        {
+          "end": 8944,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-34-p-reset-script-transition-records-22d0"
+          ],
+          "kind": "code",
+          "start": 8912
+        },
+        {
+          "end": 9152,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 8944
         },
         {
           "end": 9238,
@@ -516629,6 +517145,7 @@
             "decoded branch from other catalog body: [7660]",
             "decoded calls at file offsets [7628, 7678]",
             "decoded incoming branch(es) [7660]",
+            "byte-exact maintained unit entry: com-35-p-mark-script-record-field-1e28",
             "decoded incoming branch from another unit at file+0x1DEC"
           ],
           "file_offset": 7720,
@@ -517198,7 +517715,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [8880]"
+            "decoded calls at file offsets [8880]",
+            "byte-exact maintained unit entry: com-35-p-reset-script-transition-records-22d0"
           ],
           "file_offset": 8912,
           "in_ghidra": true,
@@ -539716,12 +540234,28 @@
           "start": 7304
         },
         {
-          "end": 7762,
+          "end": 7720,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7746,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-35-p-mark-script-record-field-1e28"
+          ],
+          "kind": "code",
+          "start": 7720
+        },
+        {
+          "end": 7762,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7746
         },
         {
           "end": 7776,
@@ -539796,12 +540330,28 @@
           "start": 8520
         },
         {
-          "end": 9152,
+          "end": 8912,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 8862
+        },
+        {
+          "end": 8944,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-35-p-reset-script-transition-records-22d0"
+          ],
+          "kind": "code",
+          "start": 8912
+        },
+        {
+          "end": 9152,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 8944
         },
         {
           "end": 9238,
@@ -547174,6 +547724,7 @@
             "decoded branch from other catalog body: [7660]",
             "decoded calls at file offsets [7628, 7678]",
             "decoded incoming branch(es) [7660]",
+            "byte-exact maintained unit entry: com-40-p-mark-script-record-field-1e28",
             "decoded incoming branch from another unit at file+0x1DEC"
           ],
           "file_offset": 7720,
@@ -547743,7 +548294,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [8880]"
+            "decoded calls at file offsets [8880]",
+            "byte-exact maintained unit entry: com-40-p-reset-script-transition-records-22d0"
           ],
           "file_offset": 8912,
           "in_ghidra": true,
@@ -570144,12 +570696,28 @@
           "start": 7304
         },
         {
-          "end": 7762,
+          "end": 7720,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7746,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-40-p-mark-script-record-field-1e28"
+          ],
+          "kind": "code",
+          "start": 7720
+        },
+        {
+          "end": 7762,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7746
         },
         {
           "end": 7776,
@@ -570224,12 +570792,28 @@
           "start": 8520
         },
         {
-          "end": 9152,
+          "end": 8912,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 8862
+        },
+        {
+          "end": 8944,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-40-p-reset-script-transition-records-22d0"
+          ],
+          "kind": "code",
+          "start": 8912
+        },
+        {
+          "end": 9152,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 8944
         },
         {
           "end": 9238,
@@ -577527,6 +578111,7 @@
             "decoded branch from other catalog body: [7660]",
             "decoded calls at file offsets [7628, 7678]",
             "decoded incoming branch(es) [7660]",
+            "byte-exact maintained unit entry: com-41-p-mark-script-record-field-1e28",
             "decoded incoming branch from another unit at file+0x1DEC"
           ],
           "file_offset": 7720,
@@ -578096,7 +578681,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [8880]"
+            "decoded calls at file offsets [8880]",
+            "byte-exact maintained unit entry: com-41-p-reset-script-transition-records-22d0"
           ],
           "file_offset": 8912,
           "in_ghidra": true,
@@ -600414,12 +601000,28 @@
           "start": 7304
         },
         {
-          "end": 7762,
+          "end": 7720,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7746,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-41-p-mark-script-record-field-1e28"
+          ],
+          "kind": "code",
+          "start": 7720
+        },
+        {
+          "end": 7762,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7746
         },
         {
           "end": 7776,
@@ -600494,12 +601096,28 @@
           "start": 8520
         },
         {
-          "end": 9152,
+          "end": 8912,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 8862
+        },
+        {
+          "end": 8944,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-41-p-reset-script-transition-records-22d0"
+          ],
+          "kind": "code",
+          "start": 8912
+        },
+        {
+          "end": 9152,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 8944
         },
         {
           "end": 9238,
@@ -682835,6 +683453,7 @@
             "decoded branch from other catalog body: [7660]",
             "decoded calls at file offsets [7628, 7678]",
             "decoded incoming branch(es) [7660]",
+            "byte-exact maintained unit entry: com-50-p-mark-script-record-field-1e28",
             "decoded incoming branch from another unit at file+0x1DEC"
           ],
           "file_offset": 7720,
@@ -683404,7 +684023,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [8880]"
+            "decoded calls at file offsets [8880]",
+            "byte-exact maintained unit entry: com-50-p-reset-script-transition-records-22d0"
           ],
           "file_offset": 8912,
           "in_ghidra": true,
@@ -705761,12 +706381,28 @@
           "start": 7304
         },
         {
-          "end": 7762,
+          "end": 7720,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7746,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-50-p-mark-script-record-field-1e28"
+          ],
+          "kind": "code",
+          "start": 7720
+        },
+        {
+          "end": 7762,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7746
         },
         {
           "end": 7776,
@@ -705841,12 +706477,28 @@
           "start": 8520
         },
         {
-          "end": 9152,
+          "end": 8912,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 8862
+        },
+        {
+          "end": 8944,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-50-p-reset-script-transition-records-22d0"
+          ],
+          "kind": "code",
+          "start": 8912
+        },
+        {
+          "end": 9152,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 8944
         },
         {
           "end": 9238,
@@ -713165,6 +713817,7 @@
             "decoded branch from other catalog body: [7660]",
             "decoded calls at file offsets [7628, 7678]",
             "decoded incoming branch(es) [7660]",
+            "byte-exact maintained unit entry: com-51-p-mark-script-record-field-1e28",
             "decoded incoming branch from another unit at file+0x1DEC"
           ],
           "file_offset": 7720,
@@ -713734,7 +714387,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [8880]"
+            "decoded calls at file offsets [8880]",
+            "byte-exact maintained unit entry: com-51-p-reset-script-transition-records-22d0"
           ],
           "file_offset": 8912,
           "in_ghidra": true,
@@ -736022,12 +736676,28 @@
           "start": 7304
         },
         {
-          "end": 7762,
+          "end": 7720,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7746,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-51-p-mark-script-record-field-1e28"
+          ],
+          "kind": "code",
+          "start": 7720
+        },
+        {
+          "end": 7762,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7746
         },
         {
           "end": 7776,
@@ -736102,12 +736772,28 @@
           "start": 8520
         },
         {
-          "end": 9152,
+          "end": 8912,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 8862
+        },
+        {
+          "end": 8944,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-51-p-reset-script-transition-records-22d0"
+          ],
+          "kind": "code",
+          "start": 8912
+        },
+        {
+          "end": 9152,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 8944
         },
         {
           "end": 9238,
@@ -743383,6 +744069,7 @@
             "decoded branch from other catalog body: [7660]",
             "decoded calls at file offsets [7628, 7678]",
             "decoded incoming branch(es) [7660]",
+            "byte-exact maintained unit entry: com-52-p-mark-script-record-field-1e28",
             "decoded incoming branch from another unit at file+0x1DEC"
           ],
           "file_offset": 7720,
@@ -743952,7 +744639,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [8880]"
+            "decoded calls at file offsets [8880]",
+            "byte-exact maintained unit entry: com-52-p-reset-script-transition-records-22d0"
           ],
           "file_offset": 8912,
           "in_ghidra": true,
@@ -765945,12 +766633,28 @@
           "start": 7304
         },
         {
-          "end": 7762,
+          "end": 7720,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7746,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-52-p-mark-script-record-field-1e28"
+          ],
+          "kind": "code",
+          "start": 7720
+        },
+        {
+          "end": 7762,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7746
         },
         {
           "end": 7776,
@@ -766025,12 +766729,28 @@
           "start": 8520
         },
         {
-          "end": 9152,
+          "end": 8912,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 8862
+        },
+        {
+          "end": 8944,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-52-p-reset-script-transition-records-22d0"
+          ],
+          "kind": "code",
+          "start": 8912
+        },
+        {
+          "end": 9152,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 8944
         },
         {
           "end": 9238,
@@ -821628,6 +822348,7 @@
             "decoded branch from other catalog body: [7660]",
             "decoded calls at file offsets [7628, 7678]",
             "decoded incoming branch(es) [7660]",
+            "byte-exact maintained unit entry: com-60-p-mark-script-record-field-1e28",
             "decoded incoming branch from another unit at file+0x1DEC"
           ],
           "file_offset": 7720,
@@ -822197,7 +822918,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [8880]"
+            "decoded calls at file offsets [8880]",
+            "byte-exact maintained unit entry: com-60-p-reset-script-transition-records-22d0"
           ],
           "file_offset": 8912,
           "in_ghidra": true,
@@ -844190,12 +844912,28 @@
           "start": 7304
         },
         {
-          "end": 7762,
+          "end": 7720,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7746,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-60-p-mark-script-record-field-1e28"
+          ],
+          "kind": "code",
+          "start": 7720
+        },
+        {
+          "end": 7762,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7746
         },
         {
           "end": 7776,
@@ -844270,12 +845008,28 @@
           "start": 8520
         },
         {
-          "end": 9152,
+          "end": 8912,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 8862
+        },
+        {
+          "end": 8944,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-60-p-reset-script-transition-records-22d0"
+          ],
+          "kind": "code",
+          "start": 8912
+        },
+        {
+          "end": 9152,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 8944
         },
         {
           "end": 9238,
@@ -851499,6 +852253,7 @@
             "decoded branch from other catalog body: [7660]",
             "decoded calls at file offsets [7628, 7678]",
             "decoded incoming branch(es) [7660]",
+            "byte-exact maintained unit entry: com-61-p-mark-script-record-field-1e28",
             "decoded incoming branch from another unit at file+0x1DEC"
           ],
           "file_offset": 7720,
@@ -852068,7 +852823,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [8880]"
+            "decoded calls at file offsets [8880]",
+            "byte-exact maintained unit entry: com-61-p-reset-script-transition-records-22d0"
           ],
           "file_offset": 8912,
           "in_ghidra": true,
@@ -874775,12 +875531,28 @@
           "start": 7304
         },
         {
-          "end": 7762,
+          "end": 7720,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7746,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-61-p-mark-script-record-field-1e28"
+          ],
+          "kind": "code",
+          "start": 7720
+        },
+        {
+          "end": 7762,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7746
         },
         {
           "end": 7776,
@@ -874855,12 +875627,28 @@
           "start": 8520
         },
         {
-          "end": 9152,
+          "end": 8912,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 8862
+        },
+        {
+          "end": 8944,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-61-p-reset-script-transition-records-22d0"
+          ],
+          "kind": "code",
+          "start": 8912
+        },
+        {
+          "end": 9152,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 8944
         },
         {
           "end": 9238,
@@ -882230,6 +883018,7 @@
             "decoded branch from other catalog body: [7660]",
             "decoded calls at file offsets [7628, 7678]",
             "decoded incoming branch(es) [7660]",
+            "byte-exact maintained unit entry: com-62-p-mark-script-record-field-1e28",
             "decoded incoming branch from another unit at file+0x1DEC"
           ],
           "file_offset": 7720,
@@ -882799,7 +883588,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [8880]"
+            "decoded calls at file offsets [8880]",
+            "byte-exact maintained unit entry: com-62-p-reset-script-transition-records-22d0"
           ],
           "file_offset": 8912,
           "in_ghidra": true,
@@ -905011,12 +905801,28 @@
           "start": 7304
         },
         {
-          "end": 7762,
+          "end": 7720,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7746,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-62-p-mark-script-record-field-1e28"
+          ],
+          "kind": "code",
+          "start": 7720
+        },
+        {
+          "end": 7762,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7746
         },
         {
           "end": 7776,
@@ -905091,12 +905897,28 @@
           "start": 8520
         },
         {
-          "end": 9152,
+          "end": 8912,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 8862
+        },
+        {
+          "end": 8944,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-62-p-reset-script-transition-records-22d0"
+          ],
+          "kind": "code",
+          "start": 8912
+        },
+        {
+          "end": 9152,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 8944
         },
         {
           "end": 9238,
@@ -912356,6 +913178,7 @@
             "decoded branch from other catalog body: [7660]",
             "decoded calls at file offsets [7628, 7678]",
             "decoded incoming branch(es) [7660]",
+            "byte-exact maintained unit entry: com-63-p-mark-script-record-field-1e28",
             "decoded incoming branch from another unit at file+0x1DEC"
           ],
           "file_offset": 7720,
@@ -912925,7 +913748,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [8880]"
+            "decoded calls at file offsets [8880]",
+            "byte-exact maintained unit entry: com-63-p-reset-script-transition-records-22d0"
           ],
           "file_offset": 8912,
           "in_ghidra": true,
@@ -935137,12 +935961,28 @@
           "start": 7304
         },
         {
-          "end": 7762,
+          "end": 7720,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7746,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-63-p-mark-script-record-field-1e28"
+          ],
+          "kind": "code",
+          "start": 7720
+        },
+        {
+          "end": 7762,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7746
         },
         {
           "end": 7776,
@@ -935217,12 +936057,28 @@
           "start": 8520
         },
         {
-          "end": 9152,
+          "end": 8912,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 8862
+        },
+        {
+          "end": 8944,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-63-p-reset-script-transition-records-22d0"
+          ],
+          "kind": "code",
+          "start": 8912
+        },
+        {
+          "end": 9152,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 8944
         },
         {
           "end": 9238,
@@ -942482,6 +943338,7 @@
             "decoded branch from other catalog body: [7660]",
             "decoded calls at file offsets [7628, 7678]",
             "decoded incoming branch(es) [7660]",
+            "byte-exact maintained unit entry: com-64-p-mark-script-record-field-1e28",
             "decoded incoming branch from another unit at file+0x1DEC"
           ],
           "file_offset": 7720,
@@ -943051,7 +943908,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [8880]"
+            "decoded calls at file offsets [8880]",
+            "byte-exact maintained unit entry: com-64-p-reset-script-transition-records-22d0"
           ],
           "file_offset": 8912,
           "in_ghidra": true,
@@ -965044,12 +965902,28 @@
           "start": 7304
         },
         {
-          "end": 7762,
+          "end": 7720,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7746,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-64-p-mark-script-record-field-1e28"
+          ],
+          "kind": "code",
+          "start": 7720
+        },
+        {
+          "end": 7762,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7746
         },
         {
           "end": 7776,
@@ -965124,12 +965998,28 @@
           "start": 8520
         },
         {
-          "end": 9152,
+          "end": 8912,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 8862
+        },
+        {
+          "end": 8944,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-64-p-reset-script-transition-records-22d0"
+          ],
+          "kind": "code",
+          "start": 8912
+        },
+        {
+          "end": 9152,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 8944
         },
         {
           "end": 9238,
@@ -972353,6 +973243,7 @@
             "decoded branch from other catalog body: [7660]",
             "decoded calls at file offsets [7628, 7678]",
             "decoded incoming branch(es) [7660]",
+            "byte-exact maintained unit entry: com-65-p-mark-script-record-field-1e28",
             "decoded incoming branch from another unit at file+0x1DEC"
           ],
           "file_offset": 7720,
@@ -972922,7 +973813,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [8880]"
+            "decoded calls at file offsets [8880]",
+            "byte-exact maintained unit entry: com-65-p-reset-script-transition-records-22d0"
           ],
           "file_offset": 8912,
           "in_ghidra": true,
@@ -995177,12 +996069,28 @@
           "start": 7304
         },
         {
-          "end": 7762,
+          "end": 7720,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7746,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-65-p-mark-script-record-field-1e28"
+          ],
+          "kind": "code",
+          "start": 7720
+        },
+        {
+          "end": 7762,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7746
         },
         {
           "end": 7776,
@@ -995257,12 +996165,28 @@
           "start": 8520
         },
         {
-          "end": 9152,
+          "end": 8912,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 8862
+        },
+        {
+          "end": 8944,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-65-p-reset-script-transition-records-22d0"
+          ],
+          "kind": "code",
+          "start": 8912
+        },
+        {
+          "end": 9152,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 8944
         },
         {
           "end": 9238,
@@ -1002528,6 +1003452,7 @@
             "decoded branch from other catalog body: [7660]",
             "decoded calls at file offsets [7628, 7678]",
             "decoded incoming branch(es) [7660]",
+            "byte-exact maintained unit entry: com-66-p-mark-script-record-field-1e28",
             "decoded incoming branch from another unit at file+0x1DEC"
           ],
           "file_offset": 7720,
@@ -1003097,7 +1004022,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [8880]"
+            "decoded calls at file offsets [8880]",
+            "byte-exact maintained unit entry: com-66-p-reset-script-transition-records-22d0"
           ],
           "file_offset": 8912,
           "in_ghidra": true,
@@ -1025391,12 +1026317,28 @@
           "start": 7304
         },
         {
-          "end": 7762,
+          "end": 7720,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7746,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-66-p-mark-script-record-field-1e28"
+          ],
+          "kind": "code",
+          "start": 7720
+        },
+        {
+          "end": 7762,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7746
         },
         {
           "end": 7776,
@@ -1025471,12 +1026413,28 @@
           "start": 8520
         },
         {
-          "end": 9152,
+          "end": 8912,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 8862
+        },
+        {
+          "end": 8944,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-66-p-reset-script-transition-records-22d0"
+          ],
+          "kind": "code",
+          "start": 8912
+        },
+        {
+          "end": 9152,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 8944
         },
         {
           "end": 9238,
@@ -1032750,6 +1033708,7 @@
             "decoded branch from other catalog body: [7660]",
             "decoded calls at file offsets [7628, 7678]",
             "decoded incoming branch(es) [7660]",
+            "byte-exact maintained unit entry: com-67-p-mark-script-record-field-1e28",
             "decoded incoming branch from another unit at file+0x1DEC"
           ],
           "file_offset": 7720,
@@ -1033319,7 +1034278,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [8880]"
+            "decoded calls at file offsets [8880]",
+            "byte-exact maintained unit entry: com-67-p-reset-script-transition-records-22d0"
           ],
           "file_offset": 8912,
           "in_ghidra": true,
@@ -1055584,12 +1056544,28 @@
           "start": 7304
         },
         {
-          "end": 7762,
+          "end": 7720,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7746,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-67-p-mark-script-record-field-1e28"
+          ],
+          "kind": "code",
+          "start": 7720
+        },
+        {
+          "end": 7762,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7746
         },
         {
           "end": 7776,
@@ -1055664,12 +1056640,28 @@
           "start": 8520
         },
         {
-          "end": 9152,
+          "end": 8912,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 8862
+        },
+        {
+          "end": 8944,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-67-p-reset-script-transition-records-22d0"
+          ],
+          "kind": "code",
+          "start": 8912
+        },
+        {
+          "end": 9152,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 8944
         },
         {
           "end": 9238,
@@ -1062962,6 +1063954,7 @@
             "decoded branch from other catalog body: [7746]",
             "decoded calls at file offsets [7714, 7764]",
             "decoded incoming branch(es) [7746]",
+            "byte-exact maintained unit entry: com-68-p-mark-script-record-field-1e7e",
             "decoded incoming branch from another unit at file+0x1E42"
           ],
           "file_offset": 7806,
@@ -1067366,7 +1068359,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [17270, 35438, 37430]"
+            "decoded calls at file offsets [17270, 35438, 37430]",
+            "byte-exact maintained unit entry: com-68-p-com-68-selected-record-index-67d8-67d8"
           ],
           "file_offset": 26584,
           "in_ghidra": true,
@@ -1070357,6 +1071351,7 @@
             "decoded branch from other catalog body: [42998, 43002]",
             "decoded calls at file offsets [31302]",
             "decoded incoming branch(es) [42998, 43002]",
+            "byte-exact maintained unit entry: com-68-p-com-68-normalize-record-5e-a724-a724",
             "decoded incoming branch from another unit at file+0xA7F6",
             "decoded incoming branch from another unit at file+0xA7FA"
           ],
@@ -1070375,7 +1071370,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [18286, 18306, 29618]"
+            "decoded calls at file offsets [18286, 18306, 29618]",
+            "byte-exact maintained unit entry: com-68-p-com-68-normalize-record-5f-a72e-a72e"
           ],
           "file_offset": 42798,
           "in_ghidra": true,
@@ -1086871,12 +1087867,28 @@
           "start": 7390
         },
         {
-          "end": 7848,
+          "end": 7806,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7416
+        },
+        {
+          "end": 7832,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-68-p-mark-script-record-field-1e7e"
+          ],
+          "kind": "code",
+          "start": 7806
+        },
+        {
+          "end": 7848,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7832
         },
         {
           "end": 7862,
@@ -1088433,12 +1089445,28 @@
           "start": 26424
         },
         {
-          "end": 26612,
+          "end": 26584,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 26512
+        },
+        {
+          "end": 26596,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-68-p-com-68-selected-record-index-67d8-67d8"
+          ],
+          "kind": "code",
+          "start": 26584
+        },
+        {
+          "end": 26612,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 26596
         },
         {
           "end": 26618,
@@ -1089799,12 +1090827,36 @@
           "start": 42768
         },
         {
-          "end": 42818,
+          "end": 42788,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 42778
+        },
+        {
+          "end": 42798,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-68-p-com-68-normalize-record-5e-a724-a724"
+          ],
+          "kind": "code",
+          "start": 42788
+        },
+        {
+          "end": 42808,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-68-p-com-68-normalize-record-5f-a72e-a72e"
+          ],
+          "kind": "code",
+          "start": 42798
+        },
+        {
+          "end": 42818,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 42808
         },
         {
           "end": 42828,
@@ -1094370,6 +1095422,7 @@
             "decoded branch from other catalog body: [7660]",
             "decoded calls at file offsets [7628, 7678]",
             "decoded incoming branch(es) [7660]",
+            "byte-exact maintained unit entry: com-70-p-mark-script-record-field-1e28",
             "decoded incoming branch from another unit at file+0x1DEC"
           ],
           "file_offset": 7720,
@@ -1094939,7 +1095992,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [8880]"
+            "decoded calls at file offsets [8880]",
+            "byte-exact maintained unit entry: com-70-p-reset-script-transition-records-22d0"
           ],
           "file_offset": 8912,
           "in_ghidra": true,
@@ -1117413,12 +1118467,28 @@
           "start": 7304
         },
         {
-          "end": 7762,
+          "end": 7720,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7746,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-70-p-mark-script-record-field-1e28"
+          ],
+          "kind": "code",
+          "start": 7720
+        },
+        {
+          "end": 7762,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7746
         },
         {
           "end": 7776,
@@ -1117493,12 +1118563,28 @@
           "start": 8520
         },
         {
-          "end": 9152,
+          "end": 8912,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 8862
+        },
+        {
+          "end": 8944,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-70-p-reset-script-transition-records-22d0"
+          ],
+          "kind": "code",
+          "start": 8912
+        },
+        {
+          "end": 9152,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 8944
         },
         {
           "end": 9238,
@@ -1124865,6 +1125951,7 @@
             "decoded branch from other catalog body: [7660]",
             "decoded calls at file offsets [7628, 7678]",
             "decoded incoming branch(es) [7660]",
+            "byte-exact maintained unit entry: com-71-p-mark-script-record-field-1e28",
             "decoded incoming branch from another unit at file+0x1DEC"
           ],
           "file_offset": 7720,
@@ -1125434,7 +1126521,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [8880]"
+            "decoded calls at file offsets [8880]",
+            "byte-exact maintained unit entry: com-71-p-reset-script-transition-records-22d0"
           ],
           "file_offset": 8912,
           "in_ghidra": true,
@@ -1147540,12 +1148628,28 @@
           "start": 7304
         },
         {
-          "end": 7762,
+          "end": 7720,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7746,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-71-p-mark-script-record-field-1e28"
+          ],
+          "kind": "code",
+          "start": 7720
+        },
+        {
+          "end": 7762,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7746
         },
         {
           "end": 7776,
@@ -1147620,12 +1148724,28 @@
           "start": 8520
         },
         {
-          "end": 9152,
+          "end": 8912,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 8862
+        },
+        {
+          "end": 8944,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-71-p-reset-script-transition-records-22d0"
+          ],
+          "kind": "code",
+          "start": 8912
+        },
+        {
+          "end": 9152,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 8944
         },
         {
           "end": 9238,
@@ -1154880,6 +1156000,7 @@
             "decoded branch from other catalog body: [7660]",
             "decoded calls at file offsets [7628, 7678]",
             "decoded incoming branch(es) [7660]",
+            "byte-exact maintained unit entry: com-72-p-mark-script-record-field-1e28",
             "decoded incoming branch from another unit at file+0x1DEC"
           ],
           "file_offset": 7720,
@@ -1155449,7 +1156570,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [8880]"
+            "decoded calls at file offsets [8880]",
+            "byte-exact maintained unit entry: com-72-p-reset-script-transition-records-22d0"
           ],
           "file_offset": 8912,
           "in_ghidra": true,
@@ -1177891,12 +1179013,28 @@
           "start": 7304
         },
         {
-          "end": 7762,
+          "end": 7720,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7746,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-72-p-mark-script-record-field-1e28"
+          ],
+          "kind": "code",
+          "start": 7720
+        },
+        {
+          "end": 7762,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7746
         },
         {
           "end": 7776,
@@ -1177971,12 +1179109,28 @@
           "start": 8520
         },
         {
-          "end": 9152,
+          "end": 8912,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 8862
+        },
+        {
+          "end": 8944,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-72-p-reset-script-transition-records-22d0"
+          ],
+          "kind": "code",
+          "start": 8912
+        },
+        {
+          "end": 9152,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 8944
         },
         {
           "end": 9238,
@@ -1185352,6 +1186506,7 @@
             "decoded branch from other catalog body: [7660]",
             "decoded calls at file offsets [7628, 7678]",
             "decoded incoming branch(es) [7660]",
+            "byte-exact maintained unit entry: com-73-p-mark-script-record-field-1e28",
             "decoded incoming branch from another unit at file+0x1DEC"
           ],
           "file_offset": 7720,
@@ -1185921,7 +1187076,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [8880]"
+            "decoded calls at file offsets [8880]",
+            "byte-exact maintained unit entry: com-73-p-reset-script-transition-records-22d0"
           ],
           "file_offset": 8912,
           "in_ghidra": true,
@@ -1208168,12 +1209324,28 @@
           "start": 7304
         },
         {
-          "end": 7762,
+          "end": 7720,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 7330
+        },
+        {
+          "end": 7746,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-73-p-mark-script-record-field-1e28"
+          ],
+          "kind": "code",
+          "start": 7720
+        },
+        {
+          "end": 7762,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 7746
         },
         {
           "end": 7776,
@@ -1208248,12 +1209420,28 @@
           "start": 8520
         },
         {
-          "end": 9152,
+          "end": 8912,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 8862
+        },
+        {
+          "end": 8944,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-73-p-reset-script-transition-records-22d0"
+          ],
+          "kind": "code",
+          "start": 8912
+        },
+        {
+          "end": 9152,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 8944
         },
         {
           "end": 9238,
@@ -1238422,11 +1239610,11 @@
     "reference/code_map_bios_vectors.json": "dfecd2974a2caa15a1291d6061590194312ef43a5c57fc1ebd5ff859827644d8",
     "reference/code_map_trace_evidence.json": "6f615fa1b46317bf3d5139e008e73598d813b4b5acee5eb9857509613beb9f3b",
     "reference/code_map_vendor_evidence.json": "8dc757288c41b032457e2d7a5fa2fc1c5a74b306806c2fb2db4a35bf8187e7dc",
-    "reference/function_census.json": "39a1576652a986befeea4487c3673333b7a142050052bcc95209f83518929922",
+    "reference/function_census.json": "56499393c62f7095309fdfc01f616860a6adab1e26739376600af1ee970735a2",
     "reference/ghidra_function_discovery.json": "cf7275b3567355eae48515b6d560dc1920b045f451ab7a18034df59bddb1e169",
     "reference/ghidra_vendor_comparison.json": "f4245086831ab8e71c96307fda17aef62193105fa0042f96960759ba1ce4cb38",
     "reference/inventory.json": "720dd688f9d5846527bd2c9d2cb06028ee283ab692c65792e48c061d10cfc9ca",
-    "reference/manifest.json": "65186b04c758d1b580c1ee03daee89e0084ec5a9a37423a2865262aebe7e849a",
+    "reference/manifest.json": "b52b5c37922c0a3867991899976ed35e272c5c98d58e5bb4e6be1870a521c6f5",
     "reference/static-checkpoints/function-census-reconciliation-2026-12-01/audit.json": "21f55a17e60514908aec65d79a87b91ddaf43d091946bb24d25923e8a8d18b57",
     "reference/track_e_evidence.json": "5e580b03a2aa582dd8f875a701f71968d8709d669dd6c2e49e2126db4d6a88a7",
     "reference/track_f_evidence.json": "c4441770d040e98fa78565bb01ff2188308bf372acc58c9e0031481c6cae98b9",
@@ -1238718,6 +1239906,7 @@
     "src/shared/lookup_selected_record_field_7e.s": "d5de412c7f254c77892826d60ae11a4caacf057c8b3332a00a247b383e2139e0",
     "src/shared/mark_scene_grid_blocking_cells.s": "3ffcb89db96c60ab3c865b99a8d763d689c8d55ab44fbd1cdbd2b0bcb8d3eb77",
     "src/shared/mark_scene_grid_range_limit.s": "6bf78368a13fa7d27868377c89e673132e78f6f588d5935399b46f8db655dee8",
+    "src/shared/mark_script_record_field.s": "8a9e6bd8c71987d779eb1245b80e2f001e9ee513460da88624f274d7ce285f3e",
     "src/shared/mask_grid_rectangles.s": "30e83437ad4b66277625ce5db400526832b7a4571af20cac648e359dbbeec199",
     "src/shared/mask_paired_scene_grid_area_com23.s": "fd74959cda7340329c9abc9257dcda6b49fa4bf6185e152c0cd4ecac88f879cd",
     "src/shared/mask_record_scene_grid_area.s": "0644288fc3e662e1a21a24fe50f33f833b980c9fa8f6b9d4f27210ec9bd99238",
@@ -1238729,6 +1239918,8 @@
     "src/shared/normalize_record_lookup_state_com10.s": "7c3a69da30441a0fc4bf34fcb1ad285c5b8c84063fb31e25731fba721c690076",
     "src/shared/order_scene_record_entries_com42.s": "7eff22196b496099030d3f297fbeadff22e5b9f1a0931bcf00181383c01a57dd",
     "src/shared/pack_resource_field_triplets.s": "63e2e04980fc90991c6530cde5a2e6d9d95bb8d9ec8abd909485b10d6b301970",
+    "src/shared/play_scene_action_five.s": "b98e69f4463a24c6c63ba24eb358c8cdebc11c2f37abaea2887366c80f1bd890",
+    "src/shared/play_scene_action_four.s": "05ef60a12d301735b2988c4547bef7dc58e78382f4257b958fa887b831ba1da7",
     "src/shared/position_display_from_selected_record.s": "5cdcee5fb13b6f46896b29735a6fb46a37061cf2be3aa16c03df353ccf270723",
     "src/shared/prepare_acting_record_action_counts_com23_9400.s": "daf0481dc9c8b5ecbcdcb7321af29de71743571ed513850b83ca6b8b0ade342b",
     "src/shared/prepare_acting_record_counts.s": "50c808d739f902baa61ac4ca89eeb3078db62c515a1c3ab0f413e0c35d0c7511",
@@ -1238930,6 +1240121,7 @@
     "src/shared/refresh_then_resume_continuation.s": "329c93f38baf437b3287aab8576a4f87a85d4d87f8e65e8316e82e744e4b79b0",
     "src/shared/request_active_scene_transitions_com23.s": "feed7499c02e1b2d2be6652d060c412cc796176aea0c9e4429b148d6de90124d",
     "src/shared/request_active_scene_transitions_com42.s": "e7f2f3ae1e822716de375cbcdc2131c4f7d88ff91747877d7713ed0528a5af36",
+    "src/shared/reset_script_transition_records.s": "e7e59fcce111914f1957fe6400cc633297549f8cead30a5863bd48971f0b138b",
     "src/shared/resolve_grid_cell_display.s": "3f52ba3d9653ac82d7f5d26b6ff51ab2b7d81edda6e02a0380d167726bd06652",
     "src/shared/restore_scene_record_fields.s": "162edccbff3f8b6ac7fd105efd2764d8fcc312fcd63d2d092fed8ff625c8f012",
     "src/shared/resume_record_display.s": "9800b5aa6e22ae9acac0b0a0eba456757233fb2ccd09f51b6ef47a29dfc2f613",
@@ -1239126,6 +1240318,7 @@
     "src/shared/update_scene_window_and_resume_com42.s": "bba46a1228be70af150927bfd9c0bd81e9067a545a4bbd2761ff1219f1fe1311",
     "src/shared/update_selected_record_option.s": "b0993d039f5b49ccd4a86f0016512591b2cfa963de97bf4072d41e1c9f104ebb",
     "src/shared/wait_for_timer_or_save_continuation.s": "6cbabb469313545c92c880ff4719d17abc0959f1264abfafd7f33cb4bb6b47b4",
+    "src/shared/wait_scene_action_seven.s": "41c59aba6eef1c54de055df7f41be85f6e06a814b331207f4b9ce113d723cc9b",
     "src/shared/wait_script_completion_flag_com10.s": "66b5ec7b0beb5c86e25f79439983fffebcf1f1f954bbee6bfa9ccee0e558da6d",
     "src/shared/wait_script_completion_flag_com23.s": "0328834f495619e6358e095955cc215cb2112b22e4e3076be65a3f18b0248bfa",
     "src/shared/wait_script_completion_flag_com42.s": "d2efba1fec0f19212846ab2bef6003347268cacaac2839ddda563c766cdf9907",
@@ -1239181,6 +1240374,7 @@
     "src/units/com_10_write_record_grid_rows_2c3a.asm": "e02a019014ec41e0f4169b5747ff4a1b121d8bd481966c59c0b0e3f87928f593",
     "src/units/com_11_choose_grid_step_8b2e.asm": "bf14580c6e58db625df6676891c3d0997b9cff2b79d9d1a70378389458369b0f",
     "src/units/com_11_dispatch_selected_record_mode_57a4.asm": "40a3bae38897fbee4fd0aaa790a4fe846898bb65342af3a1ef874829322a8499",
+    "src/units/com_11_load_grid_actor_4348.asm": "67f3e4417ea2dbcab5b919367ec13df52589ae4277204812241f7f3bc58b172c",
     "src/units/com_11_lookup_record_value_by_state_a826.asm": "51edf9e14972ffb42a1addb4201447f45ac4db490a9a0a5f82d866605a34df31",
     "src/units/com_11_lookup_selected_record_metric_a812.asm": "2658ffaa5bba3dd00a8a99c14ab975abdfe950b94c9c70b019cbe6c7307d8435",
     "src/units/com_11_prepare_record_action_grid_4bca.asm": "aeae6d93a618f3e0c5d8440f5c719a6fd1ca21e19be7cac2d0250ac61fd645de",
@@ -1239194,6 +1240388,7 @@
     "src/units/com_11_record_pool_values_43f4.asm": "93b1738014388efcabd1ee67008d68bc9cd4a1d04f91b5c57d34726c0e8f3390",
     "src/units/com_11_record_selection_panel_5b0e.asm": "214d49fecc8d3da7d7e5add2569d89b0070664fa03592153759354c88ad2118c",
     "src/units/com_11_run_record_selection_panel_5a22.asm": "6d7b663a3d8833b97ece58f256fff5cc4d8cd2b5a605d4c4569a2348ffe85493",
+    "src/units/com_11_scan_actor_mode_8070.asm": "63beee1bcddc74f23dd8e6771e2333ac9d4c62dd7f4a2dfa4c2f0af0a4fb9c0c",
     "src/units/com_11_scene_state_setup_2148.asm": "d53450dfa9cc8589e07309c81dccd608be0b45d3d2b6fce81c813a0ea00473d2",
     "src/units/com_11_select_action_result_5adc.asm": "590a6f5a72702a16d11e279561e84f56e373168dc629111641dcc693cedab98b",
     "src/units/com_11_selected_record_fields_70ee.asm": "63366705d12920dc39eaefb11881aedf137d5ba18d457f6dc80c51f50b493f03",
@@ -1239755,6 +1240950,8 @@
     "src/units/com_68_mode_four_record_value_ac64.asm": "0d08dfc627625c038efbe0dff375856e26ddf25cda41af84de63ead9294eb9b8",
     "src/units/com_68_mode_pair_record_values_a7fe.asm": "1c86554142e98d5863fd7ce47db2ff74f94bb73d4fe25798fd13c98800849db8",
     "src/units/com_68_mode_selected_value_display_6110.asm": "d917e2c6b8157671624d8184594b8daf090221ea5f0d94885f6a32e2e10914fb",
+    "src/units/com_68_normalize_record_5e_a724.asm": "8e37da42958d131ac7ed22b96b36ad8a48c1ae3820e98ae5a4bab535746363ac",
+    "src/units/com_68_normalize_record_5f_a72e.asm": "8e13c6464053713bcfe2f2501014d8cdc03f52f51fdca3ef48df905b624bff2f",
     "src/units/com_68_packed_grid_state_load_8382.asm": "57fe3e843b21d33b644d3f7cb9a13e288adba99badcb238cf947344a7505738e",
     "src/units/com_68_packed_record_list_dispatch_8ed0.asm": "f62894c7bb7c7b37b90e908de8f81612246b80b4d83e7976ae601c588f5b3683",
     "src/units/com_68_prepare_action_display_626e.asm": "6e3e91c2fc20386807b0622eb0b3dc1ea78f759049492259b4194bf2cd47cb7d",
@@ -1239851,6 +1241048,7 @@
     "src/units/com_68_selected_record_cell_setup_9210.asm": "fb7b6f4c0a5ee32e84df9b03032727012b67ae71c920e7ddd5fae8ae86e043af",
     "src/units/com_68_selected_record_empty_cell_setup_8a48.asm": "935e22cd30f41671268fb84dc597cbafa7fd803a9ad204a116312cb6db7bef52",
     "src/units/com_68_selected_record_fields_733a.asm": "f466d90590f9185b78c0d5052670d161c19b67575cdbb38c1eee6184aa20c66c",
+    "src/units/com_68_selected_record_index_67d8.asm": "c997d0709f0fea92a79b55e726c0dbdef50a301826915af9449552e21a7adf53",
     "src/units/com_68_selected_record_option_list_55b8.asm": "301358153504e64aa98ef6bd2245d172ca719a21a564b01cb971dc3f7d9ba116",
     "src/units/com_68_selected_record_panel_draw_7a6a.asm": "73d697255433cdba52adc41ae05d52c7a6441e42a75b6e307aacb845beda7083",
     "src/units/com_68_selected_record_triplet_index_7652.asm": "78d05b6cbd4b27408ed2626a309305ba326c9bc925276bcfd05ead9c19cfa47b",
@@ -1239948,6 +1241146,7 @@
     "src/units/com_73_write_record_grid_rows_2c3a.asm": "e930f3cf937809a42018b3b6cd2453cb510e2be913a7a83fd300e9afad86a008",
     "src/units/srun_a_active_asset_entry_builder_a522.asm": "95099d840e6dca74d04779f3eb6785f54c7042b9fcce9d4bd892b46a84da68ef",
     "src/units/srun_a_adjust_scene_vertical_velocity_3340.asm": "ebf01254adb7d2e7ed55da33915d9796823fa4ff00ca8c815bdee27feaf6bfea",
+    "src/units/srun_a_advance_script_motion_630e.asm": "c671807cadb6b7593fcfeb9dbe6f6d093e34e6ebd041d5272b027d86b33b8e16",
     "src/units/srun_a_advance_script_record_601a.asm": "735a0f8d9b37e87d3eec45eeab03a372de6ef14d8791fe08cf2ff07adfaea1af",
     "src/units/srun_a_array_transform_607e.asm": "4976ebc53a63589de9613cc1c9a75a1a5c33212abc6fe4cf20e18b0c85d29e5c",
     "src/units/srun_a_asset_transfer_continuation_5672.asm": "83471b81737ba306c28ad09b19cf6974895527c9090b654f6eb447df869fdf0e",
@@ -1311695,8 +1312894,8 @@
     "distinct_instruction_keys": 72543,
     "entries_by_kind": {
       "branch_in": 1078,
-      "function": 22657,
-      "indirect_target": 187,
+      "function": 22658,
+      "indirect_target": 186,
       "interrupt": 0,
       "overlay_entry": 0,
       "resume_point": 236,
@@ -1311704,7 +1312903,7 @@
     },
     "entry_kind_memberships": {
       "branch_in": 2979,
-      "function": 22657,
+      "function": 22658,
       "indirect_target": 1308,
       "overlay_entry": 44,
       "resume_point": 241
@@ -1311734,8 +1312933,8 @@
     },
     "pointer_targets_unresolved": 1906,
     "record_callbacks": {
-      "new_callback_entries": 185,
-      "newly_mapped_direct_calls": 6351,
+      "new_callback_entries": 184,
+      "newly_mapped_direct_calls": 6344,
       "possible_edges": 1319,
       "promoted_target_identities": 1282,
       "rejected_edges": 85,
@@ -1311749,7 +1312948,7 @@
       "unknown": 491002
     },
     "regions_by_kind": {
-      "code": 14630,
+      "code": 14777,
       "data": 1161,
       "padding": 0,
       "pointer_table": 1,
