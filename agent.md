@@ -8,11 +8,11 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-The pilot and 9249 assembly units cover 9250 spans and 778936 bytes from 1789 sources. Record component variants added 14 routines, 14 spans and 1848 bytes.
+The pilot and 9269 assembly units cover 9270 spans and 780602 bytes from 1800 sources. Scene history and traced actor tasks added 11 routines, 20 spans and 1666 bytes.
 
-Strict mapped game code is 777222 / 1603300 bytes (48.48%). Cataloged-body overlap is 632244 / 1355508 (46.64%). Unique catalog overlap is 164916 / 328340 (50.23%). Unique source length is 198122 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 778888 / 1603300 bytes (48.58%). Cataloged-body overlap is 633694 / 1355508 (46.75%). Unique catalog overlap is 165632 / 328340 (50.45%). Unique source length is 199054 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 13442 entries and 10698 closed identities, with no active claims. It includes 91 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 13422 entries and 10718 closed identities, with no active claims. It includes 90 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
 The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BTL header copy with zero dropped events. Track E records 10 conditional cross-file edges and 1600 bytes of vector CFGs. See [handoff](docs/HANDOFF.md) for the receipt and limits.
 
@@ -20,6 +20,26 @@ The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BT
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_23.P +0x7DF6 | 444 | [step_scene_history_com23](src/shared/step_scene_history_com23.s) |
+| main 68000 | COM_24.P +0x7DF6 | 444 | [step_scene_history_com23](src/shared/step_scene_history_com23.s) |
+| main 68000 | COM_11.P +0x2694 | 182 | [start_script_option_panel_com11](src/shared/start_script_option_panel_com11.s) |
+| main 68000 | COM_11.P +0x8A8C | 66 | [start_grid_actor_com11](src/shared/start_grid_actor_com11.s) |
+| main 68000 | COM_11.P +0x8AD2 | 62 | [step_grid_actor_com11](src/shared/step_grid_actor_com11.s) |
+| main 68000 | COM_11.P +0xA4D2 | 48 | [com_11_start_counted_actor_a4d2](src/units/com_11_start_counted_actor_a4d2.asm) |
+| main 68000 | COM_11.P +0xA5E8 | 32 | [com_11_start_sequence_actor_a5e8](src/units/com_11_start_sequence_actor_a5e8.asm) |
+| main 68000 | COM_11.P +0xA608 | 8 | [com_11_tick_sequence_actor_a608](src/units/com_11_tick_sequence_actor_a608.asm) |
+| main 68000 | COM_11.P +0x17D6 | 30 | [schedule_script_delay_com11](src/shared/schedule_script_delay_com11.s) |
+| main 68000 | COM_11.P +0x2AF2 | 10 | [select_actor_scan_com11](src/shared/select_actor_scan_com11.s) |
+| main 68000 | COM_23.P +0x732A | 40 | [find_nonzero_choice_ahead](src/shared/find_nonzero_choice_ahead.s) |
+| main 68000 | COM_24.P +0x732A | 40 | [find_nonzero_choice_ahead](src/shared/find_nonzero_choice_ahead.s) |
+| main 68000 | COM_42.P +0x7740 | 40 | [find_nonzero_choice_ahead](src/shared/find_nonzero_choice_ahead.s) |
+| main 68000 | COM_43.P +0x7740 | 40 | [find_nonzero_choice_ahead](src/shared/find_nonzero_choice_ahead.s) |
+| main 68000 | COM_44.P +0x7740 | 40 | [find_nonzero_choice_ahead](src/shared/find_nonzero_choice_ahead.s) |
+| main 68000 | COM_53.P +0x7740 | 40 | [find_nonzero_choice_ahead](src/shared/find_nonzero_choice_ahead.s) |
+| main 68000 | COM_54.P +0x7740 | 40 | [find_nonzero_choice_ahead](src/shared/find_nonzero_choice_ahead.s) |
+| main 68000 | COM_74.P +0x7740 | 40 | [find_nonzero_choice_ahead](src/shared/find_nonzero_choice_ahead.s) |
+| main 68000 | COM_23.P +0x8D7A | 10 | [get_action_word_offset_com23](src/shared/get_action_word_offset_com23.s) |
+| main 68000 | COM_24.P +0x8D7A | 10 | [get_action_word_offset_com23](src/shared/get_action_word_offset_com23.s) |
 | main 68000 | COM_35.P +0x5922 | 132 | [com_35_sum_action_components_5922](src/units/com_35_sum_action_components_5922.asm) |
 | main 68000 | COM_40.P +0x5922 | 132 | [com_40_sum_action_components_5922](src/units/com_40_sum_action_components_5922.asm) |
 | main 68000 | COM_41.P +0x5922 | 132 | [com_41_sum_action_components_5922](src/units/com_41_sum_action_components_5922.asm) |

@@ -140,7 +140,7 @@ def candidate_inventory() -> list[dict]:
         if item["kind"] not in {
             "direct_call_target", "indirect_table_target", "indexed_dispatch_target",
             "unclaimed_code_gap", "post_copy_entry", "entry_root", "ghidra_function", "track_c2_callback",
-            "track_e_battle_vector",
+            "track_e_battle_vector", "track_f_handler",
         }: continue
         output.append(item)
     roots = [item for item in output if item["kind"] == "entry_root"]
@@ -341,6 +341,24 @@ def validate_track_c2_claim(item, target_hash):
         raise ValueError("Track C2 claim does not bind the current callback body")
 
 
+def validate_track_f_claim(item, target_hash):
+    from . import track_f
+    from .build_function_queue import _check_code_map_bindings
+    start = integer(item['offset'])
+    end = track_f.BODIES.get(start)
+    if item['file'] != track_f.COM or end is None:
+        raise ValueError('unproved Track F identity')
+    code_map = json.loads((ROOT / 'reference/code_map.json').read_bytes())
+    _check_code_map_bindings(ROOT, code_map)
+    com, btl, _, _ = track_f.load_inputs(ROOT)
+    evidence = json.loads((ROOT / track_f.EVIDENCE).read_bytes())
+    edges = track_f.resolve(item['file'], com, btl, evidence)
+    if (code_map.get('track_f', {}).get('edges') != edges or
+            not any(edge['target'] == start for edge in edges) or
+            track_f.digest(com[start:end]) != target_hash):
+        raise ValueError('Track F claim does not bind an observed handler')
+
+
 def validate_track_e_claim(item, target_hash):
     from . import track_e
     from .build_function_queue import _check_code_map_bindings, sha
@@ -395,6 +413,8 @@ def claim_transition(args, state, item, journal, ledger_texts=None):
     target=sha256_argument(args.target_sha256, "canonical target SHA-256")
     if item.get("kind") == "track_c2_callback":
         validate_track_c2_claim(item, target)
+    if item.get('kind') == 'track_f_handler':
+        validate_track_f_claim(item, target)
     if item.get('kind') == 'track_e_battle_vector':
         validate_track_e_claim(item, target)
     ck=digest([key,target,args.hypothesis,args.approach,args.toolchain,evidence])

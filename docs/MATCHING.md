@@ -3249,3 +3249,19 @@ Record component variants added 14 routines, 14 spans and 1848 bytes. The record
 - [com_70_sum_action_components_5922](../src/units/com_70_sum_action_components_5922.asm) covers COM_70.P [0x5922,0x5954), [0xAA4E,0xAA7E), [0xABB6,0xABD8). Each copy has 132 bytes. SHA-256 `50a39ff9314d0748ce7e62376d5ef24667670d801fdee13b5bd232cbbf0ce4c4`.
 - [com_71_sum_action_components_5922](../src/units/com_71_sum_action_components_5922.asm) covers COM_71.P [0x5922,0x5954), [0xA9E4,0xAA14), [0xAB4C,0xAB6E). Each copy has 132 bytes. SHA-256 `c73b4e26c6f5c95f92a0238a9361e7213f9541a773ce0c2acae1ec375d438134`.
 - [com_73_sum_action_components_5922](../src/units/com_73_sum_action_components_5922.asm) covers COM_73.P [0x5922,0x5954), [0xAB6E,0xAB9E), [0xACD6,0xACF8). Each copy has 132 bytes. SHA-256 `0ef25c79581152842021f4b8ed716284e81c3433866ec11edfd8a52f5e504a19`.
+
+## Scene history and traced actor tasks at 9270 spans
+
+Scene history and traced actor tasks added 11 routines, 20 spans and 1666 bytes. The scene-history callback has three declared ranges in each of COM_23 and COM_24. Eight COM_11 tasks use the pinned dispatch and registration evidence. The two remaining helpers serve choice-list navigation and action indexing. Sibling overlays receive no inferred trace edges.
+
+- [step_scene_history_com23](../src/shared/step_scene_history_com23.s) covers COM_23.P, COM_24.P [0x7DF6,0x7E9A), [0x7F66,0x807A), [0x8096,0x809A). Each copy has 444 bytes. SHA-256 `3f27d0bb7db7be5f8fe7f8ecbe0e0a3dade47ad6218651c086113340471719f8`.
+- [start_script_option_panel_com11](../src/shared/start_script_option_panel_com11.s) covers COM_11.P [0x2694,0x274A). Each copy has 182 bytes. SHA-256 `ca1de37377c66f90f732fd4e13d953638387e432693eae5040ebe7382bff98ec`.
+- [start_grid_actor_com11](../src/shared/start_grid_actor_com11.s) covers COM_11.P [0x8A8C,0x8ACE). Each copy has 66 bytes. SHA-256 `c8a4827ae1d90458cdcb5b22d1b3d0df1b73f2b2f0161ac70e7eba95637811b5`.
+- [step_grid_actor_com11](../src/shared/step_grid_actor_com11.s) covers COM_11.P [0x8AD2,0x8B10). Each copy has 62 bytes. SHA-256 `6eb0ac03056e7b1a8296e7c7a1605b723ea7e789169645527d890630f8ffeb2b`.
+- [com_11_start_counted_actor_a4d2](../src/units/com_11_start_counted_actor_a4d2.asm) covers COM_11.P [0xA4D2,0xA502). Each copy has 48 bytes. SHA-256 `80e08029541bb7d71cc897deb5ee179c176adb4faf6d6ec03c32cc816c41e705`.
+- [com_11_start_sequence_actor_a5e8](../src/units/com_11_start_sequence_actor_a5e8.asm) covers COM_11.P [0xA5E8,0xA608). Each copy has 32 bytes. SHA-256 `429e89b3317b6ba59d126de41184e0b7ff9513322adc541e18a0781038cd7a04`.
+- [com_11_tick_sequence_actor_a608](../src/units/com_11_tick_sequence_actor_a608.asm) covers COM_11.P [0xA608,0xA610). Each copy has 8 bytes. SHA-256 `9798a7bcffe696575d9322215f2851d071ea19f1ff6086bf0fbef27062db8612`.
+- [schedule_script_delay_com11](../src/shared/schedule_script_delay_com11.s) covers COM_11.P [0x17D6,0x17F4). Each copy has 30 bytes. SHA-256 `5c6e56d3811f9f55cea606a01819e70c1d463b1daec78c3abf440f0bcc6505fc`.
+- [select_actor_scan_com11](../src/shared/select_actor_scan_com11.s) covers COM_11.P [0x2AF2,0x2AFC). Each copy has 10 bytes. SHA-256 `a06d88a7177b279a84d3afa8c8c73a56177808b3e0224929c98b480693982065`.
+- [find_nonzero_choice_ahead](../src/shared/find_nonzero_choice_ahead.s) covers COM_23.P, COM_24.P, COM_42.P, COM_43.P, COM_44.P, COM_53.P, COM_54.P, COM_74.P [0x732A,0x7352). Each copy has 40 bytes. SHA-256 `d42b20a966dc57caab679d695b6c65cf941d657f0d5cc4c90fedbcacc61720b5`.
+- [get_action_word_offset_com23](../src/shared/get_action_word_offset_com23.s) covers COM_23.P, COM_24.P [0x8D7A,0x8D84). Each copy has 10 bytes. SHA-256 `403bd4ffd4066764b41d0665fd031960e8f919ade04ac2959c56954eb89753c8`.

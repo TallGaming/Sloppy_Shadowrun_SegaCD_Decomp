@@ -24,6 +24,16 @@ class TraceEdges(unittest.TestCase):
                          {0x8a8c, 0xa4d2, 0xa5e8})
         self.assertIn(dict(site=0x15d2, target=0x2102, selector=33), edges)
 
+    def test_queue_requires_observed_handler_and_exact_hash(self):
+        from tools.queue import validate_track_f_claim
+        item = dict(file=f.COM, offset='0x8A8C')
+        good = f.digest(self.com[0x8a8c:0x8ace])
+        validate_track_f_claim(item, good)
+        with self.assertRaises(ValueError):
+            validate_track_f_claim(item, '0' * 64)
+        with self.assertRaises(ValueError):
+            validate_track_f_claim(dict(item, file='COM_10.P'), good)
+
     def test_boot_context(self):
         for name, com, btl in [("COM_10.P", self.com, self.btl),
                                (f.COM, self.com[:-1], self.btl),
