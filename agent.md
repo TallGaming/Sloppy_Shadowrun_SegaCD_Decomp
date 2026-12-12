@@ -8,11 +8,11 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-The pilot and 9144 assembly units cover 9145 spans and 755370 bytes from 1706 sources. Selection input and saved continuations added 12 routines, 16 spans and 1140 bytes.
+The pilot and 9158 assembly units cover 9159 spans and 755792 bytes from 1710 sources. Dialogue slots and record selection added 4 routines, 14 spans and 422 bytes.
 
-Strict mapped game code is 753656 / 1603072 bytes (47.01%). Cataloged-body overlap is 608678 / 1355508 (44.90%). Unique source coverage is 177904 / 328340 (54.18%). The historical game-code denominator excludes BTL images.
+Strict mapped game code is 754078 / 1603072 bytes (47.04%). Cataloged-body overlap is 609100 / 1355508 (44.94%). Unique source coverage is 178018 / 328340 (54.22%). The historical game-code denominator excludes BTL images.
 
-The full queue has 13535 entries and 10593 closed identities, with no active claims. It includes 89 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 13521 entries and 10607 closed identities, with no active claims. It includes 89 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
 The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BTL header copy with zero dropped events. Track E records 10 conditional cross-file edges and 1600 bytes of vector CFGs. See [handoff](docs/HANDOFF.md) for the receipt and limits.
 
@@ -20,6 +20,20 @@ The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BT
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_42.P +0x14BE | 34 | [stage_dialogue_slot_com42](src/shared/stage_dialogue_slot_com42.s) |
+| main 68000 | COM_43.P +0x14BE | 34 | [stage_dialogue_slot_com42](src/shared/stage_dialogue_slot_com42.s) |
+| main 68000 | COM_44.P +0x14BE | 34 | [stage_dialogue_slot_com42](src/shared/stage_dialogue_slot_com42.s) |
+| main 68000 | COM_53.P +0x14BE | 34 | [stage_dialogue_slot_com42](src/shared/stage_dialogue_slot_com42.s) |
+| main 68000 | COM_54.P +0x14BE | 34 | [stage_dialogue_slot_com42](src/shared/stage_dialogue_slot_com42.s) |
+| main 68000 | COM_74.P +0x14BE | 34 | [stage_dialogue_slot_com42](src/shared/stage_dialogue_slot_com42.s) |
+| main 68000 | COM_23.P +0x1474 | 34 | [stage_dialogue_slot_com23](src/shared/stage_dialogue_slot_com23.s) |
+| main 68000 | COM_24.P +0x1474 | 34 | [stage_dialogue_slot_com23](src/shared/stage_dialogue_slot_com23.s) |
+| main 68000 | COM_33.P +0x91F6 | 26 | [append_record_slot_id_com33](src/shared/append_record_slot_id_com33.s) |
+| main 68000 | COM_41.P +0x91F6 | 26 | [append_record_slot_id_com33](src/shared/append_record_slot_id_com33.s) |
+| main 68000 | COM_61.P +0x91F6 | 26 | [append_record_slot_id_com33](src/shared/append_record_slot_id_com33.s) |
+| main 68000 | COM_65.P +0x91F6 | 26 | [append_record_slot_id_com33](src/shared/append_record_slot_id_com33.s) |
+| main 68000 | COM_67.P +0x91F6 | 26 | [append_record_slot_id_com33](src/shared/append_record_slot_id_com33.s) |
+| main 68000 | SRUN_A.P +0xB8EC | 20 | [srun_a_prepare_record_selection_data_b8ec](src/units/srun_a_prepare_record_selection_data_b8ec.asm) |
 | main 68000 | COM_23.P +0x85D0 | 180 | [resume_selection_input_com23](src/shared/resume_selection_input_com23.s) |
 | main 68000 | COM_24.P +0x85D0 | 180 | [resume_selection_input_com23](src/shared/resume_selection_input_com23.s) |
 | main 68000 | SRUN_A.P +0x2C2C | 180 | [srun_a_resume_selection_input_2c2c](src/units/srun_a_resume_selection_input_2c2c.asm) |

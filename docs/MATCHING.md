@@ -8,6 +8,16 @@ For current function matching, follow [definitions.md](definitions.md) and use t
 
 For enrollment decisions, compare complete instruction sequences from reviewed function boundaries and record exact-byte and mnemonic/size evidence separately. The queue-ranking discovery scan is broader: it checks every even byte offset across all 46 inventory-verified executable-bearing files and records only Capstone mnemonics and instruction sizes, without operands or reconstructed assembly. That scan can count data as a false template occurrence, so it is a conservative priority screen, not proof of code ownership. Boundary review remains required. Candidate bodies are now trimmed by a reachable 68000 CFG before hashing: conditional branches follow both edges, BSR/JSR resume at fallthrough, and RTS/RTE/JMP or the next known entry ends traversal. Incomplete CFG bodies are not hashed or deduplicated and rank below complete bodies. This static boundary evidence still does not establish authorship.
 
+## Dialogue slots and record selection
+
+Three paths in each matched dialogue task use the same requested ID and chosen slot. The COM_42 family uses $FFC7A6 and $FFC7A8. COM_23 and COM_24 use $FFC70C and $FFC70E. Both routines publish those dialogue fields before setting bit 2. The service that consumes the request remains outside these routines.
+
+Five flagged record paths call +0x91F6. The helper appends record byte +1 to the five-byte list at $FFBFF6. The matched slot search and directional cell assignment use this list. Only the five caller-backed copies are included.
+
+Five maintained SRUN_A paths call +0xB8EC, including the selection list at +0x6D76 and state check at +0x79BE. It passes a stride of $22 to +0xB96A. The latter has the same bytes as the matched record choice copier but remains excluded because of an unmapped call at +0xB7E4. The other 31 copies of the setup bytes lack equivalent caller evidence.
+
+4 sources cover 14 mapped copies and 422 bytes. Pinned vasm reproduced all code ranges. The static ISO matches. Runtime behavior remains unverified.
+
 ## Selection input and saved continuations
 
 COM_23 and COM_24 at +0x85D0, SRUN_A at +0x2C2C and +0xA73E, and SRUN_M at +0x2F9A save the BSR return PC at +0x38 in the task record. Each stores its polling entry at +2. Both the confirmation and cancellation paths move the saved PC to A2, restore field +2 and jump to A2. The linked cursor paths use the row at +0x40 and the window word at +0x44.

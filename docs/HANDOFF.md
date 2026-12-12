@@ -1,12 +1,12 @@
 # Handoff - 2026-12-12
 
-The pilot and 9144 assembly units cover 9145 spans and 755370 bytes from 1706 sources. Selection input and saved continuations added 12 routines, 16 spans and 1140 bytes. Prove additional caller roots or ownership before expanding the matched set.
+The pilot and 9158 assembly units cover 9159 spans and 755792 bytes from 1710 sources. Dialogue slots and record selection added 4 routines, 14 spans and 422 bytes. The eligibility scan found no further clean batch. Check the unrooted callers at COM_23 +0x5402 and COM_42 +0x8F20 before widening coverage.
 
-Strict mapped game code is 753656 / 1603072 bytes (47.01%). Cataloged-body overlap is 608678 / 1355508 (44.90%). Unique source coverage is 177904 / 328340 (54.18%). The historical game-code denominator excludes BTL images.
+Strict mapped game code is 754078 / 1603072 bytes (47.04%). Cataloged-body overlap is 609100 / 1355508 (44.94%). Unique source coverage is 178018 / 328340 (54.22%). The historical game-code denominator excludes BTL images.
 
-The full queue has 13535 entries and 10593 closed identities, with no active claims. It includes 89 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 13521 entries and 10607 closed identities, with no active claims. It includes 89 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
-The pilot and static ISO gates passed. All six gates and 239 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 78f8902311c38e2f331ea2bd7db784c29272a06d0a8d880c8203c1f935c5caac. Doctor reports missing pinned Git Perl and a Python version warning.
+The pilot and static ISO gates passed. All six gates and 239 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 a17b63442734412d15c2973b313639b516c35334b5a7351016b92ecb3456151a. Doctor reports missing pinned Git Perl and a Python version warning.
 
 ## Track F storage and dispatch
 
