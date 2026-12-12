@@ -23,6 +23,12 @@ Seven BTL_11.D vector bodies match 1458 bytes in seven spans. The COM_11 boot re
 | 0x1072–0x1218 | 422 | `src/units/btl_11_apply_grid_camera_motion_1072.asm` |
 
 The static ISO gate receipt SHA-256 is `33c0f7e78efd8e05129fec9db8d70b5080ca68a50ac90812e66c0e19c51c4840`.
+## Scene record states 4 and 5
+
+The matched scene task calls both states in COM_42, COM_43 and COM_44 at +0xA2A0 and +0xA2FA. COM_53, COM_54 and COM_74 use +0xA410 and +0xA46A. Each pair saves the return PC at record offset +0x38 and exits through A2. All 12 copies match. The CFG and caller checks found no unclassified calls or protected code. Runtime was not tested.
+
+Static receipt SHA-256 `b5c9dc1b4728bb48dfa6b0963c8b973b2dc497657f765bc926e0c3e633c9edd4`.
+
 ## Track C2 selected-record callback cycle
 
 `COM_23.P` and `COM_24.P` `[0x6BFC,0x6D20)` use the same 292-byte source `src/shared/count_selected_record_action_values_com23.s`. Their mapped callback producers are called by the matched selected-record action sequence. The complete CFGs, byte copies and all raw direct-call encodings were checked; no unclassified calls, vendor matches or protected VDP/renderer signatures were found. The callback was not runtime traced.

@@ -1,12 +1,12 @@
-# Handoff - 2026-12-11
+# Handoff - 2026-12-12
 
-The pilot and 8393 assembly units cover 8394 spans and 696752 bytes from 1520 sources. Track E cycle 1 added 7 routines, 7 spans and 1458 bytes. Track C2 cycle 2 added one shared callback in 2 spans and 584 bytes. Use this checkout and local reference paths. Never modify external files. Preserve both vendor modules and all listed protected families.
+The pilot and 8405 assembly units cover 8406 spans and 697772 bytes from 1524 sources. Track E cycle 1 added 7 routines, 7 spans and 1458 bytes. Track C2 cycle 2 added one shared callback in 2 spans and 584 bytes. Four scene-state routines added 12 spans and 1020 bytes. Use this checkout and local reference paths. Never modify external files. Preserve both vendor modules and all listed protected families.
 
-Strict mapped game code is 695284 / 1603072 bytes (43.37%). Cataloged-body overlap is 584152 / 1355508 (43.09%). Unique source coverage is 159932 / 328340 (48.71%). The historical game-code denominator excludes BTL images.
+Strict mapped game code is 696304 / 1603072 bytes (43.44%). Cataloged-body overlap is 585172 / 1355508 (43.17%). Unique source coverage is 160272 / 328340 (48.81%). The historical game-code denominator excludes BTL images.
 
-The full queue has 14292 entries and 9842 closed identities, with no active claims. It includes 299 Track C2 callbacks and 2 conditional BTL_11 vector candidates. Ownership remains open.
+The full queue has 14280 entries and 9854 closed identities, with no active claims. It includes 299 Track C2 callbacks and 2 conditional BTL_11 vector candidates. Ownership remains open.
 
-The pilot and static ISO gates passed. All six gates and 239 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 3c9e9fb52825d1069a6c055530d27f2887563a3079025f8864c119f40ed4a065. Doctor reports missing pinned Git Perl and a Python version warning.
+The pilot and static ISO gates passed. All six gates and 239 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 b5c9dc1b4728bb48dfa6b0963c8b973b2dc497657f765bc926e0c3e633c9edd4. Doctor reports missing pinned Git Perl and a Python version warning.
 
 ## Track F storage and dispatch
 

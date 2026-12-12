@@ -8,11 +8,11 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-Track E cycle 1 added 7 battle-grid routines, 7 spans and 1458 bytes. Track C2 cycle 2 added one shared callback in two spans and 584 bytes. The pilot and 8393 assembly units cover 8394 spans and 696752 bytes from 1520 sources.
+Track E cycle 1 added 7 battle-grid routines, 7 spans and 1458 bytes. Track C2 cycle 2 added one shared callback in two spans and 584 bytes. Four scene-state routines added 12 spans and 1020 bytes. The pilot and 8405 assembly units cover 8406 spans and 697772 bytes from 1524 sources.
 
-Strict mapped game code is 695284 / 1603072 bytes (43.37%). Cataloged-body overlap is 584152 / 1355508 (43.09%). Unique source coverage is 159932 / 328340 (48.71%). The historical game-code denominator excludes BTL images.
+Strict mapped game code is 696304 / 1603072 bytes (43.44%). Cataloged-body overlap is 585172 / 1355508 (43.17%). Unique source coverage is 160272 / 328340 (48.81%). The historical game-code denominator excludes BTL images.
 
-The full queue has 14292 entries and 9842 closed identities, with no active claims. It includes 299 Track C2 callbacks and 2 remaining conditional BTL_11 vector candidates. Ownership remains open.
+The full queue has 14280 entries and 9854 closed identities, with no active claims. It includes 299 Track C2 callbacks and 2 remaining conditional BTL_11 vector candidates. Ownership remains open.
 
 The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BTL header copy with zero dropped events. Track E records 10 conditional cross-file edges and 1600 bytes of vector CFGs. See [handoff](docs/HANDOFF.md) for the receipt and limits.
 
@@ -22,6 +22,18 @@ The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BT
 |---|---|---:|---|
 | main 68000 | COM_23.P +0x6BFC | 292 | [count_selected_record_action_values_com23](src/shared/count_selected_record_action_values_com23.s) |
 | main 68000 | COM_24.P +0x6BFC | 292 | [count_selected_record_action_values_com23](src/shared/count_selected_record_action_values_com23.s) |
+| main 68000 | COM_42.P +0xA2A0 | 90 | [scene_record_state_4_com42](src/shared/scene_record_state_4_com42.s) |
+| main 68000 | COM_43.P +0xA2A0 | 90 | [scene_record_state_4_com42](src/shared/scene_record_state_4_com42.s) |
+| main 68000 | COM_44.P +0xA2A0 | 90 | [scene_record_state_4_com42](src/shared/scene_record_state_4_com42.s) |
+| main 68000 | COM_42.P +0xA2FA | 80 | [scene_record_state_5_com42](src/shared/scene_record_state_5_com42.s) |
+| main 68000 | COM_43.P +0xA2FA | 80 | [scene_record_state_5_com42](src/shared/scene_record_state_5_com42.s) |
+| main 68000 | COM_44.P +0xA2FA | 80 | [scene_record_state_5_com42](src/shared/scene_record_state_5_com42.s) |
+| main 68000 | COM_53.P +0xA410 | 90 | [scene_record_state_4_com53](src/shared/scene_record_state_4_com53.s) |
+| main 68000 | COM_54.P +0xA410 | 90 | [scene_record_state_4_com53](src/shared/scene_record_state_4_com53.s) |
+| main 68000 | COM_74.P +0xA410 | 90 | [scene_record_state_4_com53](src/shared/scene_record_state_4_com53.s) |
+| main 68000 | COM_53.P +0xA46A | 80 | [scene_record_state_5_com53](src/shared/scene_record_state_5_com53.s) |
+| main 68000 | COM_54.P +0xA46A | 80 | [scene_record_state_5_com53](src/shared/scene_record_state_5_com53.s) |
+| main 68000 | COM_74.P +0xA46A | 80 | [scene_record_state_5_com53](src/shared/scene_record_state_5_com53.s) |
 | main 68000 | BTL_11.D +0x08B8 | 20 | [prepare_alternate_grid_search](src/units/btl_11_prepare_alternate_grid_search_08b8.asm) |
 | main 68000 | BTL_11.D +0x0B20 | 188 | [compute_actor_grid_window](src/units/btl_11_compute_actor_grid_window_0b20.asm) |
 | main 68000 | BTL_11.D +0x0BDC | 468 | [build_actor_range_overlay](src/units/btl_11_build_actor_range_overlay_0bdc.asm) |
