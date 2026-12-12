@@ -38,6 +38,44 @@ class WordRamTraceTests(unittest.TestCase):
         self.assertEqual(result['events'][0]['sub']['pc'], 0)
         self.assertTrue(result['complete_event_buffer'])
 
+    def test_dispatch_and_scheduler_snapshots(self):
+        registers = state(mode=2)
+        registers[10:14] = [0xffd080, 0, 0x210100, 0xffa500]
+        registers[39:45] = [0x210028, 3, 0xff1234, 0xff5678, 0, 1]
+        rows = [event(kind, i, registers, cpu=0, address=address, value=value, width=width)
+                for i, (kind, address, value, width) in enumerate([
+                    (10, 0xffc40c, 0x21002c, 4), (11, 0xff15cc, 0, 0),
+                    (14, 0xff8a78, 0xffa4b0, 0), (12, 0xffa500, 0, 0),
+                    (13, 0xff3bb8, 0xffd000, 0), (15, 0xffd07c, 1, 1)])]
+        write, fetch, call, entry, resume, change = decode_events(rows, [], b'', 0)['events']
+        self.assertEqual((write['mode'], write['width'], write['value']), ('2M', 4, 0x21002c))
+        self.assertEqual(fetch['cursor'], 0x210028)
+        self.assertEqual((call['selector'], call['table']), (3, 0xffa4b0))
+        self.assertEqual(call['main']['a'][3], entry['address'])
+        self.assertEqual(resume['record'], change['record'])
+        self.assertEqual([resume[k] for k in ('continuation', 'saved', 'state_7a', 'state_7c')],
+                         [0xff1234, 0xff5678, 0, 1])
+
+    def test_capture_rejects_drops_and_changed_bindings(self):
+        from tempfile import TemporaryDirectory
+        from tools.trace_subcpu_gx import ROOT, digest, verify_capture
+        from tools.verify_boot_trace import COM_HASH, BTL_HASH
+
+        with TemporaryDirectory(dir=ROOT / 'build') as directory:
+            run = ROOT / directory
+            (run / 'source').mkdir()
+            proof = dict(status='UNIFIED_COM_11_BTL_11_BOOT_VERIFIED', dropped_events=0,
+                         com_sha256=COM_HASH, btl_sha256=BTL_HASH)
+            for key, name in zip(('events', 'input_schedule', 'core', 'hook'),
+                                 ('wordram-events.json', 'guided-inputs.json',
+                                  'source/genesis_plus_gx_libretro.dll', 'hook.dll')):
+                (run / name).write_bytes(name.encode())
+                proof[key + '_sha256'] = digest(run / name)
+            verify_capture(run, proof)
+            for key in proof:
+                with self.subTest(key=key), self.assertRaises(ValueError):
+                    verify_capture(run, dict(proof, **{key: 1}))
+
     def test_header_hash_mismatch_is_not_an_identity(self):
         rows = [event(1, 0, state()), event(5, 1, state(), cpu=0, address=0xff1592)]
         result = decode_events(rows, self.inventory, b'\x00\x00\x00\x00', 0)

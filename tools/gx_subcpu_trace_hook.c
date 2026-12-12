@@ -164,6 +164,50 @@ __declspec(dllexport) void hook(int type, int width, unsigned address, unsigned 
     if (event_type == MAIN_EXEC_HOOK) main_pc = address & 0xffffff;
     if (event_type == SUB_EXEC_HOOK) sub_pc = address & 0xffffff;
 
+    /* Kinds 10..15 use a dedicated RAM snapshot. Follow the next actual
+     * instruction after each indirect call, even on a target mismatch. */
+    if (snapshot && target_boot && event_type == MAIN_EXEC_HOOK && btl_seen)
+    {
+        static unsigned pending, slot, table;
+        unsigned pc = main_pc, kind = 0;
+        if (pc == 0xff8a74 || pc == 0xff8ac4 || pc == 0xff4de6 ||
+            pc == 0xff4698 || pc == 0xff4940)
+        {
+            snapshot(state, 0, 0, 0);
+            table = state[13];
+        }
+        if (pending) { kind = 12; pending = 0; }
+        else if (pc == 0xff15bc || pc == 0xff15c6 || pc == 0xff15cc || pc == 0xff15d2)
+            kind = 11;
+        else if (pc == 0xff3bb6 || pc == 0xff3bb8) kind = 13;
+        else if (pc == 0xff8a78 || pc == 0xff8ac8 || pc == 0xff4dea ||
+                 pc == 0xff469c || pc == 0xff4944) kind = 14;
+        if (kind)
+        {
+            snapshot(state, 0, 0, 0);
+            if (pc == 0xff3bb6) slot = state[10] & 0xffffff;
+            snapshot(state, 7, kind == 13 ? slot : (state[10] & 0xffffff), 0);
+            record(kind, 0, pc, kind == 13 ? slot : kind == 14 ? table : 0, 0, state);
+            pending = kind == 14 || pc == 0xff15d2 || pc == 0xff3bb6;
+        }
+    }
+    if (snapshot && target_boot && (event_type == MAIN_WRITE_HOOK || event_type == Z80_WRITE_HOOK))
+    {
+        unsigned a = address & 0xffffff, end = a + width;
+        unsigned base = a & ~127u, off = a - base;
+        if (a >= 0xe00000 && (a & 65535) < 0xc414 && (a & 65535) + width > 0xc40c)
+        {
+            snapshot(state, 7, 0, 0);
+            record(10, event_type == MAIN_WRITE_HOOK ? 0 : 6, a, value, width, state);
+        }
+        if (btl_seen && a >= 0xffd000 && a < 0xffe000 &&
+            ((off < 6 && end > base + 2) || (off < 60 && end > base + 56) ||
+             (off < 125 && end > base + 122)))
+        {
+            snapshot(state, 7, base, 0);
+            record(15, 0, a, value, width, state);
+        }
+    }
     if (snapshot && read_mode && (event_type == MAIN_EXEC_HOOK || event_type == SUB_EXEC_HOOK))
     {
         unsigned mode = read_mode();

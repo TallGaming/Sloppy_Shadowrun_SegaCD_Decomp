@@ -98,6 +98,29 @@ __declspec(dllexport) void wordram_trace_snapshot(unsigned *out, unsigned cpu,
            zbank_memory_map[(address & 0xffffff) >> 16].write ==
            m68k.memory_map[(address & 0xffffff) >> 16].write8)
     trace_physical(0, address, 1, &out[39], &out[40]);
+  /* Diagnostic snapshots reuse the mapping and filename words. Read only
+   * direct RAM pages. Never invoke guest callbacks for a selector. */
+  if (cpu == 7)
+  {
+    unsigned char *ram = m68k.memory_map[0xff].base;
+    unsigned rec = address & 0xffff;
+    unsigned sel = (m68k.dar[10] + 1) & 0xffffff;
+    cpu_memory_map *page = &m68k.memory_map[sel >> 16];
+    out[39] = READ_WORD_LONG(ram, 0xc40c);
+    out[40] = TRACE_UNKNOWN;
+    if ((sel >= 0xff0000 || (sel >= 0x200000 && sel < 0x240000)) &&
+        page->base && !page->read8)
+      out[40] = READ_BYTE(page->base, sel & 0xffff);
+    out[41] = out[42] = out[43] = out[44] = TRACE_UNKNOWN;
+    if (address >= 0xffd000 && address < 0xffe000 && !(rec & 127))
+    {
+      out[41] = READ_WORD_LONG(ram, rec + 2);
+      out[42] = READ_WORD_LONG(ram, rec + 0x38);
+      out[43] = READ_BYTE(ram, rec + 0x7a);
+      out[44] = READ_BYTE(ram, rec + 0x7c);
+    }
+    return;
+  }
   /* File table names are eight bytes in the resident SRUN_S Program RAM. */
   if (a0 >= 0x10000 && a0 <= 0x7fff8)
     for (i = 0; i < 8; i++)

@@ -47,6 +47,23 @@ def digest(path: Path) -> str:
     return h.hexdigest()
 
 
+def verify_capture(run: Path, receipt: dict) -> None:
+    """Recheck the boot evidence before consuming any guest observations."""
+    from tools.verify_boot_trace import COM_HASH, BTL_HASH
+
+    if (receipt.get('status') != 'UNIFIED_COM_11_BTL_11_BOOT_VERIFIED' or
+            receipt.get('dropped_events') != 0 or receipt.get('com_sha256') != COM_HASH or
+            receipt.get('btl_sha256') != BTL_HASH):
+        raise ValueError('incomplete boot or wrong game images')
+    bindings = {'events_sha256': 'wordram-events.json',
+                'input_schedule_sha256': 'guided-inputs.json',
+                'core_sha256': 'source/genesis_plus_gx_libretro.dll',
+                'hook_sha256': 'hook.dll'}
+    for key, filename in bindings.items():
+        if receipt.get(key) != digest(run / filename):
+            raise ValueError(f'boot binding mismatch: {key}')
+
+
 def replace_once(path: Path, old: bytes, new: bytes) -> None:
     data = path.read_bytes()
     candidates = [old]
@@ -155,7 +172,7 @@ def run_trace(max_frames: int, schedule: Path | None = None) -> dict:
     z80_memory = source / 'core/memz80.c'
     old = b'      address = zbank | (address & 0x7FFF);\n      if (zbank_memory_map[address >> 16].write)'
     new = (b'      address = zbank | (address & 0x7FFF);\n#ifdef HOOK_CPU\n'
-           b'      if (cpu_hook && address >= 0x200000 && address < 0x240000)\n'
+           b'      if (cpu_hook && ((address >= 0x200000 && address < 0x240000) || (address >= 0xe00000 && (address & 65535) >= 0xc40c && (address & 65535) < 0xc414)))\n'
            b'        cpu_hook(HOOK_WORDRAM_Z80, 1, address, data);\n#endif\n'
            b'      if (zbank_memory_map[address >> 16].write)')
     replace_once(z80_memory, old, new)
@@ -252,12 +269,15 @@ def run_trace(max_frames: int, schedule: Path | None = None) -> dict:
                 (run / 'wordram-after-mainram.bin').read_bytes())
         except (ValueError, OSError, KeyError, StopIteration) as exc:
             boot_validation = {'status': 'UNIFIED_BOOT_NOT_VERIFIED', 'reason': str(exc)}
-        boot_validation.update(events_sha256=wordram['events_sha256'],
+        boot_validation.update(core_sha256=digest(core), hook_sha256=digest(hook),
+                               last_frame=trace['last_frame'], events_sha256=wordram['events_sha256'],
                                input_schedule_sha256=digest(run / 'guided-inputs.json'),
                                trace_hook_sha256=digest(HOOK_SOURCE),
                                trace_core_sha256=digest(WORDRAM_CORE_SOURCE),
                                validation_source_sha256=digest(ROOT / 'tools/verify_boot_trace.py'),
                                captures={path.name: digest(path) for path in run.glob('wordram-*mainram.bin')})
+        if boot_validation['status'] == 'UNIFIED_COM_11_BTL_11_BOOT_VERIFIED':
+            verify_capture(run, boot_validation)
         (run / 'validated-boot-receipt.json').write_text(
             json.dumps(boot_validation, indent=2, sort_keys=True) + '\n', encoding='utf-8')
     status = ('SUB-CPU SRUN_S TRACE VERIFIED; ALL THREE ROUTINES REACHED'

@@ -6,7 +6,9 @@ import hashlib
 UNKNOWN = 0xffffffff
 KIND = {1: 'com_request', 2: 'watched_pc', 3: 'mode_change',
         4: 'word_ram_write', 5: 'header_copy', 6: 'preceding_watched_pc',
-        7: 'file_request_candidate', 8: 'btl_request', 9: 'header_store_complete'}
+        7: 'file_request_candidate', 8: 'btl_request', 9: 'header_store_complete',
+        10: 'cursor_write', 11: 'script_pc', 12: 'handler_entry',
+        13: 'scheduler', 14: 'selector_call', 15: 'record_write'}
 CPU = {0: 'main', 1: 'sub', 2: 'cdc_bank_0', 3: 'cdc_bank_1', 4: 'cdc_2m',
        5: 'cd_graphics', 6: 'z80'}
 
@@ -100,6 +102,13 @@ def decode_events(events: list[dict], inventory: list[dict], header_raw: bytes,
         else:
             row['main'] = {'pc': state[0], 'd': state[2:10], 'a': state[10:18], 'sr': state[34]}
             row['sub'] = {'pc': state[1], 'd': state[18:26], 'a': state[26:34], 'sr': state[35]}
+        if event['kind'] >= 10:
+            row.update(zip(('cursor', 'selector', 'continuation', 'saved', 'state_7a', 'state_7c'),
+                           (None if v == UNKNOWN else v for v in state[39:45])))
+            row['record'] = (event['address'] & ~127 if event['kind'] == 15 else
+                             event['value'] if event['kind'] == 13 else state[10] & 0xffffff)
+            if event['kind'] == 14:
+                row['table'] = event['value']
         if event['kind'] == 1:
             name = selected_filename(state)
             if not name or request is not None:
