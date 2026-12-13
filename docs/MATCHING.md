@@ -3351,3 +3351,31 @@ Actor scans and scene choices added 15 routines, 28 spans and 2132 bytes. Each a
 - [com_20_scan_actor_mode_8070](../src/units/com_20_scan_actor_mode_8070.asm) covers COM_20.P [0x8070,0x80CE). Each copy has 94 bytes. SHA-256 `f5942b1317760a3fc64cb5ebb0b6783a1077eaaf1ae9d4da9b638f3ce75e901a`.
 - [com_21_scan_actor_mode_8070](../src/units/com_21_scan_actor_mode_8070.asm) covers COM_21.P [0x8070,0x80CE). Each copy has 94 bytes. SHA-256 `9989de80f26be347823f4a31b7e807039c61d43fe6b48b16ee30153a7fc7ab77`.
 - [com_22_scan_actor_mode_8070](../src/units/com_22_scan_actor_mode_8070.asm) covers COM_22.P [0x8070,0x80CE). Each copy has 94 bytes. SHA-256 `57c9770d779dd3eaa090be9102e8de89d844ce824c7648f948b752e7a17e05ed`.
+
+## Actor mode scans at 9599 spans
+
+Actor mode scans added 15 routines, 15 spans and 1410 bytes. The branch at +0x2AF8 follows the actor mode write. Each scan checks 32 records at $FFD000. Modes 5 and above reset the count and call the overlay initializer for each match.
+
+- [com_31_scan_actor_mode_8070](../src/units/com_31_scan_actor_mode_8070.asm) covers COM_31.P [0x8070,0x80CE). Each copy has 94 bytes. SHA-256 `876a1c7c8931f93c7346eebaab12204c63d895ab7a5329a1eda808888b427160`.
+- [com_32_scan_actor_mode_8070](../src/units/com_32_scan_actor_mode_8070.asm) covers COM_32.P [0x8070,0x80CE). Each copy has 94 bytes. SHA-256 `11a742e8e86aaf44c604774a1f4a0715da7a2343f66659399d2da1d2125089be`.
+- [com_33_scan_actor_mode_8070](../src/units/com_33_scan_actor_mode_8070.asm) covers COM_33.P [0x8070,0x80CE). Each copy has 94 bytes. SHA-256 `f5701a2214b4fc6bea965b46b83ad099dfffb17ec031ff38ed2fb0b8e4f80150`.
+- [com_34_scan_actor_mode_8070](../src/units/com_34_scan_actor_mode_8070.asm) covers COM_34.P [0x8070,0x80CE). Each copy has 94 bytes. SHA-256 `3c9555b11c07adc4380598b23ba60c648b7d45d49694064cf5823ec9f40e96c9`.
+- [com_35_scan_actor_mode_8070](../src/units/com_35_scan_actor_mode_8070.asm) covers COM_35.P [0x8070,0x80CE). Each copy has 94 bytes. SHA-256 `ada4ce7a1a1e2c11e04ef7a553fef161aba0202cf4597172ae0457129358892d`.
+- [com_40_scan_actor_mode_8070](../src/units/com_40_scan_actor_mode_8070.asm) covers COM_40.P [0x8070,0x80CE). Each copy has 94 bytes. SHA-256 `b3b3dd7617326a3c99038c6c1f499b8f71d77cc48813ed8a4cc773244692b260`.
+- [com_41_scan_actor_mode_8070](../src/units/com_41_scan_actor_mode_8070.asm) covers COM_41.P [0x8070,0x80CE). Each copy has 94 bytes. SHA-256 `d9211fa41448c05339383dc3e06bdaf89a954e9cf66cc6a28aba3264245e4537`.
+- [com_50_scan_actor_mode_80c0](../src/units/com_50_scan_actor_mode_80c0.asm) covers COM_50.P [0x80C0,0x811E). Each copy has 94 bytes. SHA-256 `b44019c1c7a2aff628e0a4b8e8519e38ef03b06d7841d5157294a172d11450f3`.
+- [com_51_scan_actor_mode_8070](../src/units/com_51_scan_actor_mode_8070.asm) covers COM_51.P [0x8070,0x80CE). Each copy has 94 bytes. SHA-256 `98f11d25b2ce971e2e89a86b47e0874086888c408b2c63a18d65d0c7379f43d3`.
+- [com_52_scan_actor_mode_8070](../src/units/com_52_scan_actor_mode_8070.asm) covers COM_52.P [0x8070,0x80CE). Each copy has 94 bytes. SHA-256 `adf7548d02376721018e09f2078ae4866d9fc879c9e846aa3f5dba53418e7fc3`.
+- [com_61_scan_actor_mode_8070](../src/units/com_61_scan_actor_mode_8070.asm) covers COM_61.P [0x8070,0x80CE). Each copy has 94 bytes. SHA-256 `c60776f3a769cf1c7416a099e61d49963eadbda3399d119265f45ae03ded6732`.
+- [com_65_scan_actor_mode_8070](../src/units/com_65_scan_actor_mode_8070.asm) covers COM_65.P [0x8070,0x80CE). Each copy has 94 bytes. SHA-256 `6eda6c92a88010f51e81dfd14d26cede06ee08fed83fb136e4b13532b0278cc2`.
+- [com_66_scan_actor_mode_8070](../src/units/com_66_scan_actor_mode_8070.asm) covers COM_66.P [0x8070,0x80CE). Each copy has 94 bytes. SHA-256 `65bbbfb59f8ce1a28a6f2d2bdae32e86bc98dd42b9b5ae6b5902a7f89de2998d`.
+- [com_67_scan_actor_mode_8070](../src/units/com_67_scan_actor_mode_8070.asm) covers COM_67.P [0x8070,0x80CE). Each copy has 94 bytes. SHA-256 `5838811497c2c1f02f5debaa2950ef63ee7d2f0c980b9f94679a2b0324d5e6f4`.
+- [com_70_scan_actor_mode_8070](../src/units/com_70_scan_actor_mode_8070.asm) covers COM_70.P [0x8070,0x80CE). Each copy has 94 bytes. SHA-256 `ed6da2461258e7f52979a3448fc07048226b7ff69a8fe32d4246eaeb40e7e0d0`.
+
+## Battle entry and selector audit
+
+The 30 standard COM images have three mapped panel calls at +0x6DD8, +0x700A and +0x704A. The actor editor at +0x67F0 commits the edited bytes to fields +$6F through +$75. Preserve the separate +0x6EF2 routine inside the panel gap.
+
+Only COM_11 has the traced +0x8AD2 call. In the 29 other copies, the call is unmapped. COM 20, 22, 30-35, 40, 41, 51, 61, 65-67, 70, 72 and 73 have the +0x8A8C registrar. Prove the saved +$38 continuation at +0x8D30. For the other 11, first establish the registrar.
+
+Keep +0x401E on hold. The +0x417A dispatch uses the eight mapped pointers at +0x417C to +0x40E4, +0x44A0, +0x44AA, +0x45DE, +0x4752, +0x419C, +0x42EE and +0x430A. Only $FFFF is remapped to zero. Prove all writes to $21ABEC restrict the selector to these slots or $FFFF. In particular, exclude confirmation of an empty +0x51F4 list. The +0x5406 write can zero-extend the $FF terminator to $00FF. In COM_10 that would read $4A790021 at +0x4578. Classify possible writers +0xB294 and +0xB45C. Also prove the target in $21AD88 for +0x42EC.

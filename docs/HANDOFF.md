@@ -1,12 +1,12 @@
 # Handoff - 2026-12-12
 
-The pilot and 9583 assembly units cover 9584 spans and 791824 bytes from 1861 sources. Actor scans and scene choices added 15 routines, 28 spans and 2132 bytes.
+The pilot and 9598 assembly units cover 9599 spans and 793234 bytes from 1876 sources. Actor mode scans added 15 routines, 15 spans and 1410 bytes.
 
-Strict mapped game code is 790110 / 1603300 bytes (49.28%). Cataloged-body overlap is 644690 / 1355508 (47.56%). Unique catalog overlap is 167992 / 328340 (51.16%). Unique source length is 201640 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 791520 / 1603300 bytes (49.37%). Cataloged-body overlap is 646100 / 1355508 (47.66%). Unique catalog overlap is 169402 / 328340 (51.59%). Unique source length is 203050 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 13108 entries and 11032 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 13093 entries and 11047 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
-The pilot and static ISO gates passed. All six gates and 248 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 dd883527761d668cad83d1444a2d774fdb5bce6387bff57e112579394d0daf03. Doctor reports missing pinned Git Perl and a Python version warning.
+The pilot and static ISO gates passed. All six gates and 248 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 edf3d521b5c3eca865f1df32c70f734e3fa12e66e0c280b19d8b2596df3cdb01. Doctor reports missing pinned Git Perl and a Python version warning.
 
 ## Track F storage and dispatch
 
@@ -36,6 +36,4 @@ Both boot replays had zero drops. See `build/runtime/subcpu-trace/run-h_12_lsy/v
 
 ## Next priorities
 
-1. Audit the 17 remaining actor scans at +0x8070 and COM_50 +0x80C0, then review the +0x6ECA record panel and its nested +0x6EF2 helper.
-2. Verify independent callers for the 29 other +0x8B2E copies.
-3. Preserve the four-word RAM-record test until the 32 unmapped possible direct-call sites in eight copies are classified.
+Check COM_71 and COM_73 at +0x8070. Review Track D2 gaps and independent callers for +0x6ECA and +0x8B2E. Preserve +0x401E until all indexed targets are proved.

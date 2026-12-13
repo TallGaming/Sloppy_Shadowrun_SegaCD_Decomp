@@ -8,11 +8,11 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-The pilot and 9583 assembly units cover 9584 spans and 791824 bytes from 1861 sources. Actor scans and scene choices added 15 routines, 28 spans and 2132 bytes.
+The pilot and 9598 assembly units cover 9599 spans and 793234 bytes from 1876 sources. Actor mode scans added 15 routines, 15 spans and 1410 bytes.
 
-Strict mapped game code is 790110 / 1603300 bytes (49.28%). Cataloged-body overlap is 644690 / 1355508 (47.56%). Unique catalog overlap is 167992 / 328340 (51.16%). Unique source length is 201640 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 791520 / 1603300 bytes (49.37%). Cataloged-body overlap is 646100 / 1355508 (47.66%). Unique catalog overlap is 169402 / 328340 (51.59%). Unique source length is 203050 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 13108 entries and 11032 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 13093 entries and 11047 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
 The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BTL header copy with zero dropped events. Track E records 10 conditional cross-file edges and 1600 bytes of vector CFGs. See [handoff](docs/HANDOFF.md) for the receipt and limits.
 
@@ -20,6 +20,21 @@ The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BT
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_31.P +0x8070 | 94 | [com_31_scan_actor_mode_8070](src/units/com_31_scan_actor_mode_8070.asm) |
+| main 68000 | COM_32.P +0x8070 | 94 | [com_32_scan_actor_mode_8070](src/units/com_32_scan_actor_mode_8070.asm) |
+| main 68000 | COM_33.P +0x8070 | 94 | [com_33_scan_actor_mode_8070](src/units/com_33_scan_actor_mode_8070.asm) |
+| main 68000 | COM_34.P +0x8070 | 94 | [com_34_scan_actor_mode_8070](src/units/com_34_scan_actor_mode_8070.asm) |
+| main 68000 | COM_35.P +0x8070 | 94 | [com_35_scan_actor_mode_8070](src/units/com_35_scan_actor_mode_8070.asm) |
+| main 68000 | COM_40.P +0x8070 | 94 | [com_40_scan_actor_mode_8070](src/units/com_40_scan_actor_mode_8070.asm) |
+| main 68000 | COM_41.P +0x8070 | 94 | [com_41_scan_actor_mode_8070](src/units/com_41_scan_actor_mode_8070.asm) |
+| main 68000 | COM_50.P +0x80C0 | 94 | [com_50_scan_actor_mode_80c0](src/units/com_50_scan_actor_mode_80c0.asm) |
+| main 68000 | COM_51.P +0x8070 | 94 | [com_51_scan_actor_mode_8070](src/units/com_51_scan_actor_mode_8070.asm) |
+| main 68000 | COM_52.P +0x8070 | 94 | [com_52_scan_actor_mode_8070](src/units/com_52_scan_actor_mode_8070.asm) |
+| main 68000 | COM_61.P +0x8070 | 94 | [com_61_scan_actor_mode_8070](src/units/com_61_scan_actor_mode_8070.asm) |
+| main 68000 | COM_65.P +0x8070 | 94 | [com_65_scan_actor_mode_8070](src/units/com_65_scan_actor_mode_8070.asm) |
+| main 68000 | COM_66.P +0x8070 | 94 | [com_66_scan_actor_mode_8070](src/units/com_66_scan_actor_mode_8070.asm) |
+| main 68000 | COM_67.P +0x8070 | 94 | [com_67_scan_actor_mode_8070](src/units/com_67_scan_actor_mode_8070.asm) |
+| main 68000 | COM_70.P +0x8070 | 94 | [com_70_scan_actor_mode_8070](src/units/com_70_scan_actor_mode_8070.asm) |
 | main 68000 | COM_42.P +0x2054 | 120 | [store_script_choice](src/shared/store_script_choice.s) |
 | main 68000 | COM_43.P +0x2054 | 120 | [store_script_choice](src/shared/store_script_choice.s) |
 | main 68000 | COM_44.P +0x2054 | 120 | [store_script_choice](src/shared/store_script_choice.s) |
