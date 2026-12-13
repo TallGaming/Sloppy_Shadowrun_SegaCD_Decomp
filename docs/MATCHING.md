@@ -3868,3 +3868,27 @@ Script state and input commands added 19 routines, 98 spans and 2416 bytes. The 
 - [enter_scene_mode_two_com23](../src/shared/enter_scene_mode_two_com23.s) covers COM_23.P, COM_24.P [0x2782,0x27BE). Each copy has 60 bytes. SHA-256 `460129b215fce82ecf76005dbdb7da3342702df7e7d5772634c3f2569b542db3`.
 - [select_flag_operand_com23](../src/shared/select_flag_operand_com23.s) covers COM_23.P, COM_24.P [0x249E,0x24D4). Each copy has 54 bytes. SHA-256 `9ae42d57bf0207530a14d51f94de726742ecffa5254669b442558fa92c4d4b2a`.
 - [start_input_timeout_com23](../src/shared/start_input_timeout_com23.s) covers COM_23.P, COM_24.P [0x1B04,0x1B3A). Each copy has 54 bytes. SHA-256 `2f3a436b56901ef4cfd1f8fe7844fb681b6aa7ca089d981de45dbe8d13574a7e`.
+
+## Scene actor setup at 12728 spans
+
+Scene actor setup added 19 routines, 23 spans and 4186 bytes. Script slot $38 enters +0x1C06. The mapped indexed read at +0x1C0E selects the actor table entry used by +0x1C20. Entry one leads to +0x8320 or COM_50 +0x8370. Each variant resets the actor slots, prepares the selected scene and assigns directional cells. The stored callback at +0x83D6 or COM_50 +0x8426 still lacks its own mapped entry.
+
+- [start_scene_actor_com_12](../src/shared/start_scene_actor_com_12.s) covers COM_12.P, COM_13.P [0x8320,0x83D6). Each copy has 182 bytes. SHA-256 `05af3c742e8f289d7ca6ee2d92ddd0f3aeafcff7ef08508437cf213da1ce7031`.
+- [start_scene_actor_com_30](../src/shared/start_scene_actor_com_30.s) covers COM_30.P, COM_72.P [0x8320,0x83D6). Each copy has 182 bytes. SHA-256 `860bde49f7660c3aff3549f4a19cd614e5c69b2b4327ec2bb02e04294d812885`.
+- [start_scene_actor_com_60](../src/shared/start_scene_actor_com_60.s) covers COM_60.P, COM_64.P [0x8320,0x83D6). Each copy has 182 bytes. SHA-256 `40317bc7ad89b09f80be63df5e428701ae7971ba931ae7cb1241ca1f2b9fe041`.
+- [start_scene_actor_com_62](../src/shared/start_scene_actor_com_62.s) covers COM_62.P, COM_63.P [0x8320,0x83D6). Each copy has 182 bytes. SHA-256 `cdd8b766935bed2b8320ba10d2b35e2de8f21d719b17df240a2351743b24312b`.
+- [com_10_start_scene_actor_8320](../src/units/com_10_start_scene_actor_8320.asm) covers COM_10.P [0x8320,0x83D6). Each copy has 182 bytes. SHA-256 `8a5945c1ba809233dc5d12c0cb2425d752de2a5df80d4a28f9373e6dcc25720f`.
+- [com_11_start_scene_actor_8320](../src/units/com_11_start_scene_actor_8320.asm) covers COM_11.P [0x8320,0x83D6). Each copy has 182 bytes. SHA-256 `c9140f8a5ad1c939837159efc211883a783c1ef2d1f04bc7cbb736a9f3dcab6f`.
+- [com_14_start_scene_actor_8320](../src/units/com_14_start_scene_actor_8320.asm) covers COM_14.P [0x8320,0x83D6). Each copy has 182 bytes. SHA-256 `9e722236cd8f98b166a6c7826fbec172ef8c2e17749769f335c98829b6f50432`.
+- [com_20_start_scene_actor_8320](../src/units/com_20_start_scene_actor_8320.asm) covers COM_20.P [0x8320,0x83D6). Each copy has 182 bytes. SHA-256 `56f985ea5e20b47469a4c71f5ceae758860f07fa822ae0de59b1f2a03db80808`.
+- [com_21_start_scene_actor_8320](../src/units/com_21_start_scene_actor_8320.asm) covers COM_21.P [0x8320,0x83D6). Each copy has 182 bytes. SHA-256 `f9d959f0de0426efbba0793b4cb27f34428bdf13f834fb6df874ba5f18c20dd2`.
+- [com_22_start_scene_actor_8320](../src/units/com_22_start_scene_actor_8320.asm) covers COM_22.P [0x8320,0x83D6). Each copy has 182 bytes. SHA-256 `2d93092fd2e5f014482808efab2b85d31b81e7783477ef5a24ce5c3af36218b9`.
+- [com_31_start_scene_actor_8320](../src/units/com_31_start_scene_actor_8320.asm) covers COM_31.P [0x8320,0x83D6). Each copy has 182 bytes. SHA-256 `6d07d1686edc2decdd420ae9aa260aac9287b8087e1f618e2705dd7de85449e5`.
+- [com_32_start_scene_actor_8320](../src/units/com_32_start_scene_actor_8320.asm) covers COM_32.P [0x8320,0x83D6). Each copy has 182 bytes. SHA-256 `5ce1c6eaf8d1ff5e4ce0e6eca33164bcdeb0f64d40688b821fe469f488e5a333`.
+- [com_33_start_scene_actor_8320](../src/units/com_33_start_scene_actor_8320.asm) covers COM_33.P [0x8320,0x83D6). Each copy has 182 bytes. SHA-256 `897d07c4369d30c3a03061fdee11bbc2ab53fc1ddc2c271f497753e5a984624f`.
+- [com_34_start_scene_actor_8320](../src/units/com_34_start_scene_actor_8320.asm) covers COM_34.P [0x8320,0x83D6). Each copy has 182 bytes. SHA-256 `493f93678e8ce0339a1dd8d7ecad11cc58bb5fb1885cef851e07b1c3335e0b60`.
+- [com_35_start_scene_actor_8320](../src/units/com_35_start_scene_actor_8320.asm) covers COM_35.P [0x8320,0x83D6). Each copy has 182 bytes. SHA-256 `c2f835f5b302984fc302ab620d00447cc12271e03f4a2b08f4b09327d87e1fc4`.
+- [com_40_start_scene_actor_8320](../src/units/com_40_start_scene_actor_8320.asm) covers COM_40.P [0x8320,0x83D6). Each copy has 182 bytes. SHA-256 `99b544b85d2d6093a837d9b51f769061f35c2f438e130a84288e32c04a2c2d4d`.
+- [com_41_start_scene_actor_8320](../src/units/com_41_start_scene_actor_8320.asm) covers COM_41.P [0x8320,0x83D6). Each copy has 182 bytes. SHA-256 `5cd3669856fbaa4a90cd7d007f39b1fa091420f413b68e42db9e9337dc99ad11`.
+- [com_50_start_scene_actor_8370](../src/units/com_50_start_scene_actor_8370.asm) covers COM_50.P [0x8370,0x8426). Each copy has 182 bytes. SHA-256 `2078597947f132f53f4bc4a35a7c000822bb692ef272b2bd3b31da4ed26a80d2`.
+- [com_51_start_scene_actor_8320](../src/units/com_51_start_scene_actor_8320.asm) covers COM_51.P [0x8320,0x83D6). Each copy has 182 bytes. SHA-256 `ed881c1a80715dedd7b54e014b5fcfe6d93c31c21397372fb2b9de61aeea0a66`.

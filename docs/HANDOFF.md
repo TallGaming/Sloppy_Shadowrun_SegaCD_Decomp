@@ -1,12 +1,12 @@
 # Handoff - 2026-12-13
 
-The pilot and 12704 assembly units cover 12705 spans and 970466 bytes from 2080 sources. Script state and input commands added 19 routines, 98 spans and 2416 bytes.
+The pilot and 12727 assembly units cover 12728 spans and 974652 bytes from 2099 sources. Scene actor setup added 19 routines, 23 spans and 4186 bytes.
 
-Strict mapped game code is 968752 / 1603300 bytes (60.42%). Cataloged-body overlap is 765548 / 1355508 (56.48%). Unique catalog overlap is 180718 / 328340 (55.04%). Unique source length is 264756 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 972938 / 1603300 bytes (60.68%). Cataloged-body overlap is 769734 / 1355508 (56.79%). Unique catalog overlap is 184176 / 328340 (56.09%). Unique source length is 268214 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 10016 entries and 14153 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 9993 entries and 14176 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
-The pilot and static ISO gates passed. All six gates and 248 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d. Doctor reports missing pinned Git Perl and a Python version warning.
+The pilot and static ISO gates passed. All six gates and 248 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 5da046a1229e9e74611bb0e89b4ec4e78e90082cb00c4a9abd4744952af18f55. Doctor reports missing pinned Git Perl and a Python version warning.
 
 ## Track F storage and dispatch
 
@@ -36,4 +36,4 @@ Both boot replays had zero drops. See `build/runtime/subcpu-trace/run-h_12_lsy/v
 
 ## Next priorities
 
-Continue the remaining scene and actor command audit. Check all script operands and callback producers against the current map.
+Finish the remaining actor setup variants and audit the mapped record and grid helpers. Preserve the unsupported actor callback.

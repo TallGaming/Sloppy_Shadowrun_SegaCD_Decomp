@@ -8,11 +8,11 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-The pilot and 12704 assembly units cover 12705 spans and 970466 bytes from 2080 sources. Script state and input commands added 19 routines, 98 spans and 2416 bytes.
+The pilot and 12727 assembly units cover 12728 spans and 974652 bytes from 2099 sources. Scene actor setup added 19 routines, 23 spans and 4186 bytes.
 
-Strict mapped game code is 968752 / 1603300 bytes (60.42%). Cataloged-body overlap is 765548 / 1355508 (56.48%). Unique catalog overlap is 180718 / 328340 (55.04%). Unique source length is 264756 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 972938 / 1603300 bytes (60.68%). Cataloged-body overlap is 769734 / 1355508 (56.79%). Unique catalog overlap is 184176 / 328340 (56.09%). Unique source length is 268214 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 10016 entries and 14153 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 9993 entries and 14176 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
 The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BTL header copy with zero dropped events. Track E records 10 conditional cross-file edges and 1600 bytes of vector CFGs. See [handoff](docs/HANDOFF.md) for the receipt and limits.
 
@@ -20,6 +20,29 @@ The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BT
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_12.P +0x8320 | 182 | [start_scene_actor_com_12](src/shared/start_scene_actor_com_12.s) |
+| main 68000 | COM_13.P +0x8320 | 182 | [start_scene_actor_com_12](src/shared/start_scene_actor_com_12.s) |
+| main 68000 | COM_30.P +0x8320 | 182 | [start_scene_actor_com_30](src/shared/start_scene_actor_com_30.s) |
+| main 68000 | COM_72.P +0x8320 | 182 | [start_scene_actor_com_30](src/shared/start_scene_actor_com_30.s) |
+| main 68000 | COM_60.P +0x8320 | 182 | [start_scene_actor_com_60](src/shared/start_scene_actor_com_60.s) |
+| main 68000 | COM_64.P +0x8320 | 182 | [start_scene_actor_com_60](src/shared/start_scene_actor_com_60.s) |
+| main 68000 | COM_62.P +0x8320 | 182 | [start_scene_actor_com_62](src/shared/start_scene_actor_com_62.s) |
+| main 68000 | COM_63.P +0x8320 | 182 | [start_scene_actor_com_62](src/shared/start_scene_actor_com_62.s) |
+| main 68000 | COM_10.P +0x8320 | 182 | [com_10_start_scene_actor_8320](src/units/com_10_start_scene_actor_8320.asm) |
+| main 68000 | COM_11.P +0x8320 | 182 | [com_11_start_scene_actor_8320](src/units/com_11_start_scene_actor_8320.asm) |
+| main 68000 | COM_14.P +0x8320 | 182 | [com_14_start_scene_actor_8320](src/units/com_14_start_scene_actor_8320.asm) |
+| main 68000 | COM_20.P +0x8320 | 182 | [com_20_start_scene_actor_8320](src/units/com_20_start_scene_actor_8320.asm) |
+| main 68000 | COM_21.P +0x8320 | 182 | [com_21_start_scene_actor_8320](src/units/com_21_start_scene_actor_8320.asm) |
+| main 68000 | COM_22.P +0x8320 | 182 | [com_22_start_scene_actor_8320](src/units/com_22_start_scene_actor_8320.asm) |
+| main 68000 | COM_31.P +0x8320 | 182 | [com_31_start_scene_actor_8320](src/units/com_31_start_scene_actor_8320.asm) |
+| main 68000 | COM_32.P +0x8320 | 182 | [com_32_start_scene_actor_8320](src/units/com_32_start_scene_actor_8320.asm) |
+| main 68000 | COM_33.P +0x8320 | 182 | [com_33_start_scene_actor_8320](src/units/com_33_start_scene_actor_8320.asm) |
+| main 68000 | COM_34.P +0x8320 | 182 | [com_34_start_scene_actor_8320](src/units/com_34_start_scene_actor_8320.asm) |
+| main 68000 | COM_35.P +0x8320 | 182 | [com_35_start_scene_actor_8320](src/units/com_35_start_scene_actor_8320.asm) |
+| main 68000 | COM_40.P +0x8320 | 182 | [com_40_start_scene_actor_8320](src/units/com_40_start_scene_actor_8320.asm) |
+| main 68000 | COM_41.P +0x8320 | 182 | [com_41_start_scene_actor_8320](src/units/com_41_start_scene_actor_8320.asm) |
+| main 68000 | COM_50.P +0x8370 | 182 | [com_50_start_scene_actor_8370](src/units/com_50_start_scene_actor_8370.asm) |
+| main 68000 | COM_51.P +0x8320 | 182 | [com_51_start_scene_actor_8320](src/units/com_51_start_scene_actor_8320.asm) |
 | main 68000 | COM_42.P +0x1E20 | 24 | [copy_scene_slot_com42](src/shared/copy_scene_slot_com42.s) |
 | main 68000 | COM_43.P +0x1E20 | 24 | [copy_scene_slot_com42](src/shared/copy_scene_slot_com42.s) |
 | main 68000 | COM_44.P +0x1E20 | 24 | [copy_scene_slot_com42](src/shared/copy_scene_slot_com42.s) |
