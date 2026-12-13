@@ -8,11 +8,11 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-The pilot and 10387 assembly units cover 10388 spans and 856572 bytes from 1913 sources. Actor attribute editors added 13 routines, 17 spans and 31688 bytes.
+The pilot and 10400 assembly units cover 10401 spans and 880804 bytes from 1926 sources. Actor attribute editors added 13 routines, 13 spans and 24232 bytes.
 
-Strict mapped game code is 854858 / 1603300 bytes (53.32%). Cataloged-body overlap is 675886 / 1355508 (49.86%). Unique catalog overlap is 171142 / 328340 (52.12%). Unique source length is 230940 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 879090 / 1603300 bytes (54.83%). Cataloged-body overlap is 675886 / 1355508 (49.86%). Unique catalog overlap is 171142 / 328340 (52.12%). Unique source length is 255172 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 12335 entries and 11836 closed identities, with no active claims. It includes 101 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 12322 entries and 11849 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
 The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BTL header copy with zero dropped events. Track E records 10 conditional cross-file edges and 1600 bytes of vector CFGs. See [handoff](docs/HANDOFF.md) for the receipt and limits.
 
@@ -20,6 +20,19 @@ The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BT
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_34.P +0x67F0 | 1864 | [com_34_edit_actor_attributes_67f0](src/units/com_34_edit_actor_attributes_67f0.asm) |
+| main 68000 | COM_35.P +0x67F0 | 1864 | [com_35_edit_actor_attributes_67f0](src/units/com_35_edit_actor_attributes_67f0.asm) |
+| main 68000 | COM_40.P +0x67F0 | 1864 | [com_40_edit_actor_attributes_67f0](src/units/com_40_edit_actor_attributes_67f0.asm) |
+| main 68000 | COM_41.P +0x67F0 | 1864 | [com_41_edit_actor_attributes_67f0](src/units/com_41_edit_actor_attributes_67f0.asm) |
+| main 68000 | COM_51.P +0x67F0 | 1864 | [com_51_edit_actor_attributes_67f0](src/units/com_51_edit_actor_attributes_67f0.asm) |
+| main 68000 | COM_52.P +0x67F0 | 1864 | [com_52_edit_actor_attributes_67f0](src/units/com_52_edit_actor_attributes_67f0.asm) |
+| main 68000 | COM_61.P +0x67F0 | 1864 | [com_61_edit_actor_attributes_67f0](src/units/com_61_edit_actor_attributes_67f0.asm) |
+| main 68000 | COM_65.P +0x67F0 | 1864 | [com_65_edit_actor_attributes_67f0](src/units/com_65_edit_actor_attributes_67f0.asm) |
+| main 68000 | COM_66.P +0x67F0 | 1864 | [com_66_edit_actor_attributes_67f0](src/units/com_66_edit_actor_attributes_67f0.asm) |
+| main 68000 | COM_67.P +0x67F0 | 1864 | [com_67_edit_actor_attributes_67f0](src/units/com_67_edit_actor_attributes_67f0.asm) |
+| main 68000 | COM_70.P +0x67F0 | 1864 | [com_70_edit_actor_attributes_67f0](src/units/com_70_edit_actor_attributes_67f0.asm) |
+| main 68000 | COM_71.P +0x67F0 | 1864 | [com_71_edit_actor_attributes_67f0](src/units/com_71_edit_actor_attributes_67f0.asm) |
+| main 68000 | COM_73.P +0x67F0 | 1864 | [com_73_edit_actor_attributes_67f0](src/units/com_73_edit_actor_attributes_67f0.asm) |
 | main 68000 | COM_12.P +0x67F0 | 1864 | [edit_actor_attributes_com_12](src/shared/edit_actor_attributes_com_12.s) |
 | main 68000 | COM_13.P +0x67F0 | 1864 | [edit_actor_attributes_com_12](src/shared/edit_actor_attributes_com_12.s) |
 | main 68000 | COM_30.P +0x67F0 | 1864 | [edit_actor_attributes_com_30](src/shared/edit_actor_attributes_com_30.s) |

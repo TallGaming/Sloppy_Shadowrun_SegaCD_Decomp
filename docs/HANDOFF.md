@@ -1,12 +1,12 @@
 # Handoff - 2026-12-12
 
-The pilot and 10387 assembly units cover 10388 spans and 856572 bytes from 1913 sources. Actor attribute editors added 13 routines, 17 spans and 31688 bytes.
+The pilot and 10400 assembly units cover 10401 spans and 880804 bytes from 1926 sources. Actor attribute editors added 13 routines, 13 spans and 24232 bytes.
 
-Strict mapped game code is 854858 / 1603300 bytes (53.32%). Cataloged-body overlap is 675886 / 1355508 (49.86%). Unique catalog overlap is 171142 / 328340 (52.12%). Unique source length is 230940 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 879090 / 1603300 bytes (54.83%). Cataloged-body overlap is 675886 / 1355508 (49.86%). Unique catalog overlap is 171142 / 328340 (52.12%). Unique source length is 255172 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 12335 entries and 11836 closed identities, with no active claims. It includes 101 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 12322 entries and 11849 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
-The pilot and static ISO gates passed. All six gates and 248 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 403c2257aa6b52490ff28bb6613a2528cc10037c42964646d5eaa735ed66e033. Doctor reports missing pinned Git Perl and a Python version warning.
+The pilot and static ISO gates passed. All six gates and 248 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 f40ca1242bed7117fe3d5b1bc63dc093539498426c64948c3de7222075730fa4. Doctor reports missing pinned Git Perl and a Python version warning.
 
 ## Track F storage and dispatch
 
@@ -36,4 +36,4 @@ Both boot replays had zero drops. See `build/runtime/subcpu-trace/run-h_12_lsy/v
 
 ## Next priorities
 
-Finish the 13 remaining +0x67F0 editor variants starting at COM_34.
+Review Track C2 producers and remaining scene grid, direction and script flag copies. Keep the +0x8B2E and +0x401E holds.
