@@ -1,3 +1,3 @@
-State: 9678 matched spans / 795848 bytes. 89 Track C2 callbacks remain queued.
-Evidence: Actor scans and script tasks added 15 routines, 79 spans and 2614 bytes. The static ISO matches.
-Next: Finish the remaining actor mode commands and the 30 record panels at +0x6ECA. Check the mapped motion and action callers. Keep the +0x8B2E and +0x401E holds in MATCHING.md.
+State: 9911 matched spans / 809258 bytes. 119 Track C2 callbacks remain queued.
+Evidence: Actor modes, record panels and scene motion added 15 routines, 233 spans and 13410 bytes. The static ISO matches.
+Next: Audit the remaining script table roots and record actions. Keep the grid callers and battle selector on hold. Review the Track C2 producers.

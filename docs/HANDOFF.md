@@ -1,12 +1,12 @@
 # Handoff - 2026-12-12
 
-The pilot and 9677 assembly units cover 9678 spans and 795848 bytes from 1891 sources. Actor scans and script tasks added 15 routines, 79 spans and 2614 bytes.
+The pilot and 9910 assembly units cover 9911 spans and 809258 bytes from 1899 sources. Actor modes, record panels and scene motion added 15 routines, 233 spans and 13410 bytes.
 
-Strict mapped game code is 794134 / 1603300 bytes (49.53%). Cataloged-body overlap is 648714 / 1355508 (47.86%). Unique catalog overlap is 170960 / 328340 (52.07%). Unique source length is 204608 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 807544 / 1603300 bytes (50.37%). Cataloged-body overlap is 662124 / 1355508 (48.85%). Unique catalog overlap is 171142 / 328340 (52.12%). Unique source length is 204844 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 13015 entries and 11126 closed identities, with no active claims. It includes 89 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 12812 entries and 11359 closed identities, with no active claims. It includes 119 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
-The pilot and static ISO gates passed. All six gates and 248 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 45a13e79bcde7b7b59345150a2464e2e1a35e6c03f15ff5a49910847e91f76b6. Doctor reports missing pinned Git Perl and a Python version warning.
+The pilot and static ISO gates passed. All six gates and 248 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 6a946c725d7b3478ffbff2700e15a740e2456fe501434e47c8c0b163015983a0. Doctor reports missing pinned Git Perl and a Python version warning.
 
 ## Track F storage and dispatch
 
@@ -36,4 +36,4 @@ Both boot replays had zero drops. See `build/runtime/subcpu-trace/run-h_12_lsy/v
 
 ## Next priorities
 
-Finish the remaining actor mode commands and the 30 record panels at +0x6ECA. Check the mapped motion and action callers. Keep the +0x8B2E and +0x401E holds in MATCHING.md.
+Audit the remaining script table roots and record actions. Keep the grid callers and battle selector on hold. Review the Track C2 producers.
