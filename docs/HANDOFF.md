@@ -1,12 +1,12 @@
 # Handoff - 2026-12-13
 
-The pilot and 14775 assembly units cover 14776 spans and 1071968 bytes from 2508 sources. Target action components in the first overlay group added 14 routines, 16 spans and 3232 bytes.
+The pilot and 14791 assembly units cover 14792 spans and 1075186 bytes from 2522 sources. Target action components in the remaining overlays added 14 routines, 16 spans and 3218 bytes.
 
-Strict mapped game code is 1070254 / 1603324 bytes (66.75%). Cataloged-body overlap is 865336 / 1355508 (63.84%). Unique catalog overlap is 224736 / 328340 (68.45%). Unique source length is 310426 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 1073472 / 1603324 bytes (66.95%). Cataloged-body overlap is 868554 / 1355508 (64.08%). Unique catalog overlap is 227550 / 328340 (69.30%). Unique source length is 313240 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 7946 entries and 16224 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 7930 entries and 16240 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
-The pilot and static ISO gates passed. All six gates and 252 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 27381c87f2a57933ddccc6759f7be7ce231c7bdcdc1945b8ff9c9714b5d5042b. Doctor reports missing pinned Git Perl and a Python version warning.
+The pilot and static ISO gates passed. All six gates and 252 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 59f0e81248713acf0a100e5fcb90c9cbc9d37be53da8c3c1342bd2a3e21b9379. Doctor reports missing pinned Git Perl and a Python version warning.
 
 ## Track F storage and dispatch
 
@@ -42,4 +42,4 @@ The replay confirmed the scheduler call to +0x401E and 44 new resume PCs after f
 
 ## Next priorities
 
-Verify the remaining target action components and the COM_68 field at +0x75.
+Verify the 19 COM_68 actor panel commands called by the selection controller.
