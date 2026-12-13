@@ -1,12 +1,12 @@
 # Handoff - 2026-12-12
 
-The pilot and 9910 assembly units cover 9911 spans and 809258 bytes from 1899 sources. Actor modes, record panels and scene motion added 15 routines, 233 spans and 13410 bytes.
+The pilot and 10370 assembly units cover 10371 spans and 824884 bytes from 1900 sources. Script dispatch and actor editing added 15 routines, 460 spans and 15626 bytes.
 
-Strict mapped game code is 807544 / 1603300 bytes (50.37%). Cataloged-body overlap is 662124 / 1355508 (48.85%). Unique catalog overlap is 171142 / 328340 (52.12%). Unique source length is 204844 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 823170 / 1603300 bytes (51.34%). Cataloged-body overlap is 675886 / 1355508 (49.86%). Unique catalog overlap is 171142 / 328340 (52.12%). Unique source length is 206708 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 12812 entries and 11359 closed identities, with no active claims. It includes 119 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 12352 entries and 11819 closed identities, with no active claims. It includes 118 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
-The pilot and static ISO gates passed. All six gates and 248 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 6a946c725d7b3478ffbff2700e15a740e2456fe501434e47c8c0b163015983a0. Doctor reports missing pinned Git Perl and a Python version warning.
+The pilot and static ISO gates passed. All six gates and 248 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 88510be55377dc1da9a6b91d733e129c1a4a7bff864af8f36dd01f16412dc06d. Doctor reports missing pinned Git Perl and a Python version warning.
 
 ## Track F storage and dispatch
 
@@ -36,4 +36,4 @@ Both boot replays had zero drops. See `build/runtime/subcpu-trace/run-h_12_lsy/v
 
 ## Next priorities
 
-Audit the remaining script table roots and record actions. Keep the grid callers and battle selector on hold. Review the Track C2 producers.
+Process 26 distinct Track C2 actor editor bodies at +0x67F0. Check the +0x67CA registration, nested panel and two overlay operands in each copy.
