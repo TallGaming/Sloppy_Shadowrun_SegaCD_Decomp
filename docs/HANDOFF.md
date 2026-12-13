@@ -1,12 +1,12 @@
 # Handoff - 2026-12-13
 
-The pilot and 14391 assembly units cover 14392 spans and 1033114 bytes from 2413 sources. Scene actor frames and record status added 18 routines, 18 spans and 622 bytes.
+The pilot and 14516 assembly units cover 14517 spans and 1035294 bytes from 2428 sources. Scene flags and actor placement added 15 routines, 125 spans and 2180 bytes.
 
-Strict mapped game code is 1031400 / 1603300 bytes (64.33%). Cataloged-body overlap is 828196 / 1355508 (61.10%). Unique catalog overlap is 201412 / 328340 (61.34%). Unique source length is 285384 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 1033580 / 1603300 bytes (64.47%). Cataloged-body overlap is 830376 / 1355508 (61.26%). Unique catalog overlap is 201900 / 328340 (61.49%). Unique source length is 285876 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 8329 entries and 15840 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 8204 entries and 15965 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
-The pilot and static ISO gates passed. All six gates and 248 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 4f6aa170593827484ee31df641c007949327fd2ec3a2fa3ca868ce8ec04209cb. Doctor reports missing pinned Git Perl and a Python version warning.
+The pilot and static ISO gates passed. All six gates and 248 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 fdfbde2913fe952df0d0decdfe85270b34ed7ab75bb6d6f33fe078a8127b772b. Doctor reports missing pinned Git Perl and a Python version warning.
 
 ## Track F storage and dispatch
 
@@ -36,4 +36,4 @@ Both boot replays had zero drops. See `build/runtime/subcpu-trace/run-h_12_lsy/v
 
 ## Next priorities
 
-Check additional battle turns and overlay loads. Keep unverified actor continuations on hold. Keep the battle continuation and selector holds until every edge is proved.
+Check additional battle turns and overlay loads. Keep the battle continuation and selector holds until every edge is proved.
