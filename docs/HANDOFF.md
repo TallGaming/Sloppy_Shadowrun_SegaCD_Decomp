@@ -1,12 +1,12 @@
-# Handoff - 2026-12-12
+# Handoff - 2026-12-13
 
-The pilot and 12606 assembly units cover 12607 spans and 968050 bytes from 2061 sources. Group flags and scene branches added 18 routines, 100 spans and 3112 bytes.
+The pilot and 12704 assembly units cover 12705 spans and 970466 bytes from 2080 sources. Script state and input commands added 19 routines, 98 spans and 2416 bytes.
 
-Strict mapped game code is 966336 / 1603300 bytes (60.27%). Cataloged-body overlap is 763132 / 1355508 (56.30%). Unique catalog overlap is 180162 / 328340 (54.87%). Unique source length is 264200 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 968752 / 1603300 bytes (60.42%). Cataloged-body overlap is 765548 / 1355508 (56.48%). Unique catalog overlap is 180718 / 328340 (55.04%). Unique source length is 264756 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 10114 entries and 14055 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 10016 entries and 14153 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
-The pilot and static ISO gates passed. All six gates and 248 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a. Doctor reports missing pinned Git Perl and a Python version warning.
+The pilot and static ISO gates passed. All six gates and 248 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d. Doctor reports missing pinned Git Perl and a Python version warning.
 
 ## Track F storage and dispatch
 
@@ -36,4 +36,4 @@ Both boot replays had zero drops. See `build/runtime/subcpu-trace/run-h_12_lsy/v
 
 ## Next priorities
 
-Review the remaining mapped scene record operations, including the COM_23 and COM_42 flag and slot commands.
+Continue the remaining scene and actor command audit. Check all script operands and callback producers against the current map.

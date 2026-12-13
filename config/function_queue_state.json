@@ -87019,6 +87019,37 @@
       "toolchain": "pinned vasm m68000 -Fbin -no-opt",
       "worker_authorization": "User authorized this local matching batch"
     },
+    "COM_23.P:[0x1B04,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_23-1b04-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "2f3a436b56901ef4cfd1f8fe7844fb681b6aa7ca089d981de45dbe8d13574a7e",
+      "claimed_at": "2026-12-12T23:53:42-05:00",
+      "dedup_key": "fee871565f37f3c6a85922afbf1a6ea987145e2e63d0579856bf4f276d53b58e",
+      "event": "CLOSE",
+      "evidence": "Register the input callback before saving the selected input and timeout. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "c1e4d5661474a4be74eb09f64b504aeda6f6be9483ac099ecaab576a259ea443",
+      "function_id": "COM_23.P:[0x1B04,extent-pending)",
+      "hypothesis": "Register the input callback before saving the selected input and timeout.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
     "COM_23.P:[0x1B3A,extent-pending)": {
       "approach": "Audit callback registration, CFG, exact copies, unknown calls and protected ranges; compare pinned vasm and static disc",
       "at": "2026-12-11T13:26:29-05:00",
@@ -87530,6 +87561,37 @@
       "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
       "worker_authorization": "User authorized local matching cycles"
     },
+    "COM_23.P:[0x2414,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_23-2414-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "e13c4bfcae5b4fe803f912c441b2d1c57c9a20511a9cdeb4530273d5ce95ad6e",
+      "claimed_at": "2026-12-12T23:53:42-05:00",
+      "dedup_key": "85356ad0bf2713d0524e1f2e87b66c12db279c1a7246dc73a63a664413deb973",
+      "event": "CLOSE",
+      "evidence": "Use the argument for both the Word RAM table index and the state bank index. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "d153e1b8831582e3eb7da83aec68b0d95e3b83b960e6d459241623c6d523ad3b",
+      "function_id": "COM_23.P:[0x2414,extent-pending)",
+      "hypothesis": "Use the argument for both the Word RAM table index and the state bank index.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
     "COM_23.P:[0x2452,extent-pending)": {
       "approach": "Check mapped entries, complete CFG and exact overlay bytes",
       "at": "2026-12-12T23:48:53-05:00",
@@ -87552,6 +87614,37 @@
       "parks": 0,
       "receipt_path": "gate_receipt.json",
       "receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_23.P:[0x249E,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_23-249e-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "9ae42d57bf0207530a14d51f94de726742ecffa5254669b442558fa92c4d4b2a",
+      "claimed_at": "2026-12-12T23:53:42-05:00",
+      "dedup_key": "4dc6b783bf84278adf0bc39703908f52dbc32ac07a892634409b18de18ec75f4",
+      "event": "CLOSE",
+      "evidence": "Use the high operand byte on equality and the low byte otherwise. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "db2f81093761e4b1091b05d318055b9b34451ebe9dc8ff0ec1084931585cc8d3",
+      "function_id": "COM_23.P:[0x249E,extent-pending)",
+      "hypothesis": "Use the high operand byte on equality and the low byte otherwise.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
       "result": "MATCH",
       "scheduled_ladder": {
         "budget_minutes": 10,
@@ -87652,6 +87745,37 @@
       "parks": 0,
       "receipt_path": "gate_receipt.json",
       "receipt_sha256": "19373a670df7f501beb695d78354865450cba0929ea023b807fcab0a0a5e9ed7",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_23.P:[0x2782,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_23-2782-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "460129b215fce82ecf76005dbdb7da3342702df7e7d5772634c3f2569b542db3",
+      "claimed_at": "2026-12-12T23:53:42-05:00",
+      "dedup_key": "ead262405b102460ebb75dba17fece0645b886c0190030df4178f7989b85274a",
+      "event": "CLOSE",
+      "evidence": "Save the next scene command and clear both state words for mode two. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "01b81fb1d24ba301c962d8b0a07282412ea48fbe5519361875d2389114cbe18f",
+      "function_id": "COM_23.P:[0x2782,extent-pending)",
+      "hypothesis": "Save the next scene command and clear both state words for mode two.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
       "result": "MATCH",
       "scheduled_ladder": {
         "budget_minutes": 10,
@@ -94964,6 +95088,37 @@
       "toolchain": "pinned vasm m68000 -Fbin -no-opt",
       "worker_authorization": "User authorized this local matching batch"
     },
+    "COM_24.P:[0x1B04,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_24-1b04-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "2f3a436b56901ef4cfd1f8fe7844fb681b6aa7ca089d981de45dbe8d13574a7e",
+      "claimed_at": "2026-12-12T23:53:42-05:00",
+      "dedup_key": "d5a06156d482f6c612531f1e5ae31cc4106a5be445f3c43d6bee94f6d7c6c17a",
+      "event": "CLOSE",
+      "evidence": "Register the input callback before saving the selected input and timeout. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "c1e4d5661474a4be74eb09f64b504aeda6f6be9483ac099ecaab576a259ea443",
+      "function_id": "COM_24.P:[0x1B04,extent-pending)",
+      "hypothesis": "Register the input callback before saving the selected input and timeout.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
     "COM_24.P:[0x1B3A,extent-pending)": {
       "approach": "Audit callback registration, CFG, exact copies, unknown calls and protected ranges; compare pinned vasm and static disc",
       "at": "2026-12-11T13:26:29-05:00",
@@ -95475,6 +95630,37 @@
       "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
       "worker_authorization": "User authorized local matching cycles"
     },
+    "COM_24.P:[0x2414,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_24-2414-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "e13c4bfcae5b4fe803f912c441b2d1c57c9a20511a9cdeb4530273d5ce95ad6e",
+      "claimed_at": "2026-12-12T23:53:42-05:00",
+      "dedup_key": "5e9a0a2022d595476bbfb6a8776062a9a4e1fe611b0f8cfe55581cf90e8eae8a",
+      "event": "CLOSE",
+      "evidence": "Use the argument for both the Word RAM table index and the state bank index. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "d153e1b8831582e3eb7da83aec68b0d95e3b83b960e6d459241623c6d523ad3b",
+      "function_id": "COM_24.P:[0x2414,extent-pending)",
+      "hypothesis": "Use the argument for both the Word RAM table index and the state bank index.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
     "COM_24.P:[0x2452,extent-pending)": {
       "approach": "Check mapped entries, complete CFG and exact overlay bytes",
       "at": "2026-12-12T23:48:53-05:00",
@@ -95497,6 +95683,37 @@
       "parks": 0,
       "receipt_path": "gate_receipt.json",
       "receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_24.P:[0x249E,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_24-249e-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "9ae42d57bf0207530a14d51f94de726742ecffa5254669b442558fa92c4d4b2a",
+      "claimed_at": "2026-12-12T23:53:42-05:00",
+      "dedup_key": "909db41d71787316853abc18389f4635651beb65114b60169160df0bdf0436e3",
+      "event": "CLOSE",
+      "evidence": "Use the high operand byte on equality and the low byte otherwise. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "db2f81093761e4b1091b05d318055b9b34451ebe9dc8ff0ec1084931585cc8d3",
+      "function_id": "COM_24.P:[0x249E,extent-pending)",
+      "hypothesis": "Use the high operand byte on equality and the low byte otherwise.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
       "result": "MATCH",
       "scheduled_ladder": {
         "budget_minutes": 10,
@@ -95597,6 +95814,37 @@
       "parks": 0,
       "receipt_path": "gate_receipt.json",
       "receipt_sha256": "19373a670df7f501beb695d78354865450cba0929ea023b807fcab0a0a5e9ed7",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_24.P:[0x2782,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_24-2782-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "460129b215fce82ecf76005dbdb7da3342702df7e7d5772634c3f2569b542db3",
+      "claimed_at": "2026-12-12T23:53:42-05:00",
+      "dedup_key": "6735fd26eb7db44ebfa49e16f722a71098a26ab45a5ac839f7b4ecb1f7c29961",
+      "event": "CLOSE",
+      "evidence": "Save the next scene command and clear both state words for mode two. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "01b81fb1d24ba301c962d8b0a07282412ea48fbe5519361875d2389114cbe18f",
+      "function_id": "COM_24.P:[0x2782,extent-pending)",
+      "hypothesis": "Save the next scene command and clear both state words for mode two.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
       "result": "MATCH",
       "scheduled_ladder": {
         "budget_minutes": 10,
@@ -190151,6 +190399,130 @@
       "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
       "worker_authorization": "User authorized local matching cycles"
     },
+    "COM_42.P:[0x1BA6,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_42-1ba6-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "3eb39474a331055cd0df7a1c4ceb692d0d0717088888802bdd76dc05d1b569ff",
+      "claimed_at": "2026-12-12T23:53:41-05:00",
+      "dedup_key": "277c34ae56c4522b11a4ff33324ed1b58d017f2aa899eb24f3b036109adc2815",
+      "event": "CLOSE",
+      "evidence": "Join the two halves of the value and write it to the following script address. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "715e7ae4969fa140773b0a66b09cb6a162ada6739cb630d0881b628797ffc559",
+      "function_id": "COM_42.P:[0x1BA6,extent-pending)",
+      "hypothesis": "Join the two halves of the value and write it to the following script address.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_42.P:[0x1BBC,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_42-1bbc-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "ab03701d3c8281c2fcaa8d2aad7d28fbdc26fdc78b2948d2e50b4974209385b6",
+      "claimed_at": "2026-12-12T23:53:41-05:00",
+      "dedup_key": "948f7faad4b7d446b077cd34a562d2ebcc9cc4caaafcc060e6050fa9106d32e1",
+      "event": "CLOSE",
+      "evidence": "Advance the scene cursor past the address and apply the command argument. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "5db1907494637813023c98e22ee30b00dc3f2c7a5ef7099e8252165b58ea07c8",
+      "function_id": "COM_42.P:[0x1BBC,extent-pending)",
+      "hypothesis": "Advance the scene cursor past the address and apply the command argument.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_42.P:[0x1BCE,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_42-1bce-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "e8f04e9dc7db3e16901a44b98721ed1bdb7cf1f0db9152faf6bd92d7d5d07f46",
+      "claimed_at": "2026-12-12T23:53:41-05:00",
+      "dedup_key": "d098888cfe4031d1e8bc501ac126c2b12ae59f4f614d2bfb5d6d82b6dc3d9a52",
+      "event": "CLOSE",
+      "evidence": "Advance the scene cursor past the address and apply the command argument. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "860ba1c93a15aef5ec6ea0247036274f417a0a9734492b77d11d3034ae625a08",
+      "function_id": "COM_42.P:[0x1BCE,extent-pending)",
+      "hypothesis": "Advance the scene cursor past the address and apply the command argument.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_42.P:[0x1BF4,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_42-1bf4-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "f73c87bb0060b74e7f30600eb6869b396dd14d7f7864d9573e2dff1f4e69653b",
+      "claimed_at": "2026-12-12T23:53:41-05:00",
+      "dedup_key": "c5496004b61010f7844d02e2f55fb93262a094ac001152278a9a0d632e060f2a",
+      "event": "CLOSE",
+      "evidence": "Replace the scene cursor with the split destination from this command. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "295dde4713eed3886542f24af3449d83fc4ed748a96f1254903a67695b6376ad",
+      "function_id": "COM_42.P:[0x1BF4,extent-pending)",
+      "hypothesis": "Replace the scene cursor with the split destination from this command.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
     "COM_42.P:[0x1C06,extent-pending)": {
       "approach": "Check mapped entries, complete CFG and exact overlay bytes",
       "at": "2026-12-12T23:48:53-05:00",
@@ -190421,6 +190793,68 @@
       "parks": 0,
       "receipt_path": "gate_receipt.json",
       "receipt_sha256": "672e90536774e7706892f0b8a283b560435f333bc20be5ab31d0fa891583362f",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_42.P:[0x1E20,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_42-1e20-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "2dc303b88cc1865a09f5af33ad99fd290c71bbc838d94f033fedca9742ce4502",
+      "claimed_at": "2026-12-12T23:53:40-05:00",
+      "dedup_key": "9c72cc611c4091129109b4b9eb869d57f22c70a6905903c428dafb5b2fb01489",
+      "event": "CLOSE",
+      "evidence": "Extract the resource offset and preserve the low argument byte for the slot handler. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "5f7cef02bc5d9f80241644eb779bf4fada98cd8e3133a857b5aae21e0946a2a3",
+      "function_id": "COM_42.P:[0x1E20,extent-pending)",
+      "hypothesis": "Extract the resource offset and preserve the low argument byte for the slot handler.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_42.P:[0x1E8C,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_42-1e8c-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "87814829305966799a780894fae5f4559b7218afda07062812d43550e36257a0",
+      "claimed_at": "2026-12-12T23:53:40-05:00",
+      "dedup_key": "c6cf9bb980bd543f19929febd7f43c06c320bbe4866f2dc14b0496186a661d4a",
+      "event": "CLOSE",
+      "evidence": "Set bit 6 after copying the byte at address $00FF to the script stop flag. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "4be08e499f5713e7fd33529dddb0a5e27e6ffa287a6d297e238005bee3a0c80e",
+      "function_id": "COM_42.P:[0x1E8C,extent-pending)",
+      "hypothesis": "Set bit 6 after copying the byte at address $00FF to the script stop flag.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
       "result": "MATCH",
       "scheduled_ladder": {
         "budget_minutes": 10,
@@ -190995,6 +191429,99 @@
       "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
       "worker_authorization": "User authorized local matching cycles"
     },
+    "COM_42.P:[0x23B0,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_42-23b0-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "64a206e193969b73046d7533dcfcb739e71225ec4ba6257361abc7c43efb6bb4",
+      "claimed_at": "2026-12-12T23:53:42-05:00",
+      "dedup_key": "5a16edf0bdcf034dd6b263e7d78e03cfa042c6daba55522808bd4bba24e140e2",
+      "event": "CLOSE",
+      "evidence": "Advance the scene cursor past the address and apply the command argument. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "0ebd374c569961f1655387e75e149bd9008fd53d9df53219d73df00ceef0ce5e",
+      "function_id": "COM_42.P:[0x23B0,extent-pending)",
+      "hypothesis": "Advance the scene cursor past the address and apply the command argument.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_42.P:[0x23C2,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_42-23c2-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "5bc3d269b2439cbaf3779c23c966bc5c1775bd650dfaff67fae35cfb1cbee2d5",
+      "claimed_at": "2026-12-12T23:53:42-05:00",
+      "dedup_key": "06998ee8fb2d83c73b6b2d7808fa1ad43284293fa8916ac3f18441f10cf3ef77",
+      "event": "CLOSE",
+      "evidence": "Advance the scene cursor past the address and apply the command argument. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "e471d4ba796d1a4c25e7609379394b43e122ee093e31e458c4df9beb5d4c205f",
+      "function_id": "COM_42.P:[0x23C2,extent-pending)",
+      "hypothesis": "Advance the scene cursor past the address and apply the command argument.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_42.P:[0x241A,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_42-241a-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "794d58788c343645c99ef9070292c3a370c9f6aad7cdee89eefce90a1792d077",
+      "claimed_at": "2026-12-12T23:53:40-05:00",
+      "dedup_key": "5c548d8cdcd9bf8291465215695f93e0977a1b8ff93801ce4503e3493c4847c1",
+      "event": "CLOSE",
+      "evidence": "Save the return cursor after reading the low half of the script address. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "598e9c26a4a63faa9f950737499a705b4de3e8b3be8fc3858fed4504a6e12bae",
+      "function_id": "COM_42.P:[0x241A,extent-pending)",
+      "hypothesis": "Save the return cursor after reading the low half of the script address.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
     "COM_42.P:[0x2460,extent-pending)": {
       "approach": "Check mapped entries, complete CFG and exact overlay bytes",
       "at": "2026-12-12T21:31:56-05:00",
@@ -191119,6 +191646,37 @@
       "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
       "worker_authorization": "User authorized local matching cycles"
     },
+    "COM_42.P:[0x2624,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_42-2624-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "66731594454e9cc96d01583d80e31cd6538f2c210f33c02fad8f64baef11bf29",
+      "claimed_at": "2026-12-12T23:53:40-05:00",
+      "dedup_key": "a8ef05423c74bbfcf24418d0931fa054cebb25480a8c232f799e20d8dbaf8dee",
+      "event": "CLOSE",
+      "evidence": "Combine the split source address before copying the word to the next script address. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "1d9625d851f0e9b36bf2947c93b9f163e84e36ec3b862d60ee6570adc57692b1",
+      "function_id": "COM_42.P:[0x2624,extent-pending)",
+      "hypothesis": "Combine the split source address before copying the word to the next script address.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
     "COM_42.P:[0x2648,extent-pending)": {
       "approach": "Check mapped entries, complete CFG and exact overlay bytes",
       "at": "2026-12-12T23:48:53-05:00",
@@ -191212,6 +191770,37 @@
       "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
       "worker_authorization": "User authorized local matching cycles"
     },
+    "COM_42.P:[0x26A2,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_42-26a2-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "b61e3651f47cb578be23d834291ace4ede85778af94ec16c65857058c48f4877",
+      "claimed_at": "2026-12-12T23:53:40-05:00",
+      "dedup_key": "f8f5e667e7bafbdb767bdca34fcc9750a9efe0fa8ea5f88f391d00a7d55f31bd",
+      "event": "CLOSE",
+      "evidence": "Read a full script mask word and apply it to the addressed byte. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "2f7db86ace6b151606b0b1d03e28918b4e91bed5748aaebd33db4320a098da39",
+      "function_id": "COM_42.P:[0x26A2,extent-pending)",
+      "hypothesis": "Read a full script mask word and apply it to the addressed byte.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
     "COM_42.P:[0x26BA,extent-pending)": {
       "approach": "Check mapped entries, complete CFG and exact overlay bytes",
       "at": "2026-12-12T23:29:09-05:00",
@@ -191234,6 +191823,37 @@
       "parks": 0,
       "receipt_path": "gate_receipt.json",
       "receipt_sha256": "672e90536774e7706892f0b8a283b560435f333bc20be5ab31d0fa891583362f",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_42.P:[0x26DE,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_42-26de-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "c5fbbee14dbd26af7963ec5ce96ed81f7e816a2f05211aae08c04e9a5a7cd5fa",
+      "claimed_at": "2026-12-12T23:53:41-05:00",
+      "dedup_key": "d69b31576003ec1529b67f11da877b0d26883a53c160dd60bccc840d530bc197",
+      "event": "CLOSE",
+      "evidence": "Read a full script mask word and apply it to the addressed word. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "5d6edfb9c0a1b1027ab623f02d5341778a94d5e22ea6a341ec1e4b5f95aae9e5",
+      "function_id": "COM_42.P:[0x26DE,extent-pending)",
+      "hypothesis": "Read a full script mask word and apply it to the addressed word.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
       "result": "MATCH",
       "scheduled_ladder": {
         "budget_minutes": 10,
@@ -191274,6 +191894,37 @@
       "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
       "worker_authorization": "User authorized local matching cycles"
     },
+    "COM_42.P:[0x271A,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_42-271a-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "9033a8cdc70ea7e503ff1bda843b468096228a02339959110b69578d2f88e324",
+      "claimed_at": "2026-12-12T23:53:41-05:00",
+      "dedup_key": "149fda660941b6332ded402ee340d8798d283a82dde84542157e9e753a1b3813",
+      "event": "CLOSE",
+      "evidence": "Read a full script mask word and apply it to the addressed byte. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "3160069935e34b231fdebb75682c62609a2b87e65823ffac8071094b959a473d",
+      "function_id": "COM_42.P:[0x271A,extent-pending)",
+      "hypothesis": "Read a full script mask word and apply it to the addressed byte.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
     "COM_42.P:[0x2732,extent-pending)": {
       "approach": "Check mapped entries, complete CFG and exact overlay bytes",
       "at": "2026-12-12T23:29:09-05:00",
@@ -191296,6 +191947,37 @@
       "parks": 0,
       "receipt_path": "gate_receipt.json",
       "receipt_sha256": "672e90536774e7706892f0b8a283b560435f333bc20be5ab31d0fa891583362f",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_42.P:[0x2756,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_42-2756-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "50bbf48319c5aad39824c415aa50dc2711b5013a0082e543cac5a3ff8f8e962e",
+      "claimed_at": "2026-12-12T23:53:41-05:00",
+      "dedup_key": "82a83ca67d8d79311e031b53002d564707111303a07c3f3cef487a9824fb5a22",
+      "event": "CLOSE",
+      "evidence": "Read a full script mask word and apply it to the addressed word. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "e4cdbce168a53ec0950c70b2b61121097abefffc386b00023a2846e946a37f99",
+      "function_id": "COM_42.P:[0x2756,extent-pending)",
+      "hypothesis": "Read a full script mask word and apply it to the addressed word.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
       "result": "MATCH",
       "scheduled_ladder": {
         "budget_minutes": 10,
@@ -191513,6 +192195,37 @@
       "parks": 0,
       "receipt_path": "gate_receipt.json",
       "receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_42.P:[0x299A,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_42-299a-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "612b9a7cce97c75ce12d2a18a7898df167f897a2c8bb372d99597ffd6ade15a4",
+      "claimed_at": "2026-12-12T23:53:41-05:00",
+      "dedup_key": "f9c9741423d207a27a775e8c77f272e674b9f18463c898f10ceb20b23ad35083",
+      "event": "CLOSE",
+      "evidence": "Leave the cursor on the argument and post the scene command word. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "eb8d11404136c0594040aa0dc9ca3deb53a6092b8e48b129a267858f06dfa5de",
+      "function_id": "COM_42.P:[0x299A,extent-pending)",
+      "hypothesis": "Leave the cursor on the argument and post the scene command word.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
       "result": "MATCH",
       "scheduled_ladder": {
         "budget_minutes": 10,
@@ -199280,6 +199993,130 @@
       "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
       "worker_authorization": "User authorized local matching cycles"
     },
+    "COM_43.P:[0x1BA6,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_43-1ba6-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "3eb39474a331055cd0df7a1c4ceb692d0d0717088888802bdd76dc05d1b569ff",
+      "claimed_at": "2026-12-12T23:53:41-05:00",
+      "dedup_key": "e2888ee2eb200ae98fbc20d74fcad45eea125db937dddd976b238070d20d1b7a",
+      "event": "CLOSE",
+      "evidence": "Join the two halves of the value and write it to the following script address. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "715e7ae4969fa140773b0a66b09cb6a162ada6739cb630d0881b628797ffc559",
+      "function_id": "COM_43.P:[0x1BA6,extent-pending)",
+      "hypothesis": "Join the two halves of the value and write it to the following script address.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_43.P:[0x1BBC,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_43-1bbc-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "ab03701d3c8281c2fcaa8d2aad7d28fbdc26fdc78b2948d2e50b4974209385b6",
+      "claimed_at": "2026-12-12T23:53:41-05:00",
+      "dedup_key": "50dc2f9894cffe5de71733d4c03e1b8a01164508e96963f66c4a4b9d8a530ffb",
+      "event": "CLOSE",
+      "evidence": "Advance the scene cursor past the address and apply the command argument. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "5db1907494637813023c98e22ee30b00dc3f2c7a5ef7099e8252165b58ea07c8",
+      "function_id": "COM_43.P:[0x1BBC,extent-pending)",
+      "hypothesis": "Advance the scene cursor past the address and apply the command argument.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_43.P:[0x1BCE,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_43-1bce-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "e8f04e9dc7db3e16901a44b98721ed1bdb7cf1f0db9152faf6bd92d7d5d07f46",
+      "claimed_at": "2026-12-12T23:53:41-05:00",
+      "dedup_key": "9e6db042bb21b49d4702dafbc1b42b818cc6608549ecbc077531be9f6668642d",
+      "event": "CLOSE",
+      "evidence": "Advance the scene cursor past the address and apply the command argument. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "860ba1c93a15aef5ec6ea0247036274f417a0a9734492b77d11d3034ae625a08",
+      "function_id": "COM_43.P:[0x1BCE,extent-pending)",
+      "hypothesis": "Advance the scene cursor past the address and apply the command argument.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_43.P:[0x1BF4,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_43-1bf4-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "f73c87bb0060b74e7f30600eb6869b396dd14d7f7864d9573e2dff1f4e69653b",
+      "claimed_at": "2026-12-12T23:53:41-05:00",
+      "dedup_key": "68e59e488150f4697895b1080dd8913401a74c000eab472af8beef3fcf3ebdb9",
+      "event": "CLOSE",
+      "evidence": "Replace the scene cursor with the split destination from this command. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "295dde4713eed3886542f24af3449d83fc4ed748a96f1254903a67695b6376ad",
+      "function_id": "COM_43.P:[0x1BF4,extent-pending)",
+      "hypothesis": "Replace the scene cursor with the split destination from this command.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
     "COM_43.P:[0x1C06,extent-pending)": {
       "approach": "Check mapped entries, complete CFG and exact overlay bytes",
       "at": "2026-12-12T23:48:53-05:00",
@@ -199550,6 +200387,68 @@
       "parks": 0,
       "receipt_path": "gate_receipt.json",
       "receipt_sha256": "672e90536774e7706892f0b8a283b560435f333bc20be5ab31d0fa891583362f",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_43.P:[0x1E20,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_43-1e20-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "2dc303b88cc1865a09f5af33ad99fd290c71bbc838d94f033fedca9742ce4502",
+      "claimed_at": "2026-12-12T23:53:40-05:00",
+      "dedup_key": "b9b6046b74fe37487f0cda6434011231714263232eaccdfd8cf6f8319e5469c2",
+      "event": "CLOSE",
+      "evidence": "Extract the resource offset and preserve the low argument byte for the slot handler. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "5f7cef02bc5d9f80241644eb779bf4fada98cd8e3133a857b5aae21e0946a2a3",
+      "function_id": "COM_43.P:[0x1E20,extent-pending)",
+      "hypothesis": "Extract the resource offset and preserve the low argument byte for the slot handler.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_43.P:[0x1E8C,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_43-1e8c-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "87814829305966799a780894fae5f4559b7218afda07062812d43550e36257a0",
+      "claimed_at": "2026-12-12T23:53:40-05:00",
+      "dedup_key": "347a59c6453886b9cf9b3f4a69b08986a743c1f62ec29e54e04809b6c64ff8b5",
+      "event": "CLOSE",
+      "evidence": "Set bit 6 after copying the byte at address $00FF to the script stop flag. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "4be08e499f5713e7fd33529dddb0a5e27e6ffa287a6d297e238005bee3a0c80e",
+      "function_id": "COM_43.P:[0x1E8C,extent-pending)",
+      "hypothesis": "Set bit 6 after copying the byte at address $00FF to the script stop flag.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
       "result": "MATCH",
       "scheduled_ladder": {
         "budget_minutes": 10,
@@ -200124,6 +201023,99 @@
       "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
       "worker_authorization": "User authorized local matching cycles"
     },
+    "COM_43.P:[0x23B0,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_43-23b0-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "64a206e193969b73046d7533dcfcb739e71225ec4ba6257361abc7c43efb6bb4",
+      "claimed_at": "2026-12-12T23:53:42-05:00",
+      "dedup_key": "5a4a15dcad7a79c0a4d8fb277a742be8985890bab08a2705ef396806f6e17b21",
+      "event": "CLOSE",
+      "evidence": "Advance the scene cursor past the address and apply the command argument. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "0ebd374c569961f1655387e75e149bd9008fd53d9df53219d73df00ceef0ce5e",
+      "function_id": "COM_43.P:[0x23B0,extent-pending)",
+      "hypothesis": "Advance the scene cursor past the address and apply the command argument.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_43.P:[0x23C2,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_43-23c2-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "5bc3d269b2439cbaf3779c23c966bc5c1775bd650dfaff67fae35cfb1cbee2d5",
+      "claimed_at": "2026-12-12T23:53:42-05:00",
+      "dedup_key": "54d5a9f35f7d1467713ad678c4404761c809141d13f4c77d27f4151eb80a096e",
+      "event": "CLOSE",
+      "evidence": "Advance the scene cursor past the address and apply the command argument. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "e471d4ba796d1a4c25e7609379394b43e122ee093e31e458c4df9beb5d4c205f",
+      "function_id": "COM_43.P:[0x23C2,extent-pending)",
+      "hypothesis": "Advance the scene cursor past the address and apply the command argument.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_43.P:[0x241A,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_43-241a-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "794d58788c343645c99ef9070292c3a370c9f6aad7cdee89eefce90a1792d077",
+      "claimed_at": "2026-12-12T23:53:40-05:00",
+      "dedup_key": "f9cf205cb3af968c476fe0afec1cd3fc891614e897dfabc9b02df20569d7ca32",
+      "event": "CLOSE",
+      "evidence": "Save the return cursor after reading the low half of the script address. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "598e9c26a4a63faa9f950737499a705b4de3e8b3be8fc3858fed4504a6e12bae",
+      "function_id": "COM_43.P:[0x241A,extent-pending)",
+      "hypothesis": "Save the return cursor after reading the low half of the script address.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
     "COM_43.P:[0x2460,extent-pending)": {
       "approach": "Check mapped entries, complete CFG and exact overlay bytes",
       "at": "2026-12-12T21:31:56-05:00",
@@ -200248,6 +201240,37 @@
       "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
       "worker_authorization": "User authorized local matching cycles"
     },
+    "COM_43.P:[0x2624,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_43-2624-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "66731594454e9cc96d01583d80e31cd6538f2c210f33c02fad8f64baef11bf29",
+      "claimed_at": "2026-12-12T23:53:40-05:00",
+      "dedup_key": "dae813e3889b33acb0721b3c99a3319b57349221fc7d311f175f6e562d062d87",
+      "event": "CLOSE",
+      "evidence": "Combine the split source address before copying the word to the next script address. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "1d9625d851f0e9b36bf2947c93b9f163e84e36ec3b862d60ee6570adc57692b1",
+      "function_id": "COM_43.P:[0x2624,extent-pending)",
+      "hypothesis": "Combine the split source address before copying the word to the next script address.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
     "COM_43.P:[0x2648,extent-pending)": {
       "approach": "Check mapped entries, complete CFG and exact overlay bytes",
       "at": "2026-12-12T23:48:53-05:00",
@@ -200341,6 +201364,37 @@
       "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
       "worker_authorization": "User authorized local matching cycles"
     },
+    "COM_43.P:[0x26A2,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_43-26a2-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "b61e3651f47cb578be23d834291ace4ede85778af94ec16c65857058c48f4877",
+      "claimed_at": "2026-12-12T23:53:40-05:00",
+      "dedup_key": "147d5664d6477d8649773d6d9f4dd45a46b7dae1b9d3d6acf7b78d9ff9731d24",
+      "event": "CLOSE",
+      "evidence": "Read a full script mask word and apply it to the addressed byte. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "2f7db86ace6b151606b0b1d03e28918b4e91bed5748aaebd33db4320a098da39",
+      "function_id": "COM_43.P:[0x26A2,extent-pending)",
+      "hypothesis": "Read a full script mask word and apply it to the addressed byte.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
     "COM_43.P:[0x26BA,extent-pending)": {
       "approach": "Check mapped entries, complete CFG and exact overlay bytes",
       "at": "2026-12-12T23:29:09-05:00",
@@ -200363,6 +201417,37 @@
       "parks": 0,
       "receipt_path": "gate_receipt.json",
       "receipt_sha256": "672e90536774e7706892f0b8a283b560435f333bc20be5ab31d0fa891583362f",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_43.P:[0x26DE,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_43-26de-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "c5fbbee14dbd26af7963ec5ce96ed81f7e816a2f05211aae08c04e9a5a7cd5fa",
+      "claimed_at": "2026-12-12T23:53:41-05:00",
+      "dedup_key": "d081277a0fbf35a1dd021f23c3076d98c66a1da5a7a53b93578d3805f12fb4b2",
+      "event": "CLOSE",
+      "evidence": "Read a full script mask word and apply it to the addressed word. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "5d6edfb9c0a1b1027ab623f02d5341778a94d5e22ea6a341ec1e4b5f95aae9e5",
+      "function_id": "COM_43.P:[0x26DE,extent-pending)",
+      "hypothesis": "Read a full script mask word and apply it to the addressed word.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
       "result": "MATCH",
       "scheduled_ladder": {
         "budget_minutes": 10,
@@ -200403,6 +201488,37 @@
       "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
       "worker_authorization": "User authorized local matching cycles"
     },
+    "COM_43.P:[0x271A,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_43-271a-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "9033a8cdc70ea7e503ff1bda843b468096228a02339959110b69578d2f88e324",
+      "claimed_at": "2026-12-12T23:53:41-05:00",
+      "dedup_key": "eb7f2798adccaf805b28867185819f4a7bfe09e5f74350de9f4dc1eb818a7fa0",
+      "event": "CLOSE",
+      "evidence": "Read a full script mask word and apply it to the addressed byte. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "3160069935e34b231fdebb75682c62609a2b87e65823ffac8071094b959a473d",
+      "function_id": "COM_43.P:[0x271A,extent-pending)",
+      "hypothesis": "Read a full script mask word and apply it to the addressed byte.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
     "COM_43.P:[0x2732,extent-pending)": {
       "approach": "Check mapped entries, complete CFG and exact overlay bytes",
       "at": "2026-12-12T23:29:09-05:00",
@@ -200425,6 +201541,37 @@
       "parks": 0,
       "receipt_path": "gate_receipt.json",
       "receipt_sha256": "672e90536774e7706892f0b8a283b560435f333bc20be5ab31d0fa891583362f",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_43.P:[0x2756,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_43-2756-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "50bbf48319c5aad39824c415aa50dc2711b5013a0082e543cac5a3ff8f8e962e",
+      "claimed_at": "2026-12-12T23:53:41-05:00",
+      "dedup_key": "36dcd8c923e8ece67b8ef729a3ba2d2981cb06d74ef2d827f5a60ee2b166a02e",
+      "event": "CLOSE",
+      "evidence": "Read a full script mask word and apply it to the addressed word. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "e4cdbce168a53ec0950c70b2b61121097abefffc386b00023a2846e946a37f99",
+      "function_id": "COM_43.P:[0x2756,extent-pending)",
+      "hypothesis": "Read a full script mask word and apply it to the addressed word.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
       "result": "MATCH",
       "scheduled_ladder": {
         "budget_minutes": 10,
@@ -200642,6 +201789,37 @@
       "parks": 0,
       "receipt_path": "gate_receipt.json",
       "receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_43.P:[0x299A,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_43-299a-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "612b9a7cce97c75ce12d2a18a7898df167f897a2c8bb372d99597ffd6ade15a4",
+      "claimed_at": "2026-12-12T23:53:41-05:00",
+      "dedup_key": "9a88b244542ce14532456cf5e4fc490e27987f13c9f98f0e6ab0d0d9f10a47ff",
+      "event": "CLOSE",
+      "evidence": "Leave the cursor on the argument and post the scene command word. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "eb8d11404136c0594040aa0dc9ca3deb53a6092b8e48b129a267858f06dfa5de",
+      "function_id": "COM_43.P:[0x299A,extent-pending)",
+      "hypothesis": "Leave the cursor on the argument and post the scene command word.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
       "result": "MATCH",
       "scheduled_ladder": {
         "budget_minutes": 10,
@@ -208423,6 +209601,130 @@
       "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
       "worker_authorization": "User authorized local matching cycles"
     },
+    "COM_44.P:[0x1BA6,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_44-1ba6-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "3eb39474a331055cd0df7a1c4ceb692d0d0717088888802bdd76dc05d1b569ff",
+      "claimed_at": "2026-12-12T23:53:41-05:00",
+      "dedup_key": "be19d197c4762e87f26e5f2a1dfa0e12d0e2f76caf027f51f6c7481675851b90",
+      "event": "CLOSE",
+      "evidence": "Join the two halves of the value and write it to the following script address. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "715e7ae4969fa140773b0a66b09cb6a162ada6739cb630d0881b628797ffc559",
+      "function_id": "COM_44.P:[0x1BA6,extent-pending)",
+      "hypothesis": "Join the two halves of the value and write it to the following script address.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_44.P:[0x1BBC,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_44-1bbc-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "ab03701d3c8281c2fcaa8d2aad7d28fbdc26fdc78b2948d2e50b4974209385b6",
+      "claimed_at": "2026-12-12T23:53:41-05:00",
+      "dedup_key": "74d1c161eedb9e3ed0eb2febb09a9e65bbc411adc44b4dda59fb2cecb2aef6c8",
+      "event": "CLOSE",
+      "evidence": "Advance the scene cursor past the address and apply the command argument. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "5db1907494637813023c98e22ee30b00dc3f2c7a5ef7099e8252165b58ea07c8",
+      "function_id": "COM_44.P:[0x1BBC,extent-pending)",
+      "hypothesis": "Advance the scene cursor past the address and apply the command argument.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_44.P:[0x1BCE,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_44-1bce-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "e8f04e9dc7db3e16901a44b98721ed1bdb7cf1f0db9152faf6bd92d7d5d07f46",
+      "claimed_at": "2026-12-12T23:53:41-05:00",
+      "dedup_key": "425062ac1625cace5d6aaef3848dd19f9e6ee799319d9decd77cf72cbb89cce8",
+      "event": "CLOSE",
+      "evidence": "Advance the scene cursor past the address and apply the command argument. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "860ba1c93a15aef5ec6ea0247036274f417a0a9734492b77d11d3034ae625a08",
+      "function_id": "COM_44.P:[0x1BCE,extent-pending)",
+      "hypothesis": "Advance the scene cursor past the address and apply the command argument.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_44.P:[0x1BF4,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_44-1bf4-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "f73c87bb0060b74e7f30600eb6869b396dd14d7f7864d9573e2dff1f4e69653b",
+      "claimed_at": "2026-12-12T23:53:41-05:00",
+      "dedup_key": "cfef38db7d1692033366b2706af1db137a2a0473c8d410ea6b412da9e94b3f42",
+      "event": "CLOSE",
+      "evidence": "Replace the scene cursor with the split destination from this command. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "295dde4713eed3886542f24af3449d83fc4ed748a96f1254903a67695b6376ad",
+      "function_id": "COM_44.P:[0x1BF4,extent-pending)",
+      "hypothesis": "Replace the scene cursor with the split destination from this command.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
     "COM_44.P:[0x1C06,extent-pending)": {
       "approach": "Check mapped entries, complete CFG and exact overlay bytes",
       "at": "2026-12-12T23:48:53-05:00",
@@ -208693,6 +209995,68 @@
       "parks": 0,
       "receipt_path": "gate_receipt.json",
       "receipt_sha256": "672e90536774e7706892f0b8a283b560435f333bc20be5ab31d0fa891583362f",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_44.P:[0x1E20,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_44-1e20-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "2dc303b88cc1865a09f5af33ad99fd290c71bbc838d94f033fedca9742ce4502",
+      "claimed_at": "2026-12-12T23:53:40-05:00",
+      "dedup_key": "7add0f563f94b978358139d4db97880c5474447552d6de49273834088956d5c4",
+      "event": "CLOSE",
+      "evidence": "Extract the resource offset and preserve the low argument byte for the slot handler. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "5f7cef02bc5d9f80241644eb779bf4fada98cd8e3133a857b5aae21e0946a2a3",
+      "function_id": "COM_44.P:[0x1E20,extent-pending)",
+      "hypothesis": "Extract the resource offset and preserve the low argument byte for the slot handler.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_44.P:[0x1E8C,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_44-1e8c-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "87814829305966799a780894fae5f4559b7218afda07062812d43550e36257a0",
+      "claimed_at": "2026-12-12T23:53:40-05:00",
+      "dedup_key": "8becda5f3ea516298fd8c0acea5a416bb599c09d6f2788320172508abea5d0dd",
+      "event": "CLOSE",
+      "evidence": "Set bit 6 after copying the byte at address $00FF to the script stop flag. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "4be08e499f5713e7fd33529dddb0a5e27e6ffa287a6d297e238005bee3a0c80e",
+      "function_id": "COM_44.P:[0x1E8C,extent-pending)",
+      "hypothesis": "Set bit 6 after copying the byte at address $00FF to the script stop flag.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
       "result": "MATCH",
       "scheduled_ladder": {
         "budget_minutes": 10,
@@ -209267,6 +210631,99 @@
       "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
       "worker_authorization": "User authorized local matching cycles"
     },
+    "COM_44.P:[0x23B0,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_44-23b0-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "64a206e193969b73046d7533dcfcb739e71225ec4ba6257361abc7c43efb6bb4",
+      "claimed_at": "2026-12-12T23:53:42-05:00",
+      "dedup_key": "ab9e0f5ccc4072d720e6c38c6449ce4d3a5b03a915ca9e0e7164465e6aa17847",
+      "event": "CLOSE",
+      "evidence": "Advance the scene cursor past the address and apply the command argument. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "0ebd374c569961f1655387e75e149bd9008fd53d9df53219d73df00ceef0ce5e",
+      "function_id": "COM_44.P:[0x23B0,extent-pending)",
+      "hypothesis": "Advance the scene cursor past the address and apply the command argument.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_44.P:[0x23C2,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_44-23c2-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "5bc3d269b2439cbaf3779c23c966bc5c1775bd650dfaff67fae35cfb1cbee2d5",
+      "claimed_at": "2026-12-12T23:53:42-05:00",
+      "dedup_key": "6b0f32680b095e873ff4ef85ffaac8dbac5730e8721a0737b363c8162a891d1a",
+      "event": "CLOSE",
+      "evidence": "Advance the scene cursor past the address and apply the command argument. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "e471d4ba796d1a4c25e7609379394b43e122ee093e31e458c4df9beb5d4c205f",
+      "function_id": "COM_44.P:[0x23C2,extent-pending)",
+      "hypothesis": "Advance the scene cursor past the address and apply the command argument.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_44.P:[0x241A,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_44-241a-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "794d58788c343645c99ef9070292c3a370c9f6aad7cdee89eefce90a1792d077",
+      "claimed_at": "2026-12-12T23:53:40-05:00",
+      "dedup_key": "1024991e00f8e0eccae8cea905e04b3c6dcf7463e15c4d1dba0ebd8fa389a08c",
+      "event": "CLOSE",
+      "evidence": "Save the return cursor after reading the low half of the script address. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "598e9c26a4a63faa9f950737499a705b4de3e8b3be8fc3858fed4504a6e12bae",
+      "function_id": "COM_44.P:[0x241A,extent-pending)",
+      "hypothesis": "Save the return cursor after reading the low half of the script address.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
     "COM_44.P:[0x2460,extent-pending)": {
       "approach": "Check mapped entries, complete CFG and exact overlay bytes",
       "at": "2026-12-12T21:31:56-05:00",
@@ -209391,6 +210848,37 @@
       "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
       "worker_authorization": "User authorized local matching cycles"
     },
+    "COM_44.P:[0x2624,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_44-2624-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "66731594454e9cc96d01583d80e31cd6538f2c210f33c02fad8f64baef11bf29",
+      "claimed_at": "2026-12-12T23:53:40-05:00",
+      "dedup_key": "f424b860136d3d81a9bcb11d42f447eb7a51881cd2c4fecea25d204e4355cbc1",
+      "event": "CLOSE",
+      "evidence": "Combine the split source address before copying the word to the next script address. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "1d9625d851f0e9b36bf2947c93b9f163e84e36ec3b862d60ee6570adc57692b1",
+      "function_id": "COM_44.P:[0x2624,extent-pending)",
+      "hypothesis": "Combine the split source address before copying the word to the next script address.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
     "COM_44.P:[0x2648,extent-pending)": {
       "approach": "Check mapped entries, complete CFG and exact overlay bytes",
       "at": "2026-12-12T23:48:53-05:00",
@@ -209484,6 +210972,37 @@
       "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
       "worker_authorization": "User authorized local matching cycles"
     },
+    "COM_44.P:[0x26A2,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_44-26a2-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "b61e3651f47cb578be23d834291ace4ede85778af94ec16c65857058c48f4877",
+      "claimed_at": "2026-12-12T23:53:40-05:00",
+      "dedup_key": "4ae2466d34f6a48912880e6eec76006d89802c24995bbc4cb2250d43183780cc",
+      "event": "CLOSE",
+      "evidence": "Read a full script mask word and apply it to the addressed byte. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "2f7db86ace6b151606b0b1d03e28918b4e91bed5748aaebd33db4320a098da39",
+      "function_id": "COM_44.P:[0x26A2,extent-pending)",
+      "hypothesis": "Read a full script mask word and apply it to the addressed byte.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
     "COM_44.P:[0x26BA,extent-pending)": {
       "approach": "Check mapped entries, complete CFG and exact overlay bytes",
       "at": "2026-12-12T23:29:09-05:00",
@@ -209506,6 +211025,37 @@
       "parks": 0,
       "receipt_path": "gate_receipt.json",
       "receipt_sha256": "672e90536774e7706892f0b8a283b560435f333bc20be5ab31d0fa891583362f",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_44.P:[0x26DE,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_44-26de-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "c5fbbee14dbd26af7963ec5ce96ed81f7e816a2f05211aae08c04e9a5a7cd5fa",
+      "claimed_at": "2026-12-12T23:53:41-05:00",
+      "dedup_key": "301cf4adb89905a0883f75d10fe69911433f25ed3a006e1ffdffdc585366c6b6",
+      "event": "CLOSE",
+      "evidence": "Read a full script mask word and apply it to the addressed word. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "5d6edfb9c0a1b1027ab623f02d5341778a94d5e22ea6a341ec1e4b5f95aae9e5",
+      "function_id": "COM_44.P:[0x26DE,extent-pending)",
+      "hypothesis": "Read a full script mask word and apply it to the addressed word.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
       "result": "MATCH",
       "scheduled_ladder": {
         "budget_minutes": 10,
@@ -209546,6 +211096,37 @@
       "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
       "worker_authorization": "User authorized local matching cycles"
     },
+    "COM_44.P:[0x271A,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_44-271a-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "9033a8cdc70ea7e503ff1bda843b468096228a02339959110b69578d2f88e324",
+      "claimed_at": "2026-12-12T23:53:41-05:00",
+      "dedup_key": "539dfca1a741a98f7f8283c713183c40daff43329811dd4ab75a5298c6a08857",
+      "event": "CLOSE",
+      "evidence": "Read a full script mask word and apply it to the addressed byte. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "3160069935e34b231fdebb75682c62609a2b87e65823ffac8071094b959a473d",
+      "function_id": "COM_44.P:[0x271A,extent-pending)",
+      "hypothesis": "Read a full script mask word and apply it to the addressed byte.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
     "COM_44.P:[0x2732,extent-pending)": {
       "approach": "Check mapped entries, complete CFG and exact overlay bytes",
       "at": "2026-12-12T23:29:09-05:00",
@@ -209568,6 +211149,37 @@
       "parks": 0,
       "receipt_path": "gate_receipt.json",
       "receipt_sha256": "672e90536774e7706892f0b8a283b560435f333bc20be5ab31d0fa891583362f",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_44.P:[0x2756,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_44-2756-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "50bbf48319c5aad39824c415aa50dc2711b5013a0082e543cac5a3ff8f8e962e",
+      "claimed_at": "2026-12-12T23:53:41-05:00",
+      "dedup_key": "85ed32eb5994eb6ed948fff5c6b9580d79f33b03919af57241fbb3c578d9521d",
+      "event": "CLOSE",
+      "evidence": "Read a full script mask word and apply it to the addressed word. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "e4cdbce168a53ec0950c70b2b61121097abefffc386b00023a2846e946a37f99",
+      "function_id": "COM_44.P:[0x2756,extent-pending)",
+      "hypothesis": "Read a full script mask word and apply it to the addressed word.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
       "result": "MATCH",
       "scheduled_ladder": {
         "budget_minutes": 10,
@@ -209785,6 +211397,37 @@
       "parks": 0,
       "receipt_path": "gate_receipt.json",
       "receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_44.P:[0x299A,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_44-299a-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "612b9a7cce97c75ce12d2a18a7898df167f897a2c8bb372d99597ffd6ade15a4",
+      "claimed_at": "2026-12-12T23:53:41-05:00",
+      "dedup_key": "1bec93eab2cb283009c92e4b9424606c13c4c0c2c2876a9d08dcc91b8d835a14",
+      "event": "CLOSE",
+      "evidence": "Leave the cursor on the argument and post the scene command word. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "eb8d11404136c0594040aa0dc9ca3deb53a6092b8e48b129a267858f06dfa5de",
+      "function_id": "COM_44.P:[0x299A,extent-pending)",
+      "hypothesis": "Leave the cursor on the argument and post the scene command word.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
       "result": "MATCH",
       "scheduled_ladder": {
         "budget_minutes": 10,
@@ -250103,6 +251746,130 @@
       "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
       "worker_authorization": "User authorized local matching cycles"
     },
+    "COM_53.P:[0x1BA6,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_53-1ba6-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "3eb39474a331055cd0df7a1c4ceb692d0d0717088888802bdd76dc05d1b569ff",
+      "claimed_at": "2026-12-12T23:53:41-05:00",
+      "dedup_key": "f1bfc8c3138ff6cfaff1fae10ef391f253bec594c71799b449893e0b8bb08a6b",
+      "event": "CLOSE",
+      "evidence": "Join the two halves of the value and write it to the following script address. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "b755307f0dd95d9645578fb303b34513eda8de0afcca19e1fa7d920e21c5f333",
+      "function_id": "COM_53.P:[0x1BA6,extent-pending)",
+      "hypothesis": "Join the two halves of the value and write it to the following script address.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_53.P:[0x1BBC,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_53-1bbc-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "ab03701d3c8281c2fcaa8d2aad7d28fbdc26fdc78b2948d2e50b4974209385b6",
+      "claimed_at": "2026-12-12T23:53:41-05:00",
+      "dedup_key": "9c0e180fb81d5c6bfbb19a08f551823d2bcc930a3e026e6f90445f7c8da820bb",
+      "event": "CLOSE",
+      "evidence": "Advance the scene cursor past the address and apply the command argument. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "bb731d97d2a0002ebcca9463632218745dd1ac55a2bfa5c71208dc308bae1fed",
+      "function_id": "COM_53.P:[0x1BBC,extent-pending)",
+      "hypothesis": "Advance the scene cursor past the address and apply the command argument.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_53.P:[0x1BCE,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_53-1bce-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "e8f04e9dc7db3e16901a44b98721ed1bdb7cf1f0db9152faf6bd92d7d5d07f46",
+      "claimed_at": "2026-12-12T23:53:41-05:00",
+      "dedup_key": "93c12713e2c888e3151c9fe4be8b3fa3f5f38c71bbd08a96ee94adb07d1e1e9b",
+      "event": "CLOSE",
+      "evidence": "Advance the scene cursor past the address and apply the command argument. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "7a3d0ff5d7321623ce7397140a0abe1803a4e2557320ed64be2ff727425df64c",
+      "function_id": "COM_53.P:[0x1BCE,extent-pending)",
+      "hypothesis": "Advance the scene cursor past the address and apply the command argument.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_53.P:[0x1BF4,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_53-1bf4-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "f73c87bb0060b74e7f30600eb6869b396dd14d7f7864d9573e2dff1f4e69653b",
+      "claimed_at": "2026-12-12T23:53:41-05:00",
+      "dedup_key": "c2b035631be6877671e6566d061b6246fd0d59b9825add41aa369ec6a7d149af",
+      "event": "CLOSE",
+      "evidence": "Replace the scene cursor with the split destination from this command. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "a81be5ddb851ba7359e99b8c2f7526f48acc5df2c1168f83603cdd1a542f9968",
+      "function_id": "COM_53.P:[0x1BF4,extent-pending)",
+      "hypothesis": "Replace the scene cursor with the split destination from this command.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
     "COM_53.P:[0x1C06,extent-pending)": {
       "approach": "Check mapped entries, complete CFG and exact overlay bytes",
       "at": "2026-12-12T23:48:53-05:00",
@@ -250373,6 +252140,68 @@
       "parks": 0,
       "receipt_path": "gate_receipt.json",
       "receipt_sha256": "672e90536774e7706892f0b8a283b560435f333bc20be5ab31d0fa891583362f",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_53.P:[0x1E20,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_53-1e20-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "2dc303b88cc1865a09f5af33ad99fd290c71bbc838d94f033fedca9742ce4502",
+      "claimed_at": "2026-12-12T23:53:40-05:00",
+      "dedup_key": "01f05a24b48ef19df0cff544cbc1196d5276d78c6418294c408622e33717f2e6",
+      "event": "CLOSE",
+      "evidence": "Extract the resource offset and preserve the low argument byte for the slot handler. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "1d52d7a0730bcb2c51cf5e8a85515d8cc54763faf2603966144c3c4294afb275",
+      "function_id": "COM_53.P:[0x1E20,extent-pending)",
+      "hypothesis": "Extract the resource offset and preserve the low argument byte for the slot handler.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_53.P:[0x1E8C,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_53-1e8c-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "87814829305966799a780894fae5f4559b7218afda07062812d43550e36257a0",
+      "claimed_at": "2026-12-12T23:53:40-05:00",
+      "dedup_key": "82ade9356aeb6918f0cb195e95874678d62ffaffadcd14e277bdfe446f798b1a",
+      "event": "CLOSE",
+      "evidence": "Set bit 6 after copying the byte at address $00FF to the script stop flag. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "c80d62ecb404c3e646aa076218f05ac32ba13b83e1a3714524f171026e239a86",
+      "function_id": "COM_53.P:[0x1E8C,extent-pending)",
+      "hypothesis": "Set bit 6 after copying the byte at address $00FF to the script stop flag.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
       "result": "MATCH",
       "scheduled_ladder": {
         "budget_minutes": 10,
@@ -250947,6 +252776,99 @@
       "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
       "worker_authorization": "User authorized local matching cycles"
     },
+    "COM_53.P:[0x23B0,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_53-23b0-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "64a206e193969b73046d7533dcfcb739e71225ec4ba6257361abc7c43efb6bb4",
+      "claimed_at": "2026-12-12T23:53:42-05:00",
+      "dedup_key": "a5bd4b82fd3bc554bad7e58402e115f0dd08b2e31bac816049920773ab05ef33",
+      "event": "CLOSE",
+      "evidence": "Advance the scene cursor past the address and apply the command argument. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "3b57a15b8a8f60478f3ada2bacf8c8dce1b2a6db39241a2ce6d57b5978044ab5",
+      "function_id": "COM_53.P:[0x23B0,extent-pending)",
+      "hypothesis": "Advance the scene cursor past the address and apply the command argument.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_53.P:[0x23C2,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_53-23c2-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "5bc3d269b2439cbaf3779c23c966bc5c1775bd650dfaff67fae35cfb1cbee2d5",
+      "claimed_at": "2026-12-12T23:53:42-05:00",
+      "dedup_key": "f2a58641e344b043afd354b3ae0fe129202f7f21e173a0a3269f1a72dd154264",
+      "event": "CLOSE",
+      "evidence": "Advance the scene cursor past the address and apply the command argument. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "d33fec42e1f470ed2e6baf5c237702f47e1352bc7deeea1db42d92d8203144b7",
+      "function_id": "COM_53.P:[0x23C2,extent-pending)",
+      "hypothesis": "Advance the scene cursor past the address and apply the command argument.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_53.P:[0x241A,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_53-241a-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "794d58788c343645c99ef9070292c3a370c9f6aad7cdee89eefce90a1792d077",
+      "claimed_at": "2026-12-12T23:53:40-05:00",
+      "dedup_key": "1cd64d29f406e01e9c22591daea415d4be3f83f032182581942ddaaf9b3d63ac",
+      "event": "CLOSE",
+      "evidence": "Save the return cursor after reading the low half of the script address. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "7ed4c33d9701cf9da3542fe5960589f16baa16c86510fb56212d29c60c9447d6",
+      "function_id": "COM_53.P:[0x241A,extent-pending)",
+      "hypothesis": "Save the return cursor after reading the low half of the script address.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
     "COM_53.P:[0x2460,extent-pending)": {
       "approach": "Check mapped entries, complete CFG and exact overlay bytes",
       "at": "2026-12-12T21:31:56-05:00",
@@ -251071,6 +252993,37 @@
       "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
       "worker_authorization": "User authorized local matching cycles"
     },
+    "COM_53.P:[0x2624,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_53-2624-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "66731594454e9cc96d01583d80e31cd6538f2c210f33c02fad8f64baef11bf29",
+      "claimed_at": "2026-12-12T23:53:40-05:00",
+      "dedup_key": "c038f8fc5f135f61dc52e851c3f41696d23f87eabd1fe271ade97dbec6a6e72c",
+      "event": "CLOSE",
+      "evidence": "Combine the split source address before copying the word to the next script address. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "69049c7a060d8e952749c6acdb51aa1839a9fd04fefd8686498fe629947c07e7",
+      "function_id": "COM_53.P:[0x2624,extent-pending)",
+      "hypothesis": "Combine the split source address before copying the word to the next script address.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
     "COM_53.P:[0x2648,extent-pending)": {
       "approach": "Check mapped entries, complete CFG and exact overlay bytes",
       "at": "2026-12-12T23:48:53-05:00",
@@ -251164,6 +253117,37 @@
       "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
       "worker_authorization": "User authorized local matching cycles"
     },
+    "COM_53.P:[0x26A2,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_53-26a2-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "b61e3651f47cb578be23d834291ace4ede85778af94ec16c65857058c48f4877",
+      "claimed_at": "2026-12-12T23:53:40-05:00",
+      "dedup_key": "718a6b6816f0c5663a12a1032febbadd4a580bc496dc638b5ef9f37458e46b12",
+      "event": "CLOSE",
+      "evidence": "Read a full script mask word and apply it to the addressed byte. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "1ded4574d4594d188eb8c1952fb1b1bcd6fced2744b793669afbbf4ef54fa38a",
+      "function_id": "COM_53.P:[0x26A2,extent-pending)",
+      "hypothesis": "Read a full script mask word and apply it to the addressed byte.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
     "COM_53.P:[0x26BA,extent-pending)": {
       "approach": "Check mapped entries, complete CFG and exact overlay bytes",
       "at": "2026-12-12T23:29:09-05:00",
@@ -251186,6 +253170,37 @@
       "parks": 0,
       "receipt_path": "gate_receipt.json",
       "receipt_sha256": "672e90536774e7706892f0b8a283b560435f333bc20be5ab31d0fa891583362f",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_53.P:[0x26DE,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_53-26de-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "c5fbbee14dbd26af7963ec5ce96ed81f7e816a2f05211aae08c04e9a5a7cd5fa",
+      "claimed_at": "2026-12-12T23:53:41-05:00",
+      "dedup_key": "968a8f98780f833e9d864bd0da721ed665ff4b4c643059c1638ab66b269e5481",
+      "event": "CLOSE",
+      "evidence": "Read a full script mask word and apply it to the addressed word. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "f3f7b0e34889ac4c2a54b15d73e5b1268b4483f82cc3d9f73501145b2ab91926",
+      "function_id": "COM_53.P:[0x26DE,extent-pending)",
+      "hypothesis": "Read a full script mask word and apply it to the addressed word.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
       "result": "MATCH",
       "scheduled_ladder": {
         "budget_minutes": 10,
@@ -251226,6 +253241,37 @@
       "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
       "worker_authorization": "User authorized local matching cycles"
     },
+    "COM_53.P:[0x271A,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_53-271a-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "9033a8cdc70ea7e503ff1bda843b468096228a02339959110b69578d2f88e324",
+      "claimed_at": "2026-12-12T23:53:41-05:00",
+      "dedup_key": "7adaf03c6f24d2c0a1626e3d3d88eb86c22f2f224e02592c2b9bb6e6220d7711",
+      "event": "CLOSE",
+      "evidence": "Read a full script mask word and apply it to the addressed byte. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "28b85178cd3be7c8de36efdd6b0e761adc3fe0f7e72581f323446ba32661760d",
+      "function_id": "COM_53.P:[0x271A,extent-pending)",
+      "hypothesis": "Read a full script mask word and apply it to the addressed byte.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
     "COM_53.P:[0x2732,extent-pending)": {
       "approach": "Check mapped entries, complete CFG and exact overlay bytes",
       "at": "2026-12-12T23:29:09-05:00",
@@ -251248,6 +253294,37 @@
       "parks": 0,
       "receipt_path": "gate_receipt.json",
       "receipt_sha256": "672e90536774e7706892f0b8a283b560435f333bc20be5ab31d0fa891583362f",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_53.P:[0x2756,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_53-2756-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "50bbf48319c5aad39824c415aa50dc2711b5013a0082e543cac5a3ff8f8e962e",
+      "claimed_at": "2026-12-12T23:53:41-05:00",
+      "dedup_key": "4ad88e01a03c7b411346853f48a180436b8bb828c62a775911bfff909c06f96d",
+      "event": "CLOSE",
+      "evidence": "Read a full script mask word and apply it to the addressed word. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "3c9a9453cf2365d6efc60bc76e5c6b399476963497d4a2046ef9e9e6c1cb0121",
+      "function_id": "COM_53.P:[0x2756,extent-pending)",
+      "hypothesis": "Read a full script mask word and apply it to the addressed word.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
       "result": "MATCH",
       "scheduled_ladder": {
         "budget_minutes": 10,
@@ -251465,6 +253542,37 @@
       "parks": 0,
       "receipt_path": "gate_receipt.json",
       "receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_53.P:[0x299A,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_53-299a-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "612b9a7cce97c75ce12d2a18a7898df167f897a2c8bb372d99597ffd6ade15a4",
+      "claimed_at": "2026-12-12T23:53:41-05:00",
+      "dedup_key": "045265b07ffc63fedbba228315731851e7c329052c2326fca9c6d2b35c3aaf7a",
+      "event": "CLOSE",
+      "evidence": "Leave the cursor on the argument and post the scene command word. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "7585201a820421544784cbbe844ec6508fde690e38ba2280b8ba1126e01dff67",
+      "function_id": "COM_53.P:[0x299A,extent-pending)",
+      "hypothesis": "Leave the cursor on the argument and post the scene command word.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
       "result": "MATCH",
       "scheduled_ladder": {
         "budget_minutes": 10,
@@ -258868,6 +260976,130 @@
       "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
       "worker_authorization": "User authorized local matching cycles"
     },
+    "COM_54.P:[0x1BA6,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_54-1ba6-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "3eb39474a331055cd0df7a1c4ceb692d0d0717088888802bdd76dc05d1b569ff",
+      "claimed_at": "2026-12-12T23:53:41-05:00",
+      "dedup_key": "d35ac6581e7b0a069c78ced306aad4b50a5375136ecfa008354ee0a7ff31d0fb",
+      "event": "CLOSE",
+      "evidence": "Join the two halves of the value and write it to the following script address. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "b755307f0dd95d9645578fb303b34513eda8de0afcca19e1fa7d920e21c5f333",
+      "function_id": "COM_54.P:[0x1BA6,extent-pending)",
+      "hypothesis": "Join the two halves of the value and write it to the following script address.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_54.P:[0x1BBC,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_54-1bbc-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "ab03701d3c8281c2fcaa8d2aad7d28fbdc26fdc78b2948d2e50b4974209385b6",
+      "claimed_at": "2026-12-12T23:53:41-05:00",
+      "dedup_key": "922df0c36e1047b3500cd051b2caec0ea941e2d4a83665430727aeb1f2505e3a",
+      "event": "CLOSE",
+      "evidence": "Advance the scene cursor past the address and apply the command argument. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "bb731d97d2a0002ebcca9463632218745dd1ac55a2bfa5c71208dc308bae1fed",
+      "function_id": "COM_54.P:[0x1BBC,extent-pending)",
+      "hypothesis": "Advance the scene cursor past the address and apply the command argument.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_54.P:[0x1BCE,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_54-1bce-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "e8f04e9dc7db3e16901a44b98721ed1bdb7cf1f0db9152faf6bd92d7d5d07f46",
+      "claimed_at": "2026-12-12T23:53:41-05:00",
+      "dedup_key": "044a8b0772ab2f4065ebc792082aa8d20e8f410ce08245b6b72472c6a8ed1bee",
+      "event": "CLOSE",
+      "evidence": "Advance the scene cursor past the address and apply the command argument. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "7a3d0ff5d7321623ce7397140a0abe1803a4e2557320ed64be2ff727425df64c",
+      "function_id": "COM_54.P:[0x1BCE,extent-pending)",
+      "hypothesis": "Advance the scene cursor past the address and apply the command argument.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_54.P:[0x1BF4,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_54-1bf4-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "f73c87bb0060b74e7f30600eb6869b396dd14d7f7864d9573e2dff1f4e69653b",
+      "claimed_at": "2026-12-12T23:53:41-05:00",
+      "dedup_key": "5d142326081e28a6bac28d0e8550de1a9e4b7c19eadef4d3b9307c88e695ab7f",
+      "event": "CLOSE",
+      "evidence": "Replace the scene cursor with the split destination from this command. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "a81be5ddb851ba7359e99b8c2f7526f48acc5df2c1168f83603cdd1a542f9968",
+      "function_id": "COM_54.P:[0x1BF4,extent-pending)",
+      "hypothesis": "Replace the scene cursor with the split destination from this command.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
     "COM_54.P:[0x1C06,extent-pending)": {
       "approach": "Check mapped entries, complete CFG and exact overlay bytes",
       "at": "2026-12-12T23:48:53-05:00",
@@ -259138,6 +261370,68 @@
       "parks": 0,
       "receipt_path": "gate_receipt.json",
       "receipt_sha256": "672e90536774e7706892f0b8a283b560435f333bc20be5ab31d0fa891583362f",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_54.P:[0x1E20,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_54-1e20-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "2dc303b88cc1865a09f5af33ad99fd290c71bbc838d94f033fedca9742ce4502",
+      "claimed_at": "2026-12-12T23:53:40-05:00",
+      "dedup_key": "1ec8e22d87b46642ffcde36ecc5dfb8490a00f6eee77def83705a9c7e13e10fb",
+      "event": "CLOSE",
+      "evidence": "Extract the resource offset and preserve the low argument byte for the slot handler. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "1d52d7a0730bcb2c51cf5e8a85515d8cc54763faf2603966144c3c4294afb275",
+      "function_id": "COM_54.P:[0x1E20,extent-pending)",
+      "hypothesis": "Extract the resource offset and preserve the low argument byte for the slot handler.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_54.P:[0x1E8C,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_54-1e8c-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "87814829305966799a780894fae5f4559b7218afda07062812d43550e36257a0",
+      "claimed_at": "2026-12-12T23:53:40-05:00",
+      "dedup_key": "1c4b60747ec5887c3a6bbf2ac0cbae395377badd79d2d24051853a48f6b0d08f",
+      "event": "CLOSE",
+      "evidence": "Set bit 6 after copying the byte at address $00FF to the script stop flag. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "c80d62ecb404c3e646aa076218f05ac32ba13b83e1a3714524f171026e239a86",
+      "function_id": "COM_54.P:[0x1E8C,extent-pending)",
+      "hypothesis": "Set bit 6 after copying the byte at address $00FF to the script stop flag.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
       "result": "MATCH",
       "scheduled_ladder": {
         "budget_minutes": 10,
@@ -259712,6 +262006,99 @@
       "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
       "worker_authorization": "User authorized local matching cycles"
     },
+    "COM_54.P:[0x23B0,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_54-23b0-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "64a206e193969b73046d7533dcfcb739e71225ec4ba6257361abc7c43efb6bb4",
+      "claimed_at": "2026-12-12T23:53:42-05:00",
+      "dedup_key": "530d0e90048e9e2a84b92205bee3ae85218527f233c07be9458f006b66586f6b",
+      "event": "CLOSE",
+      "evidence": "Advance the scene cursor past the address and apply the command argument. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "3b57a15b8a8f60478f3ada2bacf8c8dce1b2a6db39241a2ce6d57b5978044ab5",
+      "function_id": "COM_54.P:[0x23B0,extent-pending)",
+      "hypothesis": "Advance the scene cursor past the address and apply the command argument.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_54.P:[0x23C2,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_54-23c2-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "5bc3d269b2439cbaf3779c23c966bc5c1775bd650dfaff67fae35cfb1cbee2d5",
+      "claimed_at": "2026-12-12T23:53:42-05:00",
+      "dedup_key": "66feeb733ae76c7347cead82fcf209e89b170841c995ee1908877c2c80e95cfb",
+      "event": "CLOSE",
+      "evidence": "Advance the scene cursor past the address and apply the command argument. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "d33fec42e1f470ed2e6baf5c237702f47e1352bc7deeea1db42d92d8203144b7",
+      "function_id": "COM_54.P:[0x23C2,extent-pending)",
+      "hypothesis": "Advance the scene cursor past the address and apply the command argument.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_54.P:[0x241A,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_54-241a-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "794d58788c343645c99ef9070292c3a370c9f6aad7cdee89eefce90a1792d077",
+      "claimed_at": "2026-12-12T23:53:40-05:00",
+      "dedup_key": "80f3757f2d075890fda343ae1c5315f77c07009e61ad4b417f5a35381e27e524",
+      "event": "CLOSE",
+      "evidence": "Save the return cursor after reading the low half of the script address. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "7ed4c33d9701cf9da3542fe5960589f16baa16c86510fb56212d29c60c9447d6",
+      "function_id": "COM_54.P:[0x241A,extent-pending)",
+      "hypothesis": "Save the return cursor after reading the low half of the script address.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
     "COM_54.P:[0x2460,extent-pending)": {
       "approach": "Check mapped entries, complete CFG and exact overlay bytes",
       "at": "2026-12-12T21:31:56-05:00",
@@ -259836,6 +262223,37 @@
       "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
       "worker_authorization": "User authorized local matching cycles"
     },
+    "COM_54.P:[0x2624,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_54-2624-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "66731594454e9cc96d01583d80e31cd6538f2c210f33c02fad8f64baef11bf29",
+      "claimed_at": "2026-12-12T23:53:40-05:00",
+      "dedup_key": "fc36104af3b1775b68e2367e88e24b7259f55a374af12ad325651d029ad259d4",
+      "event": "CLOSE",
+      "evidence": "Combine the split source address before copying the word to the next script address. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "69049c7a060d8e952749c6acdb51aa1839a9fd04fefd8686498fe629947c07e7",
+      "function_id": "COM_54.P:[0x2624,extent-pending)",
+      "hypothesis": "Combine the split source address before copying the word to the next script address.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
     "COM_54.P:[0x2648,extent-pending)": {
       "approach": "Check mapped entries, complete CFG and exact overlay bytes",
       "at": "2026-12-12T23:48:53-05:00",
@@ -259929,6 +262347,37 @@
       "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
       "worker_authorization": "User authorized local matching cycles"
     },
+    "COM_54.P:[0x26A2,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_54-26a2-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "b61e3651f47cb578be23d834291ace4ede85778af94ec16c65857058c48f4877",
+      "claimed_at": "2026-12-12T23:53:41-05:00",
+      "dedup_key": "5ebb5bfcc38e92d2340f75612fe5c35b006ce38f826af830a26cd60af47dbad2",
+      "event": "CLOSE",
+      "evidence": "Read a full script mask word and apply it to the addressed byte. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "1ded4574d4594d188eb8c1952fb1b1bcd6fced2744b793669afbbf4ef54fa38a",
+      "function_id": "COM_54.P:[0x26A2,extent-pending)",
+      "hypothesis": "Read a full script mask word and apply it to the addressed byte.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
     "COM_54.P:[0x26BA,extent-pending)": {
       "approach": "Check mapped entries, complete CFG and exact overlay bytes",
       "at": "2026-12-12T23:29:09-05:00",
@@ -259951,6 +262400,37 @@
       "parks": 0,
       "receipt_path": "gate_receipt.json",
       "receipt_sha256": "672e90536774e7706892f0b8a283b560435f333bc20be5ab31d0fa891583362f",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_54.P:[0x26DE,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_54-26de-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "c5fbbee14dbd26af7963ec5ce96ed81f7e816a2f05211aae08c04e9a5a7cd5fa",
+      "claimed_at": "2026-12-12T23:53:41-05:00",
+      "dedup_key": "4e01c2e3945f89ca892cf0363689bd22a7f0a2f581bd7327458ab2c01fbe2294",
+      "event": "CLOSE",
+      "evidence": "Read a full script mask word and apply it to the addressed word. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "f3f7b0e34889ac4c2a54b15d73e5b1268b4483f82cc3d9f73501145b2ab91926",
+      "function_id": "COM_54.P:[0x26DE,extent-pending)",
+      "hypothesis": "Read a full script mask word and apply it to the addressed word.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
       "result": "MATCH",
       "scheduled_ladder": {
         "budget_minutes": 10,
@@ -259991,6 +262471,37 @@
       "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
       "worker_authorization": "User authorized local matching cycles"
     },
+    "COM_54.P:[0x271A,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_54-271a-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "9033a8cdc70ea7e503ff1bda843b468096228a02339959110b69578d2f88e324",
+      "claimed_at": "2026-12-12T23:53:41-05:00",
+      "dedup_key": "a73d9e155c7b0ed1ab58efbfc0aa954ebd0585069df11fb8ad753b42de49b58a",
+      "event": "CLOSE",
+      "evidence": "Read a full script mask word and apply it to the addressed byte. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "28b85178cd3be7c8de36efdd6b0e761adc3fe0f7e72581f323446ba32661760d",
+      "function_id": "COM_54.P:[0x271A,extent-pending)",
+      "hypothesis": "Read a full script mask word and apply it to the addressed byte.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
     "COM_54.P:[0x2732,extent-pending)": {
       "approach": "Check mapped entries, complete CFG and exact overlay bytes",
       "at": "2026-12-12T23:29:09-05:00",
@@ -260013,6 +262524,37 @@
       "parks": 0,
       "receipt_path": "gate_receipt.json",
       "receipt_sha256": "672e90536774e7706892f0b8a283b560435f333bc20be5ab31d0fa891583362f",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_54.P:[0x2756,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_54-2756-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "50bbf48319c5aad39824c415aa50dc2711b5013a0082e543cac5a3ff8f8e962e",
+      "claimed_at": "2026-12-12T23:53:41-05:00",
+      "dedup_key": "a617fa932446e398862e3a9a839876d0aafbb5a7eae129199002bec77e122628",
+      "event": "CLOSE",
+      "evidence": "Read a full script mask word and apply it to the addressed word. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "3c9a9453cf2365d6efc60bc76e5c6b399476963497d4a2046ef9e9e6c1cb0121",
+      "function_id": "COM_54.P:[0x2756,extent-pending)",
+      "hypothesis": "Read a full script mask word and apply it to the addressed word.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
       "result": "MATCH",
       "scheduled_ladder": {
         "budget_minutes": 10,
@@ -260230,6 +262772,37 @@
       "parks": 0,
       "receipt_path": "gate_receipt.json",
       "receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_54.P:[0x299A,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_54-299a-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "612b9a7cce97c75ce12d2a18a7898df167f897a2c8bb372d99597ffd6ade15a4",
+      "claimed_at": "2026-12-12T23:53:41-05:00",
+      "dedup_key": "0572d0711aa1e0b105149e98e906b62950051392ed991906301f957de9fb7709",
+      "event": "CLOSE",
+      "evidence": "Leave the cursor on the argument and post the scene command word. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "7585201a820421544784cbbe844ec6508fde690e38ba2280b8ba1126e01dff67",
+      "function_id": "COM_54.P:[0x299A,extent-pending)",
+      "hypothesis": "Leave the cursor on the argument and post the scene command word.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
       "result": "MATCH",
       "scheduled_ladder": {
         "budget_minutes": 10,
@@ -410414,6 +412987,130 @@
       "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
       "worker_authorization": "User authorized local matching cycles"
     },
+    "COM_74.P:[0x1BA6,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_74-1ba6-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "3eb39474a331055cd0df7a1c4ceb692d0d0717088888802bdd76dc05d1b569ff",
+      "claimed_at": "2026-12-12T23:53:41-05:00",
+      "dedup_key": "2e42ad435b5b81dbcd0e9deb326ddf327fb340a396a5fd41d246920489dcb1f3",
+      "event": "CLOSE",
+      "evidence": "Join the two halves of the value and write it to the following script address. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "b755307f0dd95d9645578fb303b34513eda8de0afcca19e1fa7d920e21c5f333",
+      "function_id": "COM_74.P:[0x1BA6,extent-pending)",
+      "hypothesis": "Join the two halves of the value and write it to the following script address.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_74.P:[0x1BBC,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_74-1bbc-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "ab03701d3c8281c2fcaa8d2aad7d28fbdc26fdc78b2948d2e50b4974209385b6",
+      "claimed_at": "2026-12-12T23:53:41-05:00",
+      "dedup_key": "6ec4be68ac6d51045b1fb925d022479cc822ca4ef06aa6ff80ca72da47489c37",
+      "event": "CLOSE",
+      "evidence": "Advance the scene cursor past the address and apply the command argument. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "bb731d97d2a0002ebcca9463632218745dd1ac55a2bfa5c71208dc308bae1fed",
+      "function_id": "COM_74.P:[0x1BBC,extent-pending)",
+      "hypothesis": "Advance the scene cursor past the address and apply the command argument.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_74.P:[0x1BCE,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_74-1bce-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "e8f04e9dc7db3e16901a44b98721ed1bdb7cf1f0db9152faf6bd92d7d5d07f46",
+      "claimed_at": "2026-12-12T23:53:42-05:00",
+      "dedup_key": "106361cc92c6368172ef753131999e425440ddd30bbb698cfb47a2579535a7e6",
+      "event": "CLOSE",
+      "evidence": "Advance the scene cursor past the address and apply the command argument. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "7a3d0ff5d7321623ce7397140a0abe1803a4e2557320ed64be2ff727425df64c",
+      "function_id": "COM_74.P:[0x1BCE,extent-pending)",
+      "hypothesis": "Advance the scene cursor past the address and apply the command argument.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_74.P:[0x1BF4,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_74-1bf4-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "f73c87bb0060b74e7f30600eb6869b396dd14d7f7864d9573e2dff1f4e69653b",
+      "claimed_at": "2026-12-12T23:53:41-05:00",
+      "dedup_key": "ff9f184a9c1535edb403ff8a606b70df8c8fbdb3510e02b8aa096d5ee3907472",
+      "event": "CLOSE",
+      "evidence": "Replace the scene cursor with the split destination from this command. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "a81be5ddb851ba7359e99b8c2f7526f48acc5df2c1168f83603cdd1a542f9968",
+      "function_id": "COM_74.P:[0x1BF4,extent-pending)",
+      "hypothesis": "Replace the scene cursor with the split destination from this command.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
     "COM_74.P:[0x1C06,extent-pending)": {
       "approach": "Check mapped entries, complete CFG and exact overlay bytes",
       "at": "2026-12-12T23:48:53-05:00",
@@ -410684,6 +413381,68 @@
       "parks": 0,
       "receipt_path": "gate_receipt.json",
       "receipt_sha256": "672e90536774e7706892f0b8a283b560435f333bc20be5ab31d0fa891583362f",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_74.P:[0x1E20,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_74-1e20-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "2dc303b88cc1865a09f5af33ad99fd290c71bbc838d94f033fedca9742ce4502",
+      "claimed_at": "2026-12-12T23:53:40-05:00",
+      "dedup_key": "03b6556370b72117b1c8828b5eb097f40b3dece242db9be86e0dbd994885c3ba",
+      "event": "CLOSE",
+      "evidence": "Extract the resource offset and preserve the low argument byte for the slot handler. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "1d52d7a0730bcb2c51cf5e8a85515d8cc54763faf2603966144c3c4294afb275",
+      "function_id": "COM_74.P:[0x1E20,extent-pending)",
+      "hypothesis": "Extract the resource offset and preserve the low argument byte for the slot handler.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_74.P:[0x1E8C,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_74-1e8c-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "87814829305966799a780894fae5f4559b7218afda07062812d43550e36257a0",
+      "claimed_at": "2026-12-12T23:53:40-05:00",
+      "dedup_key": "cd7de58fbeb666fe7c8675423750b3a5cc7f751940ebe3b2906a7a1318aa6ddb",
+      "event": "CLOSE",
+      "evidence": "Set bit 6 after copying the byte at address $00FF to the script stop flag. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "c80d62ecb404c3e646aa076218f05ac32ba13b83e1a3714524f171026e239a86",
+      "function_id": "COM_74.P:[0x1E8C,extent-pending)",
+      "hypothesis": "Set bit 6 after copying the byte at address $00FF to the script stop flag.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
       "result": "MATCH",
       "scheduled_ladder": {
         "budget_minutes": 10,
@@ -411258,6 +414017,99 @@
       "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
       "worker_authorization": "User authorized local matching cycles"
     },
+    "COM_74.P:[0x23B0,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_74-23b0-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "64a206e193969b73046d7533dcfcb739e71225ec4ba6257361abc7c43efb6bb4",
+      "claimed_at": "2026-12-12T23:53:42-05:00",
+      "dedup_key": "7a13b4ae39ff1201624425cac35b6bd395517095be775407e54998ddd4b53598",
+      "event": "CLOSE",
+      "evidence": "Advance the scene cursor past the address and apply the command argument. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "3b57a15b8a8f60478f3ada2bacf8c8dce1b2a6db39241a2ce6d57b5978044ab5",
+      "function_id": "COM_74.P:[0x23B0,extent-pending)",
+      "hypothesis": "Advance the scene cursor past the address and apply the command argument.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_74.P:[0x23C2,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_74-23c2-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "5bc3d269b2439cbaf3779c23c966bc5c1775bd650dfaff67fae35cfb1cbee2d5",
+      "claimed_at": "2026-12-12T23:53:42-05:00",
+      "dedup_key": "858b748e7e3d576319079c8720e946177c2bb3b1b22c4fbe81e40818596e8723",
+      "event": "CLOSE",
+      "evidence": "Advance the scene cursor past the address and apply the command argument. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "d33fec42e1f470ed2e6baf5c237702f47e1352bc7deeea1db42d92d8203144b7",
+      "function_id": "COM_74.P:[0x23C2,extent-pending)",
+      "hypothesis": "Advance the scene cursor past the address and apply the command argument.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_74.P:[0x241A,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_74-241a-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "794d58788c343645c99ef9070292c3a370c9f6aad7cdee89eefce90a1792d077",
+      "claimed_at": "2026-12-12T23:53:40-05:00",
+      "dedup_key": "9f28b560a26abac77861da8e666a87372c73c7828a1db28f3d3d0921940cc2de",
+      "event": "CLOSE",
+      "evidence": "Save the return cursor after reading the low half of the script address. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "7ed4c33d9701cf9da3542fe5960589f16baa16c86510fb56212d29c60c9447d6",
+      "function_id": "COM_74.P:[0x241A,extent-pending)",
+      "hypothesis": "Save the return cursor after reading the low half of the script address.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
     "COM_74.P:[0x2460,extent-pending)": {
       "approach": "Check mapped entries, complete CFG and exact overlay bytes",
       "at": "2026-12-12T21:31:56-05:00",
@@ -411382,6 +414234,37 @@
       "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
       "worker_authorization": "User authorized local matching cycles"
     },
+    "COM_74.P:[0x2624,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_74-2624-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "66731594454e9cc96d01583d80e31cd6538f2c210f33c02fad8f64baef11bf29",
+      "claimed_at": "2026-12-12T23:53:40-05:00",
+      "dedup_key": "06c832b87d339c9464039373b1206458943593abb64a00ddeac839a9b471caff",
+      "event": "CLOSE",
+      "evidence": "Combine the split source address before copying the word to the next script address. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "69049c7a060d8e952749c6acdb51aa1839a9fd04fefd8686498fe629947c07e7",
+      "function_id": "COM_74.P:[0x2624,extent-pending)",
+      "hypothesis": "Combine the split source address before copying the word to the next script address.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
     "COM_74.P:[0x2648,extent-pending)": {
       "approach": "Check mapped entries, complete CFG and exact overlay bytes",
       "at": "2026-12-12T23:48:53-05:00",
@@ -411475,6 +414358,37 @@
       "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
       "worker_authorization": "User authorized local matching cycles"
     },
+    "COM_74.P:[0x26A2,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_74-26a2-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "b61e3651f47cb578be23d834291ace4ede85778af94ec16c65857058c48f4877",
+      "claimed_at": "2026-12-12T23:53:41-05:00",
+      "dedup_key": "4c05784562c5a7ac224bb41519f7413085acf31e1b5e9a37eabdd0d48fdd59bd",
+      "event": "CLOSE",
+      "evidence": "Read a full script mask word and apply it to the addressed byte. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "1ded4574d4594d188eb8c1952fb1b1bcd6fced2744b793669afbbf4ef54fa38a",
+      "function_id": "COM_74.P:[0x26A2,extent-pending)",
+      "hypothesis": "Read a full script mask word and apply it to the addressed byte.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
     "COM_74.P:[0x26BA,extent-pending)": {
       "approach": "Check mapped entries, complete CFG and exact overlay bytes",
       "at": "2026-12-12T23:29:09-05:00",
@@ -411497,6 +414411,37 @@
       "parks": 0,
       "receipt_path": "gate_receipt.json",
       "receipt_sha256": "672e90536774e7706892f0b8a283b560435f333bc20be5ab31d0fa891583362f",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_74.P:[0x26DE,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_74-26de-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "c5fbbee14dbd26af7963ec5ce96ed81f7e816a2f05211aae08c04e9a5a7cd5fa",
+      "claimed_at": "2026-12-12T23:53:41-05:00",
+      "dedup_key": "328cfac76b91675898382ee0f97d014d06231bd7fdd574b1194f5e9291dd5bf8",
+      "event": "CLOSE",
+      "evidence": "Read a full script mask word and apply it to the addressed word. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "f3f7b0e34889ac4c2a54b15d73e5b1268b4483f82cc3d9f73501145b2ab91926",
+      "function_id": "COM_74.P:[0x26DE,extent-pending)",
+      "hypothesis": "Read a full script mask word and apply it to the addressed word.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
       "result": "MATCH",
       "scheduled_ladder": {
         "budget_minutes": 10,
@@ -411537,6 +414482,37 @@
       "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
       "worker_authorization": "User authorized local matching cycles"
     },
+    "COM_74.P:[0x271A,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_74-271a-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "9033a8cdc70ea7e503ff1bda843b468096228a02339959110b69578d2f88e324",
+      "claimed_at": "2026-12-12T23:53:41-05:00",
+      "dedup_key": "3cba0abd6f7ebf184870efb47da32bf8408852afdfb4e4d75f76a06b2383038c",
+      "event": "CLOSE",
+      "evidence": "Read a full script mask word and apply it to the addressed byte. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "28b85178cd3be7c8de36efdd6b0e761adc3fe0f7e72581f323446ba32661760d",
+      "function_id": "COM_74.P:[0x271A,extent-pending)",
+      "hypothesis": "Read a full script mask word and apply it to the addressed byte.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
     "COM_74.P:[0x2732,extent-pending)": {
       "approach": "Check mapped entries, complete CFG and exact overlay bytes",
       "at": "2026-12-12T23:29:09-05:00",
@@ -411559,6 +414535,37 @@
       "parks": 0,
       "receipt_path": "gate_receipt.json",
       "receipt_sha256": "672e90536774e7706892f0b8a283b560435f333bc20be5ab31d0fa891583362f",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_74.P:[0x2756,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_74-2756-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "50bbf48319c5aad39824c415aa50dc2711b5013a0082e543cac5a3ff8f8e962e",
+      "claimed_at": "2026-12-12T23:53:41-05:00",
+      "dedup_key": "18b997b1f53c129a86ba46542ece3171f1db2b7373131387290b8574b036a2a7",
+      "event": "CLOSE",
+      "evidence": "Read a full script mask word and apply it to the addressed word. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "3c9a9453cf2365d6efc60bc76e5c6b399476963497d4a2046ef9e9e6c1cb0121",
+      "function_id": "COM_74.P:[0x2756,extent-pending)",
+      "hypothesis": "Read a full script mask word and apply it to the addressed word.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
       "result": "MATCH",
       "scheduled_ladder": {
         "budget_minutes": 10,
@@ -411776,6 +414783,37 @@
       "parks": 0,
       "receipt_path": "gate_receipt.json",
       "receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
+      "worker_authorization": "User authorized local matching cycles"
+    },
+    "COM_74.P:[0x299A,extent-pending)": {
+      "approach": "Check mapped entries, complete CFG and exact overlay bytes",
+      "at": "2026-12-13T00:08:40-05:00",
+      "attempt_id": "20261212-p43-com_74-299a-codex-01",
+      "baseline_receipt_sha256": "9fa95334858bea272383f5195f50ffcf651f91924a1faf84c539e091c276188a",
+      "canonical_target_sha256": "612b9a7cce97c75ce12d2a18a7898df167f897a2c8bb372d99597ffd6ade15a4",
+      "claimed_at": "2026-12-12T23:53:41-05:00",
+      "dedup_key": "ab56982c5abfdbc1b7af3a8d46a2eb3c157fd45b12f50ee40808a9c3555c467b",
+      "event": "CLOSE",
+      "evidence": "Leave the cursor on the argument and post the scene command word. Mapped entry, CFG and canonical assembly verified.",
+      "evidence_digest": "7585201a820421544784cbbe844ec6508fde690e38ba2280b8ba1126e01dff67",
+      "function_id": "COM_74.P:[0x299A,extent-pending)",
+      "hypothesis": "Leave the cursor on the argument and post the scene command word.",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6.3 Astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "04b264c52cac722da7b3cc7adf520ffb30853eea2342401b7c332c33dcf05a4d",
       "result": "MATCH",
       "scheduled_ladder": {
         "budget_minutes": 10,
