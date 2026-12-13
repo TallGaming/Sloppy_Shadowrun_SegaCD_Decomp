@@ -1,12 +1,12 @@
 # Handoff - 2026-12-13
 
-The pilot and 13037 assembly units cover 13038 spans and 996578 bytes from 2153 sources. Scene descriptors and paired actions added 20 routines, 49 spans and 8130 bytes.
+The pilot and 13081 assembly units cover 13082 spans and 1003960 bytes from 2173 sources. Indexed actor actions and scene state added 20 routines, 44 spans and 7382 bytes.
 
-Strict mapped game code is 994864 / 1603300 bytes (62.05%). Cataloged-body overlap is 791660 / 1355508 (58.40%). Unique catalog overlap is 189976 / 328340 (57.86%). Unique source length is 273948 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 1002246 / 1603300 bytes (62.51%). Cataloged-body overlap is 799042 / 1355508 (58.95%). Unique catalog overlap is 192936 / 328340 (58.76%). Unique source length is 276908 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 9683 entries and 14486 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 9639 entries and 14530 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
-The pilot and static ISO gates passed. All six gates and 248 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 8dd747f2df8d7c133d2a921308fcdc672e10cf716ad96ee48c50ac8c3edd1d2c. Doctor reports missing pinned Git Perl and a Python version warning.
+The pilot and static ISO gates passed. All six gates and 248 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 db37ea2bfa64e10434b666b749ffb815fc22ac655021fa2d1cc6d78f4c13d350. Doctor reports missing pinned Git Perl and a Python version warning.
 
 ## Track F storage and dispatch
 
@@ -36,4 +36,4 @@ Both boot replays had zero drops. See `build/runtime/subcpu-trace/run-h_12_lsy/v
 
 ## Next priorities
 
-Check scene action slot 4, the remaining mapped COM_23 scene commands and individual SRUN_X, COM_50 and COM_68 handlers.
+Read the current commit with git rev-parse --short HEAD. The remaining 30 Track D2 gap candidates cover 8820 bytes at +0x8B2E and COM_50 +0x8B7E. Check COM_23 and COM_24 +0x48B4 and +0x4898 for the next static batch. After an authorized checkpoint push, capture another battle and multiple COM overlays for Tracks E and F. Prove the +0x8AD2 scheduler edge and saved +0x8D30 continuation per copy. Keep +0x401E on hold pending the +0x417A selector proof. See the battle entry and selector audit in MATCHING.md.

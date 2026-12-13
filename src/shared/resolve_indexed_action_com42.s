@@ -1,0 +1,257 @@
+; Scene action slot 4 coordinates two actor records and confirms each displayed result.
+; COM_42.P +$549A
+
+        org     $00ff549a
+
+active_actor            equ     $00ffc4b4
+active_id               equ     $00ffc4b8
+first_actor             equ     $00ffc4ba
+first_id                equ     $00ffc4be
+second_actor            equ     $00ffc4c0
+second_id               equ     $00ffc4c4
+action_mode             equ     $00ffc4c6
+current_count           equ     $00ffc4d2
+first_count             equ     $00ffc4d4
+other_count             equ     $00ffc4d8
+cancelled               equ     $00ffc546
+buttons                 equ     $00ffb9f9
+display_value           equ     $00ffc4e2
+next_value              equ     $00ffc4e4
+yield_task              equ     $00ff36ee
+select_target           equ     $00ff5f90
+get_actor               equ     $00ff724e
+prepare_roll            equ     $00ff6c50
+show_first              equ     $00ff6d20
+animate_value           equ     $00ff6986
+count_results           equ     $00ff6bd2
+show_count              equ     $00ff6db6
+read_input              equ     $00ff1716
+queue_word              equ     $00ff3c7c
+advance_panel           equ     $00ff6cec
+show_other              equ     $00ff6d2e
+second_result           equ     $00ff6de8
+show_result             equ     $00ff701c
+return_to_scene         equ     $00ff4d5c
+prepare_indexed         equ     $00ff9ede
+prepare_choice          equ     $00ff6262
+target_value            equ     $00ff9f3a
+indexed_counts          equ     $00ff9f90
+publish_choice          equ     $00ff9f70
+target_counts           equ     $00ff9fc2
+derive_level            equ     $00ff9ff6
+indexed_value           equ     $00ffa056
+actor_counts            equ     $00ffa07c
+draw_fields             equ     $00ff6d3c
+derive_value            equ     $00ffa0a2
+display_values          equ     $00ff6df6
+
+resolve_indexed_action_com42:
+; Save the active record before asking the actor task to select a target.
+        movea.l active_actor.l,a1
+        move.w  active_id.l,d0
+        move.l  a1,first_actor.l
+        move.w  d0,first_id.l
+        move.w  #1,action_mode.l
+        bsr.w   prepare_indexed
+        bsr.w   prepare_choice
+        bsr.w   yield_task
+        clr.w   cancelled.l
+        movea.l active_actor.l,a1
+        move.b  #3,$7c(a1)
+        bsr.w   yield_task
+        movea.l active_actor.l,a1
+        tst.b   $7c(a1)
+        beq.b   .actor_ready
+        rts
+.actor_ready:
+        bsr.w   select_target
+        bsr.w   yield_task
+        tst.w   cancelled.l
+        bne.w   .done
+        move.w  second_id.l,d0
+        bsr.w   get_actor
+        move.l  d0,second_actor.l
+
+; Values below slot four use the animated count. Other records count directly.
+        movea.l first_actor.l,a1
+        move.b  #7,$7c(a1)
+        bsr.w   yield_task
+        movea.l first_actor.l,a1
+        tst.b   $7c(a1)
+        beq.b   .first_ready
+        rts
+.first_ready:
+        bsr.w   prepare_roll
+        bsr.w   yield_task
+        movea.l first_actor.l,a1
+        bsr.w   target_value
+        bsr.w   indexed_counts
+        bsr.w   show_first
+        bsr.w   yield_task
+        movea.l first_actor.l,a1
+        cmpi.b  #4,$7a(a1)
+        bcc.b   .first_direct
+        bsr.w   animate_value
+        bsr.w   yield_task
+        tst.b   $2c(a0)
+        beq.b   .first_save
+        rts
+.first_direct:
+        bsr.w   count_results
+.first_save:
+        move.w  current_count.l,first_count.l
+        bsr.w   yield_task
+        bsr.w   show_count
+        bsr.w   yield_task
+        bsr.w   read_input
+        bsr.w   yield_task
+        move.b  buttons.l,d0
+        btst    #6,d0
+        bne.b   .first_confirmed
+        rts
+.first_confirmed:
+        clr.b   $2d(a0)
+
+; The target response determines the first result display.
+        bsr.w   advance_panel
+        bsr.w   yield_task
+        movea.l second_actor.l,a1
+        bsr.w   publish_choice
+        bsr.w   target_counts
+        bsr.w   show_other
+        bsr.w   yield_task
+        movea.l second_actor.l,a1
+        cmpi.b  #4,$7a(a1)
+        bcc.b   .second_direct
+        bsr.w   animate_value
+        bsr.w   yield_task
+        tst.b   $2c(a0)
+        beq.b   .second_save
+        rts
+.second_direct:
+        bsr.w   count_results
+.second_save:
+        move.w  current_count.l,other_count.l
+        bsr.w   yield_task
+        bsr.w   show_count
+        bsr.w   yield_task
+        bsr.w   read_input
+        bsr.w   yield_task
+        move.b  buttons.l,d0
+        btst    #6,d0
+        bne.b   .second_confirmed
+        rts
+.second_confirmed:
+        clr.b   $2d(a0)
+        bsr.w   derive_level
+        bsr.w   advance_panel
+        bsr.w   yield_task
+        bsr.w   second_result
+        bsr.w   yield_task
+        bsr.w   show_result
+        bsr.w   yield_task
+        tst.b   $2c(a0)
+        beq.b   .target_shown
+        rts
+.target_shown:
+        bsr.w   yield_task
+        bsr.w   read_input
+        bsr.w   yield_task
+        move.b  buttons.l,d0
+        btst    #6,d0
+        bne.b   .target_confirmed
+        rts
+.target_confirmed:
+        clr.b   $2d(a0)
+        move.b  #$ff,$2c(a0)
+        bsr.w   yield_task
+        tst.b   $2c(a0)
+        beq.b   .target_closed
+        rts
+.target_closed:
+
+; Calculate the acting record value and exchange roles before the second display.
+        bsr.w   advance_panel
+        bsr.w   yield_task
+        movea.l first_actor.l,a1
+        bsr.w   indexed_value
+        bsr.w   actor_counts
+        bsr.w   draw_fields
+        bsr.w   yield_task
+        movea.l first_actor.l,a1
+        cmpi.b  #4,$7a(a1)
+        bcc.b   .third_direct
+        bsr.w   animate_value
+        bsr.w   yield_task
+        tst.b   $2c(a0)
+        beq.b   .third_save
+        rts
+.third_direct:
+        bsr.w   count_results
+.third_save:
+        move.w  current_count.l,other_count.l
+        bsr.w   yield_task
+        bsr.w   show_count
+        bsr.w   yield_task
+        bsr.w   read_input
+        bsr.w   yield_task
+        move.b  buttons.l,d0
+        btst    #6,d0
+        bne.b   .third_confirmed
+        rts
+.third_confirmed:
+        clr.b   $2d(a0)
+        bsr.w   derive_value
+        bsr.w   advance_panel
+        bsr.w   yield_task
+        bsr.w   display_values
+        bsr.w   yield_task
+        move.w  next_value.l,d0
+        move.w  d0,display_value.l
+        move.w  first_id.l,d0
+        move.w  second_id.l,d1
+        move.w  d0,second_id.l
+        move.w  d1,first_id.l
+        movea.l first_actor.l,a2
+        movea.l second_actor.l,a3
+        move.l  a2,second_actor.l
+        move.l  a3,first_actor.l
+        bsr.w   show_result
+        bsr.w   yield_task
+        tst.b   $2c(a0)
+        beq.b   .exchange_shown
+        rts
+.exchange_shown:
+        bsr.w   yield_task
+        bsr.w   read_input
+        bsr.w   yield_task
+        move.b  buttons.l,d0
+        btst    #6,d0
+        bne.b   .exchange_confirmed
+        rts
+.exchange_confirmed:
+        clr.b   $2d(a0)
+        move.b  #$ff,$2c(a0)
+        bsr.w   yield_task
+        tst.b   $2c(a0)
+        beq.b   .exchange_closed
+        rts
+.exchange_closed:
+
+; Request phase six for both actors and wait for both phase bytes to clear.
+        move.w  #$8103,d0
+        bsr.w   queue_word
+        bsr.w   yield_task
+        movea.l first_actor.l,a1
+        move.b  #6,$7c(a1)
+        movea.l second_actor.l,a1
+        move.b  #6,$7c(a1)
+        bsr.w   yield_task
+        movea.l first_actor.l,a1
+        movea.l second_actor.l,a2
+        move.b  $7c(a1),d0
+        or.b    $7c(a2),d0
+        beq.b   .done
+        rts
+.done:
+        bra.w   return_to_scene

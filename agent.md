@@ -8,11 +8,11 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-The pilot and 13037 assembly units cover 13038 spans and 996578 bytes from 2153 sources. Scene descriptors and paired actions added 20 routines, 49 spans and 8130 bytes.
+The pilot and 13081 assembly units cover 13082 spans and 1003960 bytes from 2173 sources. Indexed actor actions and scene state added 20 routines, 44 spans and 7382 bytes.
 
-Strict mapped game code is 994864 / 1603300 bytes (62.05%). Cataloged-body overlap is 791660 / 1355508 (58.40%). Unique catalog overlap is 189976 / 328340 (57.86%). Unique source length is 273948 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 1002246 / 1603300 bytes (62.51%). Cataloged-body overlap is 799042 / 1355508 (58.95%). Unique catalog overlap is 192936 / 328340 (58.76%). Unique source length is 276908 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 9683 entries and 14486 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 9639 entries and 14530 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
 The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BTL header copy with zero dropped events. Track E records 10 conditional cross-file edges and 1600 bytes of vector CFGs. See [handoff](docs/HANDOFF.md) for the receipt and limits.
 
@@ -20,6 +20,50 @@ The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BT
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_23.P +0x29CC | 36 | [read_scene_settings_com23](src/shared/read_scene_settings_com23.s) |
+| main 68000 | COM_24.P +0x29CC | 36 | [read_scene_settings_com23](src/shared/read_scene_settings_com23.s) |
+| main 68000 | COM_23.P +0x28DC | 36 | [script_or_four_bytes_com23](src/shared/script_or_four_bytes_com23.s) |
+| main 68000 | COM_24.P +0x28DC | 36 | [script_or_four_bytes_com23](src/shared/script_or_four_bytes_com23.s) |
+| main 68000 | COM_23.P +0x2918 | 36 | [script_or_four_words_com23](src/shared/script_or_four_words_com23.s) |
+| main 68000 | COM_24.P +0x2918 | 36 | [script_or_four_words_com23](src/shared/script_or_four_words_com23.s) |
+| main 68000 | COM_23.P +0x2954 | 36 | [script_and_four_bytes_com23](src/shared/script_and_four_bytes_com23.s) |
+| main 68000 | COM_24.P +0x2954 | 36 | [script_and_four_bytes_com23](src/shared/script_and_four_bytes_com23.s) |
+| main 68000 | COM_23.P +0x2990 | 36 | [script_and_four_words_com23](src/shared/script_and_four_words_com23.s) |
+| main 68000 | COM_24.P +0x2990 | 36 | [script_and_four_words_com23](src/shared/script_and_four_words_com23.s) |
+| main 68000 | COM_23.P +0x2A02 | 32 | [wait_choice_three_com23](src/shared/wait_choice_three_com23.s) |
+| main 68000 | COM_24.P +0x2A02 | 32 | [wait_choice_three_com23](src/shared/wait_choice_three_com23.s) |
+| main 68000 | COM_23.P +0x2ACC | 32 | [branch_script_word_above_com23](src/shared/branch_script_word_above_com23.s) |
+| main 68000 | COM_24.P +0x2ACC | 32 | [branch_script_word_above_com23](src/shared/branch_script_word_above_com23.s) |
+| main 68000 | COM_23.P +0x2590 | 34 | [read_scene_pointer_and_wait_com23](src/shared/read_scene_pointer_and_wait_com23.s) |
+| main 68000 | COM_24.P +0x2590 | 34 | [read_scene_pointer_and_wait_com23](src/shared/read_scene_pointer_and_wait_com23.s) |
+| main 68000 | COM_23.P +0x2A34 | 34 | [branch_on_scene_choice_com23](src/shared/branch_on_scene_choice_com23.s) |
+| main 68000 | COM_24.P +0x2A34 | 34 | [branch_on_scene_choice_com23](src/shared/branch_on_scene_choice_com23.s) |
+| main 68000 | COM_23.P +0x24E4 | 32 | [jump_to_scene_choice_offset_com23](src/shared/jump_to_scene_choice_offset_com23.s) |
+| main 68000 | COM_24.P +0x24E4 | 32 | [jump_to_scene_choice_offset_com23](src/shared/jump_to_scene_choice_offset_com23.s) |
+| main 68000 | COM_23.P +0x2AEC | 32 | [branch_script_word_at_most_com23](src/shared/branch_script_word_at_most_com23.s) |
+| main 68000 | COM_24.P +0x2AEC | 32 | [branch_script_word_at_most_com23](src/shared/branch_script_word_at_most_com23.s) |
+| main 68000 | COM_23.P +0x22A2 | 32 | [mark_group_state_field_com23](src/shared/mark_group_state_field_com23.s) |
+| main 68000 | COM_24.P +0x22A2 | 32 | [mark_group_state_field_com23](src/shared/mark_group_state_field_com23.s) |
+| main 68000 | COM_23.P +0x2100 | 32 | [write_group_flag_byte_com23](src/shared/write_group_flag_byte_com23.s) |
+| main 68000 | COM_24.P +0x2100 | 32 | [write_group_flag_byte_com23](src/shared/write_group_flag_byte_com23.s) |
+| main 68000 | COM_23.P +0x2390 | 38 | [load_indexed_scene_words_com23](src/shared/load_indexed_scene_words_com23.s) |
+| main 68000 | COM_24.P +0x2390 | 38 | [load_indexed_scene_words_com23](src/shared/load_indexed_scene_words_com23.s) |
+| main 68000 | COM_42.P +0x263C | 12 | [read_actor_argument_com42](src/shared/read_actor_argument_com42.s) |
+| main 68000 | COM_43.P +0x263C | 12 | [read_actor_argument_com42](src/shared/read_actor_argument_com42.s) |
+| main 68000 | COM_44.P +0x263C | 12 | [read_actor_argument_com42](src/shared/read_actor_argument_com42.s) |
+| main 68000 | COM_53.P +0x263C | 12 | [read_actor_argument_com42](src/shared/read_actor_argument_com42.s) |
+| main 68000 | COM_54.P +0x263C | 12 | [read_actor_argument_com42](src/shared/read_actor_argument_com42.s) |
+| main 68000 | COM_74.P +0x263C | 12 | [read_actor_argument_com42](src/shared/read_actor_argument_com42.s) |
+| main 68000 | COM_68.P +0x1FAE | 62 | [com_68_jump_selected_group_state_1fae](src/units/com_68_jump_selected_group_state_1fae.asm) |
+| main 68000 | COM_50.P +0x2312 | 76 | [com_50_return_to_scene_mode_one_2312](src/units/com_50_return_to_scene_mode_one_2312.asm) |
+| main 68000 | COM_23.P +0x5024 | 780 | [resolve_indexed_action_com23](src/shared/resolve_indexed_action_com23.s) |
+| main 68000 | COM_24.P +0x5024 | 780 | [resolve_indexed_action_com23](src/shared/resolve_indexed_action_com23.s) |
+| main 68000 | COM_42.P +0x549A | 776 | [resolve_indexed_action_com42](src/shared/resolve_indexed_action_com42.s) |
+| main 68000 | COM_43.P +0x549A | 776 | [resolve_indexed_action_com42](src/shared/resolve_indexed_action_com42.s) |
+| main 68000 | COM_44.P +0x549A | 776 | [resolve_indexed_action_com42](src/shared/resolve_indexed_action_com42.s) |
+| main 68000 | COM_53.P +0x549A | 776 | [resolve_indexed_action_com53](src/shared/resolve_indexed_action_com53.s) |
+| main 68000 | COM_54.P +0x549A | 776 | [resolve_indexed_action_com53](src/shared/resolve_indexed_action_com53.s) |
+| main 68000 | COM_74.P +0x549A | 776 | [resolve_indexed_action_com53](src/shared/resolve_indexed_action_com53.s) |
 | main 68000 | COM_23.P +0x1E54 | 40 | [set_script_slot_resource_com23](src/shared/set_script_slot_resource_com23.s) |
 | main 68000 | COM_24.P +0x1E54 | 40 | [set_script_slot_resource_com23](src/shared/set_script_slot_resource_com23.s) |
 | main 68000 | COM_23.P +0x1CE4 | 40 | [branch_script_byte_above_com23](src/shared/branch_script_byte_above_com23.s) |
