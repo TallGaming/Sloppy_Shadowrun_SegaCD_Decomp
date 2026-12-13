@@ -1,12 +1,12 @@
 # Handoff - 2026-12-12
 
-The pilot and 9598 assembly units cover 9599 spans and 793234 bytes from 1876 sources. Actor mode scans added 15 routines, 15 spans and 1410 bytes.
+The pilot and 9677 assembly units cover 9678 spans and 795848 bytes from 1891 sources. Actor scans and script tasks added 15 routines, 79 spans and 2614 bytes.
 
-Strict mapped game code is 791520 / 1603300 bytes (49.37%). Cataloged-body overlap is 646100 / 1355508 (47.66%). Unique catalog overlap is 169402 / 328340 (51.59%). Unique source length is 203050 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 794134 / 1603300 bytes (49.53%). Cataloged-body overlap is 648714 / 1355508 (47.86%). Unique catalog overlap is 170960 / 328340 (52.07%). Unique source length is 204608 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 13093 entries and 11047 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 13015 entries and 11126 closed identities, with no active claims. It includes 89 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
-The pilot and static ISO gates passed. All six gates and 248 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 edf3d521b5c3eca865f1df32c70f734e3fa12e66e0c280b19d8b2596df3cdb01. Doctor reports missing pinned Git Perl and a Python version warning.
+The pilot and static ISO gates passed. All six gates and 248 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 45a13e79bcde7b7b59345150a2464e2e1a35e6c03f15ff5a49910847e91f76b6. Doctor reports missing pinned Git Perl and a Python version warning.
 
 ## Track F storage and dispatch
 
@@ -36,4 +36,4 @@ Both boot replays had zero drops. See `build/runtime/subcpu-trace/run-h_12_lsy/v
 
 ## Next priorities
 
-Check COM_71 and COM_73 at +0x8070. Review Track D2 gaps and independent callers for +0x6ECA and +0x8B2E. Preserve +0x401E until all indexed targets are proved.
+Finish the remaining actor mode commands and the 30 record panels at +0x6ECA. Check the mapped motion and action callers. Keep the +0x8B2E and +0x401E holds in MATCHING.md.

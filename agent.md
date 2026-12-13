@@ -8,11 +8,11 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-The pilot and 9598 assembly units cover 9599 spans and 793234 bytes from 1876 sources. Actor mode scans added 15 routines, 15 spans and 1410 bytes.
+The pilot and 9677 assembly units cover 9678 spans and 795848 bytes from 1891 sources. Actor scans and script tasks added 15 routines, 79 spans and 2614 bytes.
 
-Strict mapped game code is 791520 / 1603300 bytes (49.37%). Cataloged-body overlap is 646100 / 1355508 (47.66%). Unique catalog overlap is 169402 / 328340 (51.59%). Unique source length is 203050 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 794134 / 1603300 bytes (49.53%). Cataloged-body overlap is 648714 / 1355508 (47.86%). Unique catalog overlap is 170960 / 328340 (52.07%). Unique source length is 204608 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 13093 entries and 11047 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 13015 entries and 11126 closed identities, with no active claims. It includes 89 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
 The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BTL header copy with zero dropped events. Track E records 10 conditional cross-file edges and 1600 bytes of vector CFGs. See [handoff](docs/HANDOFF.md) for the receipt and limits.
 
@@ -20,6 +20,85 @@ The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BT
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_71.P +0x8070 | 94 | [com_71_scan_actor_mode_8070](src/units/com_71_scan_actor_mode_8070.asm) |
+| main 68000 | COM_73.P +0x8070 | 94 | [com_73_scan_actor_mode_8070](src/units/com_73_scan_actor_mode_8070.asm) |
+| main 68000 | SRUN_A.P +0x72EA | 646 | [srun_a_handle_purchase_modes_72ea](src/units/srun_a_handle_purchase_modes_72ea.asm) |
+| main 68000 | SRUN_M.PRG +0x6642 | 426 | [srun_m_select_scene_transition_6642](src/units/srun_m_select_scene_transition_6642.asm) |
+| main 68000 | COM_50.P +0x6F1A | 110 | [com_50_draw_actor_attribute_rows_6f1a](src/units/com_50_draw_actor_attribute_rows_6f1a.asm) |
+| main 68000 | COM_50.P +0x70A8 | 14 | [com_50_queue_selection_word_70a8](src/units/com_50_queue_selection_word_70a8.asm) |
+| main 68000 | COM_68.P +0x72A4 | 14 | [com_68_queue_selection_word_72a4](src/units/com_68_queue_selection_word_72a4.asm) |
+| main 68000 | COM_23.P +0x1F58 | 34 | [read_scene_resource_offset](src/shared/read_scene_resource_offset.s) |
+| main 68000 | COM_24.P +0x1F58 | 34 | [read_scene_resource_offset](src/shared/read_scene_resource_offset.s) |
+| main 68000 | COM_23.P +0x2306 | 14 | [clear_scene_flag_com23](src/shared/clear_scene_flag_com23.s) |
+| main 68000 | COM_24.P +0x2306 | 14 | [clear_scene_flag_com23](src/shared/clear_scene_flag_com23.s) |
+| main 68000 | COM_42.P +0x27C4 | 20 | [set_alternate_choice_com42](src/shared/set_alternate_choice_com42.s) |
+| main 68000 | COM_43.P +0x27C4 | 20 | [set_alternate_choice_com42](src/shared/set_alternate_choice_com42.s) |
+| main 68000 | COM_44.P +0x27C4 | 20 | [set_alternate_choice_com42](src/shared/set_alternate_choice_com42.s) |
+| main 68000 | COM_53.P +0x27C4 | 20 | [set_alternate_choice_com53](src/shared/set_alternate_choice_com53.s) |
+| main 68000 | COM_54.P +0x27C4 | 20 | [set_alternate_choice_com53](src/shared/set_alternate_choice_com53.s) |
+| main 68000 | COM_74.P +0x27C4 | 20 | [set_alternate_choice_com53](src/shared/set_alternate_choice_com53.s) |
+| main 68000 | COM_10.P +0x2A36 | 20 | [rewind_script_argument](src/shared/rewind_script_argument.s) |
+| main 68000 | COM_11.P +0x2A36 | 20 | [rewind_script_argument](src/shared/rewind_script_argument.s) |
+| main 68000 | COM_12.P +0x2A36 | 20 | [rewind_script_argument](src/shared/rewind_script_argument.s) |
+| main 68000 | COM_13.P +0x2A36 | 20 | [rewind_script_argument](src/shared/rewind_script_argument.s) |
+| main 68000 | COM_14.P +0x2A36 | 20 | [rewind_script_argument](src/shared/rewind_script_argument.s) |
+| main 68000 | COM_20.P +0x2A36 | 20 | [rewind_script_argument](src/shared/rewind_script_argument.s) |
+| main 68000 | COM_21.P +0x2A36 | 20 | [rewind_script_argument](src/shared/rewind_script_argument.s) |
+| main 68000 | COM_22.P +0x2A36 | 20 | [rewind_script_argument](src/shared/rewind_script_argument.s) |
+| main 68000 | COM_30.P +0x2A36 | 20 | [rewind_script_argument](src/shared/rewind_script_argument.s) |
+| main 68000 | COM_31.P +0x2A36 | 20 | [rewind_script_argument](src/shared/rewind_script_argument.s) |
+| main 68000 | COM_32.P +0x2A36 | 20 | [rewind_script_argument](src/shared/rewind_script_argument.s) |
+| main 68000 | COM_33.P +0x2A36 | 20 | [rewind_script_argument](src/shared/rewind_script_argument.s) |
+| main 68000 | COM_34.P +0x2A36 | 20 | [rewind_script_argument](src/shared/rewind_script_argument.s) |
+| main 68000 | COM_35.P +0x2A36 | 20 | [rewind_script_argument](src/shared/rewind_script_argument.s) |
+| main 68000 | COM_40.P +0x2A36 | 20 | [rewind_script_argument](src/shared/rewind_script_argument.s) |
+| main 68000 | COM_41.P +0x2A36 | 20 | [rewind_script_argument](src/shared/rewind_script_argument.s) |
+| main 68000 | COM_51.P +0x2A36 | 20 | [rewind_script_argument](src/shared/rewind_script_argument.s) |
+| main 68000 | COM_52.P +0x2A36 | 20 | [rewind_script_argument](src/shared/rewind_script_argument.s) |
+| main 68000 | COM_60.P +0x2A36 | 20 | [rewind_script_argument](src/shared/rewind_script_argument.s) |
+| main 68000 | COM_61.P +0x2A36 | 20 | [rewind_script_argument](src/shared/rewind_script_argument.s) |
+| main 68000 | COM_62.P +0x2A36 | 20 | [rewind_script_argument](src/shared/rewind_script_argument.s) |
+| main 68000 | COM_63.P +0x2A36 | 20 | [rewind_script_argument](src/shared/rewind_script_argument.s) |
+| main 68000 | COM_64.P +0x2A36 | 20 | [rewind_script_argument](src/shared/rewind_script_argument.s) |
+| main 68000 | COM_65.P +0x2A36 | 20 | [rewind_script_argument](src/shared/rewind_script_argument.s) |
+| main 68000 | COM_66.P +0x2A36 | 20 | [rewind_script_argument](src/shared/rewind_script_argument.s) |
+| main 68000 | COM_67.P +0x2A36 | 20 | [rewind_script_argument](src/shared/rewind_script_argument.s) |
+| main 68000 | COM_70.P +0x2A36 | 20 | [rewind_script_argument](src/shared/rewind_script_argument.s) |
+| main 68000 | COM_71.P +0x2A36 | 20 | [rewind_script_argument](src/shared/rewind_script_argument.s) |
+| main 68000 | COM_72.P +0x2A36 | 20 | [rewind_script_argument](src/shared/rewind_script_argument.s) |
+| main 68000 | COM_73.P +0x2A36 | 20 | [rewind_script_argument](src/shared/rewind_script_argument.s) |
+| main 68000 | COM_50.P +0x2A36 | 20 | [com_50_rewind_script_argument_2a36](src/units/com_50_rewind_script_argument_2a36.asm) |
+| main 68000 | COM_68.P +0x2A92 | 20 | [com_68_rewind_script_argument_2a92](src/units/com_68_rewind_script_argument_2a92.asm) |
+| main 68000 | COM_10.P +0x2B10 | 12 | [store_actor_mode_6d](src/shared/store_actor_mode_6d.s) |
+| main 68000 | COM_11.P +0x2B10 | 12 | [store_actor_mode_6d](src/shared/store_actor_mode_6d.s) |
+| main 68000 | COM_12.P +0x2B10 | 12 | [store_actor_mode_6d](src/shared/store_actor_mode_6d.s) |
+| main 68000 | COM_13.P +0x2B10 | 12 | [store_actor_mode_6d](src/shared/store_actor_mode_6d.s) |
+| main 68000 | COM_14.P +0x2B10 | 12 | [store_actor_mode_6d](src/shared/store_actor_mode_6d.s) |
+| main 68000 | COM_20.P +0x2B10 | 12 | [store_actor_mode_6d](src/shared/store_actor_mode_6d.s) |
+| main 68000 | COM_21.P +0x2B10 | 12 | [store_actor_mode_6d](src/shared/store_actor_mode_6d.s) |
+| main 68000 | COM_22.P +0x2B10 | 12 | [store_actor_mode_6d](src/shared/store_actor_mode_6d.s) |
+| main 68000 | COM_30.P +0x2B10 | 12 | [store_actor_mode_6d](src/shared/store_actor_mode_6d.s) |
+| main 68000 | COM_31.P +0x2B10 | 12 | [store_actor_mode_6d](src/shared/store_actor_mode_6d.s) |
+| main 68000 | COM_32.P +0x2B10 | 12 | [store_actor_mode_6d](src/shared/store_actor_mode_6d.s) |
+| main 68000 | COM_33.P +0x2B10 | 12 | [store_actor_mode_6d](src/shared/store_actor_mode_6d.s) |
+| main 68000 | COM_34.P +0x2B10 | 12 | [store_actor_mode_6d](src/shared/store_actor_mode_6d.s) |
+| main 68000 | COM_35.P +0x2B10 | 12 | [store_actor_mode_6d](src/shared/store_actor_mode_6d.s) |
+| main 68000 | COM_40.P +0x2B10 | 12 | [store_actor_mode_6d](src/shared/store_actor_mode_6d.s) |
+| main 68000 | COM_41.P +0x2B10 | 12 | [store_actor_mode_6d](src/shared/store_actor_mode_6d.s) |
+| main 68000 | COM_51.P +0x2B10 | 12 | [store_actor_mode_6d](src/shared/store_actor_mode_6d.s) |
+| main 68000 | COM_52.P +0x2B10 | 12 | [store_actor_mode_6d](src/shared/store_actor_mode_6d.s) |
+| main 68000 | COM_60.P +0x2B10 | 12 | [store_actor_mode_6d](src/shared/store_actor_mode_6d.s) |
+| main 68000 | COM_61.P +0x2B10 | 12 | [store_actor_mode_6d](src/shared/store_actor_mode_6d.s) |
+| main 68000 | COM_62.P +0x2B10 | 12 | [store_actor_mode_6d](src/shared/store_actor_mode_6d.s) |
+| main 68000 | COM_63.P +0x2B10 | 12 | [store_actor_mode_6d](src/shared/store_actor_mode_6d.s) |
+| main 68000 | COM_64.P +0x2B10 | 12 | [store_actor_mode_6d](src/shared/store_actor_mode_6d.s) |
+| main 68000 | COM_65.P +0x2B10 | 12 | [store_actor_mode_6d](src/shared/store_actor_mode_6d.s) |
+| main 68000 | COM_66.P +0x2B10 | 12 | [store_actor_mode_6d](src/shared/store_actor_mode_6d.s) |
+| main 68000 | COM_67.P +0x2B10 | 12 | [store_actor_mode_6d](src/shared/store_actor_mode_6d.s) |
+| main 68000 | COM_70.P +0x2B10 | 12 | [store_actor_mode_6d](src/shared/store_actor_mode_6d.s) |
+| main 68000 | COM_71.P +0x2B10 | 12 | [store_actor_mode_6d](src/shared/store_actor_mode_6d.s) |
+| main 68000 | COM_72.P +0x2B10 | 12 | [store_actor_mode_6d](src/shared/store_actor_mode_6d.s) |
+| main 68000 | COM_73.P +0x2B10 | 12 | [store_actor_mode_6d](src/shared/store_actor_mode_6d.s) |
 | main 68000 | COM_31.P +0x8070 | 94 | [com_31_scan_actor_mode_8070](src/units/com_31_scan_actor_mode_8070.asm) |
 | main 68000 | COM_32.P +0x8070 | 94 | [com_32_scan_actor_mode_8070](src/units/com_32_scan_actor_mode_8070.asm) |
 | main 68000 | COM_33.P +0x8070 | 94 | [com_33_scan_actor_mode_8070](src/units/com_33_scan_actor_mode_8070.asm) |
