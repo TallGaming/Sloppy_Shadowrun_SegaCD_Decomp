@@ -96572,6 +96572,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x15E2; consumer not implied",
             "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-11-p-repeat-battle-command-com11-17c6",
             "COM_11 contextual GX capture 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc"
           ],
           "file_offset": 6086,
@@ -96769,6 +96770,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x1692; consumer not implied",
             "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-11-p-install-battle-script-pointer-com11-191a",
             "COM_11 contextual GX capture 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc"
           ],
           "file_offset": 6426,
@@ -96788,6 +96790,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x15EE; consumer not implied",
             "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-11-p-write-battle-script-word-com11-1930",
             "COM_11 contextual GX capture 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc"
           ],
           "file_offset": 6448,
@@ -96807,6 +96810,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x162E; consumer not implied",
             "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-11-p-write-battle-script-byte-com11-1942",
             "COM_11 contextual GX capture 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc"
           ],
           "file_offset": 6466,
@@ -96843,6 +96847,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x15F6; consumer not implied",
             "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-11-p-jump-battle-script-com11-1968",
             "COM_11 contextual GX capture 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc"
           ],
           "file_offset": 6504,
@@ -96862,6 +96867,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x15FA; consumer not implied",
             "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-11-p-select-battle-script-path-com11-197a",
             "COM_11 contextual GX capture 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc"
           ],
           "file_offset": 6522,
@@ -97981,6 +97987,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x1656; consumer not implied",
             "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-11-p-add-battle-script-word-com11-2094",
             "COM_11 contextual GX capture 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc"
           ],
           "file_offset": 8340,
@@ -98068,6 +98075,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x1662; consumer not implied",
             "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-11-p-call-battle-subscript-com11-2102",
             "COM_11 contextual GX capture 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc"
           ],
           "file_offset": 8450,
@@ -98087,6 +98095,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x1666; consumer not implied",
             "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-11-p-return-battle-subscript-com11-211a",
             "COM_11 contextual GX capture 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc"
           ],
           "file_offset": 8474,
@@ -98400,6 +98409,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0x16B6; consumer not implied",
             "catalog literal pointer root (consumer still requires review)",
+            "byte-exact maintained unit entry: com-11-p-branch-battle-script-if-equal-com11-24b8",
             "COM_11 contextual GX capture 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc"
           ],
           "file_offset": 9400,
@@ -121002,12 +121012,20 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 6102,
+          "end": 6086,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 6070
+        },
+        {
+          "end": 6102,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-11-p-repeat-battle-command-com11-17c6"
+          ],
+          "kind": "code",
+          "start": 6086
         },
         {
           "end": 6132,
@@ -121090,12 +121108,60 @@
           "start": 6406
         },
         {
+          "end": 6448,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-11-p-install-battle-script-pointer-com11-191a"
+          ],
+          "kind": "code",
+          "start": 6426
+        },
+        {
+          "end": 6466,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-11-p-write-battle-script-word-com11-1930"
+          ],
+          "kind": "code",
+          "start": 6448
+        },
+        {
+          "end": 6484,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-11-p-write-battle-script-byte-com11-1942"
+          ],
+          "kind": "code",
+          "start": 6466
+        },
+        {
+          "end": 6504,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 6484
+        },
+        {
+          "end": 6522,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-11-p-jump-battle-script-com11-1968"
+          ],
+          "kind": "code",
+          "start": 6504
+        },
+        {
+          "end": 6550,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-11-p-select-battle-script-path-com11-197a"
+          ],
+          "kind": "code",
+          "start": 6522
+        },
+        {
           "end": 7008,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
-          "start": 6426
+          "start": 6550
         },
         {
           "end": 7030,
@@ -121242,12 +121308,52 @@
           "start": 7930
         },
         {
-          "end": 8520,
+          "end": 8340,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 8010
+        },
+        {
+          "end": 8358,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-11-p-add-battle-script-word-com11-2094"
+          ],
+          "kind": "code",
+          "start": 8340
+        },
+        {
+          "end": 8450,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 8358
+        },
+        {
+          "end": 8474,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-11-p-call-battle-subscript-com11-2102"
+          ],
+          "kind": "code",
+          "start": 8450
+        },
+        {
+          "end": 8488,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-11-p-return-battle-subscript-com11-211a"
+          ],
+          "kind": "code",
+          "start": 8474
+        },
+        {
+          "end": 8520,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 8488
         },
         {
           "end": 8862,
@@ -121290,12 +121396,28 @@
           "start": 9152
         },
         {
-          "end": 9560,
+          "end": 9400,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 9238
+        },
+        {
+          "end": 9430,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-11-p-branch-battle-script-if-equal-com11-24b8"
+          ],
+          "kind": "code",
+          "start": 9400
+        },
+        {
+          "end": 9560,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 9430
         },
         {
           "end": 9566,
@@ -1241466,15 +1241588,16 @@
     "reference/code_map_bios_vectors.json": "dfecd2974a2caa15a1291d6061590194312ef43a5c57fc1ebd5ff859827644d8",
     "reference/code_map_trace_evidence.json": "6f615fa1b46317bf3d5139e008e73598d813b4b5acee5eb9857509613beb9f3b",
     "reference/code_map_vendor_evidence.json": "8dc757288c41b032457e2d7a5fa2fc1c5a74b306806c2fb2db4a35bf8187e7dc",
-    "reference/function_census.json": "4b97201a4e7a014cdf3a75b53526e24b5aa1ae2cee57bf75ca355cef9e336a86",
+    "reference/function_census.json": "9d2042b050f5131a1e83719374b5422bbbc99d6ff9a936c5cf63fd65ee717b1d",
     "reference/ghidra_function_discovery.json": "cf7275b3567355eae48515b6d560dc1920b045f451ab7a18034df59bddb1e169",
     "reference/ghidra_vendor_comparison.json": "f4245086831ab8e71c96307fda17aef62193105fa0042f96960759ba1ce4cb38",
     "reference/inventory.json": "720dd688f9d5846527bd2c9d2cb06028ee283ab692c65792e48c061d10cfc9ca",
-    "reference/manifest.json": "4e5c826130dfdf50fdc871c8d3057e69c826017cf3cbc13189f4c755e6896fb5",
+    "reference/manifest.json": "85a57e43149a03a6a083cee60e78c771a5a626c0a49444538f0b80a3fac3402f",
     "reference/static-checkpoints/function-census-reconciliation-2026-12-01/audit.json": "21f55a17e60514908aec65d79a87b91ddaf43d091946bb24d25923e8a8d18b57",
     "reference/track_e_evidence.json": "5e580b03a2aa582dd8f875a701f71968d8709d669dd6c2e49e2126db4d6a88a7",
     "reference/track_f_evidence.json": "c4441770d040e98fa78565bb01ff2188308bf372acc58c9e0031481c6cae98b9",
     "src/pilot/srun_a_controller.asm": "e360fffef697a104cafbb1bfea000a234d51606ae4e94e8dcc6bdc017c217419",
+    "src/shared/add_battle_script_word_com11.s": "711dfbe123ca6eabd364c3ba78a96603ff6029a9c6e88106c4137afca50b74f6",
     "src/shared/adjust_scene_grid_cell_bytes_com23.s": "61b01bf9a5d6cfc31c9d87d71e535cfef9c8aad3b9ad1aa907f0f1af0f20d4c3",
     "src/shared/adjust_scene_grid_cells_com23.s": "5570720cd6abda96dd2fcbfa7ddc156e93096634d63e0aae753bb9ed5638d764",
     "src/shared/adjust_scene_horizontal_velocity_com42.s": "19c06d66205943d5b45f458707e108e1b29d3216126b5b0260c17af6d1f237e4",
@@ -1241500,6 +1241623,7 @@
     "src/shared/begin_scene_record_callback_com42.s": "fe46baf721b781a9e446c968f367ed10872a34470707cabca5def6e9499fa2b0",
     "src/shared/begin_scene_view_update_com23.s": "58c4b2f885aa0985283978615e5d1de8bd3c66331bff050271ee6c1b3cf529f2",
     "src/shared/begin_scene_view_update_com42.s": "26f0a569e01bc831f50ca5f19eb97ab52bd229750c7466ff4a587de1f2e588e0",
+    "src/shared/branch_battle_script_if_equal_com11.s": "9b74116357aed5147a6967d98da87832d9c8245529dabdf606a2c6c94409dd0e",
     "src/shared/build_buffered_record_option_list.s": "77456ef059b5b60fbfdc944c5a7a22795dca19fbb3b16fddf3af4c0f21696d9b",
     "src/shared/build_directional_cell_list.s": "698eb32a3bbca394be5c7fadbed74cf70c983183bcc15386316f88c3e1a1517e",
     "src/shared/build_mode_selected_value_display.s": "97a9c4045f041d0b548d1dc87bb319339db1091386020e09a3844c2ff164d57f",
@@ -1241536,6 +1241660,7 @@
     "src/shared/calculate_scene_scroll_address_com42.s": "f6fc8faac91397e16f960a18a98502900c76f5693c59b35cfd38671d6be0afd0",
     "src/shared/calculate_target_action_minimum.s": "5397949bc13ab39c9934f36f124209061fdfeef9a48c9df0d78b753188572215",
     "src/shared/calculate_target_record_action_value.s": "b858b4de699fa80f3cf9f645c4bc807445e50a39e9c8a36cad22deebd92d0a99",
+    "src/shared/call_battle_subscript_com11.s": "27919563786b73804e8878dd218ea5265164e63748c2481e6dabce58a0ab27f3",
     "src/shared/call_helpers_and_resume_record.s": "90322250bdd611511965bfc31c5bcf0447a4e36246fd928e6b977954e874c601",
     "src/shared/capture_selected_record_context.s": "ae4a2a6f7c5816ebe0bb9e927bd0c7179fb33653ef9d6e300f4ff67fde63b4dd",
     "src/shared/check_search_grid_record_com23.s": "6c20626afd256d86bb341dbe6c99740c2a6efe0e0c04f8ab53a622a16451dbee",
@@ -1241730,6 +1241855,8 @@
     "src/shared/initialize_single_choice_task.s": "31d1713df347b87e36999ccdf7ee8f60adcb101d1c96ca0afe437b848b823dd3",
     "src/shared/initialize_three_choice_task.s": "c6f686024d4cf25baee9de1d0eb9b7d1b046b029908b5a85ecca68aff8283220",
     "src/shared/initialize_two_choice_task.s": "81d60f95819a075b81a6f88e0d9aecb04e13f752d593395000516af94ad7dff3",
+    "src/shared/install_battle_script_pointer_com11.s": "a7dff2daf4471048af1d4f186bc75286c77fa00cb5e210fee0b03f4bc75aec9f",
+    "src/shared/jump_battle_script_com11.s": "404b23eace26321327fc6ae2d6ab19f01a691bd37554b1d00a55cc63d780ad55",
     "src/shared/load_acting_record_action_state_com23.s": "75b0b12d93cd89bd9990ad030025678ee51fdd8b7394d9e90e7afb505cd6eda1",
     "src/shared/load_record_choice_state_com23.s": "2aa24ac8d950e06e37a7557c283ab14016075e5e4bd223a3da2dbecfc1b1742c",
     "src/shared/load_scene_descriptor.s": "eeea2f97af55c308f31d0f547a5fc558f6193877a75d9b5204fc4fcf05a9f666",
@@ -1241989,6 +1242116,7 @@
     "src/shared/refresh_positive_scene_row_com42.s": "1bdb74a79689de119ee1c5490443f6fc77224c77b9bc2b0774c973ee0659927f",
     "src/shared/refresh_then_resume_continuation.s": "329c93f38baf437b3287aab8576a4f87a85d4d87f8e65e8316e82e744e4b79b0",
     "src/shared/remove_selected_mode_actors.s": "f216a067c78ec02b341350d70853139959d27abb43615c185a0c35992d2b66ec",
+    "src/shared/repeat_battle_command_com11.s": "dfc6a405da5b0e3370ba4bddc764906b442d719a02a50d8d06261cc69f5a214b",
     "src/shared/request_active_scene_transitions_com23.s": "feed7499c02e1b2d2be6652d060c412cc796176aea0c9e4429b148d6de90124d",
     "src/shared/request_active_scene_transitions_com42.s": "e7f2f3ae1e822716de375cbcdc2131c4f7d88ff91747877d7713ed0528a5af36",
     "src/shared/reset_script_transition_records.s": "e7e59fcce111914f1957fe6400cc633297549f8cead30a5863bd48971f0b138b",
@@ -1241999,6 +1242127,7 @@
     "src/shared/resume_script_after_delay_com23.s": "63ae681b01243450cc71c36a886f116de5efea17f4528f4bbf197986119a7edf",
     "src/shared/resume_script_after_delay_com42.s": "be17c473e501683dc09ff1d75dd6e73f64dfe9400b9face69f0ada1537f183bb",
     "src/shared/resume_selection_input_com23.s": "83c581e978ba77e685d394bc3f61b1c6c372bea866cac2223024c26769fc4e18",
+    "src/shared/return_battle_subscript_com11.s": "0a9606e2e988d06f41e711210136c3efe3c3a0bbec31bcbdadb068976e89c1da",
     "src/shared/run_action_record_option_task_com23.s": "bfd3c88622dd034d28eb77c480acfd035f84e13e662427305d63c5b90c9a6b65",
     "src/shared/run_action_record_option_task_com42.s": "b43af1e032f4c9029b5130feed2b011152c955f3764280a24e548c355e90c583",
     "src/shared/run_action_record_option_task_com53.s": "8f93a1b9e23c431cb2d7abc15b376025bdad8d46ce0342df8998a35503c41f9a",
@@ -1242047,6 +1242176,7 @@
     "src/shared/select_action_result_com_60.s": "59ce1d34bacd5cfdcb7fe3fc46efd0e15d2f532927e54f0c45aab4727eb1867a",
     "src/shared/select_action_result_com_62.s": "5b25e5228d2121c1092d72eefef330c4a981577483ae08f5d1140237fd15b551",
     "src/shared/select_actor_scan_com11.s": "700a462410d082f2ff5f98dcd873f345ba95b68465a6cc5eba352d4ae69426eb",
+    "src/shared/select_battle_script_path_com11.s": "f8fd87bc4d3d003cb54d87ec61d9c7895fc176c0535c6bfb0ea943ac15ffa094",
     "src/shared/select_choice_command_28_0.s": "b6444abc07403277350a78b590f3384a30497eb2aca2f1b0ca98b8afc253d2f4",
     "src/shared/select_choice_command_28_1.s": "2c8865a7690ef1abb7521f61173382491098ec58db0f0c7088f55be252f09ea8",
     "src/shared/select_choice_command_29_0.s": "6c0fc9ab3b1158d16adc077dfcf3c59931288813171a8acc21055405134297c2",
@@ -1242208,6 +1242338,8 @@
     "src/shared/wait_script_selected_input_com10.s": "40058bb87b0db40fe620299dffb6e480faca757560a564aed2ba7910dd67d6a0",
     "src/shared/wait_script_selected_input_com23.s": "81f4b8464394147f6d4a2bd06474f08fdaedada385088e01abab3886254ff21a",
     "src/shared/wait_script_selected_input_com42.s": "f87fb3d314c2766c31ab5b6bf567e46f95c3462ea3e93cb65263c68dfa448ca4",
+    "src/shared/write_battle_script_byte_com11.s": "358cce957e0fc8a885cf0ccb9d419c67851090bb56c3c11accbb735832f35d2f",
+    "src/shared/write_battle_script_word_com11.s": "54d856b263e13d9b2a7d8def718cc573a7ed69fbd9361075d8935dc734addcb9",
     "src/shared/write_modified_scene_column_cell_com23.s": "a23610bac1d1e76a0ef343a4856675c7712f4a29ae7c1c4769c71f167f87799b",
     "src/shared/write_modified_scene_column_cell_com42.s": "9946caa10c841f2d45d99231e6660253557b49d9a4d772911b399e97fea14b69",
     "src/shared/write_modified_scene_row_cell_com23.s": "a01f5ac839357ef04316f3d5ee495dcb9245d3afc528e69f609a21e47df0b127",
@@ -1314829,7 +1314961,7 @@
       "unknown": 491002
     },
     "regions_by_kind": {
-      "code": 14996,
+      "code": 15010,
       "data": 1161,
       "padding": 0,
       "pointer_table": 1,
