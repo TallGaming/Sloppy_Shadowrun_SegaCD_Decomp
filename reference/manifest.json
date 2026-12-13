@@ -178485,6 +178485,174 @@
       "length": 14,
       "sha256": "65fb003dd9b47540e3c3c20c28e67d32b42f857425535352ff3c325d085b5761",
       "authored_source": "src/units/com_68_load_record_display_slot_6790.asm"
+    },
+    {
+      "id": "com-50-select-record-navigation-mode-three-7bfc",
+      "file": "COM_50.P",
+      "file_lba": 4210,
+      "start": 31740,
+      "end_exclusive": 31748,
+      "length": 8,
+      "sha256": "dbded44ececd74a524ffe1639ffb5667ab840e67658284d7de8ea79b6b8be7be",
+      "authored_source": "src/shared/select_record_navigation_mode_three.s"
+    },
+    {
+      "id": "com-50-select-record-navigation-mode-two-7c0c",
+      "file": "COM_50.P",
+      "file_lba": 4210,
+      "start": 31756,
+      "end_exclusive": 31764,
+      "length": 8,
+      "sha256": "d75cc5ed584ba42f697851ca69521903176f8415c2c4dc1e5b122c29469d804d",
+      "authored_source": "src/shared/select_record_navigation_mode_two.s"
+    },
+    {
+      "id": "com-11-update-scene-motion-com42-3d04",
+      "file": "COM_11.P",
+      "file_lba": 3730,
+      "start": 15620,
+      "end_exclusive": 15646,
+      "length": 26,
+      "sha256": "42e34f96f6286ecfa6d1eadd445535ed613c12dac8103f74b784b3ec3f39a61e",
+      "authored_source": "src/shared/update_scene_motion_com42.s"
+    },
+    {
+      "id": "com-13-quantize-scene-direction-com42-3f52",
+      "file": "COM_13.P",
+      "file_lba": 3778,
+      "start": 16210,
+      "end_exclusive": 16288,
+      "length": 78,
+      "sha256": "f05de38e1faf61d24169ef9cdfadcd50d878df8e8feeb2eed309c371202225f6",
+      "authored_source": "src/shared/quantize_scene_direction_com42.s"
+    },
+    {
+      "id": "com-23-load-action-display-slot-com23-6d72",
+      "file": "COM_23.P",
+      "file_lba": 3898,
+      "start": 28018,
+      "end_exclusive": 28032,
+      "length": 14,
+      "sha256": "63202a5259197fb4941f6a1cd14cce89e61389f86ada16cb795e9ca8912d65b3",
+      "authored_source": "src/shared/load_action_display_slot_com23.s"
+    },
+    {
+      "id": "com-24-load-action-display-slot-com23-6d72",
+      "file": "COM_24.P",
+      "file_lba": 3922,
+      "start": 28018,
+      "end_exclusive": 28032,
+      "length": 14,
+      "sha256": "63202a5259197fb4941f6a1cd14cce89e61389f86ada16cb795e9ca8912d65b3",
+      "authored_source": "src/shared/load_action_display_slot_com23.s"
+    },
+    {
+      "id": "com-30-select-linked-actor-data-bb74",
+      "file": "COM_30.P",
+      "file_lba": 3946,
+      "start": 47988,
+      "end_exclusive": 48016,
+      "length": 28,
+      "sha256": "78e814cecc5833f451d452f7869ea010b603b29e75823ff8213095ce29bc6abb",
+      "authored_source": "src/shared/select_linked_actor_data.s"
+    },
+    {
+      "id": "com-68-select-linked-actor-data-bb66",
+      "file": "COM_68.P",
+      "file_lba": 4522,
+      "start": 47974,
+      "end_exclusive": 48002,
+      "length": 28,
+      "sha256": "78e814cecc5833f451d452f7869ea010b603b29e75823ff8213095ce29bc6abb",
+      "authored_source": "src/shared/select_linked_actor_data.s"
+    },
+    {
+      "id": "srun-a-srun-a-select-summary-tile-pair-7c96-7c96",
+      "file": "SRUN_A.P",
+      "file_lba": 3682,
+      "start": 31894,
+      "end_exclusive": 31908,
+      "length": 14,
+      "sha256": "176acc32977ce5873cbe50f1f3821cf5a48227ab457df6539fe1c9b685e93150",
+      "authored_source": "src/units/srun_a_select_summary_tile_pair_7c96.asm"
+    },
+    {
+      "id": "srun-x-srun-x-load-script-slot-pair-42b2-42b2",
+      "file": "SRUN_X.P",
+      "file_lba": 4672,
+      "start": 17074,
+      "end_exclusive": 17102,
+      "length": 28,
+      "sha256": "0ca746f7dc355820ac081dc0890b5d27ac286778aecdce6c0dda2694f2362ea5",
+      "authored_source": "src/units/srun_x_load_script_slot_pair_42b2.asm"
+    },
+    {
+      "id": "srun-x-srun-x-process-script-resource-groups-352c-352c",
+      "file": "SRUN_X.P",
+      "file_lba": 4672,
+      "start": 13612,
+      "end_exclusive": 13864,
+      "length": 252,
+      "sha256": "787e67392826cc2e941054360bb902819fd13ec5afb9d7a738ea5e3c21753279",
+      "authored_source": "src/units/srun_x_process_script_resource_groups_352c.asm",
+      "primary_entry": 13612,
+      "image_sha256": "48f5e7b669bc85c03cb203e866e3f1a5d711a2bd8ad586f8748ec7b766bb2774",
+      "track_c2": {
+        "callback_edge_ids": [
+          "SRUN_X.P:record-pool:2334:34fa:352c"
+        ]
+      }
+    },
+    {
+      "id": "srun-a-srun-a-step-script-display-8098-8098",
+      "file": "SRUN_A.P",
+      "file_lba": 3682,
+      "start": 32920,
+      "end_exclusive": 33108,
+      "length": 188,
+      "sha256": "81c4bab000a45bcc3047f693757ef10e6ca82e64945a11e443417139a643380b",
+      "authored_source": "src/units/srun_a_step_script_display_8098.asm",
+      "primary_entry": 32920,
+      "image_sha256": "0e6b024d7a77ed1b3ea54bf26b6a5c789f5df0313b008266f33e3572cf40a639",
+      "track_c2": {
+        "callback_edge_ids": [
+          "SRUN_A.P:record-pool:30ec:8016:8098"
+        ]
+      }
+    },
+    {
+      "id": "srun-a-srun-a-play-linked-page-sequence-ad44-ad44",
+      "file": "SRUN_A.P",
+      "file_lba": 3682,
+      "start": 44356,
+      "end_exclusive": 44478,
+      "length": 122,
+      "sha256": "ce3ece5973bd5ebdbfa1768263d0dd06508d36b8c23bf23fe3f4d748cdcbdec8",
+      "authored_source": "src/units/srun_a_play_linked_page_sequence_ad44.asm",
+      "primary_entry": 44356,
+      "image_sha256": "0e6b024d7a77ed1b3ea54bf26b6a5c789f5df0313b008266f33e3572cf40a639",
+      "track_c2": {
+        "callback_edge_ids": [
+          "SRUN_A.P:record-pool:30ec:ad2a:ad44"
+        ]
+      }
+    },
+    {
+      "id": "srun-m-srun-m-step-script-display-3f7c-3f7c",
+      "file": "SRUN_M.PRG",
+      "file_lba": 90,
+      "start": 16252,
+      "end_exclusive": 16440,
+      "length": 188,
+      "sha256": "e807ab226e93565eda143c757851cb30479b4a750f7f2a528910af177479a41a",
+      "authored_source": "src/units/srun_m_step_script_display_3f7c.asm",
+      "primary_entry": 16252,
+      "image_sha256": "d1b70fc57255fc372a64def992a05f58f711c28ff632a6eabed54ddee9b10457",
+      "track_c2": {
+        "callback_edge_ids": [
+          "SRUN_M.PRG:record-pool:51d0:3ef6:3f7c"
+        ]
+      }
     }
   ],
   "vendor_candidates": [

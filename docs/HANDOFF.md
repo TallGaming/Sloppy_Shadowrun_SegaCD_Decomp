@@ -1,12 +1,12 @@
 # Handoff - 2026-12-13
 
-The pilot and 14872 assembly units cover 14873 spans and 1078754 bytes from 2569 sources. Actor panel commands and display slots added 14 routines, 14 spans and 124 bytes.
+The pilot and 14886 assembly units cover 14887 spans and 1079750 bytes from 2577 sources. Scene motion and script display tasks added 12 routines, 14 spans and 996 bytes.
 
-Strict mapped game code is 1077040 / 1603348 bytes (67.17%). Cataloged-body overlap is 871062 / 1355508 (64.26%). Unique catalog overlap is 228202 / 328340 (69.50%). Unique source length is 314212 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 1078036 / 1603348 bytes (67.24%). Cataloged-body overlap is 871308 / 1355508 (64.28%). Unique catalog overlap is 228258 / 328340 (69.52%). Unique source length is 315046 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 7856 entries and 16321 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 7842 entries and 16335 closed identities, with no active claims. It includes 84 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
-The pilot and static ISO gates passed. All six gates and 256 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 70dd4fb0fb6bc83d61361d32446b42bc47d51e64637fbc16ec0e79f8894085ef. Doctor reports missing pinned Git Perl and a Python version warning.
+The pilot and static ISO gates passed. All six gates and 256 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 7293a3eba260d1e58e0b5fa0ae8b7e0c8860968a16d84169e4d57c7daa2b04e5. Doctor reports missing pinned Git Perl and a Python version warning.
 
 ## Track F storage and dispatch
 
@@ -44,4 +44,6 @@ Both COM_68 lists end with a sentinel, a count store and RTS. The exclusive ends
 
 ## Next priorities
 
-Capture boot screenshots and compare the first differing combat turn. Check the saved return addresses and the +0x417A selector bounds.
+Compare boot screenshots with the saved checkpoints. Check the saved return addresses and the +0x417A selector bounds. SRUN_M.PRG +0x534E now has a maintained caller at +0x4012. Check the 26-byte scene motion source in the next batch. Preserve COM_62 and COM_63 +0xBA68 until the calls at +0xB2B6 have mapped roots.
+
+The remaining COM_23 and COM_24 action calls include unmapped encodings at +0x53AA. The COM_42 layout has a similar gap at +0x581C. Resolve these blocks before enrolling their targets.
