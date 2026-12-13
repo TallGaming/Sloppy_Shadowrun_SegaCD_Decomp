@@ -1,12 +1,12 @@
 # Handoff - 2026-12-13
 
-The pilot and 14516 assembly units cover 14517 spans and 1035294 bytes from 2428 sources. Track D verifies eight more selection controllers covering 10912 bytes. Track C2 adds the 1714-byte COM_68 +0x6AD6 controller for review. The combat replay added 45 contextual scheduler edges and six instruction starts. No assembly was enrolled in the tooling commit.
+The pilot and 14695 assembly units cover 14696 spans and 1049088 bytes from 2438 sources. Actor attributes and selection panels added 14 routines, 179 spans and 13794 bytes.
 
-Strict mapped game code is 1033580 / 1603324 bytes (64.46%). Cataloged-body overlap is 830376 / 1355508 (61.26%). Unique catalog overlap is 201900 / 328340 (61.49%). Unique source length is 285876 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 1047374 / 1603324 bytes (65.33%). Cataloged-body overlap is 842456 / 1355508 (62.15%). Unique catalog overlap is 204716 / 328340 (62.35%). Unique source length is 290406 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 8205 entries and 15965 closed identities, with no active claims. It includes 89 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 8026 entries and 16144 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
-The pilot and static ISO gates passed. All six gates and 252 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 fdfbde2913fe952df0d0decdfe85270b34ed7ab75bb6d6f33fe078a8127b772b. Doctor reports missing pinned Git Perl and a Python version warning.
+The pilot and static ISO gates passed. All six gates and 252 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 fdd4a311b35d9abea6e027cd9dd318e0d39b09374f029ba76192bb216e6b6dd5. Doctor reports missing pinned Git Perl and a Python version warning.
 
 ## Track F storage and dispatch
 
@@ -42,4 +42,4 @@ The replay confirmed the scheduler call to +0x401E and 44 new resume PCs after f
 
 ## Next priorities
 
-Check the selector controllers and the actor field helpers. Continue combat from the new schedule.
+Match the three actor calculation families. Keep the combat continuation holds.
