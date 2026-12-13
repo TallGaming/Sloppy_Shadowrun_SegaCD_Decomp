@@ -8,11 +8,11 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-The pilot and 13935 assembly units cover 13936 spans and 1018574 bytes from 2227 sources. Dialogue resources and record choices added 15 routines, 102 spans and 3496 bytes.
+The pilot and 14000 assembly units cover 14001 spans and 1020938 bytes from 2247 sources. Script waits and scene flags added 20 routines, 65 spans and 2364 bytes.
 
-Strict mapped game code is 1016860 / 1603300 bytes (63.42%). Cataloged-body overlap is 813656 / 1355508 (60.03%). Unique catalog overlap is 194316 / 328340 (59.18%). Unique source length is 278288 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 1019224 / 1603300 bytes (63.57%). Cataloged-body overlap is 816020 / 1355508 (60.20%). Unique catalog overlap is 195050 / 328340 (59.40%). Unique source length is 279022 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 8785 entries and 15384 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 8720 entries and 15449 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
 The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BTL header copy with zero dropped events. Track E records 10 conditional cross-file edges and 1600 bytes of vector CFGs. See [handoff](docs/HANDOFF.md) for the receipt and limits.
 
@@ -20,6 +20,71 @@ The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BT
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_10.P +0x18E0 | 38 | [schedule_script_record_wait_com10](src/shared/schedule_script_record_wait_com10.s) |
+| main 68000 | COM_11.P +0x18E0 | 38 | [schedule_script_record_wait_com10](src/shared/schedule_script_record_wait_com10.s) |
+| main 68000 | COM_12.P +0x18E0 | 38 | [schedule_script_record_wait_com10](src/shared/schedule_script_record_wait_com10.s) |
+| main 68000 | COM_13.P +0x18E0 | 38 | [schedule_script_record_wait_com10](src/shared/schedule_script_record_wait_com10.s) |
+| main 68000 | COM_14.P +0x18E0 | 38 | [schedule_script_record_wait_com10](src/shared/schedule_script_record_wait_com10.s) |
+| main 68000 | COM_20.P +0x18E0 | 38 | [schedule_script_record_wait_com10](src/shared/schedule_script_record_wait_com10.s) |
+| main 68000 | COM_21.P +0x18E0 | 38 | [schedule_script_record_wait_com10](src/shared/schedule_script_record_wait_com10.s) |
+| main 68000 | COM_22.P +0x18E0 | 38 | [schedule_script_record_wait_com10](src/shared/schedule_script_record_wait_com10.s) |
+| main 68000 | COM_30.P +0x18E0 | 38 | [schedule_script_record_wait_com10](src/shared/schedule_script_record_wait_com10.s) |
+| main 68000 | COM_31.P +0x18E0 | 38 | [schedule_script_record_wait_com10](src/shared/schedule_script_record_wait_com10.s) |
+| main 68000 | COM_32.P +0x18E0 | 38 | [schedule_script_record_wait_com10](src/shared/schedule_script_record_wait_com10.s) |
+| main 68000 | COM_33.P +0x18E0 | 38 | [schedule_script_record_wait_com10](src/shared/schedule_script_record_wait_com10.s) |
+| main 68000 | COM_34.P +0x18E0 | 38 | [schedule_script_record_wait_com10](src/shared/schedule_script_record_wait_com10.s) |
+| main 68000 | COM_35.P +0x18E0 | 38 | [schedule_script_record_wait_com10](src/shared/schedule_script_record_wait_com10.s) |
+| main 68000 | COM_40.P +0x18E0 | 38 | [schedule_script_record_wait_com10](src/shared/schedule_script_record_wait_com10.s) |
+| main 68000 | COM_41.P +0x18E0 | 38 | [schedule_script_record_wait_com10](src/shared/schedule_script_record_wait_com10.s) |
+| main 68000 | COM_51.P +0x18E0 | 38 | [schedule_script_record_wait_com10](src/shared/schedule_script_record_wait_com10.s) |
+| main 68000 | COM_52.P +0x18E0 | 38 | [schedule_script_record_wait_com10](src/shared/schedule_script_record_wait_com10.s) |
+| main 68000 | COM_60.P +0x18E0 | 38 | [schedule_script_record_wait_com10](src/shared/schedule_script_record_wait_com10.s) |
+| main 68000 | COM_61.P +0x18E0 | 38 | [schedule_script_record_wait_com10](src/shared/schedule_script_record_wait_com10.s) |
+| main 68000 | COM_62.P +0x18E0 | 38 | [schedule_script_record_wait_com10](src/shared/schedule_script_record_wait_com10.s) |
+| main 68000 | COM_63.P +0x18E0 | 38 | [schedule_script_record_wait_com10](src/shared/schedule_script_record_wait_com10.s) |
+| main 68000 | COM_64.P +0x18E0 | 38 | [schedule_script_record_wait_com10](src/shared/schedule_script_record_wait_com10.s) |
+| main 68000 | COM_65.P +0x18E0 | 38 | [schedule_script_record_wait_com10](src/shared/schedule_script_record_wait_com10.s) |
+| main 68000 | COM_66.P +0x18E0 | 38 | [schedule_script_record_wait_com10](src/shared/schedule_script_record_wait_com10.s) |
+| main 68000 | COM_67.P +0x18E0 | 38 | [schedule_script_record_wait_com10](src/shared/schedule_script_record_wait_com10.s) |
+| main 68000 | COM_70.P +0x18E0 | 38 | [schedule_script_record_wait_com10](src/shared/schedule_script_record_wait_com10.s) |
+| main 68000 | COM_71.P +0x18E0 | 38 | [schedule_script_record_wait_com10](src/shared/schedule_script_record_wait_com10.s) |
+| main 68000 | COM_72.P +0x18E0 | 38 | [schedule_script_record_wait_com10](src/shared/schedule_script_record_wait_com10.s) |
+| main 68000 | COM_73.P +0x18E0 | 38 | [schedule_script_record_wait_com10](src/shared/schedule_script_record_wait_com10.s) |
+| main 68000 | COM_50.P +0x18E0 | 38 | [com_50_schedule_script_record_wait_18e0](src/units/com_50_schedule_script_record_wait_18e0.asm) |
+| main 68000 | COM_68.P +0x1932 | 38 | [com_68_schedule_script_record_wait_1932](src/units/com_68_schedule_script_record_wait_1932.asm) |
+| main 68000 | COM_42.P +0x1B6C | 38 | [schedule_script_record_wait_com42](src/shared/schedule_script_record_wait_com42.s) |
+| main 68000 | COM_43.P +0x1B6C | 38 | [schedule_script_record_wait_com42](src/shared/schedule_script_record_wait_com42.s) |
+| main 68000 | COM_44.P +0x1B6C | 38 | [schedule_script_record_wait_com42](src/shared/schedule_script_record_wait_com42.s) |
+| main 68000 | COM_53.P +0x1B6C | 38 | [schedule_script_record_wait_com42](src/shared/schedule_script_record_wait_com42.s) |
+| main 68000 | COM_54.P +0x1B6C | 38 | [schedule_script_record_wait_com42](src/shared/schedule_script_record_wait_com42.s) |
+| main 68000 | COM_74.P +0x1B6C | 38 | [schedule_script_record_wait_com42](src/shared/schedule_script_record_wait_com42.s) |
+| main 68000 | COM_23.P +0x1B70 | 38 | [schedule_script_record_wait_com23](src/shared/schedule_script_record_wait_com23.s) |
+| main 68000 | COM_24.P +0x1B70 | 38 | [schedule_script_record_wait_com23](src/shared/schedule_script_record_wait_com23.s) |
+| main 68000 | COM_50.P +0x183A | 46 | [com_50_schedule_script_timed_input_183a](src/units/com_50_schedule_script_timed_input_183a.asm) |
+| main 68000 | COM_68.P +0x188A | 54 | [com_68_schedule_script_timed_input_188a](src/units/com_68_schedule_script_timed_input_188a.asm) |
+| main 68000 | COM_68.P +0x1BDC | 40 | [com_68_set_script_slot_resource_1bdc](src/units/com_68_set_script_slot_resource_1bdc.asm) |
+| main 68000 | COM_68.P +0x203E | 54 | [com_68_select_group_flag_value_203e](src/units/com_68_select_group_flag_value_203e.asm) |
+| main 68000 | COM_68.P +0x26C8 | 50 | [com_68_restore_script_display_slot_26c8](src/units/com_68_restore_script_display_slot_26c8.asm) |
+| main 68000 | COM_23.P +0x1C0A | 28 | [index_script_by_word_com23](src/shared/index_script_by_word_com23.s) |
+| main 68000 | COM_24.P +0x1C0A | 28 | [index_script_by_word_com23](src/shared/index_script_by_word_com23.s) |
+| main 68000 | COM_23.P +0x1C26 | 30 | [index_script_by_byte_com23](src/shared/index_script_by_byte_com23.s) |
+| main 68000 | COM_24.P +0x1C26 | 30 | [index_script_by_byte_com23](src/shared/index_script_by_byte_com23.s) |
+| main 68000 | COM_23.P +0x1C98 | 38 | [branch_script_byte_different_com23](src/shared/branch_script_byte_different_com23.s) |
+| main 68000 | COM_24.P +0x1C98 | 38 | [branch_script_byte_different_com23](src/shared/branch_script_byte_different_com23.s) |
+| main 68000 | COM_23.P +0x1CBE | 38 | [branch_script_byte_equal_com23](src/shared/branch_script_byte_equal_com23.s) |
+| main 68000 | COM_24.P +0x1CBE | 38 | [branch_script_byte_equal_com23](src/shared/branch_script_byte_equal_com23.s) |
+| main 68000 | COM_23.P +0x2224 | 28 | [set_second_group_bit_com23](src/shared/set_second_group_bit_com23.s) |
+| main 68000 | COM_24.P +0x2224 | 28 | [set_second_group_bit_com23](src/shared/set_second_group_bit_com23.s) |
+| main 68000 | COM_23.P +0x2240 | 28 | [clear_second_group_bit_com23](src/shared/clear_second_group_bit_com23.s) |
+| main 68000 | COM_24.P +0x2240 | 28 | [clear_second_group_bit_com23](src/shared/clear_second_group_bit_com23.s) |
+| main 68000 | COM_23.P +0x225C | 28 | [set_first_group_bit_com23](src/shared/set_first_group_bit_com23.s) |
+| main 68000 | COM_24.P +0x225C | 28 | [set_first_group_bit_com23](src/shared/set_first_group_bit_com23.s) |
+| main 68000 | COM_23.P +0x2278 | 28 | [clear_first_group_bit_com23](src/shared/clear_first_group_bit_com23.s) |
+| main 68000 | COM_24.P +0x2278 | 28 | [clear_first_group_bit_com23](src/shared/clear_first_group_bit_com23.s) |
+| main 68000 | COM_23.P +0x261C | 24 | [call_scene_script_com23](src/shared/call_scene_script_com23.s) |
+| main 68000 | COM_24.P +0x261C | 24 | [call_scene_script_com23](src/shared/call_scene_script_com23.s) |
+| main 68000 | COM_23.P +0x2AAE | 30 | [branch_script_word_equal_com23](src/shared/branch_script_word_equal_com23.s) |
+| main 68000 | COM_24.P +0x2AAE | 30 | [branch_script_word_equal_com23](src/shared/branch_script_word_equal_com23.s) |
 | main 68000 | COM_10.P +0x1522 | 58 | [prepare_dialogue_resource_slots_com10](src/shared/prepare_dialogue_resource_slots_com10.s) |
 | main 68000 | COM_11.P +0x1522 | 58 | [prepare_dialogue_resource_slots_com10](src/shared/prepare_dialogue_resource_slots_com10.s) |
 | main 68000 | COM_12.P +0x1522 | 58 | [prepare_dialogue_resource_slots_com10](src/shared/prepare_dialogue_resource_slots_com10.s) |
