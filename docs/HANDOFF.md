@@ -1,12 +1,12 @@
 # Handoff - 2026-12-12
 
-The pilot and 10818 assembly units cover 10819 spans and 915204 bytes from 1940 sources. Scene and group script commands added 14 routines, 418 spans and 34400 bytes.
+The pilot and 11166 assembly units cover 11167 spans and 928880 bytes from 1955 sources. Scene input and script records added 15 routines, 348 spans and 13676 bytes.
 
-Strict mapped game code is 913490 / 1603300 bytes (56.98%). Cataloged-body overlap is 710286 / 1355508 (52.40%). Unique catalog overlap is 172456 / 328340 (52.52%). Unique source length is 256486 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 927166 / 1603300 bytes (57.83%). Cataloged-body overlap is 723962 / 1355508 (53.41%). Unique catalog overlap is 173402 / 328340 (52.81%). Unique source length is 257432 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 11904 entries and 12267 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 11556 entries and 12615 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
-The pilot and static ISO gates passed. All six gates and 248 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 d764a774c340a0f313a482e3d19150c51a5e4902d19c4df48e3e9e017959fefb. Doctor reports missing pinned Git Perl and a Python version warning.
+The pilot and static ISO gates passed. All six gates and 248 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 479bcd5a5c9092e85b4dcf873acdfc2b9de3fff10c00d39081865ff0a8e7cd2e. Doctor reports missing pinned Git Perl and a Python version warning.
 
 ## Track F storage and dispatch
 
@@ -36,4 +36,4 @@ Both boot replays had zero drops. See `build/runtime/subcpu-trace/run-h_12_lsy/v
 
 ## Next priorities
 
-Continue with mapped scene script commands and verified slot variants. Keep the transfer template, renderer and unproved grid callbacks separate.
+Check the remaining mapped scene commands and actor registration variants. Preserve the unresolved battle continuations and transfer helpers.

@@ -5,10 +5,10 @@ Assembly Matching + Integrated Code Mapping is active. Preserve MSCDM.BIN, MSCDS
 ## Verified on this workstation
 
 - The baseline verified four files, 92983 ISO sectors and 450 trailing zero sectors. Raw-disc provenance remains unresolved.
-- The pilot and 10818 assembly units cover 10819 spans and 915204 bytes from 1940 sources.
-- **10819 total** accepted spans. The total authored coverage is 915204 bytes from 1940 source files.
-- Strict mapped game code is 913490 / 1603300 bytes (56.98%). Cataloged-body overlap is 710286 / 1355508 (52.40%). Unique catalog overlap is 172456 / 328340 (52.52%). Unique source length is 256486 bytes. The historical game-code denominator excludes BTL images.
-- The full queue has 11904 entries and 12267 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+- The pilot and 11166 assembly units cover 11167 spans and 928880 bytes from 1955 sources.
+- **11167 total** accepted spans. The total authored coverage is 928880 bytes from 1955 source files.
+- Strict mapped game code is 927166 / 1603300 bytes (57.83%). Cataloged-body overlap is 723962 / 1355508 (53.41%). Unique catalog overlap is 173402 / 328340 (52.81%). Unique source length is 257432 bytes. The historical game-code denominator excludes BTL images.
+- The full queue has 11556 entries and 12615 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 - Track E cycle 1 added 7 battle-grid routines, 7 spans and 1458 bytes.
 - Track C2 cycle 2 added one shared callback in 2 spans and 584 bytes.
 - Four scene-state routines added 12 spans and 1020 bytes.
@@ -48,7 +48,8 @@ Assembly Matching + Integrated Code Mapping is active. Preserve MSCDM.BIN, MSCDS
 - Actor attribute editors added 13 routines, 17 spans and 31688 bytes.
 - Actor attribute editors added 13 routines, 13 spans and 24232 bytes.
 - Scene and group script commands added 14 routines, 418 spans and 34400 bytes.
-- The pilot and static ISO gates passed. All six gates and 248 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 d764a774c340a0f313a482e3d19150c51a5e4902d19c4df48e3e9e017959fefb.
+- Scene input and script records added 15 routines, 348 spans and 13676 bytes.
+- The pilot and static ISO gates passed. All six gates and 248 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 479bcd5a5c9092e85b4dcf873acdfc2b9de3fff10c00d39081865ff0a8e7cd2e.
 - A zero-drop clean boot replay captured the COM_11.P and BTL_11.D requests and all 21504 BTL word writes. No CPU, Z80, CDC or CD-graphics write overlapped the loaded BTL before the header copy. The trace sets $FFCEA2 to $0021079A and $FFC40C to $00210028.
 - Track E binds this single pair and records 10 conditional call edges. Nine rooted BTL vector bodies total 1600 bytes; all nine are enrolled. Two call sites in an unsupported block and all sibling pairs remain excluded.
 - The COM dispatcher signature occurs in 32 COM images: 31 use 118 slots and COM_68 uses 116. Their corresponding BTL first pointers target in-file offsets +0x28 in 31 files and +0x24 in BTL_68.D. Only the COM_11.P to BTL_11.D load and copy are runtime-proved. Track F verified 19 opcodes in COM_11. Other paths remain open.
