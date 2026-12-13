@@ -8,11 +8,11 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-The pilot and 14181 assembly units cover 14182 spans and 1024954 bytes from 2307 sources. Scene script operands and display flags added 20 routines, 46 spans and 972 bytes.
+The pilot and 14209 assembly units cover 14210 spans and 1025594 bytes from 2327 sources. Scene operands and input tasks added 20 routines, 28 spans and 640 bytes.
 
-Strict mapped game code is 1023240 / 1603300 bytes (63.82%). Cataloged-body overlap is 820036 / 1355508 (60.50%). Unique catalog overlap is 196572 / 328340 (59.87%). Unique source length is 280544 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 1023880 / 1603300 bytes (63.86%). Cataloged-body overlap is 820676 / 1355508 (60.54%). Unique catalog overlap is 197076 / 328340 (60.02%). Unique source length is 281048 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 8539 entries and 15630 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 8511 entries and 15658 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
 The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BTL header copy with zero dropped events. Track E records 10 conditional cross-file edges and 1600 bytes of vector CFGs. See [handoff](docs/HANDOFF.md) for the receipt and limits.
 
@@ -20,6 +20,34 @@ The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BT
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_23.P +0x2A56 | 18 | [scene_operand_merge_word_com23](src/shared/scene_operand_merge_word_com23.s) |
+| main 68000 | COM_24.P +0x2A56 | 18 | [scene_operand_merge_word_com23](src/shared/scene_operand_merge_word_com23.s) |
+| main 68000 | COM_23.P +0x2A68 | 18 | [scene_operand_mask_word_com23](src/shared/scene_operand_mask_word_com23.s) |
+| main 68000 | COM_24.P +0x2A68 | 18 | [scene_operand_mask_word_com23](src/shared/scene_operand_mask_word_com23.s) |
+| main 68000 | COM_23.P +0x25D6 | 18 | [scene_operand_add_byte_com23](src/shared/scene_operand_add_byte_com23.s) |
+| main 68000 | COM_24.P +0x25D6 | 18 | [scene_operand_add_byte_com23](src/shared/scene_operand_add_byte_com23.s) |
+| main 68000 | COM_23.P +0x25E8 | 18 | [scene_operand_subtract_byte_com23](src/shared/scene_operand_subtract_byte_com23.s) |
+| main 68000 | COM_24.P +0x25E8 | 18 | [scene_operand_subtract_byte_com23](src/shared/scene_operand_subtract_byte_com23.s) |
+| main 68000 | COM_23.P +0x1A80 | 16 | [end_scene_slice_com23](src/shared/end_scene_slice_com23.s) |
+| main 68000 | COM_24.P +0x1A80 | 16 | [end_scene_slice_com23](src/shared/end_scene_slice_com23.s) |
+| main 68000 | COM_23.P +0x2642 | 16 | [set_scene_display_bit_com23](src/shared/set_scene_display_bit_com23.s) |
+| main 68000 | COM_24.P +0x2642 | 16 | [set_scene_display_bit_com23](src/shared/set_scene_display_bit_com23.s) |
+| main 68000 | COM_23.P +0x2652 | 16 | [clear_scene_display_bit_com23](src/shared/clear_scene_display_bit_com23.s) |
+| main 68000 | COM_24.P +0x2652 | 16 | [clear_scene_display_bit_com23](src/shared/clear_scene_display_bit_com23.s) |
+| main 68000 | COM_23.P +0x24D4 | 16 | [publish_scene_choice_com23](src/shared/publish_scene_choice_com23.s) |
+| main 68000 | COM_24.P +0x24D4 | 16 | [publish_scene_choice_com23](src/shared/publish_scene_choice_com23.s) |
+| main 68000 | COM_50.P +0x17D6 | 30 | [com_50_schedule_script_delay_17d6](src/units/com_50_schedule_script_delay_17d6.asm) |
+| main 68000 | COM_50.P +0x1802 | 30 | [com_50_schedule_script_masked_input_1802](src/units/com_50_schedule_script_masked_input_1802.asm) |
+| main 68000 | COM_68.P +0x1816 | 38 | [com_68_schedule_script_delay_1816](src/units/com_68_schedule_script_delay_1816.asm) |
+| main 68000 | COM_68.P +0x184A | 38 | [com_68_schedule_script_masked_input_184a](src/units/com_68_schedule_script_masked_input_184a.asm) |
+| main 68000 | SRUN_A.P +0x1B6A | 30 | [srun_a_schedule_script_delay_1b6a](src/units/srun_a_schedule_script_delay_1b6a.asm) |
+| main 68000 | SRUN_A.P +0x1B96 | 30 | [srun_a_schedule_script_masked_input_1b96](src/units/srun_a_schedule_script_masked_input_1b96.asm) |
+| main 68000 | SRUN_M.PRG +0x1ED8 | 30 | [srun_m_schedule_script_delay_1ed8](src/units/srun_m_schedule_script_delay_1ed8.asm) |
+| main 68000 | SRUN_M.PRG +0x1F04 | 30 | [srun_m_schedule_script_masked_input_1f04](src/units/srun_m_schedule_script_masked_input_1f04.asm) |
+| main 68000 | SRUN_X.P +0x17E6 | 38 | [srun_x_schedule_script_delay_17e6](src/units/srun_x_schedule_script_delay_17e6.asm) |
+| main 68000 | SRUN_X.P +0x181A | 38 | [srun_x_schedule_script_masked_input_181a](src/units/srun_x_schedule_script_masked_input_181a.asm) |
+| main 68000 | SRUN_A.P +0x3054 | 18 | [srun_a_copy_indexed_display_slot_3054](src/units/srun_a_copy_indexed_display_slot_3054.asm) |
+| main 68000 | SRUN_M.PRG +0x33C2 | 18 | [srun_m_copy_indexed_display_slot_33c2](src/units/srun_m_copy_indexed_display_slot_33c2.asm) |
 | main 68000 | COM_42.P +0x1EA4 | 24 | [clear_script_display_bit_com42](src/shared/clear_script_display_bit_com42.s) |
 | main 68000 | COM_43.P +0x1EA4 | 24 | [clear_script_display_bit_com42](src/shared/clear_script_display_bit_com42.s) |
 | main 68000 | COM_44.P +0x1EA4 | 24 | [clear_script_display_bit_com42](src/shared/clear_script_display_bit_com42.s) |
