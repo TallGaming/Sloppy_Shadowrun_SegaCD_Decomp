@@ -8,11 +8,11 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-The pilot and 14352 assembly units cover 14353 spans and 1031396 bytes from 2375 sources. Actor setup and record selection added 16 routines, 93 spans and 2648 bytes.
+The pilot and 14373 assembly units cover 14374 spans and 1032492 bytes from 2395 sources. Grid actors and record status added 20 routines, 21 spans and 1096 bytes.
 
-Strict mapped game code is 1029682 / 1603300 bytes (64.22%). Cataloged-body overlap is 826478 / 1355508 (60.97%). Unique catalog overlap is 199710 / 328340 (60.82%). Unique source length is 283682 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 1030778 / 1603300 bytes (64.29%). Cataloged-body overlap is 827574 / 1355508 (61.05%). Unique catalog overlap is 200790 / 328340 (61.15%). Unique source length is 284762 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 8368 entries and 15801 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 8347 entries and 15822 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
 The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BTL header copy with zero dropped events. Track E records 10 conditional cross-file edges and 1600 bytes of vector CFGs. See [handoff](docs/HANDOFF.md) for the receipt and limits.
 
@@ -20,6 +20,27 @@ The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BT
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_23.P +0x76A6 | 16 | [draw_leading_record_status_com23_76a6](src/shared/draw_leading_record_status_com23_76a6.s) |
+| main 68000 | COM_24.P +0x76A6 | 16 | [draw_leading_record_status_com23_76a6](src/shared/draw_leading_record_status_com23_76a6.s) |
+| main 68000 | COM_20.P +0xA630 | 56 | [com_20_start_template_actor_a630](src/units/com_20_start_template_actor_a630.asm) |
+| main 68000 | COM_20.P +0xB378 | 56 | [com_20_start_template_actor_b378](src/units/com_20_start_template_actor_b378.asm) |
+| main 68000 | COM_22.P +0xB33E | 56 | [com_22_start_template_actor_b33e](src/units/com_22_start_template_actor_b33e.asm) |
+| main 68000 | COM_31.P +0xB206 | 56 | [com_31_start_template_actor_b206](src/units/com_31_start_template_actor_b206.asm) |
+| main 68000 | COM_32.P +0xB1C4 | 56 | [com_32_start_template_actor_b1c4](src/units/com_32_start_template_actor_b1c4.asm) |
+| main 68000 | COM_33.P +0xB264 | 56 | [com_33_start_template_actor_b264](src/units/com_33_start_template_actor_b264.asm) |
+| main 68000 | COM_34.P +0xB2EE | 56 | [com_34_start_template_actor_b2ee](src/units/com_34_start_template_actor_b2ee.asm) |
+| main 68000 | COM_35.P +0xB17E | 56 | [com_35_start_template_actor_b17e](src/units/com_35_start_template_actor_b17e.asm) |
+| main 68000 | COM_40.P +0xB180 | 56 | [com_40_start_template_actor_b180](src/units/com_40_start_template_actor_b180.asm) |
+| main 68000 | COM_41.P +0xB1AC | 56 | [com_41_start_template_actor_b1ac](src/units/com_41_start_template_actor_b1ac.asm) |
+| main 68000 | COM_51.P +0xB1C6 | 56 | [com_51_start_template_actor_b1c6](src/units/com_51_start_template_actor_b1c6.asm) |
+| main 68000 | COM_61.P +0xB25C | 56 | [com_61_start_template_actor_b25c](src/units/com_61_start_template_actor_b25c.asm) |
+| main 68000 | COM_65.P +0xB1BE | 56 | [com_65_start_template_actor_b1be](src/units/com_65_start_template_actor_b1be.asm) |
+| main 68000 | COM_66.P +0xA526 | 56 | [com_66_start_template_actor_a526](src/units/com_66_start_template_actor_a526.asm) |
+| main 68000 | COM_66.P +0xB226 | 56 | [com_66_start_template_actor_b226](src/units/com_66_start_template_actor_b226.asm) |
+| main 68000 | COM_67.P +0xB186 | 56 | [com_67_start_template_actor_b186](src/units/com_67_start_template_actor_b186.asm) |
+| main 68000 | COM_68.P +0xB18E | 56 | [com_68_start_template_actor_b18e](src/units/com_68_start_template_actor_b18e.asm) |
+| main 68000 | COM_70.P +0xB1EE | 56 | [com_70_start_template_actor_b1ee](src/units/com_70_start_template_actor_b1ee.asm) |
+| main 68000 | COM_73.P +0xB30E | 56 | [com_73_start_template_actor_b30e](src/units/com_73_start_template_actor_b30e.asm) |
 | main 68000 | COM_10.P +0x8E96 | 22 | [start_selected_record_effect_com10_8e96](src/shared/start_selected_record_effect_com10_8e96.s) |
 | main 68000 | COM_11.P +0x8E96 | 22 | [start_selected_record_effect_com10_8e96](src/shared/start_selected_record_effect_com10_8e96.s) |
 | main 68000 | COM_12.P +0x8E96 | 22 | [start_selected_record_effect_com10_8e96](src/shared/start_selected_record_effect_com10_8e96.s) |
