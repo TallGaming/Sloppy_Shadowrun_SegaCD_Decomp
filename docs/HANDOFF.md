@@ -1,12 +1,12 @@
 # Handoff - 2026-12-13
 
-The pilot and 13263 assembly units cover 13264 spans and 1010518 bytes from 2193 sources. Record panels and scene choices added 20 routines, 182 spans and 6558 bytes.
+The pilot and 13833 assembly units cover 13834 spans and 1015078 bytes from 2212 sources. Actor editor commands added 19 routines, 570 spans and 4560 bytes.
 
-Strict mapped game code is 1008804 / 1603300 bytes (62.92%). Cataloged-body overlap is 805600 / 1355508 (59.43%). Unique catalog overlap is 193538 / 328340 (58.94%). Unique source length is 277510 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 1013364 / 1603300 bytes (63.20%). Cataloged-body overlap is 810160 / 1355508 (59.77%). Unique catalog overlap is 193690 / 328340 (58.99%). Unique source length is 277662 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 9457 entries and 14712 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 8887 entries and 15282 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
-The pilot and static ISO gates passed. All six gates and 248 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 26c8540217db444a3c2582094199fa61227f62576a3bb50951b063d22025ee87. Doctor reports missing pinned Git Perl and a Python version warning.
+The pilot and static ISO gates passed. All six gates and 248 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 1a00117934cd81356e4f8df03198b132d5a419aae1868c9aa41b8ad404e7e9d4. Doctor reports missing pinned Git Perl and a Python version warning.
 
 ## Track F storage and dispatch
 
@@ -36,4 +36,4 @@ Both boot replays had zero drops. See `build/runtime/subcpu-trace/run-h_12_lsy/v
 
 ## Next priorities
 
-Check the actor editor commands and the remaining scene callbacks. Keep the battle continuation and selector holds until every edge is proved.
+Check the remaining scene callbacks and actor tasks. Keep the battle continuation and selector holds until every edge is proved.
