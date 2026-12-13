@@ -1,3 +1,3 @@
-State: 14859 matched spans / 1078630 bytes. No active claims.
-Evidence: Actor grid and option panels added 14 routines, 48 spans and 3292 bytes.
+State: 14873 matched spans / 1078754 bytes. No active claims.
+Evidence: Actor panel commands and display slots added 14 routines, 14 spans and 124 bytes.
 Next: Compare combat checkpoints with boot frames and verify the saved COM_11 return addresses.

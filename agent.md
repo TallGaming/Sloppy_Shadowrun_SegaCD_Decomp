@@ -8,11 +8,11 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-The pilot and 14858 assembly units cover 14859 spans and 1078630 bytes from 2555 sources. Actor grid and option panels added 14 routines, 48 spans and 3292 bytes.
+The pilot and 14872 assembly units cover 14873 spans and 1078754 bytes from 2569 sources. Actor panel commands and display slots added 14 routines, 14 spans and 124 bytes.
 
-Strict mapped game code is 1076916 / 1603348 bytes (67.17%). Cataloged-body overlap is 870938 / 1355508 (64.25%). Unique catalog overlap is 228078 / 328340 (69.46%). Unique source length is 314088 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 1077040 / 1603348 bytes (67.17%). Cataloged-body overlap is 871062 / 1355508 (64.26%). Unique catalog overlap is 228202 / 328340 (69.50%). Unique source length is 314212 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 7870 entries and 16307 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 7856 entries and 16321 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
 The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BTL header copy with zero dropped events. Track E records 10 conditional cross-file edges and 1600 bytes of vector CFGs. See [handoff](docs/HANDOFF.md) for the receipt and limits.
 
@@ -14878,6 +14878,20 @@ The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BT
 | main 68000 | COM_50.P +0x76EE | 8 | [com_50_queue_enter_slot_panel_76ee](src/units/com_50_queue_enter_slot_panel_76ee.asm) |
 | main 68000 | COM_50.P +0x76F6 | 8 | [com_50_queue_leave_slot_panel_76f6](src/units/com_50_queue_leave_slot_panel_76f6.asm) |
 | main 68000 | COM_50.P +0x76FE | 8 | [com_50_queue_two_row_slot_menu_76fe](src/units/com_50_queue_two_row_slot_menu_76fe.asm) |
+| main 68000 | COM_50.P +0x7706 | 8 | [com_50_queue_single_row_slot_menu_7706](src/units/com_50_queue_single_row_slot_menu_7706.asm) |
+| main 68000 | COM_50.P +0x770E | 8 | [com_50_queue_finish_slot_menu_770e](src/units/com_50_queue_finish_slot_menu_770e.asm) |
+| main 68000 | COM_50.P +0x7716 | 8 | [com_50_queue_enter_exchange_panel_7716](src/units/com_50_queue_enter_exchange_panel_7716.asm) |
+| main 68000 | COM_50.P +0x771E | 8 | [com_50_queue_leave_exchange_panel_771e](src/units/com_50_queue_leave_exchange_panel_771e.asm) |
+| main 68000 | COM_50.P +0x7726 | 8 | [com_50_queue_begin_exchange_prompt_7726](src/units/com_50_queue_begin_exchange_prompt_7726.asm) |
+| main 68000 | COM_50.P +0x772E | 8 | [com_50_queue_finish_exchange_prompt_772e](src/units/com_50_queue_finish_exchange_prompt_772e.asm) |
+| main 68000 | COM_50.P +0x7736 | 8 | [com_50_queue_enter_option_values_7736](src/units/com_50_queue_enter_option_values_7736.asm) |
+| main 68000 | COM_50.P +0x773E | 8 | [com_50_queue_leave_option_values_773e](src/units/com_50_queue_leave_option_values_773e.asm) |
+| main 68000 | COM_50.P +0x7746 | 8 | [com_50_queue_enter_record_category_7746](src/units/com_50_queue_enter_record_category_7746.asm) |
+| main 68000 | COM_50.P +0x774E | 8 | [com_50_queue_leave_record_category_774e](src/units/com_50_queue_leave_record_category_774e.asm) |
+| main 68000 | COM_50.P +0x7756 | 8 | [com_50_queue_enter_option_details_7756](src/units/com_50_queue_enter_option_details_7756.asm) |
+| main 68000 | COM_50.P +0x775E | 8 | [com_50_queue_leave_option_details_775e](src/units/com_50_queue_leave_option_details_775e.asm) |
+| main 68000 | COM_50.P +0x64EA | 14 | [com_50_load_record_display_slot_64ea](src/units/com_50_load_record_display_slot_64ea.asm) |
+| main 68000 | COM_68.P +0x6790 | 14 | [com_68_load_record_display_slot_6790](src/units/com_68_load_record_display_slot_6790.asm) |
 
 `SRUN_S.PRG` is the Sub-CPU 68000 program at Sub Program-RAM base `$010000` (headerless PRG), not `$000000`: a bounded GX trace observed the exact 16 KiB image at `$010000` after the core's 16-bit word swap and entered there at frame 892. The image accesses Sub-CPU gate-array registers `$FF8000-$FF81FF` and Program-RAM routines `$5F10/$5F22/$5F3A`, and has no main-CPU relocation header. The other enrolled modules are main 68000 at `$00FF0000`; they access `$A1200E` and carry the copy header. The same trace reached `$010314` at frame 1091 and `$0112D2` at frame 18895; the `$0113A6` cold-path tile expander was not reached and remains runtime-unobserved. Low-base `$000314`/`$0013A6` hits are bootstrap code, not SRUN_S.
 
