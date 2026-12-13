@@ -1,0 +1,11 @@
+; Select the scene flag bank before clearing the requested bit.
+; COM_10.P +$1E42
+
+        org     $00ff1e42
+
+scene_flags             equ     $ffbd96
+clear_bit               equ     $ff1e58
+
+clear_mode_two_scene_flag:
+        lea     scene_flags.l,a2
+        bra.b   clear_bit

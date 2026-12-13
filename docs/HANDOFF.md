@@ -1,12 +1,12 @@
 # Handoff - 2026-12-12
 
-The pilot and 12064 assembly units cover 12065 spans and 953252 bytes from 1988 sources. Scene grids and script fields added 18 routines, 411 spans and 8650 bytes.
+The pilot and 12388 assembly units cover 12389 spans and 958572 bytes from 2007 sources. Actor commands and scene banks added 19 routines, 324 spans and 5320 bytes.
 
-Strict mapped game code is 951538 / 1603300 bytes (59.35%). Cataloged-body overlap is 748334 / 1355508 (55.21%). Unique catalog overlap is 175356 / 328340 (53.41%). Unique source length is 259386 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 956858 / 1603300 bytes (59.68%). Cataloged-body overlap is 753654 / 1355508 (55.60%). Unique catalog overlap is 176352 / 328340 (53.71%). Unique source length is 260390 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 10658 entries and 13513 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 10332 entries and 13837 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
-The pilot and static ISO gates passed. All six gates and 248 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 5316559e8a99ec0ccc978795a3d379d3089a7d71827807f20113c365c29f751d. Doctor reports missing pinned Git Perl and a Python version warning.
+The pilot and static ISO gates passed. All six gates and 248 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 8d25ae61cf69eb0614d0848a8ecb59609812beb7ea64081022332fc7d9aa1541. Doctor reports missing pinned Git Perl and a Python version warning.
 
 ## Track F storage and dispatch
 
@@ -36,4 +36,4 @@ Both boot replays had zero drops. See `build/runtime/subcpu-trace/run-h_12_lsy/v
 
 ## Next priorities
 
-Review scene-row commands and the remaining mapped actor registration and flag variants. Preserve unproved record resumes.
+Check the remaining panel, grid and input variants. Review the new script dispatch entries against the live map and queue.
