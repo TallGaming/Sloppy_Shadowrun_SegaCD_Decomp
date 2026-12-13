@@ -1,3 +1,3 @@
-State: 14696 matched spans / 1049088 bytes. No active claims.
-Evidence: Actor attributes and selection panels added 14 routines, 179 spans and 13794 bytes. The static ISO matches.
-Next: Match the three actor calculation families. Keep the combat continuation holds.
+State: 14712 matched spans / 1055968 bytes. No active claims.
+Evidence: Actor action calculations in the first overlay group added 14 routines, 16 spans and 6880 bytes. The static ISO matches.
+Next: Verify the remaining actor action calculations and the COM_68 category fallback.

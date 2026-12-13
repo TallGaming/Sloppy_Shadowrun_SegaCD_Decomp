@@ -1,12 +1,12 @@
 # Handoff - 2026-12-13
 
-The pilot and 14695 assembly units cover 14696 spans and 1049088 bytes from 2438 sources. Actor attributes and selection panels added 14 routines, 179 spans and 13794 bytes.
+The pilot and 14711 assembly units cover 14712 spans and 1055968 bytes from 2452 sources. Actor action calculations in the first overlay group added 14 routines, 16 spans and 6880 bytes.
 
-Strict mapped game code is 1047374 / 1603324 bytes (65.33%). Cataloged-body overlap is 842456 / 1355508 (62.15%). Unique catalog overlap is 204716 / 328340 (62.35%). Unique source length is 290406 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 1054254 / 1603324 bytes (65.75%). Cataloged-body overlap is 849336 / 1355508 (62.66%). Unique catalog overlap is 210736 / 328340 (64.18%). Unique source length is 296426 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 8026 entries and 16144 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 8010 entries and 16160 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
-The pilot and static ISO gates passed. All six gates and 252 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 fdd4a311b35d9abea6e027cd9dd318e0d39b09374f029ba76192bb216e6b6dd5. Doctor reports missing pinned Git Perl and a Python version warning.
+The pilot and static ISO gates passed. All six gates and 252 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 45ab9c246f12a2dc08a2387479f902a509bd4d7ec5099cab5f327f35e4dda450. Doctor reports missing pinned Git Perl and a Python version warning.
 
 ## Track F storage and dispatch
 
@@ -42,4 +42,4 @@ The replay confirmed the scheduler call to +0x401E and 44 new resume PCs after f
 
 ## Next priorities
 
-Match the three actor calculation families. Keep the combat continuation holds.
+Verify the remaining actor action calculations and the COM_68 category fallback.
