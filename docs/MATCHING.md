@@ -3331,3 +3331,23 @@ Battle script control and operands added 10 routines, 10 spans and 206 bytes. CO
 - [call_battle_subscript_com11](../src/shared/call_battle_subscript_com11.s) covers COM_11.P [0x2102,0x211A). Each copy has 24 bytes. SHA-256 `728df249651923a88e6cc6b14ab4db6391dda8a230db578e7da0e661c8ffd1a4`.
 - [return_battle_subscript_com11](../src/shared/return_battle_subscript_com11.s) covers COM_11.P [0x211A,0x2128). Each copy has 14 bytes. SHA-256 `f74ca37ea65279ea53054cd8958c51c9db01b49e87293e3541e5ce7dfa763b92`.
 - [branch_battle_script_if_equal_com11](../src/shared/branch_battle_script_if_equal_com11.s) covers COM_11.P [0x24B8,0x24D6). Each copy has 30 bytes. SHA-256 `7428d01448d9bf07f140ab34601cf200b69ede7f58c5c86677bf849a88da0036`.
+
+## Actor scans and scene choices at 9584 spans
+
+Actor scans and scene choices added 15 routines, 28 spans and 2132 bytes. Each actor scan has a local branch at +$2AF8 after the mode write. The scene commands select a word bank, script block or option task. COM_68 publishes its turn option as a word.
+
+- [store_script_choice](../src/shared/store_script_choice.s) covers COM_42.P, COM_43.P, COM_44.P, COM_53.P, COM_54.P, COM_74.P [0x2054,0x20CC). Each copy has 120 bytes. SHA-256 `dd18117757e3523cc0db84cddd675103b7a3989f5ff9edeb7374bf2de316c55e`.
+- [start_record_option_task](../src/shared/start_record_option_task.s) covers COM_23.P, COM_24.P [0x8226,0x8246). Each copy has 32 bytes. SHA-256 `8974ff7d5f017e5ad17c5270001a713427bc57b03e733940b4aba9ed667ee328`.
+- [load_script_word_block_com23](../src/shared/load_script_word_block_com23.s) covers COM_23.P, COM_24.P [0x20E6,0x2100). Each copy has 26 bytes. SHA-256 `e0b41cb58fb645f6c6a8d112120495113166e83962cdd333a916105f27db5062`.
+- [prepare_action_display_eight](../src/shared/prepare_action_display_eight.s) covers COM_23.P, COM_24.P [0x698A,0x6998). Each copy has 14 bytes. SHA-256 `b3e61388b24a4c955adb88e95b4fe402fa928e15fcdb8684defefbe6e3377275`.
+- [queue_record_status_1a](../src/shared/queue_record_status_1a.s) covers COM_23.P, COM_24.P [0x7420,0x742C). Each copy has 12 bytes. SHA-256 `991ddf8c65e393ca74cb26ebca2f69fb9d0a778d2512e6563e81482597c18dc2`.
+- [com_68_publish_turn_option_9f8a](../src/units/com_68_publish_turn_option_9f8a.asm) covers COM_68.P [0x9F8A,0x9FA0). Each copy has 22 bytes. SHA-256 `d35bc6ee94e1d573ee62b4aa513f6aa1aeb1c633b9dce49cb0298e7826832755`.
+- [scan_actor_mode_com12](../src/shared/scan_actor_mode_com12.s) covers COM_12.P, COM_13.P [0x8070,0x80CE). Each copy has 94 bytes. SHA-256 `bd872565a2f7de9bf7a33709fbde142d2483d16864458ee149da3811cc807d96`.
+- [scan_actor_mode_com30](../src/shared/scan_actor_mode_com30.s) covers COM_30.P, COM_72.P [0x8070,0x80CE). Each copy has 94 bytes. SHA-256 `a66953afd00827982c2502cac78782bb1be63b81103a678d0210d4ab3c2a35bc`.
+- [scan_actor_mode_com60](../src/shared/scan_actor_mode_com60.s) covers COM_60.P, COM_64.P [0x8070,0x80CE). Each copy has 94 bytes. SHA-256 `682105a6a3277df62987c1eb9d6d66274e9d37bbdd145c4f2e0b41a7ea4d0b43`.
+- [scan_actor_mode_com62](../src/shared/scan_actor_mode_com62.s) covers COM_62.P, COM_63.P [0x8070,0x80CE). Each copy has 94 bytes. SHA-256 `de6974fdb1e5e3b1e637418e8e61cb8b053d40d80c0e59a77aa3d665dcf45631`.
+- [com_10_scan_actor_mode_8070](../src/units/com_10_scan_actor_mode_8070.asm) covers COM_10.P [0x8070,0x80CE). Each copy has 94 bytes. SHA-256 `f36d4249ea230d237e3907bb83dc9bfc49a37189ff466f3b9301aa2bdfd52f7c`.
+- [com_14_scan_actor_mode_8070](../src/units/com_14_scan_actor_mode_8070.asm) covers COM_14.P [0x8070,0x80CE). Each copy has 94 bytes. SHA-256 `c5af9b7faf7ba53cf9ade36e083906c43f2b4fa2752235b8080c37772563fd96`.
+- [com_20_scan_actor_mode_8070](../src/units/com_20_scan_actor_mode_8070.asm) covers COM_20.P [0x8070,0x80CE). Each copy has 94 bytes. SHA-256 `f5942b1317760a3fc64cb5ebb0b6783a1077eaaf1ae9d4da9b638f3ce75e901a`.
+- [com_21_scan_actor_mode_8070](../src/units/com_21_scan_actor_mode_8070.asm) covers COM_21.P [0x8070,0x80CE). Each copy has 94 bytes. SHA-256 `9989de80f26be347823f4a31b7e807039c61d43fe6b48b16ee30153a7fc7ab77`.
+- [com_22_scan_actor_mode_8070](../src/units/com_22_scan_actor_mode_8070.asm) covers COM_22.P [0x8070,0x80CE). Each copy has 94 bytes. SHA-256 `57c9770d779dd3eaa090be9102e8de89d844ce824c7648f948b752e7a17e05ed`.

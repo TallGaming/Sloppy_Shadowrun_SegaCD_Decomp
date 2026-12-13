@@ -8,11 +8,11 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-The pilot and 9555 assembly units cover 9556 spans and 789692 bytes from 1846 sources. Battle script control and operands added 10 routines, 10 spans and 206 bytes.
+The pilot and 9583 assembly units cover 9584 spans and 791824 bytes from 1861 sources. Actor scans and scene choices added 15 routines, 28 spans and 2132 bytes.
 
-Strict mapped game code is 787978 / 1603300 bytes (49.15%). Cataloged-body overlap is 642558 / 1355508 (47.40%). Unique catalog overlap is 166920 / 328340 (50.84%). Unique source length is 200568 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 790110 / 1603300 bytes (49.28%). Cataloged-body overlap is 644690 / 1355508 (47.56%). Unique catalog overlap is 167992 / 328340 (51.16%). Unique source length is 201640 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 13136 entries and 11004 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 13108 entries and 11032 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
 The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BTL header copy with zero dropped events. Track E records 10 conditional cross-file edges and 1600 bytes of vector CFGs. See [handoff](docs/HANDOFF.md) for the receipt and limits.
 
@@ -20,6 +20,34 @@ The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BT
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_42.P +0x2054 | 120 | [store_script_choice](src/shared/store_script_choice.s) |
+| main 68000 | COM_43.P +0x2054 | 120 | [store_script_choice](src/shared/store_script_choice.s) |
+| main 68000 | COM_44.P +0x2054 | 120 | [store_script_choice](src/shared/store_script_choice.s) |
+| main 68000 | COM_53.P +0x2054 | 120 | [store_script_choice](src/shared/store_script_choice.s) |
+| main 68000 | COM_54.P +0x2054 | 120 | [store_script_choice](src/shared/store_script_choice.s) |
+| main 68000 | COM_74.P +0x2054 | 120 | [store_script_choice](src/shared/store_script_choice.s) |
+| main 68000 | COM_23.P +0x8226 | 32 | [start_record_option_task](src/shared/start_record_option_task.s) |
+| main 68000 | COM_24.P +0x8226 | 32 | [start_record_option_task](src/shared/start_record_option_task.s) |
+| main 68000 | COM_23.P +0x20E6 | 26 | [load_script_word_block_com23](src/shared/load_script_word_block_com23.s) |
+| main 68000 | COM_24.P +0x20E6 | 26 | [load_script_word_block_com23](src/shared/load_script_word_block_com23.s) |
+| main 68000 | COM_23.P +0x698A | 14 | [prepare_action_display_eight](src/shared/prepare_action_display_eight.s) |
+| main 68000 | COM_24.P +0x698A | 14 | [prepare_action_display_eight](src/shared/prepare_action_display_eight.s) |
+| main 68000 | COM_23.P +0x7420 | 12 | [queue_record_status_1a](src/shared/queue_record_status_1a.s) |
+| main 68000 | COM_24.P +0x7420 | 12 | [queue_record_status_1a](src/shared/queue_record_status_1a.s) |
+| main 68000 | COM_68.P +0x9F8A | 22 | [com_68_publish_turn_option_9f8a](src/units/com_68_publish_turn_option_9f8a.asm) |
+| main 68000 | COM_12.P +0x8070 | 94 | [scan_actor_mode_com12](src/shared/scan_actor_mode_com12.s) |
+| main 68000 | COM_13.P +0x8070 | 94 | [scan_actor_mode_com12](src/shared/scan_actor_mode_com12.s) |
+| main 68000 | COM_30.P +0x8070 | 94 | [scan_actor_mode_com30](src/shared/scan_actor_mode_com30.s) |
+| main 68000 | COM_72.P +0x8070 | 94 | [scan_actor_mode_com30](src/shared/scan_actor_mode_com30.s) |
+| main 68000 | COM_60.P +0x8070 | 94 | [scan_actor_mode_com60](src/shared/scan_actor_mode_com60.s) |
+| main 68000 | COM_64.P +0x8070 | 94 | [scan_actor_mode_com60](src/shared/scan_actor_mode_com60.s) |
+| main 68000 | COM_62.P +0x8070 | 94 | [scan_actor_mode_com62](src/shared/scan_actor_mode_com62.s) |
+| main 68000 | COM_63.P +0x8070 | 94 | [scan_actor_mode_com62](src/shared/scan_actor_mode_com62.s) |
+| main 68000 | COM_10.P +0x8070 | 94 | [com_10_scan_actor_mode_8070](src/units/com_10_scan_actor_mode_8070.asm) |
+| main 68000 | COM_14.P +0x8070 | 94 | [com_14_scan_actor_mode_8070](src/units/com_14_scan_actor_mode_8070.asm) |
+| main 68000 | COM_20.P +0x8070 | 94 | [com_20_scan_actor_mode_8070](src/units/com_20_scan_actor_mode_8070.asm) |
+| main 68000 | COM_21.P +0x8070 | 94 | [com_21_scan_actor_mode_8070](src/units/com_21_scan_actor_mode_8070.asm) |
+| main 68000 | COM_22.P +0x8070 | 94 | [com_22_scan_actor_mode_8070](src/units/com_22_scan_actor_mode_8070.asm) |
 | main 68000 | COM_11.P +0x17C6 | 16 | [repeat_battle_command_com11](src/shared/repeat_battle_command_com11.s) |
 | main 68000 | COM_11.P +0x191A | 22 | [install_battle_script_pointer_com11](src/shared/install_battle_script_pointer_com11.s) |
 | main 68000 | COM_11.P +0x1930 | 18 | [write_battle_script_word_com11](src/shared/write_battle_script_word_com11.s) |
