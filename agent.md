@@ -8,11 +8,11 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-The pilot and 14791 assembly units cover 14792 spans and 1075186 bytes from 2522 sources. Target action components in the remaining overlays added 14 routines, 16 spans and 3218 bytes.
+The pilot and 14810 assembly units cover 14811 spans and 1075338 bytes from 2541 sources. COM_68 actor panel commands added 19 routines, 19 spans and 152 bytes.
 
-Strict mapped game code is 1073472 / 1603324 bytes (66.95%). Cataloged-body overlap is 868554 / 1355508 (64.08%). Unique catalog overlap is 227550 / 328340 (69.30%). Unique source length is 313240 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 1073624 / 1603324 bytes (66.96%). Cataloged-body overlap is 868706 / 1355508 (64.09%). Unique catalog overlap is 227702 / 328340 (69.35%). Unique source length is 313392 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 7930 entries and 16240 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 7911 entries and 16259 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
 The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BTL header copy with zero dropped events. Track E records 10 conditional cross-file edges and 1600 bytes of vector CFGs. See [handoff](docs/HANDOFF.md) for the receipt and limits.
 
@@ -14811,6 +14811,25 @@ The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BT
 | main 68000 | COM_70.P +0x59F0 | 202 | [com_70_sum_target_action_fields_59f0](src/units/com_70_sum_target_action_fields_59f0.asm) |
 | main 68000 | COM_71.P +0x59F0 | 202 | [com_71_sum_target_action_fields_59f0](src/units/com_71_sum_target_action_fields_59f0.asm) |
 | main 68000 | COM_73.P +0x59F0 | 202 | [com_73_sum_target_action_fields_59f0](src/units/com_73_sum_target_action_fields_59f0.asm) |
+| main 68000 | COM_68.P +0x777C | 8 | [com_68_queue_slot_option_list_777c](src/units/com_68_queue_slot_option_list_777c.asm) |
+| main 68000 | COM_68.P +0x7784 | 8 | [com_68_queue_slot_category_list_7784](src/units/com_68_queue_slot_category_list_7784.asm) |
+| main 68000 | COM_68.P +0x778C | 8 | [com_68_queue_exchange_slot_list_778c](src/units/com_68_queue_exchange_slot_list_778c.asm) |
+| main 68000 | COM_68.P +0x78D2 | 8 | [com_68_queue_leave_option_list_78d2](src/units/com_68_queue_leave_option_list_78d2.asm) |
+| main 68000 | COM_68.P +0x78DA | 8 | [com_68_queue_enter_slot_panel_78da](src/units/com_68_queue_enter_slot_panel_78da.asm) |
+| main 68000 | COM_68.P +0x78E2 | 8 | [com_68_queue_leave_slot_panel_78e2](src/units/com_68_queue_leave_slot_panel_78e2.asm) |
+| main 68000 | COM_68.P +0x78EA | 8 | [com_68_queue_two_row_slot_menu_78ea](src/units/com_68_queue_two_row_slot_menu_78ea.asm) |
+| main 68000 | COM_68.P +0x78F2 | 8 | [com_68_queue_single_row_slot_menu_78f2](src/units/com_68_queue_single_row_slot_menu_78f2.asm) |
+| main 68000 | COM_68.P +0x78FA | 8 | [com_68_queue_finish_slot_menu_78fa](src/units/com_68_queue_finish_slot_menu_78fa.asm) |
+| main 68000 | COM_68.P +0x7902 | 8 | [com_68_queue_enter_exchange_panel_7902](src/units/com_68_queue_enter_exchange_panel_7902.asm) |
+| main 68000 | COM_68.P +0x790A | 8 | [com_68_queue_leave_exchange_panel_790a](src/units/com_68_queue_leave_exchange_panel_790a.asm) |
+| main 68000 | COM_68.P +0x7912 | 8 | [com_68_queue_begin_exchange_prompt_7912](src/units/com_68_queue_begin_exchange_prompt_7912.asm) |
+| main 68000 | COM_68.P +0x791A | 8 | [com_68_queue_finish_exchange_prompt_791a](src/units/com_68_queue_finish_exchange_prompt_791a.asm) |
+| main 68000 | COM_68.P +0x7922 | 8 | [com_68_queue_enter_option_values_7922](src/units/com_68_queue_enter_option_values_7922.asm) |
+| main 68000 | COM_68.P +0x792A | 8 | [com_68_queue_leave_option_values_792a](src/units/com_68_queue_leave_option_values_792a.asm) |
+| main 68000 | COM_68.P +0x7932 | 8 | [com_68_queue_enter_record_category_7932](src/units/com_68_queue_enter_record_category_7932.asm) |
+| main 68000 | COM_68.P +0x793A | 8 | [com_68_queue_leave_record_category_793a](src/units/com_68_queue_leave_record_category_793a.asm) |
+| main 68000 | COM_68.P +0x7942 | 8 | [com_68_queue_enter_option_details_7942](src/units/com_68_queue_enter_option_details_7942.asm) |
+| main 68000 | COM_68.P +0x794A | 8 | [com_68_queue_leave_option_details_794a](src/units/com_68_queue_leave_option_details_794a.asm) |
 
 `SRUN_S.PRG` is the Sub-CPU 68000 program at Sub Program-RAM base `$010000` (headerless PRG), not `$000000`: a bounded GX trace observed the exact 16 KiB image at `$010000` after the core's 16-bit word swap and entered there at frame 892. The image accesses Sub-CPU gate-array registers `$FF8000-$FF81FF` and Program-RAM routines `$5F10/$5F22/$5F3A`, and has no main-CPU relocation header. The other enrolled modules are main 68000 at `$00FF0000`; they access `$A1200E` and carry the copy header. The same trace reached `$010314` at frame 1091 and `$0112D2` at frame 18895; the `$0113A6` cold-path tile expander was not reached and remains runtime-unobserved. Low-base `$000314`/`$0013A6` hits are bootstrap code, not SRUN_S.
 
