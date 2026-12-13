@@ -1,3 +1,3 @@
-State: 12407 matched spans / 960946 bytes. 88 Track C2 callbacks remain queued.
-Evidence: Overlay script variants added 18 routines, 18 spans and 2374 bytes. The static ISO matches.
-Next: Continue with COM_42 and COM_23 scene command families. Keep the direct transfer, mailbox and unproved continuation holds.
+State: 12507 matched spans / 964938 bytes. 88 Track C2 callbacks remain queued.
+Evidence: Scene choices and script conditions added 18 routines, 100 spans and 3992 bytes. The static ISO matches.
+Next: Review the next COM_42 script slots and the COM_23 rectangle and branch commands. Preserve the remaining callback holds.

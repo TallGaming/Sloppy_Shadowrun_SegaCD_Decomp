@@ -1,12 +1,12 @@
 # Handoff - 2026-12-12
 
-The pilot and 12406 assembly units cover 12407 spans and 960946 bytes from 2025 sources. Overlay script variants added 18 routines, 18 spans and 2374 bytes.
+The pilot and 12506 assembly units cover 12507 spans and 964938 bytes from 2043 sources. Scene choices and script conditions added 18 routines, 100 spans and 3992 bytes.
 
-Strict mapped game code is 959232 / 1603300 bytes (59.83%). Cataloged-body overlap is 756028 / 1355508 (55.77%). Unique catalog overlap is 178726 / 328340 (54.43%). Unique source length is 262764 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 963224 / 1603300 bytes (60.08%). Cataloged-body overlap is 760020 / 1355508 (56.07%). Unique catalog overlap is 179530 / 328340 (54.68%). Unique source length is 263568 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 10314 entries and 13855 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 10214 entries and 13955 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
-The pilot and static ISO gates passed. All six gates and 248 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 ebdbec46799dd6459b3ca5029964de1e7a4364fd83f9de85aee29c4cc45c8114. Doctor reports missing pinned Git Perl and a Python version warning.
+The pilot and static ISO gates passed. All six gates and 248 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 672e90536774e7706892f0b8a283b560435f333bc20be5ab31d0fa891583362f. Doctor reports missing pinned Git Perl and a Python version warning.
 
 ## Track F storage and dispatch
 
@@ -36,4 +36,4 @@ Both boot replays had zero drops. See `build/runtime/subcpu-trace/run-h_12_lsy/v
 
 ## Next priorities
 
-Continue with COM_42 and COM_23 scene command families. Keep the direct transfer, mailbox and unproved continuation holds.
+Review the next COM_42 script slots and the COM_23 rectangle and branch commands. Preserve the remaining callback holds.
