@@ -1,3 +1,3 @@
 State: 14811 matched spans / 1075338 bytes. No active claims.
-Evidence: COM_68 actor panel commands added 19 routines, 19 spans and 152 bytes. The static ISO matches.
-Next: Continue COM_11 combat from frame 143320. Prove the six resume bodies and the two incomplete COM_68 list endings before enrollment.
+Evidence: Track D verified 32 option selectors. Track C2 added seven grid callbacks. The replay added 24 scheduler targets. No assembly was enrolled.
+Next: Compare combat checkpoints with boot frames and verify the saved COM_11 return addresses.

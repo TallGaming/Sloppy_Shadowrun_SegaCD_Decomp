@@ -111,6 +111,8 @@ def inspect_body(blob: bytes, ranges: list[tuple[int, int]], entries: list[int],
 
     A branch outside the envelope must land at an independently mapped start.
     A call or direct BRA into a gap requires a separately matched, mapped entry.
+    A disjoint range may end immediately before such an entry, including
+    at the end of the envelope. Never decode through the preserved bytes.
     """
     from .function_census import _strict_decoder
     md = _strict_decoder()
@@ -197,6 +199,11 @@ def inspect_body(blob: bytes, ranges: list[tuple[int, int]], entries: list[int],
             if target is None:
                 raise ValueError(f"unresolved Track D branch at 0x{offset:X}")
             route(offset, target, "branch")
+        elif (len(ranges) > 1 and following == ranges[owner[offset]][1]
+              and following in gap_entries and following in known_starts):
+            # Ordinary sequential execution enters independently matched code.
+            # Calls and conditional branches still require a local successor.
+            continue
         pending.append(following)
     if reachable != set(decoded):
         raise ValueError("Track D code contains unreachable or incomplete CFG instructions")

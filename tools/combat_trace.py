@@ -4,11 +4,11 @@ import json
 from .track_f import COM, COM_HASH, BTL_HASH, RAM, check_entry, digest, encode, require
 
 PROOF = 'reference/combat_evidence.json'
-PROOF_HASH = '8936e897b88523fcf1a0ae2f4b671aeea4dc24098c98184e691754eeae1987d4'
-BOOT = '67afa351792e6b9737a8040f56f53c8ce37247b4c6b99edbd833dd7146c1f21b'
-SCHEDULE = 'd0de875eca7c2bd949e8a1645ea3a833e23d764dc949336770507d173bd46583'
+PROOF_HASH = '8567f7f7189567feea1dccdbfdd17cbc7a247599e4c9f180249be9445ea3c398'
+BOOT = '153f9066bb9b5173678363a0adbd20df2b57180a26a845e677a63ff7a9c6c36c'
+SCHEDULE = 'fd99e4a4acf35009c97acbabf9e6e3b6277549645e48334cdfbd34c422c89dd6'
 CHECKPOINT = 133680
-LAST = 143320
+LAST = 164599
 
 
 def extract(run):

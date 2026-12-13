@@ -335,6 +335,23 @@ class TrackDTests(unittest.TestCase):
                 track_d.inspect_body(bytes.fromhex(code), [(0, end), (6, 8)], [0, 6],
                                      0, {target}, gap_entries={target})
 
+    def test_disjoint_sequential_exit_requires_two_independent_entries(self):
+        blob = bytes.fromhex("70014e7570024e75")
+        ranges = [(0, 2), (4, 6)]
+        for mapped, enrolled in [({2}, {2, 6}), ({2, 6}, {6}), ({2, 6}, {2, 4})]:
+            with self.assertRaisesRegex(ValueError, "fallthrough"):
+                track_d.inspect_body(blob, ranges, [0, 4], 0, mapped, gap_entries=enrolled)
+        self.assertEqual([], track_d.inspect_body(blob, ranges, [0, 4], 0, {2, 6}, gap_entries={2, 6}))
+        with self.assertRaisesRegex(ValueError, "unreachable"):
+            track_d.inspect_body(blob, ranges, [0], 0, {2, 6}, gap_entries={2, 6})
+
+    def test_sequential_exit_does_not_truncate_a_call_or_single_range(self):
+        with self.assertRaisesRegex(ValueError, "fallthrough"):
+            track_d.inspect_body(bytes.fromhex("70014e75"), [(0, 2)], [0], 0, {2}, gap_entries={2})
+        with self.assertRaisesRegex(ValueError, "fallthrough"):
+            track_d.inspect_body(bytes.fromhex("61024e754e75"), [(0, 2), (4, 6)],
+                                 [0], 0, {2}, gap_entries={2})
+
     def test_gap_call_requires_a_mapped_matched_entry(self):
         blob = bytes.fromhex("610460044e714e754e75")
         ranges = [(0, 4), (8, 10)]

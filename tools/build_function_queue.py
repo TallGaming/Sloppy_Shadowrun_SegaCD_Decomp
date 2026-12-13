@@ -641,6 +641,7 @@ class TrackC2Image:
                           if 'function' in e.get('kinds', []) or e.get('record_callback_edge_ids')}
         self.claimed_ranges = []
         self.gap_entries = matched_entries(manifest, name)
+        self.alternate_units = {}
         units = list(manifest.get('assembly_units', []))
         if manifest.get('pilot'):
             units.append(manifest['pilot'])
@@ -648,6 +649,9 @@ class TrackC2Image:
             if unit.get('file') == name:
                 self.claimed_ranges.extend((a, b, unit.get('id')) for a, b in code_ranges(unit))
                 self.functions.add(unit.get('primary_entry', unit['start']))
+                for entry in unit.get('entries', []):
+                    if 'ranges' in unit and entry != unit['primary_entry']:
+                        self.alternate_units[entry] = unit
         self.catalog = bytearray(len(blob))
         for function in catalog_record.get('functions', []):
             for part in function.get('body_ranges') or [
@@ -778,7 +782,15 @@ class TrackC2Image:
             elif mnemonic in ('bra', 'jmp'):
                 if dest is None:
                     raise TrackC2Rejected('unresolved callback jump')
-                if dest == target or dest not in self.functions:
+                # A direct JMP may leave through a labeled secondary entry.
+                # Authenticate the other unit before cutting off traversal.
+                alternate = self.alternate_units.get(dest) if mnemonic == 'jmp' else None
+                if alternate and alternate.get('id') != ignore_unit_id and dest != target:
+                    from .track_d import check_hashes
+                    check_hashes(alternate, self.blob)
+                    if dest not in self.starts or self.kinds[dest] != 'code':
+                        raise TrackC2Rejected('alternate exit is not mapped code')
+                elif dest == target or dest not in self.functions:
                     pending.append(dest)
                 elif dest not in self.starts or self.kinds[dest] != 'code':
                     raise TrackC2Rejected('tail exit is not mapped code')

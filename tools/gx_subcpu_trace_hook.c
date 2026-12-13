@@ -17,7 +17,7 @@
 #define MAIN_WRITE_HOOK 4u
 #define PC_WINDOW 512u
 #define INITIAL_WINDOW 1024u
-#define TRACE_EVENTS 1048576u
+#define TRACE_EVENTS 2097152u
 #define TRACE_WORDS 45u
 #define UNKNOWN 0xffffffffu
 

@@ -218,19 +218,41 @@ finally:
         core.retro_deinit()
 
 raw_events = tracker.wordram_trace_events()
-events = []
-for index in range(int(tracker.wordram_trace_count())):
-    event = raw_events[index]
-    events.append({name: int(getattr(event, name)) for name in
-                   ('kind', 'frame', 'sequence', 'cpu', 'address', 'value', 'width',
-                    'main_exec_pc', 'sub_exec_pc')} | {'state': list(event.state)})
+event_count = int(tracker.wordram_trace_count())
+watched_addresses = set()
+
+
+def observations():
+    """Decode one snapshot at a time to avoid a second full event list."""
+    for index in range(event_count):
+        event = raw_events[index]
+        if event.kind in (2, 5, 6):
+            watched_addresses.add(event.address)
+        yield {name: int(getattr(event, name)) for name in
+               ('kind', 'frame', 'sequence', 'cpu', 'address', 'value', 'width',
+                'main_exec_pc', 'sub_exec_pc')} | {'state': list(event.state)}
+
+
 header_size = int(tracker.wordram_trace_header_size())
 header_raw = c.string_at(tracker.wordram_trace_header_ram(), header_size) if header_size else b''
-wordram = decode_events(events, inventory, header_raw, int(tracker.wordram_trace_dropped()),
+wordram = decode_events(observations(), inventory, header_raw, int(tracker.wordram_trace_dropped()),
                         target_boot=bool(schedule_path))
 event_path = out / 'wordram-events.json'
-event_data = (json.dumps(wordram.pop('events'), separators=(',', ':')) + '\n').encode()
-event_path.write_bytes(event_data)
+rows = wordram.pop('events')
+event_hash = hashlib.sha256()
+with event_path.open('wb') as stream:
+    # Preserve compact JSON framing across chunk boundaries.
+    stream.write(b'[')
+    event_hash.update(b'[')
+    for start in range(0, len(rows), 4096):
+        chunk = json.dumps(rows[start:start + 4096], separators=(',', ':'))[1:-1].encode()
+        if start:
+            chunk = b',' + chunk
+        stream.write(chunk)
+        event_hash.update(chunk)
+    stream.write(b']\n')
+    event_hash.update(b']\n')
+del rows
 if header_raw:
     (out / 'wordram-header-mainram.bin').write_bytes(header_raw)
 for label in ('btl_request', 'after'):
@@ -241,12 +263,12 @@ for label in ('btl_request', 'after'):
         path.write_bytes(data)
         wordram[label + '_mainram_file'] = path.name
         wordram[label + '_mainram_sha256'] = hashlib.sha256(data).hexdigest()
-wordram.update(events_file=event_path.name, events_sha256=hashlib.sha256(event_data).hexdigest(),
-               event_count=len(events), request_seen=bool(tracker.wordram_trace_request_seen()),
+wordram.update(events_file=event_path.name, events_sha256=event_hash.hexdigest(),
+               event_count=event_count, request_seen=bool(tracker.wordram_trace_request_seen()),
                header_seen=bool(tracker.wordram_trace_header_seen()),
                watched_point_counts={key: int(tracker.wordram_trace_point_hits(i))
                                      for i, key in enumerate(('010124', '0102a8', '006072'))},
-               watched_addresses=sorted({event['address'] for event in events if event['kind'] in (2, 5, 6)}))
+               watched_addresses=sorted(watched_addresses))
 
 report = {
     'entry_frame': entry_frame,

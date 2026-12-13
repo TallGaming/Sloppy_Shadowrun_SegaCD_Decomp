@@ -1,12 +1,12 @@
 # Handoff - 2026-12-13
 
-The pilot and 14810 assembly units cover 14811 spans and 1075338 bytes from 2541 sources. COM_68 actor panel commands added 19 routines, 19 spans and 152 bytes.
+The pilot and 14810 assembly units cover 14811 spans and 1075338 bytes from 2541 sources. Track D verified 32 option selectors. Track C2 added seven grid callbacks. The replay added 24 scheduler targets. No assembly was enrolled.
 
 Strict mapped game code is 1073624 / 1603324 bytes (66.96%). Cataloged-body overlap is 868706 / 1355508 (64.09%). Unique catalog overlap is 227702 / 328340 (69.35%). Unique source length is 313392 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 7911 entries and 16259 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 7918 entries and 16259 closed identities, with no active claims. It includes 95 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
-The pilot and static ISO gates passed. All six gates and 252 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 d6d5502714c21c6f258e699c575a011aa77b90b35064bed84d46ff19b277783a. Doctor reports missing pinned Git Perl and a Python version warning.
+The pilot and static ISO gates passed. All six gates and 256 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 d6d5502714c21c6f258e699c575a011aa77b90b35064bed84d46ff19b277783a. Doctor reports missing pinned Git Perl and a Python version warning.
 
 ## Track F storage and dispatch
 
@@ -36,10 +36,10 @@ Both boot replays had zero drops. See `build/runtime/subcpu-trace/run-h_12_lsy/v
 
 ## Extended combat replay
 
-The clean replay in `build/runtime/subcpu-trace/run-m7bs43pj/` reached frame 143320 with 907440 events and zero drops. Use `guided-inputs.json` and `validated-boot-receipt.json` in that directory. The player selected aimed fire and standby. After the enemy attack, the player fired at the adjacent creature. Combat continued. No second pair loaded.
+The validated boot run reached frame 164599 with 1841376 events and zero drops. See `build/runtime/subcpu-trace/run-mt_ne21r/validated-boot-receipt.json` and `guided-inputs.json` in the same directory. The capture proves only the COM_11.P and BTL_11.D pair. The 24 new scheduler destinations after frame 143320 were already mapped. The scheduler evidence now has 69 distinct targets. There were 35 more visits to +0x401E. No new script opcode, +0x8A78 selector, +0x8AD2 call or +0x9FBA visit appeared.
 
-The replay confirmed the scheduler call to +0x401E and 44 new resume PCs after frame 133680. Only the first instruction at each of six previously unknown PCs was added. There were 35 further visits to +0x401E, no +0x9FBA visits and no additional +0x8AD2 calls or +0x8A78 selectors. The 19 script opcodes were unchanged. Preserve the unresolved continuations.
+Checkpoint exploration reached dialogue at frame 158800. The clean boot run still executed the COM_11 script dispatcher at frame 164599. Do not use the checkpoint to infer boot victory. Preserve the six movement resumes until the saved return address at record offset +0x38 is proved across yields.
 
 ## Next priorities
 
-Continue COM_11 combat from frame 143320. Prove the six resume bodies and the two incomplete COM_68 list endings before enrollment.
+Capture boot screenshots and compare the first differing combat turn. Check the saved return addresses and the +0x417A selector bounds.

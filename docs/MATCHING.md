@@ -4504,3 +4504,9 @@ COM_68 actor panel commands added 19 routines, 19 spans and 152 bytes.
 - [com_68_queue_leave_record_category_793a](../src/units/com_68_queue_leave_record_category_793a.asm) covers COM_68.P +0x793A. Queue word $49 for the actor panel transition (leave record category). Each copy has 8 bytes. SHA-256 86fa9ee0d2b29cb6fc1ed7ab617de5a321dd3f2a563653e5a973916fe7bef2cf.
 - [com_68_queue_enter_option_details_7942](../src/units/com_68_queue_enter_option_details_7942.asm) covers COM_68.P +0x7942. Queue word $4A for the actor panel transition (enter option details). Each copy has 8 bytes. SHA-256 8ee9dbf6d5272211978cda10a3cc3548bfebf36156a365958fc6fa038a686824.
 - [com_68_queue_leave_option_details_794a](../src/units/com_68_queue_leave_option_details_794a.asm) covers COM_68.P +0x794A. Queue word $4B for the actor panel transition (leave option details). Each copy has 8 bytes. SHA-256 c477f8c2164e14bde464bb70f262562d9760e49aa655cbc7fdbaeae351001b33.
+
+## COM_11 combat and record selection evidence
+
+The validated 164599-frame endpoint adds 24 scheduler destinations at +0x3BB6. All were mapped. The proof binds the COM and BTL hashes, input schedule and zero-drop boot receipt. No sibling overlay inherits these edges.
+
+Track D now accepts sequential exits from disjoint ranges at independently mapped and matched entries. Track C2 checks the other unit's image and body hashes before a direct JMP to a declared secondary entry. These rules establish control flow only. No source was enrolled in this tooling change.

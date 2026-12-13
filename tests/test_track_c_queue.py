@@ -205,6 +205,34 @@ class TrackC2QueueTests(unittest.TestCase):
             self.assertEqual({}, queue.load_state()['claims'])
             self.assertEqual(2, len(queue.load_state()['closed']))
 
+    def test_direct_jump_to_authenticated_alternate_entry(self):
+        blob = self.blob[:0x20] + bytes.fromhex('4efa002a') + self.blob[0x24:]
+        image = copy.deepcopy(self.image)
+        digest = image['sha256'] = track_d.digest(blob)
+        catalog = dict(self.catalog_record, input_sha256=digest)
+        for rows in image['record_callback_resolution'].values():
+            for row in rows:
+                row['image_sha256'] = digest
+        sha = track_d.digest(blob[0x4a:0x4e])
+        unit = dict(id='tail', file='TEST.P', start=0x4a, end_exclusive=0x4e, length=4,
+                    entries=[0x4a, 0x4c], primary_entry=0x4a, sha256=sha, image_sha256=digest,
+                    ranges=[dict(start=0x4a, end_exclusive=0x4e, sha256=sha)])
+        manifest = dict(assembly_units=[unit])
+
+        def body(**kwargs):
+            return self.context(image, blob, catalog, manifest).body(0x20, **kwargs)
+
+        self.assertEqual(4, body()['length'])
+        with self.assertRaises(build_function_queue.TrackC2Rejected):
+            body(ignore_unit_id='tail')
+        unit['sha256'] = '0' * 64
+        with self.assertRaisesRegex(ValueError, 'SHA-256'):
+            body()
+        unit['sha256'] = sha
+        image['instruction_starts'].remove(image['load_base'] + 0x4c)
+        with self.assertRaisesRegex(build_function_queue.TrackC2Rejected, 'mapped'):
+            body()
+
     def test_unproved_unmapped_and_overlapping_targets_are_rejected(self):
         with self.assertRaises(build_function_queue.TrackC2Rejected):
             self.context().body(0x22)
