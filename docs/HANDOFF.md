@@ -1,12 +1,12 @@
 # Handoff - 2026-12-13
 
-The pilot and 14259 assembly units cover 14260 spans and 1028748 bytes from 2359 sources. Scene transitions and dialogue tasks added 16 routines, 16 spans and 726 bytes.
+The pilot and 14352 assembly units cover 14353 spans and 1031396 bytes from 2375 sources. Actor setup and record selection added 16 routines, 93 spans and 2648 bytes.
 
-Strict mapped game code is 1027034 / 1603300 bytes (64.06%). Cataloged-body overlap is 823830 / 1355508 (60.78%). Unique catalog overlap is 198808 / 328340 (60.55%). Unique source length is 282780 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 1029682 / 1603300 bytes (64.22%). Cataloged-body overlap is 826478 / 1355508 (60.97%). Unique catalog overlap is 199710 / 328340 (60.82%). Unique source length is 283682 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 8461 entries and 15708 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 8368 entries and 15801 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
-The pilot and static ISO gates passed. All six gates and 248 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 07034e2e1282dd180a0c502f2556e1b5c9bb822b1d0ac45e7d6389495a0032ad. Doctor reports missing pinned Git Perl and a Python version warning.
+The pilot and static ISO gates passed. All six gates and 248 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 50242b7dbe5e38177dbc3f6bcefca1d98017f5910f56bdc3f6c023b201531f4a. Doctor reports missing pinned Git Perl and a Python version warning.
 
 ## Track F storage and dispatch
 
@@ -36,4 +36,4 @@ Both boot replays had zero drops. See `build/runtime/subcpu-trace/run-h_12_lsy/v
 
 ## Next priorities
 
-Review the remaining script table slots and actor callbacks. Keep the battle continuation and selector holds until every edge is proved.
+Review newly mapped actor and scene callers. Keep the battle continuation and selector holds until every edge is proved.

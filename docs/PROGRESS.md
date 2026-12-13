@@ -1,3 +1,3 @@
-State: 14260 matched spans / 1028748 bytes. 88 Track C2 callbacks remain queued.
-Evidence: Scene transitions and dialogue tasks added 16 routines, 16 spans and 726 bytes. The static ISO matches.
-Next: Review the remaining script table slots and actor callbacks. Keep the battle continuation and selector holds until every edge is proved.
+State: 14353 matched spans / 1031396 bytes. 88 Track C2 callbacks remain queued.
+Evidence: Actor setup and record selection added 16 routines, 93 spans and 2648 bytes. The static ISO matches.
+Next: Review newly mapped actor and scene callers. Keep the battle continuation and selector holds until every edge is proved.
