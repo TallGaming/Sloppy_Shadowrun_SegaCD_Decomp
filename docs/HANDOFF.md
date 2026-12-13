@@ -1,12 +1,12 @@
 # Handoff - 2026-12-13
 
-The pilot and 14810 assembly units cover 14811 spans and 1075338 bytes from 2541 sources. Track D verified 32 option selectors. Track C2 added seven grid callbacks. The replay added 24 scheduler targets. No assembly was enrolled.
+The pilot and 14858 assembly units cover 14859 spans and 1078630 bytes from 2555 sources. Actor grid and option panels added 14 routines, 48 spans and 3292 bytes.
 
-Strict mapped game code is 1073624 / 1603324 bytes (66.96%). Cataloged-body overlap is 868706 / 1355508 (64.09%). Unique catalog overlap is 227702 / 328340 (69.35%). Unique source length is 313392 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 1076916 / 1603348 bytes (67.17%). Cataloged-body overlap is 870938 / 1355508 (64.25%). Unique catalog overlap is 228078 / 328340 (69.46%). Unique source length is 314088 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 7918 entries and 16259 closed identities, with no active claims. It includes 95 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 7870 entries and 16307 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
-The pilot and static ISO gates passed. All six gates and 256 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 d6d5502714c21c6f258e699c575a011aa77b90b35064bed84d46ff19b277783a. Doctor reports missing pinned Git Perl and a Python version warning.
+The pilot and static ISO gates passed. All six gates and 256 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 30c0eb21226d20c07f327bb524f6f0c0a0931be51269c8880589666e083fbb6f. Doctor reports missing pinned Git Perl and a Python version warning.
 
 ## Track F storage and dispatch
 
@@ -39,6 +39,8 @@ Both boot replays had zero drops. See `build/runtime/subcpu-trace/run-h_12_lsy/v
 The validated boot run reached frame 164599 with 1841376 events and zero drops. See `build/runtime/subcpu-trace/run-mt_ne21r/validated-boot-receipt.json` and `guided-inputs.json` in the same directory. The capture proves only the COM_11.P and BTL_11.D pair. The 24 new scheduler destinations after frame 143320 were already mapped. The scheduler evidence now has 69 distinct targets. There were 35 more visits to +0x401E. No new script opcode, +0x8A78 selector, +0x8AD2 call or +0x9FBA visit appeared.
 
 Checkpoint exploration reached dialogue at frame 158800. The clean boot run still executed the COM_11 script dispatcher at frame 164599. Do not use the checkpoint to infer boot victory. Preserve the six movement resumes until the saved return address at record offset +0x38 is proved across yields.
+
+Both COM_68 lists end with a sentinel, a count store and RTS. The exclusive ends are +0x7652 and +0x76FA. The 32 selectors preserve 96 bytes each. Seven grid callbacks enter a declared alternate input handler.
 
 ## Next priorities
 
