@@ -8,11 +8,11 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-The pilot and 14373 assembly units cover 14374 spans and 1032492 bytes from 2395 sources. Grid actors and record status added 20 routines, 21 spans and 1096 bytes.
+The pilot and 14391 assembly units cover 14392 spans and 1033114 bytes from 2413 sources. Scene actor frames and record status added 18 routines, 18 spans and 622 bytes.
 
-Strict mapped game code is 1030778 / 1603300 bytes (64.29%). Cataloged-body overlap is 827574 / 1355508 (61.05%). Unique catalog overlap is 200790 / 328340 (61.15%). Unique source length is 284762 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 1031400 / 1603300 bytes (64.33%). Cataloged-body overlap is 828196 / 1355508 (61.10%). Unique catalog overlap is 201412 / 328340 (61.34%). Unique source length is 285384 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 8347 entries and 15822 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 8329 entries and 15840 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
 The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BTL header copy with zero dropped events. Track E records 10 conditional cross-file edges and 1600 bytes of vector CFGs. See [handoff](docs/HANDOFF.md) for the receipt and limits.
 
@@ -20,6 +20,24 @@ The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BT
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_68.P +0x717C | 16 | [com_68_draw_leading_record_status_717c](src/units/com_68_draw_leading_record_status_717c.asm) |
+| main 68000 | SRUN_M.PRG +0x1C24 | 58 | [srun_m_prepare_dialogue_resource_slots_1c24](src/units/srun_m_prepare_dialogue_resource_slots_1c24.asm) |
+| main 68000 | COM_22.P +0xA602 | 40 | [com_22_start_scanning_actor_a602](src/units/com_22_start_scanning_actor_a602.asm) |
+| main 68000 | COM_70.P +0xA53E | 40 | [com_70_start_scanning_actor_a53e](src/units/com_70_start_scanning_actor_a53e.asm) |
+| main 68000 | COM_61.P +0xA55A | 44 | [com_61_start_signal_actor_a55a](src/units/com_61_start_signal_actor_a55a.asm) |
+| main 68000 | COM_30.P +0xA586 | 34 | [com_30_start_display_state_actor_a586](src/units/com_30_start_display_state_actor_a586.asm) |
+| main 68000 | COM_30.P +0xA53E | 34 | [com_30_start_frame_zero_actor_a53e](src/units/com_30_start_frame_zero_actor_a53e.asm) |
+| main 68000 | COM_35.P +0xA522 | 34 | [com_35_start_frame_zero_actor_a522](src/units/com_35_start_frame_zero_actor_a522.asm) |
+| main 68000 | COM_40.P +0xA528 | 34 | [com_40_start_frame_zero_actor_a528](src/units/com_40_start_frame_zero_actor_a528.asm) |
+| main 68000 | COM_30.P +0xA516 | 32 | [com_30_start_frame_four_actor_a516](src/units/com_30_start_frame_four_actor_a516.asm) |
+| main 68000 | COM_32.P +0xA4F0 | 32 | [com_32_start_frame_four_actor_a4f0](src/units/com_32_start_frame_four_actor_a4f0.asm) |
+| main 68000 | COM_33.P +0xA53E | 32 | [com_33_start_frame_four_actor_a53e](src/units/com_33_start_frame_four_actor_a53e.asm) |
+| main 68000 | COM_35.P +0xA500 | 32 | [com_35_start_frame_four_actor_a500](src/units/com_35_start_frame_four_actor_a500.asm) |
+| main 68000 | COM_40.P +0xA506 | 32 | [com_40_start_frame_four_actor_a506](src/units/com_40_start_frame_four_actor_a506.asm) |
+| main 68000 | COM_41.P +0xA4DE | 32 | [com_41_start_frame_four_actor_a4de](src/units/com_41_start_frame_four_actor_a4de.asm) |
+| main 68000 | COM_61.P +0xA538 | 32 | [com_61_start_frame_four_actor_a538](src/units/com_61_start_frame_four_actor_a538.asm) |
+| main 68000 | COM_67.P +0xA4E8 | 32 | [com_67_start_frame_four_actor_a4e8](src/units/com_67_start_frame_four_actor_a4e8.asm) |
+| main 68000 | COM_70.P +0xA51E | 32 | [com_70_start_frame_four_actor_a51e](src/units/com_70_start_frame_four_actor_a51e.asm) |
 | main 68000 | COM_23.P +0x76A6 | 16 | [draw_leading_record_status_com23_76a6](src/shared/draw_leading_record_status_com23_76a6.s) |
 | main 68000 | COM_24.P +0x76A6 | 16 | [draw_leading_record_status_com23_76a6](src/shared/draw_leading_record_status_com23_76a6.s) |
 | main 68000 | COM_20.P +0xA630 | 56 | [com_20_start_template_actor_a630](src/units/com_20_start_template_actor_a630.asm) |

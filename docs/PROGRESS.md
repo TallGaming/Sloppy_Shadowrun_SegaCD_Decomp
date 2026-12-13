@@ -1,3 +1,3 @@
-State: 14374 matched spans / 1032492 bytes. 88 Track C2 callbacks remain queued.
-Evidence: Grid actors and record status added 20 routines, 21 spans and 1096 bytes. The static ISO matches.
-Next: Review newly mapped actor and scene callers. Keep the battle continuation and selector holds until every edge is proved.
+State: 14392 matched spans / 1033114 bytes. 88 Track C2 callbacks remain queued.
+Evidence: Scene actor frames and record status added 18 routines, 18 spans and 622 bytes. The static ISO matches.
+Next: Check additional battle turns and overlay loads. Keep unverified actor continuations on hold. Keep the battle continuation and selector holds until every edge is proved.
