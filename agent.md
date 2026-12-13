@@ -8,11 +8,11 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-The pilot and 14243 assembly units cover 14244 spans and 1028022 bytes from 2343 sources. Indexed scene records and script tasks added 16 routines, 34 spans and 2428 bytes.
+The pilot and 14259 assembly units cover 14260 spans and 1028748 bytes from 2359 sources. Scene transitions and dialogue tasks added 16 routines, 16 spans and 726 bytes.
 
-Strict mapped game code is 1026308 / 1603300 bytes (64.01%). Cataloged-body overlap is 823104 / 1355508 (60.72%). Unique catalog overlap is 198082 / 328340 (60.33%). Unique source length is 282054 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 1027034 / 1603300 bytes (64.06%). Cataloged-body overlap is 823830 / 1355508 (60.78%). Unique catalog overlap is 198808 / 328340 (60.55%). Unique source length is 282780 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 8477 entries and 15692 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 8461 entries and 15708 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
 The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BTL header copy with zero dropped events. Track E records 10 conditional cross-file edges and 1600 bytes of vector CFGs. See [handoff](docs/HANDOFF.md) for the receipt and limits.
 
@@ -20,6 +20,22 @@ The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BT
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_68.P +0x21AC | 30 | [com_68_set_grid_stream_bases_21ac](src/units/com_68_set_grid_stream_bases_21ac.asm) |
+| main 68000 | COM_50.P +0x189E | 40 | [com_50_start_idle_input_wait_189e](src/units/com_50_start_idle_input_wait_189e.asm) |
+| main 68000 | COM_50.P +0x229E | 50 | [com_50_enter_scene_mode_two_229e](src/units/com_50_enter_scene_mode_two_229e.asm) |
+| main 68000 | COM_50.P +0x22F0 | 34 | [com_50_resume_scene_mode_two_22f0](src/units/com_50_resume_scene_mode_two_22f0.asm) |
+| main 68000 | SRUN_A.P +0x1C32 | 40 | [srun_a_start_idle_input_wait_1c32](src/units/srun_a_start_idle_input_wait_1c32.asm) |
+| main 68000 | SRUN_A.P +0x2632 | 50 | [srun_a_enter_scene_mode_two_2632](src/units/srun_a_enter_scene_mode_two_2632.asm) |
+| main 68000 | SRUN_A.P +0x2684 | 34 | [srun_a_resume_scene_mode_two_2684](src/units/srun_a_resume_scene_mode_two_2684.asm) |
+| main 68000 | SRUN_M.PRG +0x1FA0 | 40 | [srun_m_start_idle_input_wait_1fa0](src/units/srun_m_start_idle_input_wait_1fa0.asm) |
+| main 68000 | SRUN_M.PRG +0x29A0 | 50 | [srun_m_enter_scene_mode_two_29a0](src/units/srun_m_enter_scene_mode_two_29a0.asm) |
+| main 68000 | SRUN_M.PRG +0x29F2 | 34 | [srun_m_resume_scene_mode_two_29f2](src/units/srun_m_resume_scene_mode_two_29f2.asm) |
+| main 68000 | COM_68.P +0x2322 | 60 | [com_68_enter_scene_mode_two_2322](src/units/com_68_enter_scene_mode_two_2322.asm) |
+| main 68000 | COM_68.P +0x235E | 48 | [com_68_resume_scene_mode_two_235e](src/units/com_68_resume_scene_mode_two_235e.asm) |
+| main 68000 | SRUN_X.P +0x1CEC | 60 | [srun_x_enter_scene_mode_two_1cec](src/units/srun_x_enter_scene_mode_two_1cec.asm) |
+| main 68000 | SRUN_X.P +0x227E | 48 | [srun_x_resume_scene_mode_two_227e](src/units/srun_x_resume_scene_mode_two_227e.asm) |
+| main 68000 | SRUN_A.P +0x0D30 | 50 | [srun_a_start_dialogue_prompt_0d30](src/units/srun_a_start_dialogue_prompt_0d30.asm) |
+| main 68000 | SRUN_A.P +0x0DE0 | 58 | [srun_a_prepare_dialogue_resource_slots_0de0](src/units/srun_a_prepare_dialogue_resource_slots_0de0.asm) |
 | main 68000 | COM_42.P +0x823C | 118 | [start_primary_descriptor_record_com42](src/shared/start_primary_descriptor_record_com42.s) |
 | main 68000 | COM_43.P +0x823C | 118 | [start_primary_descriptor_record_com42](src/shared/start_primary_descriptor_record_com42.s) |
 | main 68000 | COM_44.P +0x823C | 118 | [start_primary_descriptor_record_com42](src/shared/start_primary_descriptor_record_com42.s) |
