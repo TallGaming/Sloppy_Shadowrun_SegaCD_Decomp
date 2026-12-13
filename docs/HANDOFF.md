@@ -1,12 +1,12 @@
 # Handoff - 2026-12-13
 
-The pilot and 12727 assembly units cover 12728 spans and 974652 bytes from 2099 sources. Scene actor setup added 19 routines, 23 spans and 4186 bytes.
+The pilot and 12861 assembly units cover 12862 spans and 985378 bytes from 2114 sources. Actor setup and grid records added 16 routines, 134 spans and 10726 bytes.
 
-Strict mapped game code is 972938 / 1603300 bytes (60.68%). Cataloged-body overlap is 769734 / 1355508 (56.79%). Unique catalog overlap is 184176 / 328340 (56.09%). Unique source length is 268214 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 983664 / 1603300 bytes (61.35%). Cataloged-body overlap is 780460 / 1355508 (57.58%). Unique catalog overlap is 186288 / 328340 (56.74%). Unique source length is 270326 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 9993 entries and 14176 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 9859 entries and 14310 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
-The pilot and static ISO gates passed. All six gates and 248 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 5da046a1229e9e74611bb0e89b4ec4e78e90082cb00c4a9abd4744952af18f55. Doctor reports missing pinned Git Perl and a Python version warning.
+The pilot and static ISO gates passed. All six gates and 248 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 4b1bdf0f1a752bca74a021e234be6fe9fba12a930496676a9b4d685c68ad1a97. Doctor reports missing pinned Git Perl and a Python version warning.
 
 ## Track F storage and dispatch
 
@@ -36,4 +36,4 @@ Both boot replays had zero drops. See `build/runtime/subcpu-trace/run-h_12_lsy/v
 
 ## Next priorities
 
-Finish the remaining actor setup variants and audit the mapped record and grid helpers. Preserve the unsupported actor callback.
+Check the 18 mapped grid registrars against their indexed consumers. Preserve the separate movement callback until the saved continuation has an independent root.
