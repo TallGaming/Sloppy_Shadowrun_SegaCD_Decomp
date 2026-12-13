@@ -8,11 +8,11 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-The pilot and 14727 assembly units cover 14728 spans and 1062848 bytes from 2466 sources. Actor action calculations in the remaining overlays added 14 routines, 16 spans and 6880 bytes.
+The pilot and 14743 assembly units cover 14744 spans and 1065792 bytes from 2480 sources. Opposing record calculations in the first overlay group added 14 routines, 16 spans and 2944 bytes.
 
-Strict mapped game code is 1061134 / 1603324 bytes (66.18%). Cataloged-body overlap is 856216 / 1355508 (63.17%). Unique catalog overlap is 216756 / 328340 (66.02%). Unique source length is 302446 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 1064078 / 1603324 bytes (66.37%). Cataloged-body overlap is 859160 / 1355508 (63.38%). Unique catalog overlap is 219332 / 328340 (66.80%). Unique source length is 305022 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 7994 entries and 16176 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 7978 entries and 16192 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
 The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BTL header copy with zero dropped events. Track E records 10 conditional cross-file edges and 1600 bytes of vector CFGs. See [handoff](docs/HANDOFF.md) for the receipt and limits.
 
@@ -14747,6 +14747,22 @@ The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BT
 | main 68000 | COM_70.P +0x58F0 | 430 | [com_70_compute_actor_action_value_58f0](src/units/com_70_compute_actor_action_value_58f0.asm) |
 | main 68000 | COM_71.P +0x58F0 | 430 | [com_71_compute_actor_action_value_58f0](src/units/com_71_compute_actor_action_value_58f0.asm) |
 | main 68000 | COM_73.P +0x58F0 | 430 | [com_73_compute_actor_action_value_58f0](src/units/com_73_compute_actor_action_value_58f0.asm) |
+| main 68000 | COM_10.P +0x59BE | 184 | [com_10_compute_opposed_record_value_59be](src/units/com_10_compute_opposed_record_value_59be.asm) |
+| main 68000 | COM_11.P +0x59BE | 184 | [com_11_compute_opposed_record_value_59be](src/units/com_11_compute_opposed_record_value_59be.asm) |
+| main 68000 | COM_12.P +0x59BE | 184 | [compute_opposed_record_value_com_12](src/shared/compute_opposed_record_value_com_12.s) |
+| main 68000 | COM_13.P +0x59BE | 184 | [compute_opposed_record_value_com_12](src/shared/compute_opposed_record_value_com_12.s) |
+| main 68000 | COM_14.P +0x59BE | 184 | [com_14_compute_opposed_record_value_59be](src/units/com_14_compute_opposed_record_value_59be.asm) |
+| main 68000 | COM_20.P +0x59BE | 184 | [com_20_compute_opposed_record_value_59be](src/units/com_20_compute_opposed_record_value_59be.asm) |
+| main 68000 | COM_21.P +0x59BE | 184 | [com_21_compute_opposed_record_value_59be](src/units/com_21_compute_opposed_record_value_59be.asm) |
+| main 68000 | COM_22.P +0x59BE | 184 | [com_22_compute_opposed_record_value_59be](src/units/com_22_compute_opposed_record_value_59be.asm) |
+| main 68000 | COM_30.P +0x59BE | 184 | [compute_opposed_record_value_com_30](src/shared/compute_opposed_record_value_com_30.s) |
+| main 68000 | COM_72.P +0x59BE | 184 | [compute_opposed_record_value_com_30](src/shared/compute_opposed_record_value_com_30.s) |
+| main 68000 | COM_31.P +0x59BE | 184 | [com_31_compute_opposed_record_value_59be](src/units/com_31_compute_opposed_record_value_59be.asm) |
+| main 68000 | COM_32.P +0x59BE | 184 | [com_32_compute_opposed_record_value_59be](src/units/com_32_compute_opposed_record_value_59be.asm) |
+| main 68000 | COM_33.P +0x59BE | 184 | [com_33_compute_opposed_record_value_59be](src/units/com_33_compute_opposed_record_value_59be.asm) |
+| main 68000 | COM_34.P +0x59BE | 184 | [com_34_compute_opposed_record_value_59be](src/units/com_34_compute_opposed_record_value_59be.asm) |
+| main 68000 | COM_35.P +0x59BE | 184 | [com_35_compute_opposed_record_value_59be](src/units/com_35_compute_opposed_record_value_59be.asm) |
+| main 68000 | COM_40.P +0x59BE | 184 | [com_40_compute_opposed_record_value_59be](src/units/com_40_compute_opposed_record_value_59be.asm) |
 
 `SRUN_S.PRG` is the Sub-CPU 68000 program at Sub Program-RAM base `$010000` (headerless PRG), not `$000000`: a bounded GX trace observed the exact 16 KiB image at `$010000` after the core's 16-bit word swap and entered there at frame 892. The image accesses Sub-CPU gate-array registers `$FF8000-$FF81FF` and Program-RAM routines `$5F10/$5F22/$5F3A`, and has no main-CPU relocation header. The other enrolled modules are main 68000 at `$00FF0000`; they access `$A1200E` and carry the copy header. The same trace reached `$010314` at frame 1091 and `$0112D2` at frame 18895; the `$0113A6` cold-path tile expander was not reached and remains runtime-unobserved. Low-base `$000314`/`$0013A6` hits are bootstrap code, not SRUN_S.
 

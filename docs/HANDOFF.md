@@ -1,12 +1,12 @@
 # Handoff - 2026-12-13
 
-The pilot and 14727 assembly units cover 14728 spans and 1062848 bytes from 2466 sources. Actor action calculations in the remaining overlays added 14 routines, 16 spans and 6880 bytes.
+The pilot and 14743 assembly units cover 14744 spans and 1065792 bytes from 2480 sources. Opposing record calculations in the first overlay group added 14 routines, 16 spans and 2944 bytes.
 
-Strict mapped game code is 1061134 / 1603324 bytes (66.18%). Cataloged-body overlap is 856216 / 1355508 (63.17%). Unique catalog overlap is 216756 / 328340 (66.02%). Unique source length is 302446 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 1064078 / 1603324 bytes (66.37%). Cataloged-body overlap is 859160 / 1355508 (63.38%). Unique catalog overlap is 219332 / 328340 (66.80%). Unique source length is 305022 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 7994 entries and 16176 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 7978 entries and 16192 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
-The pilot and static ISO gates passed. All six gates and 252 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 cd9b61402a86c8e97f3b579917f2a36f0c86b90069c2648558715ea61d55b96e. Doctor reports missing pinned Git Perl and a Python version warning.
+The pilot and static ISO gates passed. All six gates and 252 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 8deca1311c10497b3d960488992092f4d89c67032bc2bed5fadcb1a3c16e0b84. Doctor reports missing pinned Git Perl and a Python version warning.
 
 ## Track F storage and dispatch
 
@@ -42,4 +42,4 @@ The replay confirmed the scheduler call to +0x401E and 44 new resume PCs after f
 
 ## Next priorities
 
-Verify the opposing record calculations at +0x59BE and the shifted entries.
+Verify the remaining opposing record calculations and the shifted COM_68 field reader.
