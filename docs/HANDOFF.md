@@ -1,12 +1,12 @@
 # Handoff - 2026-12-12
 
-The pilot and 11653 assembly units cover 11654 spans and 944602 bytes from 1970 sources. Script conditions and viewport setup added 15 routines, 487 spans and 15722 bytes.
+The pilot and 12064 assembly units cover 12065 spans and 953252 bytes from 1988 sources. Scene grids and script fields added 18 routines, 411 spans and 8650 bytes.
 
-Strict mapped game code is 942888 / 1603300 bytes (58.81%). Cataloged-body overlap is 739684 / 1355508 (54.57%). Unique catalog overlap is 174126 / 328340 (53.03%). Unique source length is 258156 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 951538 / 1603300 bytes (59.35%). Cataloged-body overlap is 748334 / 1355508 (55.21%). Unique catalog overlap is 175356 / 328340 (53.41%). Unique source length is 259386 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 11069 entries and 13102 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 10658 entries and 13513 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
-The pilot and static ISO gates passed. All six gates and 248 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 19373a670df7f501beb695d78354865450cba0929ea023b807fcab0a0a5e9ed7. Doctor reports missing pinned Git Perl and a Python version warning.
+The pilot and static ISO gates passed. All six gates and 248 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 5316559e8a99ec0ccc978795a3d379d3089a7d71827807f20113c365c29f751d. Doctor reports missing pinned Git Perl and a Python version warning.
 
 ## Track F storage and dispatch
 
@@ -36,4 +36,4 @@ Both boot replays had zero drops. See `build/runtime/subcpu-trace/run-h_12_lsy/v
 
 ## Next priorities
 
-Continue the scene selection, group state and grid command audit. Verify per-image roots and retain the unresolved battle holds.
+Review scene-row commands and the remaining mapped actor registration and flag variants. Preserve unproved record resumes.

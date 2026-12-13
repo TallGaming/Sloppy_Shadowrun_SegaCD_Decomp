@@ -1,3 +1,3 @@
-State: 11654 matched spans / 944602 bytes. 88 Track C2 callbacks remain queued.
-Evidence: Script conditions and viewport setup added 15 routines, 487 spans and 15722 bytes. The static ISO matches.
-Next: Continue the scene selection, group state and grid command audit. Verify per-image roots and retain the unresolved battle holds.
+State: 12065 matched spans / 953252 bytes. 88 Track C2 callbacks remain queued.
+Evidence: Scene grids and script fields added 18 routines, 411 spans and 8650 bytes. The static ISO matches.
+Next: Review scene-row commands and the remaining mapped actor registration and flag variants. Preserve unproved record resumes.
