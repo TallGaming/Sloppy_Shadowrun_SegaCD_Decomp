@@ -1,12 +1,12 @@
 # Handoff - 2026-12-13
 
-The pilot and 14711 assembly units cover 14712 spans and 1055968 bytes from 2452 sources. Actor action calculations in the first overlay group added 14 routines, 16 spans and 6880 bytes.
+The pilot and 14727 assembly units cover 14728 spans and 1062848 bytes from 2466 sources. Actor action calculations in the remaining overlays added 14 routines, 16 spans and 6880 bytes.
 
-Strict mapped game code is 1054254 / 1603324 bytes (65.75%). Cataloged-body overlap is 849336 / 1355508 (62.66%). Unique catalog overlap is 210736 / 328340 (64.18%). Unique source length is 296426 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 1061134 / 1603324 bytes (66.18%). Cataloged-body overlap is 856216 / 1355508 (63.17%). Unique catalog overlap is 216756 / 328340 (66.02%). Unique source length is 302446 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 8010 entries and 16160 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 7994 entries and 16176 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
-The pilot and static ISO gates passed. All six gates and 252 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 45ab9c246f12a2dc08a2387479f902a509bd4d7ec5099cab5f327f35e4dda450. Doctor reports missing pinned Git Perl and a Python version warning.
+The pilot and static ISO gates passed. All six gates and 252 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 cd9b61402a86c8e97f3b579917f2a36f0c86b90069c2648558715ea61d55b96e. Doctor reports missing pinned Git Perl and a Python version warning.
 
 ## Track F storage and dispatch
 
@@ -42,4 +42,4 @@ The replay confirmed the scheduler call to +0x401E and 44 new resume PCs after f
 
 ## Next priorities
 
-Verify the remaining actor action calculations and the COM_68 category fallback.
+Verify the opposing record calculations at +0x59BE and the shifted entries.
