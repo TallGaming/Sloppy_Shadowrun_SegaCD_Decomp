@@ -8,11 +8,11 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-The pilot and 12861 assembly units cover 12862 spans and 985378 bytes from 2114 sources. Actor setup and grid records added 16 routines, 134 spans and 10726 bytes.
+The pilot and 12988 assembly units cover 12989 spans and 988448 bytes from 2133 sources. Grid actor registration and scene commands added 20 routines, 127 spans and 3070 bytes.
 
-Strict mapped game code is 983664 / 1603300 bytes (61.35%). Cataloged-body overlap is 780460 / 1355508 (57.58%). Unique catalog overlap is 186288 / 328340 (56.74%). Unique source length is 270326 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 986734 / 1603300 bytes (61.54%). Cataloged-body overlap is 783530 / 1355508 (57.80%). Unique catalog overlap is 186736 / 328340 (56.87%). Unique source length is 270708 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 9859 entries and 14310 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 9732 entries and 14437 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
 The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BTL header copy with zero dropped events. Track E records 10 conditional cross-file edges and 1600 bytes of vector CFGs. See [handoff](docs/HANDOFF.md) for the receipt and limits.
 
@@ -20,6 +20,133 @@ The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BT
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_20.P +0x8A8C | 66 | [start_grid_actor_com11](src/shared/start_grid_actor_com11.s) |
+| main 68000 | COM_35.P +0x8A8C | 66 | [start_grid_actor_com11](src/shared/start_grid_actor_com11.s) |
+| main 68000 | COM_22.P +0x8A8C | 66 | [start_grid_actor_com11](src/shared/start_grid_actor_com11.s) |
+| main 68000 | COM_34.P +0x8A8C | 66 | [start_grid_actor_com11](src/shared/start_grid_actor_com11.s) |
+| main 68000 | COM_30.P +0x8A8C | 66 | [start_grid_actor_com11](src/shared/start_grid_actor_com11.s) |
+| main 68000 | COM_31.P +0x8A8C | 66 | [start_grid_actor_com11](src/shared/start_grid_actor_com11.s) |
+| main 68000 | COM_32.P +0x8A8C | 66 | [start_grid_actor_com11](src/shared/start_grid_actor_com11.s) |
+| main 68000 | COM_33.P +0x8A8C | 66 | [start_grid_actor_com11](src/shared/start_grid_actor_com11.s) |
+| main 68000 | COM_40.P +0x8A8C | 66 | [start_grid_actor_com11](src/shared/start_grid_actor_com11.s) |
+| main 68000 | COM_41.P +0x8A8C | 66 | [start_grid_actor_com11](src/shared/start_grid_actor_com11.s) |
+| main 68000 | COM_61.P +0x8A8C | 66 | [start_grid_actor_com11](src/shared/start_grid_actor_com11.s) |
+| main 68000 | COM_70.P +0x8A8C | 66 | [start_grid_actor_com11](src/shared/start_grid_actor_com11.s) |
+| main 68000 | COM_72.P +0x8A8C | 66 | [start_grid_actor_com11](src/shared/start_grid_actor_com11.s) |
+| main 68000 | COM_73.P +0x8A8C | 66 | [start_grid_actor_com11](src/shared/start_grid_actor_com11.s) |
+| main 68000 | COM_51.P +0x8A8C | 66 | [start_grid_actor_com11](src/shared/start_grid_actor_com11.s) |
+| main 68000 | COM_65.P +0x8A8C | 66 | [start_grid_actor_com11](src/shared/start_grid_actor_com11.s) |
+| main 68000 | COM_66.P +0x8A8C | 66 | [start_grid_actor_com11](src/shared/start_grid_actor_com11.s) |
+| main 68000 | COM_67.P +0x8A8C | 66 | [start_grid_actor_com11](src/shared/start_grid_actor_com11.s) |
+| main 68000 | COM_42.P +0x2600 | 18 | [scene_operand_merge_byte_com42](src/shared/scene_operand_merge_byte_com42.s) |
+| main 68000 | COM_43.P +0x2600 | 18 | [scene_operand_merge_byte_com42](src/shared/scene_operand_merge_byte_com42.s) |
+| main 68000 | COM_44.P +0x2600 | 18 | [scene_operand_merge_byte_com42](src/shared/scene_operand_merge_byte_com42.s) |
+| main 68000 | COM_53.P +0x2600 | 18 | [scene_operand_merge_byte_com42](src/shared/scene_operand_merge_byte_com42.s) |
+| main 68000 | COM_54.P +0x2600 | 18 | [scene_operand_merge_byte_com42](src/shared/scene_operand_merge_byte_com42.s) |
+| main 68000 | COM_74.P +0x2600 | 18 | [scene_operand_merge_byte_com42](src/shared/scene_operand_merge_byte_com42.s) |
+| main 68000 | COM_42.P +0x2612 | 18 | [scene_operand_mask_byte_com42](src/shared/scene_operand_mask_byte_com42.s) |
+| main 68000 | COM_43.P +0x2612 | 18 | [scene_operand_mask_byte_com42](src/shared/scene_operand_mask_byte_com42.s) |
+| main 68000 | COM_44.P +0x2612 | 18 | [scene_operand_mask_byte_com42](src/shared/scene_operand_mask_byte_com42.s) |
+| main 68000 | COM_53.P +0x2612 | 18 | [scene_operand_mask_byte_com42](src/shared/scene_operand_mask_byte_com42.s) |
+| main 68000 | COM_54.P +0x2612 | 18 | [scene_operand_mask_byte_com42](src/shared/scene_operand_mask_byte_com42.s) |
+| main 68000 | COM_74.P +0x2612 | 18 | [scene_operand_mask_byte_com42](src/shared/scene_operand_mask_byte_com42.s) |
+| main 68000 | COM_42.P +0x27F8 | 18 | [scene_operand_merge_word_com42](src/shared/scene_operand_merge_word_com42.s) |
+| main 68000 | COM_43.P +0x27F8 | 18 | [scene_operand_merge_word_com42](src/shared/scene_operand_merge_word_com42.s) |
+| main 68000 | COM_44.P +0x27F8 | 18 | [scene_operand_merge_word_com42](src/shared/scene_operand_merge_word_com42.s) |
+| main 68000 | COM_53.P +0x27F8 | 18 | [scene_operand_merge_word_com42](src/shared/scene_operand_merge_word_com42.s) |
+| main 68000 | COM_54.P +0x27F8 | 18 | [scene_operand_merge_word_com42](src/shared/scene_operand_merge_word_com42.s) |
+| main 68000 | COM_74.P +0x27F8 | 18 | [scene_operand_merge_word_com42](src/shared/scene_operand_merge_word_com42.s) |
+| main 68000 | COM_42.P +0x280A | 18 | [scene_operand_mask_word_com42](src/shared/scene_operand_mask_word_com42.s) |
+| main 68000 | COM_43.P +0x280A | 18 | [scene_operand_mask_word_com42](src/shared/scene_operand_mask_word_com42.s) |
+| main 68000 | COM_44.P +0x280A | 18 | [scene_operand_mask_word_com42](src/shared/scene_operand_mask_word_com42.s) |
+| main 68000 | COM_53.P +0x280A | 18 | [scene_operand_mask_word_com42](src/shared/scene_operand_mask_word_com42.s) |
+| main 68000 | COM_54.P +0x280A | 18 | [scene_operand_mask_word_com42](src/shared/scene_operand_mask_word_com42.s) |
+| main 68000 | COM_74.P +0x280A | 18 | [scene_operand_mask_word_com42](src/shared/scene_operand_mask_word_com42.s) |
+| main 68000 | COM_42.P +0x23D4 | 18 | [scene_operand_add_byte_com42](src/shared/scene_operand_add_byte_com42.s) |
+| main 68000 | COM_43.P +0x23D4 | 18 | [scene_operand_add_byte_com42](src/shared/scene_operand_add_byte_com42.s) |
+| main 68000 | COM_44.P +0x23D4 | 18 | [scene_operand_add_byte_com42](src/shared/scene_operand_add_byte_com42.s) |
+| main 68000 | COM_53.P +0x23D4 | 18 | [scene_operand_add_byte_com42](src/shared/scene_operand_add_byte_com42.s) |
+| main 68000 | COM_54.P +0x23D4 | 18 | [scene_operand_add_byte_com42](src/shared/scene_operand_add_byte_com42.s) |
+| main 68000 | COM_74.P +0x23D4 | 18 | [scene_operand_add_byte_com42](src/shared/scene_operand_add_byte_com42.s) |
+| main 68000 | COM_42.P +0x23E6 | 18 | [scene_operand_subtract_byte_com42](src/shared/scene_operand_subtract_byte_com42.s) |
+| main 68000 | COM_43.P +0x23E6 | 18 | [scene_operand_subtract_byte_com42](src/shared/scene_operand_subtract_byte_com42.s) |
+| main 68000 | COM_44.P +0x23E6 | 18 | [scene_operand_subtract_byte_com42](src/shared/scene_operand_subtract_byte_com42.s) |
+| main 68000 | COM_53.P +0x23E6 | 18 | [scene_operand_subtract_byte_com42](src/shared/scene_operand_subtract_byte_com42.s) |
+| main 68000 | COM_54.P +0x23E6 | 18 | [scene_operand_subtract_byte_com42](src/shared/scene_operand_subtract_byte_com42.s) |
+| main 68000 | COM_74.P +0x23E6 | 18 | [scene_operand_subtract_byte_com42](src/shared/scene_operand_subtract_byte_com42.s) |
+| main 68000 | COM_42.P +0x1A7C | 16 | [end_scene_slice_com42](src/shared/end_scene_slice_com42.s) |
+| main 68000 | COM_43.P +0x1A7C | 16 | [end_scene_slice_com42](src/shared/end_scene_slice_com42.s) |
+| main 68000 | COM_44.P +0x1A7C | 16 | [end_scene_slice_com42](src/shared/end_scene_slice_com42.s) |
+| main 68000 | COM_53.P +0x1A7C | 16 | [end_scene_slice_com42](src/shared/end_scene_slice_com42.s) |
+| main 68000 | COM_54.P +0x1A7C | 16 | [end_scene_slice_com42](src/shared/end_scene_slice_com42.s) |
+| main 68000 | COM_74.P +0x1A7C | 16 | [end_scene_slice_com42](src/shared/end_scene_slice_com42.s) |
+| main 68000 | COM_42.P +0x2440 | 16 | [set_scene_display_bit_com42](src/shared/set_scene_display_bit_com42.s) |
+| main 68000 | COM_43.P +0x2440 | 16 | [set_scene_display_bit_com42](src/shared/set_scene_display_bit_com42.s) |
+| main 68000 | COM_44.P +0x2440 | 16 | [set_scene_display_bit_com42](src/shared/set_scene_display_bit_com42.s) |
+| main 68000 | COM_53.P +0x2440 | 16 | [set_scene_display_bit_com42](src/shared/set_scene_display_bit_com42.s) |
+| main 68000 | COM_54.P +0x2440 | 16 | [set_scene_display_bit_com42](src/shared/set_scene_display_bit_com42.s) |
+| main 68000 | COM_74.P +0x2440 | 16 | [set_scene_display_bit_com42](src/shared/set_scene_display_bit_com42.s) |
+| main 68000 | COM_42.P +0x2450 | 16 | [clear_scene_display_bit_com42](src/shared/clear_scene_display_bit_com42.s) |
+| main 68000 | COM_43.P +0x2450 | 16 | [clear_scene_display_bit_com42](src/shared/clear_scene_display_bit_com42.s) |
+| main 68000 | COM_44.P +0x2450 | 16 | [clear_scene_display_bit_com42](src/shared/clear_scene_display_bit_com42.s) |
+| main 68000 | COM_53.P +0x2450 | 16 | [clear_scene_display_bit_com42](src/shared/clear_scene_display_bit_com42.s) |
+| main 68000 | COM_54.P +0x2450 | 16 | [clear_scene_display_bit_com42](src/shared/clear_scene_display_bit_com42.s) |
+| main 68000 | COM_74.P +0x2450 | 16 | [clear_scene_display_bit_com42](src/shared/clear_scene_display_bit_com42.s) |
+| main 68000 | COM_42.P +0x21D6 | 16 | [set_scene_bit_b264_com42](src/shared/set_scene_bit_b264_com42.s) |
+| main 68000 | COM_43.P +0x21D6 | 16 | [set_scene_bit_b264_com42](src/shared/set_scene_bit_b264_com42.s) |
+| main 68000 | COM_44.P +0x21D6 | 16 | [set_scene_bit_b264_com42](src/shared/set_scene_bit_b264_com42.s) |
+| main 68000 | COM_53.P +0x21D6 | 16 | [set_scene_bit_b264_com42](src/shared/set_scene_bit_b264_com42.s) |
+| main 68000 | COM_54.P +0x21D6 | 16 | [set_scene_bit_b264_com42](src/shared/set_scene_bit_b264_com42.s) |
+| main 68000 | COM_74.P +0x21D6 | 16 | [set_scene_bit_b264_com42](src/shared/set_scene_bit_b264_com42.s) |
+| main 68000 | COM_42.P +0x21E6 | 16 | [clear_scene_bit_b264_com42](src/shared/clear_scene_bit_b264_com42.s) |
+| main 68000 | COM_43.P +0x21E6 | 16 | [clear_scene_bit_b264_com42](src/shared/clear_scene_bit_b264_com42.s) |
+| main 68000 | COM_44.P +0x21E6 | 16 | [clear_scene_bit_b264_com42](src/shared/clear_scene_bit_b264_com42.s) |
+| main 68000 | COM_53.P +0x21E6 | 16 | [clear_scene_bit_b264_com42](src/shared/clear_scene_bit_b264_com42.s) |
+| main 68000 | COM_54.P +0x21E6 | 16 | [clear_scene_bit_b264_com42](src/shared/clear_scene_bit_b264_com42.s) |
+| main 68000 | COM_74.P +0x21E6 | 16 | [clear_scene_bit_b264_com42](src/shared/clear_scene_bit_b264_com42.s) |
+| main 68000 | COM_42.P +0x21F6 | 16 | [set_scene_bit_b26a_com42](src/shared/set_scene_bit_b26a_com42.s) |
+| main 68000 | COM_43.P +0x21F6 | 16 | [set_scene_bit_b26a_com42](src/shared/set_scene_bit_b26a_com42.s) |
+| main 68000 | COM_44.P +0x21F6 | 16 | [set_scene_bit_b26a_com42](src/shared/set_scene_bit_b26a_com42.s) |
+| main 68000 | COM_53.P +0x21F6 | 16 | [set_scene_bit_b26a_com42](src/shared/set_scene_bit_b26a_com42.s) |
+| main 68000 | COM_54.P +0x21F6 | 16 | [set_scene_bit_b26a_com42](src/shared/set_scene_bit_b26a_com42.s) |
+| main 68000 | COM_74.P +0x21F6 | 16 | [set_scene_bit_b26a_com42](src/shared/set_scene_bit_b26a_com42.s) |
+| main 68000 | COM_42.P +0x2220 | 16 | [set_scene_bit_b268_com42](src/shared/set_scene_bit_b268_com42.s) |
+| main 68000 | COM_43.P +0x2220 | 16 | [set_scene_bit_b268_com42](src/shared/set_scene_bit_b268_com42.s) |
+| main 68000 | COM_44.P +0x2220 | 16 | [set_scene_bit_b268_com42](src/shared/set_scene_bit_b268_com42.s) |
+| main 68000 | COM_53.P +0x2220 | 16 | [set_scene_bit_b268_com42](src/shared/set_scene_bit_b268_com42.s) |
+| main 68000 | COM_54.P +0x2220 | 16 | [set_scene_bit_b268_com42](src/shared/set_scene_bit_b268_com42.s) |
+| main 68000 | COM_74.P +0x2220 | 16 | [set_scene_bit_b268_com42](src/shared/set_scene_bit_b268_com42.s) |
+| main 68000 | COM_42.P +0x2230 | 16 | [clear_scene_bit_b268_com42](src/shared/clear_scene_bit_b268_com42.s) |
+| main 68000 | COM_43.P +0x2230 | 16 | [clear_scene_bit_b268_com42](src/shared/clear_scene_bit_b268_com42.s) |
+| main 68000 | COM_44.P +0x2230 | 16 | [clear_scene_bit_b268_com42](src/shared/clear_scene_bit_b268_com42.s) |
+| main 68000 | COM_53.P +0x2230 | 16 | [clear_scene_bit_b268_com42](src/shared/clear_scene_bit_b268_com42.s) |
+| main 68000 | COM_54.P +0x2230 | 16 | [clear_scene_bit_b268_com42](src/shared/clear_scene_bit_b268_com42.s) |
+| main 68000 | COM_74.P +0x2230 | 16 | [clear_scene_bit_b268_com42](src/shared/clear_scene_bit_b268_com42.s) |
+| main 68000 | COM_42.P +0x2240 | 16 | [set_scene_bit_b26c_com42](src/shared/set_scene_bit_b26c_com42.s) |
+| main 68000 | COM_43.P +0x2240 | 16 | [set_scene_bit_b26c_com42](src/shared/set_scene_bit_b26c_com42.s) |
+| main 68000 | COM_44.P +0x2240 | 16 | [set_scene_bit_b26c_com42](src/shared/set_scene_bit_b26c_com42.s) |
+| main 68000 | COM_53.P +0x2240 | 16 | [set_scene_bit_b26c_com42](src/shared/set_scene_bit_b26c_com42.s) |
+| main 68000 | COM_54.P +0x2240 | 16 | [set_scene_bit_b26c_com42](src/shared/set_scene_bit_b26c_com42.s) |
+| main 68000 | COM_74.P +0x2240 | 16 | [set_scene_bit_b26c_com42](src/shared/set_scene_bit_b26c_com42.s) |
+| main 68000 | COM_42.P +0x2250 | 16 | [clear_scene_bit_b26c_com42](src/shared/clear_scene_bit_b26c_com42.s) |
+| main 68000 | COM_43.P +0x2250 | 16 | [clear_scene_bit_b26c_com42](src/shared/clear_scene_bit_b26c_com42.s) |
+| main 68000 | COM_44.P +0x2250 | 16 | [clear_scene_bit_b26c_com42](src/shared/clear_scene_bit_b26c_com42.s) |
+| main 68000 | COM_53.P +0x2250 | 16 | [clear_scene_bit_b26c_com42](src/shared/clear_scene_bit_b26c_com42.s) |
+| main 68000 | COM_54.P +0x2250 | 16 | [clear_scene_bit_b26c_com42](src/shared/clear_scene_bit_b26c_com42.s) |
+| main 68000 | COM_74.P +0x2250 | 16 | [clear_scene_bit_b26c_com42](src/shared/clear_scene_bit_b26c_com42.s) |
+| main 68000 | COM_42.P +0x1FBE | 16 | [clear_scene_bit_b26e_com42](src/shared/clear_scene_bit_b26e_com42.s) |
+| main 68000 | COM_43.P +0x1FBE | 16 | [clear_scene_bit_b26e_com42](src/shared/clear_scene_bit_b26e_com42.s) |
+| main 68000 | COM_44.P +0x1FBE | 16 | [clear_scene_bit_b26e_com42](src/shared/clear_scene_bit_b26e_com42.s) |
+| main 68000 | COM_53.P +0x1FBE | 16 | [clear_scene_bit_b26e_com42](src/shared/clear_scene_bit_b26e_com42.s) |
+| main 68000 | COM_54.P +0x1FBE | 16 | [clear_scene_bit_b26e_com42](src/shared/clear_scene_bit_b26e_com42.s) |
+| main 68000 | COM_74.P +0x1FBE | 16 | [clear_scene_bit_b26e_com42](src/shared/clear_scene_bit_b26e_com42.s) |
+| main 68000 | COM_42.P +0x22D2 | 16 | [publish_scene_choice_com42](src/shared/publish_scene_choice_com42.s) |
+| main 68000 | COM_43.P +0x22D2 | 16 | [publish_scene_choice_com42](src/shared/publish_scene_choice_com42.s) |
+| main 68000 | COM_44.P +0x22D2 | 16 | [publish_scene_choice_com42](src/shared/publish_scene_choice_com42.s) |
+| main 68000 | COM_53.P +0x22D2 | 16 | [publish_scene_choice_com42](src/shared/publish_scene_choice_com42.s) |
+| main 68000 | COM_54.P +0x22D2 | 16 | [publish_scene_choice_com42](src/shared/publish_scene_choice_com42.s) |
+| main 68000 | COM_74.P +0x22D2 | 16 | [publish_scene_choice_com42](src/shared/publish_scene_choice_com42.s) |
+| main 68000 | COM_68.P +0x1FEC | 82 | [com_68_jump_group_state_1fec](src/units/com_68_jump_group_state_1fec.asm) |
 | main 68000 | COM_52.P +0x8320 | 182 | [com_52_start_scene_actor_8320](src/units/com_52_start_scene_actor_8320.asm) |
 | main 68000 | COM_61.P +0x8320 | 182 | [com_61_start_scene_actor_8320](src/units/com_61_start_scene_actor_8320.asm) |
 | main 68000 | COM_65.P +0x8320 | 182 | [com_65_start_scene_actor_8320](src/units/com_65_start_scene_actor_8320.asm) |

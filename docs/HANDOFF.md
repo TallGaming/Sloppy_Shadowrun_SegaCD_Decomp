@@ -1,12 +1,12 @@
 # Handoff - 2026-12-13
 
-The pilot and 12861 assembly units cover 12862 spans and 985378 bytes from 2114 sources. Actor setup and grid records added 16 routines, 134 spans and 10726 bytes.
+The pilot and 12988 assembly units cover 12989 spans and 988448 bytes from 2133 sources. Grid actor registration and scene commands added 20 routines, 127 spans and 3070 bytes.
 
-Strict mapped game code is 983664 / 1603300 bytes (61.35%). Cataloged-body overlap is 780460 / 1355508 (57.58%). Unique catalog overlap is 186288 / 328340 (56.74%). Unique source length is 270326 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 986734 / 1603300 bytes (61.54%). Cataloged-body overlap is 783530 / 1355508 (57.80%). Unique catalog overlap is 186736 / 328340 (56.87%). Unique source length is 270708 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 9859 entries and 14310 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 9732 entries and 14437 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
-The pilot and static ISO gates passed. All six gates and 248 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 4b1bdf0f1a752bca74a021e234be6fe9fba12a930496676a9b4d685c68ad1a97. Doctor reports missing pinned Git Perl and a Python version warning.
+The pilot and static ISO gates passed. All six gates and 248 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 d5ae82b944531f7dae3865f4ba800486740622c0566b6ccb36252e6295555c7a. Doctor reports missing pinned Git Perl and a Python version warning.
 
 ## Track F storage and dispatch
 
@@ -36,4 +36,4 @@ Both boot replays had zero drops. See `build/runtime/subcpu-trace/run-h_12_lsy/v
 
 ## Next priorities
 
-Check the 18 mapped grid registrars against their indexed consumers. Preserve the separate movement callback until the saved continuation has an independent root.
+Continue with independently rooted scene and record handlers. Preserve +0x8B2E in the 29 siblings. The new registrar matches do not prove their callback invocations.
