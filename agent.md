@@ -8,11 +8,11 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-The pilot and 14037 assembly units cover 14038 spans and 1021858 bytes from 2267 sources. Script choices and resource slots added 20 routines, 37 spans and 920 bytes.
+The pilot and 14135 assembly units cover 14136 spans and 1023982 bytes from 2287 sources. Scene scripts and dialogue waits added 20 routines, 98 spans and 2124 bytes.
 
-Strict mapped game code is 1020144 / 1603300 bytes (63.63%). Cataloged-body overlap is 816940 / 1355508 (60.27%). Unique catalog overlap is 195692 / 328340 (59.60%). Unique source length is 279664 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 1022268 / 1603300 bytes (63.76%). Cataloged-body overlap is 819064 / 1355508 (60.42%). Unique catalog overlap is 196152 / 328340 (59.74%). Unique source length is 280124 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 8683 entries and 15486 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 8585 entries and 15584 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
 The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BTL header copy with zero dropped events. Track E records 10 conditional cross-file edges and 1600 bytes of vector CFGs. See [handoff](docs/HANDOFF.md) for the receipt and limits.
 
@@ -20,6 +20,104 @@ The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BT
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | SRUN_M.PRG +0x276C | 26 | [restore_script_and_wait_com10](src/shared/restore_script_and_wait_com10.s) |
+| main 68000 | COM_10.P +0x206A | 26 | [restore_script_and_wait_com10](src/shared/restore_script_and_wait_com10.s) |
+| main 68000 | COM_11.P +0x206A | 26 | [restore_script_and_wait_com10](src/shared/restore_script_and_wait_com10.s) |
+| main 68000 | COM_12.P +0x206A | 26 | [restore_script_and_wait_com10](src/shared/restore_script_and_wait_com10.s) |
+| main 68000 | COM_13.P +0x206A | 26 | [restore_script_and_wait_com10](src/shared/restore_script_and_wait_com10.s) |
+| main 68000 | COM_14.P +0x206A | 26 | [restore_script_and_wait_com10](src/shared/restore_script_and_wait_com10.s) |
+| main 68000 | COM_20.P +0x206A | 26 | [restore_script_and_wait_com10](src/shared/restore_script_and_wait_com10.s) |
+| main 68000 | COM_21.P +0x206A | 26 | [restore_script_and_wait_com10](src/shared/restore_script_and_wait_com10.s) |
+| main 68000 | COM_22.P +0x206A | 26 | [restore_script_and_wait_com10](src/shared/restore_script_and_wait_com10.s) |
+| main 68000 | COM_30.P +0x206A | 26 | [restore_script_and_wait_com10](src/shared/restore_script_and_wait_com10.s) |
+| main 68000 | COM_31.P +0x206A | 26 | [restore_script_and_wait_com10](src/shared/restore_script_and_wait_com10.s) |
+| main 68000 | COM_32.P +0x206A | 26 | [restore_script_and_wait_com10](src/shared/restore_script_and_wait_com10.s) |
+| main 68000 | COM_33.P +0x206A | 26 | [restore_script_and_wait_com10](src/shared/restore_script_and_wait_com10.s) |
+| main 68000 | COM_34.P +0x206A | 26 | [restore_script_and_wait_com10](src/shared/restore_script_and_wait_com10.s) |
+| main 68000 | COM_35.P +0x206A | 26 | [restore_script_and_wait_com10](src/shared/restore_script_and_wait_com10.s) |
+| main 68000 | COM_40.P +0x206A | 26 | [restore_script_and_wait_com10](src/shared/restore_script_and_wait_com10.s) |
+| main 68000 | COM_41.P +0x206A | 26 | [restore_script_and_wait_com10](src/shared/restore_script_and_wait_com10.s) |
+| main 68000 | COM_50.P +0x206A | 26 | [restore_script_and_wait_com10](src/shared/restore_script_and_wait_com10.s) |
+| main 68000 | COM_51.P +0x206A | 26 | [restore_script_and_wait_com10](src/shared/restore_script_and_wait_com10.s) |
+| main 68000 | COM_52.P +0x206A | 26 | [restore_script_and_wait_com10](src/shared/restore_script_and_wait_com10.s) |
+| main 68000 | COM_60.P +0x206A | 26 | [restore_script_and_wait_com10](src/shared/restore_script_and_wait_com10.s) |
+| main 68000 | COM_61.P +0x206A | 26 | [restore_script_and_wait_com10](src/shared/restore_script_and_wait_com10.s) |
+| main 68000 | COM_62.P +0x206A | 26 | [restore_script_and_wait_com10](src/shared/restore_script_and_wait_com10.s) |
+| main 68000 | COM_63.P +0x206A | 26 | [restore_script_and_wait_com10](src/shared/restore_script_and_wait_com10.s) |
+| main 68000 | COM_64.P +0x206A | 26 | [restore_script_and_wait_com10](src/shared/restore_script_and_wait_com10.s) |
+| main 68000 | COM_65.P +0x206A | 26 | [restore_script_and_wait_com10](src/shared/restore_script_and_wait_com10.s) |
+| main 68000 | COM_66.P +0x206A | 26 | [restore_script_and_wait_com10](src/shared/restore_script_and_wait_com10.s) |
+| main 68000 | COM_67.P +0x206A | 26 | [restore_script_and_wait_com10](src/shared/restore_script_and_wait_com10.s) |
+| main 68000 | COM_70.P +0x206A | 26 | [restore_script_and_wait_com10](src/shared/restore_script_and_wait_com10.s) |
+| main 68000 | COM_71.P +0x206A | 26 | [restore_script_and_wait_com10](src/shared/restore_script_and_wait_com10.s) |
+| main 68000 | COM_72.P +0x206A | 26 | [restore_script_and_wait_com10](src/shared/restore_script_and_wait_com10.s) |
+| main 68000 | COM_73.P +0x206A | 26 | [restore_script_and_wait_com10](src/shared/restore_script_and_wait_com10.s) |
+| main 68000 | SRUN_M.PRG +0x2786 | 16 | [start_script_dialogue_wait_com10](src/shared/start_script_dialogue_wait_com10.s) |
+| main 68000 | COM_10.P +0x2084 | 16 | [start_script_dialogue_wait_com10](src/shared/start_script_dialogue_wait_com10.s) |
+| main 68000 | COM_11.P +0x2084 | 16 | [start_script_dialogue_wait_com10](src/shared/start_script_dialogue_wait_com10.s) |
+| main 68000 | COM_12.P +0x2084 | 16 | [start_script_dialogue_wait_com10](src/shared/start_script_dialogue_wait_com10.s) |
+| main 68000 | COM_13.P +0x2084 | 16 | [start_script_dialogue_wait_com10](src/shared/start_script_dialogue_wait_com10.s) |
+| main 68000 | COM_14.P +0x2084 | 16 | [start_script_dialogue_wait_com10](src/shared/start_script_dialogue_wait_com10.s) |
+| main 68000 | COM_20.P +0x2084 | 16 | [start_script_dialogue_wait_com10](src/shared/start_script_dialogue_wait_com10.s) |
+| main 68000 | COM_21.P +0x2084 | 16 | [start_script_dialogue_wait_com10](src/shared/start_script_dialogue_wait_com10.s) |
+| main 68000 | COM_22.P +0x2084 | 16 | [start_script_dialogue_wait_com10](src/shared/start_script_dialogue_wait_com10.s) |
+| main 68000 | COM_30.P +0x2084 | 16 | [start_script_dialogue_wait_com10](src/shared/start_script_dialogue_wait_com10.s) |
+| main 68000 | COM_31.P +0x2084 | 16 | [start_script_dialogue_wait_com10](src/shared/start_script_dialogue_wait_com10.s) |
+| main 68000 | COM_32.P +0x2084 | 16 | [start_script_dialogue_wait_com10](src/shared/start_script_dialogue_wait_com10.s) |
+| main 68000 | COM_33.P +0x2084 | 16 | [start_script_dialogue_wait_com10](src/shared/start_script_dialogue_wait_com10.s) |
+| main 68000 | COM_34.P +0x2084 | 16 | [start_script_dialogue_wait_com10](src/shared/start_script_dialogue_wait_com10.s) |
+| main 68000 | COM_35.P +0x2084 | 16 | [start_script_dialogue_wait_com10](src/shared/start_script_dialogue_wait_com10.s) |
+| main 68000 | COM_40.P +0x2084 | 16 | [start_script_dialogue_wait_com10](src/shared/start_script_dialogue_wait_com10.s) |
+| main 68000 | COM_41.P +0x2084 | 16 | [start_script_dialogue_wait_com10](src/shared/start_script_dialogue_wait_com10.s) |
+| main 68000 | COM_50.P +0x2084 | 16 | [start_script_dialogue_wait_com10](src/shared/start_script_dialogue_wait_com10.s) |
+| main 68000 | COM_51.P +0x2084 | 16 | [start_script_dialogue_wait_com10](src/shared/start_script_dialogue_wait_com10.s) |
+| main 68000 | COM_52.P +0x2084 | 16 | [start_script_dialogue_wait_com10](src/shared/start_script_dialogue_wait_com10.s) |
+| main 68000 | COM_60.P +0x2084 | 16 | [start_script_dialogue_wait_com10](src/shared/start_script_dialogue_wait_com10.s) |
+| main 68000 | COM_61.P +0x2084 | 16 | [start_script_dialogue_wait_com10](src/shared/start_script_dialogue_wait_com10.s) |
+| main 68000 | COM_62.P +0x2084 | 16 | [start_script_dialogue_wait_com10](src/shared/start_script_dialogue_wait_com10.s) |
+| main 68000 | COM_63.P +0x2084 | 16 | [start_script_dialogue_wait_com10](src/shared/start_script_dialogue_wait_com10.s) |
+| main 68000 | COM_64.P +0x2084 | 16 | [start_script_dialogue_wait_com10](src/shared/start_script_dialogue_wait_com10.s) |
+| main 68000 | COM_65.P +0x2084 | 16 | [start_script_dialogue_wait_com10](src/shared/start_script_dialogue_wait_com10.s) |
+| main 68000 | COM_66.P +0x2084 | 16 | [start_script_dialogue_wait_com10](src/shared/start_script_dialogue_wait_com10.s) |
+| main 68000 | COM_67.P +0x2084 | 16 | [start_script_dialogue_wait_com10](src/shared/start_script_dialogue_wait_com10.s) |
+| main 68000 | COM_70.P +0x2084 | 16 | [start_script_dialogue_wait_com10](src/shared/start_script_dialogue_wait_com10.s) |
+| main 68000 | COM_71.P +0x2084 | 16 | [start_script_dialogue_wait_com10](src/shared/start_script_dialogue_wait_com10.s) |
+| main 68000 | COM_72.P +0x2084 | 16 | [start_script_dialogue_wait_com10](src/shared/start_script_dialogue_wait_com10.s) |
+| main 68000 | COM_73.P +0x2084 | 16 | [start_script_dialogue_wait_com10](src/shared/start_script_dialogue_wait_com10.s) |
+| main 68000 | COM_42.P +0x237E | 16 | [start_script_dialogue_wait_com42](src/shared/start_script_dialogue_wait_com42.s) |
+| main 68000 | COM_43.P +0x237E | 16 | [start_script_dialogue_wait_com42](src/shared/start_script_dialogue_wait_com42.s) |
+| main 68000 | COM_44.P +0x237E | 16 | [start_script_dialogue_wait_com42](src/shared/start_script_dialogue_wait_com42.s) |
+| main 68000 | COM_53.P +0x237E | 16 | [start_script_dialogue_wait_com42](src/shared/start_script_dialogue_wait_com42.s) |
+| main 68000 | COM_54.P +0x237E | 16 | [start_script_dialogue_wait_com42](src/shared/start_script_dialogue_wait_com42.s) |
+| main 68000 | COM_74.P +0x237E | 16 | [start_script_dialogue_wait_com42](src/shared/start_script_dialogue_wait_com42.s) |
+| main 68000 | COM_42.P +0x1EE4 | 32 | [read_script_offset_42000_com42](src/shared/read_script_offset_42000_com42.s) |
+| main 68000 | COM_43.P +0x1EE4 | 32 | [read_script_offset_42000_com42](src/shared/read_script_offset_42000_com42.s) |
+| main 68000 | COM_44.P +0x1EE4 | 32 | [read_script_offset_42000_com42](src/shared/read_script_offset_42000_com42.s) |
+| main 68000 | COM_53.P +0x1EE4 | 32 | [read_script_offset_42000_com53](src/shared/read_script_offset_42000_com53.s) |
+| main 68000 | COM_54.P +0x1EE4 | 32 | [read_script_offset_42000_com53](src/shared/read_script_offset_42000_com53.s) |
+| main 68000 | COM_74.P +0x1EE4 | 32 | [read_script_offset_42000_com53](src/shared/read_script_offset_42000_com53.s) |
+| main 68000 | COM_23.P +0x28C0 | 28 | [write_four_script_words_com23](src/shared/write_four_script_words_com23.s) |
+| main 68000 | COM_24.P +0x28C0 | 28 | [write_four_script_words_com23](src/shared/write_four_script_words_com23.s) |
+| main 68000 | COM_23.P +0x2566 | 26 | [restore_script_and_wait_com23](src/shared/restore_script_and_wait_com23.s) |
+| main 68000 | COM_24.P +0x2566 | 26 | [restore_script_and_wait_com23](src/shared/restore_script_and_wait_com23.s) |
+| main 68000 | COM_23.P +0x1A68 | 24 | [pause_on_script_argument_com23](src/shared/pause_on_script_argument_com23.s) |
+| main 68000 | COM_24.P +0x1A68 | 24 | [pause_on_script_argument_com23](src/shared/pause_on_script_argument_com23.s) |
+| main 68000 | SRUN_X.P +0x17BE | 24 | [pause_on_script_argument_com68](src/shared/pause_on_script_argument_com68.s) |
+| main 68000 | COM_68.P +0x17EE | 24 | [pause_on_script_argument_com68](src/shared/pause_on_script_argument_com68.s) |
+| main 68000 | COM_23.P +0x236C | 18 | [set_scene_bit_b264_com23](src/shared/set_scene_bit_b264_com23.s) |
+| main 68000 | COM_24.P +0x236C | 18 | [set_scene_bit_b264_com23](src/shared/set_scene_bit_b264_com23.s) |
+| main 68000 | COM_23.P +0x237E | 18 | [clear_scene_bit_b264_com23](src/shared/clear_scene_bit_b264_com23.s) |
+| main 68000 | COM_24.P +0x237E | 18 | [clear_scene_bit_b264_com23](src/shared/clear_scene_bit_b264_com23.s) |
+| main 68000 | COM_23.P +0x2580 | 16 | [start_script_dialogue_wait_com23](src/shared/start_script_dialogue_wait_com23.s) |
+| main 68000 | COM_24.P +0x2580 | 16 | [start_script_dialogue_wait_com23](src/shared/start_script_dialogue_wait_com23.s) |
+| main 68000 | COM_68.P +0x1F34 | 28 | [com_68_select_scene_grid_rectangles_1f34](src/units/com_68_select_scene_grid_rectangles_1f34.asm) |
+| main 68000 | COM_68.P +0x20CE | 26 | [com_68_restore_script_and_wait_20ce](src/units/com_68_restore_script_and_wait_20ce.asm) |
+| main 68000 | SRUN_A.P +0x23FE | 26 | [srun_a_restore_script_and_wait_23fe](src/units/srun_a_restore_script_and_wait_23fe.asm) |
+| main 68000 | SRUN_A.P +0x1F4A | 24 | [srun_a_copy_script_slot_resource_1f4a](src/units/srun_a_copy_script_slot_resource_1f4a.asm) |
+| main 68000 | SRUN_M.PRG +0x22B8 | 24 | [srun_m_copy_script_slot_resource_22b8](src/units/srun_m_copy_script_slot_resource_22b8.asm) |
+| main 68000 | SRUN_X.P +0x1B44 | 24 | [srun_x_copy_script_slot_resource_1b44](src/units/srun_x_copy_script_slot_resource_1b44.asm) |
+| main 68000 | COM_68.P +0x20E8 | 16 | [com_68_start_script_dialogue_wait_20e8](src/units/com_68_start_script_dialogue_wait_20e8.asm) |
+| main 68000 | SRUN_A.P +0x2418 | 16 | [srun_a_start_script_dialogue_wait_2418](src/units/srun_a_start_script_dialogue_wait_2418.asm) |
 | main 68000 | COM_42.P +0x1EBC | 12 | [queue_script_command_81_com42](src/shared/queue_script_command_81_com42.s) |
 | main 68000 | COM_43.P +0x1EBC | 12 | [queue_script_command_81_com42](src/shared/queue_script_command_81_com42.s) |
 | main 68000 | COM_44.P +0x1EBC | 12 | [queue_script_command_81_com42](src/shared/queue_script_command_81_com42.s) |
