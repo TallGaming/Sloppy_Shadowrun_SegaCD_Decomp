@@ -8,7 +8,7 @@ KIND = {1: 'com_request', 2: 'watched_pc', 3: 'mode_change',
         4: 'word_ram_write', 5: 'header_copy', 6: 'preceding_watched_pc',
         7: 'file_request_candidate', 8: 'btl_request', 9: 'header_store_complete',
         10: 'cursor_write', 11: 'script_pc', 12: 'handler_entry',
-        13: 'scheduler', 14: 'selector_call', 15: 'record_write'}
+        13: 'scheduler', 14: 'selector_call', 15: 'record_write', 16: 'combat_pc'}
 CPU = {0: 'main', 1: 'sub', 2: 'cdc_bank_0', 3: 'cdc_bank_1', 4: 'cdc_2m',
        5: 'cd_graphics', 6: 'z80'}
 

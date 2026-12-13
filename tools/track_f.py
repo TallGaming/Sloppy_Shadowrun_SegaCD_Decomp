@@ -171,7 +171,15 @@ def map_entries(root, blob, instructions, kinds, reasons, owners, add_entry, md)
 
     evidence = json.loads((root / EVIDENCE).read_bytes())
     edges = resolve(COM, blob, load_inputs(root)[1], evidence)
-    for target in sorted({edge['target'] for edge in edges}):
+    from . import combat_trace
+    combat = combat_trace.resolve(COM, blob, load_inputs(root)[1],
+                                  json.loads((root / combat_trace.PROOF).read_bytes()))
+    original = {edge['target'] for edge in edges}
+    for target in sorted(original | {edge['target'] for edge in combat}):
+        # A scheduler resume inside existing code is a contextual edge.
+        # It does not redefine the entries of a maintained disjoint unit.
+        if target not in original and target in instructions:
+            continue
         if target not in instructions or target in BODIES:
             first = next(md.disasm(blob[target:target + 22], RAM + target, count=1))
             end = BODIES.get(target, target + first.size)
@@ -187,7 +195,8 @@ def map_entries(root, blob, instructions, kinds, reasons, owners, add_entry, md)
                 owners[pc] = target
                 for n in range(pc, pc + insn.size):
                     kinds[n], reasons[n] = 'code', 'COM_11 observed entry and strict decode'
-        add_entry(target, 'indirect_target', 'COM_11 contextual GX capture ' + BOOT_HASH)
+        binding = BOOT_HASH if target in original else combat_trace.BOOT
+        add_entry(target, 'indirect_target', 'COM_11 contextual GX capture ' + binding)
 
 
 def build_map(root, image, catalog):

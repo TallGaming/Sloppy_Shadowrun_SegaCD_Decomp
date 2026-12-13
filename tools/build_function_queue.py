@@ -968,6 +968,8 @@ def _check_code_map_bindings(root: Path, code_map: dict) -> None:
     paths = ("reference/inventory.json", "reference/ghidra_function_discovery.json",
                      "reference/function_census.json", "reference/manifest.json",
                      "tools/code_map.py", "tools/track_d.py")
+    if 'combat' in code_map:
+        paths += ('tools/combat_trace.py', 'reference/combat_evidence.json')
     if 'track_f' in code_map:
         paths += ('tools/track_f.py', 'reference/track_f_evidence.json')
     if 'track_e' in code_map:

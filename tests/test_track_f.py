@@ -15,6 +15,25 @@ class TraceEdges(unittest.TestCase):
         cls.com, cls.btl, _, _ = f.load_inputs(ROOT)
         cls.proof = json.loads((ROOT / f.EVIDENCE).read_bytes())
 
+    def test_extended_combat_capture(self):
+        from tools import combat_trace as c
+        proof = json.loads((ROOT / c.PROOF).read_bytes())
+        edges = c.resolve(f.COM, self.com, self.btl, proof)
+        self.assertEqual(len({edge['target'] for edge in edges}), 45)
+        self.assertEqual(sum(frame > c.CHECKPOINT for frame in proof['visits_401e']), 35)
+        for name, com, btl in [('COM_10.P', self.com, self.btl),
+                               (f.COM, self.com[:-1], self.btl), (f.COM, self.com, self.btl[:-1])]:
+            with self.assertRaises(ValueError):
+                c.resolve(name, com, btl, proof)
+        for field in ('input_schedule_sha256', 'dropped_events', 'events_sha256', 'last_frame'):
+            altered = copy.deepcopy(proof)
+            altered['boot'][field] = 1
+            with self.assertRaises(ValueError):
+                c.resolve(f.COM, self.com, self.btl, altered)
+        proof['calls'][0][3] += 2
+        with self.assertRaises(ValueError):
+            c.resolve(f.COM, self.com, self.btl, proof)
+
     def test_observed_targets(self):
         edges = f.resolve(f.COM, self.com, self.btl, self.proof)
         self.assertEqual(len(edges), 29)

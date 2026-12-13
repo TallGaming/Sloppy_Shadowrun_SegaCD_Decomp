@@ -1,12 +1,12 @@
 # Handoff - 2026-12-13
 
-The pilot and 14516 assembly units cover 14517 spans and 1035294 bytes from 2428 sources. Scene flags and actor placement added 15 routines, 125 spans and 2180 bytes.
+The pilot and 14516 assembly units cover 14517 spans and 1035294 bytes from 2428 sources. Track D verifies eight more selection controllers covering 10912 bytes. Track C2 adds the 1714-byte COM_68 +0x6AD6 controller for review. The combat replay added 45 contextual scheduler edges and six instruction starts. No assembly was enrolled in the tooling commit.
 
-Strict mapped game code is 1033580 / 1603300 bytes (64.47%). Cataloged-body overlap is 830376 / 1355508 (61.26%). Unique catalog overlap is 201900 / 328340 (61.49%). Unique source length is 285876 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 1033580 / 1603324 bytes (64.46%). Cataloged-body overlap is 830376 / 1355508 (61.26%). Unique catalog overlap is 201900 / 328340 (61.49%). Unique source length is 285876 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 8204 entries and 15965 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 8205 entries and 15965 closed identities, with no active claims. It includes 89 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
-The pilot and static ISO gates passed. All six gates and 248 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 fdfbde2913fe952df0d0decdfe85270b34ed7ab75bb6d6f33fe078a8127b772b. Doctor reports missing pinned Git Perl and a Python version warning.
+The pilot and static ISO gates passed. All six gates and 252 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 fdfbde2913fe952df0d0decdfe85270b34ed7ab75bb6d6f33fe078a8127b772b. Doctor reports missing pinned Git Perl and a Python version warning.
 
 ## Track F storage and dispatch
 
@@ -34,6 +34,12 @@ The 32 call encodings belong to eight unrooted blocks. COM_23/24 +0x5E24 and COM
 
 Both boot replays had zero drops. See `build/runtime/subcpu-trace/run-h_12_lsy/validated-boot-receipt.json` and `run-abjefsx8` under the same parent. The first run proves 2047 dispatches across 19 opcodes. Selectors 0 through 5 at +0x8A78 reached three handlers. The scheduler called +0x8AD2 and resumed record $FFD080 through +0x927E, +0x95C6 and +0x9338. These observations apply only to COM_11. The 29 edges have 26 distinct targets.
 
+## Extended combat replay
+
+The clean replay in `build/runtime/subcpu-trace/run-m7bs43pj/` reached frame 143320 with 907440 events and zero drops. Use `guided-inputs.json` and `validated-boot-receipt.json` in that directory. The player selected aimed fire and standby. After the enemy attack, the player fired at the adjacent creature. Combat continued. No second pair loaded.
+
+The replay confirmed the scheduler call to +0x401E and 44 new resume PCs after frame 133680. Only the first instruction at each of six previously unknown PCs was added. There were 35 further visits to +0x401E, no +0x9FBA visits and no additional +0x8AD2 calls or +0x8A78 selectors. The 19 script opcodes were unchanged. Preserve the unresolved continuations.
+
 ## Next priorities
 
-Check additional battle turns and overlay loads. Keep the battle continuation and selector holds until every edge is proved.
+Check the selector controllers and the actor field helpers. Continue combat from the new schedule.

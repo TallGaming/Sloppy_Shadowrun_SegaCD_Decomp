@@ -17,7 +17,7 @@
 #define MAIN_WRITE_HOOK 4u
 #define PC_WINDOW 512u
 #define INITIAL_WINDOW 1024u
-#define TRACE_EVENTS 524288u
+#define TRACE_EVENTS 1048576u
 #define TRACE_WORDS 45u
 #define UNKNOWN 0xffffffffu
 
@@ -164,7 +164,7 @@ __declspec(dllexport) void hook(int type, int width, unsigned address, unsigned 
     if (event_type == MAIN_EXEC_HOOK) main_pc = address & 0xffffff;
     if (event_type == SUB_EXEC_HOOK) sub_pc = address & 0xffffff;
 
-    /* Kinds 10..15 use a dedicated RAM snapshot. Follow the next actual
+    /* Kinds 10..16 use a dedicated RAM snapshot. Follow the next actual
      * instruction after each indirect call, even on a target mismatch. */
     if (snapshot && target_boot && event_type == MAIN_EXEC_HOOK && btl_seen)
     {
@@ -182,13 +182,15 @@ __declspec(dllexport) void hook(int type, int width, unsigned address, unsigned 
         else if (pc == 0xff3bb6 || pc == 0xff3bb8) kind = 13;
         else if (pc == 0xff8a78 || pc == 0xff8ac8 || pc == 0xff4dea ||
                  pc == 0xff469c || pc == 0xff4944) kind = 14;
+        else if (pc == 0xff401e || pc == 0xff9fba || pc == 0xff9fc6)
+            kind = 16;  /* Observe combat entry and the indexed JMP separately. */
         if (kind)
         {
             snapshot(state, 0, 0, 0);
             if (pc == 0xff3bb6) slot = state[10] & 0xffffff;
             snapshot(state, 7, kind == 13 ? slot : (state[10] & 0xffffff), 0);
             record(kind, 0, pc, kind == 13 ? slot : kind == 14 ? table : 0, 0, state);
-            pending = kind == 14 || pc == 0xff15d2 || pc == 0xff3bb6;
+            pending = pc == 0xff9fc6 || kind == 14 || pc == 0xff15d2 || pc == 0xff3bb6;
         }
     }
     if (snapshot && target_boot && (event_type == MAIN_WRITE_HOOK || event_type == Z80_WRITE_HOOK))

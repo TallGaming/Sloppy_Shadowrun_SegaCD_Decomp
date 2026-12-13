@@ -8,11 +8,11 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-The pilot and 14516 assembly units cover 14517 spans and 1035294 bytes from 2428 sources. Scene flags and actor placement added 15 routines, 125 spans and 2180 bytes.
+The pilot and 14516 assembly units cover 14517 spans and 1035294 bytes from 2428 sources. Track D verifies eight more selection controllers covering 10912 bytes. Track C2 adds the 1714-byte COM_68 +0x6AD6 controller for review. The combat replay added 45 contextual scheduler edges and six instruction starts. No assembly was enrolled in the tooling commit.
 
-Strict mapped game code is 1033580 / 1603300 bytes (64.47%). Cataloged-body overlap is 830376 / 1355508 (61.26%). Unique catalog overlap is 201900 / 328340 (61.49%). Unique source length is 285876 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 1033580 / 1603324 bytes (64.46%). Cataloged-body overlap is 830376 / 1355508 (61.26%). Unique catalog overlap is 201900 / 328340 (61.49%). Unique source length is 285876 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 8204 entries and 15965 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 8205 entries and 15965 closed identities, with no active claims. It includes 89 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
 The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BTL header copy with zero dropped events. Track E records 10 conditional cross-file edges and 1600 bytes of vector CFGs. See [handoff](docs/HANDOFF.md) for the receipt and limits.
 

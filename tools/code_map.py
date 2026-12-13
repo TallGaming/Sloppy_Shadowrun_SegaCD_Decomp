@@ -994,6 +994,19 @@ def build(root=ROOT, stage='f'):
             by_site = {site['file_offset']: site for site in com_image['indirect_sites']}
             for edge in result['track_f']['edges']:
                 by_site[edge['site']].setdefault('track_f_contextual_edges', []).append(edge)
+            from . import combat_trace
+            for path in ('tools/combat_trace.py', combat_trace.PROOF):
+                bindings[path] = sha((root / path).read_bytes())
+            com, btl, _, _ = track_f.load_inputs(root)
+            proof = json.loads((root / combat_trace.PROOF).read_bytes())
+            calls = combat_trace.resolve(com_image['file'], com, btl, proof)
+            starts = set(com_image['instruction_starts'])
+            if any(com_image['load_base'] + e['target'] not in starts for e in calls):
+                raise ValueError('unmapped combat resume')
+            result['combat'] = dict(file=com_image['file'], receipt_sha256=combat_trace.BOOT,
+                                    edges=calls, visits_401e=proof['visits_401e'],
+                                    scope='Observed COM_11 scheduler calls only')
+            by_site[0x3bb6]['combat_contextual_edges'] = calls
             for edge in result['track_e']['edges']:
                 by_site[edge['site']].setdefault('track_e_contextual_edges', []).append(edge)
     result['summary'] = summarize(result)

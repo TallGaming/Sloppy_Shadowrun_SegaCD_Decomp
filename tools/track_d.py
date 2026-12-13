@@ -27,7 +27,7 @@ def code_ranges(unit: dict) -> list[tuple[int, int]]:
 
 
 def matched_entries(manifest: dict, name: str) -> set[int]:
-    """Only a separately enrolled entry may receive a call inside a gap."""
+    """List separately enrolled entries that can receive calls or tail branches."""
     entries = set()
     for unit in [*manifest.get("assembly_units", []), manifest.get("pilot", {})]:
         if unit.get("file") != name:
@@ -110,7 +110,7 @@ def inspect_body(blob: bytes, ranges: list[tuple[int, int]], entries: list[int],
     """Decode every byte and prove all reachable edges and entries are bounded.
 
     A branch outside the envelope must land at an independently mapped start.
-    A call into a gap requires a separately matched, mapped entry.
+    A call or direct BRA into a gap requires a separately matched, mapped entry.
     """
     from .function_census import _strict_decoder
     md = _strict_decoder()
@@ -185,6 +185,12 @@ def inspect_body(blob: bytes, ranges: list[tuple[int, int]], entries: list[int],
         if mnemonic in {"bra", "jmp"}:
             if target is None:
                 raise ValueError(f"unresolved Track D {mnemonic} at 0x{offset:X}")
+            # A direct tail transfer to a separate routine has no return
+            # edge. Require both the manifest entry and its mapped boundary.
+            if (mnemonic == "bra" and envelope_start <= target < envelope_end
+                    and target in gap_entries and target in known_starts
+                    and not any(a <= target < b for a, b in ranges)):
+                continue
             route(offset, target, "branch")
             continue
         if insn.operands and insn.operands[-1].type == m68k.M68K_OP_BR_DISP:

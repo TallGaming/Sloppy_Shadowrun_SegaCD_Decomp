@@ -320,6 +320,21 @@ class TrackDTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "non-target byte differs"):
                 reintegrate.verify_manifest_reintegration(context)
 
+    def test_gap_tail_requires_a_mapped_matched_entry(self):
+        ranges = [(0, 2), (6, 8)]
+        blob = bytes.fromhex("60024e714e754e75")
+        for mapped, enrolled in [({4}, set()), (set(), {4}), ({4}, {2})]:
+            with self.assertRaisesRegex(ValueError, "gap or instruction"):
+                track_d.inspect_body(blob, ranges, [0, 6], 0, mapped, gap_entries=enrolled)
+        self.assertEqual([], track_d.inspect_body(blob, ranges, [0, 6], 0, {4}, gap_entries={4}))
+
+    def test_gap_tail_rejects_conditional_jump_and_interior(self):
+        for code, target, end in [("66024e714e754e75", 4, 2), ("4efa00024e754e75", 4, 4),
+                                  ("600000004e754e75", 2, 4)]:
+            with self.subTest(code=code), self.assertRaisesRegex(ValueError, "gap or instruction"):
+                track_d.inspect_body(bytes.fromhex(code), [(0, end), (6, 8)], [0, 6],
+                                     0, {target}, gap_entries={target})
+
     def test_gap_call_requires_a_mapped_matched_entry(self):
         blob = bytes.fromhex("610460044e714e754e75")
         ranges = [(0, 4), (8, 10)]

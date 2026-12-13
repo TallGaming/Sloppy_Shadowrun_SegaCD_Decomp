@@ -4339,3 +4339,11 @@ Scene flags and actor placement added 15 routines, 125 spans and 2180 bytes. Eac
 - [com_30_place_frame_zero_actor_a4f6](../src/units/com_30_place_frame_zero_actor_a4f6.asm) covers COM_30.P +0xA4F6. Position the actor from the scene template and select frame zero. Each copy has 30 bytes. SHA-256 ef762176c88c7ec2b2540c8e78220ecad71fb70ccfeed307f00e4d434bdac5ff.
 - [com_35_place_frame_zero_actor_a4e0](../src/units/com_35_place_frame_zero_actor_a4e0.asm) covers COM_35.P +0xA4E0. Position the actor from the scene template and select frame zero. Each copy has 30 bytes. SHA-256 b316183d6a7a76c1da616d4c1a463c900b231ab439816ced33a6c93909d5e21e.
 - [com_40_place_frame_zero_actor_a4e6](../src/units/com_40_place_frame_zero_actor_a4e6.asm) covers COM_40.P +0xA4E6. Position the actor from the scene template and select frame zero. Each copy has 30 bytes. SHA-256 ff61bba0b339707579044dc7b273ca08824fe7dd48a3f7adc6babc91479ad981.
+
+## Selection controller boundaries and combat evidence
+
+COM_23/24 +0x6F56 and COM_42/43/44/53/54/74 +0x73B4 use three ranges each. Each direct tail branch inside a gap lands at a separate matched routine. The eight controllers cover 10912 bytes.
+
+The clean replay in `build/runtime/subcpu-trace/run-m7bs43pj/` reached frame 143320 with 907440 events and zero drops. Use `guided-inputs.json` and `validated-boot-receipt.json` in that directory. The player selected aimed fire and standby. After the enemy attack, the player fired at the adjacent creature. Combat continued. No second pair loaded.
+
+The replay confirmed the scheduler call to +0x401E and 44 new resume PCs after frame 133680. Only the first instruction at each of six previously unknown PCs was added. There were 35 further visits to +0x401E, no +0x9FBA visits and no additional +0x8AD2 calls or +0x8A78 selectors. The 19 script opcodes were unchanged. Preserve the unresolved continuations.

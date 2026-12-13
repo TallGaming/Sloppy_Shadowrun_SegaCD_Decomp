@@ -38,6 +38,16 @@ class WordRamTraceTests(unittest.TestCase):
         self.assertEqual(result['events'][0]['sub']['pc'], 0)
         self.assertTrue(result['complete_event_buffer'])
 
+    def test_combat_pc_is_distinct_from_a_handler_entry(self):
+        snapshot = state(mode=2)
+        snapshot[2], snapshot[11] = 8, 0xffa010
+        rows = [event(16, 0, snapshot, cpu=0, address=0xff9fc6),
+                event(12, 1, snapshot, cpu=0, address=0xffa010)]
+        jump, entry = decode_events(rows, [], b'', 0)['events']
+        self.assertEqual((jump['kind'], jump['main']['d'][0]), ('combat_pc', 8))
+        self.assertEqual(entry['kind'], 'handler_entry')
+        self.assertEqual(entry['address'], jump['main']['a'][1])
+
     def test_dispatch_and_scheduler_snapshots(self):
         registers = state(mode=2)
         registers[10:14] = [0xffd080, 0, 0x210100, 0xffa500]
