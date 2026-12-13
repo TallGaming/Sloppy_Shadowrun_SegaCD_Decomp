@@ -8,11 +8,11 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-The pilot and 12388 assembly units cover 12389 spans and 958572 bytes from 2007 sources. Actor commands and scene banks added 19 routines, 324 spans and 5320 bytes.
+The pilot and 12406 assembly units cover 12407 spans and 960946 bytes from 2025 sources. Overlay script variants added 18 routines, 18 spans and 2374 bytes.
 
-Strict mapped game code is 956858 / 1603300 bytes (59.68%). Cataloged-body overlap is 753654 / 1355508 (55.60%). Unique catalog overlap is 176352 / 328340 (53.71%). Unique source length is 260390 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 959232 / 1603300 bytes (59.83%). Cataloged-body overlap is 756028 / 1355508 (55.77%). Unique catalog overlap is 178726 / 328340 (54.43%). Unique source length is 262764 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 10332 entries and 13837 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 10314 entries and 13855 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
 The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BTL header copy with zero dropped events. Track E records 10 conditional cross-file edges and 1600 bytes of vector CFGs. See [handoff](docs/HANDOFF.md) for the receipt and limits.
 
@@ -20,6 +20,24 @@ The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BT
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | SRUN_M.PRG +0x2D96 | 182 | [srun_m_start_script_option_panel_2d96](src/units/srun_m_start_script_option_panel_2d96.asm) |
+| main 68000 | SRUN_A.P +0x2A28 | 182 | [srun_a_start_script_option_panel_2a28](src/units/srun_a_start_script_option_panel_2a28.asm) |
+| main 68000 | COM_50.P +0x2694 | 182 | [com_50_start_script_option_panel_2694](src/units/com_50_start_script_option_panel_2694.asm) |
+| main 68000 | SRUN_M.PRG +0x23A4 | 164 | [srun_m_enter_script_group_23a4](src/units/srun_m_enter_script_group_23a4.asm) |
+| main 68000 | SRUN_A.P +0x2036 | 164 | [srun_a_enter_script_group_2036](src/units/srun_a_enter_script_group_2036.asm) |
+| main 68000 | COM_50.P +0x1CA2 | 164 | [com_50_enter_script_group_1ca2](src/units/com_50_enter_script_group_1ca2.asm) |
+| main 68000 | COM_68.P +0x1CF8 | 164 | [com_68_enter_script_group_1cf8](src/units/com_68_enter_script_group_1cf8.asm) |
+| main 68000 | SRUN_M.PRG +0x314A | 112 | [srun_m_start_scene_row_range_314a](src/units/srun_m_start_scene_row_range_314a.asm) |
+| main 68000 | SRUN_A.P +0x2DDC | 112 | [srun_a_start_scene_row_range_2ddc](src/units/srun_a_start_scene_row_range_2ddc.asm) |
+| main 68000 | COM_50.P +0x2A48 | 112 | [com_50_start_scene_row_range_2a48](src/units/com_50_start_scene_row_range_2a48.asm) |
+| main 68000 | COM_68.P +0x2AA4 | 112 | [com_68_start_scene_row_range_2aa4](src/units/com_68_start_scene_row_range_2aa4.asm) |
+| main 68000 | SRUN_X.P +0x21C2 | 112 | [srun_x_start_scene_row_range_21c2](src/units/srun_x_start_scene_row_range_21c2.asm) |
+| main 68000 | SRUN_M.PRG +0x3288 | 106 | [srun_m_start_paired_grid_task_3288](src/units/srun_m_start_paired_grid_task_3288.asm) |
+| main 68000 | SRUN_A.P +0x2F1A | 106 | [srun_a_start_paired_grid_task_2f1a](src/units/srun_a_start_paired_grid_task_2f1a.asm) |
+| main 68000 | COM_50.P +0x2B86 | 106 | [com_50_start_paired_grid_task_2b86](src/units/com_50_start_paired_grid_task_2b86.asm) |
+| main 68000 | SRUN_M.PRG +0x2A60 | 98 | [srun_m_enter_scene_mode_three_2a60](src/units/srun_m_enter_scene_mode_three_2a60.asm) |
+| main 68000 | SRUN_A.P +0x26F2 | 98 | [srun_a_enter_scene_mode_three_26f2](src/units/srun_a_enter_scene_mode_three_26f2.asm) |
+| main 68000 | COM_50.P +0x235E | 98 | [com_50_enter_scene_mode_three_235e](src/units/com_50_enter_scene_mode_three_235e.asm) |
 | main 68000 | COM_10.P +0x1C52 | 12 | [queue_script_word_81](src/shared/queue_script_word_81.s) |
 | main 68000 | COM_11.P +0x1C52 | 12 | [queue_script_word_81](src/shared/queue_script_word_81.s) |
 | main 68000 | COM_12.P +0x1C52 | 12 | [queue_script_word_81](src/shared/queue_script_word_81.s) |

@@ -3775,3 +3775,26 @@ Actor commands and scene banks added 19 routines, 324 spans and 5320 bytes. The 
 - [write_selected_bank_com23](../src/shared/write_selected_bank_com23.s) covers COM_23.P, COM_24.P [0x2120,0x2198). Each copy has 120 bytes. SHA-256 `e0b40fde9ea6bd7c9460fa32a8156e9ce87fc834c371d5ff48bb2d1a7ba03247`.
 - [fill_selected_scene_grid](../src/shared/fill_selected_scene_grid.s) covers SRUN_M.PRG [0x25E0,0x264C). Each copy has 108 bytes. SHA-256 `d3c27bf671f4fca6ac8a9287a4aac3e82ada86f53a29ce55dc206c3f88fc55ac`.
 - [fill_selected_scene_grid](../src/shared/fill_selected_scene_grid.s) covers SRUN_A.P [0x2272,0x22DE). Each copy has 108 bytes. SHA-256 `d3c27bf671f4fca6ac8a9287a4aac3e82ada86f53a29ce55dc206c3f88fc55ac`.
+
+## Overlay script variants at 12407 spans
+
+Overlay script variants added 18 routines, 18 spans and 2374 bytes. The slot tables lead to panel, group entry, row rotation, grid update and mode three commands. Each overlay uses its own task and scene addresses. The matched commands leave all external helper bodies intact.
+
+- [srun_m_start_script_option_panel_2d96](../src/units/srun_m_start_script_option_panel_2d96.asm) covers SRUN_M.PRG [0x2D96,0x2E4C). Each copy has 182 bytes. SHA-256 `cac6f54424dd83a712811a89ac18c8c9cc6ebd79f1840c0ed89841aed295574c`.
+- [srun_a_start_script_option_panel_2a28](../src/units/srun_a_start_script_option_panel_2a28.asm) covers SRUN_A.P [0x2A28,0x2ADE). Each copy has 182 bytes. SHA-256 `dbf4d68b9763520a69f015571c31161d210c1bf14cae1adfdb73984ad4d7a29f`.
+- [com_50_start_script_option_panel_2694](../src/units/com_50_start_script_option_panel_2694.asm) covers COM_50.P [0x2694,0x274A). Each copy has 182 bytes. SHA-256 `86bc5fdfa4986c7528d3edbf4f9d3a994f230783e6a70d3ea412102f5af0b3a0`.
+- [srun_m_enter_script_group_23a4](../src/units/srun_m_enter_script_group_23a4.asm) covers SRUN_M.PRG [0x23A4,0x2448). Each copy has 164 bytes. SHA-256 `bccefe277715bd17cc86698b0e0e40b537b775abcfb5a7938d0fd4596a977d48`.
+- [srun_a_enter_script_group_2036](../src/units/srun_a_enter_script_group_2036.asm) covers SRUN_A.P [0x2036,0x20DA). Each copy has 164 bytes. SHA-256 `dadf23be09e342ad6b657453e1150850c9fe48a073abf1c7aabafd0e41d9a0b8`.
+- [com_50_enter_script_group_1ca2](../src/units/com_50_enter_script_group_1ca2.asm) covers COM_50.P [0x1CA2,0x1D46). Each copy has 164 bytes. SHA-256 `69c3327bf407ecfe9de9ddcdc8d48541e76b16eda5c0214abfc28ae15dd45a9f`.
+- [com_68_enter_script_group_1cf8](../src/units/com_68_enter_script_group_1cf8.asm) covers COM_68.P [0x1CF8,0x1D9C). Each copy has 164 bytes. SHA-256 `8a366403a074de5eb9d35ab60b8b9710a21f615b159fa0f92dde29ba4120991c`.
+- [srun_m_start_scene_row_range_314a](../src/units/srun_m_start_scene_row_range_314a.asm) covers SRUN_M.PRG [0x314A,0x31BA). Each copy has 112 bytes. SHA-256 `714d70d34326026073e39f15070b8fe82746f29d9a9ee340aa77319442bb53f4`.
+- [srun_a_start_scene_row_range_2ddc](../src/units/srun_a_start_scene_row_range_2ddc.asm) covers SRUN_A.P [0x2DDC,0x2E4C). Each copy has 112 bytes. SHA-256 `a858261aea337cbe369b26e35cb3145d1a54db41949a5c6d3a9286aa07463986`.
+- [com_50_start_scene_row_range_2a48](../src/units/com_50_start_scene_row_range_2a48.asm) covers COM_50.P [0x2A48,0x2AB8). Each copy has 112 bytes. SHA-256 `d73023c64a89c501123239abeb574e47c6ca78063ac14ca43d71b152e84af6d7`.
+- [com_68_start_scene_row_range_2aa4](../src/units/com_68_start_scene_row_range_2aa4.asm) covers COM_68.P [0x2AA4,0x2B14). Each copy has 112 bytes. SHA-256 `83e9945b0719e03264fc49611fc325a20dde1661f7e90600c6c48559df31857c`.
+- [srun_x_start_scene_row_range_21c2](../src/units/srun_x_start_scene_row_range_21c2.asm) covers SRUN_X.P [0x21C2,0x2232). Each copy has 112 bytes. SHA-256 `47fa6d7c41d044d0af121ca74f13096ffacbbba2fcaf315cbbf24e65068fe076`.
+- [srun_m_start_paired_grid_task_3288](../src/units/srun_m_start_paired_grid_task_3288.asm) covers SRUN_M.PRG [0x3288,0x32F2). Each copy has 106 bytes. SHA-256 `0b7ec049210a16b677687d70eaed82ed466cdc8fd6e569470361c2ac38d6cf62`.
+- [srun_a_start_paired_grid_task_2f1a](../src/units/srun_a_start_paired_grid_task_2f1a.asm) covers SRUN_A.P [0x2F1A,0x2F84). Each copy has 106 bytes. SHA-256 `b793257996a9082ac95a76bc61f7b89d6b6867fb0fe0f48c82236f9168c6f670`.
+- [com_50_start_paired_grid_task_2b86](../src/units/com_50_start_paired_grid_task_2b86.asm) covers COM_50.P [0x2B86,0x2BF0). Each copy has 106 bytes. SHA-256 `3bc4d713d3b305eeaf7ed0a7c23ee5da7abadb3f49b2093e58b13663abd743d2`.
+- [srun_m_enter_scene_mode_three_2a60](../src/units/srun_m_enter_scene_mode_three_2a60.asm) covers SRUN_M.PRG [0x2A60,0x2AC2). Each copy has 98 bytes. SHA-256 `6089825657f3ff5d16447939eb463acd54923553cd5e375f0c59fde2da1e3faa`.
+- [srun_a_enter_scene_mode_three_26f2](../src/units/srun_a_enter_scene_mode_three_26f2.asm) covers SRUN_A.P [0x26F2,0x2754). Each copy has 98 bytes. SHA-256 `67ff91edddd7ecdbc5477d908cd5354453b32289888c4f28eea8a427a34aaf25`.
+- [com_50_enter_scene_mode_three_235e](../src/units/com_50_enter_scene_mode_three_235e.asm) covers COM_50.P [0x235E,0x23C0). Each copy has 98 bytes. SHA-256 `463b2d9c87a9705ae410f89d557e3627c3a33f10fec6ecf3c56ed7fcbb4cf3d0`.

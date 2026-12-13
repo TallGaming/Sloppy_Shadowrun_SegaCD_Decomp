@@ -1,3 +1,3 @@
-State: 12389 matched spans / 958572 bytes. 88 Track C2 callbacks remain queued.
-Evidence: Actor commands and scene banks added 19 routines, 324 spans and 5320 bytes. The static ISO matches.
-Next: Check the remaining panel, grid and input variants. Review the new script dispatch entries against the live map and queue.
+State: 12407 matched spans / 960946 bytes. 88 Track C2 callbacks remain queued.
+Evidence: Overlay script variants added 18 routines, 18 spans and 2374 bytes. The static ISO matches.
+Next: Continue with COM_42 and COM_23 scene command families. Keep the direct transfer, mailbox and unproved continuation holds.
