@@ -1,3 +1,3 @@
-State: 13082 matched spans / 1003960 bytes. 88 Track C2 callbacks remain queued.
-Evidence: Indexed actor actions and scene state added 20 routines, 44 spans and 7382 bytes. The static ISO matches.
-Next: Read the current commit with git rev-parse --short HEAD. The remaining 30 Track D2 gap candidates cover 8820 bytes at +0x8B2E and COM_50 +0x8B7E. Check COM_23 and COM_24 +0x48B4 and +0x4898 for the next static batch. After an authorized checkpoint push, capture another battle and multiple COM overlays for Tracks E and F. Prove the +0x8AD2 scheduler edge and saved +0x8D30 continuation per copy. Keep +0x401E on hold pending the +0x417A selector proof. See the battle entry and selector audit in MATCHING.md.
+State: 13264 matched spans / 1010518 bytes. 88 Track C2 callbacks remain queued.
+Evidence: Record panels and scene choices added 20 routines, 182 spans and 6558 bytes. The static ISO matches.
+Next: Check the actor editor commands and the remaining scene callbacks. Keep the battle continuation and selector holds until every edge is proved.
