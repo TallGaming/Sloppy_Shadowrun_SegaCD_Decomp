@@ -8,11 +8,11 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-The pilot and 14000 assembly units cover 14001 spans and 1020938 bytes from 2247 sources. Script waits and scene flags added 20 routines, 65 spans and 2364 bytes.
+The pilot and 14037 assembly units cover 14038 spans and 1021858 bytes from 2267 sources. Script choices and resource slots added 20 routines, 37 spans and 920 bytes.
 
-Strict mapped game code is 1019224 / 1603300 bytes (63.57%). Cataloged-body overlap is 816020 / 1355508 (60.20%). Unique catalog overlap is 195050 / 328340 (59.40%). Unique source length is 279022 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 1020144 / 1603300 bytes (63.63%). Cataloged-body overlap is 816940 / 1355508 (60.27%). Unique catalog overlap is 195692 / 328340 (59.60%). Unique source length is 279664 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 8720 entries and 15449 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 8683 entries and 15486 closed identities, with no active claims. It includes 88 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
 The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BTL header copy with zero dropped events. Track E records 10 conditional cross-file edges and 1600 bytes of vector CFGs. See [handoff](docs/HANDOFF.md) for the receipt and limits.
 
@@ -20,6 +20,43 @@ The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BT
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_42.P +0x1EBC | 12 | [queue_script_command_81_com42](src/shared/queue_script_command_81_com42.s) |
+| main 68000 | COM_43.P +0x1EBC | 12 | [queue_script_command_81_com42](src/shared/queue_script_command_81_com42.s) |
+| main 68000 | COM_44.P +0x1EBC | 12 | [queue_script_command_81_com42](src/shared/queue_script_command_81_com42.s) |
+| main 68000 | COM_53.P +0x1EBC | 12 | [queue_script_command_81_com42](src/shared/queue_script_command_81_com42.s) |
+| main 68000 | COM_54.P +0x1EBC | 12 | [queue_script_command_81_com42](src/shared/queue_script_command_81_com42.s) |
+| main 68000 | COM_74.P +0x1EBC | 12 | [queue_script_command_81_com42](src/shared/queue_script_command_81_com42.s) |
+| main 68000 | COM_42.P +0x2792 | 18 | [set_primary_choice_com42](src/shared/set_primary_choice_com42.s) |
+| main 68000 | COM_43.P +0x2792 | 18 | [set_primary_choice_com42](src/shared/set_primary_choice_com42.s) |
+| main 68000 | COM_44.P +0x2792 | 18 | [set_primary_choice_com42](src/shared/set_primary_choice_com42.s) |
+| main 68000 | COM_53.P +0x2792 | 18 | [set_primary_choice_com53](src/shared/set_primary_choice_com53.s) |
+| main 68000 | COM_54.P +0x2792 | 18 | [set_primary_choice_com53](src/shared/set_primary_choice_com53.s) |
+| main 68000 | COM_74.P +0x2792 | 18 | [set_primary_choice_com53](src/shared/set_primary_choice_com53.s) |
+| main 68000 | SRUN_X.P +0x185A | 54 | [srun_x_schedule_script_timed_input_185a](src/units/srun_x_schedule_script_timed_input_185a.asm) |
+| main 68000 | SRUN_A.P +0x29F6 | 50 | [srun_a_restore_script_display_slot_29f6](src/units/srun_a_restore_script_display_slot_29f6.asm) |
+| main 68000 | SRUN_M.PRG +0x2D64 | 50 | [srun_m_restore_script_display_slot_2d64](src/units/srun_m_restore_script_display_slot_2d64.asm) |
+| main 68000 | COM_42.P +0x1ED4 | 16 | [clear_script_choice_type_com42](src/shared/clear_script_choice_type_com42.s) |
+| main 68000 | COM_43.P +0x1ED4 | 16 | [clear_script_choice_type_com42](src/shared/clear_script_choice_type_com42.s) |
+| main 68000 | COM_44.P +0x1ED4 | 16 | [clear_script_choice_type_com42](src/shared/clear_script_choice_type_com42.s) |
+| main 68000 | COM_53.P +0x1ED4 | 16 | [clear_script_choice_type_com53](src/shared/clear_script_choice_type_com53.s) |
+| main 68000 | COM_54.P +0x1ED4 | 16 | [clear_script_choice_type_com53](src/shared/clear_script_choice_type_com53.s) |
+| main 68000 | COM_74.P +0x1ED4 | 16 | [clear_script_choice_type_com53](src/shared/clear_script_choice_type_com53.s) |
+| main 68000 | COM_23.P +0x1E7C | 24 | [copy_script_slot_resource_com23](src/shared/copy_script_slot_resource_com23.s) |
+| main 68000 | COM_24.P +0x1E7C | 24 | [copy_script_slot_resource_com23](src/shared/copy_script_slot_resource_com23.s) |
+| main 68000 | SRUN_A.P +0x1BCE | 46 | [srun_a_schedule_script_timed_input_1bce](src/units/srun_a_schedule_script_timed_input_1bce.asm) |
+| main 68000 | SRUN_M.PRG +0x1F3C | 46 | [srun_m_schedule_script_timed_input_1f3c](src/units/srun_m_schedule_script_timed_input_1f3c.asm) |
+| main 68000 | COM_23.P +0x2BF8 | 22 | [queue_script_slot_refresh_com23](src/shared/queue_script_slot_refresh_com23.s) |
+| main 68000 | COM_24.P +0x2BF8 | 22 | [queue_script_slot_refresh_com23](src/shared/queue_script_slot_refresh_com23.s) |
+| main 68000 | SRUN_A.P +0x1F22 | 40 | [srun_a_set_script_slot_resource_1f22](src/units/srun_a_set_script_slot_resource_1f22.asm) |
+| main 68000 | SRUN_M.PRG +0x2290 | 40 | [srun_m_set_script_slot_resource_2290](src/units/srun_m_set_script_slot_resource_2290.asm) |
+| main 68000 | SRUN_X.P +0x1B1C | 40 | [srun_x_set_script_slot_resource_1b1c](src/units/srun_x_set_script_slot_resource_1b1c.asm) |
+| main 68000 | SRUN_A.P +0x1C74 | 38 | [srun_a_schedule_script_record_wait_1c74](src/units/srun_a_schedule_script_record_wait_1c74.asm) |
+| main 68000 | SRUN_M.PRG +0x1FE2 | 38 | [srun_m_schedule_script_record_wait_1fe2](src/units/srun_m_schedule_script_record_wait_1fe2.asm) |
+| main 68000 | SRUN_X.P +0x18C6 | 38 | [srun_x_schedule_script_record_wait_18c6](src/units/srun_x_schedule_script_record_wait_18c6.asm) |
+| main 68000 | COM_23.P +0x29F0 | 18 | [start_primary_choice_com23](src/shared/start_primary_choice_com23.s) |
+| main 68000 | COM_24.P +0x29F0 | 18 | [start_primary_choice_com23](src/shared/start_primary_choice_com23.s) |
+| main 68000 | COM_23.P +0x2A22 | 18 | [start_alternate_choice_com23](src/shared/start_alternate_choice_com23.s) |
+| main 68000 | COM_24.P +0x2A22 | 18 | [start_alternate_choice_com23](src/shared/start_alternate_choice_com23.s) |
 | main 68000 | COM_10.P +0x18E0 | 38 | [schedule_script_record_wait_com10](src/shared/schedule_script_record_wait_com10.s) |
 | main 68000 | COM_11.P +0x18E0 | 38 | [schedule_script_record_wait_com10](src/shared/schedule_script_record_wait_com10.s) |
 | main 68000 | COM_12.P +0x18E0 | 38 | [schedule_script_record_wait_com10](src/shared/schedule_script_record_wait_com10.s) |
