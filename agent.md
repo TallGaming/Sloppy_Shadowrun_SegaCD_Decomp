@@ -8,11 +8,11 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-The pilot and 10370 assembly units cover 10371 spans and 824884 bytes from 1900 sources. Script dispatch and actor editing added 15 routines, 460 spans and 15626 bytes.
+The pilot and 10387 assembly units cover 10388 spans and 856572 bytes from 1913 sources. Actor attribute editors added 13 routines, 17 spans and 31688 bytes.
 
-Strict mapped game code is 823170 / 1603300 bytes (51.34%). Cataloged-body overlap is 675886 / 1355508 (49.86%). Unique catalog overlap is 171142 / 328340 (52.12%). Unique source length is 206708 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 854858 / 1603300 bytes (53.32%). Cataloged-body overlap is 675886 / 1355508 (49.86%). Unique catalog overlap is 171142 / 328340 (52.12%). Unique source length is 230940 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 12352 entries and 11819 closed identities, with no active claims. It includes 118 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 12335 entries and 11836 closed identities, with no active claims. It includes 101 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
 The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BTL header copy with zero dropped events. Track E records 10 conditional cross-file edges and 1600 bytes of vector CFGs. See [handoff](docs/HANDOFF.md) for the receipt and limits.
 
@@ -20,6 +20,23 @@ The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BT
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_12.P +0x67F0 | 1864 | [edit_actor_attributes_com_12](src/shared/edit_actor_attributes_com_12.s) |
+| main 68000 | COM_13.P +0x67F0 | 1864 | [edit_actor_attributes_com_12](src/shared/edit_actor_attributes_com_12.s) |
+| main 68000 | COM_30.P +0x67F0 | 1864 | [edit_actor_attributes_com_30](src/shared/edit_actor_attributes_com_30.s) |
+| main 68000 | COM_72.P +0x67F0 | 1864 | [edit_actor_attributes_com_30](src/shared/edit_actor_attributes_com_30.s) |
+| main 68000 | COM_60.P +0x67F0 | 1864 | [edit_actor_attributes_com_60](src/shared/edit_actor_attributes_com_60.s) |
+| main 68000 | COM_64.P +0x67F0 | 1864 | [edit_actor_attributes_com_60](src/shared/edit_actor_attributes_com_60.s) |
+| main 68000 | COM_62.P +0x67F0 | 1864 | [edit_actor_attributes_com_62](src/shared/edit_actor_attributes_com_62.s) |
+| main 68000 | COM_63.P +0x67F0 | 1864 | [edit_actor_attributes_com_62](src/shared/edit_actor_attributes_com_62.s) |
+| main 68000 | COM_10.P +0x67F0 | 1864 | [com_10_edit_actor_attributes_67f0](src/units/com_10_edit_actor_attributes_67f0.asm) |
+| main 68000 | COM_11.P +0x67F0 | 1864 | [com_11_edit_actor_attributes_67f0](src/units/com_11_edit_actor_attributes_67f0.asm) |
+| main 68000 | COM_14.P +0x67F0 | 1864 | [com_14_edit_actor_attributes_67f0](src/units/com_14_edit_actor_attributes_67f0.asm) |
+| main 68000 | COM_20.P +0x67F0 | 1864 | [com_20_edit_actor_attributes_67f0](src/units/com_20_edit_actor_attributes_67f0.asm) |
+| main 68000 | COM_21.P +0x67F0 | 1864 | [com_21_edit_actor_attributes_67f0](src/units/com_21_edit_actor_attributes_67f0.asm) |
+| main 68000 | COM_22.P +0x67F0 | 1864 | [com_22_edit_actor_attributes_67f0](src/units/com_22_edit_actor_attributes_67f0.asm) |
+| main 68000 | COM_31.P +0x67F0 | 1864 | [com_31_edit_actor_attributes_67f0](src/units/com_31_edit_actor_attributes_67f0.asm) |
+| main 68000 | COM_32.P +0x67F0 | 1864 | [com_32_edit_actor_attributes_67f0](src/units/com_32_edit_actor_attributes_67f0.asm) |
+| main 68000 | COM_33.P +0x67F0 | 1864 | [com_33_edit_actor_attributes_67f0](src/units/com_33_edit_actor_attributes_67f0.asm) |
 | main 68000 | SRUN_X.P +0x17D6 | 16 | [repeat_battle_command_com11](src/shared/repeat_battle_command_com11.s) |
 | main 68000 | SRUN_M.PRG +0x1EC8 | 16 | [repeat_battle_command_com11](src/shared/repeat_battle_command_com11.s) |
 | main 68000 | SRUN_A.P +0x1B5A | 16 | [repeat_battle_command_com11](src/shared/repeat_battle_command_com11.s) |

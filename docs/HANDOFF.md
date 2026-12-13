@@ -1,12 +1,12 @@
 # Handoff - 2026-12-12
 
-The pilot and 10370 assembly units cover 10371 spans and 824884 bytes from 1900 sources. Script dispatch and actor editing added 15 routines, 460 spans and 15626 bytes.
+The pilot and 10387 assembly units cover 10388 spans and 856572 bytes from 1913 sources. Actor attribute editors added 13 routines, 17 spans and 31688 bytes.
 
-Strict mapped game code is 823170 / 1603300 bytes (51.34%). Cataloged-body overlap is 675886 / 1355508 (49.86%). Unique catalog overlap is 171142 / 328340 (52.12%). Unique source length is 206708 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 854858 / 1603300 bytes (53.32%). Cataloged-body overlap is 675886 / 1355508 (49.86%). Unique catalog overlap is 171142 / 328340 (52.12%). Unique source length is 230940 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 12352 entries and 11819 closed identities, with no active claims. It includes 118 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 12335 entries and 11836 closed identities, with no active claims. It includes 101 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
-The pilot and static ISO gates passed. All six gates and 248 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 88510be55377dc1da9a6b91d733e129c1a4a7bff864af8f36dd01f16412dc06d. Doctor reports missing pinned Git Perl and a Python version warning.
+The pilot and static ISO gates passed. All six gates and 248 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 403c2257aa6b52490ff28bb6613a2528cc10037c42964646d5eaa735ed66e033. Doctor reports missing pinned Git Perl and a Python version warning.
 
 ## Track F storage and dispatch
 
@@ -36,4 +36,4 @@ Both boot replays had zero drops. See `build/runtime/subcpu-trace/run-h_12_lsy/v
 
 ## Next priorities
 
-Process 26 distinct Track C2 actor editor bodies at +0x67F0. Check the +0x67CA registration, nested panel and two overlay operands in each copy.
+Finish the 13 remaining +0x67F0 editor variants starting at COM_34.
