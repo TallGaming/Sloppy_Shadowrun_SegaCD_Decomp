@@ -4766,3 +4766,9 @@ COM_11 +9214 handles actor requests. Its request six path saves the restart PC a
 The +725E test has mapped callers at +8DC4 in COM_53, COM_54 and COM_74. The COM_42, COM_43 and COM_44 scene descriptors register +81C4. SRUN_M +3E86 registers +3ECA. The transfer helper remains separate. COM_50 +7502 cycles attribute slots. COM_34 +5A88 enters the selection panel. COM_68 +5E9A restores the saved display task. SRUN_A +5C1C selects the alternate object table.
 
 The 13 routines cover 17 spans and 1278 bytes. Each source matched its canonical slice. All six gates passed.
+
+## Action terms and scene targets
+
+The action sum adds D1.W to D2 after calling +8D4E in COM_23 and COM_24. The detail and action paths use +8DBA for a second zero term. The corresponding pairs are +99DE and +9A4A in COM_42, COM_43 and COM_44, and +9B4E and +9BBA in COM_53, COM_54 and COM_74. All 16 instances share one source.
+
+In COM_23 and COM_24 the verified +94AE callback selects state three at +94EE. The +95CA call enters +99CC. Its branch retains the original return PC and enters the matched +99F6 initializer. The two source bodies account for 18 spans and 72 bytes. All six gates passed.

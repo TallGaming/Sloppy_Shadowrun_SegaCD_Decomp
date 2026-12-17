@@ -1,22 +1,22 @@
 # Handoff - 2026-12-17
 
-The pilot and 15024 assembly units cover 15025 spans and 1085766 bytes from 2614 sources. Actor movement, scene callbacks and panel selection added 13 routines, 17 spans and 1278 bytes.
+The pilot and 15042 assembly units cover 15043 spans and 1085838 bytes from 2616 sources. The final 18 action and scene entries share two bodies and add 72 bytes.
 
-Strict mapped game code is 1084052 / 1604946 bytes (67.54%). Cataloged-body overlap is 875294 / 1355508 (64.57%). Unique catalog overlap is 231010 / 328340 (70.36%). Unique source length is 319816 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 1084124 / 1604946 bytes (67.55%). Cataloged-body overlap is 875366 / 1355508 (64.58%). Unique catalog overlap is 231018 / 328340 (70.36%). Unique source length is 319824 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 7710 entries and 16473 closed identities, with no active claims. It includes 78 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 7694 entries and 16491 closed identities, with no active claims. It includes 80 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
-The pilot and static ISO gates passed. All six gates and 264 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 1c62d0d983fcfcae4abe9d10a6567059eb05404745bf795992336ca09821c8d3. Doctor reports missing pinned Git Perl and a Python version warning.
+The pilot and static ISO gates passed. All six gates and 264 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 81a00ee53f7e9c34b43896306a4b65850e7cb599f67a4af1ec58f2c82cfb738d. Doctor reports missing pinned Git Perl and a Python version warning.
 
 ## Shibuya replay and static audit
 
 The clean boot replay reached Shibuya at frame 211000 with 1683751 events and zero drops. Only COM_11.P and BTL_11.D loaded. SRUN_A.P returned at frame 159180. Its +42EC instruction sets the interrupt mask. It gives no combat edge. See `build/runtime/subcpu-trace/run-kux1510i/validated-boot-receipt.json` and the adjacent `guided-inputs.json`. Select Talk in Shibuya to continue. The final inputs repeat Look.
 
-Command $38 at $210042 uses argument 1. The +1C06 handler indexes +A466 and selects +8320. The store at +832A registers +83D6. The scene path calls +86E8, +8DA4 and +8726. The +927E and +9338 paths expose calls to +95B6 and +980E. The observed +B620 and +B640 entries share one 108-byte body. Slot zero reaches the separate +40E4 tail. Keep +4752, +419C, +9FBA and the +93D6 dynamic exit unresolved.
+Command $38 at $210042 uses argument 1. The +1C06 handler indexes +A466 and selects +8320. The store at +832A registers +83D6. The scene path calls +86E8, +8DA4 and +8726. The +927E and +9338 paths expose calls to +95B6 and +980E. The observed +B620 and +B640 entries share one 108-byte body. Slot zero reaches the separate +40E4 tail. Keep +4752, +419C and +9FBA unresolved. The map records the general +93D6 site as indirect.
 
 The matched paths include the independent 58-byte +40E4 tail and the 108-byte +B620 body with resume +B640. The +4752 entry remains held. The static calls at +84EE, +9334 and +9386 support only the enrolled COM_11 copies. The +8A1C path uses a dynamic trampoline. The +9214 task saves its restart address at record offset +38. The helpers at +4FCA and +4FF4 leave that field intact. The terminal jump at +93D6 uses the saved address.
 
-The ledger at `build/tmp/remainder_ledger.json` assigns each of the 520894 remaining mapped bytes to one category. Range ends are exclusive. The verified exclusions total 77230 bytes. The remaining denominator is 1527716 bytes. Adjusted coverage is 70.96%.
+The ledger at `build/tmp/remainder_ledger.json` assigns each of the 520822 remaining mapped bytes to one category. Range ends are exclusive. The verified exclusions total 77230 bytes. The remaining denominator is 1527716 bytes. Adjusted coverage is 70.96%.
 
 Continue from the Shibuya menu. Verify the actor index before using +9FC8. Keep the +4B48 and +674C vector calls conditional until each call has a residency proof. The +884E branch needs a separate queue entry and a review of the +9210 registration.
 
@@ -69,6 +69,12 @@ The 30736 bytes of +11C6/+11F8 callback code depend on the held +1156 setup fami
 The exclusion count has a lower bound of 77230 bytes. This includes 26180 catalog bytes identical to the nine named COM_10 holds, the four-word record scan and the SRUN_A mailbox. It also includes 43 DMA bodies of 278 bytes, 43 frame helpers of 78 or 92 bytes, 40 renderer bodies of 122 bytes and the 30736 callback bytes. The historical Other category lacks a saved membership list. Do not infer an exact ownership ceiling from this subtotal.
 
 The early display mask permits 128 values for 29 slots. The action table in COM_23 and COM_42 has holes before slot eight. Prove the actual writer and table selection before mapping the callers. Preserve the script callbacks listed with the +5624, +5744, +5856 and SRUN_M +3D44 holds.
+
+## Candidate review
+
+The last 18 queue identities use two shared bodies. The action term returns zero in D1.W. The scene tail enters +99F6. The matched +99CC tail completes a Track C2 gap check. COM_23 and COM_24 now offer one identical 412-byte +94AE body in two queue rows. Check [94AE,962C) and [A354,A372) together before the next batch. SRUN_A +B948 has a call at +6E76. The owner at +66EC depends on unresolved selectors at +1F98 and +1FB4. The separate +B96A tail has an unmapped call at +B7E4.
+
+The clean replay preserves all 1578189 events through frame 171200. The next 105562 events contain no scheduler call or new combat selector. The final frame matches the exploration image. The schedule SHA-256 is 895fe929c085f4a30d4b1e8112d3e840ee08c401367622b6939586270f05c3d3. The receipt SHA-256 is 31e86946107e8f0550d46755503693a7fec86c9952010781b873f75db08f18c4.
 
 ## Next priorities
 

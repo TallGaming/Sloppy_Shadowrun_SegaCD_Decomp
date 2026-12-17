@@ -8,11 +8,11 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-The pilot and 15024 assembly units cover 15025 spans and 1085766 bytes from 2614 sources. Actor movement, scene callbacks and panel selection added 13 routines, 17 spans and 1278 bytes.
+The pilot and 15042 assembly units cover 15043 spans and 1085838 bytes from 2616 sources. The final 18 action and scene entries share two bodies and add 72 bytes.
 
-Strict mapped game code is 1084052 / 1604946 bytes (67.54%). Cataloged-body overlap is 875294 / 1355508 (64.57%). Unique catalog overlap is 231010 / 328340 (70.36%). Unique source length is 319816 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 1084124 / 1604946 bytes (67.55%). Cataloged-body overlap is 875366 / 1355508 (64.58%). Unique catalog overlap is 231018 / 328340 (70.36%). Unique source length is 319824 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 7710 entries and 16473 closed identities, with no active claims. It includes 78 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 7694 entries and 16491 closed identities, with no active claims. It includes 80 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
 The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BTL header copy with zero dropped events. Track E records 10 conditional cross-file edges and 1600 bytes of vector CFGs. See [handoff](docs/HANDOFF.md) for the receipt and limits.
 
@@ -22,6 +22,24 @@ The victory replay verified 12 COM_11 transfers. The observed scheduler roots no
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_23.P +0x8D4E | 4 | [return_zero_action_term](src/shared/return_zero_action_term.s) |
+| main 68000 | COM_23.P +0x8DBA | 4 | [return_zero_action_term](src/shared/return_zero_action_term.s) |
+| main 68000 | COM_23.P +0x99CC | 4 | [enter_scene_target_record](src/shared/enter_scene_target_record.s) |
+| main 68000 | COM_24.P +0x8D4E | 4 | [return_zero_action_term](src/shared/return_zero_action_term.s) |
+| main 68000 | COM_24.P +0x8DBA | 4 | [return_zero_action_term](src/shared/return_zero_action_term.s) |
+| main 68000 | COM_24.P +0x99CC | 4 | [enter_scene_target_record](src/shared/enter_scene_target_record.s) |
+| main 68000 | COM_42.P +0x99DE | 4 | [return_zero_action_term](src/shared/return_zero_action_term.s) |
+| main 68000 | COM_42.P +0x9A4A | 4 | [return_zero_action_term](src/shared/return_zero_action_term.s) |
+| main 68000 | COM_43.P +0x99DE | 4 | [return_zero_action_term](src/shared/return_zero_action_term.s) |
+| main 68000 | COM_43.P +0x9A4A | 4 | [return_zero_action_term](src/shared/return_zero_action_term.s) |
+| main 68000 | COM_44.P +0x99DE | 4 | [return_zero_action_term](src/shared/return_zero_action_term.s) |
+| main 68000 | COM_44.P +0x9A4A | 4 | [return_zero_action_term](src/shared/return_zero_action_term.s) |
+| main 68000 | COM_53.P +0x9B4E | 4 | [return_zero_action_term](src/shared/return_zero_action_term.s) |
+| main 68000 | COM_53.P +0x9BBA | 4 | [return_zero_action_term](src/shared/return_zero_action_term.s) |
+| main 68000 | COM_54.P +0x9B4E | 4 | [return_zero_action_term](src/shared/return_zero_action_term.s) |
+| main 68000 | COM_54.P +0x9BBA | 4 | [return_zero_action_term](src/shared/return_zero_action_term.s) |
+| main 68000 | COM_74.P +0x9B4E | 4 | [return_zero_action_term](src/shared/return_zero_action_term.s) |
+| main 68000 | COM_74.P +0x9BBA | 4 | [return_zero_action_term](src/shared/return_zero_action_term.s) |
 | main 68000 | COM_11.P +0x64BE | 118 | [select_actor_state_route_com11](src/shared/select_actor_state_route_com11.s) |
 | main 68000 | COM_11.P +0x670C | 62 | [finish_actor_state_route_com11](src/shared/finish_actor_state_route_com11.s) |
 | main 68000 | COM_11.P +0x5012 | 64 | [start_actor_panel_request_com11](src/shared/start_actor_panel_request_com11.s) |
