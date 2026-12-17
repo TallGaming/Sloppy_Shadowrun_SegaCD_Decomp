@@ -8,20 +8,37 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-The pilot and 15007 assembly units cover 15008 spans and 1084488 bytes from 2601 sources. COM_11 scene movement and battle input added 14 routines, 14 spans and 2614 bytes.
+The pilot and 15024 assembly units cover 15025 spans and 1085766 bytes from 2614 sources. Actor movement, scene callbacks and panel selection added 13 routines, 17 spans and 1278 bytes.
 
-Strict mapped game code is 1082774 / 1604946 bytes (67.46%). Cataloged-body overlap is 874530 / 1355508 (64.52%). Unique catalog overlap is 230362 / 328340 (70.16%). Unique source length is 318666 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 1084052 / 1604946 bytes (67.54%). Cataloged-body overlap is 875294 / 1355508 (64.57%). Unique catalog overlap is 231010 / 328340 (70.36%). Unique source length is 319816 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 7727 entries and 16456 closed identities, with no active claims. It includes 82 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 7710 entries and 16473 closed identities, with no active claims. It includes 78 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
 The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BTL header copy with zero dropped events. Track E records 10 conditional cross-file edges and 1600 bytes of vector CFGs. See [handoff](docs/HANDOFF.md) for the receipt and limits.
 
-The victory replay verified 12 COM_11 transfers. No new source was enrolled for these observations.
+The victory replay verified 12 COM_11 transfers. The observed scheduler roots now support the matched +B620 body and its +B640 resume.
 
 ## Verified functions since the pilot
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_11.P +0x64BE | 118 | [select_actor_state_route_com11](src/shared/select_actor_state_route_com11.s) |
+| main 68000 | COM_11.P +0x670C | 62 | [finish_actor_state_route_com11](src/shared/finish_actor_state_route_com11.s) |
+| main 68000 | COM_11.P +0x5012 | 64 | [start_actor_panel_request_com11](src/shared/start_actor_panel_request_com11.s) |
+| main 68000 | COM_11.P +0x8CEA | 72 | [finish_scene_grid_task_com11](src/shared/finish_scene_grid_task_com11.s) |
+| main 68000 | COM_11.P +0x9214 | 452 | [run_battle_actor_task_com11](src/shared/run_battle_actor_task_com11.s) |
+| main 68000 | COM_50.P +0x7502 | 148 | [com_50_cycle_attribute_slot_7502](src/units/com_50_cycle_attribute_slot_7502.asm) |
+| main 68000 | COM_34.P +0x5A88 | 12 | [enter_selection_panel_com34](src/shared/enter_selection_panel_com34.s) |
+| main 68000 | SRUN_A.P +0x5C1C | 10 | [srun_a_select_alternate_object_table_5c1c](src/units/srun_a_select_alternate_object_table_5c1c.asm) |
+| main 68000 | COM_68.P +0x5E9A | 70 | [com_68_resume_actor_display_5e9a](src/units/com_68_resume_actor_display_5e9a.asm) |
+| main 68000 | COM_53.P +0x725E | 58 | [test_scene_grid_position_com53](src/shared/test_scene_grid_position_com53.s) |
+| main 68000 | COM_54.P +0x725E | 58 | [test_scene_grid_position_com53](src/shared/test_scene_grid_position_com53.s) |
+| main 68000 | COM_74.P +0x725E | 58 | [test_scene_grid_position_com53](src/shared/test_scene_grid_position_com53.s) |
+| main 68000 | COM_11.P +0x4EAC | 34 | [position_actor_from_cell_com11](src/shared/position_actor_from_cell_com11.s) |
+| main 68000 | COM_42.P +0x81C4 | 6 | [wait_scene_descriptor_delay_com42](src/shared/wait_scene_descriptor_delay_com42.s) |
+| main 68000 | COM_43.P +0x81C4 | 6 | [wait_scene_descriptor_delay_com42](src/shared/wait_scene_descriptor_delay_com42.s) |
+| main 68000 | COM_44.P +0x81C4 | 6 | [wait_scene_descriptor_delay_com42](src/shared/wait_scene_descriptor_delay_com42.s) |
+| main 68000 | SRUN_M.PRG +0x3ECA | 44 | [srun_m_finish_scene_panel_transfer_3eca](src/units/srun_m_finish_scene_panel_transfer_3eca.asm) |
 | main 68000 | COM_11.P +0x40E4 | 58 | [finish_actor_action_com11](src/shared/finish_actor_action_com11.s) |
 | main 68000 | COM_11.P +0x8138 | 52 | [clear_scene_actor_slots_com11](src/shared/clear_scene_actor_slots_com11.s) |
 | main 68000 | COM_11.P +0x83D6 | 770 | [run_scene_grid_task_com11](src/shared/run_scene_grid_task_com11.s) |

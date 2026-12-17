@@ -1,3 +1,3 @@
-State: 15008 matched spans / 1084488 bytes. No active claims.
-Evidence: COM_11 scene movement and battle input added 14 routines, 14 spans and 2614 bytes.
-Next: Continue in Shibuya and verify the remaining action and script selectors.
+State: 15025 matched spans / 1085766 bytes. No active claims.
+Evidence: Actor movement, scene callbacks and panel selection added 13 routines, 17 spans and 1278 bytes.
+Next: Continue from the Shibuya menu and verify the next combat overlay.

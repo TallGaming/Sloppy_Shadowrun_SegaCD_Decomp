@@ -4758,3 +4758,11 @@ The scene task at +83D6 consumes a direction, tests the destination and commits 
 The state dispatcher calls +93D8, +9492, +95B6, +980E and +9F06. The state twelve branch reaches +A45C. The four terminal jumps at +9420, +94FA, +9546 and +9F56 use the continuation from record offset +38. Preserve the absolute long reads at +93E0, +949A and +9F0E.
 
 The scheduler evidence covers +B620 and +B640. Action slot zero independently reaches +40E4. The source ends at +411E. No enrollment relies on the unobserved +4752 action. The queue reader accepts battle resumes only at the reviewed COM_11 range starts. All 14 source files matched their canonical slices.
+
+## Actor movement and scene callbacks
+
+COM_11 +9214 handles actor requests. Its request six path saves the restart PC at +38 in the record. The frame helpers write +32, +31 and +09. The terminal jump at +93D6 reloads the saved PC. The map retains the general indirect site as unresolved. The +64BE route selects the axis order. The +670C and +8CEA tails restore the saved task PC. The +5012 panel links the parent record. The +4EAC helper converts cell coordinates to positions.
+
+The +725E test has mapped callers at +8DC4 in COM_53, COM_54 and COM_74. The COM_42, COM_43 and COM_44 scene descriptors register +81C4. SRUN_M +3E86 registers +3ECA. The transfer helper remains separate. COM_50 +7502 cycles attribute slots. COM_34 +5A88 enters the selection panel. COM_68 +5E9A restores the saved display task. SRUN_A +5C1C selects the alternate object table.
+
+The 13 routines cover 17 spans and 1278 bytes. Each source matched its canonical slice. All six gates passed.

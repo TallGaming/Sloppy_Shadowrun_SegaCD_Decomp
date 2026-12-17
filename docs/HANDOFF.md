@@ -1,12 +1,12 @@
 # Handoff - 2026-12-17
 
-The pilot and 15007 assembly units cover 15008 spans and 1084488 bytes from 2601 sources. COM_11 scene movement and battle input added 14 routines, 14 spans and 2614 bytes.
+The pilot and 15024 assembly units cover 15025 spans and 1085766 bytes from 2614 sources. Actor movement, scene callbacks and panel selection added 13 routines, 17 spans and 1278 bytes.
 
-Strict mapped game code is 1082774 / 1604946 bytes (67.46%). Cataloged-body overlap is 874530 / 1355508 (64.52%). Unique catalog overlap is 230362 / 328340 (70.16%). Unique source length is 318666 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 1084052 / 1604946 bytes (67.54%). Cataloged-body overlap is 875294 / 1355508 (64.57%). Unique catalog overlap is 231010 / 328340 (70.36%). Unique source length is 319816 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 7727 entries and 16456 closed identities, with no active claims. It includes 82 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 7710 entries and 16473 closed identities, with no active claims. It includes 78 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
-The pilot and static ISO gates passed. All six gates and 264 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 cc8294a0dacb8e2531eff4d5b316e60c86320796f527436dc9876e7f1d8b6a01. Doctor reports missing pinned Git Perl and a Python version warning.
+The pilot and static ISO gates passed. All six gates and 264 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 1c62d0d983fcfcae4abe9d10a6567059eb05404745bf795992336ca09821c8d3. Doctor reports missing pinned Git Perl and a Python version warning.
 
 ## Shibuya replay and static audit
 
@@ -14,7 +14,11 @@ The clean boot replay reached Shibuya at frame 211000 with 1683751 events and ze
 
 Command $38 at $210042 uses argument 1. The +1C06 handler indexes +A466 and selects +8320. The store at +832A registers +83D6. The scene path calls +86E8, +8DA4 and +8726. The +927E and +9338 paths expose calls to +95B6 and +980E. The observed +B620 and +B640 entries share one 108-byte body. Slot zero reaches the separate +40E4 tail. Keep +4752, +419C, +9FBA and the +93D6 dynamic exit unresolved.
 
-The matched paths include the independent 58-byte +40E4 tail and the 108-byte +B620 body with resume +B640. The +4752 entry remains held. The static calls at +84EE, +9334 and +9386 support only the enrolled COM_11 copies. The +8A1C path uses a dynamic trampoline. Check the +9214 exit separately before enrollment.
+The matched paths include the independent 58-byte +40E4 tail and the 108-byte +B620 body with resume +B640. The +4752 entry remains held. The static calls at +84EE, +9334 and +9386 support only the enrolled COM_11 copies. The +8A1C path uses a dynamic trampoline. The +9214 task saves its restart address at record offset +38. The helpers at +4FCA and +4FF4 leave that field intact. The terminal jump at +93D6 uses the saved address.
+
+The ledger at `build/tmp/remainder_ledger.json` assigns each of the 520894 remaining mapped bytes to one category. Range ends are exclusive. The verified exclusions total 77230 bytes. The remaining denominator is 1527716 bytes. Adjusted coverage is 70.96%.
+
+Continue from the Shibuya menu. Verify the actor index before using +9FC8. Keep the +4B48 and +674C vector calls conditional until each call has a residency proof. The +884E branch needs a separate queue entry and a review of the +9210 registration.
 
 ## Track F storage and dispatch
 
@@ -60,7 +64,7 @@ The scheduler visited +B620 and +B640. The six movement resumes retained $FFA502
 
 ## Remaining proof gaps
 
-The 30736 bytes of +11C6/+11F8 callback code depend on the held +1156 setup family. Preserve the callbacks. The original 41112 bytes outside the catalog also included 10376 other bytes. Two callback matches removed 540 of those bytes. The disjoint ledger counts 41194 unmatched bytes outside the catalog after the scene matches.
+The 30736 bytes of +11C6/+11F8 callback code depend on the held +1156 setup family. Preserve the callbacks. The original 41112 bytes outside the catalog also included 10376 other bytes. Two callback matches removed 540 of those bytes. The disjoint ledger counts 40680 unmatched bytes outside the catalog after the scene matches.
 
 The exclusion count has a lower bound of 77230 bytes. This includes 26180 catalog bytes identical to the nine named COM_10 holds, the four-word record scan and the SRUN_A mailbox. It also includes 43 DMA bodies of 278 bytes, 43 frame helpers of 78 or 92 bytes, 40 renderer bodies of 122 bytes and the 30736 callback bytes. The historical Other category lacks a saved membership list. Do not infer an exact ownership ceiling from this subtotal.
 

@@ -14675,12 +14675,14 @@
         },
         {
           "evidence": [
+            "byte-exact maintained unit entry: srun-m-finish-scene-panel-transfer-3eca",
             "verified record callback producer: SRUN_M.PRG:record-pool:51d0:3e86:3eca"
           ],
           "file_offset": 16074,
           "in_ghidra": false,
-          "kind": "indirect_target",
+          "kind": "function",
           "kinds": [
+            "function",
             "indirect_target"
           ],
           "pc": 16727754,
@@ -23730,7 +23732,6 @@
         "new_callback_entries": [
           8802,
           15740,
-          16074,
           28158
         ],
         "newly_mapped_direct_calls": [
@@ -23858,42 +23859,6 @@
             "callback_file_offset": 15740,
             "instruction_bytes": "61001504",
             "site_file_offset": 15918,
-            "target_file_offset": 21300
-          },
-          {
-            "callback_edge_ids": [
-              "SRUN_M.PRG:record-pool:51d0:3e86:3eca"
-            ],
-            "callback_file_offset": 16074,
-            "instruction_bytes": "61001468",
-            "site_file_offset": 16074,
-            "target_file_offset": 21300
-          },
-          {
-            "callback_edge_ids": [
-              "SRUN_M.PRG:record-pool:51d0:3e86:3eca"
-            ],
-            "callback_file_offset": 16074,
-            "instruction_bytes": "6100173c",
-            "site_file_offset": 16092,
-            "target_file_offset": 22042
-          },
-          {
-            "callback_edge_ids": [
-              "SRUN_M.PRG:record-pool:51d0:3e86:3eca"
-            ],
-            "callback_file_offset": 16074,
-            "instruction_bytes": "61001452",
-            "site_file_offset": 16096,
-            "target_file_offset": 21300
-          },
-          {
-            "callback_edge_ids": [
-              "SRUN_M.PRG:record-pool:51d0:3e86:3eca"
-            ],
-            "callback_file_offset": 16074,
-            "instruction_bytes": "61001442",
-            "site_file_offset": 16112,
             "target_file_offset": 21300
           }
         ],
@@ -26327,7 +26292,7 @@
         {
           "end": 16118,
           "evidence": [
-            "strict callback CFG; proven possible registration edge SRUN_M.PRG:record-pool:51d0:3e86:3eca"
+            "byte-exact maintained instruction-only unit: srun-m-finish-scene-panel-transfer-3eca"
           ],
           "kind": "code",
           "start": 16074
@@ -34136,7 +34101,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [23518]"
+            "decoded calls at file offsets [23518]",
+            "byte-exact maintained unit entry: srun-a-select-alternate-object-table-5c1c"
           ],
           "file_offset": 23580,
           "in_ghidra": true,
@@ -52710,7 +52676,7 @@
         {
           "end": 23590,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: srun-a-select-alternate-object-table-5c1c"
           ],
           "kind": "code",
           "start": 23580
@@ -102251,6 +102217,7 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded calls at file offsets [17184, 17294, 17382, 26406, 34790, 36132, 39040, 40010, 46394]",
+            "byte-exact maintained unit entry: com-11-position-actor-from-cell-4eac",
             "COM_11 decoded call at +0x9348 from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc"
           ],
           "file_offset": 20140,
@@ -102419,6 +102386,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
+            "byte-exact maintained unit entry: com-11-start-actor-panel-request-5012",
             "COM_11 decoded call at +0x935E from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc"
           ],
           "file_offset": 20498,
@@ -103709,6 +103677,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
+            "byte-exact maintained unit entry: com-11-select-actor-state-route-64be",
             "decoded incoming branch from another unit at file+0xA462"
           ],
           "file_offset": 25790,
@@ -103762,6 +103731,7 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded branch from other catalog body: [25892, 25904]",
             "decoded incoming branch(es) [25892, 25904]",
+            "byte-exact maintained unit entry: com-11-finish-actor-state-route-670c",
             "decoded incoming branch from another unit at file+0x6524",
             "decoded incoming branch from another unit at file+0x6530"
           ],
@@ -105673,6 +105643,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
+            "byte-exact maintained unit entry: com-11-finish-scene-grid-task-8cea",
             "decoded incoming branch from another unit at file+0x8AE8"
           ],
           "file_offset": 36074,
@@ -105974,12 +105945,14 @@
         },
         {
           "evidence": [
+            "byte-exact maintained unit entry: com-11-run-battle-actor-task-9214",
             "literal stored PC now supported by maintained-source instruction boundary"
           ],
           "file_offset": 37396,
           "in_ghidra": false,
-          "kind": "resume_point",
+          "kind": "function",
           "kinds": [
+            "function",
             "resume_point"
           ],
           "pc": 16749076,
@@ -124296,7 +124269,7 @@
         {
           "end": 20174,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-11-position-actor-from-cell-4eac"
           ],
           "kind": "code",
           "start": 20140
@@ -124352,7 +124325,7 @@
         {
           "end": 20562,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-11-start-actor-panel-request-5012"
           ],
           "kind": "code",
           "start": 20498
@@ -124958,7 +124931,7 @@
         {
           "end": 25908,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-11-select-actor-state-route-64be"
           ],
           "kind": "code",
           "start": 25790
@@ -124982,7 +124955,7 @@
         {
           "end": 26442,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-11-finish-actor-state-route-670c"
           ],
           "kind": "code",
           "start": 26380
@@ -126060,7 +126033,7 @@
         {
           "end": 36146,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-11-finish-scene-grid-task-8cea"
           ],
           "kind": "code",
           "start": 36074
@@ -126178,44 +126151,12 @@
           "status": "UNRESOLVED"
         },
         {
-          "end": 37502,
+          "end": 37848,
           "evidence": [
-            "COM_11 static successors of 0x927e from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc"
+            "byte-exact maintained instruction-only unit: com-11-run-battle-actor-task-9214"
           ],
           "kind": "code",
           "start": 37396
-        },
-        {
-          "end": 37508,
-          "evidence": [
-            "COM_11 observed entry and strict decode"
-          ],
-          "kind": "code",
-          "start": 37502
-        },
-        {
-          "end": 37688,
-          "evidence": [
-            "COM_11 static successors of 0x927e from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc"
-          ],
-          "kind": "code",
-          "start": 37508
-        },
-        {
-          "end": 37694,
-          "evidence": [
-            "COM_11 observed entry and strict decode"
-          ],
-          "kind": "code",
-          "start": 37688
-        },
-        {
-          "end": 37848,
-          "evidence": [
-            "COM_11 static successors of 0x927e from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc"
-          ],
-          "kind": "code",
-          "start": 37694
         },
         {
           "end": 37922,
@@ -495172,7 +495113,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-34-enter-selection-panel-5a88"
           ],
           "file_offset": 23176,
           "in_ghidra": true,
@@ -515244,7 +515185,7 @@
         {
           "end": 23188,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-34-enter-selection-panel-5a88"
           ],
           "kind": "code",
           "start": 23176
@@ -618663,12 +618604,14 @@
         },
         {
           "evidence": [
+            "byte-exact maintained unit entry: com-42-wait-scene-descriptor-delay-81c4",
             "verified record callback producer: COM_42.P:record-pool:35bc:8176:81c4"
           ],
           "file_offset": 33220,
           "in_ghidra": false,
-          "kind": "indirect_target",
+          "kind": "function",
           "kinds": [
+            "function",
             "indirect_target"
           ],
           "pc": 16744900,
@@ -630764,7 +630707,6 @@
         "new_callback_entries": [
           7626,
           29362,
-          33220,
           33606
         ],
         "newly_mapped_direct_calls": [
@@ -630929,15 +630871,6 @@
             "instruction_bytes": "610004f8",
             "site_file_offset": 29604,
             "target_file_offset": 30878
-          },
-          {
-            "callback_edge_ids": [
-              "COM_42.P:record-pool:35bc:8176:81c4"
-            ],
-            "callback_file_offset": 33220,
-            "instruction_bytes": "6100b528",
-            "site_file_offset": 33220,
-            "target_file_offset": 14062
           },
           {
             "callback_edge_ids": [
@@ -634924,7 +634857,7 @@
         {
           "end": 33226,
           "evidence": [
-            "strict callback CFG; proven possible registration edge COM_42.P:record-pool:35bc:8176:81c4"
+            "byte-exact maintained instruction-only unit: com-42-wait-scene-descriptor-delay-81c4"
           ],
           "kind": "code",
           "start": 33220
@@ -644747,12 +644680,14 @@
         },
         {
           "evidence": [
+            "byte-exact maintained unit entry: com-43-wait-scene-descriptor-delay-81c4",
             "verified record callback producer: COM_43.P:record-pool:35bc:8176:81c4"
           ],
           "file_offset": 33220,
           "in_ghidra": false,
-          "kind": "indirect_target",
+          "kind": "function",
           "kinds": [
+            "function",
             "indirect_target"
           ],
           "pc": 16744900,
@@ -656848,7 +656783,6 @@
         "new_callback_entries": [
           7626,
           29362,
-          33220,
           33606
         ],
         "newly_mapped_direct_calls": [
@@ -657013,15 +656947,6 @@
             "instruction_bytes": "610004f8",
             "site_file_offset": 29604,
             "target_file_offset": 30878
-          },
-          {
-            "callback_edge_ids": [
-              "COM_43.P:record-pool:35bc:8176:81c4"
-            ],
-            "callback_file_offset": 33220,
-            "instruction_bytes": "6100b528",
-            "site_file_offset": 33220,
-            "target_file_offset": 14062
           },
           {
             "callback_edge_ids": [
@@ -661008,7 +660933,7 @@
         {
           "end": 33226,
           "evidence": [
-            "strict callback CFG; proven possible registration edge COM_43.P:record-pool:35bc:8176:81c4"
+            "byte-exact maintained instruction-only unit: com-43-wait-scene-descriptor-delay-81c4"
           ],
           "kind": "code",
           "start": 33220
@@ -670831,12 +670756,14 @@
         },
         {
           "evidence": [
+            "byte-exact maintained unit entry: com-44-wait-scene-descriptor-delay-81c4",
             "verified record callback producer: COM_44.P:record-pool:35bc:8176:81c4"
           ],
           "file_offset": 33220,
           "in_ghidra": false,
-          "kind": "indirect_target",
+          "kind": "function",
           "kinds": [
+            "function",
             "indirect_target"
           ],
           "pc": 16744900,
@@ -682932,7 +682859,6 @@
         "new_callback_entries": [
           7626,
           29362,
-          33220,
           33606
         ],
         "newly_mapped_direct_calls": [
@@ -683097,15 +683023,6 @@
             "instruction_bytes": "610004f8",
             "site_file_offset": 29604,
             "target_file_offset": 30878
-          },
-          {
-            "callback_edge_ids": [
-              "COM_44.P:record-pool:35bc:8176:81c4"
-            ],
-            "callback_file_offset": 33220,
-            "instruction_bytes": "6100b528",
-            "site_file_offset": 33220,
-            "target_file_offset": 14062
           },
           {
             "callback_edge_ids": [
@@ -687092,7 +687009,7 @@
         {
           "end": 33226,
           "evidence": [
-            "strict callback CFG; proven possible registration edge COM_44.P:record-pool:35bc:8176:81c4"
+            "byte-exact maintained instruction-only unit: com-44-wait-scene-descriptor-delay-81c4"
           ],
           "kind": "code",
           "start": 33220
@@ -696554,7 +696471,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-50-cycle-attribute-slot-7502"
           ],
           "file_offset": 29954,
           "in_ghidra": true,
@@ -715899,7 +715816,7 @@
         {
           "end": 30102,
           "evidence": [
-            "schema-2 exact body range; strict M68000 decode"
+            "byte-exact maintained instruction-only unit: com-50-cycle-attribute-slot-7502"
           ],
           "kind": "code",
           "start": 29954
@@ -786425,7 +786342,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-53-test-scene-grid-position-725e"
           ],
           "file_offset": 29278,
           "in_ghidra": true,
@@ -802556,12 +802473,28 @@
           "start": 29192
         },
         {
-          "end": 29362,
+          "end": 29278,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 29250
+        },
+        {
+          "end": 29336,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-53-test-scene-grid-position-725e"
+          ],
+          "kind": "code",
+          "start": 29278
+        },
+        {
+          "end": 29362,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 29336
         },
         {
           "end": 29620,
@@ -811688,7 +811621,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-54-test-scene-grid-position-725e"
           ],
           "file_offset": 29278,
           "in_ghidra": true,
@@ -827819,12 +827752,28 @@
           "start": 29192
         },
         {
-          "end": 29362,
+          "end": 29278,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 29250
+        },
+        {
+          "end": 29336,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-54-test-scene-grid-position-725e"
+          ],
+          "kind": "code",
+          "start": 29278
+        },
+        {
+          "end": 29362,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 29336
         },
         {
           "end": 29620,
@@ -1077656,7 +1077605,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [19500]"
+            "decoded calls at file offsets [19500]",
+            "byte-exact maintained unit entry: com-68-resume-actor-display-5e9a"
           ],
           "file_offset": 24218,
           "in_ghidra": true,
@@ -1098410,12 +1098360,20 @@
           "start": 24184
         },
         {
+          "end": 24288,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-68-resume-actor-display-5e9a"
+          ],
+          "kind": "code",
+          "start": 24218
+        },
+        {
           "end": 24416,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
-          "start": 24218
+          "start": 24288
         },
         {
           "end": 24436,
@@ -1230655,7 +1230613,7 @@
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "incoming control flow from additional byte-exact maintained code"
+            "byte-exact maintained unit entry: com-74-test-scene-grid-position-725e"
           ],
           "file_offset": 29278,
           "in_ghidra": true,
@@ -1246786,12 +1246744,28 @@
           "start": 29192
         },
         {
-          "end": 29362,
+          "end": 29278,
           "evidence": [
             "schema-2 exact body range; strict M68000 decode"
           ],
           "kind": "code",
           "start": 29250
+        },
+        {
+          "end": 29336,
+          "evidence": [
+            "byte-exact maintained instruction-only unit: com-74-test-scene-grid-position-725e"
+          ],
+          "kind": "code",
+          "start": 29278
+        },
+        {
+          "end": 29362,
+          "evidence": [
+            "schema-2 exact body range; strict M68000 decode"
+          ],
+          "kind": "code",
+          "start": 29336
         },
         {
           "end": 29620,
@@ -1250337,11 +1250311,11 @@
     "reference/code_map_trace_evidence.json": "6f615fa1b46317bf3d5139e008e73598d813b4b5acee5eb9857509613beb9f3b",
     "reference/code_map_vendor_evidence.json": "8dc757288c41b032457e2d7a5fa2fc1c5a74b306806c2fb2db4a35bf8187e7dc",
     "reference/combat_evidence.json": "8567f7f7189567feea1dccdbfdd17cbc7a247599e4c9f180249be9445ea3c398",
-    "reference/function_census.json": "bf3e8e40d1ce8b0072152bf2bd1f455881d0b0de98bd318564027fc61bd1d02d",
+    "reference/function_census.json": "f1dbc3a26594295301446a0b9b4bc4c63a1f59e83b55defca7e37fd2fc2b8d3a",
     "reference/ghidra_function_discovery.json": "cf7275b3567355eae48515b6d560dc1920b045f451ab7a18034df59bddb1e169",
     "reference/ghidra_vendor_comparison.json": "f4245086831ab8e71c96307fda17aef62193105fa0042f96960759ba1ce4cb38",
     "reference/inventory.json": "720dd688f9d5846527bd2c9d2cb06028ee283ab692c65792e48c061d10cfc9ca",
-    "reference/manifest.json": "98462dccc8f42c96a23f90ae8d8e34381f9ca2be988c7228c159185736ef0258",
+    "reference/manifest.json": "a8b0918b0caa69fae41edf71b3ae13097da683b70c8d937a1a00691006277d52",
     "reference/static-checkpoints/function-census-reconciliation-2026-12-01/audit.json": "21f55a17e60514908aec65d79a87b91ddaf43d091946bb24d25923e8a8d18b57",
     "reference/track_e_evidence.json": "5e580b03a2aa582dd8f875a701f71968d8709d669dd6c2e49e2126db4d6a88a7",
     "reference/track_f_evidence.json": "c4441770d040e98fa78565bb01ff2188308bf372acc58c9e0031481c6cae98b9",
@@ -1250657,6 +1250631,7 @@
     "src/shared/enter_scene_mode_two_com23.s": "c4f29c3ff0cc04c48a7832e46780aa7825182da064cec9cc30dff60be45bdc35",
     "src/shared/enter_scene_mode_two_com42.s": "a36388c2b31e62a170a8e95e4a89a955d2dc3a03174d46b91f6c11a21fc192c7",
     "src/shared/enter_script_group.s": "2a2772d8c0a8b8caed240f4c6e602045851d39582ac96a85d842ca76d0b1faf9",
+    "src/shared/enter_selection_panel_com34.s": "ba3274f3019dd49edbcba7d037c253299bb912d2ed6d83fbbbd96098b5d861af",
     "src/shared/evaluate_scene_grid_cell_com42.s": "5c1bcea6ee138da7c4871023335c0f3af8989acc81902af22d042991c54156c6",
     "src/shared/exchange_selected_record_slot.s": "3beb7a3b590e1abb95e2eaa1e14bb113c38e21e489009710de032bcb5091dda3",
     "src/shared/expand_resource_field_pairs.s": "83bb4d35ff6b65d8c4b099afab04f2ba334fb4a730b75a862b913f991ad40594",
@@ -1250680,7 +1250655,9 @@
     "src/shared/find_record_option_index_com23_8524.s": "2f296a9a6f122398d7e02e401cec36150bbf5e1db981cc9490c2c24e1ecca97c",
     "src/shared/find_record_with_value.s": "df63772366598c0a68c6a02e6e506e3b5b978b80217c5d4ef7ee30c31afe8e57",
     "src/shared/finish_actor_action_com11.s": "653b5c97f7acd4944534c0c7254dd007e8ef59d74d18a3a7f8c0a8b605647a29",
+    "src/shared/finish_actor_state_route_com11.s": "ded8b1637c03482899490089a479cdf75fa685da3b1a4ce22a63d94da2177860",
     "src/shared/finish_record_grid_display_task.s": "6e374d0c34f4f25c1d872409cc02d200c27718f42e1cf783e9bf15e4190f0572",
+    "src/shared/finish_scene_grid_task_com11.s": "4ad09376b0d0b79893baa08bf97bcb2660979c6a9f751ecfceab6f9d67a21049",
     "src/shared/get_action_word_offset_com23.s": "2ce5bfcdc8c39597af021a8ed972281ecf32548e99662a00be3dea7249675dfc",
     "src/shared/grid_cell_address_from_coordinates.s": "2581779ff193aa1b6175340703e85980dd40c8192e915139e2712c076cba96d6",
     "src/shared/grid_cell_address_from_record.s": "9cb24eb42f4ea46fb338b5374774428b318c5e835b2101ab509273aad1ba497c",
@@ -1250779,6 +1250756,7 @@
     "src/shared/play_scene_action_five.s": "b98e69f4463a24c6c63ba24eb358c8cdebc11c2f37abaea2887366c80f1bd890",
     "src/shared/play_scene_action_four.s": "05ef60a12d301735b2988c4547bef7dc58e78382f4257b958fa887b831ba1da7",
     "src/shared/poll_battle_grid_input_com11.s": "7b28bfd37b1c293033cef003d1969d37474de883d2541b276de8ca54b2e60220",
+    "src/shared/position_actor_from_cell_com11.s": "c877658a6a0445db005b4663bbb66ecaab5db3c4baa4f8a1411d5fc7d5dd6fdb",
     "src/shared/position_display_from_selected_record.s": "5cdcee5fb13b6f46896b29735a6fb46a37061cf2be3aa16c03df353ccf270723",
     "src/shared/prepare_acting_record_action_counts_com23_9400.s": "daf0481dc9c8b5ecbcdcb7321af29de71743571ed513850b83ca6b8b0ade342b",
     "src/shared/prepare_acting_record_counts.s": "50c808d739f902baa61ac4ca89eeb3078db62c515a1c3ab0f413e0c35d0c7511",
@@ -1251086,6 +1251064,7 @@
     "src/shared/run_action_record_option_task_com23.s": "bfd3c88622dd034d28eb77c480acfd035f84e13e662427305d63c5b90c9a6b65",
     "src/shared/run_action_record_option_task_com42.s": "b43af1e032f4c9029b5130feed2b011152c955f3764280a24e548c355e90c583",
     "src/shared/run_action_record_option_task_com53.s": "8f93a1b9e23c431cb2d7abc15b376025bdad8d46ce0342df8998a35503c41f9a",
+    "src/shared/run_battle_actor_task_com11.s": "2d380e7d3c43a9456e80965b5c5d5d236c71ae1fae965913baf3c3fd81b9d583",
     "src/shared/run_dialogue_task_com23.s": "2f0f7903f275fdd0ff1fd50a54850535bbf35aa4f04df666fd5234adac87d14e",
     "src/shared/run_dialogue_task_com42.s": "bb8537ec7f29d9f437a871a06ee2af640a23f9806ad613f6866850031566ce7e",
     "src/shared/run_dialogue_task_com53.s": "fed5821696bc7c47c621a4c27a8f3d1145d5be7347f1ee2360ef821be4ad3cdb",
@@ -1251189,6 +1251168,7 @@
     "src/shared/select_action_result_com_60.s": "59ce1d34bacd5cfdcb7fe3fc46efd0e15d2f532927e54f0c45aab4727eb1867a",
     "src/shared/select_action_result_com_62.s": "5b25e5228d2121c1092d72eefef330c4a981577483ae08f5d1140237fd15b551",
     "src/shared/select_actor_scan_com11.s": "700a462410d082f2ff5f98dcd873f345ba95b68465a6cc5eba352d4ae69426eb",
+    "src/shared/select_actor_state_route_com11.s": "38d44977702536b4d51ff50fc20ca92b9c003c12c8293780bb818f0fb1801e2f",
     "src/shared/select_battle_script_path_com11.s": "f8fd87bc4d3d003cb54d87ec61d9c7895fc176c0535c6bfb0ea943ac15ffa094",
     "src/shared/select_choice_command_28_0.s": "b6444abc07403277350a78b590f3384a30497eb2aca2f1b0ca98b8afc253d2f4",
     "src/shared/select_choice_command_28_1.s": "2c8865a7690ef1abb7521f61173382491098ec58db0f0c7088f55be252f09ea8",
@@ -1251288,6 +1251268,7 @@
     "src/shared/stage_scene_slot_value_com42.s": "fca78e2f4f76fdb5954adaeb0e4407ffd07b44133ca6120f91a3c766da721834",
     "src/shared/start_action_record_option_task_com23.s": "be88cb1d8e728fd3955370f98bb94cb2b76e46f7e8aeeb8346c702fec991167e",
     "src/shared/start_action_value_animation.s": "1e3bdbcffbe5d06c6d031c9a95c0a418fed84471ca224d5933ba05d0b2c4572e",
+    "src/shared/start_actor_panel_request_com11.s": "4cb3d4cf95bae92547301dec66baf3ed66d21051ea5e0eece4c6d36263d71bf2",
     "src/shared/start_alternate_choice_com23.s": "bd4de9edf5dfabf51b99ff1a4a9690bbca70e8f03329107c6bd609c9bebfca68",
     "src/shared/start_battle_grid_choice_com11.s": "50a9d1a284e0ea8972538e014995c4f30d44b61fad7e86599ad4f8c76e939398",
     "src/shared/start_grid_actor_com11.s": "6dedaf6bae80304bfde8609955f079ca96f5fbb36012140199f1adc1b0c4b7ff",
@@ -1251428,6 +1251409,7 @@
     "src/shared/test_scene_destination_com11.s": "d08bcd8f625bd1ee6514d22c416161b869c969509cebb9585628dc1fbc6b4ff2",
     "src/shared/test_scene_grid_cell_com23.s": "4315d4dc6631d13b75c8bfc16cf3464646897efd57b43046e338c6279cecee95",
     "src/shared/test_scene_grid_cell_range.s": "d8f9e7d566b2398c6354c1969065829ecda8533e35e885a117c93fc764e2e12a",
+    "src/shared/test_scene_grid_position_com53.s": "7b3fa59034b5060f9912c20c1f18095de8a971e7e207d595a243627c08d89791",
     "src/shared/update_group_visit_flags.s": "c36fd9827ea369e34df4b78f8cb66a05f6f65ee595e82b1951c74ae7bdb87d44",
     "src/shared/update_linked_record_direction.s": "48c44391126a0e927426fea8e39b3ddb3b7c998bde36e345e6ee54e7aec44ee6",
     "src/shared/update_record_action_result_with_scene_com23_93da.s": "f9d353ce6c2d9ccf8369275c1a283de6eef2bd80a97d65a59016f567f4df6892",
@@ -1251459,6 +1251441,7 @@
     "src/shared/wait_for_timer_or_save_continuation.s": "6cbabb469313545c92c880ff4719d17abc0959f1264abfafd7f33cb4bb6b47b4",
     "src/shared/wait_scene_action_seven.s": "41c59aba6eef1c54de055df7f41be85f6e06a814b331207f4b9ce113d723cc9b",
     "src/shared/wait_scene_choice_timer_com23.s": "2ebdebbecf653627b1869076987d4bddb07eb507cf4a2351945734628ed86837",
+    "src/shared/wait_scene_descriptor_delay_com42.s": "ce8c73145c491b7db5d691f7761fb640f809fd2226c9d4b64ce5fb7fa3450541",
     "src/shared/wait_script_completion_flag_com10.s": "66b5ec7b0beb5c86e25f79439983fffebcf1f1f954bbee6bfa9ccee0e558da6d",
     "src/shared/wait_script_completion_flag_com23.s": "0328834f495619e6358e095955cc215cb2112b22e4e3076be65a3f18b0248bfa",
     "src/shared/wait_script_completion_flag_com42.s": "d2efba1fec0f19212846ab2bef6003347268cacaac2839ddda563c766cdf9907",
@@ -1251938,6 +1251921,7 @@
     "src/units/com_50_configure_selected_record_frame_9598.asm": "b890646c11271df87fabd1d7228be21d8abdc608bfe4bcab933ec4377388d113",
     "src/units/com_50_continue_record_value_panels_6082.asm": "c706afea891714b2955a2f0e6157fec180d6286ab7297566b1f6e533006223aa",
     "src/units/com_50_copy_record_view_descriptors_9c22.asm": "6a08cc3b9ace72f984da8046a47e0f1f65d28cf6870a9f35639cbb8342848c8e",
+    "src/units/com_50_cycle_attribute_slot_7502.asm": "950ba2a2c353ced45660262df21a9b06741c5bec24ba6f7e1b0393df870574bc",
     "src/units/com_50_draw_actor_attribute_rows_6f1a.asm": "a9a6795249322c719a1f5397b96abb49d392f7fef54a0de7a744fa6cf2c0111e",
     "src/units/com_50_draw_panel_tile_pair_7bae.asm": "165a3a82f6932ac782797e00df674b8304789a130747e220b581ccf9b67c2cd9",
     "src/units/com_50_draw_record_attribute_bar_6fbe.asm": "b0226f8cf58471aebd3621763a4ee367ec8c7e158fbed0bba4a9db19e79b5542",
@@ -1252428,6 +1252412,7 @@
     "src/units/com_68_resolve_grid_cell_display_9e42.asm": "6f8e45da3cd7a08f2235e12b4816d998303e859f63ebeaf7b36942cdc9d4bf63",
     "src/units/com_68_restore_script_and_wait_20ce.asm": "3d67244f8a3634866d6135dac124e65e5998f93110e763b7695d9186005f7a6e",
     "src/units/com_68_restore_script_display_slot_26c8.asm": "dd32bf4d167592dea05b0f767f0f7443ef16744afb0d8d19bb12b7806edb8557",
+    "src/units/com_68_resume_actor_display_5e9a.asm": "2e8879990513f4ca93ce5ea29c536386c9431ae82322645be89da3f40412b8a2",
     "src/units/com_68_resume_scene_mode_two_235e.asm": "7d46a907ed442e48792a4ed098554206936ee3fb3bf6b95cc5c8d931b3b61719",
     "src/units/com_68_resume_script_after_delay_183c.asm": "c9ee4aac1a25cb451cbc0fd46971ba455504e685b6302644304f2b81fdd5f431",
     "src/units/com_68_rewind_script_argument_2a92.asm": "ad14a245e3fe330c55c6fc7a5f98b40e3c7fb3ade716b5b12d6efa82c4ccf345",
@@ -1252721,6 +1252706,7 @@
     "src/units/srun_a_script_service_wrapper_a350.asm": "be28f1125593599557f0a37ece0a577328404b4f65f8f3f2a3d6b2786d67fce9",
     "src/units/srun_a_script_text_page_copy_fill_ae92.asm": "1b652cb2a6dc0836bf46115381d7255802b6b55d14217534924b9eaea4e260e3",
     "src/units/srun_a_script_text_stream_handler_adbe.asm": "9f54e4bb39d0be90656c003319cdbd6e0bde16d989a5606316d1f8db55e9a87b",
+    "src/units/srun_a_select_alternate_object_table_5c1c.asm": "9d5be141ef6ca3c656184ec4c3ce385f6cd8d376cf2b0a4680756333a6bce092",
     "src/units/srun_a_select_summary_tile_pair_7c96.asm": "822c2840be6271aaf8a79fee4323b527e89be2c19034858395bedd6972bf588d",
     "src/units/srun_a_selected_group_index_lookup_a69e.asm": "703fe5952baed875eafeab8bea41b8073c6795e09df9d2a1e6cf07f091aa5dd0",
     "src/units/srun_a_selected_record_triplet_display_6dd0.asm": "cc3dacce542ace8f0cd04fff3a4ec75d1fa805a03c39833fc20c9fd44f0d16a4",
@@ -1252796,6 +1252782,7 @@
     "src/units/srun_m_enter_scene_mode_two_29a0.asm": "55fd870971f53ebb7c5b93127551e30a5a82b41950975010533c2f87ca3321f1",
     "src/units/srun_m_enter_script_group_23a4.asm": "20ba880a52b2de789c8ff81c3e8a51a22fec9521a9ad7cca40187c310661ef52",
     "src/units/srun_m_finish_linked_record_pair_408e.asm": "8303a48b57f833a3169a087ca9fad10cd62795b3f245aef086b7264f8287df9b",
+    "src/units/srun_m_finish_scene_panel_transfer_3eca.asm": "b089fd106478b716f27eaad31112186094beea161c666ed06343625f978191a6",
     "src/units/srun_m_four_entry_callback_setup_4a5c.asm": "26390510e73d10fba6fda9519e93e80699dd64da29b81dd107e2c3d04230a761",
     "src/units/srun_m_hide_selection_marker_3060.asm": "24677c38075a229cbb8e5b1dd7c1dc8f96d3f375e4e6ad233d85dd4edef62624",
     "src/units/srun_m_indexed_word_marker_4ef8.asm": "7cbebd59083f769c031f338a42e92bdda7dbd0889542d9668b8c752596f1637a",
@@ -1324414,16 +1324401,16 @@
     "distinct_instruction_keys": 72543,
     "entries_by_kind": {
       "branch_in": 1079,
-      "function": 22708,
-      "indirect_target": 147,
+      "function": 22713,
+      "indirect_target": 143,
       "interrupt": 0,
       "overlay_entry": 0,
-      "resume_point": 238,
+      "resume_point": 237,
       "table_target": 0
     },
     "entry_kind_memberships": {
       "branch_in": 2983,
-      "function": 22709,
+      "function": 22714,
       "indirect_target": 1316,
       "overlay_entry": 44,
       "resume_point": 247,
@@ -1324454,8 +1324441,8 @@
     },
     "pointer_targets_unresolved": 1904,
     "record_callbacks": {
-      "new_callback_entries": 138,
-      "newly_mapped_direct_calls": 1416,
+      "new_callback_entries": 134,
+      "newly_mapped_direct_calls": 1409,
       "possible_edges": 1319,
       "promoted_target_identities": 1282,
       "rejected_edges": 85,
@@ -1324469,7 +1324456,7 @@
       "unknown": 489356
     },
     "regions_by_kind": {
-      "code": 19683,
+      "code": 19686,
       "data": 1161,
       "padding": 0,
       "pointer_table": 1,
