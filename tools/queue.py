@@ -137,6 +137,13 @@ def candidate_inventory() -> list[dict]:
         key=(item["file"],integer(item["offset"]))
         if key in claimed or item.get("ownership") == "unknown_shared_helper": continue
         if "track_d" in item and item["track_d"].get("eligibility") != "PROVENANCE_REVIEW_REQUIRED": continue
+        if item["kind"] == "battle_resume":
+            from . import track_f
+            ranges = (track_f.SCENE_RANGES + track_f.STATE_RANGES +
+                      track_f.RESUME_RANGES + track_f.ACTION_TAIL)
+            if key[0] == track_f.COM and any(key[1] == start for start, _ in ranges):
+                output.append(item)
+            continue
         if item["kind"] not in {
             "direct_call_target", "indirect_table_target", "indexed_dispatch_target",
             "unclaimed_code_gap", "post_copy_entry", "entry_root", "ghidra_function", "track_c2_callback",

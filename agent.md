@@ -8,11 +8,11 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-The pilot and 14993 assembly units cover 14994 spans and 1081874 bytes from 2587 sources. The COM_11 static audit added 1580 mapped bytes and seven queue entries. Authored coverage did not change.
+The pilot and 15007 assembly units cover 15008 spans and 1084488 bytes from 2601 sources. COM_11 scene movement and battle input added 14 routines, 14 spans and 2614 bytes.
 
-Strict mapped game code is 1080160 / 1604946 bytes (67.30%). Cataloged-body overlap is 872892 / 1355508 (64.40%). Unique catalog overlap is 228724 / 328340 (69.66%). Unique source length is 316052 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 1082774 / 1604946 bytes (67.46%). Cataloged-body overlap is 874530 / 1355508 (64.52%). Unique catalog overlap is 230362 / 328340 (70.16%). Unique source length is 318666 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 7742 entries and 16442 closed identities, with no active claims. It includes 82 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 7727 entries and 16456 closed identities, with no active claims. It includes 82 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
 The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BTL header copy with zero dropped events. Track E records 10 conditional cross-file edges and 1600 bytes of vector CFGs. See [handoff](docs/HANDOFF.md) for the receipt and limits.
 
@@ -22,6 +22,20 @@ The victory replay verified 12 COM_11 transfers. No new source was enrolled for 
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_11.P +0x40E4 | 58 | [finish_actor_action_com11](src/shared/finish_actor_action_com11.s) |
+| main 68000 | COM_11.P +0x8138 | 52 | [clear_scene_actor_slots_com11](src/shared/clear_scene_actor_slots_com11.s) |
+| main 68000 | COM_11.P +0x83D6 | 770 | [run_scene_grid_task_com11](src/shared/run_scene_grid_task_com11.s) |
+| main 68000 | COM_11.P +0x86E8 | 62 | [set_scene_step_velocity_com11](src/shared/set_scene_step_velocity_com11.s) |
+| main 68000 | COM_11.P +0x8726 | 120 | [check_scene_scroll_threshold_com11](src/shared/check_scene_scroll_threshold_com11.s) |
+| main 68000 | COM_11.P +0x87F6 | 88 | [restore_scene_grid_position_com11](src/shared/restore_scene_grid_position_com11.s) |
+| main 68000 | COM_11.P +0x8DA4 | 220 | [test_scene_destination_com11](src/shared/test_scene_destination_com11.s) |
+| main 68000 | COM_11.P +0x93D8 | 74 | [wait_actor_display_change_com11](src/shared/wait_actor_display_change_com11.s) |
+| main 68000 | COM_11.P +0x9492 | 182 | [choose_actor_display_phase_com11](src/shared/choose_actor_display_phase_com11.s) |
+| main 68000 | COM_11.P +0x95B6 | 600 | [poll_battle_grid_input_com11](src/shared/poll_battle_grid_input_com11.s) |
+| main 68000 | COM_11.P +0x980E | 188 | [start_battle_grid_choice_com11](src/shared/start_battle_grid_choice_com11.s) |
+| main 68000 | COM_11.P +0x9F06 | 82 | [wait_actor_phase_one_com11](src/shared/wait_actor_phase_one_com11.s) |
+| main 68000 | COM_11.P +0xA45C | 10 | [dispatch_actor_state_value_com11](src/shared/dispatch_actor_state_value_com11.s) |
+| main 68000 | COM_11.P +0xB620 | 108 | [com_11_resume_battle_actor_state_b620](src/units/com_11_resume_battle_actor_state_b620.asm) |
 | main 68000 | SRUN_M.PRG +0x534E | 26 | [update_scene_motion_com42](src/shared/update_scene_motion_com42.s) |
 | main 68000 | COM_11.P +0x44A0 | 10 | [reset_action_sequence](src/shared/reset_action_sequence.s) |
 | main 68000 | COM_11.P +0x430A | 44 | [relocate_action_actor](src/shared/relocate_action_actor.s) |

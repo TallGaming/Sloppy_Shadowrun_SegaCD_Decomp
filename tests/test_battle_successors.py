@@ -47,3 +47,14 @@ class BattleSuccessors(unittest.TestCase):
             with self.assertRaises(ValueError):
                 track_f.static_successors(self.com, ranges, (0xb620, 0xb640),
                                           known, _strict_decoder())
+
+    def test_claim_inventory_filters_resume_context(self):
+        from unittest.mock import patch
+        from tools import queue
+
+        rows = [dict(file=name, offset=offset, kind='battle_resume')
+                for name in ('COM_11.P', 'COM_10.P')
+                for offset in ('0xB620', '0x4752')]
+        with patch.object(queue, 'QUEUE') as inventory, patch.object(queue, 'accepted', return_value=set()):
+            inventory.read_text.return_value = json.dumps(dict(queue=rows))
+            self.assertEqual(queue.candidate_inventory(), rows[:1])

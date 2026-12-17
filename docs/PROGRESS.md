@@ -1,3 +1,3 @@
-State: 14994 matched spans / 1081874 bytes. No active claims.
-Evidence: The COM_11 static audit added 1580 mapped bytes and seven queue entries. Authored coverage did not change.
-Next: Match the verified COM_11 paths and advance the Shibuya dialogue.
+State: 15008 matched spans / 1084488 bytes. No active claims.
+Evidence: COM_11 scene movement and battle input added 14 routines, 14 spans and 2614 bytes.
+Next: Continue in Shibuya and verify the remaining action and script selectors.
