@@ -4780,3 +4780,5 @@ The scheduler at COM_10.P +3BB6 called +9A82 and +9AAC twice each through record
 The 18 battle vector and actor routines add 19 spans and 4058 bytes. Nine BTL_10 vectors reuse BTL_11 sources. Five COM_10 spans reuse COM_11 sources. The +94AE callback in COM_23 and COM_24 uses [94AE,962C) and [A354,A372). The gap remains intact. The COM_10 party task enters at +9210 and restarts at +9214.
 
 The 14 combat movement and display routines add 14 spans and 1868 bytes. The +4348 loader stores the type-two actor byte at $FFA604. The three phase waits restore their saved PC from +38. The general indirect sites remain unresolved.
+
+The 4 grid and scene slot source bodies add 16 spans and 1136 bytes. COM_10 +8AD2 calls +8B2E. The two code ranges exclude [8BFA,8C2A). The +8AE8 branch reaches +8CEA. The slot producers at +7D68 and +7F5E set marks one and two for the matched transition task. The dialogue callbacks stay separate.

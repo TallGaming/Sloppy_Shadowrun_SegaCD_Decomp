@@ -1,12 +1,12 @@
 # Handoff - 2026-12-17
 
-The pilot and 15075 assembly units cover 15076 spans and 1091764 bytes from 2621 sources.
+The pilot and 15091 assembly units cover 15092 spans and 1092900 bytes from 2623 sources.
 
-Strict mapped game code is 1088450 / 1606682 bytes (67.75%). Cataloged-body overlap is 877234 / 1355508 (64.72%). Unique catalog overlap is 231118 / 328340 (70.39%). Unique source length is 320974 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 1089586 / 1606682 bytes (67.82%). Cataloged-body overlap is 878370 / 1355508 (64.80%). Unique catalog overlap is 231228 / 328340 (70.42%). Unique source length is 321084 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 7679 entries and 16524 closed identities, with no active claims. It includes 78 Track C2 callbacks.
+The full queue has 7663 entries and 16540 closed identities, with no active claims. It includes 78 Track C2 callbacks.
 
-The pilot and static ISO gates passed. All six gates and 271 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 05388e93531b0cf36954f58a265f95174caf55a2be74b01920dd190c6d2c3dbb. Doctor reports missing pinned Git Perl and a Python version warning.
+The pilot and static ISO gates passed. All six gates and 271 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 ae82612865c8f1afb6cd749e9777ca5bb4164bfd1f3cc05d715aa38154281131. Doctor reports missing pinned Git Perl and a Python version warning.
 
 ## Shibuya replay and static audit
 
@@ -72,12 +72,12 @@ The early display mask permits 128 values for 29 slots. The action table in COM_
 
 ## Candidate review
 
-The 14 combat movement and display routines add 14 spans and 1868 bytes. The +4348 loader stores the type-two actor byte at $FFA604. The three phase waits restore their saved PC from +38. The general indirect sites remain unresolved.
+The 4 grid and scene slot source bodies add 16 spans and 1136 bytes. COM_10 +8AD2 calls +8B2E. The two code ranges exclude [8BFA,8C2A). The +8AE8 branch reaches +8CEA. The slot producers at +7D68 and +7F5E set marks one and two for the matched transition task. The dialogue callbacks stay separate.
 
 See `build/runtime/subcpu-trace/run-7z5dabhf/validated-boot-receipt.json` and the adjacent `guided-inputs.json`.
 
 ## Next priorities
 
-Verify the +8B2E gap and the +8CEA saved continuation.
+Check the next eight overlay pairs against their registered callers.
 
 The remaining COM_23 and COM_24 action calls include unmapped encodings at +0x53AA. The COM_42 layout has a similar gap at +0x581C. Resolve these blocks before enrolling their targets.

@@ -1,3 +1,3 @@
-State: 15076 matched spans / 1091764 bytes. No active claims.
-Evidence: The 14 combat movement and display routines add 14 spans and 1868 bytes.
-Next: Verify the +8B2E gap and the +8CEA saved continuation.
+State: 15092 matched spans / 1092900 bytes. No active claims.
+Evidence: The 4 grid and scene slot source bodies add 16 spans and 1136 bytes.
+Next: Check the next eight overlay pairs against their registered callers.

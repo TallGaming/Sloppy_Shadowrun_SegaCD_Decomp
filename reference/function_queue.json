@@ -111110,6 +111110,125 @@
       "file": "COM_10.P",
       "start": "0x91f6",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x8bfa",
+      "evidence": "src/units/com_11_choose_grid_step_8b2e.asm",
+      "file": "COM_10.P",
+      "start": "0x8b2e",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x8c84",
+      "evidence": "src/units/com_11_choose_grid_step_8b2e.asm",
+      "file": "COM_10.P",
+      "start": "0x8c2a",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x8d32",
+      "evidence": "src/shared/finish_scene_grid_task_com11.s",
+      "file": "COM_10.P",
+      "start": "0x8cea",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x7db0",
+      "evidence": "src/shared/start_slot_transition.s",
+      "file": "COM_10.P",
+      "start": "0x7d68",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x7f84",
+      "evidence": "src/shared/mark_dialogue_slot_transitions.s",
+      "file": "COM_10.P",
+      "start": "0x7f5e",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x7db0",
+      "evidence": "src/shared/start_slot_transition.s",
+      "file": "COM_11.P",
+      "start": "0x7d68",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x7f84",
+      "evidence": "src/shared/mark_dialogue_slot_transitions.s",
+      "file": "COM_11.P",
+      "start": "0x7f5e",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x7db0",
+      "evidence": "src/shared/start_slot_transition.s",
+      "file": "COM_12.P",
+      "start": "0x7d68",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x7f84",
+      "evidence": "src/shared/mark_dialogue_slot_transitions.s",
+      "file": "COM_12.P",
+      "start": "0x7f5e",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x7db0",
+      "evidence": "src/shared/start_slot_transition.s",
+      "file": "COM_13.P",
+      "start": "0x7d68",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x7f84",
+      "evidence": "src/shared/mark_dialogue_slot_transitions.s",
+      "file": "COM_13.P",
+      "start": "0x7f5e",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x7db0",
+      "evidence": "src/shared/start_slot_transition.s",
+      "file": "COM_14.P",
+      "start": "0x7d68",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x7f84",
+      "evidence": "src/shared/mark_dialogue_slot_transitions.s",
+      "file": "COM_14.P",
+      "start": "0x7f5e",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x7db0",
+      "evidence": "src/shared/start_slot_transition.s",
+      "file": "COM_20.P",
+      "start": "0x7d68",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x7f84",
+      "evidence": "src/shared/mark_dialogue_slot_transitions.s",
+      "file": "COM_20.P",
+      "start": "0x7f5e",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x7db0",
+      "evidence": "src/shared/start_slot_transition.s",
+      "file": "COM_21.P",
+      "start": "0x7d68",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x7f84",
+      "evidence": "src/shared/mark_dialogue_slot_transitions.s",
+      "file": "COM_21.P",
+      "start": "0x7f5e",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -111673,8 +111792,8 @@
       "files": 44,
       "function_entries": 21479,
       "merged_existing_candidates": 792,
-      "new_queue_candidates": 6645,
-      "skipped_accepted_overlap": 14042
+      "new_queue_candidates": 6629,
+      "skipped_accepted_overlap": 14058
     },
     "indexed_dispatch_sites": [],
     "new_gap_candidates": 9,
@@ -115155,7 +115274,7 @@
         "callback_edge_ids": [
           "COM_10.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -116669,24 +116788,6 @@
     },
     {
       "evidence": [
-        "Ghidra function span [0x7D68,0x7DB0); incoming XREFs=2; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "COM_10.P",
-      "first_instruction": "lea.l",
-      "ghidra": {
-        "file_end": "0x7DB0",
-        "function_name": "FUN_00ff7d68",
-        "incoming_xref_count": 2,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0x7D68",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "Ghidra function span [0x7EE4,0x7F0C); incoming XREFs=4; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
       ],
       "file": "COM_10.P",
@@ -116700,24 +116801,6 @@
       },
       "kind": "ghidra_function",
       "offset": "0x7EE4",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0x7F5E,0x7F84); incoming XREFs=1; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "COM_10.P",
-      "first_instruction": "btst.b",
-      "ghidra": {
-        "file_end": "0x7F84",
-        "function_name": "FUN_00ff7f5e",
-        "incoming_xref_count": 1,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0x7F5E",
       "ownership": "unknown",
       "priority": 60
     },
@@ -116819,105 +116902,6 @@
       "first_instruction": "movea.l",
       "kind": "indirect_table_target",
       "offset": "0x8A5A",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0x8B2E,0x8C84); incoming XREFs=1; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "COM_10.P",
-      "first_instruction": "clr.w",
-      "ghidra": {
-        "file_end": "0x8C84",
-        "function_name": "FUN_00ff8b2e",
-        "incoming_xref_count": 1,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0x8B2E",
-      "ownership": "unknown",
-      "priority": 60,
-      "track_d": {
-        "cross_range_edges": [
-          {
-            "kind": "branch",
-            "source": 35744,
-            "target": 35882
-          },
-          {
-            "kind": "branch",
-            "source": 35764,
-            "target": 35924
-          },
-          {
-            "kind": "branch",
-            "source": 35778,
-            "target": 35924
-          },
-          {
-            "kind": "branch",
-            "source": 35794,
-            "target": 35882
-          }
-        ],
-        "eligibility": "PROVENANCE_REVIEW_REQUIRED",
-        "enrolled_range_overlaps": [],
-        "entries": [
-          {
-            "callback_edge_ids": [],
-            "evidence": [
-              "schema-2 Ghidra entry; strict M68000 body decode",
-              "incoming control flow from additional byte-exact maintained code"
-            ],
-            "incoming": [
-              {
-                "kind": "call",
-                "source": 35538
-              }
-            ],
-            "kinds": [
-              "function"
-            ],
-            "offset": 35630,
-            "primary": true
-          }
-        ],
-        "image_sha256": "b577170fce3609fdffa4bf821f10c3229fd815f8b1230242fad06059bdeaddac",
-        "length": 294,
-        "primary_entry": 35630,
-        "ranges": [
-          {
-            "end_exclusive": 35834,
-            "sha256": "106d21afa7e6279946be1604fb6917330480bfd8391cebc2a2bdf63d618ffcce",
-            "start": 35630
-          },
-          {
-            "end_exclusive": 35972,
-            "sha256": "1bca3c863f5211668adcd9d9219b557a720561ef7f868dcb6e18ccbe05b60047",
-            "start": 35882
-          }
-        ],
-        "sha256": "d2cd20fecd193373a2c8a3591acdb29dcbf9a9a30b6b4cfb741eb27f10b0f7fa",
-        "status": "COMPLETE_STATIC_CFG; provenance requires review"
-      }
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0x8CEA,0x8D32); incoming XREFs=1; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "COM_10.P",
-      "first_instruction": "move.l",
-      "ghidra": {
-        "file_end": "0x8D32",
-        "function_name": "FUN_00ff8cea",
-        "incoming_xref_count": 1,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0x8CEA",
       "ownership": "unknown",
       "priority": 60
     },
@@ -118480,7 +118464,7 @@
         "callback_edge_ids": [
           "COM_11.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -120005,24 +119989,6 @@
     },
     {
       "evidence": [
-        "Ghidra function span [0x7D68,0x7DB0); incoming XREFs=2; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "COM_11.P",
-      "first_instruction": "lea.l",
-      "ghidra": {
-        "file_end": "0x7DB0",
-        "function_name": "FUN_00ff7d68",
-        "incoming_xref_count": 2,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0x7D68",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "Ghidra function span [0x7EE4,0x7F0C); incoming XREFs=4; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
       ],
       "file": "COM_11.P",
@@ -120036,24 +120002,6 @@
       },
       "kind": "ghidra_function",
       "offset": "0x7EE4",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0x7F5E,0x7F84); incoming XREFs=1; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "COM_11.P",
-      "first_instruction": "btst.b",
-      "ghidra": {
-        "file_end": "0x7F84",
-        "function_name": "FUN_00ff7f5e",
-        "incoming_xref_count": 1,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0x7F5E",
       "ownership": "unknown",
       "priority": 60
     },
@@ -121735,7 +121683,7 @@
         "callback_edge_ids": [
           "COM_12.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -123321,24 +123269,6 @@
     },
     {
       "evidence": [
-        "Ghidra function span [0x7D68,0x7DB0); incoming XREFs=2; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "COM_12.P",
-      "first_instruction": "lea.l",
-      "ghidra": {
-        "file_end": "0x7DB0",
-        "function_name": "FUN_00ff7d68",
-        "incoming_xref_count": 2,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0x7D68",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "Ghidra function span [0x7EE4,0x7F0C); incoming XREFs=4; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
       ],
       "file": "COM_12.P",
@@ -123352,24 +123282,6 @@
       },
       "kind": "ghidra_function",
       "offset": "0x7EE4",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0x7F5E,0x7F84); incoming XREFs=1; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "COM_12.P",
-      "first_instruction": "btst.b",
-      "ghidra": {
-        "file_end": "0x7F84",
-        "function_name": "FUN_00ff7f5e",
-        "incoming_xref_count": 1,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0x7F5E",
       "ownership": "unknown",
       "priority": 60
     },
@@ -125354,7 +125266,7 @@
         "callback_edge_ids": [
           "COM_13.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -126940,24 +126852,6 @@
     },
     {
       "evidence": [
-        "Ghidra function span [0x7D68,0x7DB0); incoming XREFs=2; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "COM_13.P",
-      "first_instruction": "lea.l",
-      "ghidra": {
-        "file_end": "0x7DB0",
-        "function_name": "FUN_00ff7d68",
-        "incoming_xref_count": 2,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0x7D68",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "Ghidra function span [0x7EE4,0x7F0C); incoming XREFs=4; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
       ],
       "file": "COM_13.P",
@@ -126971,24 +126865,6 @@
       },
       "kind": "ghidra_function",
       "offset": "0x7EE4",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0x7F5E,0x7F84); incoming XREFs=1; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "COM_13.P",
-      "first_instruction": "btst.b",
-      "ghidra": {
-        "file_end": "0x7F84",
-        "function_name": "FUN_00ff7f5e",
-        "incoming_xref_count": 1,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0x7F5E",
       "ownership": "unknown",
       "priority": 60
     },
@@ -128945,7 +128821,7 @@
         "callback_edge_ids": [
           "COM_14.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -130689,24 +130565,6 @@
     },
     {
       "evidence": [
-        "Ghidra function span [0x7D68,0x7DB0); incoming XREFs=2; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "COM_14.P",
-      "first_instruction": "lea.l",
-      "ghidra": {
-        "file_end": "0x7DB0",
-        "function_name": "FUN_00ff7d68",
-        "incoming_xref_count": 2,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0x7D68",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "Ghidra function span [0x7EE4,0x7F0C); incoming XREFs=4; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
       ],
       "file": "COM_14.P",
@@ -130720,24 +130578,6 @@
       },
       "kind": "ghidra_function",
       "offset": "0x7EE4",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0x7F5E,0x7F84); incoming XREFs=1; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "COM_14.P",
-      "first_instruction": "btst.b",
-      "ghidra": {
-        "file_end": "0x7F84",
-        "function_name": "FUN_00ff7f5e",
-        "incoming_xref_count": 1,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0x7F5E",
       "ownership": "unknown",
       "priority": 60
     },
@@ -132776,7 +132616,7 @@
         "callback_edge_ids": [
           "COM_20.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -134466,24 +134306,6 @@
     },
     {
       "evidence": [
-        "Ghidra function span [0x7D68,0x7DB0); incoming XREFs=2; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "COM_20.P",
-      "first_instruction": "lea.l",
-      "ghidra": {
-        "file_end": "0x7DB0",
-        "function_name": "FUN_00ff7d68",
-        "incoming_xref_count": 2,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0x7D68",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "Ghidra function span [0x7EE4,0x7F0C); incoming XREFs=4; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
       ],
       "file": "COM_20.P",
@@ -134497,24 +134319,6 @@
       },
       "kind": "ghidra_function",
       "offset": "0x7EE4",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0x7F5E,0x7F84); incoming XREFs=1; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "COM_20.P",
-      "first_instruction": "btst.b",
-      "ghidra": {
-        "file_end": "0x7F84",
-        "function_name": "FUN_00ff7f5e",
-        "incoming_xref_count": 1,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0x7F5E",
       "ownership": "unknown",
       "priority": 60
     },
@@ -135125,7 +134929,7 @@
         "callback_edge_ids": [
           "COM_20.P:record-pool:3b86:a722:a740"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -136569,7 +136373,7 @@
         "callback_edge_ids": [
           "COM_21.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -138241,24 +138045,6 @@
     },
     {
       "evidence": [
-        "Ghidra function span [0x7D68,0x7DB0); incoming XREFs=2; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "COM_21.P",
-      "first_instruction": "lea.l",
-      "ghidra": {
-        "file_end": "0x7DB0",
-        "function_name": "FUN_00ff7d68",
-        "incoming_xref_count": 2,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0x7D68",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
         "Ghidra function span [0x7EE4,0x7F0C); incoming XREFs=4; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
       ],
       "file": "COM_21.P",
@@ -138272,24 +138058,6 @@
       },
       "kind": "ghidra_function",
       "offset": "0x7EE4",
-      "ownership": "unknown",
-      "priority": 60
-    },
-    {
-      "evidence": [
-        "Ghidra function span [0x7F5E,0x7F84); incoming XREFs=1; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
-      ],
-      "file": "COM_21.P",
-      "first_instruction": "btst.b",
-      "ghidra": {
-        "file_end": "0x7F84",
-        "function_name": "FUN_00ff7f5e",
-        "incoming_xref_count": 1,
-        "reached_via_switch_or_jump_table": false,
-        "switch_or_jump_table_evidence": []
-      },
-      "kind": "ghidra_function",
-      "offset": "0x7F5E",
       "ownership": "unknown",
       "priority": 60
     },
@@ -140292,7 +140060,7 @@
         "callback_edge_ids": [
           "COM_22.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -142524,7 +142292,7 @@
         "callback_edge_ids": [
           "COM_22.P:record-pool:3b86:a6fc:a71a"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -144193,7 +143961,7 @@
         "callback_edge_ids": [
           "COM_23.P:record-pool:3018:1e06:1e26"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -147858,7 +147626,7 @@
         "callback_edge_ids": [
           "COM_24.P:record-pool:3018:1e06:1e26"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -151414,7 +151182,7 @@
         "callback_edge_ids": [
           "COM_30.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -153641,7 +153409,7 @@
         "callback_edge_ids": [
           "COM_30.P:record-pool:3b86:a4f6:a514"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -153675,7 +153443,7 @@
         "callback_edge_ids": [
           "COM_30.P:record-pool:3b86:a516:a536"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -153731,7 +153499,7 @@
           "COM_30.P:record-pool:3b86:a53e:a560",
           "COM_30.P:record-pool:3b86:a562:a560"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -155160,7 +154928,7 @@
         "callback_edge_ids": [
           "COM_31.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -158764,7 +158532,7 @@
         "callback_edge_ids": [
           "COM_32.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -161134,7 +160902,7 @@
         "callback_edge_ids": [
           "COM_32.P:record-pool:3b86:a4f0:a510"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -162596,7 +162364,7 @@
         "callback_edge_ids": [
           "COM_33.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -164823,7 +164591,7 @@
         "callback_edge_ids": [
           "COM_33.P:record-pool:3b86:a53e:a55e"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -166195,7 +165963,7 @@
         "callback_edge_ids": [
           "COM_34.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -169935,7 +169703,7 @@
         "callback_edge_ids": [
           "COM_35.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -172162,7 +171930,7 @@
         "callback_edge_ids": [
           "COM_35.P:record-pool:3b86:a4e0:a4fe"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -172196,7 +171964,7 @@
         "callback_edge_ids": [
           "COM_35.P:record-pool:3b86:a500:a520"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -172230,7 +171998,7 @@
         "callback_edge_ids": [
           "COM_35.P:record-pool:3b86:a522:a544"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -173788,7 +173556,7 @@
         "callback_edge_ids": [
           "COM_40.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -176015,7 +175783,7 @@
         "callback_edge_ids": [
           "COM_40.P:record-pool:3b86:a4e6:a504"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -176049,7 +175817,7 @@
         "callback_edge_ids": [
           "COM_40.P:record-pool:3b86:a506:a526"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -176083,7 +175851,7 @@
         "callback_edge_ids": [
           "COM_40.P:record-pool:3b86:a528:a54a"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -177473,7 +177241,7 @@
         "callback_edge_ids": [
           "COM_41.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -179682,7 +179450,7 @@
         "callback_edge_ids": [
           "COM_41.P:record-pool:3b86:a4de:a4fe"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -181079,7 +180847,7 @@
         "callback_edge_ids": [
           "COM_42.P:record-pool:35bc:1daa:1dca"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -182742,7 +182510,7 @@
         "callback_edge_ids": [
           "COM_42.P:record-pool:35bc:82f6:8346"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -184311,7 +184079,7 @@
         "callback_edge_ids": [
           "COM_43.P:record-pool:35bc:1daa:1dca"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -185974,7 +185742,7 @@
         "callback_edge_ids": [
           "COM_43.P:record-pool:35bc:82f6:8346"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -187543,7 +187311,7 @@
         "callback_edge_ids": [
           "COM_44.P:record-pool:35bc:1daa:1dca"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -189206,7 +188974,7 @@
         "callback_edge_ids": [
           "COM_44.P:record-pool:35bc:82f6:8346"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -190768,7 +190536,7 @@
         "callback_edge_ids": [
           "COM_50.P:record-pool:3bd6:1b48:1b60"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -194550,7 +194318,7 @@
         "callback_edge_ids": [
           "COM_51.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -198174,7 +197942,7 @@
         "callback_edge_ids": [
           "COM_52.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -201800,7 +201568,7 @@
         "callback_edge_ids": [
           "COM_53.P:record-pool:35bc:1daa:1dca"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -204964,7 +204732,7 @@
         "callback_edge_ids": [
           "COM_54.P:record-pool:35bc:1daa:1dca"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -208121,7 +207889,7 @@
         "callback_edge_ids": [
           "COM_60.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -211740,7 +211508,7 @@
         "callback_edge_ids": [
           "COM_61.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -213949,7 +213717,7 @@
         "callback_edge_ids": [
           "COM_61.P:record-pool:3b86:a538:a558"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -215357,7 +215125,7 @@
         "callback_edge_ids": [
           "COM_62.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -219012,7 +218780,7 @@
         "callback_edge_ids": [
           "COM_63.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -222667,7 +222435,7 @@
         "callback_edge_ids": [
           "COM_64.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -226286,7 +226054,7 @@
         "callback_edge_ids": [
           "COM_65.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -229851,7 +229619,7 @@
         "callback_edge_ids": [
           "COM_66.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -232098,7 +231866,7 @@
         "callback_edge_ids": [
           "COM_66.P:record-pool:3b86:a506:a524"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -233488,7 +233256,7 @@
         "callback_edge_ids": [
           "COM_67.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -235697,7 +235465,7 @@
         "callback_edge_ids": [
           "COM_67.P:record-pool:3b86:a4e8:a508"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -237115,7 +236883,7 @@
         "callback_edge_ids": [
           "COM_68.P:record-pool:3dba:18fc:191e"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -237253,7 +237021,7 @@
         "callback_edge_ids": [
           "COM_68.P:record-pool:3dba:1b8e:1bae"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -240983,7 +240751,7 @@
         "callback_edge_ids": [
           "COM_70.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -243299,7 +243067,7 @@
         "callback_edge_ids": [
           "COM_70.P:record-pool:3b86:a51e:a580"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -243354,7 +243122,7 @@
         "callback_edge_ids": [
           "COM_70.P:record-pool:3b86:a582:a5a8"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -244744,7 +244512,7 @@
         "callback_edge_ids": [
           "COM_71.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -247033,7 +246801,7 @@
         "callback_edge_ids": [
           "COM_71.P:record-pool:3b86:a50a:a528"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -248423,7 +248191,7 @@
         "callback_edge_ids": [
           "COM_72.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -250799,7 +250567,7 @@
         "callback_edge_ids": [
           "COM_72.P:record-pool:3b86:a5b4:a5dc"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -252207,7 +251975,7 @@
         "callback_edge_ids": [
           "COM_73.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -255821,7 +255589,7 @@
         "callback_edge_ids": [
           "COM_74.P:record-pool:35bc:1daa:1dca"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -258039,7 +257807,7 @@
         "callback_edge_ids": [
           "SRUN_A.P:record-pool:30ec:1edc:1ef4"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -260279,7 +260047,7 @@
         "callback_edge_ids": [
           "SRUN_A.P:record-pool:30ec:5028:5048"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -260334,7 +260102,7 @@
         "callback_edge_ids": [
           "SRUN_A.P:record-pool:30ec:50f6:5116"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -260389,7 +260157,7 @@
         "callback_edge_ids": [
           "SRUN_A.P:record-pool:30ec:51d4:51f4"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -260444,7 +260212,7 @@
         "callback_edge_ids": [
           "SRUN_A.P:record-pool:30ec:5248:5268"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -260499,7 +260267,7 @@
         "callback_edge_ids": [
           "SRUN_A.P:record-pool:30ec:529a:52ba"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -260554,7 +260322,7 @@
         "callback_edge_ids": [
           "SRUN_A.P:record-pool:30ec:52f0:5310"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -260645,7 +260413,7 @@
         "callback_edge_ids": [
           "SRUN_A.P:record-pool:30ec:5744:576c"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -260700,7 +260468,7 @@
         "callback_edge_ids": [
           "SRUN_A.P:record-pool:30ec:5856:587e"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -262731,7 +262499,7 @@
         "callback_edge_ids": [
           "SRUN_M.PRG:record-pool:51d0:224a:2262"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -263390,7 +263158,7 @@
         "callback_edge_ids": [
           "SRUN_M.PRG:record-pool:51d0:3d44:3d7c"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -264088,7 +263856,7 @@
         "callback_edge_ids": [
           "SRUN_M.PRG:record-pool:51d0:6dcc:6dfe"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -265729,7 +265497,7 @@
         "callback_edge_ids": [
           "SRUN_X.P:record-pool:2334:1ace:1aee"
         ],
-        "code_map_sha256": "27804569ef60915c28e86dda7eb2dffdb97d2bd4c8db2a9f10cb46aaf3e2d7d0",
+        "code_map_sha256": "640e16f5c71ea672b3ce355b3f699c848b5d2ad1e7905d71e56db49dceb2ed60",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
