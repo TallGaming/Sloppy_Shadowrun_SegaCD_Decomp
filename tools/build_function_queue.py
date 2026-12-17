@@ -956,6 +956,26 @@ def attach_track_e(result: dict, root: Path) -> None:
                 kind='track_f_handler', priority=55, ownership='unknown',
                 first_instruction=decode_prefix(com, start),
                 evidence=['COM_11 trace-bound handler ' + track_f.BOOT_HASH]))
+        if 'victory' in code_map:
+            from . import victory_trace
+            proof = json.loads((root / victory_trace.PROOF).read_bytes())
+            edges = victory_trace.resolve(track_e.COM, com, blob, proof)
+            evidence = json.loads((root / track_f.EVIDENCE).read_bytes())
+            track_f.resolve(track_e.COM, com, blob, evidence)
+            image = next(i for i in code_map['images'] if i['file'] == track_e.COM)
+            starts = {pc - track_f.RAM for pc in image['instruction_starts']}
+            for ranges, roots in track_f.contextual_roots(com, evidence, edges):
+                if not starts.issuperset(roots):
+                    raise ValueError('missing COM_11 mapped resume')
+                for start, end in ranges:
+                    if start in present or any(start < b and a < end for a, b in spans):
+                        continue
+                    if start not in starts:
+                        raise ValueError('unmapped COM_11 range')
+                    result['queue'].append(dict(file=track_e.COM, offset=f'0x{start:X}',
+                        kind='battle_resume', priority=55, ownership='unknown',
+                        first_instruction=decode_prefix(com, start),
+                        evidence=[f'COM_11 static path from +0x{roots[0]:X}. Review boundaries.']))
     existing = {(item['file'], int(item['offset'], 16)) for item in result['queue']}
     as_offset = lambda value: int(value, 0) if isinstance(value, str) else int(value)
     accepted = [(as_offset(item['start']), as_offset(item['end_exclusive']))

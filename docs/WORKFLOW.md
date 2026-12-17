@@ -101,3 +101,7 @@ For the extended combat proof, use `--max-frames 164600 --schedule build/runtime
 Run `python -m tools.trace_subcpu_gx --max-frames 171201 --schedule build/runtime/subcpu-trace/run-spipstno/guided-inputs.json --require-unified`. Keep the original run. Each replay gets a new directory. The hook has 3145728 event slots. Check the drop count, the video index and the COM and BTL hashes. Compare the visible scanlines at frames 159000, 159800 and 171200. The runner saves raw libretro frames every 100 frames from 148000. Use the format, pitch and dimensions in trace.json.
 
 Use `tools.victory_trace.extract(run)` on the original run. Encode with `tools.track_f.encode` and compare with reference/victory_evidence.json. Require the pinned boot receipt and schedule. Check the handler immediately after each jump. Use only COM_11 through frame 159000. A sample does not bound all selectors or prove an entire function.
+
+## COM_11 scene and battle paths
+
+Verify the Track F and victory receipts before expanding COM_11. Check the command argument, target table, record write and yield instruction. Decode both branch paths within declared ranges. Reject gaps, conflicting instructions and unmapped calls. Keep indirect exits unresolved. A queue entry requires separate ownership and boundary checks. Never apply this evidence to sibling overlays.

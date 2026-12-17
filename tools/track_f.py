@@ -207,6 +207,7 @@ def map_entries(root, blob, instructions, kinds, reasons, owners, add_entry, md)
         if target in observed and target not in original:
             binding = victory_trace.BOOT
         add_entry(target, 'indirect_target', 'COM_11 contextual GX capture ' + binding)
+    map_successors(blob, evidence, victory, instructions, kinds, reasons, owners, add_entry, md)
 
 
 def build_map(root, image, catalog):
@@ -222,3 +223,98 @@ def build_map(root, image, catalog):
                 edges=edges, targets=targets,
                 catalog_entry_bytes=sum(f['body_address_count'] for f in catalog['functions']
                                         if f['file_start'] in targets))
+
+
+# File offsets in the hash-bound COM_11 image. These are static successors
+# of contextual roots. A reachable branch does not imply observed execution.
+SCENE_RANGES = ((0x83d6, 0x86d8), (0x87f6, 0x88cc), (0x8a1c, 0x8a4c))
+STATE_RANGES = ((0x9214, 0x93d8), (0xa45c, 0xa466))
+RESUME_RANGES = ((0xb620, 0xb68c),)
+ACTION_TAIL = ((0x40e4, 0x411e),)
+
+
+def contextual_roots(com, evidence, victory):
+    """Use only after resolve() verifies both captures and their media."""
+    require([0x210042, 0x38, 1, RAM + 0x1c06, 1] in evidence['scripts'],
+            'missing scene command')
+    # LSL.W #2,D0 followed by the indexed long load. D0 is replaced
+    # only after the target has been latched in A2.
+    require(com[0x1c06:0x1c22].hex() ==
+            'e54843f900ffa46624710000207900ffc40c201823c800ffc40c4ed2'
+            and number(com, 0xa466 + 4) == RAM + 0x8320
+            and com[0x832a:0x8338].hex() == '217c00ff83d60002317cc0000000',
+            'scene registration changed')
+    observed = {(e['site'], e['target'], e['selector']) for e in victory}
+    require({(0x417a, 0x40e4, 0), (0x3bb6, 0xb620, None),
+             (0x3bb6, 0xb640, None)} <= observed, 'missing victory roots')
+    require(evidence['scheduler']['saved'] == RAM + 0x9338 and
+            com[0x3cfe:0x3d04].hex() == '215f00024e75', 'missing saved resume')
+    return ((SCENE_RANGES, (0x83d6,)), (STATE_RANGES, (0x927e, 0x9338)),
+            (RESUME_RANGES, (0xb620, 0xb640)), (ACTION_TAIL, (0x40e4,)))
+
+
+def static_successors(com, ranges, roots, known, md):
+    """Follow branches and possible resumes. Never infer an indirect exit."""
+    from capstone.m68k import M68K_OP_BR_DISP
+    from .track_d import _target
+
+    pending = list(roots)
+    decoded = {}
+    remaining = {i for a, z in ranges for i in range(a, z)}
+    calls = {}
+    while pending:
+        pc = pending.pop()
+        if pc in decoded:
+            continue
+        require(pc in remaining and not pc % 2, 'unexpected control flow')
+        insn = next(md.disasm(com[pc:pc + 22], RAM + pc, count=1), None)
+        require(insn and insn.mnemonic != 'dc.w', 'bad battle instruction')
+        end = pc + insn.size
+        require(remaining.issuperset(range(pc, end)), 'overlapping battle decode')
+        remaining.difference_update(range(pc, end))
+        decoded[pc] = insn
+        op = insn.mnemonic.split('.')[0]
+        if op == 'rts':
+            continue
+        if op == 'jmp':
+            # Preserve the dynamic exit as unresolved in the site inventory.
+            require(pc == 0x93d6 and bytes(insn.bytes) == b'\x4e\xd2', 'unexpected jump')
+            continue
+        if op in ('bsr', 'jsr'):
+            target = _target(insn, RAM)
+            require(target in known, 'unmapped battle call')
+            calls[pc] = target
+        elif insn.operands and insn.operands[-1].type == M68K_OP_BR_DISP:
+            target = _target(insn, RAM)
+            if any(a <= target < z for a, z in ranges):
+                pending.append(target)
+            else:
+                require(target in known, 'unmapped battle branch')
+            if op == 'bra':
+                continue
+        pending.append(end)
+    require(not remaining, 'unreachable battle bytes')
+    return decoded, calls
+
+
+def map_successors(com, evidence, victory, instructions, kinds, reasons, owners, add_entry, md):
+    from . import victory_trace
+    known = set(instructions)
+    add_entry(0x8320, 'table_target', 'COM_11 command $38 argument 1 at $210042 ' + BOOT_HASH)
+    for ranges, roots in contextual_roots(com, evidence, victory):
+        decoded, calls = static_successors(com, ranges, roots, known, md)
+        binding = victory_trace.BOOT if ranges in (RESUME_RANGES, ACTION_TAIL) else BOOT_HASH
+        reason = f'COM_11 static successors of {roots[0]:#x} from {binding}'
+        for pc, insn in decoded.items():
+            if pc in instructions:
+                require(bytes(instructions[pc].bytes) == bytes(insn.bytes), 'different mapped decode')
+                continue
+            span = range(pc, pc + insn.size)
+            require(all(kinds[n] == 'unknown' for n in span), 'battle range conflict')
+            instructions[pc], owners[pc] = insn, roots[0]
+            for n in span:
+                kinds[n], reasons[n] = 'code', reason
+        for pc in roots:
+            add_entry(pc, 'resume_point' if pc != 0x40e4 else 'indirect_target', reason)
+        for pc, target in calls.items():
+            add_entry(target, 'function', f'COM_11 decoded call at +0x{pc:X} from {binding}')

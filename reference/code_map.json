@@ -101234,7 +101234,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [19840, 26118, 26354, 38846, 39584, 40386]"
+            "decoded calls at file offsets [19840, 26118, 26354, 38846, 39584, 40386]",
+            "COM_11 decoded call at +0x853A from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc"
           ],
           "file_offset": 15150,
           "in_ghidra": true,
@@ -101367,7 +101368,9 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [19820, 26090, 26326, 36112, 38816, 39550, 40360]"
+            "decoded calls at file offsets [19820, 26090, 26326, 36112, 38816, 39550, 40360]",
+            "COM_11 decoded call at +0x8520 from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc",
+            "COM_11 decoded call at +0xB66E from 664ba839051c1074de5b526ba5a902f8b4f073e43fe9b9e63a39a1bbc389e275"
           ],
           "file_offset": 15570,
           "in_ghidra": true,
@@ -101384,7 +101387,25 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded calls at file offsets [16414, 16488, 16512, 16534, 16582, 16654, 16680, 16708, 16904, 16990, 17010, 17032, 17048, 17056, 17084, 17096, 17138, 17636, 17690, 17708, 17740, 17936, 18016, 18174, 18192, 18224, 18308, 18366, 18374, 18440, 18458, 18470, 18498, 18552, 18642, 18690, 18850, 18858, 18878, 18904, 18930, 18938, 18982, 19000, 19016, 19100, 19128, 19160, 19654, 19812, 19844, 22512, 22528, 22542, 22586, 22642, 22684, 22704, 22720, 22750, 22900, 22922, 22948, 22966, 23086, 23114, 23134, 23150, 23168, 23216, 23252, 23338, 23346, 23372, 23384, 23412, 23438, 24646, 25986, 26126, 26222, 26362, 26398, 29882, 30158, 35034, 36124, 37874, 37882, 38088, 38104, 38150, 38180, 38864, 39592, 40390, 40736, 40740, 40748]",
-            "byte-exact maintained unit entry: com-11-wait-for-timer-or-save-continuation-3cea"
+            "byte-exact maintained unit entry: com-11-wait-for-timer-or-save-continuation-3cea",
+            "COM_11 decoded call at +0x83D6 from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc",
+            "COM_11 decoded call at +0x8A34 from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc",
+            "COM_11 decoded call at +0x866A from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc",
+            "COM_11 decoded call at +0x869C from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc",
+            "COM_11 decoded call at +0x880C from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc",
+            "COM_11 decoded call at +0x8838 from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc",
+            "COM_11 decoded call at +0x863E from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc",
+            "COM_11 decoded call at +0x8546 from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc",
+            "COM_11 decoded call at +0x927A from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc",
+            "COM_11 decoded call at +0x9304 from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc",
+            "COM_11 decoded call at +0x9318 from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc",
+            "COM_11 decoded call at +0x938A from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc",
+            "COM_11 decoded call at +0x9396 from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc",
+            "COM_11 decoded call at +0x9362 from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc",
+            "COM_11 decoded call at +0xB678 from 664ba839051c1074de5b526ba5a902f8b4f073e43fe9b9e63a39a1bbc389e275",
+            "COM_11 decoded call at +0xB682 from 664ba839051c1074de5b526ba5a902f8b4f073e43fe9b9e63a39a1bbc389e275",
+            "COM_11 decoded call at +0xB63C from 664ba839051c1074de5b526ba5a902f8b4f073e43fe9b9e63a39a1bbc389e275",
+            "COM_11 decoded call at +0x410E from 664ba839051c1074de5b526ba5a902f8b4f073e43fe9b9e63a39a1bbc389e275"
           ],
           "file_offset": 15594,
           "in_ghidra": true,
@@ -101506,6 +101527,9 @@
             "decoded branch from other catalog body: [38422, 38440, 38484, 38502, 38536, 38554, 38598, 38616, 40850]",
             "decoded calls at file offsets [16098, 20324, 26394, 35326, 35824, 37980, 38234]",
             "decoded incoming branch(es) [38422, 38440, 38484, 38502, 38536, 38554, 38598, 38616, 40850]",
+            "COM_11 decoded call at +0x9276 from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc",
+            "COM_11 decoded call at +0x930E from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc",
+            "COM_11 decoded call at +0xB626 from 664ba839051c1074de5b526ba5a902f8b4f073e43fe9b9e63a39a1bbc389e275",
             "decoded incoming branch from another unit at file+0x9616",
             "decoded incoming branch from another unit at file+0x9628",
             "decoded incoming branch from another unit at file+0x9654",
@@ -101644,6 +101668,7 @@
           "evidence": [
             "decoded branch from other catalog body: [16962, 17866, 17882, 18248, 18576, 19188]",
             "decoded incoming branch(es) [16962, 17866, 17882, 18248, 18576, 19188]",
+            "COM_11 static successors of 0x40e4 from 664ba839051c1074de5b526ba5a902f8b4f073e43fe9b9e63a39a1bbc389e275",
             "decoded incoming branch from another unit at file+0x4242",
             "decoded incoming branch from another unit at file+0x45CA",
             "decoded incoming branch from another unit at file+0x45DA",
@@ -101653,7 +101678,8 @@
           "in_ghidra": false,
           "kind": "branch_in",
           "kinds": [
-            "branch_in"
+            "branch_in",
+            "indirect_target"
           ],
           "pc": 16728292,
           "root_status": "SUPPORTED_STATIC"
@@ -101999,7 +102025,9 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded calls at file offsets [16476]",
-            "byte-exact maintained unit entry: com-11-p-start-record-centering-4c60"
+            "byte-exact maintained unit entry: com-11-p-start-record-centering-4c60",
+            "COM_11 decoded call at +0x8808 from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc",
+            "COM_11 decoded call at +0x8834 from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc"
           ],
           "file_offset": 19552,
           "in_ghidra": true,
@@ -102151,7 +102179,9 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [17172, 25812, 33052, 33108]"
+            "decoded calls at file offsets [17172, 25812, 33052, 33108]",
+            "COM_11 decoded call at +0x932A from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc",
+            "COM_11 decoded call at +0xB666 from 664ba839051c1074de5b526ba5a902f8b4f073e43fe9b9e63a39a1bbc389e275"
           ],
           "file_offset": 20052,
           "in_ghidra": true,
@@ -102167,7 +102197,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [17188, 26402]"
+            "decoded calls at file offsets [17188, 26402]",
+            "COM_11 decoded call at +0x934C from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc"
           ],
           "file_offset": 20074,
           "in_ghidra": true,
@@ -102217,7 +102248,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [17184, 17294, 17382, 26406, 34790, 36132, 39040, 40010, 46394]"
+            "decoded calls at file offsets [17184, 17294, 17382, 26406, 34790, 36132, 39040, 40010, 46394]",
+            "COM_11 decoded call at +0x9348 from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc"
           ],
           "file_offset": 20140,
           "in_ghidra": true,
@@ -102318,7 +102350,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [37870, 38084, 38146, 40732]"
+            "decoded calls at file offsets [37870, 38084, 38146, 40732]",
+            "COM_11 decoded call at +0x9300 from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc"
           ],
           "file_offset": 20348,
           "in_ghidra": true,
@@ -102349,7 +102382,8 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [17298, 17386, 35318]"
+            "decoded calls at file offsets [17298, 17386, 35318]",
+            "COM_11 decoded call at +0x93CA from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc"
           ],
           "file_offset": 20426,
           "in_ghidra": true,
@@ -102366,7 +102400,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded calls at file offsets [17302, 17390, 20320, 25982, 26218, 26390, 35322, 35820, 36080, 38414, 38466, 38528, 38580]",
-            "byte-exact maintained unit entry: com-11-p-update-record-direction-frame-index-4ff4"
+            "byte-exact maintained unit entry: com-11-p-update-record-direction-frame-index-4ff4",
+            "COM_11 decoded call at +0x93CE from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc"
           ],
           "file_offset": 20468,
           "in_ghidra": true,
@@ -102381,7 +102416,8 @@
         {
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
-            "schema-2 Ghidra entry; strict M68000 body decode"
+            "schema-2 Ghidra entry; strict M68000 body decode",
+            "COM_11 decoded call at +0x935E from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc"
           ],
           "file_offset": 20498,
           "in_ghidra": true,
@@ -102390,10 +102426,8 @@
             "function"
           ],
           "pc": 16732178,
-          "retry_trigger": "Add a bounded indirect target, caller outside catalog, or image-attributed execution trace",
-          "root_status": "UNSUPPORTED",
-          "starts_with_movem_stack_pop": false,
-          "unresolved_reason": "No decoded call, validated literal pointer, incoming branch, or resume store in the catalog evidence"
+          "root_status": "SUPPORTED_STATIC",
+          "starts_with_movem_stack_pop": false
         },
         {
           "evidence": [
@@ -103672,19 +103706,19 @@
         {
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
-            "schema-2 Ghidra entry; strict M68000 body decode"
+            "schema-2 Ghidra entry; strict M68000 body decode",
+            "decoded incoming branch from another unit at file+0xA462"
           ],
           "file_offset": 25790,
           "in_ghidra": true,
           "kind": "function",
           "kinds": [
-            "function"
+            "function",
+            "branch_in"
           ],
           "pc": 16737470,
-          "retry_trigger": "Add a bounded indirect target, caller outside catalog, or image-attributed execution trace",
-          "root_status": "UNSUPPORTED",
-          "starts_with_movem_stack_pop": false,
-          "unresolved_reason": "No decoded call, validated literal pointer, incoming branch, or resume store in the catalog evidence"
+          "root_status": "SUPPORTED_STATIC",
+          "starts_with_movem_stack_pop": false
         },
         {
           "baseline_no_call_or_literal_pointer": false,
@@ -105262,7 +105296,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0xA46E; consumer not implied",
-            "catalog literal pointer root (consumer still requires review)"
+            "catalog literal pointer root (consumer still requires review)",
+            "COM_11 decoded call at +0x866E from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc"
           ],
           "file_offset": 33080,
           "in_ghidra": true,
@@ -105317,7 +105352,8 @@
             "literal runtime pointer at file+0xA49E; consumer not implied",
             "decoded calls at file offsets [33706]",
             "catalog literal pointer root (consumer still requires review)",
-            "byte-exact maintained unit entry: com-11-p-load-scene-descriptor-81e4"
+            "byte-exact maintained unit entry: com-11-p-load-scene-descriptor-81e4",
+            "COM_11 decoded call at +0x8680 from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc"
           ],
           "file_offset": 33252,
           "in_ghidra": true,
@@ -105335,22 +105371,39 @@
             "schema-2 Ghidra entry; strict M68000 body decode",
             "literal runtime pointer at file+0xA46A; consumer not implied",
             "catalog literal pointer root (consumer still requires review)",
-            "byte-exact maintained unit entry: com-11-p-com-11-start-scene-actor-8320-8320"
+            "byte-exact maintained unit entry: com-11-p-com-11-start-scene-actor-8320-8320",
+            "COM_11 command $38 argument 1 at $210042 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc"
           ],
           "file_offset": 33568,
           "in_ghidra": true,
           "kind": "function",
           "kinds": [
-            "function"
+            "function",
+            "table_target"
           ],
           "pc": 16745248,
           "root_status": "SUPPORTED_STATIC",
           "starts_with_movem_stack_pop": false
         },
         {
+          "evidence": [
+            "COM_11 static successors of 0x83d6 from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc",
+            "literal stored PC now supported by maintained-source instruction boundary"
+          ],
+          "file_offset": 33750,
+          "in_ghidra": false,
+          "kind": "resume_point",
+          "kinds": [
+            "resume_point"
+          ],
+          "pc": 16745430,
+          "root_status": "SUPPORTED_STATIC"
+        },
+        {
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
-            "schema-2 Ghidra entry; strict M68000 body decode"
+            "schema-2 Ghidra entry; strict M68000 body decode",
+            "COM_11 decoded call at +0x84EA from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc"
           ],
           "file_offset": 34536,
           "in_ghidra": true,
@@ -105359,15 +105412,14 @@
             "function"
           ],
           "pc": 16746216,
-          "retry_trigger": "Add a bounded indirect target, caller outside catalog, or image-attributed execution trace",
-          "root_status": "UNSUPPORTED",
-          "starts_with_movem_stack_pop": false,
-          "unresolved_reason": "No decoded call, validated literal pointer, incoming branch, or resume store in the catalog evidence"
+          "root_status": "SUPPORTED_STATIC",
+          "starts_with_movem_stack_pop": false
         },
         {
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
-            "schema-2 Ghidra entry; strict M68000 body decode"
+            "schema-2 Ghidra entry; strict M68000 body decode",
+            "COM_11 decoded call at +0x8514 from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc"
           ],
           "file_offset": 34598,
           "in_ghidra": true,
@@ -105376,17 +105428,16 @@
             "function"
           ],
           "pc": 16746278,
-          "retry_trigger": "Add a bounded indirect target, caller outside catalog, or image-attributed execution trace",
-          "root_status": "UNSUPPORTED",
-          "starts_with_movem_stack_pop": false,
-          "unresolved_reason": "No decoded call, validated literal pointer, incoming branch, or resume store in the catalog evidence"
+          "root_status": "SUPPORTED_STATIC",
+          "starts_with_movem_stack_pop": false
         },
         {
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded calls at file offsets [33726]",
-            "byte-exact maintained unit entry: com-11-p-assign-directional-cells-to-records-879e"
+            "byte-exact maintained unit entry: com-11-p-assign-directional-cells-to-records-879e",
+            "COM_11 decoded call at +0x8698 from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc"
           ],
           "file_offset": 34718,
           "in_ghidra": true,
@@ -105401,7 +105452,8 @@
         {
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
-            "schema-2 Ghidra entry; strict M68000 body decode"
+            "schema-2 Ghidra entry; strict M68000 body decode",
+            "COM_11 decoded call at +0x8872 from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc"
           ],
           "file_offset": 35020,
           "in_ghidra": true,
@@ -105410,10 +105462,8 @@
             "function"
           ],
           "pc": 16746700,
-          "retry_trigger": "Add a bounded indirect target, caller outside catalog, or image-attributed execution trace",
-          "root_status": "UNSUPPORTED",
-          "starts_with_movem_stack_pop": true,
-          "unresolved_reason": "No decoded call, validated literal pointer, incoming branch, or resume store in the catalog evidence"
+          "root_status": "SUPPORTED_STATIC",
+          "starts_with_movem_stack_pop": true
         },
         {
           "baseline_no_call_or_literal_pointer": false,
@@ -105436,7 +105486,8 @@
         {
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
-            "schema-2 Ghidra entry; strict M68000 body decode"
+            "schema-2 Ghidra entry; strict M68000 body decode",
+            "COM_11 decoded call at +0x8A30 from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc"
           ],
           "file_offset": 35404,
           "in_ghidra": true,
@@ -105445,10 +105496,8 @@
             "function"
           ],
           "pc": 16747084,
-          "retry_trigger": "Add a bounded indirect target, caller outside catalog, or image-attributed execution trace",
-          "root_status": "UNSUPPORTED",
-          "starts_with_movem_stack_pop": false,
-          "unresolved_reason": "No decoded call, validated literal pointer, incoming branch, or resume store in the catalog evidence"
+          "root_status": "SUPPORTED_STATIC",
+          "starts_with_movem_stack_pop": false
         },
         {
           "baseline_no_call_or_literal_pointer": false,
@@ -105607,7 +105656,8 @@
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
             "decoded calls at file offsets [34738]",
-            "byte-exact maintained unit entry: com-11-p-build-directional-cell-list-8d32"
+            "byte-exact maintained unit entry: com-11-p-build-directional-cell-list-8d32",
+            "COM_11 decoded call at +0x8510 from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc"
           ],
           "file_offset": 36146,
           "in_ghidra": true,
@@ -105622,7 +105672,8 @@
         {
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
-            "schema-2 Ghidra entry; strict M68000 body decode"
+            "schema-2 Ghidra entry; strict M68000 body decode",
+            "COM_11 decoded call at +0x84EE from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc"
           ],
           "file_offset": 36260,
           "in_ghidra": true,
@@ -105631,10 +105682,8 @@
             "function"
           ],
           "pc": 16747940,
-          "retry_trigger": "Add a bounded indirect target, caller outside catalog, or image-attributed execution trace",
-          "root_status": "UNSUPPORTED",
-          "starts_with_movem_stack_pop": false,
-          "unresolved_reason": "No decoded call, validated literal pointer, incoming branch, or resume store in the catalog evidence"
+          "root_status": "SUPPORTED_STATIC",
+          "starts_with_movem_stack_pop": false
         },
         {
           "baseline_no_call_or_literal_pointer": false,
@@ -105657,7 +105706,9 @@
           "baseline_no_call_or_literal_pointer": false,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode",
-            "decoded calls at file offsets [35204, 36042, 36354]"
+            "decoded calls at file offsets [35204, 36042, 36354]",
+            "COM_11 decoded call at +0x8886 from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc",
+            "COM_11 decoded call at +0x8598 from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc"
           ],
           "file_offset": 36484,
           "in_ghidra": true,
@@ -105887,26 +105938,43 @@
         },
         {
           "evidence": [
-            "COM_11 contextual GX capture 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc"
+            "literal stored PC now supported by maintained-source instruction boundary"
+          ],
+          "file_offset": 37396,
+          "in_ghidra": false,
+          "kind": "resume_point",
+          "kinds": [
+            "resume_point"
+          ],
+          "pc": 16749076,
+          "root_status": "SUPPORTED_STATIC"
+        },
+        {
+          "evidence": [
+            "COM_11 contextual GX capture 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc",
+            "COM_11 static successors of 0x927e from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc"
           ],
           "file_offset": 37502,
           "in_ghidra": false,
           "kind": "indirect_target",
           "kinds": [
-            "indirect_target"
+            "indirect_target",
+            "resume_point"
           ],
           "pc": 16749182,
           "root_status": "SUPPORTED_STATIC"
         },
         {
           "evidence": [
-            "COM_11 contextual GX capture 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc"
+            "COM_11 contextual GX capture 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc",
+            "COM_11 static successors of 0x927e from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc"
           ],
           "file_offset": 37688,
           "in_ghidra": false,
           "kind": "indirect_target",
           "kinds": [
-            "indirect_target"
+            "indirect_target",
+            "resume_point"
           ],
           "pc": 16749368,
           "root_status": "SUPPORTED_STATIC"
@@ -105914,7 +105982,8 @@
         {
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
-            "schema-2 Ghidra entry; strict M68000 body decode"
+            "schema-2 Ghidra entry; strict M68000 body decode",
+            "COM_11 decoded call at +0x939E from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc"
           ],
           "file_offset": 37848,
           "in_ghidra": true,
@@ -105923,10 +105992,8 @@
             "function"
           ],
           "pc": 16749528,
-          "retry_trigger": "Add a bounded indirect target, caller outside catalog, or image-attributed execution trace",
-          "root_status": "UNSUPPORTED",
-          "starts_with_movem_stack_pop": true,
-          "unresolved_reason": "No decoded call, validated literal pointer, incoming branch, or resume store in the catalog evidence"
+          "root_status": "SUPPORTED_STATIC",
+          "starts_with_movem_stack_pop": true
         },
         {
           "baseline_no_call_or_literal_pointer": false,
@@ -105965,7 +106032,8 @@
         {
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
-            "schema-2 Ghidra entry; strict M68000 body decode"
+            "schema-2 Ghidra entry; strict M68000 body decode",
+            "COM_11 decoded call at +0x93A6 from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc"
           ],
           "file_offset": 38034,
           "in_ghidra": true,
@@ -105974,10 +106042,8 @@
             "function"
           ],
           "pc": 16749714,
-          "retry_trigger": "Add a bounded indirect target, caller outside catalog, or image-attributed execution trace",
-          "root_status": "UNSUPPORTED",
-          "starts_with_movem_stack_pop": true,
-          "unresolved_reason": "No decoded call, validated literal pointer, incoming branch, or resume store in the catalog evidence"
+          "root_status": "SUPPORTED_STATIC",
+          "starts_with_movem_stack_pop": true
         },
         {
           "baseline_no_call_or_literal_pointer": false,
@@ -106016,7 +106082,8 @@
         {
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
-            "schema-2 Ghidra entry; strict M68000 body decode"
+            "schema-2 Ghidra entry; strict M68000 body decode",
+            "COM_11 decoded call at +0x9334 from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc"
           ],
           "file_offset": 38326,
           "in_ghidra": true,
@@ -106025,10 +106092,8 @@
             "function"
           ],
           "pc": 16750006,
-          "retry_trigger": "Add a bounded indirect target, caller outside catalog, or image-attributed execution trace",
-          "root_status": "UNSUPPORTED",
-          "starts_with_movem_stack_pop": true,
-          "unresolved_reason": "No decoded call, validated literal pointer, incoming branch, or resume store in the catalog evidence"
+          "root_status": "SUPPORTED_STATIC",
+          "starts_with_movem_stack_pop": true
         },
         {
           "evidence": [
@@ -106050,7 +106115,8 @@
         {
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
-            "schema-2 Ghidra entry; strict M68000 body decode"
+            "schema-2 Ghidra entry; strict M68000 body decode",
+            "COM_11 decoded call at +0x9386 from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc"
           ],
           "file_offset": 38926,
           "in_ghidra": true,
@@ -106059,10 +106125,8 @@
             "function"
           ],
           "pc": 16750606,
-          "retry_trigger": "Add a bounded indirect target, caller outside catalog, or image-attributed execution trace",
-          "root_status": "UNSUPPORTED",
-          "starts_with_movem_stack_pop": false,
-          "unresolved_reason": "No decoded call, validated literal pointer, incoming branch, or resume store in the catalog evidence"
+          "root_status": "SUPPORTED_STATIC",
+          "starts_with_movem_stack_pop": false
         },
         {
           "evidence": [
@@ -106280,7 +106344,8 @@
         {
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
-            "schema-2 Ghidra entry; strict M68000 body decode"
+            "schema-2 Ghidra entry; strict M68000 body decode",
+            "COM_11 decoded call at +0x93AE from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc"
           ],
           "file_offset": 40710,
           "in_ghidra": true,
@@ -106289,10 +106354,8 @@
             "function"
           ],
           "pc": 16752390,
-          "retry_trigger": "Add a bounded indirect target, caller outside catalog, or image-attributed execution trace",
-          "root_status": "UNSUPPORTED",
-          "starts_with_movem_stack_pop": true,
-          "unresolved_reason": "No decoded call, validated literal pointer, incoming branch, or resume store in the catalog evidence"
+          "root_status": "SUPPORTED_STATIC",
+          "starts_with_movem_stack_pop": true
         },
         {
           "baseline_no_call_or_literal_pointer": false,
@@ -107446,26 +107509,30 @@
         },
         {
           "evidence": [
-            "COM_11 contextual GX capture 664ba839051c1074de5b526ba5a902f8b4f073e43fe9b9e63a39a1bbc389e275"
+            "COM_11 contextual GX capture 664ba839051c1074de5b526ba5a902f8b4f073e43fe9b9e63a39a1bbc389e275",
+            "COM_11 static successors of 0xb620 from 664ba839051c1074de5b526ba5a902f8b4f073e43fe9b9e63a39a1bbc389e275"
           ],
           "file_offset": 46624,
           "in_ghidra": false,
           "kind": "indirect_target",
           "kinds": [
-            "indirect_target"
+            "indirect_target",
+            "resume_point"
           ],
           "pc": 16758304,
           "root_status": "SUPPORTED_STATIC"
         },
         {
           "evidence": [
-            "COM_11 contextual GX capture 664ba839051c1074de5b526ba5a902f8b4f073e43fe9b9e63a39a1bbc389e275"
+            "COM_11 contextual GX capture 664ba839051c1074de5b526ba5a902f8b4f073e43fe9b9e63a39a1bbc389e275",
+            "COM_11 static successors of 0xb620 from 664ba839051c1074de5b526ba5a902f8b4f073e43fe9b9e63a39a1bbc389e275"
           ],
           "file_offset": 46656,
           "in_ghidra": false,
           "kind": "indirect_target",
           "kinds": [
-            "indirect_target"
+            "indirect_target",
+            "resume_point"
           ],
           "pc": 16758336,
           "root_status": "SUPPORTED_STATIC"
@@ -109504,7 +109571,13 @@
           "targets": []
         },
         {
-          "backward_slice_window": [],
+          "backward_slice_window": [
+            {
+              "form": "bra.w $ff83e8",
+              "instruction_bytes": "6000f99e",
+              "pc": 16747080
+            }
+          ],
           "evidence": [
             "strict mapped instruction after maintained-source/typed-data reconciliation"
           ],
@@ -109608,6 +109681,30 @@
           "reason": "UNRESOLVED: last register definition is dynamic or unsupported",
           "retry_trigger": "Supply dominating index bounds/table base, verified target CFG, or a register/record producer trace",
           "site": 16747824,
+          "status": "UNRESOLVED",
+          "targets": []
+        },
+        {
+          "backward_slice_window": [
+            {
+              "form": "bsr.w $ff4ff4",
+              "instruction_bytes": "6100bc24",
+              "pc": 16749518
+            },
+            {
+              "form": "movea.l $38(a0), a2",
+              "instruction_bytes": "24680038",
+              "pc": 16749522
+            }
+          ],
+          "evidence": [
+            "strict mapped instruction after maintained-source/typed-data reconciliation"
+          ],
+          "file_offset": 37846,
+          "form": "jmp (a2)",
+          "reason": "UNRESOLVED: last register definition is dynamic or unsupported",
+          "retry_trigger": "Supply dominating index bounds/table base, verified target CFG, or a register/record producer trace",
+          "site": 16749526,
           "status": "UNRESOLVED",
           "targets": []
         },
@@ -117239,6 +117336,170 @@
         16745410,
         16745420,
         16745428,
+        16745430,
+        16745434,
+        16745440,
+        16745448,
+        16745452,
+        16745460,
+        16745466,
+        16745468,
+        16745474,
+        16745478,
+        16745486,
+        16745490,
+        16745498,
+        16745502,
+        16745510,
+        16745514,
+        16745522,
+        16745526,
+        16745534,
+        16745536,
+        16745542,
+        16745546,
+        16745550,
+        16745552,
+        16745560,
+        16745562,
+        16745570,
+        16745572,
+        16745580,
+        16745584,
+        16745586,
+        16745592,
+        16745596,
+        16745598,
+        16745600,
+        16745604,
+        16745606,
+        16745608,
+        16745612,
+        16745614,
+        16745616,
+        16745620,
+        16745622,
+        16745628,
+        16745630,
+        16745636,
+        16745640,
+        16745644,
+        16745648,
+        16745652,
+        16745660,
+        16745662,
+        16745664,
+        16745670,
+        16745676,
+        16745682,
+        16745686,
+        16745690,
+        16745694,
+        16745698,
+        16745706,
+        16745710,
+        16745714,
+        16745718,
+        16745724,
+        16745728,
+        16745732,
+        16745738,
+        16745744,
+        16745748,
+        16745752,
+        16745754,
+        16745760,
+        16745764,
+        16745768,
+        16745770,
+        16745778,
+        16745786,
+        16745790,
+        16745798,
+        16745802,
+        16745808,
+        16745814,
+        16745818,
+        16745824,
+        16745826,
+        16745832,
+        16745840,
+        16745844,
+        16745850,
+        16745854,
+        16745860,
+        16745864,
+        16745868,
+        16745872,
+        16745876,
+        16745878,
+        16745880,
+        16745884,
+        16745888,
+        16745890,
+        16745896,
+        16745902,
+        16745906,
+        16745914,
+        16745920,
+        16745922,
+        16745928,
+        16745934,
+        16745936,
+        16745938,
+        16745940,
+        16745944,
+        16745948,
+        16745954,
+        16745960,
+        16745962,
+        16745968,
+        16745970,
+        16745974,
+        16745978,
+        16745980,
+        16745982,
+        16745986,
+        16745992,
+        16745998,
+        16746004,
+        16746008,
+        16746014,
+        16746018,
+        16746026,
+        16746036,
+        16746046,
+        16746050,
+        16746056,
+        16746058,
+        16746060,
+        16746070,
+        16746074,
+        16746082,
+        16746090,
+        16746094,
+        16746098,
+        16746104,
+        16746108,
+        16746112,
+        16746116,
+        16746120,
+        16746124,
+        16746130,
+        16746136,
+        16746140,
+        16746144,
+        16746150,
+        16746156,
+        16746162,
+        16746166,
+        16746168,
+        16746172,
+        16746174,
+        16746182,
+        16746186,
+        16746188,
+        16746196,
         16746216,
         16746220,
         16746226,
@@ -117310,6 +117571,51 @@
         16746476,
         16746480,
         16746484,
+        16746486,
+        16746494,
+        16746502,
+        16746504,
+        16746508,
+        16746512,
+        16746518,
+        16746524,
+        16746526,
+        16746528,
+        16746538,
+        16746546,
+        16746548,
+        16746552,
+        16746556,
+        16746562,
+        16746570,
+        16746574,
+        16746582,
+        16746588,
+        16746594,
+        16746598,
+        16746600,
+        16746602,
+        16746604,
+        16746606,
+        16746610,
+        16746614,
+        16746616,
+        16746622,
+        16746626,
+        16746628,
+        16746630,
+        16746634,
+        16746640,
+        16746642,
+        16746650,
+        16746652,
+        16746656,
+        16746662,
+        16746668,
+        16746676,
+        16746682,
+        16746692,
+        16746698,
         16746700,
         16746704,
         16746708,
@@ -117361,6 +117667,18 @@
         16747022,
         16747028,
         16747034,
+        16747036,
+        16747038,
+        16747044,
+        16747046,
+        16747052,
+        16747056,
+        16747060,
+        16747064,
+        16747070,
+        16747072,
+        16747074,
+        16747080,
         16747084,
         16747086,
         16747092,
@@ -117765,8 +118083,114 @@
         16749058,
         16749064,
         16749070,
+        16749076,
+        16749082,
+        16749084,
+        16749088,
+        16749096,
+        16749098,
+        16749102,
+        16749110,
+        16749112,
+        16749116,
+        16749124,
+        16749126,
+        16749132,
+        16749134,
+        16749138,
+        16749140,
+        16749146,
+        16749148,
+        16749152,
+        16749156,
+        16749160,
+        16749164,
+        16749166,
+        16749174,
+        16749178,
         16749182,
+        16749188,
+        16749192,
+        16749196,
+        16749200,
+        16749204,
+        16749208,
+        16749212,
+        16749216,
+        16749220,
+        16749224,
+        16749228,
+        16749232,
+        16749236,
+        16749240,
+        16749244,
+        16749248,
+        16749252,
+        16749256,
+        16749260,
+        16749264,
+        16749266,
+        16749270,
+        16749278,
+        16749286,
+        16749290,
+        16749292,
+        16749296,
+        16749298,
+        16749300,
+        16749306,
+        16749312,
+        16749316,
+        16749320,
+        16749326,
+        16749330,
+        16749336,
+        16749340,
+        16749344,
+        16749346,
+        16749354,
+        16749358,
+        16749364,
         16749368,
+        16749374,
+        16749376,
+        16749384,
+        16749388,
+        16749392,
+        16749396,
+        16749398,
+        16749402,
+        16749406,
+        16749410,
+        16749414,
+        16749418,
+        16749420,
+        16749422,
+        16749426,
+        16749430,
+        16749436,
+        16749442,
+        16749446,
+        16749450,
+        16749454,
+        16749458,
+        16749460,
+        16749462,
+        16749466,
+        16749470,
+        16749474,
+        16749478,
+        16749482,
+        16749486,
+        16749490,
+        16749494,
+        16749498,
+        16749504,
+        16749510,
+        16749514,
+        16749518,
+        16749522,
+        16749526,
         16749528,
         16749532,
         16749536,
@@ -118739,6 +119163,9 @@
         16753580,
         16753584,
         16753588,
+        16753756,
+        16753758,
+        16753762,
         16753874,
         16753880,
         16753884,
@@ -119590,7 +120017,31 @@
         16758232,
         16758240,
         16758304,
+        16758310,
+        16758314,
+        16758320,
+        16758322,
+        16758328,
+        16758332,
         16758336,
+        16758340,
+        16758344,
+        16758348,
+        16758350,
+        16758356,
+        16758358,
+        16758366,
+        16758370,
+        16758372,
+        16758374,
+        16758378,
+        16758382,
+        16758386,
+        16758392,
+        16758396,
+        16758402,
+        16758406,
+        16758410,
         16758412,
         16758420,
         16758422,
@@ -119683,12 +120134,12 @@
         },
         {
           "baseline_class": "outside_body",
-          "classification": "UNRESOLVED",
+          "classification": "CODE",
           "file_offset": 33750,
           "form": "move_immediate",
           "pc": 16745430,
-          "reason": "Outside exported code: pointer/address value alone does not distinguish data from executable code",
-          "retry_trigger": "Provide decoded control-use/CFG or a typed resource producer for this target",
+          "reason": null,
+          "retry_trigger": null,
           "sites": [
             16745258
           ]
@@ -119707,12 +120158,12 @@
         },
         {
           "baseline_class": "outside_body",
-          "classification": "UNRESOLVED",
+          "classification": "CODE",
           "file_offset": 37396,
           "form": "move_immediate",
           "pc": 16749076,
-          "reason": "Outside exported code: pointer/address value alone does not distinguish data from executable code",
-          "retry_trigger": "Provide decoded control-use/CFG or a typed resource producer for this target",
+          "reason": null,
+          "retry_trigger": null,
           "sites": [
             16746990
           ]
@@ -125345,13 +125796,21 @@
           "start": 33568
         },
         {
+          "end": 34520,
+          "evidence": [
+            "COM_11 static successors of 0x83d6 from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc"
+          ],
+          "kind": "code",
+          "start": 33750
+        },
+        {
           "end": 34536,
           "evidence": [
             "UNRESOLVED: residual bytes have no verified code/data type; require control use or typed resource evidence"
           ],
           "kind": "unknown",
           "retry_trigger": "Bind this exact range to decoded control flow, a typed resource/table consumer, or image-attributed runtime PCs",
-          "start": 33750,
+          "start": 34520,
           "status": "UNRESOLVED"
         },
         {
@@ -125373,12 +125832,10 @@
         {
           "end": 35020,
           "evidence": [
-            "UNRESOLVED: residual bytes have no verified code/data type; require control use or typed resource evidence"
+            "COM_11 static successors of 0x83d6 from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc"
           ],
-          "kind": "unknown",
-          "retry_trigger": "Bind this exact range to decoded control flow, a typed resource/table consumer, or image-attributed runtime PCs",
-          "start": 34806,
-          "status": "UNRESOLVED"
+          "kind": "code",
+          "start": 34806
         },
         {
           "end": 35070,
@@ -125409,12 +125866,10 @@
         {
           "end": 35404,
           "evidence": [
-            "UNRESOLVED: residual bytes have no verified code/data type; require control use or typed resource evidence"
+            "COM_11 static successors of 0x83d6 from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc"
           ],
-          "kind": "unknown",
-          "retry_trigger": "Bind this exact range to decoded control flow, a typed resource/table consumer, or image-attributed runtime PCs",
-          "start": 35356,
-          "status": "UNRESOLVED"
+          "kind": "code",
+          "start": 35356
         },
         {
           "end": 35468,
@@ -125619,7 +126074,7 @@
           "start": 37366
         },
         {
-          "end": 37502,
+          "end": 37396,
           "evidence": [
             "UNRESOLVED: residual bytes have no verified code/data type; require control use or typed resource evidence"
           ],
@@ -125627,6 +126082,14 @@
           "retry_trigger": "Bind this exact range to decoded control flow, a typed resource/table consumer, or image-attributed runtime PCs",
           "start": 37392,
           "status": "UNRESOLVED"
+        },
+        {
+          "end": 37502,
+          "evidence": [
+            "COM_11 static successors of 0x927e from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc"
+          ],
+          "kind": "code",
+          "start": 37396
         },
         {
           "end": 37508,
@@ -125639,12 +126102,10 @@
         {
           "end": 37688,
           "evidence": [
-            "UNRESOLVED: residual bytes have no verified code/data type; require control use or typed resource evidence"
+            "COM_11 static successors of 0x927e from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc"
           ],
-          "kind": "unknown",
-          "retry_trigger": "Bind this exact range to decoded control flow, a typed resource/table consumer, or image-attributed runtime PCs",
-          "start": 37508,
-          "status": "UNRESOLVED"
+          "kind": "code",
+          "start": 37508
         },
         {
           "end": 37694,
@@ -125657,12 +126118,10 @@
         {
           "end": 37848,
           "evidence": [
-            "UNRESOLVED: residual bytes have no verified code/data type; require control use or typed resource evidence"
+            "COM_11 static successors of 0x927e from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc"
           ],
-          "kind": "unknown",
-          "retry_trigger": "Bind this exact range to decoded control flow, a typed resource/table consumer, or image-attributed runtime PCs",
-          "start": 37694,
-          "status": "UNRESOLVED"
+          "kind": "code",
+          "start": 37694
         },
         {
           "end": 37922,
@@ -125999,13 +126458,31 @@
           "start": 41826
         },
         {
-          "end": 42194,
+          "end": 42076,
           "evidence": [
             "UNRESOLVED: residual bytes have no verified code/data type; require control use or typed resource evidence"
           ],
           "kind": "unknown",
           "retry_trigger": "Bind this exact range to decoded control flow, a typed resource/table consumer, or image-attributed runtime PCs",
           "start": 41910,
+          "status": "UNRESOLVED"
+        },
+        {
+          "end": 42086,
+          "evidence": [
+            "COM_11 static successors of 0x927e from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc"
+          ],
+          "kind": "code",
+          "start": 42076
+        },
+        {
+          "end": 42194,
+          "evidence": [
+            "UNRESOLVED: residual bytes have no verified code/data type; require control use or typed resource evidence"
+          ],
+          "kind": "unknown",
+          "retry_trigger": "Bind this exact range to decoded control flow, a typed resource/table consumer, or image-attributed runtime PCs",
+          "start": 42086,
           "status": "UNRESOLVED"
         },
         {
@@ -126703,12 +127180,10 @@
         {
           "end": 46656,
           "evidence": [
-            "UNRESOLVED: residual bytes have no verified code/data type; require control use or typed resource evidence"
+            "COM_11 static successors of 0xb620 from 664ba839051c1074de5b526ba5a902f8b4f073e43fe9b9e63a39a1bbc389e275"
           ],
-          "kind": "unknown",
-          "retry_trigger": "Bind this exact range to decoded control flow, a typed resource/table consumer, or image-attributed runtime PCs",
-          "start": 46630,
-          "status": "UNRESOLVED"
+          "kind": "code",
+          "start": 46630
         },
         {
           "end": 46660,
@@ -126721,12 +127196,10 @@
         {
           "end": 46732,
           "evidence": [
-            "UNRESOLVED: residual bytes have no verified code/data type; require control use or typed resource evidence"
+            "COM_11 static successors of 0xb620 from 664ba839051c1074de5b526ba5a902f8b4f073e43fe9b9e63a39a1bbc389e275"
           ],
-          "kind": "unknown",
-          "retry_trigger": "Bind this exact range to decoded control flow, a typed resource/table consumer, or image-attributed runtime PCs",
-          "start": 46660,
-          "status": "UNRESOLVED"
+          "kind": "code",
+          "start": 46660
         },
         {
           "end": 46774,
@@ -126747,7 +127220,7 @@
           "status": "UNRESOLVED"
         }
       ],
-      "residual_unknown_bytes": 8790,
+      "residual_unknown_bytes": 7210,
       "review_order": 4,
       "sha256": "5baaf2f24d9fa413f04f91ec5424c4aabec320aaed7d48dbc7074675de7b2cbb",
       "track_d_bodies": [
@@ -127754,9 +128227,14 @@
               "callback_edge_ids": [],
               "evidence": [
                 "schema-2 Ghidra entry; strict M68000 body decode",
-                "decoded calls at file offsets [37870, 38084, 38146, 40732]"
+                "decoded calls at file offsets [37870, 38084, 38146, 40732]",
+                "COM_11 decoded call at +0x9300 from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc"
               ],
               "incoming": [
+                {
+                  "kind": "call",
+                  "source": 37632
+                },
                 {
                   "kind": "call",
                   "source": 37870
@@ -128694,9 +129172,15 @@
             {
               "callback_edge_ids": [],
               "evidence": [
-                "schema-2 Ghidra entry; strict M68000 body decode"
+                "schema-2 Ghidra entry; strict M68000 body decode",
+                "COM_11 decoded call at +0x9334 from 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc"
               ],
-              "incoming": [],
+              "incoming": [
+                {
+                  "kind": "call",
+                  "source": 37684
+                }
+              ],
               "kinds": [
                 "function"
               ],
@@ -128942,7 +129426,7 @@
         "unresolved Track D jmp": 7
       },
       "unresolved_direct_targets": [],
-      "unsupported_entries": 20
+      "unsupported_entries": 8
     },
     {
       "catalog_instruction_offsets_reclassified_by_typed_source": [],
@@ -1252375,7 +1252859,7 @@
     "tools/combat_trace.py": "79e8f32bfa78f3a4f05e0f5de859791cfcacb22c3ca79c52ed39556c06040ea0",
     "tools/track_d.py": "eab396dc866bcc92cc05f1fb4d9dfcdf268e450251fc53aa71df6cdf2a61688b",
     "tools/track_e.py": "af8f11f8f6a22efcec256f609262742e3b0f300d99b4d0bdfcc92befece8c531",
-    "tools/track_f.py": "8ff949f0c619eddccb16cca6f57b8aef745e11f09f758c75d92a4cea1c17edb8",
+    "tools/track_f.py": "93c0f4671018c260456353f50c5728f3a84deb2a371e5c2e2bbef6ba1a601e2c",
     "tools/verify_boot_trace.py": "70a1a1f61e2cc87c33e90297bddc40e45ee8f8f03497ab8d8e4c37dbdccaf955",
     "tools/victory_trace.py": "e2d99ce729ea8dc3c9112f1b25aeac5854f314c678e999c1b620160c041e8306"
   },
@@ -1252386,7 +1252870,7 @@
     "Instruction-key deduplication does not merge image identity or mutable overlay state",
     "Entry lists are partial discovery inputs, not a complete or N64-memory-qualified recompiler recipe"
   ],
-  "mapped_distinct_instruction_keys": 82916,
+  "mapped_distinct_instruction_keys": 83270,
   "overlay_layout_families": [
     {
       "evidence": "initial BRA.W target identifies size-routine layout family; role inferred from documented copy header",
@@ -1323841,26 +1324325,27 @@
       "indirect_target": 149,
       "interrupt": 0,
       "overlay_entry": 0,
-      "resume_point": 236,
+      "resume_point": 238,
       "table_target": 0
     },
     "entry_kind_memberships": {
-      "branch_in": 2979,
+      "branch_in": 2980,
       "function": 22704,
-      "indirect_target": 1317,
+      "indirect_target": 1318,
       "overlay_entry": 44,
-      "resume_point": 241
+      "resume_point": 247,
+      "table_target": 1
     },
     "external_control_sites": 165,
     "indirect_sites": {
       "RESOLVED": 0,
-      "UNRESOLVED": 1497
+      "UNRESOLVED": 1498
     },
-    "mapped_distinct_instruction_keys": 82916,
+    "mapped_distinct_instruction_keys": 83270,
     "original_unrooted_entry_dispositions": {
-      "SUPPORTED_STATIC": 3511,
+      "SUPPORTED_STATIC": 3523,
       "SUPPORTED_STATIC_AND_TRACE": 2,
-      "UNSUPPORTED": 709
+      "UNSUPPORTED": 697
     },
     "pointer_target_classes": {
       "lea_absolute": {
@@ -1323870,11 +1324355,11 @@
         "UNRESOLVED": 1292
       },
       "move_immediate": {
-        "CODE": 241,
-        "UNRESOLVED": 614
+        "CODE": 243,
+        "UNRESOLVED": 612
       }
     },
-    "pointer_targets_unresolved": 1906,
+    "pointer_targets_unresolved": 1904,
     "record_callbacks": {
       "new_callback_entries": 138,
       "newly_mapped_direct_calls": 1416,
@@ -1323884,22 +1324369,22 @@
       "scheduler_bindings": 43
     },
     "region_bytes_by_kind": {
-      "code": 1605418,
+      "code": 1606998,
       "data": 9360,
       "padding": 0,
       "pointer_table": 28,
-      "unknown": 490936
+      "unknown": 489356
     },
     "regions_by_kind": {
-      "code": 19671,
+      "code": 19680,
       "data": 1161,
       "padding": 0,
       "pointer_table": 1,
-      "unknown": 3283
+      "unknown": 3278
     },
     "residual_unknown_bytes_by_file": {
       "COM_10.P": 9516,
-      "COM_11.P": 8790,
+      "COM_11.P": 7210,
       "COM_12.P": 9516,
       "COM_13.P": 9516,
       "COM_14.P": 8922,
@@ -1323945,9 +1324430,9 @@
       "SRUN_S.PRG": 4524,
       "SRUN_X.P": 36358
     },
-    "total_unknown_bytes": 490936,
+    "total_unknown_bytes": 489356,
     "unresolved_direct_targets": 9,
-    "unsupported_entries": 709
+    "unsupported_entries": 697
   },
   "trace_coverage": {
     "bootstrap_retry_trigger": "Bind low Sub-CPU execution bytes to IP/SP/BIOS loader images before attributing these PCs",

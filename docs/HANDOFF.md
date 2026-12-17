@@ -1,12 +1,18 @@
-# Handoff - 2026-12-16
+# Handoff - 2026-12-17
 
-The pilot and 14993 assembly units cover 14994 spans and 1081874 bytes from 2587 sources. Scene motion, grid access and combat actions added 13 routines, 107 spans and 2124 bytes.
+The pilot and 14993 assembly units cover 14994 spans and 1081874 bytes from 2587 sources. The COM_11 static audit added 1580 mapped bytes and seven queue entries. Authored coverage did not change.
 
-Strict mapped game code is 1080160 / 1603366 bytes (67.37%). Cataloged-body overlap is 872892 / 1355508 (64.40%). Unique catalog overlap is 228724 / 328340 (69.66%). Unique source length is 316052 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 1080160 / 1604946 bytes (67.30%). Cataloged-body overlap is 872892 / 1355508 (64.40%). Unique catalog overlap is 228724 / 328340 (69.66%). Unique source length is 316052 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 7735 entries and 16442 closed identities, with no active claims. It includes 82 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 7742 entries and 16442 closed identities, with no active claims. It includes 82 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
-The pilot and static ISO gates passed. All six gates and 260 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 b9546e213a34acf1ca19f23ad9846acfbd55a03c465dc14bf55ddf5429eff6d8. Doctor reports missing pinned Git Perl and a Python version warning.
+The pilot and static ISO gates passed. All six gates and 263 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 b9546e213a34acf1ca19f23ad9846acfbd55a03c465dc14bf55ddf5429eff6d8. Doctor reports missing pinned Git Perl and a Python version warning.
+
+## Shibuya replay and static audit
+
+The clean boot replay reached Shibuya at frame 211000 with 1683751 events and zero drops. Only COM_11.P and BTL_11.D loaded. SRUN_A.P returned at frame 159180. Its +42EC instruction sets the interrupt mask. It gives no combat edge. See `build/runtime/subcpu-trace/run-kux1510i/validated-boot-receipt.json` and the adjacent `guided-inputs.json`. Select Talk in Shibuya to continue. The final inputs repeat Look.
+
+Command $38 at $210042 uses argument 1. The +1C06 handler indexes +A466 and selects +8320. The store at +832A registers +83D6. The scene path calls +86E8, +8DA4 and +8726. The +927E and +9338 paths expose calls to +95B6 and +980E. The observed +B620 and +B640 entries share one 108-byte body. Slot zero reaches the separate +40E4 tail. Keep +4752, +419C, +9FBA and the +93D6 dynamic exit unresolved.
 
 ## Track F storage and dispatch
 
@@ -52,7 +58,7 @@ The scheduler visited +B620 and +B640. The six movement resumes retained $FFA502
 
 ## Remaining proof gaps
 
-The 30736 bytes of +11C6/+11F8 callback code depend on the held +1156 setup family. Preserve the callbacks. The original 41112 bytes outside the catalog also included 10376 other bytes. Two callback matches removed 540 of those bytes. The remaining strict code outside the catalog is 40572 bytes.
+The 30736 bytes of +11C6/+11F8 callback code depend on the held +1156 setup family. Preserve the callbacks. The original 41112 bytes outside the catalog also included 10376 other bytes. Two callback matches removed 540 of those bytes. The disjoint ledger counts 42170 unmatched bytes outside the catalog after the static audit.
 
 The exclusion count has a lower bound of 77230 bytes. This includes 26180 catalog bytes identical to the nine named COM_10 holds, the four-word record scan and the SRUN_A mailbox. It also includes 43 DMA bodies of 278 bytes, 43 frame helpers of 78 or 92 bytes, 40 renderer bodies of 122 bytes and the 30736 callback bytes. The historical Other category lacks a saved membership list. Do not infer an exact ownership ceiling from this subtotal.
 
@@ -60,6 +66,6 @@ The early display mask permits 128 values for 29 slots. The action table in COM_
 
 ## Next priorities
 
-Trace the next story transition. Check the unobserved +0x417A slots and the complete movement CFG. SRUN_M.PRG +0x534E now reuses the verified 26-byte motion source. Preserve the unobserved +0x417A slots. Preserve COM_62 and COM_63 +0xBA68 until the calls at +0xB2B6 have mapped roots.
+Continue from the Shibuya street menu. Check the unobserved +0x417A slots and the complete movement CFG. SRUN_M.PRG +0x534E now reuses the verified 26-byte motion source. Preserve the unobserved +0x417A slots. Preserve COM_62 and COM_63 +0xBA68 until the calls at +0xB2B6 have mapped roots.
 
 The remaining COM_23 and COM_24 action calls include unmapped encodings at +0x53AA. The COM_42 layout has a similar gap at +0x581C. Resolve these blocks before enrolling their targets.
