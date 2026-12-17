@@ -1,12 +1,12 @@
 # Handoff - 2026-12-17
 
-The pilot and 15122 assembly units cover 15123 spans and 1094588 bytes from 2623 sources.
+The pilot and 15137 assembly units cover 15138 spans and 1095396 bytes from 2623 sources.
 
-Strict mapped game code is 1091274 / 1606682 bytes (67.92%). Cataloged-body overlap is 880058 / 1355508 (64.92%). Unique catalog overlap is 231228 / 328340 (70.42%). Unique source length is 321084 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 1092082 / 1606682 bytes (67.97%). Cataloged-body overlap is 880866 / 1355508 (64.98%). Unique catalog overlap is 231228 / 328340 (70.42%). Unique source length is 321084 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 7632 entries and 16571 closed identities, with no active claims. It includes 78 Track C2 callbacks.
+The full queue has 7617 entries and 16586 closed identities, with no active claims. It includes 78 Track C2 callbacks.
 
-The pilot and static ISO gates passed. All six gates and 271 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 5d0e97667c00532a74190773aa87a3afb1230a49655e69b2e5d2d8b51a593ab8. Doctor reports missing pinned Git Perl and a Python version warning.
+The pilot and static ISO gates passed. All six gates and 271 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 c8bb31e0e9a6df84c6c3db555d9da1153667f5bd839bfa36dc8d980b87236044. Doctor reports missing pinned Git Perl and a Python version warning.
 
 ## Shibuya replay and static audit
 
@@ -72,12 +72,12 @@ The early display mask permits 128 values for 29 slots. The action table in COM_
 
 ## Candidate review
 
-The 2 scene slot source bodies add 15 spans and 808 bytes. COM_50 calls +7FAE from +13E6. Its matched task at +7E00 consumes the slot mark. COM_51, COM_52 and COM_60 through COM_64 each use both shared sources.
+The 2 scene slot source bodies add 15 spans and 808 bytes. COM_68 calls +8158 at +1424. The scene task at +7FAA consumes the mark. COM_65 through COM_67 and COM_70 through COM_73 each use both slot helpers. No held dialogue callback was enrolled.
 
 See `build/runtime/subcpu-trace/run-7z5dabhf/validated-boot-receipt.json` and the adjacent `guided-inputs.json`.
 
 ## Next priorities
 
-Check the COM_68 relocation and the remaining transition pairs.
+Verify the scene value and slot publishers at +7D46 and +7D96.
 
 The remaining COM_23 and COM_24 action calls include unmapped encodings at +0x53AA. The COM_42 layout has a similar gap at +0x581C. Resolve these blocks before enrolling their targets.

@@ -4786,3 +4786,5 @@ The 4 grid and scene slot source bodies add 16 spans and 1136 bytes. COM_10 +8AD
 The 2 scene slot source bodies add 16 spans and 880 bytes. COM_22, COM_30 through COM_33, COM_35, COM_40 and COM_41 each have local calls at +7C48 and +7CF6 to +7D68. The call at +13E6 reaches +7F5E. All 16 spans use the same two sources.
 
 The 2 scene slot source bodies add 15 spans and 808 bytes. COM_50 calls +7FAE from +13E6. Its matched task at +7E00 consumes the slot mark. COM_51, COM_52 and COM_60 through COM_64 each use both shared sources.
+
+The 2 scene slot source bodies add 15 spans and 808 bytes. COM_68 calls +8158 at +1424. The scene task at +7FAA consumes the mark. COM_65 through COM_67 and COM_70 through COM_73 each use both slot helpers. No held dialogue callback was enrolled.
