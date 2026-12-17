@@ -482,12 +482,15 @@ def build(root=ROOT, stage='f'):
     btl_units = [unit for unit in manifest['assembly_units'] if unit.get('track_e')]
     if level >= 4 and btl_units:
         from . import track_e
-        _, btl, _, _ = track_e.load_inputs(root)
+        battle_files = {name: track_e.for_file(name) for name in {u['file'] for u in btl_units}}
+        battle_images = {name: pair.load_inputs(root)[1] for name, pair in battle_files.items()}
         for unit in btl_units:
+            pair = battle_files[unit['file']]
+            btl = battle_images[unit['file']]
             lo, hi = unit['start'], unit['end_exclusive']
-            if (unit['file'] != track_e.BTL or not 0 <= lo < hi <= len(btl)
+            if (unit['file'] != pair.BTL or not 0 <= lo < hi <= len(btl)
                     or unit['length'] != hi - lo or sha(btl[lo:hi]) != unit['sha256']
-                    or unit['track_e'] != {'primary_entry': lo, 'receipt_sha256': track_e.EVIDENCE_HASH}):
+                    or unit['track_e'] != {'primary_entry': lo, 'receipt_sha256': pair.EVIDENCE_HASH}):
                 raise ValueError('unproved BTL source range: ' + unit['id'])
             source = root / unit['authored_source']
             source_bytes = source.read_bytes()

@@ -1,12 +1,12 @@
 # Handoff - 2026-12-17
 
-The pilot and 15042 assembly units cover 15043 spans and 1085838 bytes from 2616 sources.
+The pilot and 15061 assembly units cover 15062 spans and 1089896 bytes from 2620 sources.
 
-Strict mapped game code is 1084124 / 1606682 bytes (67.48%). Cataloged-body overlap is 875366 / 1355508 (64.58%). Unique catalog overlap is 231018 / 328340 (70.36%). Unique source length is 319824 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 1086582 / 1606682 bytes (67.63%). Cataloged-body overlap is 875366 / 1355508 (64.58%). Unique catalog overlap is 231018 / 328340 (70.36%). Unique source length is 320874 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 7712 entries and 16491 closed identities, with no active claims. It includes 80 Track C2 callbacks.
+The full queue has 7693 entries and 16510 closed identities, with no active claims. It includes 78 Track C2 callbacks.
 
-The pilot and static ISO gates passed. All six gates and 271 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 81a00ee53f7e9c34b43896306a4b65850e7cb599f67a4af1ec58f2c82cfb738d. Doctor reports missing pinned Git Perl and a Python version warning.
+The pilot and static ISO gates passed. All six gates and 271 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 9086e410b378787242143afe5b631b5a229dac7da91eee0e8c46047192192c8b. Doctor reports missing pinned Git Perl and a Python version warning.
 
 ## Shibuya replay and static audit
 
@@ -72,12 +72,12 @@ The early display mask permits 128 values for 29 slots. The action table in COM_
 
 ## Candidate review
 
-The last 18 queue identities use two shared bodies. The action term returns zero in D1.W. The scene tail enters +99F6. The matched +99CC tail completes a Track C2 gap check. COM_23 and COM_24 now offer one identical 412-byte +94AE body in two queue rows. Check [94AE,962C) and [A354,A372) together before the next batch. SRUN_A +B948 has a call at +6E76. The owner at +66EC depends on unresolved selectors at +1F98 and +1FB4. The separate +B96A tail has an unmapped call at +B7E4.
+The 18 battle vector and actor routines add 19 spans and 4058 bytes. Nine BTL_10 vectors reuse BTL_11 sources. Five COM_10 spans reuse COM_11 sources. The +94AE callback in COM_23 and COM_24 uses [94AE,962C) and [A354,A372). The gap remains intact. The COM_10 party task enters at +9210 and restarts at +9214.
 
 See `build/runtime/subcpu-trace/run-7z5dabhf/validated-boot-receipt.json` and the adjacent `guided-inputs.json`.
 
 ## Next priorities
 
-Audit the +94AE callbacks, BTL_10 vectors and COM_10 actor tasks.
+Check the COM_10 scene, grid and actor display callers.
 
 The remaining COM_23 and COM_24 action calls include unmapped encodings at +0x53AA. The COM_42 layout has a similar gap at +0x581C. Resolve these blocks before enrolling their targets.

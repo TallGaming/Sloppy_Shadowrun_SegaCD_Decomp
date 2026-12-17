@@ -8,11 +8,11 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-The pilot and 15042 assembly units cover 15043 spans and 1085838 bytes from 2616 sources.
+The pilot and 15061 assembly units cover 15062 spans and 1089896 bytes from 2620 sources.
 
-Strict mapped game code is 1084124 / 1606682 bytes (67.48%). Cataloged-body overlap is 875366 / 1355508 (64.58%). Unique catalog overlap is 231018 / 328340 (70.36%). Unique source length is 319824 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 1086582 / 1606682 bytes (67.63%). Cataloged-body overlap is 875366 / 1355508 (64.58%). Unique catalog overlap is 231018 / 328340 (70.36%). Unique source length is 320874 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 7712 entries and 16491 closed identities, with no active claims. It includes 80 Track C2 callbacks.
+The full queue has 7693 entries and 16510 closed identities, with no active claims. It includes 78 Track C2 callbacks.
 
 The saved replay verified COM_10.P and BTL_10.D at frame 220175. It recorded 749545 events with zero drops. All 21504 BTL writes matched. The header copy completed at frame 217034.
 
@@ -22,6 +22,25 @@ The victory replay verified 12 COM_11 transfers. The observed scheduler roots no
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_23.P +0x94AE | 412 | [process_grid_actor_action](src/shared/process_grid_actor_action.s) |
+| main 68000 | COM_24.P +0x94AE | 412 | [process_grid_actor_action](src/shared/process_grid_actor_action.s) |
+| main 68000 | BTL_10.D +0x0776 | 36 | [btl_11_prepare_actor_grid_search_07c6](src/units/btl_11_prepare_actor_grid_search_07c6.asm) |
+| main 68000 | BTL_10.D +0x0868 | 20 | [btl_11_prepare_alternate_grid_search_08b8](src/units/btl_11_prepare_alternate_grid_search_08b8.asm) |
+| main 68000 | BTL_10.D +0x0AD0 | 188 | [btl_11_compute_actor_grid_window_0b20](src/units/btl_11_compute_actor_grid_window_0b20.asm) |
+| main 68000 | BTL_10.D +0x0B8C | 468 | [btl_11_build_actor_range_overlay_0bdc](src/units/btl_11_build_actor_range_overlay_0bdc.asm) |
+| main 68000 | BTL_10.D +0x0D60 | 106 | [btl_11_mark_actor_grid_obstacles_0db0](src/units/btl_11_mark_actor_grid_obstacles_0db0.asm) |
+| main 68000 | BTL_10.D +0x0DCA | 62 | [btl_11_clear_actor_grid_flags_0e1a](src/units/btl_11_clear_actor_grid_flags_0e1a.asm) |
+| main 68000 | BTL_10.D +0x0E08 | 106 | [btl_11_visit_action_area_points_0e58](src/units/btl_11_visit_action_area_points_0e58.asm) |
+| main 68000 | BTL_10.D +0x0EE2 | 192 | [btl_11_evaluate_selected_grid_path_0f32](src/units/btl_11_evaluate_selected_grid_path_0f32.asm) |
+| main 68000 | BTL_10.D +0x1022 | 422 | [btl_11_apply_grid_camera_motion_1072](src/units/btl_11_apply_grid_camera_motion_1072.asm) |
+| main 68000 | COM_10.P +0x8A8C | 66 | [start_grid_actor_com11](src/shared/start_grid_actor_com11.s) |
+| main 68000 | COM_10.P +0x8AD2 | 62 | [step_grid_actor_com11](src/shared/step_grid_actor_com11.s) |
+| main 68000 | COM_10.P +0xB106 | 56 | [com_10_start_targeting_actor_b106](src/units/com_10_start_targeting_actor_b106.asm) |
+| main 68000 | COM_10.P +0x83D6 | 770 | [run_scene_grid_task_com11](src/shared/run_scene_grid_task_com11.s) |
+| main 68000 | COM_10.P +0x87F6 | 88 | [restore_scene_grid_position_com11](src/shared/restore_scene_grid_position_com11.s) |
+| main 68000 | COM_10.P +0x884E | 126 | [com_10_start_party_phase_884e](src/units/com_10_start_party_phase_884e.asm) |
+| main 68000 | COM_10.P +0x9210 | 456 | [com_10_enter_battle_actor_task_9210](src/units/com_10_enter_battle_actor_task_9210.asm) |
+| main 68000 | COM_10.P +0xA45C | 10 | [dispatch_actor_state_value_com11](src/shared/dispatch_actor_state_value_com11.s) |
 | main 68000 | COM_23.P +0x8D4E | 4 | [return_zero_action_term](src/shared/return_zero_action_term.s) |
 | main 68000 | COM_23.P +0x8DBA | 4 | [return_zero_action_term](src/shared/return_zero_action_term.s) |
 | main 68000 | COM_23.P +0x99CC | 4 | [enter_scene_target_record](src/shared/enter_scene_target_record.s) |

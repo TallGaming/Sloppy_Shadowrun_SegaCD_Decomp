@@ -110865,6 +110865,153 @@
       "file": "COM_74.P",
       "start": "0x9bba",
       "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x962c",
+      "evidence": "src/shared/process_grid_actor_action.s",
+      "file": "COM_23.P",
+      "start": "0x94ae",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0xa372",
+      "evidence": "src/shared/process_grid_actor_action.s",
+      "file": "COM_23.P",
+      "start": "0xa354",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x962c",
+      "evidence": "src/shared/process_grid_actor_action.s",
+      "file": "COM_24.P",
+      "start": "0x94ae",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0xa372",
+      "evidence": "src/shared/process_grid_actor_action.s",
+      "file": "COM_24.P",
+      "start": "0xa354",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x79a",
+      "evidence": "src/units/btl_11_prepare_actor_grid_search_07c6.asm",
+      "file": "BTL_10.D",
+      "start": "0x776",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x87c",
+      "evidence": "src/units/btl_11_prepare_alternate_grid_search_08b8.asm",
+      "file": "BTL_10.D",
+      "start": "0x868",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0xb8c",
+      "evidence": "src/units/btl_11_compute_actor_grid_window_0b20.asm",
+      "file": "BTL_10.D",
+      "start": "0xad0",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0xd60",
+      "evidence": "src/units/btl_11_build_actor_range_overlay_0bdc.asm",
+      "file": "BTL_10.D",
+      "start": "0xb8c",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0xdca",
+      "evidence": "src/units/btl_11_mark_actor_grid_obstacles_0db0.asm",
+      "file": "BTL_10.D",
+      "start": "0xd60",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0xe08",
+      "evidence": "src/units/btl_11_clear_actor_grid_flags_0e1a.asm",
+      "file": "BTL_10.D",
+      "start": "0xdca",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0xe72",
+      "evidence": "src/units/btl_11_visit_action_area_points_0e58.asm",
+      "file": "BTL_10.D",
+      "start": "0xe08",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0xfa2",
+      "evidence": "src/units/btl_11_evaluate_selected_grid_path_0f32.asm",
+      "file": "BTL_10.D",
+      "start": "0xee2",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x11c8",
+      "evidence": "src/units/btl_11_apply_grid_camera_motion_1072.asm",
+      "file": "BTL_10.D",
+      "start": "0x1022",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x8ace",
+      "evidence": "src/shared/start_grid_actor_com11.s",
+      "file": "COM_10.P",
+      "start": "0x8a8c",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x8b10",
+      "evidence": "src/shared/step_grid_actor_com11.s",
+      "file": "COM_10.P",
+      "start": "0x8ad2",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0xb13e",
+      "evidence": "src/units/com_10_start_targeting_actor_b106.asm",
+      "file": "COM_10.P",
+      "start": "0xb106",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x86d8",
+      "evidence": "src/shared/run_scene_grid_task_com11.s",
+      "file": "COM_10.P",
+      "start": "0x83d6",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x884e",
+      "evidence": "src/shared/restore_scene_grid_position_com11.s",
+      "file": "COM_10.P",
+      "start": "0x87f6",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x88cc",
+      "evidence": "src/units/com_10_start_party_phase_884e.asm",
+      "file": "COM_10.P",
+      "start": "0x884e",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0x93d8",
+      "evidence": "src/units/com_10_enter_battle_actor_task_9210.asm",
+      "file": "COM_10.P",
+      "start": "0x9210",
+      "status": "enrolled_exclude_from_assignment"
+    },
+    {
+      "end_exclusive": "0xa466",
+      "evidence": "src/shared/dispatch_actor_state_value_com11.s",
+      "file": "COM_10.P",
+      "start": "0xa45c",
+      "status": "enrolled_exclude_from_assignment"
     }
   ],
   "coverage": [
@@ -113610,317 +113757,12 @@
   "queue": [
     {
       "evidence": [
-        "contextual vector CFG; ownership and residency require review"
-      ],
-      "file": "BTL_10.D",
-      "first_instruction": "bsr.w",
-      "kind": "track_e_battle_vector",
-      "offset": "0x776",
-      "ownership": "unknown",
-      "priority": 55,
-      "track_e": {
-        "caller_sites": [
-          19256
-        ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
-        "end_exclusive": 1946,
-        "image_sha256": "648faa084fa2a3c8dd67ad5779359545acc6752f26ad9e05f78be2f3855282a2",
-        "length": 36,
-        "primary_entry": 1910,
-        "sha256": "21b0f998f44b0eaa26a9eda518ebe6e8bbdccf3c8c541059754f81a7a54448d5",
-        "start": 1910,
-        "status": "COMPLETE_CONTEXTUAL_CFG; provenance requires review"
-      }
-    },
-    {
-      "evidence": [
-        "contextual vector CFG; ownership and residency require review"
-      ],
-      "file": "BTL_10.D",
-      "first_instruction": "bsr.w",
-      "kind": "track_e_battle_vector",
-      "offset": "0x868",
-      "ownership": "unknown",
-      "priority": 55,
-      "track_e": {
-        "caller_sites": [
-          19334
-        ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
-        "end_exclusive": 2172,
-        "image_sha256": "648faa084fa2a3c8dd67ad5779359545acc6752f26ad9e05f78be2f3855282a2",
-        "length": 20,
-        "primary_entry": 2152,
-        "sha256": "09df651d679ab3b6ece7ef82a3c9de6221d799dbe722302cdcdcfca3af1589f5",
-        "start": 2152,
-        "status": "COMPLETE_CONTEXTUAL_CFG; provenance requires review"
-      }
-    },
-    {
-      "evidence": [
-        "contextual vector CFG; ownership and residency require review"
-      ],
-      "file": "BTL_10.D",
-      "first_instruction": "move.w",
-      "kind": "track_e_battle_vector",
-      "offset": "0xAD0",
-      "ownership": "unknown",
-      "priority": 55,
-      "track_e": {
-        "caller_sites": [
-          19224,
-          19286
-        ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
-        "end_exclusive": 2956,
-        "image_sha256": "648faa084fa2a3c8dd67ad5779359545acc6752f26ad9e05f78be2f3855282a2",
-        "length": 188,
-        "primary_entry": 2768,
-        "sha256": "65362ed53f9b47b6c5e0c31735b8ddbdfe441e40642bf3654fb0947da99df32b",
-        "start": 2768,
-        "status": "COMPLETE_CONTEXTUAL_CFG; provenance requires review"
-      }
-    },
-    {
-      "evidence": [
-        "contextual vector CFG; ownership and residency require review"
-      ],
-      "file": "BTL_10.D",
-      "first_instruction": "move.w",
-      "kind": "track_e_battle_vector",
-      "offset": "0xB8C",
-      "ownership": "unknown",
-      "priority": 55,
-      "track_e": {
-        "caller_sites": [
-          26458
-        ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
-        "end_exclusive": 3424,
-        "image_sha256": "648faa084fa2a3c8dd67ad5779359545acc6752f26ad9e05f78be2f3855282a2",
-        "length": 468,
-        "primary_entry": 2956,
-        "sha256": "241ad5512389a4154fd25ff3d46823aa68d11ab8b92dcf6d12ff22ffdb9e72e4",
-        "start": 2956,
-        "status": "COMPLETE_CONTEXTUAL_CFG; provenance requires review"
-      }
-    },
-    {
-      "evidence": [
-        "contextual vector CFG; ownership and residency require review"
-      ],
-      "file": "BTL_10.D",
-      "first_instruction": "movem.l",
-      "kind": "track_e_battle_vector",
-      "offset": "0xD60",
-      "ownership": "unknown",
-      "priority": 55,
-      "track_e": {
-        "caller_sites": [
-          19240
-        ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
-        "end_exclusive": 3530,
-        "image_sha256": "648faa084fa2a3c8dd67ad5779359545acc6752f26ad9e05f78be2f3855282a2",
-        "length": 106,
-        "primary_entry": 3424,
-        "sha256": "c63969a6349ac5bf4ae6944aa17e5b692c8d2d1523041ee4a23e883035d9e6c4",
-        "start": 3424,
-        "status": "COMPLETE_CONTEXTUAL_CFG; provenance requires review"
-      }
-    },
-    {
-      "evidence": [
-        "contextual vector CFG; ownership and residency require review"
-      ],
-      "file": "BTL_10.D",
-      "first_instruction": "movem.l",
-      "kind": "track_e_battle_vector",
-      "offset": "0xDCA",
-      "ownership": "unknown",
-      "priority": 55,
-      "track_e": {
-        "caller_sites": [
-          19302
-        ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
-        "end_exclusive": 3592,
-        "image_sha256": "648faa084fa2a3c8dd67ad5779359545acc6752f26ad9e05f78be2f3855282a2",
-        "length": 62,
-        "primary_entry": 3530,
-        "sha256": "7ba964aac3507de5710d8b3e7db609d4951703341c843b19dd5bd30e27577da8",
-        "start": 3530,
-        "status": "COMPLETE_CONTEXTUAL_CFG; provenance requires review"
-      }
-    },
-    {
-      "evidence": [
-        "contextual vector CFG; ownership and residency require review"
-      ],
-      "file": "BTL_10.D",
-      "first_instruction": "movea.l",
-      "kind": "track_e_battle_vector",
-      "offset": "0xE08",
-      "ownership": "unknown",
-      "priority": 55,
-      "track_e": {
-        "caller_sites": [
-          19318
-        ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
-        "end_exclusive": 3698,
-        "image_sha256": "648faa084fa2a3c8dd67ad5779359545acc6752f26ad9e05f78be2f3855282a2",
-        "length": 106,
-        "primary_entry": 3592,
-        "sha256": "5738834d2e131887daf1291c632f6835f189afdf06b75b61078d06fe02d1d430",
-        "start": 3592,
-        "status": "COMPLETE_CONTEXTUAL_CFG; provenance requires review"
-      }
-    },
-    {
-      "evidence": [
-        "contextual vector CFG; ownership and residency require review"
-      ],
-      "file": "BTL_10.D",
-      "first_instruction": "movea.l",
-      "kind": "track_e_battle_vector",
-      "offset": "0xEE2",
-      "ownership": "unknown",
-      "priority": 55,
-      "track_e": {
-        "caller_sites": [
-          22580
-        ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
-        "end_exclusive": 4002,
-        "image_sha256": "648faa084fa2a3c8dd67ad5779359545acc6752f26ad9e05f78be2f3855282a2",
-        "length": 192,
-        "primary_entry": 3810,
-        "sha256": "e77ca9036bf259e2943b0aa5366900bb6853cfd7941764c05e36d0c7b86018e3",
-        "start": 3810,
-        "status": "COMPLETE_CONTEXTUAL_CFG; provenance requires review"
-      }
-    },
-    {
-      "evidence": [
-        "contextual vector CFG; ownership and residency require review"
-      ],
-      "file": "BTL_10.D",
-      "first_instruction": "tst.w",
-      "kind": "track_e_battle_vector",
-      "offset": "0x1022",
-      "ownership": "unknown",
-      "priority": 55,
-      "track_e": {
-        "caller_sites": [
-          15164
-        ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
-        "end_exclusive": 4552,
-        "image_sha256": "648faa084fa2a3c8dd67ad5779359545acc6752f26ad9e05f78be2f3855282a2",
-        "length": 422,
-        "primary_entry": 4130,
-        "sha256": "03d8a593a92ab9b1d60fbdcc142694c8b66889472ad78261286e853156fb92ef",
-        "start": 4130,
-        "status": "COMPLETE_CONTEXTUAL_CFG; provenance requires review"
-      }
-    },
-    {
-      "evidence": [
-        "COM_10 contextual actor CFG 039f25f24b1350cc2caf293cb315c57bdcddf69e8a702ea80a74fa0a9742a4ed"
-      ],
-      "file": "COM_10.P",
-      "first_instruction": "bsr.w",
-      "kind": "scenario_one_actor",
-      "offset": "0x83D6",
-      "ownership": "unknown",
-      "priority": 55
-    },
-    {
-      "evidence": [
-        "COM_10 contextual actor CFG 039f25f24b1350cc2caf293cb315c57bdcddf69e8a702ea80a74fa0a9742a4ed"
-      ],
-      "file": "COM_10.P",
-      "first_instruction": "move.b",
-      "kind": "scenario_one_actor",
-      "offset": "0x87F6",
-      "ownership": "unknown",
-      "priority": 55
-    },
-    {
-      "evidence": [
-        "COM_10 contextual actor CFG 039f25f24b1350cc2caf293cb315c57bdcddf69e8a702ea80a74fa0a9742a4ed"
-      ],
-      "file": "COM_10.P",
-      "first_instruction": "move.b",
-      "kind": "scenario_one_actor",
-      "offset": "0x884E",
-      "ownership": "unknown",
-      "priority": 55
-    },
-    {
-      "evidence": [
         "COM_10 contextual actor CFG 039f25f24b1350cc2caf293cb315c57bdcddf69e8a702ea80a74fa0a9742a4ed"
       ],
       "file": "COM_10.P",
       "first_instruction": "clr.w",
       "kind": "scenario_one_actor",
       "offset": "0x8A1C",
-      "ownership": "unknown",
-      "priority": 55
-    },
-    {
-      "evidence": [
-        "COM_10 contextual actor CFG 039f25f24b1350cc2caf293cb315c57bdcddf69e8a702ea80a74fa0a9742a4ed"
-      ],
-      "file": "COM_10.P",
-      "first_instruction": "lea.l",
-      "kind": "scenario_one_actor",
-      "offset": "0x8A8C",
-      "ownership": "unknown",
-      "priority": 55
-    },
-    {
-      "evidence": [
-        "COM_10 contextual actor CFG 039f25f24b1350cc2caf293cb315c57bdcddf69e8a702ea80a74fa0a9742a4ed"
-      ],
-      "file": "COM_10.P",
-      "first_instruction": "bsr.w",
-      "kind": "scenario_one_actor",
-      "offset": "0x8AD2",
-      "ownership": "unknown",
-      "priority": 55
-    },
-    {
-      "evidence": [
-        "COM_10 contextual actor CFG 039f25f24b1350cc2caf293cb315c57bdcddf69e8a702ea80a74fa0a9742a4ed"
-      ],
-      "file": "COM_10.P",
-      "first_instruction": "bsr.w",
-      "kind": "scenario_one_actor",
-      "offset": "0x9210",
-      "ownership": "unknown",
-      "priority": 55
-    },
-    {
-      "evidence": [
-        "COM_10 contextual actor CFG 039f25f24b1350cc2caf293cb315c57bdcddf69e8a702ea80a74fa0a9742a4ed"
-      ],
-      "file": "COM_10.P",
-      "first_instruction": "clr.w",
-      "kind": "scenario_one_actor",
-      "offset": "0xA45C",
-      "ownership": "unknown",
-      "priority": 55
-    },
-    {
-      "evidence": [
-        "COM_10 contextual actor CFG 039f25f24b1350cc2caf293cb315c57bdcddf69e8a702ea80a74fa0a9742a4ed"
-      ],
-      "file": "COM_10.P",
-      "first_instruction": "lea.l",
-      "kind": "scenario_one_actor",
-      "offset": "0xB106",
       "ownership": "unknown",
       "priority": 55
     },
@@ -115215,7 +115057,7 @@
         "callback_edge_ids": [
           "COM_10.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -118846,7 +118688,7 @@
         "callback_edge_ids": [
           "COM_11.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -122101,7 +121943,7 @@
         "callback_edge_ids": [
           "COM_12.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -125720,7 +125562,7 @@
         "callback_edge_ids": [
           "COM_13.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -129311,7 +129153,7 @@
         "callback_edge_ids": [
           "COM_14.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -133142,7 +132984,7 @@
         "callback_edge_ids": [
           "COM_20.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -135491,7 +135333,7 @@
         "callback_edge_ids": [
           "COM_20.P:record-pool:3b86:a722:a740"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -136935,7 +136777,7 @@
         "callback_edge_ids": [
           "COM_21.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -140658,7 +140500,7 @@
         "callback_edge_ids": [
           "COM_22.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -142890,7 +142732,7 @@
         "callback_edge_ids": [
           "COM_22.P:record-pool:3b86:a6fc:a71a"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -144559,7 +144401,7 @@
         "callback_edge_ids": [
           "COM_23.P:record-pool:3018:1e06:1e26"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -146727,51 +146569,6 @@
     },
     {
       "evidence": [
-        "strict callback registration and CFG; game ownership requires review"
-      ],
-      "file": "COM_23.P",
-      "first_instruction": "tst.b",
-      "kind": "track_c2_callback",
-      "offset": "0x94AE",
-      "ownership": "unknown",
-      "priority": 60,
-      "track_c2": {
-        "callback_edge_ids": [
-          "COM_23.P:record-pool:3018:9466:94ae"
-        ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
-        "cross_range_edges": [
-          {
-            "kind": "branch",
-            "source": 38166,
-            "target": 41812
-          }
-        ],
-        "eligibility": "PROVENANCE_REVIEW_REQUIRED",
-        "entries": [
-          38062
-        ],
-        "image_sha256": "079c3813e5dd98c6fc132df20857d87b1ccb411629134c730f630bfece94514d",
-        "length": 412,
-        "primary_entry": 38062,
-        "ranges": [
-          {
-            "end_exclusive": 38444,
-            "sha256": "1c53c0f72e0574f0b10dfe51e5204d9954c12c01f09b91a69b17191d1ead09ec",
-            "start": 38062
-          },
-          {
-            "end_exclusive": 41842,
-            "sha256": "6b4003fc367e906576d0dc8370b17a7b31ffa5d9f7b5f08886fbb35e1ceafbef",
-            "start": 41812
-          }
-        ],
-        "sha256": "b544bc3e792fb88a95c0afc6f37df89a96488dabaefa510661f85b2b8c9c95f7",
-        "status": "COMPLETE_STATIC_CFG; provenance requires review"
-      }
-    },
-    {
-      "evidence": [
         "Ghidra function span [0x9FB6,0xA00C); incoming XREFs=1; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
       ],
       "file": "COM_23.P",
@@ -148269,7 +148066,7 @@
         "callback_edge_ids": [
           "COM_24.P:record-pool:3018:1e06:1e26"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -150439,51 +150236,6 @@
     },
     {
       "evidence": [
-        "strict callback registration and CFG; game ownership requires review"
-      ],
-      "file": "COM_24.P",
-      "first_instruction": "tst.b",
-      "kind": "track_c2_callback",
-      "offset": "0x94AE",
-      "ownership": "unknown",
-      "priority": 60,
-      "track_c2": {
-        "callback_edge_ids": [
-          "COM_24.P:record-pool:3018:9466:94ae"
-        ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
-        "cross_range_edges": [
-          {
-            "kind": "branch",
-            "source": 38166,
-            "target": 41812
-          }
-        ],
-        "eligibility": "PROVENANCE_REVIEW_REQUIRED",
-        "entries": [
-          38062
-        ],
-        "image_sha256": "079c3813e5dd98c6fc132df20857d87b1ccb411629134c730f630bfece94514d",
-        "length": 412,
-        "primary_entry": 38062,
-        "ranges": [
-          {
-            "end_exclusive": 38444,
-            "sha256": "1c53c0f72e0574f0b10dfe51e5204d9954c12c01f09b91a69b17191d1ead09ec",
-            "start": 38062
-          },
-          {
-            "end_exclusive": 41842,
-            "sha256": "6b4003fc367e906576d0dc8370b17a7b31ffa5d9f7b5f08886fbb35e1ceafbef",
-            "start": 41812
-          }
-        ],
-        "sha256": "b544bc3e792fb88a95c0afc6f37df89a96488dabaefa510661f85b2b8c9c95f7",
-        "status": "COMPLETE_STATIC_CFG; provenance requires review"
-      }
-    },
-    {
-      "evidence": [
         "Ghidra function span [0x9FB6,0xA00C); incoming XREFs=1; switch/jump-table reach=not observed; heuristic discovery only, verify CFG boundary and ownership"
       ],
       "file": "COM_24.P",
@@ -151870,7 +151622,7 @@
         "callback_edge_ids": [
           "COM_30.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -154097,7 +153849,7 @@
         "callback_edge_ids": [
           "COM_30.P:record-pool:3b86:a4f6:a514"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -154131,7 +153883,7 @@
         "callback_edge_ids": [
           "COM_30.P:record-pool:3b86:a516:a536"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -154187,7 +153939,7 @@
           "COM_30.P:record-pool:3b86:a53e:a560",
           "COM_30.P:record-pool:3b86:a562:a560"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -155616,7 +155368,7 @@
         "callback_edge_ids": [
           "COM_31.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -159220,7 +158972,7 @@
         "callback_edge_ids": [
           "COM_32.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -161590,7 +161342,7 @@
         "callback_edge_ids": [
           "COM_32.P:record-pool:3b86:a4f0:a510"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -163052,7 +162804,7 @@
         "callback_edge_ids": [
           "COM_33.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -165279,7 +165031,7 @@
         "callback_edge_ids": [
           "COM_33.P:record-pool:3b86:a53e:a55e"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -166651,7 +166403,7 @@
         "callback_edge_ids": [
           "COM_34.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -170391,7 +170143,7 @@
         "callback_edge_ids": [
           "COM_35.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -172618,7 +172370,7 @@
         "callback_edge_ids": [
           "COM_35.P:record-pool:3b86:a4e0:a4fe"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -172652,7 +172404,7 @@
         "callback_edge_ids": [
           "COM_35.P:record-pool:3b86:a500:a520"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -172686,7 +172438,7 @@
         "callback_edge_ids": [
           "COM_35.P:record-pool:3b86:a522:a544"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -174244,7 +173996,7 @@
         "callback_edge_ids": [
           "COM_40.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -176471,7 +176223,7 @@
         "callback_edge_ids": [
           "COM_40.P:record-pool:3b86:a4e6:a504"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -176505,7 +176257,7 @@
         "callback_edge_ids": [
           "COM_40.P:record-pool:3b86:a506:a526"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -176539,7 +176291,7 @@
         "callback_edge_ids": [
           "COM_40.P:record-pool:3b86:a528:a54a"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -177929,7 +177681,7 @@
         "callback_edge_ids": [
           "COM_41.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -180138,7 +179890,7 @@
         "callback_edge_ids": [
           "COM_41.P:record-pool:3b86:a4de:a4fe"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -181535,7 +181287,7 @@
         "callback_edge_ids": [
           "COM_42.P:record-pool:35bc:1daa:1dca"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -183198,7 +182950,7 @@
         "callback_edge_ids": [
           "COM_42.P:record-pool:35bc:82f6:8346"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -184767,7 +184519,7 @@
         "callback_edge_ids": [
           "COM_43.P:record-pool:35bc:1daa:1dca"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -186430,7 +186182,7 @@
         "callback_edge_ids": [
           "COM_43.P:record-pool:35bc:82f6:8346"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -187999,7 +187751,7 @@
         "callback_edge_ids": [
           "COM_44.P:record-pool:35bc:1daa:1dca"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -189662,7 +189414,7 @@
         "callback_edge_ids": [
           "COM_44.P:record-pool:35bc:82f6:8346"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -191224,7 +190976,7 @@
         "callback_edge_ids": [
           "COM_50.P:record-pool:3bd6:1b48:1b60"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -195006,7 +194758,7 @@
         "callback_edge_ids": [
           "COM_51.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -198630,7 +198382,7 @@
         "callback_edge_ids": [
           "COM_52.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -202256,7 +202008,7 @@
         "callback_edge_ids": [
           "COM_53.P:record-pool:35bc:1daa:1dca"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -205420,7 +205172,7 @@
         "callback_edge_ids": [
           "COM_54.P:record-pool:35bc:1daa:1dca"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -208577,7 +208329,7 @@
         "callback_edge_ids": [
           "COM_60.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -212196,7 +211948,7 @@
         "callback_edge_ids": [
           "COM_61.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -214405,7 +214157,7 @@
         "callback_edge_ids": [
           "COM_61.P:record-pool:3b86:a538:a558"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -215813,7 +215565,7 @@
         "callback_edge_ids": [
           "COM_62.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -219468,7 +219220,7 @@
         "callback_edge_ids": [
           "COM_63.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -223123,7 +222875,7 @@
         "callback_edge_ids": [
           "COM_64.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -226742,7 +226494,7 @@
         "callback_edge_ids": [
           "COM_65.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -230307,7 +230059,7 @@
         "callback_edge_ids": [
           "COM_66.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -232554,7 +232306,7 @@
         "callback_edge_ids": [
           "COM_66.P:record-pool:3b86:a506:a524"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -233944,7 +233696,7 @@
         "callback_edge_ids": [
           "COM_67.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -236153,7 +235905,7 @@
         "callback_edge_ids": [
           "COM_67.P:record-pool:3b86:a4e8:a508"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -237571,7 +237323,7 @@
         "callback_edge_ids": [
           "COM_68.P:record-pool:3dba:18fc:191e"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -237709,7 +237461,7 @@
         "callback_edge_ids": [
           "COM_68.P:record-pool:3dba:1b8e:1bae"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -241439,7 +241191,7 @@
         "callback_edge_ids": [
           "COM_70.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -243755,7 +243507,7 @@
         "callback_edge_ids": [
           "COM_70.P:record-pool:3b86:a51e:a580"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -243810,7 +243562,7 @@
         "callback_edge_ids": [
           "COM_70.P:record-pool:3b86:a582:a5a8"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -245200,7 +244952,7 @@
         "callback_edge_ids": [
           "COM_71.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -247489,7 +247241,7 @@
         "callback_edge_ids": [
           "COM_71.P:record-pool:3b86:a50a:a528"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -248879,7 +248631,7 @@
         "callback_edge_ids": [
           "COM_72.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -251255,7 +251007,7 @@
         "callback_edge_ids": [
           "COM_72.P:record-pool:3b86:a5b4:a5dc"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -252663,7 +252415,7 @@
         "callback_edge_ids": [
           "COM_73.P:record-pool:3b86:1b48:1b60"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -256277,7 +256029,7 @@
         "callback_edge_ids": [
           "COM_74.P:record-pool:35bc:1daa:1dca"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -258495,7 +258247,7 @@
         "callback_edge_ids": [
           "SRUN_A.P:record-pool:30ec:1edc:1ef4"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -260735,7 +260487,7 @@
         "callback_edge_ids": [
           "SRUN_A.P:record-pool:30ec:5028:5048"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -260790,7 +260542,7 @@
         "callback_edge_ids": [
           "SRUN_A.P:record-pool:30ec:50f6:5116"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -260845,7 +260597,7 @@
         "callback_edge_ids": [
           "SRUN_A.P:record-pool:30ec:51d4:51f4"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -260900,7 +260652,7 @@
         "callback_edge_ids": [
           "SRUN_A.P:record-pool:30ec:5248:5268"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -260955,7 +260707,7 @@
         "callback_edge_ids": [
           "SRUN_A.P:record-pool:30ec:529a:52ba"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -261010,7 +260762,7 @@
         "callback_edge_ids": [
           "SRUN_A.P:record-pool:30ec:52f0:5310"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -261101,7 +260853,7 @@
         "callback_edge_ids": [
           "SRUN_A.P:record-pool:30ec:5744:576c"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -261156,7 +260908,7 @@
         "callback_edge_ids": [
           "SRUN_A.P:record-pool:30ec:5856:587e"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -263187,7 +262939,7 @@
         "callback_edge_ids": [
           "SRUN_M.PRG:record-pool:51d0:224a:2262"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -263846,7 +263598,7 @@
         "callback_edge_ids": [
           "SRUN_M.PRG:record-pool:51d0:3d44:3d7c"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -264544,7 +264296,7 @@
         "callback_edge_ids": [
           "SRUN_M.PRG:record-pool:51d0:6dcc:6dfe"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
@@ -266185,7 +265937,7 @@
         "callback_edge_ids": [
           "SRUN_X.P:record-pool:2334:1ace:1aee"
         ],
-        "code_map_sha256": "28a169f29e3671ced67824178e8ad807504ce020f2f584f4a538dad74597c462",
+        "code_map_sha256": "7d1309602cc20d5d678a5bc871950389347e39a1cd37a8c4524d0929b97f220f",
         "cross_range_edges": [],
         "eligibility": "PROVENANCE_REVIEW_REQUIRED",
         "entries": [
