@@ -4609,3 +4609,140 @@ The clean boot replay reached frame 171200 with 1578189 events and zero drops. S
 At +417A the observed selectors 0, 1, 2, 3 and 7 reached +40E4, +44A0, +44AA, +45DE and +430A. Slots 4 and 5 remain unproved. The +4752 path shares +40E4 and stores +48C2 in $21AD88. The +419C path can store a script cursor there. The +9FC8 table has six entries. The actor search permits indices 0 through 7. Preserve both paths and +9FBA.
 
 The scheduler visited +B620 and +B640. The six movement resumes retained $FFA502 in $FFD2B8 during the checked interval. Both +B43E and +B4A6 jumped to +A502. Script opcodes $0E, $27 and $3B reached +1BE6, +2312 and +1A2E. These twelve contextual edges apply only to COM_11. No complete movement body was inferred.
+
+## Scene and combat records after the victory replay
+
+Scene motion, grid access and combat actions added 13 routines, 107 spans and 2124 bytes. Three sources were reused without edits. The COM_11 action handlers use the observed selectors 1, 3 and 7 only. The two registered scene tasks have verified callback edges. Five short entries fall through to independently matched code. The source ranges end before the matched instruction. The full disc matched the canonical image.
+
+- [update_scene_motion_com42](../src/shared/update_scene_motion_com42.s) Advance both scene axes and update the signed velocities. 1 span of 26 bytes each. SHA-256 42e34f96f6286ecfa6d1eadd445535ed613c12dac8103f74b784b3ec3f39a61e.
+  - SRUN_M.PRG +0x534E from +$4012.
+
+- [reset_action_sequence](../src/shared/reset_action_sequence.s) Clear the sequence word before entering the existing action loop. 1 span of 10 bytes each. SHA-256 9a557b72e3e918e4f833fdc4a8cee2a57d993a673e99a6b3faf5f391d5ea90e4.
+  - COM_11.P +0x44A0 from COM_11 victory replay at +$417A.
+
+- [relocate_action_actor](../src/shared/relocate_action_actor.s) Move the active actor to the selected grid coordinates. 1 span of 44 bytes each. SHA-256 702b16f08e1bc045df74d66cd4f3a65d35c226f9c4a37f0a99168dcc9f87c962.
+  - COM_11.P +0x430A from COM_11 victory replay at +$417A.
+
+- [resolve_opposed_action](../src/shared/resolve_opposed_action.s) Compare the two action results and display the outcome. 1 span of 372 bytes each. SHA-256 9267ed89d7c33cee0e62af452181f8df62814f10dbcc2c459ece54315570fcfc.
+  - COM_11.P +0x45DE from COM_11 victory replay at +$417A.
+
+- [srun_a_play_linked_scene_pages_aa68](../src/units/srun_a_play_linked_scene_pages_aa68.asm) Stage the two scene resources and run the linked page sequence. 1 span of 534 bytes each. SHA-256 cb536b9f661575a427deeb489bb608ce51d58f3c47b5c32511dbaed77d90fc6a.
+  - SRUN_A.P +0xAA68 from SRUN_A.P:record-pool:30ec:aa0e:aa68.
+
+- [step_local_actor_sequence](../src/shared/step_local_actor_sequence.s) Advance the actor sequence installed by the +$A558 scene task. 1 span of 6 bytes each. SHA-256 79687c3ffe9527676f22c4bd3fd3fae91b879de7680ff2205b378dac67dc1235.
+  - COM_32.P +0xA588 from COM_32.P:record-pool:3b86:a558:a588.
+
+- [stage_scene_slot_value_com10](../src/shared/stage_scene_slot_value_com10.s) Publish a scene transition slot from the active record. 1 span of 82 bytes each. SHA-256 a16f3ed334b3540c098e6209011a73170ed4a5ed042f417c0b0ab8a4b87a4794.
+  - SRUN_A.P +0x1376 from +$0FA0, +$1012, +$1090, +$10CC, +$10FC, +$14F0, +$1520, +$1628, +$1648.
+
+- [advance_record_animation_com23](../src/shared/advance_record_animation_com23.s) Advance the animation selected by the local actor sequence. 1 span of 92 bytes each. SHA-256 5faef92422bd2ce1cb1d9e59992b4495aee048847f46b7cd4c95e531b8875399.
+  - COM_32.P +0x3E3C from +$A588.
+
+- [load_scene_direction_points](../src/shared/load_scene_direction_points.s) Read both positions for the scene direction quantizer. 31 spans of 16 bytes each. SHA-256 849e61511dc57361f0ea7e69367d62067af6b0ec020019ad20850d1d6ec405ff.
+  - COM_10.P +0x3F42 from +$9428, +$9574, +$9F5E.
+  - COM_12.P +0x3F42 from +$9428, +$9574, +$9F5E.
+  - COM_13.P +0x3F42 from +$9428, +$9574, +$9F5E.
+  - COM_14.P +0x3F42 from +$9428, +$9574, +$9F5E, +$A75E.
+  - COM_20.P +0x3F42 from +$9428, +$9574, +$9F5E.
+  - COM_21.P +0x3F42 from +$9428, +$9574, +$9F5E.
+  - COM_22.P +0x3F42 from +$9428, +$9574, +$9F5E.
+  - COM_30.P +0x3F42 from +$9428, +$9574, +$9F5E.
+  - COM_31.P +0x3F42 from +$9428, +$9574, +$9F5E.
+  - COM_32.P +0x3F42 from +$9428, +$9574, +$9F5E.
+  - COM_33.P +0x3F42 from +$9428, +$9574, +$9F5E.
+  - COM_34.P +0x3F42 from +$9428, +$9574, +$9F5E.
+  - COM_35.P +0x3F42 from +$9428, +$9574, +$9F5E.
+  - COM_40.P +0x3F42 from +$9428, +$9574, +$9F5E.
+  - COM_41.P +0x3F42 from +$9428, +$9574, +$9F5E.
+  - COM_50.P +0x3F92 from +$9478, +$95C4, +$9FAE.
+  - COM_51.P +0x3F42 from +$9428, +$9574, +$9F5E.
+  - COM_52.P +0x3F42 from +$9428, +$9574, +$9F5E.
+  - COM_60.P +0x3F42 from +$9428, +$9574, +$9F5E.
+  - COM_61.P +0x3F42 from +$9428, +$9574, +$9F5E.
+  - COM_62.P +0x3F42 from +$9428, +$9574, +$9F5E.
+  - COM_63.P +0x3F42 from +$9428, +$9574, +$9F5E.
+  - COM_64.P +0x3F42 from +$9428, +$9574, +$9F5E.
+  - COM_65.P +0x3F42 from +$9428, +$9574, +$9F5E.
+  - COM_66.P +0x3F42 from +$9428, +$9574, +$9F5E.
+  - COM_67.P +0x3F42 from +$9428, +$9574, +$9F5E.
+  - COM_68.P +0x416C from +$9488, +$958E, +$9F50, +$B77E.
+  - COM_70.P +0x3F42 from +$9428, +$9574, +$9F5E.
+  - COM_71.P +0x3F42 from +$9428, +$9574, +$9F5E.
+  - COM_72.P +0x3F42 from +$9428, +$9574, +$9F5E.
+  - COM_73.P +0x3F42 from +$9428, +$9574, +$9F5E.
+
+- [read_actor_grid_coordinates](../src/shared/read_actor_grid_coordinates.s) Read the actor column and row for the grid cell lookup. 31 spans of 8 bytes each. SHA-256 7531fa31ae9f9e37ac2ae7b6aa7af348ed348e31c45958235f7cf65e56e26d27.
+  - COM_10.P +0x4E80 from +$4E54, +$4E6A.
+  - COM_11.P +0x4E80 from +$4E54, +$4E6A.
+  - COM_12.P +0x4E80 from +$4E54, +$4E6A.
+  - COM_13.P +0x4E80 from +$4E54, +$4E6A.
+  - COM_14.P +0x4E80 from +$4E54, +$4E6A.
+  - COM_20.P +0x4E80 from +$4E54, +$4E6A.
+  - COM_21.P +0x4E80 from +$4E54, +$4E6A.
+  - COM_22.P +0x4E80 from +$4E54, +$4E6A.
+  - COM_30.P +0x4E80 from +$4E54, +$4E6A.
+  - COM_31.P +0x4E80 from +$4E54, +$4E6A.
+  - COM_32.P +0x4E80 from +$4E54, +$4E6A.
+  - COM_33.P +0x4E80 from +$4E54, +$4E6A.
+  - COM_34.P +0x4E80 from +$4E54, +$4E6A.
+  - COM_35.P +0x4E80 from +$4E54, +$4E6A.
+  - COM_40.P +0x4E80 from +$4E54, +$4E6A.
+  - COM_41.P +0x4E80 from +$4E54, +$4E6A.
+  - COM_50.P +0x4ED0 from +$4EA4, +$4EBA.
+  - COM_51.P +0x4E80 from +$4E54, +$4E6A.
+  - COM_52.P +0x4E80 from +$4E54, +$4E6A.
+  - COM_60.P +0x4E80 from +$4E54, +$4E6A.
+  - COM_61.P +0x4E80 from +$4E54, +$4E6A.
+  - COM_62.P +0x4E80 from +$4E54, +$4E6A.
+  - COM_63.P +0x4E80 from +$4E54, +$4E6A.
+  - COM_64.P +0x4E80 from +$4E54, +$4E6A.
+  - COM_65.P +0x4E80 from +$4E54, +$4E6A.
+  - COM_66.P +0x4E80 from +$4E54, +$4E6A.
+  - COM_67.P +0x4E80 from +$4E54, +$4E6A.
+  - COM_70.P +0x4E80 from +$4E54, +$4E6A.
+  - COM_71.P +0x4E80 from +$4E54, +$4E6A.
+  - COM_72.P +0x4E80 from +$4E54, +$4E6A.
+  - COM_73.P +0x4E80 from +$4E54, +$4E6A.
+
+- [select_opposing_grid_tile](../src/shared/select_opposing_grid_tile.s) Select the opposing record for the grid tile routine. 32 spans of 6 bytes each. SHA-256 119511cc3c7e1a39067190d6e0fa049ba540a725137ecf14e129b33f4a414d84.
+  - COM_10.P +0x5C5C from +$426E, +$49BA, +$586E, +$8F32.
+  - COM_11.P +0x5C5C from +$426E, +$49BA, +$586E, +$8F32.
+  - COM_12.P +0x5C5C from +$426E, +$49BA, +$586E, +$8F32.
+  - COM_13.P +0x5C5C from +$426E, +$49BA, +$586E, +$8F32.
+  - COM_14.P +0x5C5C from +$426E, +$49BA, +$586E, +$8F32.
+  - COM_20.P +0x5C5C from +$426E, +$49BA, +$586E, +$8F32.
+  - COM_21.P +0x5C5C from +$426E, +$49BA, +$586E, +$8F32.
+  - COM_22.P +0x5C5C from +$426E, +$49BA, +$586E, +$8F32.
+  - COM_30.P +0x5C5C from +$426E, +$49BA, +$586E, +$8F32.
+  - COM_31.P +0x5C5C from +$426E, +$49BA, +$586E, +$8F32.
+  - COM_32.P +0x5C5C from +$426E, +$49BA, +$586E, +$8F32.
+  - COM_33.P +0x5C5C from +$426E, +$49BA, +$586E, +$8F32.
+  - COM_34.P +0x5C5C from +$426E, +$49BA, +$586E, +$8F32, +$A5B0, +$A630.
+  - COM_35.P +0x5C5C from +$426E, +$49BA, +$586E, +$8F32.
+  - COM_40.P +0x5C5C from +$426E, +$49BA, +$586E, +$8F32.
+  - COM_41.P +0x5C5C from +$426E, +$49BA, +$586E, +$8F32.
+  - COM_50.P +0x5CAC from +$42BE, +$4A0A, +$58BE, +$8F82.
+  - COM_51.P +0x5C5C from +$426E, +$49BA, +$586E, +$8F32.
+  - COM_52.P +0x5C5C from +$426E, +$49BA, +$586E, +$8F32.
+  - COM_60.P +0x5C5C from +$426E, +$49BA, +$586E, +$8F32.
+  - COM_61.P +0x5C5C from +$426E, +$49BA, +$586E, +$8F32.
+  - COM_62.P +0x5C5C from +$426E, +$49BA, +$586E, +$8F32.
+  - COM_63.P +0x5C5C from +$426E, +$49BA, +$586E, +$8F32.
+  - COM_64.P +0x5C5C from +$426E, +$49BA, +$586E, +$8F32.
+  - COM_65.P +0x5C5C from +$426E, +$49BA, +$586E, +$8F32.
+  - COM_66.P +0x5C5C from +$426E, +$49BA, +$586E, +$8F32.
+  - COM_67.P +0x5C5C from +$426E, +$49BA, +$586E, +$8F32.
+  - COM_68.P +0x5F74 from +$45B0, +$4CCA, +$5B72.
+  - COM_70.P +0x5C5C from +$426E, +$49BA, +$586E, +$8F32.
+  - COM_71.P +0x5C5C from +$426E, +$49BA, +$586E, +$8F32.
+  - COM_72.P +0x5C5C from +$426E, +$49BA, +$586E, +$8F32.
+  - COM_73.P +0x5C5C from +$426E, +$49BA, +$586E, +$8F32.
+
+- [face_linked_record](../src/shared/face_linked_record.s) Use the linked record as the target of the facing calculation. 4 spans of 4 bytes each. SHA-256 13cbd45d1ffcc873b5a18b30cb241af698c0e0c1719e1ec49c0e7bde8537cadd.
+  - COM_11.P +0x4F2E from +$9910, +$9C4E.
+  - COM_20.P +0x4F2E from +$9910, +$9C4E.
+  - COM_32.P +0x4F2E from +$9910, +$9C4E.
+  - COM_34.P +0x4F2E from +$9910, +$9C4E.
+
+- [srun_a_lookup_active_scene_slot_1324](../src/units/srun_a_lookup_active_scene_slot_1324.asm) Read the current state word for the scene slot lookup. 1 span of 6 bytes each. SHA-256 2b5d4d50718d9a2953c116bc7cc336d042c9bf1907870524e63c536d1b9ada77.
+  - SRUN_A.P +0x1324 from +$1136, +$146A, +$15B4.

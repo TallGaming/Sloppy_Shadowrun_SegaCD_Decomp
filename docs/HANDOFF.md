@@ -1,12 +1,12 @@
-# Handoff - 2026-12-13
+# Handoff - 2026-12-16
 
-The pilot and 14886 assembly units cover 14887 spans and 1079750 bytes from 2577 sources. Scene motion and script display tasks added 12 routines, 14 spans and 996 bytes.
+The pilot and 14993 assembly units cover 14994 spans and 1081874 bytes from 2587 sources. Scene motion, grid access and combat actions added 13 routines, 107 spans and 2124 bytes.
 
-Strict mapped game code is 1078036 / 1603366 bytes (67.24%). Cataloged-body overlap is 871308 / 1355508 (64.28%). Unique catalog overlap is 228258 / 328340 (69.52%). Unique source length is 315046 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 1080160 / 1603366 bytes (67.37%). Cataloged-body overlap is 872892 / 1355508 (64.40%). Unique catalog overlap is 228724 / 328340 (69.66%). Unique source length is 316052 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 7842 entries and 16335 closed identities, with no active claims. It includes 84 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 7735 entries and 16442 closed identities, with no active claims. It includes 82 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
-The pilot and static ISO gates passed. All six gates and 260 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 7293a3eba260d1e58e0b5fa0ae8b7e0c8860968a16d84169e4d57c7daa2b04e5. Doctor reports missing pinned Git Perl and a Python version warning.
+The pilot and static ISO gates passed. All six gates and 260 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 b9546e213a34acf1ca19f23ad9846acfbd55a03c465dc14bf55ddf5429eff6d8. Doctor reports missing pinned Git Perl and a Python version warning.
 
 ## Track F storage and dispatch
 
@@ -50,8 +50,16 @@ At +417A the observed selectors 0, 1, 2, 3 and 7 reached +40E4, +44A0, +44AA, +4
 
 The scheduler visited +B620 and +B640. The six movement resumes retained $FFA502 in $FFD2B8 during the checked interval. Both +B43E and +B4A6 jumped to +A502. Script opcodes $0E, $27 and $3B reached +1BE6, +2312 and +1A2E. These twelve contextual edges apply only to COM_11. No complete movement body was inferred.
 
+## Remaining proof gaps
+
+The 30736 bytes of +11C6/+11F8 callback code depend on the held +1156 setup family. Preserve the callbacks. The original 41112 bytes outside the catalog also included 10376 other bytes. Two callback matches removed 540 of those bytes. The remaining strict code outside the catalog is 40572 bytes.
+
+The exclusion count has a lower bound of 77230 bytes. This includes 26180 catalog bytes identical to the nine named COM_10 holds, the four-word record scan and the SRUN_A mailbox. It also includes 43 DMA bodies of 278 bytes, 43 frame helpers of 78 or 92 bytes, 40 renderer bodies of 122 bytes and the 30736 callback bytes. The historical Other category lacks a saved membership list. Do not infer an exact ownership ceiling from this subtotal.
+
+The early display mask permits 128 values for 29 slots. The action table in COM_23 and COM_42 has holes before slot eight. Prove the actual writer and table selection before mapping the callers. Preserve the script callbacks listed with the +5624, +5744, +5856 and SRUN_M +3D44 holds.
+
 ## Next priorities
 
-Trace the next story transition. Check the unobserved +0x417A slots and the complete movement CFG. SRUN_M.PRG +0x534E now has a maintained caller at +0x4012. Check the 26-byte scene motion source in the next batch. Preserve COM_62 and COM_63 +0xBA68 until the calls at +0xB2B6 have mapped roots.
+Trace the next story transition. Check the unobserved +0x417A slots and the complete movement CFG. SRUN_M.PRG +0x534E now reuses the verified 26-byte motion source. Preserve the unobserved +0x417A slots. Preserve COM_62 and COM_63 +0xBA68 until the calls at +0xB2B6 have mapped roots.
 
 The remaining COM_23 and COM_24 action calls include unmapped encodings at +0x53AA. The COM_42 layout has a similar gap at +0x581C. Resolve these blocks before enrolling their targets.
