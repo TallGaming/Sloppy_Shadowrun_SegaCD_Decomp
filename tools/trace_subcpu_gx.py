@@ -271,6 +271,9 @@ def run_trace(max_frames: int, schedule: Path | None = None) -> dict:
             boot_validation = {'status': 'UNIFIED_BOOT_NOT_VERIFIED', 'reason': str(exc)}
         boot_validation.update(core_sha256=digest(core), hook_sha256=digest(hook),
                                last_frame=trace['last_frame'], events_sha256=wordram['events_sha256'],
+                               event_count=wordram['event_count'],
+                               video_samples_sha256=hashlib.sha256(json.dumps(
+                                   trace['video_samples'], sort_keys=True).encode()).hexdigest(),
                                input_schedule_sha256=digest(run / 'guided-inputs.json'),
                                trace_hook_sha256=digest(HOOK_SOURCE),
                                trace_core_sha256=digest(WORDRAM_CORE_SOURCE),

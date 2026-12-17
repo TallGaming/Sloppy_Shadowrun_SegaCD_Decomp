@@ -4601,3 +4601,11 @@ Scene motion and script display tasks added 12 routines, 14 spans and 996 bytes.
 - [srun_a_step_script_display_8098](../src/units/srun_a_step_script_display_8098.asm) covers SRUN_A.P [0x8098,0x8154). Advance the script display in 30-byte records until the marker byte. Mapped references include SRUN_A.P:record-pool:30ec:8016:8098. SHA-256 81c4bab000a45bcc3047f693757ef10e6ca82e64945a11e443417139a643380b.
 - [srun_a_play_linked_page_sequence_ad44](../src/units/srun_a_play_linked_page_sequence_ad44.asm) covers SRUN_A.P [0xAD44,0xADBE). Step through 34 page pairs and release the linked script record. Mapped references include SRUN_A.P:record-pool:30ec:ad2a:ad44. SHA-256 ce3ece5973bd5ebdbfa1768263d0dd06508d36b8c23bf23fe3f4d748cdcbdec8.
 - [srun_m_step_script_display_3f7c](../src/units/srun_m_step_script_display_3f7c.asm) covers SRUN_M.PRG [0x3F7C,0x4038). Advance the script display in 30-byte records until the marker byte. Mapped references include SRUN_M.PRG:record-pool:51d0:3ef6:3f7c. SHA-256 e807ab226e93565eda143c757851cb30479b4a750f7f2a528910af177479a41a.
+
+## COM_11 victory replay
+
+The clean boot replay reached frame 171200 with 1578189 events and zero drops. See `build/runtime/subcpu-trace/run-spipstno/validated-boot-receipt.json` and `guided-inputs.json`. The old schedule left the weapon menu open. The revised schedule changes inputs from frame 148700 and cancels the later weapon menu at frame 157615. The last enemy fell by 159000. SRUN_A returned at 159180. Dialogue was visible at 159800 and 171200. No second combat pair was observed.
+
+At +417A the observed selectors 0, 1, 2, 3 and 7 reached +40E4, +44A0, +44AA, +45DE and +430A. Slots 4 and 5 remain unproved. The +4752 path shares +40E4 and stores +48C2 in $21AD88. The +419C path can store a script cursor there. The +9FC8 table has six entries. The actor search permits indices 0 through 7. Preserve both paths and +9FBA.
+
+The scheduler visited +B620 and +B640. The six movement resumes retained $FFA502 in $FFD2B8 during the checked interval. Both +B43E and +B4A6 jumped to +A502. Script opcodes $0E, $27 and $3B reached +1BE6, +2312 and +1A2E. These twelve contextual edges apply only to COM_11. No complete movement body was inferred.

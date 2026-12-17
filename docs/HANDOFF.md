@@ -2,11 +2,11 @@
 
 The pilot and 14886 assembly units cover 14887 spans and 1079750 bytes from 2577 sources. Scene motion and script display tasks added 12 routines, 14 spans and 996 bytes.
 
-Strict mapped game code is 1078036 / 1603348 bytes (67.24%). Cataloged-body overlap is 871308 / 1355508 (64.28%). Unique catalog overlap is 228258 / 328340 (69.52%). Unique source length is 315046 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 1078036 / 1603366 bytes (67.24%). Cataloged-body overlap is 871308 / 1355508 (64.28%). Unique catalog overlap is 228258 / 328340 (69.52%). Unique source length is 315046 bytes. The historical game-code denominator excludes BTL images.
 
 The full queue has 7842 entries and 16335 closed identities, with no active claims. It includes 84 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
 
-The pilot and static ISO gates passed. All six gates and 256 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 7293a3eba260d1e58e0b5fa0ae8b7e0c8860968a16d84169e4d57c7daa2b04e5. Doctor reports missing pinned Git Perl and a Python version warning.
+The pilot and static ISO gates passed. All six gates and 260 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 7293a3eba260d1e58e0b5fa0ae8b7e0c8860968a16d84169e4d57c7daa2b04e5. Doctor reports missing pinned Git Perl and a Python version warning.
 
 ## Track F storage and dispatch
 
@@ -38,12 +38,20 @@ Both boot replays had zero drops. See `build/runtime/subcpu-trace/run-h_12_lsy/v
 
 The validated boot run reached frame 164599 with 1841376 events and zero drops. See `build/runtime/subcpu-trace/run-mt_ne21r/validated-boot-receipt.json` and `guided-inputs.json` in the same directory. The capture proves only the COM_11.P and BTL_11.D pair. The 24 new scheduler destinations after frame 143320 were already mapped. The scheduler evidence now has 69 distinct targets. There were 35 more visits to +0x401E. No new script opcode, +0x8A78 selector, +0x8AD2 call or +0x9FBA visit appeared.
 
-Checkpoint exploration reached dialogue at frame 158800. The clean boot run still executed the COM_11 script dispatcher at frame 164599. Do not use the checkpoint to infer boot victory. Preserve the six movement resumes until the saved return address at record offset +0x38 is proved across yields.
+Checkpoint exploration reached dialogue at frame 158800. The clean boot run still executed the COM_11 script dispatcher at frame 164599. Do not use the checkpoint to infer boot victory. See the later replay for the saved return address at record offset +0x38.
 
 Both COM_68 lists end with a sentinel, a count store and RTS. The exclusive ends are +0x7652 and +0x76FA. The 32 selectors preserve 96 bytes each. Seven grid callbacks enter a declared alternate input handler.
 
+## COM_11 victory replay
+
+The clean boot replay reached frame 171200 with 1578189 events and zero drops. See `build/runtime/subcpu-trace/run-spipstno/validated-boot-receipt.json` and `guided-inputs.json`. The old schedule left the weapon menu open. The revised schedule changes inputs from frame 148700 and cancels the later weapon menu at frame 157615. The last enemy fell by 159000. SRUN_A returned at 159180. Dialogue was visible at 159800 and 171200. No second combat pair was observed.
+
+At +417A the observed selectors 0, 1, 2, 3 and 7 reached +40E4, +44A0, +44AA, +45DE and +430A. Slots 4 and 5 remain unproved. The +4752 path shares +40E4 and stores +48C2 in $21AD88. The +419C path can store a script cursor there. The +9FC8 table has six entries. The actor search permits indices 0 through 7. Preserve both paths and +9FBA.
+
+The scheduler visited +B620 and +B640. The six movement resumes retained $FFA502 in $FFD2B8 during the checked interval. Both +B43E and +B4A6 jumped to +A502. Script opcodes $0E, $27 and $3B reached +1BE6, +2312 and +1A2E. These twelve contextual edges apply only to COM_11. No complete movement body was inferred.
+
 ## Next priorities
 
-Compare boot screenshots with the saved checkpoints. Check the saved return addresses and the +0x417A selector bounds. SRUN_M.PRG +0x534E now has a maintained caller at +0x4012. Check the 26-byte scene motion source in the next batch. Preserve COM_62 and COM_63 +0xBA68 until the calls at +0xB2B6 have mapped roots.
+Trace the next story transition. Check the unobserved +0x417A slots and the complete movement CFG. SRUN_M.PRG +0x534E now has a maintained caller at +0x4012. Check the 26-byte scene motion source in the next batch. Preserve COM_62 and COM_63 +0xBA68 until the calls at +0xB2B6 have mapped roots.
 
 The remaining COM_23 and COM_24 action calls include unmapped encodings at +0x53AA. The COM_42 layout has a similar gap at +0x581C. Resolve these blocks before enrolling their targets.

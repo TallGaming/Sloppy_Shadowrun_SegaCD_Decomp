@@ -106893,6 +106893,19 @@
         },
         {
           "evidence": [
+            "COM_11 contextual GX capture 664ba839051c1074de5b526ba5a902f8b4f073e43fe9b9e63a39a1bbc389e275"
+          ],
+          "file_offset": 42242,
+          "in_ghidra": false,
+          "kind": "indirect_target",
+          "kinds": [
+            "indirect_target"
+          ],
+          "pc": 16753922,
+          "root_status": "SUPPORTED_STATIC"
+        },
+        {
+          "evidence": [
             "byte-exact maintained unit entry: com-11-p-com-11-start-sequence-actor-a5e8-a5e8",
             "COM_11 contextual GX capture 47cb6e565120880775b896935b7209c1798f5780c7680258d777ce9fd39fdedc"
           ],
@@ -107722,6 +107735,32 @@
           "root_status": "SUPPORTED_STATIC"
         },
         {
+          "evidence": [
+            "COM_11 contextual GX capture 664ba839051c1074de5b526ba5a902f8b4f073e43fe9b9e63a39a1bbc389e275"
+          ],
+          "file_offset": 46624,
+          "in_ghidra": false,
+          "kind": "indirect_target",
+          "kinds": [
+            "indirect_target"
+          ],
+          "pc": 16758304,
+          "root_status": "SUPPORTED_STATIC"
+        },
+        {
+          "evidence": [
+            "COM_11 contextual GX capture 664ba839051c1074de5b526ba5a902f8b4f073e43fe9b9e63a39a1bbc389e275"
+          ],
+          "file_offset": 46656,
+          "in_ghidra": false,
+          "kind": "indirect_target",
+          "kinds": [
+            "indirect_target"
+          ],
+          "pc": 16758336,
+          "root_status": "SUPPORTED_STATIC"
+        },
+        {
           "baseline_no_call_or_literal_pointer": true,
           "evidence": [
             "schema-2 Ghidra entry; strict M68000 body decode"
@@ -107939,6 +107978,32 @@
               "selector": 103,
               "site": 5586,
               "target": 10994
+            }
+          ],
+          "victory_contextual_edges": [
+            {
+              "count": 12,
+              "frame": 158989,
+              "selector": 59,
+              "sequence": 1546078,
+              "site": 5586,
+              "target": 6702
+            },
+            {
+              "count": 1,
+              "frame": 158989,
+              "selector": 14,
+              "sequence": 1546242,
+              "site": 5586,
+              "target": 7142
+            },
+            {
+              "count": 1,
+              "frame": 158989,
+              "selector": 39,
+              "sequence": 1546249,
+              "site": 5586,
+              "target": 8978
             }
           ]
         },
@@ -108749,6 +108814,24 @@
               "site": 15286,
               "target": 38342
             }
+          ],
+          "victory_contextual_edges": [
+            {
+              "count": 1,
+              "frame": 158982,
+              "selector": null,
+              "sequence": 1545845,
+              "site": 15286,
+              "target": 46624
+            },
+            {
+              "count": 5,
+              "frame": 158984,
+              "selector": null,
+              "sequence": 1545896,
+              "site": 15286,
+              "target": 46656
+            }
           ]
         },
         {
@@ -108822,7 +108905,49 @@
           "retry_trigger": "Supply dominating index bounds/table base, verified target CFG, or a register/record producer trace",
           "site": 16728442,
           "status": "UNRESOLVED",
-          "targets": []
+          "targets": [],
+          "victory_contextual_edges": [
+            {
+              "count": 25,
+              "frame": 130343,
+              "selector": 0,
+              "sequence": 365952,
+              "site": 16762,
+              "target": 16612
+            },
+            {
+              "count": 1,
+              "frame": 157823,
+              "selector": 7,
+              "sequence": 1498750,
+              "site": 16762,
+              "target": 17162
+            },
+            {
+              "count": 9,
+              "frame": 131583,
+              "selector": 1,
+              "sequence": 419930,
+              "site": 16762,
+              "target": 17568
+            },
+            {
+              "count": 1,
+              "frame": 134593,
+              "selector": 2,
+              "sequence": 545896,
+              "site": 16762,
+              "target": 17578
+            },
+            {
+              "count": 5,
+              "frame": 135671,
+              "selector": 3,
+              "sequence": 590149,
+              "site": 16762,
+              "target": 17886
+            }
+          ]
         },
         {
           "backward_slice_window": [
@@ -109999,6 +110124,52 @@
           "site": 16757158,
           "status": "UNRESOLVED",
           "targets": []
+        },
+        {
+          "backward_slice_window": [],
+          "evidence": [
+            "strict mapped instruction after maintained-source/typed-data reconciliation"
+          ],
+          "file_offset": 46142,
+          "form": "jmp (a2)",
+          "reason": "UNRESOLVED: no dominating literal table base, four-byte scale and local index bound",
+          "retry_trigger": "Supply dominating index bounds/table base, verified target CFG, or a register/record producer trace",
+          "site": 16757822,
+          "status": "UNRESOLVED",
+          "targets": [],
+          "victory_contextual_edges": [
+            {
+              "count": 5,
+              "frame": 135668,
+              "selector": null,
+              "sequence": 590037,
+              "site": 46142,
+              "target": 42242
+            }
+          ]
+        },
+        {
+          "backward_slice_window": [],
+          "evidence": [
+            "strict mapped instruction after maintained-source/typed-data reconciliation"
+          ],
+          "file_offset": 46246,
+          "form": "jmp (a2)",
+          "reason": "UNRESOLVED: no dominating literal table base, four-byte scale and local index bound",
+          "retry_trigger": "Supply dominating index bounds/table base, verified target CFG, or a register/record producer trace",
+          "site": 16757926,
+          "status": "UNRESOLVED",
+          "targets": [],
+          "victory_contextual_edges": [
+            {
+              "count": 5,
+              "frame": 135679,
+              "selector": null,
+              "sequence": 590290,
+              "site": 46246,
+              "target": 42242
+            }
+          ]
         }
       ],
       "instruction_starts": [
@@ -118869,6 +119040,7 @@
         16753910,
         16753914,
         16753920,
+        16753922,
         16754152,
         16754158,
         16754162,
@@ -119622,7 +119794,9 @@
         16757786,
         16757806,
         16757810,
+        16757822,
         16757914,
+        16757926,
         16757928,
         16757934,
         16757938,
@@ -119705,6 +119879,8 @@
         16758226,
         16758232,
         16758240,
+        16758304,
+        16758336,
         16758412,
         16758420,
         16758422,
@@ -126083,13 +126259,21 @@
           "start": 42194
         },
         {
+          "end": 42246,
+          "evidence": [
+            "COM_11 observed entry and strict decode"
+          ],
+          "kind": "code",
+          "start": 42242
+        },
+        {
           "end": 42472,
           "evidence": [
             "UNRESOLVED: residual bytes have no verified code/data type; require control use or typed resource evidence"
           ],
           "kind": "unknown",
           "retry_trigger": "Bind this exact range to decoded control flow, a typed resource/table consumer, or image-attributed runtime PCs",
-          "start": 42242,
+          "start": 42246,
           "status": "UNRESOLVED"
         },
         {
@@ -126671,13 +126855,31 @@
           "start": 46126
         },
         {
-          "end": 46234,
+          "end": 46142,
           "evidence": [
             "UNRESOLVED: residual bytes have no verified code/data type; require control use or typed resource evidence"
           ],
           "kind": "unknown",
           "retry_trigger": "Bind this exact range to decoded control flow, a typed resource/table consumer, or image-attributed runtime PCs",
           "start": 46134,
+          "status": "UNRESOLVED"
+        },
+        {
+          "end": 46144,
+          "evidence": [
+            "COM_11 observed entry and strict decode"
+          ],
+          "kind": "code",
+          "start": 46142
+        },
+        {
+          "end": 46234,
+          "evidence": [
+            "UNRESOLVED: residual bytes have no verified code/data type; require control use or typed resource evidence"
+          ],
+          "kind": "unknown",
+          "retry_trigger": "Bind this exact range to decoded control flow, a typed resource/table consumer, or image-attributed runtime PCs",
+          "start": 46144,
           "status": "UNRESOLVED"
         },
         {
@@ -126689,7 +126891,7 @@
           "start": 46234
         },
         {
-          "end": 46248,
+          "end": 46246,
           "evidence": [
             "UNRESOLVED: residual bytes have no verified code/data type; require control use or typed resource evidence"
           ],
@@ -126697,6 +126899,14 @@
           "retry_trigger": "Bind this exact range to decoded control flow, a typed resource/table consumer, or image-attributed runtime PCs",
           "start": 46238,
           "status": "UNRESOLVED"
+        },
+        {
+          "end": 46248,
+          "evidence": [
+            "COM_11 observed entry and strict decode"
+          ],
+          "kind": "code",
+          "start": 46246
         },
         {
           "end": 46418,
@@ -126715,13 +126925,49 @@
           "start": 46418
         },
         {
-          "end": 46732,
+          "end": 46624,
           "evidence": [
             "UNRESOLVED: residual bytes have no verified code/data type; require control use or typed resource evidence"
           ],
           "kind": "unknown",
           "retry_trigger": "Bind this exact range to decoded control flow, a typed resource/table consumer, or image-attributed runtime PCs",
           "start": 46566,
+          "status": "UNRESOLVED"
+        },
+        {
+          "end": 46630,
+          "evidence": [
+            "COM_11 observed entry and strict decode"
+          ],
+          "kind": "code",
+          "start": 46624
+        },
+        {
+          "end": 46656,
+          "evidence": [
+            "UNRESOLVED: residual bytes have no verified code/data type; require control use or typed resource evidence"
+          ],
+          "kind": "unknown",
+          "retry_trigger": "Bind this exact range to decoded control flow, a typed resource/table consumer, or image-attributed runtime PCs",
+          "start": 46630,
+          "status": "UNRESOLVED"
+        },
+        {
+          "end": 46660,
+          "evidence": [
+            "COM_11 observed entry and strict decode"
+          ],
+          "kind": "code",
+          "start": 46656
+        },
+        {
+          "end": 46732,
+          "evidence": [
+            "UNRESOLVED: residual bytes have no verified code/data type; require control use or typed resource evidence"
+          ],
+          "kind": "unknown",
+          "retry_trigger": "Bind this exact range to decoded control flow, a typed resource/table consumer, or image-attributed runtime PCs",
+          "start": 46660,
           "status": "UNRESOLVED"
         },
         {
@@ -126743,7 +126989,7 @@
           "status": "UNRESOLVED"
         }
       ],
-      "residual_unknown_bytes": 8808,
+      "residual_unknown_bytes": 8790,
       "review_order": 4,
       "sha256": "5baaf2f24d9fa413f04f91ec5424c4aabec320aaed7d48dbc7074675de7b2cbb",
       "track_d_bodies": [
@@ -1248950,6 +1249196,7 @@
     "reference/static-checkpoints/function-census-reconciliation-2026-12-01/audit.json": "21f55a17e60514908aec65d79a87b91ddaf43d091946bb24d25923e8a8d18b57",
     "reference/track_e_evidence.json": "5e580b03a2aa582dd8f875a701f71968d8709d669dd6c2e49e2126db4d6a88a7",
     "reference/track_f_evidence.json": "c4441770d040e98fa78565bb01ff2188308bf372acc58c9e0031481c6cae98b9",
+    "reference/victory_evidence.json": "2315ae50d54c88db286bf169b3ec1f9f2a52d4ca0d3d60a46ad27607dc05ee74",
     "src/pilot/srun_a_controller.asm": "e360fffef697a104cafbb1bfea000a234d51606ae4e94e8dcc6bdc017c217419",
     "src/shared/add_battle_script_word_com11.s": "711dfbe123ca6eabd364c3ba78a96603ff6029a9c6e88106c4137afca50b74f6",
     "src/shared/adjust_scene_grid_cell_bytes_com23.s": "61b01bf9a5d6cfc31c9d87d71e535cfef9c8aad3b9ad1aa907f0f1af0f20d4c3",
@@ -1251527,13 +1251774,14 @@
     "src/units/srun_x_wait_script_input_or_timeout_1890.asm": "5b5a0cd49e2a80e1a635efb8522bb387a7742e1f239ea608717cd4439b906924",
     "src/units/srun_x_wait_script_masked_input_1840.asm": "81c0db7c9543dc3efd40acc38042eda7e5c2970b0c81bc244d5d6e5e5458af19",
     "src/units/srun_x_wait_script_record_words_18ec.asm": "2d0a45c46fd1f1502a9296b2ed61f0c76cfd42f8dd488070666c8603603334dc",
-    "tools/code_map.py": "307441ebe1f9e8fb1983c0c103e88731f59267a293620b430d502bce0c397389",
+    "tools/code_map.py": "f172e7f3c6d0fda2a9d013bd843ffe234fe0dc851668cca16e23079ae7119682",
     "tools/code_map_runtime.py": "5be26cde19758cda5c8659b5fd59b43343d81e9f9879a17d5350f3ad5fa61211",
     "tools/combat_trace.py": "79e8f32bfa78f3a4f05e0f5de859791cfcacb22c3ca79c52ed39556c06040ea0",
     "tools/track_d.py": "eab396dc866bcc92cc05f1fb4d9dfcdf268e450251fc53aa71df6cdf2a61688b",
     "tools/track_e.py": "af8f11f8f6a22efcec256f609262742e3b0f300d99b4d0bdfcc92befece8c531",
-    "tools/track_f.py": "e8a7a7b820370c87907205f567cdaabf83f315e2f468414b885d29ff73f430f3",
-    "tools/verify_boot_trace.py": "70a1a1f61e2cc87c33e90297bddc40e45ee8f8f03497ab8d8e4c37dbdccaf955"
+    "tools/track_f.py": "8ff949f0c619eddccb16cca6f57b8aef745e11f09f758c75d92a4cea1c17edb8",
+    "tools/verify_boot_trace.py": "70a1a1f61e2cc87c33e90297bddc40e45ee8f8f03497ab8d8e4c37dbdccaf955",
+    "tools/victory_trace.py": "e2d99ce729ea8dc3c9112f1b25aeac5854f314c678e999c1b620160c041e8306"
   },
   "limitations": [
     "Structural decoding is not runtime reachability or ownership proof",
@@ -1251542,7 +1251790,7 @@
     "Instruction-key deduplication does not merge image identity or mutable overlay state",
     "Entry lists are partial discovery inputs, not a complete or N64-memory-qualified recompiler recipe"
   ],
-  "mapped_distinct_instruction_keys": 82911,
+  "mapped_distinct_instruction_keys": 82916,
   "overlay_layout_families": [
     {
       "evidence": "initial BRA.W target identifies size-routine layout family; role inferred from documented copy header",
@@ -1322994,7 +1323242,7 @@
     "entries_by_kind": {
       "branch_in": 1078,
       "function": 22702,
-      "indirect_target": 148,
+      "indirect_target": 151,
       "interrupt": 0,
       "overlay_entry": 0,
       "resume_point": 236,
@@ -1323003,16 +1323251,16 @@
     "entry_kind_memberships": {
       "branch_in": 2979,
       "function": 22702,
-      "indirect_target": 1314,
+      "indirect_target": 1317,
       "overlay_entry": 44,
       "resume_point": 241
     },
     "external_control_sites": 165,
     "indirect_sites": {
       "RESOLVED": 0,
-      "UNRESOLVED": 1495
+      "UNRESOLVED": 1497
     },
-    "mapped_distinct_instruction_keys": 82911,
+    "mapped_distinct_instruction_keys": 82916,
     "original_unrooted_entry_dispositions": {
       "SUPPORTED_STATIC": 3511,
       "SUPPORTED_STATIC_AND_TRACE": 2,
@@ -1323040,22 +1323288,22 @@
       "scheduler_bindings": 43
     },
     "region_bytes_by_kind": {
-      "code": 1605400,
+      "code": 1605418,
       "data": 9360,
       "padding": 0,
       "pointer_table": 28,
-      "unknown": 490954
+      "unknown": 490936
     },
     "regions_by_kind": {
-      "code": 19563,
+      "code": 19568,
       "data": 1161,
       "padding": 0,
       "pointer_table": 1,
-      "unknown": 3280
+      "unknown": 3283
     },
     "residual_unknown_bytes_by_file": {
       "COM_10.P": 9516,
-      "COM_11.P": 8808,
+      "COM_11.P": 8790,
       "COM_12.P": 9516,
       "COM_13.P": 9516,
       "COM_14.P": 8922,
@@ -1323101,7 +1323349,7 @@
       "SRUN_S.PRG": 4524,
       "SRUN_X.P": 36358
     },
-    "total_unknown_bytes": 490954,
+    "total_unknown_bytes": 490936,
     "unresolved_direct_targets": 9,
     "unsupported_entries": 709
   },
@@ -1325670,5 +1325918,134 @@
     },
     "retry_trigger": "Trace MSCDM/MSCDS loader copy source/destination and bind complete captured bytes to the inventory hash",
     "status": "UNRESOLVED_RUNTIME_BASES"
+  },
+  "victory": {
+    "edges": [
+      {
+        "count": 12,
+        "frame": 158989,
+        "selector": 59,
+        "sequence": 1546078,
+        "site": 5586,
+        "target": 6702
+      },
+      {
+        "count": 1,
+        "frame": 158989,
+        "selector": 14,
+        "sequence": 1546242,
+        "site": 5586,
+        "target": 7142
+      },
+      {
+        "count": 1,
+        "frame": 158989,
+        "selector": 39,
+        "sequence": 1546249,
+        "site": 5586,
+        "target": 8978
+      },
+      {
+        "count": 1,
+        "frame": 158982,
+        "selector": null,
+        "sequence": 1545845,
+        "site": 15286,
+        "target": 46624
+      },
+      {
+        "count": 5,
+        "frame": 158984,
+        "selector": null,
+        "sequence": 1545896,
+        "site": 15286,
+        "target": 46656
+      },
+      {
+        "count": 25,
+        "frame": 130343,
+        "selector": 0,
+        "sequence": 365952,
+        "site": 16762,
+        "target": 16612
+      },
+      {
+        "count": 1,
+        "frame": 157823,
+        "selector": 7,
+        "sequence": 1498750,
+        "site": 16762,
+        "target": 17162
+      },
+      {
+        "count": 9,
+        "frame": 131583,
+        "selector": 1,
+        "sequence": 419930,
+        "site": 16762,
+        "target": 17568
+      },
+      {
+        "count": 1,
+        "frame": 134593,
+        "selector": 2,
+        "sequence": 545896,
+        "site": 16762,
+        "target": 17578
+      },
+      {
+        "count": 5,
+        "frame": 135671,
+        "selector": 3,
+        "sequence": 590149,
+        "site": 16762,
+        "target": 17886
+      },
+      {
+        "count": 5,
+        "frame": 135668,
+        "selector": null,
+        "sequence": 590037,
+        "site": 46142,
+        "target": 42242
+      },
+      {
+        "count": 5,
+        "frame": 135679,
+        "selector": null,
+        "sequence": 590290,
+        "site": 46246,
+        "target": 42242
+      }
+    ],
+    "file": "COM_11.P",
+    "receipt_sha256": "664ba839051c1074de5b526ba5a902f8b4f073e43fe9b9e63a39a1bbc389e275",
+    "resumes": [
+      [
+        45736,
+        7
+      ],
+      [
+        46058,
+        90
+      ],
+      [
+        46106,
+        6
+      ],
+      [
+        46126,
+        59
+      ],
+      [
+        46130,
+        1
+      ],
+      [
+        46234,
+        1
+      ]
+    ],
+    "scope": "Observed COM_11 transfers only through frame 159000"
   }
 }

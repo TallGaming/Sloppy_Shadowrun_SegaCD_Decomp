@@ -765,6 +765,10 @@ def build(root=ROOT, stage='f'):
                     entries[off].update(root_status='UNRESOLVED', exportable=False,
                         unresolved_reason='Catalog/source entry conflicts with reviewed typed data',
                         retry_trigger='Reconcile exact body/typed data boundary before exporting this PC')
+            # Include trace-observed JMPs in the unresolved site inventory.
+            if level >= 6 and name == 'COM_11.P' and (root / 'reference/track_f_evidence.json').is_file():
+                from . import track_f
+                track_f.map_entries(root, blob, instructions, kinds, reasons, owners, add_entry, md)
             # Re-enumerate after source reconciliation: the baseline site counts
             # deliberately excluded instructions outside exported bodies.
             expanded = [instructions[o] for o in sorted(instructions)]
@@ -791,9 +795,6 @@ def build(root=ROOT, stage='f'):
                 if site['status'] == 'RESOLVED':
                     for target in targets:
                         add_entry(target - base, 'indirect_target', f'bounded static target from {insn.address:#x}')
-            if level >= 6 and name == 'COM_11.P' and (root / 'reference/track_f_evidence.json').is_file():
-                from . import track_f
-                track_f.map_entries(root, blob, instructions, kinds, reasons, owners, add_entry, md)
             record_callbacks = resolve_record_callbacks(
                 name, blob, record['input_sha256'], base, instructions, owners,
                 kinds, reasons, entries, indirect, md, add_entry)
@@ -1007,6 +1008,18 @@ def build(root=ROOT, stage='f'):
                                     edges=calls, visits_401e=proof['visits_401e'],
                                     scope='Observed COM_11 scheduler calls only')
             by_site[0x3bb6]['combat_contextual_edges'] = calls
+            from . import victory_trace
+            for path in ('tools/victory_trace.py', victory_trace.PROOF):
+                bindings[path] = sha((root / path).read_bytes())
+            victory = json.loads((root / victory_trace.PROOF).read_bytes())
+            transfers = victory_trace.resolve(com_image['file'], com, btl, victory)
+            for edge in transfers:
+                if com_image['load_base'] + edge['target'] not in starts:
+                    raise ValueError('unmapped victory destination')
+                by_site[edge['site']].setdefault('victory_contextual_edges', []).append(edge)
+            result['victory'] = dict(file=com_image['file'], receipt_sha256=victory_trace.BOOT,
+                                     edges=transfers, resumes=victory['resumes'],
+                                     scope='Observed COM_11 transfers only through frame 159000')
             for edge in result['track_e']['edges']:
                 by_site[edge['site']].setdefault('track_e_contextual_edges', []).append(edge)
     result['summary'] = summarize(result)

@@ -37,6 +37,8 @@ sysdir = str(system_dir).encode()
 
 frame = 0
 observed_inputs = set()
+video_samples = {}
+pixel_format = 0
 ENV = c.CFUNCTYPE(c.c_bool, c.c_uint, c.c_void_p)
 VIDEO = c.CFUNCTYPE(None, c.c_void_p, c.c_uint, c.c_uint, c.c_size_t)
 AUDIO = c.CFUNCTYPE(None, c.c_int16, c.c_int16)
@@ -62,6 +64,8 @@ def env(cmd, data):
         c.cast(data, c.POINTER(c.c_char_p))[0] = sysdir
         return True
     if cmd == 10:
+        global pixel_format
+        pixel_format = c.cast(data, c.POINTER(c.c_uint))[0]
         return True
     if cmd == 3:
         c.cast(data, c.POINTER(c.c_bool))[0] = False
@@ -71,7 +75,13 @@ def env(cmd, data):
 
 @VIDEO
 def video(data, width, height, pitch):
-    pass
+    # Retain unmodified libretro scanlines for independent replay comparison.
+    if data and frame >= 148000 and (frame % 100 == 0 or frame == max_frames - 1):
+        raw = c.string_at(data, pitch * height)
+        name = f'video-{frame}.bin'
+        (out / name).write_bytes(raw)
+        video_samples[name] = dict(width=width, height=height, pitch=pitch,
+                                   format=pixel_format, sha256=hashlib.sha256(raw).hexdigest())
 
 
 @AUDIO
@@ -283,6 +293,7 @@ report = {
     'module_subram_sha256': hashlib.sha256(module_subram).hexdigest() if module_subram is not None else None,
     'observed_inputs': sorted(observed_inputs),
     'overlay_events': overlay_events,
+    'video_samples': video_samples,
     'samples': samples,
     'sub_total': int(tracker.sub_total()),
     'wordram_trace': wordram,

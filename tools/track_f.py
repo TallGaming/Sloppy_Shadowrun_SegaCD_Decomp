@@ -174,8 +174,14 @@ def map_entries(root, blob, instructions, kinds, reasons, owners, add_entry, md)
     from . import combat_trace
     combat = combat_trace.resolve(COM, blob, load_inputs(root)[1],
                                   json.loads((root / combat_trace.PROOF).read_bytes()))
+    from . import victory_trace
+    victory = victory_trace.resolve(COM, blob, load_inputs(root)[1],
+                                    json.loads((root / victory_trace.PROOF).read_bytes()))
+    # The trace proves the two executed JMPs and their destination. Decode
+    # only observed PCs. Do not extrapolate through the unobserved ranges.
+    observed = {edge['target'] for edge in victory} | set(victory_trace.RETURNS)
     original = {edge['target'] for edge in edges}
-    for target in sorted(original | {edge['target'] for edge in combat}):
+    for target in sorted(original | observed | {edge['target'] for edge in combat}):
         # A scheduler resume inside existing code is a contextual edge.
         # It does not redefine the entries of a maintained disjoint unit.
         if target not in original and target in instructions:
@@ -196,6 +202,10 @@ def map_entries(root, blob, instructions, kinds, reasons, owners, add_entry, md)
                 for n in range(pc, pc + insn.size):
                     kinds[n], reasons[n] = 'code', 'COM_11 observed entry and strict decode'
         binding = BOOT_HASH if target in original else combat_trace.BOOT
+        if target in victory_trace.RETURNS:
+            continue
+        if target in observed and target not in original:
+            binding = victory_trace.BOOT
         add_entry(target, 'indirect_target', 'COM_11 contextual GX capture ' + binding)
 
 
