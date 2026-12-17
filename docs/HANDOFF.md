@@ -1,12 +1,12 @@
 # Handoff - 2026-12-17
 
-The pilot and 15061 assembly units cover 15062 spans and 1089896 bytes from 2620 sources.
+The pilot and 15075 assembly units cover 15076 spans and 1091764 bytes from 2621 sources.
 
-Strict mapped game code is 1086582 / 1606682 bytes (67.63%). Cataloged-body overlap is 875366 / 1355508 (64.58%). Unique catalog overlap is 231018 / 328340 (70.36%). Unique source length is 320874 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 1088450 / 1606682 bytes (67.75%). Cataloged-body overlap is 877234 / 1355508 (64.72%). Unique catalog overlap is 231118 / 328340 (70.39%). Unique source length is 320974 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 7693 entries and 16510 closed identities, with no active claims. It includes 78 Track C2 callbacks.
+The full queue has 7679 entries and 16524 closed identities, with no active claims. It includes 78 Track C2 callbacks.
 
-The pilot and static ISO gates passed. All six gates and 271 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 9086e410b378787242143afe5b631b5a229dac7da91eee0e8c46047192192c8b. Doctor reports missing pinned Git Perl and a Python version warning.
+The pilot and static ISO gates passed. All six gates and 271 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 05388e93531b0cf36954f58a265f95174caf55a2be74b01920dd190c6d2c3dbb. Doctor reports missing pinned Git Perl and a Python version warning.
 
 ## Shibuya replay and static audit
 
@@ -72,12 +72,12 @@ The early display mask permits 128 values for 29 slots. The action table in COM_
 
 ## Candidate review
 
-The 18 battle vector and actor routines add 19 spans and 4058 bytes. Nine BTL_10 vectors reuse BTL_11 sources. Five COM_10 spans reuse COM_11 sources. The +94AE callback in COM_23 and COM_24 uses [94AE,962C) and [A354,A372). The gap remains intact. The COM_10 party task enters at +9210 and restarts at +9214.
+The 14 combat movement and display routines add 14 spans and 1868 bytes. The +4348 loader stores the type-two actor byte at $FFA604. The three phase waits restore their saved PC from +38. The general indirect sites remain unresolved.
 
 See `build/runtime/subcpu-trace/run-7z5dabhf/validated-boot-receipt.json` and the adjacent `guided-inputs.json`.
 
 ## Next priorities
 
-Check the COM_10 scene, grid and actor display callers.
+Verify the +8B2E gap and the +8CEA saved continuation.
 
 The remaining COM_23 and COM_24 action calls include unmapped encodings at +0x53AA. The COM_42 layout has a similar gap at +0x581C. Resolve these blocks before enrolling their targets.

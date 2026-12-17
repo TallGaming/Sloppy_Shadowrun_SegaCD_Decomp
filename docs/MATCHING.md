@@ -4778,3 +4778,5 @@ In COM_23 and COM_24 the verified +94AE callback selects state three at +94EE. T
 The scheduler at COM_10.P +3BB6 called +9A82 and +9AAC twice each through record $FFD400. Both PCs start instructions inside [9900,9AE2). Keep +9900 and +9910 as the declared entries. The map stores the observed PCs under `scenario_one.internal_resumes`. The second load proves +9210 in COM_10 only. The ledger candidates still require individual caller and ownership checks.
 
 The 18 battle vector and actor routines add 19 spans and 4058 bytes. Nine BTL_10 vectors reuse BTL_11 sources. Five COM_10 spans reuse COM_11 sources. The +94AE callback in COM_23 and COM_24 uses [94AE,962C) and [A354,A372). The gap remains intact. The COM_10 party task enters at +9210 and restarts at +9214.
+
+The 14 combat movement and display routines add 14 spans and 1868 bytes. The +4348 loader stores the type-two actor byte at $FFA604. The three phase waits restore their saved PC from +38. The general indirect sites remain unresolved.
