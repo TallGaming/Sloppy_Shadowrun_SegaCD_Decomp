@@ -1,3 +1,3 @@
-State: 15153 matched spans / 1095906 bytes. No active claims.
+State: 15168 matched spans / 1096416 bytes. No active claims.
 Evidence: The shared scene publisher adds 15 spans and 510 bytes.
-Next: Check the remaining publishers, including COM_50 at +7D96.
+Next: Trace the next battle from frame 220175. Resolve the +B268, +B550 and +B728 callers before matching their targets.

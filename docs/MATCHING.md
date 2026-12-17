@@ -4790,3 +4790,5 @@ The 2 scene slot source bodies add 15 spans and 808 bytes. COM_50 calls +7FAE fr
 The 2 scene slot source bodies add 15 spans and 808 bytes. COM_68 calls +8158 at +1424. The scene task at +7FAA consumes the mark. COM_65 through COM_67 and COM_70 through COM_73 each use both slot helpers. No held dialogue callback was enrolled.
 
 The shared scene publisher adds 15 spans and 510 bytes. The +7D46 publisher copies $FFCF96 and $FFCF98 before setting bit two at $FFC353. The +7C40 and +7CEE paths start a transition after a yield. The +7C70 path sets mark five on the existing slot.
+
+The shared scene publisher adds 15 spans and 510 bytes. COM_50 uses +7D96 and the other fourteen images use +7D46. All 45 local calls have mapped instructions. COM_34 remains blocked. The five ledger groups have 167 copies with unclassified callers. Preserve those copies.

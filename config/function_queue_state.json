@@ -269528,6 +269528,37 @@
       "toolchain": "Pinned vasm -Fbin -m68000 -no-opt",
       "worker_authorization": "Prompt 46 single-writer matching cycles"
     },
+    "COM_50.P:[0x7D96,extent-pending)": {
+      "approach": "Named 68000 assembly with pinned vasm and byte comparison",
+      "at": "2026-12-17T14:30:27-05:00",
+      "attempt_id": "20261217-p50-com-50-p-publish-scene-transition-slot-7d96",
+      "baseline_receipt_sha256": "a0a7a87551c2cc9fe4878803978d844bdf056ddaf6c0cd1d8f60e3ad1e57da9d",
+      "canonical_target_sha256": "22586d582fe98534e104abe98341f27cef720fc1b5196560f4978faaae1db4d7",
+      "claimed_at": "2026-12-17T14:01:27-05:00",
+      "dedup_key": "ce54445815016655326f2af98f1411255e5cfb68160547344a6353a9566e83b0",
+      "event": "CLOSE",
+      "evidence": "src/shared/publish_scene_transition_slot.s matches COM_50.P +0x7D96, 34 bytes. Static whole-disc gate verified.",
+      "evidence_digest": "617641d38f9724e586e72b021fa9ff4e31d07f8e8d2d6797b5691e91e5ab0db4",
+      "function_id": "COM_50.P:[0x7D96,extent-pending)",
+      "hypothesis": "Shadowrun scene transition publishers with verified entry and complete declared ranges",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "gpt-6.3-astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "27a7e904656edefd77a6510c8393e5735e619288a7e338ced2a96e6f60f19369",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasmm68k_mot -Fbin -m68000 -no-opt",
+      "worker_authorization": "User requested single writer for Prompt 50"
+    },
     "COM_50.P:[0x7DB8,extent-pending)": {
       "approach": "Verify the mapped caller or indexed scene entry, CFG and exact bytes.",
       "at": "2026-12-13T03:15:47-05:00",
@@ -282140,6 +282171,37 @@
       },
       "toolchain": "pinned vasm m68000 -Fbin -no-opt",
       "worker_authorization": "User authorized this local batch"
+    },
+    "COM_51.P:[0x7D46,extent-pending)": {
+      "approach": "Named 68000 assembly with pinned vasm and byte comparison",
+      "at": "2026-12-17T14:30:27-05:00",
+      "attempt_id": "20261217-p50-com-51-p-publish-scene-transition-slot-7d46",
+      "baseline_receipt_sha256": "a0a7a87551c2cc9fe4878803978d844bdf056ddaf6c0cd1d8f60e3ad1e57da9d",
+      "canonical_target_sha256": "22586d582fe98534e104abe98341f27cef720fc1b5196560f4978faaae1db4d7",
+      "claimed_at": "2026-12-17T14:01:27-05:00",
+      "dedup_key": "63f5e506517a1943bd0a276a1e83978fb49f0ef646d7726bb528b37d31dcf1eb",
+      "event": "CLOSE",
+      "evidence": "src/shared/publish_scene_transition_slot.s matches COM_51.P +0x7D46, 34 bytes. Static whole-disc gate verified.",
+      "evidence_digest": "13220000ec79b36e34843fee594cadb67a9f3e8f2b8f97d33886787a409bef72",
+      "function_id": "COM_51.P:[0x7D46,extent-pending)",
+      "hypothesis": "Shadowrun scene transition publishers with verified entry and complete declared ranges",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "gpt-6.3-astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "27a7e904656edefd77a6510c8393e5735e619288a7e338ced2a96e6f60f19369",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasmm68k_mot -Fbin -m68000 -no-opt",
+      "worker_authorization": "User requested single writer for Prompt 50"
     },
     "COM_51.P:[0x7D68,extent-pending)": {
       "approach": "Named 68000 assembly with pinned vasm and byte comparison",
@@ -294884,6 +294946,37 @@
       },
       "toolchain": "pinned vasm m68000 -Fbin -no-opt",
       "worker_authorization": "User authorized this local batch"
+    },
+    "COM_52.P:[0x7D46,extent-pending)": {
+      "approach": "Named 68000 assembly with pinned vasm and byte comparison",
+      "at": "2026-12-17T14:30:27-05:00",
+      "attempt_id": "20261217-p50-com-52-p-publish-scene-transition-slot-7d46",
+      "baseline_receipt_sha256": "a0a7a87551c2cc9fe4878803978d844bdf056ddaf6c0cd1d8f60e3ad1e57da9d",
+      "canonical_target_sha256": "22586d582fe98534e104abe98341f27cef720fc1b5196560f4978faaae1db4d7",
+      "claimed_at": "2026-12-17T14:01:27-05:00",
+      "dedup_key": "819cbc4f64c503d36de711fc2f8fee174937790343da89e351f1a750249de569",
+      "event": "CLOSE",
+      "evidence": "src/shared/publish_scene_transition_slot.s matches COM_52.P +0x7D46, 34 bytes. Static whole-disc gate verified.",
+      "evidence_digest": "f25b74d24d727727efed53d2cfc5f89b502d53271526a395c3370d47cec3c2bf",
+      "function_id": "COM_52.P:[0x7D46,extent-pending)",
+      "hypothesis": "Shadowrun scene transition publishers with verified entry and complete declared ranges",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "gpt-6.3-astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "27a7e904656edefd77a6510c8393e5735e619288a7e338ced2a96e6f60f19369",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasmm68k_mot -Fbin -m68000 -no-opt",
+      "worker_authorization": "User requested single writer for Prompt 50"
     },
     "COM_52.P:[0x7D68,extent-pending)": {
       "approach": "Named 68000 assembly with pinned vasm and byte comparison",
@@ -328974,6 +329067,37 @@
       "toolchain": "pinned vasm m68000 -Fbin -no-opt",
       "worker_authorization": "User authorized this local batch"
     },
+    "COM_60.P:[0x7D46,extent-pending)": {
+      "approach": "Named 68000 assembly with pinned vasm and byte comparison",
+      "at": "2026-12-17T14:30:27-05:00",
+      "attempt_id": "20261217-p50-com-60-p-publish-scene-transition-slot-7d46",
+      "baseline_receipt_sha256": "a0a7a87551c2cc9fe4878803978d844bdf056ddaf6c0cd1d8f60e3ad1e57da9d",
+      "canonical_target_sha256": "22586d582fe98534e104abe98341f27cef720fc1b5196560f4978faaae1db4d7",
+      "claimed_at": "2026-12-17T14:01:27-05:00",
+      "dedup_key": "ede642f0d107e263195e2371a40ca7d70456e6b7c9a4c2ac65f94f97e586c1c4",
+      "event": "CLOSE",
+      "evidence": "src/shared/publish_scene_transition_slot.s matches COM_60.P +0x7D46, 34 bytes. Static whole-disc gate verified.",
+      "evidence_digest": "28c903230ba57d2c2b310270b84462d25b16ab0c0a95f2cbb4312b977519d463",
+      "function_id": "COM_60.P:[0x7D46,extent-pending)",
+      "hypothesis": "Shadowrun scene transition publishers with verified entry and complete declared ranges",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "gpt-6.3-astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "27a7e904656edefd77a6510c8393e5735e619288a7e338ced2a96e6f60f19369",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasmm68k_mot -Fbin -m68000 -no-opt",
+      "worker_authorization": "User requested single writer for Prompt 50"
+    },
     "COM_60.P:[0x7D68,extent-pending)": {
       "approach": "Named 68000 assembly with pinned vasm and byte comparison",
       "at": "2026-12-17T13:00:09-05:00",
@@ -341626,6 +341750,37 @@
       },
       "toolchain": "pinned vasm m68000 -Fbin -no-opt",
       "worker_authorization": "User authorized this local batch"
+    },
+    "COM_61.P:[0x7D46,extent-pending)": {
+      "approach": "Named 68000 assembly with pinned vasm and byte comparison",
+      "at": "2026-12-17T14:30:27-05:00",
+      "attempt_id": "20261217-p50-com-61-p-publish-scene-transition-slot-7d46",
+      "baseline_receipt_sha256": "a0a7a87551c2cc9fe4878803978d844bdf056ddaf6c0cd1d8f60e3ad1e57da9d",
+      "canonical_target_sha256": "22586d582fe98534e104abe98341f27cef720fc1b5196560f4978faaae1db4d7",
+      "claimed_at": "2026-12-17T14:01:27-05:00",
+      "dedup_key": "e435b7aed0ffaeb67610f1218cd303d61a9ddf6847d0939b05af363149353193",
+      "event": "CLOSE",
+      "evidence": "src/shared/publish_scene_transition_slot.s matches COM_61.P +0x7D46, 34 bytes. Static whole-disc gate verified.",
+      "evidence_digest": "82bd7524856295a592fad58b53773b5a9aa6d4564c07409116264b61f9ff7bb9",
+      "function_id": "COM_61.P:[0x7D46,extent-pending)",
+      "hypothesis": "Shadowrun scene transition publishers with verified entry and complete declared ranges",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "gpt-6.3-astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "27a7e904656edefd77a6510c8393e5735e619288a7e338ced2a96e6f60f19369",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasmm68k_mot -Fbin -m68000 -no-opt",
+      "worker_authorization": "User requested single writer for Prompt 50"
     },
     "COM_61.P:[0x7D68,extent-pending)": {
       "approach": "Named 68000 assembly with pinned vasm and byte comparison",
@@ -354559,6 +354714,37 @@
       "toolchain": "pinned vasm m68000 -Fbin -no-opt",
       "worker_authorization": "User authorized this local batch"
     },
+    "COM_62.P:[0x7D46,extent-pending)": {
+      "approach": "Named 68000 assembly with pinned vasm and byte comparison",
+      "at": "2026-12-17T14:30:27-05:00",
+      "attempt_id": "20261217-p50-com-62-p-publish-scene-transition-slot-7d46",
+      "baseline_receipt_sha256": "a0a7a87551c2cc9fe4878803978d844bdf056ddaf6c0cd1d8f60e3ad1e57da9d",
+      "canonical_target_sha256": "22586d582fe98534e104abe98341f27cef720fc1b5196560f4978faaae1db4d7",
+      "claimed_at": "2026-12-17T14:01:27-05:00",
+      "dedup_key": "4cf061a04d8bc080ae82380478fc14d78e435ea76d784df0ccde51755f91ed94",
+      "event": "CLOSE",
+      "evidence": "src/shared/publish_scene_transition_slot.s matches COM_62.P +0x7D46, 34 bytes. Static whole-disc gate verified.",
+      "evidence_digest": "8d384491e45c46c7642e230f49255326c1a061e827b8b2defc886f8870aee54c",
+      "function_id": "COM_62.P:[0x7D46,extent-pending)",
+      "hypothesis": "Shadowrun scene transition publishers with verified entry and complete declared ranges",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "gpt-6.3-astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "27a7e904656edefd77a6510c8393e5735e619288a7e338ced2a96e6f60f19369",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasmm68k_mot -Fbin -m68000 -no-opt",
+      "worker_authorization": "User requested single writer for Prompt 50"
+    },
     "COM_62.P:[0x7D68,extent-pending)": {
       "approach": "Named 68000 assembly with pinned vasm and byte comparison",
       "at": "2026-12-17T13:00:09-05:00",
@@ -367181,6 +367367,37 @@
       "toolchain": "pinned vasm m68000 -Fbin -no-opt",
       "worker_authorization": "User authorized this local batch"
     },
+    "COM_63.P:[0x7D46,extent-pending)": {
+      "approach": "Named 68000 assembly with pinned vasm and byte comparison",
+      "at": "2026-12-17T14:30:27-05:00",
+      "attempt_id": "20261217-p50-com-63-p-publish-scene-transition-slot-7d46",
+      "baseline_receipt_sha256": "a0a7a87551c2cc9fe4878803978d844bdf056ddaf6c0cd1d8f60e3ad1e57da9d",
+      "canonical_target_sha256": "22586d582fe98534e104abe98341f27cef720fc1b5196560f4978faaae1db4d7",
+      "claimed_at": "2026-12-17T14:01:27-05:00",
+      "dedup_key": "be92eb81788ff53ca63836db20dd0e41d15649baf78d9b619cd195296e5b5b50",
+      "event": "CLOSE",
+      "evidence": "src/shared/publish_scene_transition_slot.s matches COM_63.P +0x7D46, 34 bytes. Static whole-disc gate verified.",
+      "evidence_digest": "786c418c636ba70a88d3d00057511dae8860ff02a639432e97e10e7c87a66c4b",
+      "function_id": "COM_63.P:[0x7D46,extent-pending)",
+      "hypothesis": "Shadowrun scene transition publishers with verified entry and complete declared ranges",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "gpt-6.3-astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "27a7e904656edefd77a6510c8393e5735e619288a7e338ced2a96e6f60f19369",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasmm68k_mot -Fbin -m68000 -no-opt",
+      "worker_authorization": "User requested single writer for Prompt 50"
+    },
     "COM_63.P:[0x7D68,extent-pending)": {
       "approach": "Named 68000 assembly with pinned vasm and byte comparison",
       "at": "2026-12-17T13:00:09-05:00",
@@ -379802,6 +380019,37 @@
       },
       "toolchain": "pinned vasm m68000 -Fbin -no-opt",
       "worker_authorization": "User authorized this local batch"
+    },
+    "COM_64.P:[0x7D46,extent-pending)": {
+      "approach": "Named 68000 assembly with pinned vasm and byte comparison",
+      "at": "2026-12-17T14:30:27-05:00",
+      "attempt_id": "20261217-p50-com-64-p-publish-scene-transition-slot-7d46",
+      "baseline_receipt_sha256": "a0a7a87551c2cc9fe4878803978d844bdf056ddaf6c0cd1d8f60e3ad1e57da9d",
+      "canonical_target_sha256": "22586d582fe98534e104abe98341f27cef720fc1b5196560f4978faaae1db4d7",
+      "claimed_at": "2026-12-17T14:01:27-05:00",
+      "dedup_key": "f198bbf7f8f83b8052cbc6e6d937111b513dc3d02c2b049a673f71dec344f2c5",
+      "event": "CLOSE",
+      "evidence": "src/shared/publish_scene_transition_slot.s matches COM_64.P +0x7D46, 34 bytes. Static whole-disc gate verified.",
+      "evidence_digest": "5c0bf1ad55c351e0a0c7084e13d98b1fb2607285b5b147e9e7b9c655653ef11f",
+      "function_id": "COM_64.P:[0x7D46,extent-pending)",
+      "hypothesis": "Shadowrun scene transition publishers with verified entry and complete declared ranges",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "gpt-6.3-astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "27a7e904656edefd77a6510c8393e5735e619288a7e338ced2a96e6f60f19369",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasmm68k_mot -Fbin -m68000 -no-opt",
+      "worker_authorization": "User requested single writer for Prompt 50"
     },
     "COM_64.P:[0x7D68,extent-pending)": {
       "approach": "Named 68000 assembly with pinned vasm and byte comparison",
@@ -392455,6 +392703,37 @@
       },
       "toolchain": "pinned vasm m68000 -Fbin -no-opt",
       "worker_authorization": "User authorized this local batch"
+    },
+    "COM_65.P:[0x7D46,extent-pending)": {
+      "approach": "Named 68000 assembly with pinned vasm and byte comparison",
+      "at": "2026-12-17T14:30:27-05:00",
+      "attempt_id": "20261217-p50-com-65-p-publish-scene-transition-slot-7d46",
+      "baseline_receipt_sha256": "a0a7a87551c2cc9fe4878803978d844bdf056ddaf6c0cd1d8f60e3ad1e57da9d",
+      "canonical_target_sha256": "22586d582fe98534e104abe98341f27cef720fc1b5196560f4978faaae1db4d7",
+      "claimed_at": "2026-12-17T14:01:27-05:00",
+      "dedup_key": "1fbed56ce06f498c4314d916bb9f438a595d0e26a82c973f23d275ffc83c353a",
+      "event": "CLOSE",
+      "evidence": "src/shared/publish_scene_transition_slot.s matches COM_65.P +0x7D46, 34 bytes. Static whole-disc gate verified.",
+      "evidence_digest": "9efeaacd0990a3a1b724bb570bd218f55e96d0300d686dd72d9194632c1d5697",
+      "function_id": "COM_65.P:[0x7D46,extent-pending)",
+      "hypothesis": "Shadowrun scene transition publishers with verified entry and complete declared ranges",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "gpt-6.3-astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "27a7e904656edefd77a6510c8393e5735e619288a7e338ced2a96e6f60f19369",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasmm68k_mot -Fbin -m68000 -no-opt",
+      "worker_authorization": "User requested single writer for Prompt 50"
     },
     "COM_65.P:[0x7D68,extent-pending)": {
       "approach": "Named 68000 assembly with pinned vasm and byte comparison",
@@ -405232,6 +405511,37 @@
       },
       "toolchain": "pinned vasm m68000 -Fbin -no-opt",
       "worker_authorization": "User authorized this local batch"
+    },
+    "COM_66.P:[0x7D46,extent-pending)": {
+      "approach": "Named 68000 assembly with pinned vasm and byte comparison",
+      "at": "2026-12-17T14:30:27-05:00",
+      "attempt_id": "20261217-p50-com-66-p-publish-scene-transition-slot-7d46",
+      "baseline_receipt_sha256": "a0a7a87551c2cc9fe4878803978d844bdf056ddaf6c0cd1d8f60e3ad1e57da9d",
+      "canonical_target_sha256": "22586d582fe98534e104abe98341f27cef720fc1b5196560f4978faaae1db4d7",
+      "claimed_at": "2026-12-17T14:01:27-05:00",
+      "dedup_key": "41df252b1dd00f3a9bb17b309a65b81ae3ed9af895c720e605295d376f8dd325",
+      "event": "CLOSE",
+      "evidence": "src/shared/publish_scene_transition_slot.s matches COM_66.P +0x7D46, 34 bytes. Static whole-disc gate verified.",
+      "evidence_digest": "180fd39ca16f76a7f7c2dec008e97bf46cbc78a1e68bd89655ac6604bcfc9efa",
+      "function_id": "COM_66.P:[0x7D46,extent-pending)",
+      "hypothesis": "Shadowrun scene transition publishers with verified entry and complete declared ranges",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "gpt-6.3-astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "27a7e904656edefd77a6510c8393e5735e619288a7e338ced2a96e6f60f19369",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasmm68k_mot -Fbin -m68000 -no-opt",
+      "worker_authorization": "User requested single writer for Prompt 50"
     },
     "COM_66.P:[0x7D68,extent-pending)": {
       "approach": "Named 68000 assembly with pinned vasm and byte comparison",
@@ -418038,6 +418348,37 @@
       },
       "toolchain": "pinned vasm m68000 -Fbin -no-opt",
       "worker_authorization": "User authorized this local batch"
+    },
+    "COM_67.P:[0x7D46,extent-pending)": {
+      "approach": "Named 68000 assembly with pinned vasm and byte comparison",
+      "at": "2026-12-17T14:30:27-05:00",
+      "attempt_id": "20261217-p50-com-67-p-publish-scene-transition-slot-7d46",
+      "baseline_receipt_sha256": "a0a7a87551c2cc9fe4878803978d844bdf056ddaf6c0cd1d8f60e3ad1e57da9d",
+      "canonical_target_sha256": "22586d582fe98534e104abe98341f27cef720fc1b5196560f4978faaae1db4d7",
+      "claimed_at": "2026-12-17T14:01:27-05:00",
+      "dedup_key": "5dcc9a7583d16f82305cc912e5b5826adfb6a4b41f9944c855e073d9d47c8576",
+      "event": "CLOSE",
+      "evidence": "src/shared/publish_scene_transition_slot.s matches COM_67.P +0x7D46, 34 bytes. Static whole-disc gate verified.",
+      "evidence_digest": "fc1b8c786583e70d4fd2d8ec782286774b220ab731fd019c281f1ba7c213eb50",
+      "function_id": "COM_67.P:[0x7D46,extent-pending)",
+      "hypothesis": "Shadowrun scene transition publishers with verified entry and complete declared ranges",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "gpt-6.3-astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "27a7e904656edefd77a6510c8393e5735e619288a7e338ced2a96e6f60f19369",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasmm68k_mot -Fbin -m68000 -no-opt",
+      "worker_authorization": "User requested single writer for Prompt 50"
     },
     "COM_67.P:[0x7D68,extent-pending)": {
       "approach": "Named 68000 assembly with pinned vasm and byte comparison",
@@ -443568,6 +443909,37 @@
       "toolchain": "pinned vasm m68000 -Fbin -no-opt",
       "worker_authorization": "User authorized this local batch"
     },
+    "COM_70.P:[0x7D46,extent-pending)": {
+      "approach": "Named 68000 assembly with pinned vasm and byte comparison",
+      "at": "2026-12-17T14:30:27-05:00",
+      "attempt_id": "20261217-p50-com-70-p-publish-scene-transition-slot-7d46",
+      "baseline_receipt_sha256": "a0a7a87551c2cc9fe4878803978d844bdf056ddaf6c0cd1d8f60e3ad1e57da9d",
+      "canonical_target_sha256": "22586d582fe98534e104abe98341f27cef720fc1b5196560f4978faaae1db4d7",
+      "claimed_at": "2026-12-17T14:01:27-05:00",
+      "dedup_key": "6abcb1dda59f74df562f392916fbc4aca21a90a82b3f8874177cff2ddaaaa3b7",
+      "event": "CLOSE",
+      "evidence": "src/shared/publish_scene_transition_slot.s matches COM_70.P +0x7D46, 34 bytes. Static whole-disc gate verified.",
+      "evidence_digest": "a2f34e3cea0dd7e1c4aa614a606935fea397274a4a7a0ffc50d3a8a12a443b73",
+      "function_id": "COM_70.P:[0x7D46,extent-pending)",
+      "hypothesis": "Shadowrun scene transition publishers with verified entry and complete declared ranges",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "gpt-6.3-astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "27a7e904656edefd77a6510c8393e5735e619288a7e338ced2a96e6f60f19369",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasmm68k_mot -Fbin -m68000 -no-opt",
+      "worker_authorization": "User requested single writer for Prompt 50"
+    },
     "COM_70.P:[0x7D68,extent-pending)": {
       "approach": "Named 68000 assembly with pinned vasm and byte comparison",
       "at": "2026-12-17T13:25:23-05:00",
@@ -456339,6 +456711,37 @@
       "toolchain": "pinned vasm m68000 -Fbin -no-opt",
       "worker_authorization": "User authorized this local batch"
     },
+    "COM_71.P:[0x7D46,extent-pending)": {
+      "approach": "Named 68000 assembly with pinned vasm and byte comparison",
+      "at": "2026-12-17T14:30:27-05:00",
+      "attempt_id": "20261217-p50-com-71-p-publish-scene-transition-slot-7d46",
+      "baseline_receipt_sha256": "a0a7a87551c2cc9fe4878803978d844bdf056ddaf6c0cd1d8f60e3ad1e57da9d",
+      "canonical_target_sha256": "22586d582fe98534e104abe98341f27cef720fc1b5196560f4978faaae1db4d7",
+      "claimed_at": "2026-12-17T14:01:27-05:00",
+      "dedup_key": "151a0bbf58838113e105da412d414585243eec2bf8690f1de39d6245f933e59a",
+      "event": "CLOSE",
+      "evidence": "src/shared/publish_scene_transition_slot.s matches COM_71.P +0x7D46, 34 bytes. Static whole-disc gate verified.",
+      "evidence_digest": "5e64dae885f7a1fe3ce00307ca53855d3da2b9893ccc6b16bd4f3bbd306ead52",
+      "function_id": "COM_71.P:[0x7D46,extent-pending)",
+      "hypothesis": "Shadowrun scene transition publishers with verified entry and complete declared ranges",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "gpt-6.3-astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "27a7e904656edefd77a6510c8393e5735e619288a7e338ced2a96e6f60f19369",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasmm68k_mot -Fbin -m68000 -no-opt",
+      "worker_authorization": "User requested single writer for Prompt 50"
+    },
     "COM_71.P:[0x7D68,extent-pending)": {
       "approach": "Named 68000 assembly with pinned vasm and byte comparison",
       "at": "2026-12-17T13:25:23-05:00",
@@ -469020,6 +469423,37 @@
       },
       "toolchain": "pinned vasm m68000 -Fbin -no-opt",
       "worker_authorization": "User authorized this local batch"
+    },
+    "COM_72.P:[0x7D46,extent-pending)": {
+      "approach": "Named 68000 assembly with pinned vasm and byte comparison",
+      "at": "2026-12-17T14:30:27-05:00",
+      "attempt_id": "20261217-p50-com-72-p-publish-scene-transition-slot-7d46",
+      "baseline_receipt_sha256": "a0a7a87551c2cc9fe4878803978d844bdf056ddaf6c0cd1d8f60e3ad1e57da9d",
+      "canonical_target_sha256": "22586d582fe98534e104abe98341f27cef720fc1b5196560f4978faaae1db4d7",
+      "claimed_at": "2026-12-17T14:01:27-05:00",
+      "dedup_key": "2025c17be86ab6c770f5e9541afad0f30d6d375fec9e1f266a63fad3c1494925",
+      "event": "CLOSE",
+      "evidence": "src/shared/publish_scene_transition_slot.s matches COM_72.P +0x7D46, 34 bytes. Static whole-disc gate verified.",
+      "evidence_digest": "6f420275a00864049eb4045e35f27234f420bd03643f2beaee1931e50fbf9944",
+      "function_id": "COM_72.P:[0x7D46,extent-pending)",
+      "hypothesis": "Shadowrun scene transition publishers with verified entry and complete declared ranges",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "gpt-6.3-astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "27a7e904656edefd77a6510c8393e5735e619288a7e338ced2a96e6f60f19369",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasmm68k_mot -Fbin -m68000 -no-opt",
+      "worker_authorization": "User requested single writer for Prompt 50"
     },
     "COM_72.P:[0x7D68,extent-pending)": {
       "approach": "Named 68000 assembly with pinned vasm and byte comparison",
@@ -481795,6 +482229,37 @@
       },
       "toolchain": "pinned vasm m68000 -Fbin -no-opt",
       "worker_authorization": "User authorized this local batch"
+    },
+    "COM_73.P:[0x7D46,extent-pending)": {
+      "approach": "Named 68000 assembly with pinned vasm and byte comparison",
+      "at": "2026-12-17T14:30:27-05:00",
+      "attempt_id": "20261217-p50-com-73-p-publish-scene-transition-slot-7d46",
+      "baseline_receipt_sha256": "a0a7a87551c2cc9fe4878803978d844bdf056ddaf6c0cd1d8f60e3ad1e57da9d",
+      "canonical_target_sha256": "22586d582fe98534e104abe98341f27cef720fc1b5196560f4978faaae1db4d7",
+      "claimed_at": "2026-12-17T14:01:27-05:00",
+      "dedup_key": "f8b7948e8415777c1f7f4e27692ab8e2ca09f482b3c00a487b6c72ae342b6db4",
+      "event": "CLOSE",
+      "evidence": "src/shared/publish_scene_transition_slot.s matches COM_73.P +0x7D46, 34 bytes. Static whole-disc gate verified.",
+      "evidence_digest": "48d01dd16b2afbcd65ff5570d9706ca23b8c9399a285e1cf7a7ed9a70e63febf",
+      "function_id": "COM_73.P:[0x7D46,extent-pending)",
+      "hypothesis": "Shadowrun scene transition publishers with verified entry and complete declared ranges",
+      "ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "gpt-6.3-astra"
+      },
+      "owner": "codex",
+      "parks": 0,
+      "receipt_path": "gate_receipt.json",
+      "receipt_sha256": "27a7e904656edefd77a6510c8393e5735e619288a7e338ced2a96e6f60f19369",
+      "result": "MATCH",
+      "scheduled_ladder": {
+        "budget_minutes": 10,
+        "effort": "medium",
+        "model": "GPT-6 Luna"
+      },
+      "toolchain": "vasmm68k_mot -Fbin -m68000 -no-opt",
+      "worker_authorization": "User requested single writer for Prompt 50"
     },
     "COM_73.P:[0x7D68,extent-pending)": {
       "approach": "Named 68000 assembly with pinned vasm and byte comparison",

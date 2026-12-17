@@ -1,12 +1,12 @@
 # Handoff - 2026-12-17
 
-The pilot and 15152 assembly units cover 15153 spans and 1095906 bytes from 2624 sources.
+The pilot and 15167 assembly units cover 15168 spans and 1096416 bytes from 2624 sources.
 
-Strict mapped game code is 1092592 / 1606682 bytes (68.00%). Cataloged-body overlap is 881376 / 1355508 (65.02%). Unique catalog overlap is 231262 / 328340 (70.43%). Unique source length is 321118 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 1093102 / 1606682 bytes (68.03%). Cataloged-body overlap is 881886 / 1355508 (65.06%). Unique catalog overlap is 231262 / 328340 (70.43%). Unique source length is 321118 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 7602 entries and 16601 closed identities, with no active claims. It includes 78 Track C2 callbacks.
+The full queue has 7587 entries and 16616 closed identities, with no active claims. It includes 78 Track C2 callbacks.
 
-The pilot and static ISO gates passed. All six gates and 271 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 a0a7a87551c2cc9fe4878803978d844bdf056ddaf6c0cd1d8f60e3ad1e57da9d. Doctor reports missing pinned Git Perl and a Python version warning.
+The pilot and static ISO gates passed. All six gates and 271 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 27a7e904656edefd77a6510c8393e5735e619288a7e338ced2a96e6f60f19369. Doctor reports missing pinned Git Perl and a Python version warning.
 
 ## Shibuya replay and static audit
 
@@ -72,12 +72,12 @@ The early display mask permits 128 values for 29 slots. The action table in COM_
 
 ## Candidate review
 
-The shared scene publisher adds 15 spans and 510 bytes. The +7D46 publisher copies $FFCF96 and $FFCF98 before setting bit two at $FFC353. The +7C40 and +7CEE paths start a transition after a yield. The +7C70 path sets mark five on the existing slot.
+The shared scene publisher adds 15 spans and 510 bytes. COM_50 uses +7D96 and the other fourteen images use +7D46. All 45 local calls have mapped instructions. COM_34 remains blocked. The five ledger groups have 167 copies with unclassified callers. Preserve those copies.
 
 See `build/runtime/subcpu-trace/run-7z5dabhf/validated-boot-receipt.json` and the adjacent `guided-inputs.json`.
 
 ## Next priorities
 
-Check the remaining publishers, including COM_50 at +7D96.
+Trace the next battle from frame 220175. Resolve the +B268, +B550 and +B728 callers before matching their targets.
 
 The remaining COM_23 and COM_24 action calls include unmapped encodings at +0x53AA. The COM_42 layout has a similar gap at +0x581C. Resolve these blocks before enrolling their targets.
