@@ -8,11 +8,11 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-The pilot and 15107 assembly units cover 15108 spans and 1093780 bytes from 2623 sources.
+The pilot and 15122 assembly units cover 15123 spans and 1094588 bytes from 2623 sources.
 
-Strict mapped game code is 1090466 / 1606682 bytes (67.87%). Cataloged-body overlap is 879250 / 1355508 (64.86%). Unique catalog overlap is 231228 / 328340 (70.42%). Unique source length is 321084 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 1091274 / 1606682 bytes (67.92%). Cataloged-body overlap is 880058 / 1355508 (64.92%). Unique catalog overlap is 231228 / 328340 (70.42%). Unique source length is 321084 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 7647 entries and 16556 closed identities, with no active claims. It includes 78 Track C2 callbacks.
+The full queue has 7632 entries and 16571 closed identities, with no active claims. It includes 78 Track C2 callbacks.
 
 The saved replay verified COM_10.P and BTL_10.D at frame 220175. It recorded 749545 events with zero drops. All 21504 BTL writes matched. The header copy completed at frame 217034.
 
@@ -22,6 +22,21 @@ The victory replay verified 12 COM_11 transfers. The observed scheduler roots no
 
 | CPU | File and entry | Bytes | Maintained source |
 |---|---|---:|---|
+| main 68000 | COM_50.P +0x7FAE | 38 | [mark_dialogue_slot_transitions](src/shared/mark_dialogue_slot_transitions.s) |
+| main 68000 | COM_51.P +0x7D68 | 72 | [start_slot_transition](src/shared/start_slot_transition.s) |
+| main 68000 | COM_51.P +0x7F5E | 38 | [mark_dialogue_slot_transitions](src/shared/mark_dialogue_slot_transitions.s) |
+| main 68000 | COM_52.P +0x7D68 | 72 | [start_slot_transition](src/shared/start_slot_transition.s) |
+| main 68000 | COM_52.P +0x7F5E | 38 | [mark_dialogue_slot_transitions](src/shared/mark_dialogue_slot_transitions.s) |
+| main 68000 | COM_60.P +0x7D68 | 72 | [start_slot_transition](src/shared/start_slot_transition.s) |
+| main 68000 | COM_60.P +0x7F5E | 38 | [mark_dialogue_slot_transitions](src/shared/mark_dialogue_slot_transitions.s) |
+| main 68000 | COM_61.P +0x7D68 | 72 | [start_slot_transition](src/shared/start_slot_transition.s) |
+| main 68000 | COM_61.P +0x7F5E | 38 | [mark_dialogue_slot_transitions](src/shared/mark_dialogue_slot_transitions.s) |
+| main 68000 | COM_62.P +0x7D68 | 72 | [start_slot_transition](src/shared/start_slot_transition.s) |
+| main 68000 | COM_62.P +0x7F5E | 38 | [mark_dialogue_slot_transitions](src/shared/mark_dialogue_slot_transitions.s) |
+| main 68000 | COM_63.P +0x7D68 | 72 | [start_slot_transition](src/shared/start_slot_transition.s) |
+| main 68000 | COM_63.P +0x7F5E | 38 | [mark_dialogue_slot_transitions](src/shared/mark_dialogue_slot_transitions.s) |
+| main 68000 | COM_64.P +0x7D68 | 72 | [start_slot_transition](src/shared/start_slot_transition.s) |
+| main 68000 | COM_64.P +0x7F5E | 38 | [mark_dialogue_slot_transitions](src/shared/mark_dialogue_slot_transitions.s) |
 | main 68000 | COM_22.P +0x7D68 | 72 | [start_slot_transition](src/shared/start_slot_transition.s) |
 | main 68000 | COM_22.P +0x7F5E | 38 | [mark_dialogue_slot_transitions](src/shared/mark_dialogue_slot_transitions.s) |
 | main 68000 | COM_30.P +0x7D68 | 72 | [start_slot_transition](src/shared/start_slot_transition.s) |
