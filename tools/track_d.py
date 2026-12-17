@@ -230,3 +230,14 @@ def validate_payload(unit: dict, built: bytes) -> None:
         pieces.append(part)
     if digest(b"".join(pieces)) != unit["sha256"]:
         raise ValueError("Track D assembled code SHA-256 mismatch")
+
+
+def internal_resume(unit, blob, pc, observed, starts):
+    """Check an observed resume against declared code, never the envelope."""
+    if type(pc) is not int or pc & 1 or pc not in observed or pc not in starts:
+        raise ValueError('unproved or misaligned Track D resume')
+    ranges = check_hashes(unit, blob)
+    if pc in unit['entries'] or not any(lo <= pc < hi for lo, hi in ranges):
+        raise ValueError('resume is not internal to a declared code range')
+    return dict(unit=unit['id'], offset=pc, image_sha256=unit['image_sha256'],
+                body_sha256=unit['sha256'])

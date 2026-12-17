@@ -122,9 +122,10 @@ def decode_events(events: list[dict], inventory: list[dict], header_raw: bytes,
         if event['kind'] in (7, 8):
             row['filename_candidate'] = filename_candidate(state)
             if event['kind'] == 8:
-                if row['filename_candidate'] != 'BTL_11.D':
+                expected = 'BTL_10.D' if request and request['name'] == 'COM_10.P' else 'BTL_11.D'
+                if row['filename_candidate'] != expected:
                     raise ValueError('invalid BTL request')
-                row['selected_file'] = selected_file('BTL_11.D', inventory)
+                row['selected_file'] = selected_file(expected, inventory)
         decoded.append(row)
     if (bool(header_events) != bool(header_raw) or
             (header_raw and request is not None and len(header_raw) != request['length'])):

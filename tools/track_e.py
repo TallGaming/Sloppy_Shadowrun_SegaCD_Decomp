@@ -128,37 +128,49 @@ def audit_siblings(root: Path, reference_com: bytes, srun: bytes) -> list[dict]:
     return rows
 
 
+MAP_KEY = 'track_e'
+
+
+def for_file(name):
+    """Select only an explicitly verified battle file."""
+    from . import scenario_one, track_e
+    _require(name in (BTL, scenario_one.BTL), 'unsupported battle file')
+    return scenario_one if name == scenario_one.BTL else track_e
+
+
 def census_attachment(root: Path, manifest: dict) -> dict:
-    """Record this extra image outside the historical executable denominator."""
+    """Keep both conditional images outside the historical denominator."""
+    from . import scenario_one
     com, btl, srun, evidence = load_inputs(root)
     binding = validate_binding(COM, com, BTL, btl, srun, evidence)
-    units = [unit for unit in manifest.get('assembly_units', []) if unit.get('file', '').upper().startswith('BTL_')]
+    proof = scenario_one.load_inputs(root)[3]
+    units = [u for u in manifest.get('assembly_units', []) if u['file'].upper().startswith('BTL_')]
     if units:
-        mapped = json.loads((root / 'reference/code_map.json').read_text(encoding='utf-8'))
-        catalog = json.loads((root / 'reference/ghidra_function_discovery.json').read_text(encoding='utf-8'))
-        image = next(item for item in mapped['images'] if item['file'] == COM)
-        record = next(item for item in catalog['files'] if item['file'] == COM)
-        _require(mapped.get('track_e') == build_map(root, image, record, manifest), 'stale BTL map')
-    for unit in units:
-        if unit.get('file', '').upper().startswith('BTL_'):
-            _require(unit.get('file') == BTL and isinstance(unit.get('track_e'), dict),
-                     'unproved BTL enrollment')
-            start, end = unit['start'], unit['end_exclusive']
-            _require(0 <= start < end <= len(btl) and digest(btl[start:end]) == unit['sha256'],
-                     'BTL enrollment differs from canonical bytes')
-            validate_unit(unit, mapped, btl)
-    return {'pairs': 1, 'binding': binding, 'historical_denominator_unchanged': True}
+        mapped = json.loads((root / 'reference/code_map.json').read_bytes())
+        catalog = json.loads((root / 'reference/ghidra_function_discovery.json').read_bytes())
+        for name in sorted({u['file'] for u in units}):
+            pair = for_file(name)
+            image = next(item for item in mapped['images'] if item['file'] == pair.COM)
+            record = next(item for item in catalog['files'] if item['file'] == pair.COM)
+            _require(mapped.get(pair.MAP_KEY) == pair.build_map(root, image, record, manifest), 'stale BTL map')
+            data = pair.load_inputs(root)[1]
+            for unit in units:
+                if unit['file'] == name:
+                    validate_unit(unit, mapped, data)
+    return {'pairs': 2, 'binding': binding, 'second_boot': proof['boot'],
+            'historical_denominator_unchanged': True}
 
 
 def validate_unit(unit: dict, mapped: dict, btl: bytes) -> dict:
     """Bind a contiguous enrollment to one contextual vector body."""
-    _require(unit.get('file') == BTL and digest(btl) == BTL_HASH, 'unproved BTL unit file')
-    _require(unit.get('track_e') == {'primary_entry': unit.get('start'), 'receipt_sha256': EVIDENCE_HASH},
+    pair = for_file(unit.get('file'))
+    _require(digest(btl) == pair.BTL_HASH, 'unproved BTL unit file')
+    _require(unit.get('track_e') == {'primary_entry': unit.get('start'), 'receipt_sha256': pair.EVIDENCE_HASH},
              'invalid unit binding')
     _require('ranges' not in unit, 'Track E unit must be contiguous')
-    evidence = mapped.get('track_e', {})
-    _require(evidence.get('binding', {}).get('receipt_sha256') == EVIDENCE_HASH and
-             evidence.get('binding', {}).get('btl_sha256') == BTL_HASH, 'missing mapped boot binding')
+    evidence = mapped.get(pair.MAP_KEY, {})
+    _require(evidence.get('binding', {}).get('receipt_sha256') == pair.EVIDENCE_HASH and
+             evidence.get('binding', {}).get('btl_sha256') == pair.BTL_HASH, 'missing mapped boot binding')
     body = next((item for item in evidence.get('bodies', []) if item['start'] == unit.get('start')), None)
     _require(body is not None and body['caller_sites'] and
              body['status'] == 'COMPLETE_CONTEXTUAL_CFG; provenance requires review' and
@@ -170,13 +182,24 @@ def validate_unit(unit: dict, mapped: dict, btl: bytes) -> dict:
 
 def build_map(root: Path, image: dict, catalog_file: dict, manifest: dict) -> dict:
     """Map only supported caller contexts and complete vector CFGs."""
-    from .queue_priority import decoded_cfg_extent
-    from .track_d import inspect_body
-
     com, btl, srun, evidence = load_inputs(root)
     binding = validate_binding(COM, com, BTL, btl, srun, evidence)
     _require(image.get('file') == COM and image.get('sha256') == COM_HASH and
              catalog_file.get('input_sha256') == COM_HASH, 'COM code-map identity mismatch')
+    result = vector_map(com, btl, binding, image, catalog_file, manifest)
+    result['sibling_audit'] = audit_siblings(root, com, srun)
+    return result
+
+
+def vector_map(com, btl, binding, image, catalog_file, manifest):
+    """Decode vector calls only after the caller verifies this specific pair."""
+    from .queue_priority import decoded_cfg_extent
+    from .track_d import inspect_body
+
+    table = binding['table_pc'] - BASE
+    _require(image['file'] == binding['com'] and
+             image['sha256'] == catalog_file['input_sha256'] == binding['com_sha256'] == digest(com)
+             and digest(btl) == binding['btl_sha256'], 'vector image mismatch')
     starts = set(image['instruction_starts'])
     indirect = {site['file_offset']: site for site in image['indirect_sites']}
     roots = {entry['file_offset']: entry['root_status'] for entry in image['entries']}
@@ -198,9 +221,9 @@ def build_map(root: Path, image: dict, catalog_file: dict, manifest: dict) -> di
             rejected.append({'site': site, 'slot': slot, 'reason': 'caller is not a supported mapped root'})
             continue
         edge = {'site': site, 'caller': owners[0]['file_start'], 'slot': slot,
-                'target_file': BTL, 'target_pc': slots[slot]['target_pc'],
-                'target_offset': slots[slot]['target_offset'], 'com_sha256': COM_HASH,
-                'btl_sha256': BTL_HASH, 'receipt_sha256': EVIDENCE_HASH,
+                'target_file': binding['btl'], 'target_pc': slots[slot]['target_pc'],
+                'target_offset': slots[slot]['target_offset'], 'com_sha256': binding['com_sha256'],
+                'btl_sha256': binding['btl_sha256'], 'receipt_sha256': binding['receipt_sha256'],
                 'condition': binding['condition']}
         edges.append(edge)
     rooted = {edge['target_offset'] for edge in edges}
@@ -214,22 +237,22 @@ def build_map(root: Path, image: dict, catalog_file: dict, manifest: dict) -> di
             inspect_body(btl, [(start, extent.end)], [start], BASE, known)
         except ValueError:
             continue
-        _require(not (start < 0x79a + 44 and 0x79a < extent.end), 'body overlaps vector table')
+        _require(not (start < table + 44 and table < extent.end), 'body overlaps vector table')
         body = btl[start:extent.end]
         bodies.append({'primary_entry': start, 'start': start, 'end_exclusive': extent.end,
-                       'length': len(body), 'sha256': digest(body), 'image_sha256': BTL_HASH,
+                       'length': len(body), 'sha256': digest(body), 'image_sha256': binding['btl_sha256'],
                        'caller_sites': sorted(edge['site'] for edge in edges if edge['target_offset'] == start),
                        'status': 'COMPLETE_CONTEXTUAL_CFG; provenance requires review'})
     for left, right in zip(bodies, bodies[1:]):
         _require(left['end_exclusive'] <= right['start'], 'overlapping vector bodies')
-    enrolled = [unit for unit in manifest.get('assembly_units', []) if unit.get('file') == BTL]
+    enrolled = [unit for unit in manifest.get('assembly_units', []) if unit.get('file') == binding['btl']]
     for unit in enrolled:
         match = next((body for body in bodies if body['start'] == unit['start'] and
                       body['end_exclusive'] == unit['end_exclusive'] and body['sha256'] == unit['sha256']), None)
         _require(match is not None and isinstance(unit.get('track_e'), dict), 'unproved BTL unit')
-    return {'binding': binding, 'sibling_audit': audit_siblings(root, com, srun),
+    return {'binding': binding,
             'edges': edges, 'excluded_sites': rejected, 'bodies': bodies,
             'mapped_body_bytes': sum(item['length'] for item in bodies),
-            'limitations': ['The observed binding is conditional on BTL_11.D remaining resident.',
+            'limitations': [f"The observed binding is conditional on {binding['btl']} remaining resident.",
                             'Unrooted dispatch blocks and all other COM/BTL pairs remain excluded.',
                             'A vector entry is not an ownership or complete caller audit.']}

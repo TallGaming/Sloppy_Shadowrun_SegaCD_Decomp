@@ -620,6 +620,8 @@ def rank_candidates(items, root: Path):
         from . import track_e
         _, btl, _, _ = track_e.load_inputs(root)
         corpus[track_e.BTL] = btl
+        from . import scenario_one
+        corpus[scenario_one.BTL] = scenario_one.load_inputs(root)[1]
     spans = screened_spans(root, corpus)
     slices = candidate_slices(items, corpus, spans, root)
     signatures = {

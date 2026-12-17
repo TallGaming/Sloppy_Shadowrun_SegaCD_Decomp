@@ -769,6 +769,9 @@ def build(root=ROOT, stage='f'):
             if level >= 6 and name == 'COM_11.P' and (root / 'reference/track_f_evidence.json').is_file():
                 from . import track_f
                 track_f.map_entries(root, blob, instructions, kinds, reasons, owners, add_entry, md)
+            if level >= 6 and name == 'COM_10.P' and (root / 'reference/scenario_one_evidence.json').is_file():
+                from . import scenario_one
+                scenario_one.map_entries(root, blob, instructions, kinds, reasons, owners, add_entry, md)
             # Re-enumerate after source reconciliation: the baseline site counts
             # deliberately excluded instructions outside exported bodies.
             expanded = [instructions[o] for o in sorted(instructions)]
@@ -981,7 +984,15 @@ def build(root=ROOT, stage='f'):
         result['trace_coverage']['newly_observed_instruction_keys'] = len(observed - instruction_keys)
         result['trace_coverage']['catalog_key_coverage_fraction'] = len(observed & instruction_keys) / len(instruction_keys)
         if (root / 'reference/track_e_evidence.json').is_file():
-            from . import track_e
+            from . import scenario_one, track_e
+            for path in ('tools/scenario_one.py', scenario_one.EVIDENCE):
+                bindings[path] = sha((root / path).read_bytes())
+            second = next(image for image in images if image['file'] == scenario_one.COM)
+            record = next(item for item in catalog['files'] if item['file'] == scenario_one.COM)
+            result['scenario_one'] = scenario_one.build_map(root, second, record, manifest)
+            sites = {site['file_offset']: site for site in second['indirect_sites']}
+            for edge in result['scenario_one']['observed_edges']:
+                sites[edge['site']].setdefault('track_f_contextual_edges', []).append(edge)
             com_image = next(image for image in images if image['file'] == track_e.COM)
             com_catalog = next(record for record in catalog['files'] if record['file'] == track_e.COM)
             bindings['tools/track_e.py'] = sha((root / 'tools/track_e.py').read_bytes())

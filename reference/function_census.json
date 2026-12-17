@@ -921,6 +921,59 @@
       "table_pc": 2164634
     },
     "historical_denominator_unchanged": true,
-    "pairs": 1
+    "pairs": 2,
+    "second_boot": {
+      "btl_request_frame": 217002,
+      "btl_sha256": "648faa084fa2a3c8dd67ad5779359545acc6752f26ad9e05f78be2f3855282a2",
+      "btl_word_writes": 21504,
+      "captures": {
+        "wordram-after-mainram.bin": "21edae33c0b332cc52ff54e9c59cbda9f761b38570b6dbdcf9a7987956e5f083",
+        "wordram-btl-request-mainram.bin": "197c78bc06b0b1dfde1b001cda557b3301cc73157223c61eadc14c8454e5aff2",
+        "wordram-header-mainram.bin": "8cfa1d5147d1b4b7b89a65939241773412466884ee16e6d33dccd8b17bcb6421"
+      },
+      "com_interval_bank_states": {
+        "006072": [
+          [
+            "2M",
+            2,
+            1
+          ]
+        ],
+        "0102a8": [
+          [
+            "2M",
+            2,
+            1
+          ]
+        ]
+      },
+      "com_request_frame": 216958,
+      "com_sha256": "b577170fce3609fdffa4bf821f10c3229fd815f8b1230242fad06059bdeaddac",
+      "core_sha256": "82d81714bdcf2c95911ca2c155ada7fc06f9f7b254fcd40f3ab900edad543255",
+      "dropped_events": 0,
+      "event_count": 749545,
+      "events_sha256": "64d5b2194bb42077fd6a416b99c941bf0c300417ce74c940f25ea37003645830",
+      "ffc40c": 2162728,
+      "ffcea2": 2164554,
+      "first_btl_write_frame": 217017,
+      "header_copy_frame": 217034,
+      "hook_sha256": "bdb6340781a7840274a108d1f1cac6787baa62c825c4cc270382426d44d70666",
+      "input_schedule_sha256": "e781750783e88940fed722870fec168f78a864e246f0d2fbcd571c6ea7b1cee5",
+      "intervening_region_writes": {
+        "cd_graphics": 0,
+        "cdc": 0,
+        "main": 0,
+        "sub": 0,
+        "z80": 0
+      },
+      "last_btl_write_frame": 217033,
+      "last_frame": 220175,
+      "status": "UNIFIED_COM_10_BTL_10_BOOT_VERIFIED",
+      "trace_core_sha256": "f93dfc71561ce24039b1034079fac0d859659390cbdd13222bcb45ff6a585158",
+      "trace_hook_sha256": "0133033706d26519e09652a29ed225bb359da478f5617c0d91f9c265a1c8cdf3",
+      "validation_source_sha256": "6c2c821813d5e5a8fadb0aa8e09cc8f01cc68a7e40834a0d3270687cdaa3aab7",
+      "video_samples_sha256": "ef01cff41490d02d2667bcd1ac2fec30c2db4f554eeb5dd607eab57dfe809126",
+      "wordram_2m_offset": 65536
+    }
   }
 }

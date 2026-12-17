@@ -1,24 +1,24 @@
 # Handoff - 2026-12-17
 
-The pilot and 15042 assembly units cover 15043 spans and 1085838 bytes from 2616 sources. The final 18 action and scene entries share two bodies and add 72 bytes.
+The pilot and 15042 assembly units cover 15043 spans and 1085838 bytes from 2616 sources.
 
-Strict mapped game code is 1084124 / 1604946 bytes (67.55%). Cataloged-body overlap is 875366 / 1355508 (64.58%). Unique catalog overlap is 231018 / 328340 (70.36%). Unique source length is 319824 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 1084124 / 1606682 bytes (67.48%). Cataloged-body overlap is 875366 / 1355508 (64.58%). Unique catalog overlap is 231018 / 328340 (70.36%). Unique source length is 319824 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 7694 entries and 16491 closed identities, with no active claims. It includes 80 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 7712 entries and 16491 closed identities, with no active claims. It includes 80 Track C2 callbacks.
 
-The pilot and static ISO gates passed. All six gates and 264 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 81a00ee53f7e9c34b43896306a4b65850e7cb599f67a4af1ec58f2c82cfb738d. Doctor reports missing pinned Git Perl and a Python version warning.
+The pilot and static ISO gates passed. All six gates and 271 tests passed. Static ISO SHA-256 ce44215521192a87587d899f9a5c5fb9e123ca0232ba311e6e0c6badd90e96b2; receipt SHA-256 81a00ee53f7e9c34b43896306a4b65850e7cb599f67a4af1ec58f2c82cfb738d. Doctor reports missing pinned Git Perl and a Python version warning.
 
 ## Shibuya replay and static audit
 
-The clean boot replay reached Shibuya at frame 211000 with 1683751 events and zero drops. Only COM_11.P and BTL_11.D loaded. SRUN_A.P returned at frame 159180. Its +42EC instruction sets the interrupt mask. It gives no combat edge. See `build/runtime/subcpu-trace/run-kux1510i/validated-boot-receipt.json` and the adjacent `guided-inputs.json`. Select Talk in Shibuya to continue. The final inputs repeat Look.
+The saved replay verified COM_10.P and BTL_10.D at frame 220175. It recorded 749545 events with zero drops. All 21504 BTL writes matched. The header copy completed at frame 217034.
 
 Command $38 at $210042 uses argument 1. The +1C06 handler indexes +A466 and selects +8320. The store at +832A registers +83D6. The scene path calls +86E8, +8DA4 and +8726. The +927E and +9338 paths expose calls to +95B6 and +980E. The observed +B620 and +B640 entries share one 108-byte body. Slot zero reaches the separate +40E4 tail. Keep +4752, +419C and +9FBA unresolved. The map records the general +93D6 site as indirect.
 
 The matched paths include the independent 58-byte +40E4 tail and the 108-byte +B620 body with resume +B640. The +4752 entry remains held. The static calls at +84EE, +9334 and +9386 support only the enrolled COM_11 copies. The +8A1C path uses a dynamic trampoline. The +9214 task saves its restart address at record offset +38. The helpers at +4FCA and +4FF4 leave that field intact. The terminal jump at +93D6 uses the saved address.
 
-The ledger at `build/tmp/remainder_ledger.json` assigns each of the 520822 remaining mapped bytes to one category. Range ends are exclusive. The verified exclusions total 77230 bytes. The remaining denominator is 1527716 bytes. Adjusted coverage is 70.96%.
+After 77230 verified exclusions, coverage is 1084124 / 1529452 bytes (70.88%). The baseline ledger is fixed at 51e9664.
 
-Continue from the Shibuya menu. Verify the actor index before using +9FC8. Keep the +4B48 and +674C vector calls conditional until each call has a residency proof. The +884E branch needs a separate queue entry and a review of the +9210 registration.
+Keep unobserved selector slots and unproved actor indices unresolved.
 
 ## Track F storage and dispatch
 
@@ -74,10 +74,10 @@ The early display mask permits 128 values for 29 slots. The action table in COM_
 
 The last 18 queue identities use two shared bodies. The action term returns zero in D1.W. The scene tail enters +99F6. The matched +99CC tail completes a Track C2 gap check. COM_23 and COM_24 now offer one identical 412-byte +94AE body in two queue rows. Check [94AE,962C) and [A354,A372) together before the next batch. SRUN_A +B948 has a call at +6E76. The owner at +66EC depends on unresolved selectors at +1F98 and +1FB4. The separate +B96A tail has an unmapped call at +B7E4.
 
-The clean replay preserves all 1578189 events through frame 171200. The next 105562 events contain no scheduler call or new combat selector. The final frame matches the exploration image. The schedule SHA-256 is 895fe929c085f4a30d4b1e8112d3e840ee08c401367622b6939586270f05c3d3. The receipt SHA-256 is 31e86946107e8f0550d46755503693a7fec86c9952010781b873f75db08f18c4.
+See `build/runtime/subcpu-trace/run-7z5dabhf/validated-boot-receipt.json` and the adjacent `guided-inputs.json`.
 
 ## Next priorities
 
-Continue from the Shibuya street menu. Check the unobserved +0x417A slots and the complete movement CFG. SRUN_M.PRG +0x534E now reuses the verified 26-byte motion source. Preserve the unobserved +0x417A slots. Preserve COM_62 and COM_63 +0xBA68 until the calls at +0xB2B6 have mapped roots.
+Audit the +94AE callbacks, BTL_10 vectors and COM_10 actor tasks.
 
 The remaining COM_23 and COM_24 action calls include unmapped encodings at +0x53AA. The COM_42 layout has a similar gap at +0x581C. Resolve these blocks before enrolling their targets.

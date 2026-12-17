@@ -978,20 +978,35 @@ def attach_track_e(result: dict, root: Path) -> None:
                         evidence=[f'COM_11 static path from +0x{roots[0]:X}. Review boundaries.']))
     existing = {(item['file'], int(item['offset'], 16)) for item in result['queue']}
     as_offset = lambda value: int(value, 0) if isinstance(value, str) else int(value)
-    accepted = [(as_offset(item['start']), as_offset(item['end_exclusive']))
-                for item in result.get('accepted_coverage', []) if item['file'] == track_e.BTL]
-    for body in code_map['track_e']['bodies']:
-        start, end = body['start'], body['end_exclusive']
-        if (track_e.BTL, start) in existing or any(start < b and a < end for a, b in accepted):
+    from . import scenario_one
+    manifest = json.loads((root / 'reference/manifest.json').read_bytes())
+    com10, btl10, _, _ = scenario_one.load_inputs(root)
+    spans = [span for unit in manifest['assembly_units'] if unit['file'] == scenario_one.COM
+             for span in code_ranges(unit)]
+    for start, end in scenario_one.RANGES.items():
+        if (scenario_one.COM, start) in existing or any(start < b and a < end for a, b in spans):
             continue
-        if sha(blob[start:end]) != body['sha256'] or body['image_sha256'] != track_e.BTL_HASH:
-            raise ValueError('Track E queue body hash mismatch')
-        evidence = dict(body, code_map_sha256=sha(raw))
-        result['queue'].append({'file': track_e.BTL, 'offset': f'0x{start:X}',
-                                'kind': 'track_e_battle_vector', 'ownership': 'unknown', 'priority': 55,
-                                'first_instruction': decode_prefix(blob, start),
-                                'evidence': ['contextual vector CFG; ownership and residency require review'],
-                                'track_e': evidence})
+        result['queue'].append(dict(file=scenario_one.COM, offset=f'0x{start:X}',
+            kind='scenario_one_actor', priority=55, ownership='unknown',
+            first_instruction=decode_prefix(com10, start),
+            evidence=['COM_10 contextual actor CFG ' + scenario_one.EVIDENCE_HASH]))
+    for pair, blob in ((track_e, blob), (scenario_one, btl10)):
+        enrolled = [(u['start'], u['end_exclusive']) for u in manifest['assembly_units']
+                    if u['file'] == pair.BTL]
+        accepted = [(as_offset(item['start']), as_offset(item['end_exclusive']))
+                    for item in result.get('accepted_coverage', []) if item['file'] == pair.BTL]
+        for body in code_map[pair.MAP_KEY]['bodies']:
+            start, end = body['start'], body['end_exclusive']
+            if (pair.BTL, start) in existing or any(start < b and a < end for a, b in accepted + enrolled):
+                continue
+            if sha(blob[start:end]) != body['sha256'] or body['image_sha256'] != pair.BTL_HASH:
+                raise ValueError('Track E queue body hash mismatch')
+            evidence = dict(body, code_map_sha256=sha(raw))
+            result['queue'].append({'file': pair.BTL, 'offset': f'0x{start:X}',
+                                    'kind': 'track_e_battle_vector', 'ownership': 'unknown', 'priority': 55,
+                                    'first_instruction': decode_prefix(blob, start),
+                                    'evidence': ['contextual vector CFG; ownership and residency require review'],
+                                    'track_e': evidence})
     result['queue'].sort(key=lambda item: (item['priority'], item['file'], int(item['offset'], 16)))
     result['method'] += '; Track E adds conditional, hash-bound BTL vectors'
 
@@ -1000,6 +1015,8 @@ def _check_code_map_bindings(root: Path, code_map: dict) -> None:
     paths = ("reference/inventory.json", "reference/ghidra_function_discovery.json",
                      "reference/function_census.json", "reference/manifest.json",
                      "tools/code_map.py", "tools/track_d.py")
+    if 'scenario_one' in code_map:
+        paths += ('tools/scenario_one.py', 'reference/scenario_one_evidence.json')
     if 'victory' in code_map:
         paths += ('tools/victory_trace.py', 'reference/victory_evidence.json')
     if 'combat' in code_map:

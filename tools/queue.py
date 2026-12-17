@@ -147,7 +147,7 @@ def candidate_inventory() -> list[dict]:
         if item["kind"] not in {
             "direct_call_target", "indirect_table_target", "indexed_dispatch_target",
             "unclaimed_code_gap", "post_copy_entry", "entry_root", "ghidra_function", "track_c2_callback",
-            "track_e_battle_vector", "track_f_handler",
+            "track_e_battle_vector", "track_f_handler", "scenario_one_actor",
         }: continue
         output.append(item)
     roots = [item for item in output if item["kind"] == "entry_root"]
@@ -367,7 +367,8 @@ def validate_track_f_claim(item, target_hash):
 
 
 def validate_track_e_claim(item, target_hash):
-    from . import track_e
+    from .track_e import for_file
+    track_e = for_file(item.get('file'))
     from .build_function_queue import _check_code_map_bindings, sha
     raw = (ROOT / 'reference/code_map.json').read_bytes()
     code_map = json.loads(raw)
@@ -380,9 +381,9 @@ def validate_track_e_claim(item, target_hash):
     manifest = json.loads((ROOT / 'reference/manifest.json').read_text(encoding='utf-8'))
     image = next(row for row in code_map['images'] if row['file'] == track_e.COM)
     record = next(row for row in catalog['files'] if row['file'] == track_e.COM)
-    if code_map.get('track_e') != track_e.build_map(ROOT, image, record, manifest):
+    if code_map.get(track_e.MAP_KEY) != track_e.build_map(ROOT, image, record, manifest):
         raise ValueError('Track E vector map does not reproduce')
-    body = next((row for row in code_map.get('track_e', {}).get('bodies', [])
+    body = next((row for row in code_map.get(track_e.MAP_KEY, {}).get('bodies', [])
                  if row['start'] == integer(item['offset'])), None)
     if (body is None or metadata != body or target_hash != body['sha256'] or
             sha(btl[body['start']:body['end_exclusive']]) != target_hash):
@@ -420,6 +421,17 @@ def claim_transition(args, state, item, journal, ledger_texts=None):
     target=sha256_argument(args.target_sha256, "canonical target SHA-256")
     if item.get("kind") == "track_c2_callback":
         validate_track_c2_claim(item, target)
+    if item.get('kind') == 'scenario_one_actor':
+        from . import scenario_one
+        from .build_function_queue import _check_code_map_bindings, sha
+        mapped = json.loads((ROOT / 'reference/code_map.json').read_bytes())
+        _check_code_map_bindings(ROOT, mapped)
+        com, btl, _, proof = scenario_one.load_inputs(ROOT)
+        start = integer(item['offset'])
+        if (item['file'] != scenario_one.COM or start not in scenario_one.RANGES or
+                mapped['scenario_one']['observed_edges'] != scenario_one.resolve(item['file'], com, btl, proof)
+                or sha(com[start:scenario_one.RANGES[start]]) != target):
+            raise ValueError('invalid COM_10 contextual claim')
     if item.get('kind') == 'track_f_handler':
         validate_track_f_claim(item, target)
     if item.get('kind') == 'track_e_battle_vector':

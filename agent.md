@@ -8,13 +8,13 @@ Start with [AGENTS.md](AGENTS.md), the authoritative [Document Index](AGENTS.md#
 
 ## Current matching checkpoint
 
-The pilot and 15042 assembly units cover 15043 spans and 1085838 bytes from 2616 sources. The final 18 action and scene entries share two bodies and add 72 bytes.
+The pilot and 15042 assembly units cover 15043 spans and 1085838 bytes from 2616 sources.
 
-Strict mapped game code is 1084124 / 1604946 bytes (67.55%). Cataloged-body overlap is 875366 / 1355508 (64.58%). Unique catalog overlap is 231018 / 328340 (70.36%). Unique source length is 319824 bytes. The historical game-code denominator excludes BTL images.
+Strict mapped game code is 1084124 / 1606682 bytes (67.48%). Cataloged-body overlap is 875366 / 1355508 (64.58%). Unique catalog overlap is 231018 / 328340 (70.36%). Unique source length is 319824 bytes. The historical game-code denominator excludes BTL images.
 
-The full queue has 7694 entries and 16491 closed identities, with no active claims. It includes 80 Track C2 callbacks. All nine conditional BTL_11 vectors match. Ownership remains open.
+The full queue has 7712 entries and 16491 closed identities, with no active claims. It includes 80 Track C2 callbacks.
 
-The saved-input boot replay proves the COM_11.P and BTL_11.D requests and the BTL header copy with zero dropped events. Track E records 10 conditional cross-file edges and 1600 bytes of vector CFGs. See [handoff](docs/HANDOFF.md) for the receipt and limits.
+The saved replay verified COM_10.P and BTL_10.D at frame 220175. It recorded 749545 events with zero drops. All 21504 BTL writes matched. The header copy completed at frame 217034.
 
 The victory replay verified 12 COM_11 transfers. The observed scheduler roots now support the matched +B620 body and its +B640 resume.
 

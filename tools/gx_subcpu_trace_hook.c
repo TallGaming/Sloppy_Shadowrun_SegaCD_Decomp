@@ -18,6 +18,13 @@
 #define PC_WINDOW 512u
 #define INITIAL_WINDOW 1024u
 #define TRACE_EVENTS 3145728u
+#ifdef TRACE_COM10
+#define COM_SUFFIX 0x31302e50u
+#define BTL_SUFFIX 0x31302e44u
+#else
+#define COM_SUFFIX 0x31312e50u
+#define BTL_SUFFIX 0x31312e44u
+#endif
 #define TRACE_WORDS 45u
 #define UNKNOWN 0xffffffffu
 
@@ -240,9 +247,9 @@ __declspec(dllexport) void hook(int type, int width, unsigned address, unsigned 
         {
             snapshot(state, cpu, 0, 0);
             record(7, cpu, address, 0, 0, state);
-            if (!request_seen && state[43] == 0x434f4d5fu && state[44] == 0x31312e50u)
+            if (!request_seen && state[43] == 0x434f4d5fu && state[44] == COM_SUFFIX)
             { request_seen = 1; record(1, cpu, address, 0, 0, state); }
-            if (!btl_seen && address == 0x01030a && state[43] == 0x42544c5fu && state[44] == 0x31312e44u)
+            if (!btl_seen && address == 0x01030a && state[43] == 0x42544c5fu && state[44] == BTL_SUFFIX)
             {
                 btl_seen = 1;
                 if (copy_main) btl_request_ram_size = copy_main(btl_request_ram, sizeof(btl_request_ram));

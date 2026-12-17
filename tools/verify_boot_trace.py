@@ -1,4 +1,4 @@
-"""Fail-closed verification of the unified COM_11/BTL_11 boot observation."""
+"""Fail-closed verification of the selected unified combat boot observation."""
 from __future__ import annotations
 
 import hashlib
@@ -9,6 +9,10 @@ COM_HASH = '5baaf2f24d9fa413f04f91ec5424c4aabec320aaed7d48dbc7074675de7b2cbb'
 BTL_HASH = 'c1bada735f9cccce18340e07f16153ae76848c9732daf1523698fe280bde78f9'
 
 
+COM10_HASH = 'b577170fce3609fdffa4bf821f10c3229fd815f8b1230242fad06059bdeaddac'
+BTL10_HASH = '648faa084fa2a3c8dd67ad5779359545acc6752f26ad9e05f78be2f3855282a2'
+
+
 def _require(condition: bool, message: str) -> None:
     if not condition:
         raise ValueError(message)
@@ -17,8 +21,12 @@ def _require(condition: bool, message: str) -> None:
 def verify_boot(events: list[dict], dropped: int, com: bytes, btl: bytes,
                 request_ram: bytes, header_ram: bytes, after_ram: bytes, *,
                 com_hash: str = COM_HASH, btl_hash: str = BTL_HASH,
-                btl_length: int = 43008) -> dict:
+                btl_length: int = 43008, com10: bool = False) -> dict:
     """Verify the request, transfer, ownership and copy as one event sequence."""
+    pair = '10' if com10 else '11'
+    vector = 0x21074a if com10 else 0x21079a
+    if com10:
+        com_hash, btl_hash = COM10_HASH, BTL10_HASH
     _require(dropped == 0, 'events were dropped')
     _require(len(com) == 48384 and hashlib.sha256(com).hexdigest() == com_hash,
              'COM canonical hash or size mismatch')
@@ -35,9 +43,9 @@ def verify_boot(events: list[dict], dropped: int, com: bytes, btl: bytes,
     copy, after = one('header_copy'), one('header_store_complete')
     _require(com_request['sequence'] < btl_request['sequence'] < copy['sequence'] < after['sequence'],
              'request and copy order mismatch')
-    _require(com_request['selected_file'] == {'name': 'COM_11.P', 'sha256': com_hash, 'length': len(com)},
+    _require(com_request['selected_file'] == {'name': f'COM_{pair}.P', 'sha256': com_hash, 'length': len(com)},
              'wrong COM request')
-    _require(btl_request['selected_file'] == {'name': 'BTL_11.D', 'sha256': btl_hash, 'length': len(btl)},
+    _require(btl_request['selected_file'] == {'name': f'BTL_{pair}.D', 'sha256': btl_hash, 'length': len(btl)},
              'wrong BTL request')
     _require(com_request['address'] == 0x6072 and com_request['sub']['a'][1] == 0x84400,
              'wrong COM load request')
@@ -58,7 +66,7 @@ def verify_boot(events: list[dict], dropped: int, com: bytes, btl: bytes,
     _require(request_guest[:len(com)] == com and guest_main_ram(header_ram) == com,
              'COM load completion or header-time image mismatch')
     _require(after_guest[0xce82:0xceaa] == btl[:40], 'copied header differs from BTL')
-    _require(int.from_bytes(after_guest[0xcea2:0xcea6], 'big') == 0x21079a and
+    _require(int.from_bytes(after_guest[0xcea2:0xcea6], 'big') == vector and
              int.from_bytes(after_guest[0xc40c:0xc410], 'big') == 0x210028,
              'header-derived pointers differ')
     loop = [row for row in events[com_request['sequence']:copy['sequence']]
@@ -103,10 +111,10 @@ def verify_boot(events: list[dict], dropped: int, com: bytes, btl: bytes,
             writes_by_cpu[category] += 1
     _require(len(seen) * 2 == len(btl), 'BTL writes do not exactly cover the canonical file')
     _require(not any(writes_by_cpu.values()), 'intervening write overlaps BTL')
-    return {'status': 'UNIFIED_COM_11_BTL_11_BOOT_VERIFIED', 'dropped_events': dropped,
+    return {'status': f'UNIFIED_COM_{pair}_BTL_{pair}_BOOT_VERIFIED', 'dropped_events': dropped,
             'com_sha256': com_hash, 'btl_sha256': btl_hash,
             'com_request_frame': com_request['frame'], 'btl_request_frame': btl_request['frame'],
             'first_btl_write_frame': first['frame'], 'last_btl_write_frame': last['frame'],
             'header_copy_frame': copy['frame'], 'btl_word_writes': len(seen),
             'wordram_2m_offset': 0x10000, 'intervening_region_writes': writes_by_cpu,
-            'com_interval_bank_states': states, 'ffcea2': 0x21079a, 'ffc40c': 0x210028}
+            'com_interval_bank_states': states, 'ffcea2': vector, 'ffc40c': 0x210028}

@@ -4772,3 +4772,7 @@ The 13 routines cover 17 spans and 1278 bytes. Each source matched its canonical
 The action sum adds D1.W to D2 after calling +8D4E in COM_23 and COM_24. The detail and action paths use +8DBA for a second zero term. The corresponding pairs are +99DE and +9A4A in COM_42, COM_43 and COM_44, and +9B4E and +9BBA in COM_53, COM_54 and COM_74. All 16 instances share one source.
 
 In COM_23 and COM_24 the verified +94AE callback selects state three at +94EE. The +95CA call enters +99CC. Its branch retains the original return PC and enters the matched +99F6 initializer. The two source bodies account for 18 spans and 72 bytes. All six gates passed.
+
+## Second combat load
+
+The scheduler at COM_10.P +3BB6 called +9A82 and +9AAC twice each through record $FFD400. Both PCs start instructions inside [9900,9AE2). Keep +9900 and +9910 as the declared entries. The map stores the observed PCs under `scenario_one.internal_resumes`. The second load proves +9210 in COM_10 only. The ledger candidates still require individual caller and ownership checks.

@@ -105,3 +105,11 @@ Use `tools.victory_trace.extract(run)` on the original run. Encode with `tools.t
 ## COM_11 scene and battle paths
 
 Verify the Track F and victory receipts before expanding COM_11. Check the command argument, target table, record write and yield instruction. Decode both branch paths within declared ranges. Reject gaps, conflicting instructions and unmapped calls. Keep indirect exits unresolved. A queue entry requires separate ownership and boundary checks. Never apply this evidence to sibling overlays.
+
+### Scenario 1 second battle
+
+Use the saved run `build/runtime/subcpu-trace/run-7z5dabhf/`. Check the receipt, schedule, event log and memory capture hashes before extracting evidence. The switch at ADV_01.D +149A selects +14B0 for choice zero. Command $26 at +14C6 selects combat index zero. SRUN_A.P +2632 saves the index in $FFBD08. The loader at +015A selects file ID $0132.
+
+Keep the COM_10.P and BTL_10.D proof in `reference/scenario_one_evidence.json`. Verify the image hashes and the zero-drop receipt with `tools.scenario_one`. The BTL header supplies $21074A at $FFCEA2 and $210028 at $FFC40C. The vector edges require continued residency. No sibling inherits this proof.
+
+Record a scheduler target inside matched code as a contextual edge. Verify the image, body, declared range and instruction start. Keep the static entry list unchanged. Never use the envelope to admit a gap. Require an independent proof for a gap target.

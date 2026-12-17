@@ -47,11 +47,15 @@ def digest(path: Path) -> str:
     return h.hexdigest()
 
 
-def verify_capture(run: Path, receipt: dict) -> None:
+def verify_capture(run: Path, receipt: dict, *, com10: bool = False) -> None:
     """Recheck the boot evidence before consuming any guest observations."""
-    from tools.verify_boot_trace import COM_HASH, BTL_HASH
+    from tools.verify_boot_trace import COM_HASH, BTL_HASH, COM10_HASH, BTL10_HASH
 
-    if (receipt.get('status') != 'UNIFIED_COM_11_BTL_11_BOOT_VERIFIED' or
+    if com10:
+        COM_HASH, BTL_HASH = COM10_HASH, BTL10_HASH
+    pair = '10' if com10 else '11'
+
+    if (receipt.get('status') != f'UNIFIED_COM_{pair}_BTL_{pair}_BOOT_VERIFIED' or
             receipt.get('dropped_events') != 0 or receipt.get('com_sha256') != COM_HASH or
             receipt.get('btl_sha256') != BTL_HASH):
         raise ValueError('incomplete boot or wrong game images')
@@ -111,7 +115,10 @@ def verify_inputs() -> tuple[dict, dict, Path, Path, bytes]:
     return lock, manifest, cue, bios, canonical
 
 
-def run_trace(max_frames: int, schedule: Path | None = None) -> dict:
+def run_trace(max_frames: int, schedule: Path | None = None, *, com10: bool = False) -> dict:
+    pair = '10' if com10 else '11'
+    if com10 and not schedule:
+        raise ValueError('COM_10 requires a guided schedule')
     lock, manifest, cue, bios, canonical = verify_inputs()
     upstream = ROOT / lock['source_repository']
     actual = subprocess.check_output(['git', '-C', str(upstream), 'rev-parse', 'HEAD'], text=True).strip()
@@ -192,7 +199,7 @@ def run_trace(max_frames: int, schedule: Path | None = None) -> dict:
     core = source / 'genesis_plus_gx_libretro.dll'
     hook = run / 'hook.dll'
     subprocess.run([str(toolroot / 'bin/gcc.exe'), '-shared', '-O2', '-Wl,--no-insert-timestamp',
-                    '-o', str(hook), str(HOOK_SOURCE)], cwd=run, env=env, check=True, timeout=60)
+                    *(['-DTRACE_COM10'] if com10 else []), '-o', str(hook), str(HOOK_SOURCE)], cwd=run, env=env, check=True, timeout=60)
     shutil.copyfile(bios, run / 'bios_CD_J.bin')
     if digest(run / 'bios_CD_J.bin') != lock['bios_sha256']:
         raise ValueError('copied BIOS hash mismatch')
@@ -257,7 +264,7 @@ def run_trace(max_frames: int, schedule: Path | None = None) -> dict:
             iso = DISC / next(item['name'] for item in manifest['files'] if item['role'] == 'track_1_data')
             files = []
             with iso.open('rb') as stream:
-                for name in ('COM_11.P', 'BTL_11.D'):
+                for name in (f'COM_{pair}.P', f'BTL_{pair}.D'):
                     item = inventory_by_name[name]
                     stream.seek(item['lba'] * manifest['disc']['sector_size'])
                     files.append(stream.read(item['length']))
@@ -266,7 +273,7 @@ def run_trace(max_frames: int, schedule: Path | None = None) -> dict:
                 wordram['dropped_events'], *files,
                 (run / 'wordram-btl-request-mainram.bin').read_bytes(),
                 (run / 'wordram-header-mainram.bin').read_bytes(),
-                (run / 'wordram-after-mainram.bin').read_bytes())
+                (run / 'wordram-after-mainram.bin').read_bytes(), com10=com10)
         except (ValueError, OSError, KeyError, StopIteration) as exc:
             boot_validation = {'status': 'UNIFIED_BOOT_NOT_VERIFIED', 'reason': str(exc)}
         boot_validation.update(core_sha256=digest(core), hook_sha256=digest(hook),
@@ -279,8 +286,8 @@ def run_trace(max_frames: int, schedule: Path | None = None) -> dict:
                                trace_core_sha256=digest(WORDRAM_CORE_SOURCE),
                                validation_source_sha256=digest(ROOT / 'tools/verify_boot_trace.py'),
                                captures={path.name: digest(path) for path in run.glob('wordram-*mainram.bin')})
-        if boot_validation['status'] == 'UNIFIED_COM_11_BTL_11_BOOT_VERIFIED':
-            verify_capture(run, boot_validation)
+        if boot_validation['status'] == f'UNIFIED_COM_{pair}_BTL_{pair}_BOOT_VERIFIED':
+            verify_capture(run, boot_validation, com10=com10)
         (run / 'validated-boot-receipt.json').write_text(
             json.dumps(boot_validation, indent=2, sort_keys=True) + '\n', encoding='utf-8')
     status = ('SUB-CPU SRUN_S TRACE VERIFIED; ALL THREE ROUTINES REACHED'
@@ -354,10 +361,12 @@ def main() -> int:
                         help='fail unless the $0113A6 cold path is also observed')
     parser.add_argument('--schedule', type=Path, help='replay a saved input schedule from this repository')
     parser.add_argument('--require-unified', action='store_true', help='fail if the unified boot proof is incomplete')
+    parser.add_argument('--com10', action='store_true', help='watch the Scenario 1 COM_10 and BTL_10 requests')
     args = parser.parse_args()
-    receipt = run_trace(args.max_frames, args.schedule)
+    pair = '10' if args.com10 else '11'
+    receipt = run_trace(args.max_frames, args.schedule, com10=args.com10)
     if args.require_unified and (not receipt['unified_boot_validation'] or
-                                 receipt['unified_boot_validation']['status'] != 'UNIFIED_COM_11_BTL_11_BOOT_VERIFIED'):
+                                 receipt['unified_boot_validation']['status'] != f'UNIFIED_COM_{pair}_BTL_{pair}_BOOT_VERIFIED'):
         print('REQUIRED unified boot proof is incomplete', file=sys.stderr)
         return 4
     if args.require_all and not receipt['cold_path_reached']:
